@@ -1,0 +1,2360 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\widowpenalty=5000
+\clubpenalty=5000
+\hypersetup{pdftitle={Cubic scaling and the exact leading coefficient for near-optimal random matchings},pdfauthor={Ian D'Ambrosio}}
+\theoremstyle{plain}
+\newtheorem*{mainthm}{Theorem A}
+\newtheorem*{mainB}{Theorem B}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\theoremstyle{definition}
+\newtheorem{rem}[thm]{Remark}
+\newtheorem*{unnumrem}{Remark}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\opt}{M^\star}
+\newcommand{\good}{\mathcal{G}}
+\newcommand{\HH}{\mathcal{H}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Exp}{\operatorname{Exp}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\la}{\lambda}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\bi}{\mathrm{bip}}
+\newcommand{\co}{\mathrm{comp}}
+\newcommand{\cost}{\mathcal{C}}
+\newcommand{\step}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+
+\begin{document}
+\title{Cubic scaling and the exact leading coefficient\\for near-optimal random matchings}
+\author{Ian D'Ambrosio\\ \small Nth Research Collective}
+\date{December 2026}
+\maketitle
+\begin{abstract}
+For exponential random-link matching in pseudo-dimension one and
+bipartite random assignment, we prove the typical-instance deterministic
+limit and cubic scaling law studied by Aldous and Percus (2003) in PNAS
+(also studied in 2003 by Pagnani, Parisi, and Rati\'eville, and
+formulated in expected-overlap form by Aldous and Bandyopadhyay in 2005)
+and determine its exact leading coefficient. Minimizing excess cost per
+matched edge subject to changing at least a fraction $t$ of the optimal
+edges on each input, the excess converges almost surely and in $L^1$,
+uniformly on $[0,1]$, to the same convex function $E$ as in the
+expected-overlap problem (Theorem~A). Taking the graph size
+$N\to\infty$ first and then $t\downarrow0$, we prove
+$E(t)\sim\kappa t^3$ with $\kappa=2/(9J^2)$, where
+$J=\int_0^\infty P(v)Q(v)\dd v$ for the unique admissible solution of a
+four-variable differential system, and establish the rational enclosure
+$0.53283123540<\kappa<0.53283123543$ (Theorem~B). In the per-vertex
+Aldous--Bandyopadhyay normalization, $\ep(\delta)\sim 4\kappa\delta^3$
+as $\delta\downarrow0$; reversing the order of limits gives $+\infty$ at
+every fixed graph size. Local matching probabilities and
+alternating-cycle rounding prove uniform typical-instance convergence,
+while primal and dual certificates on a Poisson weighted infinite tree
+and a dual-slack third-moment bound justify the small-penalty limit.
+\end{abstract}
+
+\section{Introduction and main results}\label{s:intro}
+
+We study the typical-instance question of Aldous and Percus
+\cite[pp.~11211--11213]{AP} on $K_{N,N}$ for $N\ge2$ ($g=\bi$)
+and $K_N$ for even $N\ge4$ ($g=\co$). Give the edges independent
+exponential lengths $w_e$ of mean $N$. Put $m=|V|/2$, let $\opt$ be
+a minimum-length perfect matching, and write
+\[
+ w(P)=\sum_{e\in P}w_e,\qquad
+ \cost(P)=w(P)/m,\qquad
+ X(P)=\frac{|P\setminus\opt|}{m}
+     =\frac{|P\triangle\opt|}{2m}
+ \quad(P\text{ perfect}).
+\]
+Minimize the excess separately on each realization, with ties broken by a fixed order.
+\[
+ \boxed{\displaystyle D_N^g(t)=
+ \min_{\substack{P\ {\rm perfect}\\X(P)\ge t}}
+      \{\cost(P)-\cost(\opt)\},\qquad 0\le t\le1.}
+\]
+Let $E_N^g(t)$ be the infimum of the expected excess in the same
+units over measurable matching rules with $\E X(P)\ge t$, allowing
+auxiliary randomness.
+
+\begin{mainthm}[The typical-instance curve]
+There is a single continuous, nondecreasing, convex $E:[0,1]\to[0,\infty)$
+such that for either graph sequence, under any coupling across sizes,
+\[
+ \sup_{0\le t\le1}|D_N^g(t)-E(t)|\ \longrightarrow\ 0
+ \qquad\text{almost surely and in }L^1 .
+\]
+This also holds for $\sup_t|D_N^g(t)-E_N^g(t)|$.
+With $E$ and $\ep$ the expected-overlap limits of Theorem~\ref{t:limit},
+\[
+ c\,t^3\le E(t)=2\ep(t/2)\le C_+\,t^3
+ \qquad(0\le t\le1),
+\]
+where $c=2^{-67}$ and $C_+<\infty$ is given in \eqref{e:constants}.
+\end{mainthm}
+
+\step{Feasibility and normalization}
+Cyclically shifting one endpoint of the $m\ge2$ ordered optimal pairs (respecting sides in $K_{N,N}$)
+gives a disjoint perfect matching. The optimum is almost surely unique,
+since a tie fixes one continuous length given all others.
+The fraction $X(P)$ is also the probability that a uniform vertex changes
+partner, and $\cost(P)$ is the mean length of the matched edge at a
+uniform vertex. Each edge has two endpoints. These are the matching
+units of \cite[pp.~11212--11213]{AP}.
+\begin{itemize}
+\item On $K_{n,n}$ write $N=n$ and $w_{ij}=nC_{ij}$ with independent
+rate-one exponential $C_{ij}$. Then $D_n^{\bi}(t)$ is the excess of the
+ordinary assignment \emph{sum} with at least $\lceil nt\rceil$ rows
+changed.
+\item On $K_N$, $D_N^{\co}(t)$ is $2/N$ times the least total length
+excess with at least $\lceil Nt/2\rceil$ edges changed. If cost alone
+is divided by $N$ instead of $m$, the limit is $E(t)/2=\ep(t/2)$.
+Dividing both the change count and the cost by $N$ as in
+\cite[\S7.6.1]{AB} gives $D_N^{\co}(2\delta)/2\to\ep(\delta)$ for
+$0\le\delta\le1/2$.
+\end{itemize}
+At $t=1$ the competitor must avoid every optimal edge.
+
+\step{The leading coefficient}
+Theorem~B in Section~\ref{s:exact} strengthens the order estimate
+to an exact iterated limit for both models, taking $N\to\infty$ first
+and then $t\downarrow0$:
+\[
+ \lim_{t\downarrow0}\lim_{N\to\infty}\frac{D_N^g(t)}{t^3}
+ =\lim_{t\downarrow0}\frac{E(t)}{t^3}
+ =\kappa=\frac{2}{9J^2}\in(0.53283123540,0.53283123543).
+\]
+Here $J=\int_0^\infty P(v)Q(v)\dd v$ for the unique admissible solution
+of \eqref{eq:shoot}. The order of limits is essential: at fixed $N$,
+distinct perfect matchings differ on at least two edges, so $D_N^g(t)$
+is constant and positive on $(0,2/m]$ and $D_N^g(t)/t^3\to+\infty$ as
+$t\downarrow0$. The proof and numerical enclosure occupy
+Sections~\ref{s:exact}--\ref{s:num}. The factor for $\ep(\delta)$ is
+$4\kappa\in(2.13132494160,2.13132494172)$. Section~\ref{s:table}
+compares these numbers with the 2003 fit. The main theorems concern the
+exponential random-link models in pseudo-dimension one (the remark in
+Section~\ref{s:exc} also transfers the second-best assignment gap to
+i.i.d.\ $\mathrm{Unif}[0,1]$ entries).
+
+\subsection{Finite and expected-overlap results}
+
+We prove the finite-size and expected-overlap theorems in
+Sections~\ref{s:tree}--\ref{s:finish}, prove Theorem~A in
+Sections~\ref{s:as} and~\ref{s:round}, and prove Theorem~B together
+with its rational enclosure in Sections~\ref{s:exact}--\ref{s:num}.
+
+Let $C=(C_{ij})_{1\le i,j\le n}$ be an $n\times n$ matrix of independent rate-one exponential random variables (including the diagonal). An assignment is a permutation $P$ of $\{1,\dots,n\}$ with cost $C(P)=\sum_{i=1}^n C_{i,P(i)}$. Let $\opt$ minimize $C(P)$ over all permutations, breaking ties by a fixed deterministic order. Since distinct permutations differ in at least one independent continuous cell, $\opt$ is almost surely unique. Write
+\[
+ \dist(P,Q)=|\{i\in\{1,\dots,n\}:P(i)\ne Q(i)\}|
+\]
+for the number of differing rows, and for each integer $1\le k\le n$ define the samplewise excess cost
+\[
+ \Delta_n(k)=\min\big\{C(P)-C(\opt):P\text{ permutation with }\dist(P,\opt)\ge k\big\}
+\]
+for $n\ge 2$. In the notation of Theorem~A, $D_n^{\bi}(t)=\Delta_n(\lceil nt\rceil)$ for $0<t\le1$. All logarithms are natural.
+
+\begin{thm}[Finite-size cubic scaling and sharpness]\label{t:finite}
+There exist absolute constants $0<c<C_+<\infty$ (explicitly $c=2^{-67}$ and $C_+$ in \eqref{e:constants}) such that, for every deterministic real sequence $w_n\to\infty$,
+\[
+ \Prob\Big(\forall\text{ integer }k\in[\lceil w_n\sqrt{n}\rceil,\,n],\quad c(k/n)^3\le \Delta_n(k)\le C_+(k/n)^3\Big)\longrightarrow 1
+ \qquad(n\to\infty),
+\]
+where empty ranges impose no condition. The lower cutoff is sharp in the following sense. For every fixed $L>0$ and $a>0$, with $k_n=\lceil L\sqrt{n}\rceil$,
+\[
+ \liminf_{n\to\infty}\Prob\big(\Delta_n(k_n)<a(k_n/n)^3\big)>0.
+\]
+\end{thm}
+
+Taking $w_n=\sqrt{\log n}$ recovers simultaneous cubic scaling down to $\lceil\sqrt{n\log n}\rceil$, while taking $w_n=n^{1/4}$ still includes the full-disagreement endpoint $k=n$.
+
+We next state the expected-overlap optimization problems on both the complete bipartite graph $K_{N,N}$ and the undirected complete graph $K_N$ (for even $N\ge 4$), using the complete-graph normalization of Aldous and Bandyopadhyay \cite[\S\S7.3, 7.6.1]{AB}. On $K_{N,N}$ ($N\ge 2$), give each edge an independent exponential length $w_e=NC_e$ of mean $N$. Then $N^{-1}\sum_{e\in P}w_e=C(P)$ equals the unscaled assignment cost above. Over all measurable (possibly randomized, using arbitrary auxiliary randomness) matching rules $P$ selecting a perfect matching given the input, define
+\begin{equation}\label{e:curve}
+ E_N^{\bi}(\delta)=\inf\Big\{\E\big[C(P)-C(\opt)\big]:\ \frac{\E\dist(P,\opt)}{N}\ge \delta\Big\}
+ \qquad(\delta\in[0,1]).
+\end{equation}
+On the undirected complete graph $K_N$ for even $N\ge 4$, give each of the $\binom{N}{2}$ edges an independent exponential length $w_e$ of mean $N$. Let $w(P)=\sum_{e\in P}w_e$ and let $\opt$ minimize $w(P)$ among all perfect matchings of $K_N$ (almost surely unique, with ties broken by a fixed order). For any measurable (possibly randomized) perfect-matching rule $P$, define as in \cite[\S7.6.1]{AB} the expected disagreement and expected excess per vertex by
+\begin{equation}\label{e:ab}
+\begin{aligned}
+ d_N(P)&=\frac{\E|P\setminus \opt|}{N},\qquad
+ e_N(P)=\frac{\E[w(P)-w(\opt)]}{N},\\
+ \ep_N^*(\delta)&=\min\big\{e_N(P):d_N(P)\ge \delta\big\},
+\end{aligned}
+\end{equation}
+where both expectations include the random edge lengths and any auxiliary randomness of the rule. Because each perfect matching of $K_N$ has $N/2$ edges (and cycling ordered optimal pairs yields a disjoint perfect matching for every even $N\ge 4$), the feasible domain of $\ep_N^*$ is $[0,1/2]$. Proposition~\ref{p:dual} below verifies that the infimum in both \eqref{e:curve} and \eqref{e:ab} is attained by a measurable deterministic rule for every $\delta$ in the domain.
+
+\begin{thm}[Expected-overlap limits and cubic scaling]\label{t:limit}
+There exists a finite, nondecreasing, convex function $E:[0,1]\to[0,\infty)$ with the following properties.
+\begin{enumerate}
+ \item The bipartite curves $E_N^{\bi}$ converge uniformly on $[0,1]$ to $E$ as $N\to\infty$, and $c\,\delta^3\le E(\delta)\le C_+\,\delta^3$ for every $\delta\in[0,1]$, with the same constants $c,C_+$ as in Theorem~\ref{t:finite}.
+ \item Along even $N\ge 4$, the complete-graph curves $\ep_N^*$ of \eqref{e:ab} converge uniformly on $[0,1/2]$ to the convex function
+ \[
+  \ep(\delta)=\lim_{\substack{N\to\infty\\ N\text{ even}}}\ep_N^*(\delta)=\tfrac{1}{2}E(2\delta)
+  \qquad(\delta\in[0,1/2]),
+ \]
+ which satisfies $4c\,\delta^3\le \ep(\delta)\le 4C_+\,\delta^3$ for every $\delta\in[0,1/2]$, and in particular $\ep(\delta)\asymp \delta^3$ as $\delta\downarrow 0$.
+\end{enumerate}
+\end{thm}
+
+\subsection{Why the two constraints have the same limit}
+
+Even on $K_{2,2}$ the two optimizations differ. The two matchings
+are disjoint. If $G$ is the gap between their costs, then $D_2^{\bi}(t)=G$
+for every $t>0$. For $0<t<1$ one can instead change the matching only
+when $G$ is below its $t$-quantile. This yields expected disagreement $t$
+and expected excess strictly below $\E G$, since the gap has a continuous
+positive density on $(0,\infty)$ (Section~\ref{s:checks}).
+
+Sections~\ref{s:tree}--\ref{s:patch} prove the finite cubic bounds by
+deleting one row, exposing a tree of tight cells and estimating how many
+rows can move at a given cost. Lemma~\ref{l:patch} gives a completion
+estimate uniform over every partial matching and every forbidden
+matching in either graph. Sections~\ref{s:local}--\ref{s:finish} use
+this estimate, finite Gibbs laws and the bipartite lower bound to
+identify a common limit for the expected penalized values. Exact
+duality then gives Theorem~\ref{t:limit}.
+
+There are two further obstacles. The optimum indicators can change
+globally after a single cost changes. Section~\ref{s:as} first controls
+the random penalized values for approximating marks, then recovers
+the true marks by testing the optimum at small positive penalties.
+Even if these random values converge, a multiplier may skip the
+prescribed distance. Section~\ref{s:round} bounds the resulting
+samplewise duality gap by the cost of repairing a single missing edge.
+The last step uses the forbidden matching in Lemma~\ref{l:patch} to
+prevent the repair from undoing the required disagreement.
+
+\subsection{Related work}
+
+The random matching calculations of M\'ezard and Parisi
+\cite{MP85,MP87} led to the prediction for the limiting optimum.
+Aldous \cite{Ald} proved the $\zeta(2)$ assignment limit and a positive
+lower bound on the limiting expected excess at fixed positive expected
+distance \cite[Theorem~4]{Ald}. Linusson and W\"astlund \cite{LW} and
+Nair, Prabhakar and Sharma \cite{NPS} proved the exact formula for the
+expected assignment cost. Aldous and Percus \cite{AP} predicted cubic scaling for mean-field
+matching from numerical experiments and cavity equations. The closest
+precursor to the coefficient analysis is Pagnani, Parisi, and
+Rati\'eville \cite{PPR}, who in 2003 introduced the positive-penalty
+cavity recursion and obtained numerical scaling exponents while leaving
+the analytic study of the equations undone; the rigorous value transfer,
+limiting rescaled profile, boundary-value problem \eqref{eq:shoot}, and
+leading amplitude $\kappa$ are new. Aldous and Bandyopadhyay
+\cite[\S\S7.3, 7.6.1]{AB} formulated the expected-overlap problem and
+a coupled recursion (compare Parisi and W\"astlund
+\cite[\S1.1, eq.~(1)]{PW18} for the unpenalized equation). The proof
+of Theorem~A uses finite matching laws. Theorem~B uses the coupled tree
+recursion with a positive surcharge and proves uniqueness for its
+limiting rescaled profile. We cite related methods where they enter the
+proofs below.
+
+\section{An exact exponential tree representation}\label{s:tree}
+
+The independent gaps and two marked cells per retained row have antecedents
+in Nair, Prabhakar and Sharma \cite[Theorem~2.4 and Lemma~4.10]{NPS}
+with $n-1$ retained rows. We derive them together with the conditional
+tree and slack laws needed for adaptive exploration. For a related use of
+dual potentials and a tree determinant in the uniform assignment problem,
+see Mordant \cite{Mor26}.
+
+Fix $n\ge 2$ and delete a fixed row $\rho$ of $C$. For each column $j$, let $A_j$ be the minimum cost of assigning the $n-1$ retained rows to $\{1,\dots,n\}\setminus\{j\}$. Almost surely all $A_j$ and all rectangular optima are unique, since any tie between distinct injections fixes one independent continuous cell. Rank the columns by increasing $A_j$ and define the ordered potentials $\phi_j=A_{(j)}-A_{(1)}$, so $0=\phi_1<\phi_2<\dots<\phi_n$. Throughout Sections~\ref{s:tree}--\ref{s:res}, column subscripts denote these ranks.
+
+\step{Tight cells and chords}
+In the optimal rectangular matching leaving rank~$1$ free, give each occupied column $v$ with holder row $i$ a directed edge to every column $l\ne v$ of length $C_{il}-C_{iv}$. Every simple directed cycle has strictly positive length by strict optimality of this matching. Comparing it with the optimal matching leaving rank $v$ free yields a directed graph in which $v$ has imbalance $+1$, rank $1$ has imbalance $-1$, every other vertex has imbalance $0$, and each indegree and outdegree is at most $1$. Hence it decomposes into a simple path from $v$ to $1$ and vertex-disjoint cycles. Because cycles have positive length, an optimal difference has no cycles, and conversely shifting holders along any simple path from $v$ to $1$ produces a matching leaving $v$ free. Therefore $\phi_v$ is the shortest directed distance from $v$ to $1$. Uniqueness of the optimal matching for hole $v$ makes this shortest path unique, and any suffix of a shortest path is shortest (replacing it by a cheaper walk and deleting cycles would strictly improve it). Hence each $v\ge 2$ has a unique first step toward $1$, forming a spanning tree $T$ on $\{1,\dots,n\}$ whose $n-1$ edges are labelled by their moving rows.
+
+Set $u_i=\min_{1\le j\le n}(C_{ij}+\phi_j)$ and define the cell slacks
+\[
+ \sigma_{ij}=C_{ij}+\phi_j-u_i\ge 0.
+\]
+For every retained row $i$ holding column $v$ when rank~$1$ is free, the shortest-path inequality gives $C_{iv}+\phi_v\le C_{il}+\phi_l$ for all $l$, with equality at $l\ne v$ if and only if $(v,l)$ starts a shortest path from $v$ to $1$, namely the unique tree edge leaving $v$ toward~$1$. Thus each tree row minimizes at exactly its two endpoints in $T$. Conditioning on the retained rows leaves the restored row $\rho$ independent and continuous, so $\rho$ has a unique minimizer $J$ of $C_{\rho j}+\phi_j$. Orient $T$ toward $J$. Assigning each tree row to its child endpoint (away from $J$) and $\rho$ to $J$ produces a permutation $\opt$ whose cells all have zero slack. Since every permutation $P$ visits every column once,
+\begin{equation}\label{e:slack}
+ C(P)=\sum_{i=1}^n u_i-\sum_{j=1}^n \phi_j+\sum_{i=1}^n \sigma_{i,P(i)},\qquad \sigma_{ij}\ge 0,
+\end{equation}
+so $\opt$ is the optimal assignment and $C(P)-C(\opt)=\sum_{i=1}^n \sigma_{i,P(i)}$. Let $\iota(v)$ be the original row holding rank $v$ in $\opt$. Viewing any assignment $P$ as the rank permutation $v\mapsto P(\iota(v))$, the only other zero-slack choice for a nonroot holder $v\ne J$ is its tree parent, while the root holder $J$ has no zero-slack alternative. Call all positive-slack cells \emph{chords}.
+
+\step{Change of coordinates and conditional chord law}
+Fix a combinatorial chart consisting of the ranked tree $T$, both labellings (the assignment of original columns to ranks and retained rows to edges of $T$), and the restored winner rank $J$. On this chart, the $n^2$ matrix costs are parameterized by $n$ row heights $(u_i)$, $n-1$ potentials $(\phi_2,\dots,\phi_n)$, and $(n-1)^2$ positive residual slacks $(e_{ij})$ on the chord cells. Each tight cell has $C_{ij}=u_i-\phi_j$ (with $u_i$ at least the largest incident potential), and each chord cell has $C_{ij}=(u_i-\phi_j)_++e_{ij}$ with $e_{ij}>0$ (ignoring null equality boundaries).
+
+To check that these charts partition the positive orthant off null sets, fix any hole $h\in\{1,\dots,n\}$. Every injection leaving $h$ free pays at least $\sum_{i\ne\rho}u_i-\sum_{j=1}^n\phi_j+\phi_h$, and orienting $T$ toward $h$ attains this bound. Removing leaves of $T$ other than $h$ successively forces every tight edge's row to match its leaf endpoint, showing that the orientation toward $h$ is the unique tight matching for hole $h$. Hence every ordered potential $\phi_h$, the tree $T$, the row heights $u_i$, and the restored winner $J$ are uniquely recovered from $C$, so the forward and inverse maps agree off null sets. Ordering the edges of $T$ outward from rank~$1$, each new edge introduces one height $u_i$ and one new potential $\phi_v$ via the $2\times 2$ block $\big(\begin{smallmatrix}1&0\\1&-1\end{smallmatrix}\big)$ of absolute determinant~$1$, while $u_\rho$ and the chord residuals $e_{ij}$ contribute unit diagonal entries. Thus the Jacobian has absolute value~$1$.
+
+For fixed ordered potentials $\phi=(\phi_1,\dots,\phi_n)$ define
+\[
+ F(x)=\exp\!\left(-\sum_{l=1}^n (x-\phi_l)_+\right),\qquad
+ a_i=\int_{\phi_i}^\infty F(x)\dd x,\qquad
+ W_{il}=a_{\max(i,l)},\qquad
+ \beta_i=F(\phi_i).
+\]
+At height $u_i=x$, the product of $\exp(-C_{ij})$ over the two tight cells and the lower-bound survival factors $\exp(-(x-\phi_j)_+)$ over all remaining cells in row $i$ equals $F(x)$ (and the same holds for row $\rho$ with its single tight cell at $J$). Integrating out the chord residuals $e_{ij}\sim\Exp(1)$ and the row heights $u_i\ge \max(\text{incident }\phi)$ integrates each tree edge $il$ to weight $W_{il}=a_{\max(i,l)}$ and the restored row $\rho$ to weight $a_J$. Since $-F'(x)=(\#\{l:\phi_l<x\})F(x)$ away from the knots $\phi_l$, integrating $-F'$ from $\phi_i$ to $\infty$ yields
+\begin{equation}\label{e:beta}
+ \sum_{l=1}^n W_{il}=ia_i+\sum_{l>i}a_l=\beta_i,\qquad \sum_{l=1}^n a_l=\beta_1=1.
+\end{equation}
+Conditioned on $\phi$, the ranked tree $T$ therefore has probability proportional to $\prod_{il\in T}W_{il}$, independently of $J$ (which has probabilities $a_j$) and independently of the two uniform labellings. Moreover, given the full tight structure (including $T,J,\phi$, both labellings, and all row heights $u_i$), the chord slacks are independent and satisfy
+\begin{equation}\label{e:chord}
+ \sigma_{ij}=(\phi_j-u_i)_++E_{ij},\qquad E_{ij}\stackrel{\mathrm{i.i.d.}}{\sim}\Exp(1)
+\end{equation}
+because $C_{ij}=(u_i-\phi_j)_++E_{ij}$ implies $C_{ij}+\phi_j-u_i=(\phi_j-u_i)_++E_{ij}$. In particular, a chord from holder rank $v$ to column rank $l$ has deterministic shift $(\phi_l-u_{\iota(v)})_+$, and conditioning on tree data never inspects the remainders $E_{ij}$.
+
+\step{Normalization and gap law}
+Set $Q=\sum_T\prod_{il\in T}W_{il}$ and $\mathcal{L}=\operatorname{diag}(\beta)-W$. Writing $\mathcal{L}=\sum_{i<l}W_{il}(e_i-e_l)(e_i-e_l)^\top$ and expanding any principal cofactor by determinant multilinearity selects sets of $n-1$ edges whose reduced incidence determinant squared is $1$ on spanning trees (by leaf deletion) and $0$ on sets with a cycle. Thus every principal cofactor of $\mathcal{L}$ equals $Q$. On the other hand, for each $j\in\{2,\dots,n\}$, the contrast vector $v^{(j)}=(1,\dots,1,-(j-1),0,\dots,0)^\top$ (with $-(j-1)$ in position $j$) satisfies $(W v^{(j)})_i=\beta_i-\beta_j$ for $i<j$ and $0$ for $i\ge j$ (using \eqref{e:beta}), so $\mathcal{L}v^{(j)}=\beta_j v^{(j)}$. These $n-1$ orthogonal vectors span $\mathbf{1}^\perp$. Comparing the linear coefficient of $x$ in $\det(xI+\mathcal{L})$ gives, with gaps $g_i=\phi_{i+1}-\phi_i$,
+\[
+ nQ=\prod_{j=2}^n \beta_j=\exp\!\left(-\sum_{i=1}^{n-1} i(n-i)g_i\right).
+\]
+Multiplying by $n!(n-1)!$ for the two labellings leaves the factor $n!(n-1)!/n=((n-1)!)^2=\prod_{i=1}^{n-1}i(n-i)$, proving that the gaps $g_1,\dots,g_{n-1}$ are independent with $g_i\sim\Exp(i(n-i))$ (since $\phi\mapsto g$ has unit Jacobian).
+
+\step{Independent successors and good event}
+Given $\phi$, sample independently at each vertex $i\in\{1,\dots,n\}$ a directed arrow with destination distribution $P_{il}=W_{il}/\beta_i$ (self-loops allowed). For fixed $j$, ignoring the arrow at $j$, the probability that the remaining $n-1$ arrows form a tree oriented toward $j$ is
+\begin{equation}\label{e:q}
+ q_j=\frac{Q}{\prod_{i\ne j}\beta_i}=\frac{nQ}{\prod_{i=1}^n\beta_i}\cdot\frac{\beta_j}{n}=\frac{\beta_j}{n}
+\end{equation}
+because $\beta_1=1$. Conditional on reaching $j$, the $n-1$ nonroot arrows have the exact law of the true tree $T$ oriented toward $J=j$, accompanied by an unused independent auxiliary arrow at $j$. In the \emph{tree experiment} ($\Prob_{\mathrm{t}},\E_{\mathrm{t}}$), choose $J$ with probabilities $a_j$ and condition separately for each $j$ (each using its own normalizer $q_j$). In the \emph{independent experiment} ($\Prob_{\mathrm{i}},\E_{\mathrm{i}}$), make no conditioning. Both start from the same gap law.
+
+Set $n_0=\lfloor n/2\rfloor$ and define the good event $\good=\{\beta_{n_0}\ge 1/4\}$. Then $\Prob(\good^c)\le e^{-n/64}$. Indeed, $Y=-\log\beta_{n_0}=\sum_{i=1}^{n_0-1}ig_i$ is a sum of independent exponentials of rates $n-i\ge n/2$, whose mean and variance sums satisfy $\sum_{i<n_0}\frac{1}{n-i}\le \int_0^{n_0}\frac{\dd x}{n-x}\le \log 2$ and $\sum_{i<n_0}\frac{1}{(n-i)^2}\le \frac{n}{2}\cdot\frac{4}{n^2}=\frac{2}{n}$. Taking $t=n/16$ (so $t/(n-i)\le 1/8\le 1/2$) and applying $-\log(1-x)\le x+x^2$ on $[0,1/2]$ yields
+\[
+ \log\E e^{tY}\le t\log 2+\frac{2t^2}{n},\qquad
+ \Prob(Y>\log 4)\le \exp\!\left(-t\log 2+\frac{2t^2}{n}\right)\le e^{-n/64}.
+\]
+On $\good$, for every $i\in\{1,\dots,n\}$ and every $l\le n_0$,
+\begin{equation}\label{e:minor}
+ P_{il}\ge \frac{1}{4n}.
+\end{equation}
+Indeed, if $i\le n_0$ then $W_{il}\ge a_{n_0}\ge \beta_{n_0}/n\ge 1/(4n)$ (since $\beta_{n_0}=n_0 a_{n_0}+\sum_{r>n_0}a_r\le n a_{n_0}$) and $\beta_i\le 1$. If $i>n_0$ then $W_{il}=a_i\ge \beta_i/n$.
+
+\section{Conditioning after a partial exploration}\label{s:compare}
+
+On $\good$, the unconditioned-to-tree conditioning loss at a fixed $\phi$ is bounded crudely by $n\sum_{j=1}^n a_j/\beta_j\le 5n$ (after splitting at $n_0$, the first part is at most $4\sum_{j\le n_0}a_j\le 4$, and for $j>n_0$, $a_j/\beta_j\le 1/j$, summing to at most $(n-n_0)/(n_0+1)\le 1$). To reach every diverging multiple of $\sqrt{n}$, we replace the factor $5n$ by $O(1+s^2/n)$ for explorations making at most $s$ draws.
+
+\begin{lem}[Partial exploration]\label{l:transfer}
+Suppose an adaptive algorithm observes $\phi$ but is not told $J$. Using independent randomness, it may draw fresh start vertices whose conditional point probabilities (given $\phi$ and the past) are at most $5/n$, and it may query the outgoing arrow at any already seen vertex (a start or a previously revealed destination), retaining the response. It makes at most $s$ draws in total, counting starts and first queries. A first query at $J$ returns its auxiliary arrow in the same format as any other response. The record consists of $\phi$, the start draws, the queries and responses, and any independent decision coins. For every event $E$ of this record and every $n\ge 2$,
+\[
+ \Prob_{\mathrm{t}}(\good\cap E)\le K(1+s^2/n)\,\Prob_{\mathrm{i}}(\good\cap E)^{1/2}
+\]
+with a single absolute constant $K$.
+\end{lem}
+
+\begin{proof}
+Set $\pi_i=a_i/\beta_i$. Above $\phi_n$, $F(x)=\beta_n e^{-n(x-\phi_n)}$, so $\pi_n=1/n$. For $1\le i<n$, integration over $[\phi_i,\phi_{i+1}]$ gives
+\[
+ \pi_i=\frac{1-e^{-ig_i}}{i}+e^{-ig_i}\pi_{i+1}\le \frac{1}{i}.
+\]
+Indeed, backward induction gives $\pi_{i+1}\le 1/(i+1)<1/i$, so the convex combination lies strictly between $\pi_{i+1}$ and $1/i$. Hence for $l>i$, $P_{li}=\pi_l\le \pi_i$, while for $l\le i$, $P_{li}=a_i/\beta_l\le a_i/\beta_i=\pi_i$ since $\beta_l\ge \beta_i$. Thus $\pi_i=\max_l P_{li}$ is the exact column maximum of $P$. Also $\pi_i\le g_i+\pi_{i+1}$ since $(1-e^{-ig_i})/i\le g_i$. For $r\in\{4,5\}$ and $i<n_0$, summing $\norm{g_l}_r=(r!)^{1/r}/[l(n-l)]\le 2(r!)^{1/r}/(nl)$ over $i\le l<n_0$ and adding $\pi_{n_0}\le 1/n_0\le 3/n$ gives
+\begin{equation}\label{e:p}
+ \norm{\pi_i}_r\le \frac{K_r}{n}\big(1+\log(n/i)\big),\qquad
+ \E\sum_{i=1}^n \pi_i^r=O_r(n^{1-r}),
+\end{equation}
+using $\pi_i\le 1/i$ for $i\ge n_0$ and comparing the sum of $(1+\log(n/i))^r$ with the finite integral $\int_0^1(1+\log(1/x))^r\dd x$.
+
+Condition on a full record in the independent experiment (including $\phi$). Because start draws, query choices, and stopping depend only on the past record and independent coins, induction on the number of first queries shows that all still-unqueried arrows keep their original product law $P$ at the stopping time. For each candidate root $j\in\{1,\dots,n\}$, let $q'_j$ be the conditional probability (under the product law on unqueried arrows) that every vertex reaches $j$ when the arrow at $j$ is ignored. By \eqref{e:q}, conditioning the full map to reach $j$ multiplies the probability of a record by $q'_j/q_j$. Averaging with the root weights $a_j$ gives the likelihood ratio
+\begin{equation}\label{e:LR}
+ Z=\sum_{j=1}^n \frac{a_j q'_j}{q_j}=n\sum_{j=1}^n \pi_j q'_j.
+\end{equation}
+
+Fix $j$ and discard the revealed arrow at $j$, if any. If the remaining revealed arrows contain a directed cycle, then $q'_j=0$. Otherwise, let $\mathcal{T}$ consist of $j$ together with all vertices having no revealed outgoing arrow. Every vertex $v$ follows revealed arrows to a unique terminal $f(v)\in\mathcal{T}$ (allowing length $0$). Contracting these paths, a fresh arrow from $i\in\mathcal{T}\setminus\{j\}$ reaches terminal $l\in\mathcal{T}$ independently with transition matrix
+\[
+ B_{il}=\sum_{v:f(v)=l}P_{iv}\qquad(i,l\in\mathcal{T}),
+\]
+using the same formula for the unused row $j$. Then $q'_j$ is the probability of a spanning tree toward $j$ in this contracted independent map. On $\good$, pushing forward \eqref{e:minor} to $\mathcal{T}$ shows that every row of $B$ dominates a common measure $\gamma\nu$ of mass $\gamma=1/12$ for all $n\ge 2$ (since $n_0/(4n)\ge 1/12$ for $n\ge 2$, and in fact $\ge 1/10$ for $n\ge 4$).
+
+For any positive stochastic matrix $B$ dominating $\gamma\mathbf{1}\nu^\top$ (with $\nu$ a probability vector), let $b_l$ be the probability of a spanning tree toward $l$. Expanding the principal cofactor at $l$ of $I-B$ by independent random rows $e_i^\top-e_{\mathrm{dest}(i)}^\top$ (omitting row and column $l$) yields determinant $0$ if the random arrows have a cycle and determinant $1$ (by distance order) on a tree toward $l$, so $b_l$ equals the $l$-th principal cofactor of $I-B$. Because $B$ is strictly positive, the maximum principle forces $\ker(I-B)=\operatorname{span}(\mathbf{1})$, so $\operatorname{adj}(I-B)=\mathbf{1}b^\top$ and hence $b^\top B=b^\top$. Write $B=\gamma\mathbf{1}\nu^\top+(1-\gamma)A$ with $A$ stochastic. Expanding the rank-one perturbation by multilinearity gives
+\[
+ \gamma\sum_{l\in\mathcal{T}}b_l=\det(I-B+\gamma\mathbf{1}\nu^\top)=\det(I-(1-\gamma)A)\le 1,
+\]
+where the last determinant equals the probability of no surviving cycle when each arrow is independently killed with probability $\gamma$ (using row $e_i^\top$ for killing, which also covers $|\mathcal{T}|=1$). Since $b_j=\sum_i b_i B_{ij}\le (\sum_i b_i)\max_i B_{ij}$, we obtain
+\[
+ q'_j=b_j\le \gamma^{-1}\max_{i\in\mathcal{T}}B_{ij}\le 12\sum_{v:f(v)=j}\pi_v.
+\]
+Let $S_{\mathrm{seen}}$ be the set of all starts and revealed destinations (which includes both endpoints of every revealed arrow). Whenever $v\ne j$ and $f(v)=j$, the first step out of $v$ is a revealed arrow (so $v\in S_{\mathrm{seen}}$) and the last step into $j$ lands at $j$ (so $j\in S_{\mathrm{seen}}$). Inserting this bound into \eqref{e:LR} yields, on $\good$,
+\[
+ Z\le 12n\left(\sum_{j=1}^n \pi_j^2+\Big(\sum_{v\in S_{\mathrm{seen}}}\pi_v\Big)^2\right).
+\]
+By \eqref{e:p} and Minkowski's inequality, $\norm{\sum_{j=1}^n\pi_j^2}_2\le \sum_{j=1}^n\norm{\pi_j}_4^2=O(1/n)$. For each of the at most $s$ draws $V$ in the independent record (padding unused draws by $V=0$ with $\pi_0=0$), conditional on $\phi$ and the past, the probability of observing label $i$ is at most $5/n+\pi_i$, so $\E[\pi_V^4\mid\phi,\text{past}]\le \sum_{i=1}^n(5/n+\pi_i)\pi_i^4$. Averaging over $\phi$ gives $\E[\pi_V^4]=O(n^{-4})$ uniformly by \eqref{e:p}. Since every element of $S_{\mathrm{seen}}$ arises from one of the $s$ draws, the $L^4$ triangle inequality gives $\norm{\sum_{v\in S_{\mathrm{seen}}}\pi_v}_4=O(s/n)$. Hence $\norm{\ind_{\good}Z}_2\le K(1+s^2/n)$, where the norm includes averaging over $\phi$. Applying Cauchy--Schwarz to $\E_{\mathrm{i}}[Z\ind_{\good}\ind_E]$ completes the proof.
+\end{proof}
+
+\step{Sequential comparison and Chernoff bounds}
+If sequential indicators $I_1,\dots,I_h$ satisfy $\Prob(I_r=1\mid\mathcal{F}_{r-1})\ge p$ almost surely, realizing each $I_r$ from an independent $\mathrm{Unif}[0,1]$ variable (and sampling the remaining step data conditionally on $I_r$) couples $\sum_{r=1}^h I_r$ above a $\mathrm{Bin}(h,p)$ sum of mean $\mu=hp$. The reverse coupling holds for upper conditional bounds. For any independent sum $X$ of indicators with mean $\mu>0$, $\E e^{vX}\le \exp(\mu(e^v-1))$ for all $v\in\mathbb{R}$. Setting $v=-\log 2$ (using $(\log 2-1)/2<-1/8$) and $v=\log(b/\mu)$ (dropping $e^{-\mu}\le 1$) gives
+\begin{equation}\label{e:chern}
+ \Prob(X\le \mu/2)\le e^{-\mu/8},\qquad
+ \Prob(X\ge b)\le (e\mu/b)^b\qquad(b\ge \mu>0).
+\end{equation}
+
+\section{A lower bound from ancestor unions and chord counts}\label{s:lower}
+
+\begin{lem}[Ancestor union]\label{l:path}
+Take $j\ge 1$ independent uniform column ranks $S_1,\dots,S_j\in\{1,\dots,n\}$ (with replacement), independent of the tree. Let $U$ be the union of their tree paths to $J$ (including endpoints). There exists an absolute constant $K$ such that for all $n\ge 2$ and all integers $p\ge j$,
+\[
+ \E_{\mathrm{t}}\big[\ind_{\good}|U|^p\big]\le K(512\sqrt{np})^p.
+\]
+\end{lem}
+
+\begin{proof}
+If $n<65536$, then $|U|\le n\le 256\sqrt{np}$ trivially, so assume $n\ge 65536$ (hence $n_0/(4n)\ge 1/10$). Explore the full map, including its auxiliary root arrow, without inspecting $J$. Process $S_1,\dots,S_j$ in turn. If $S_r$ is already marked, skip it. Otherwise mark $S_r$ and repeatedly query the arrow of the current vertex, marking each fresh destination until hitting an already-marked destination. Every marked vertex has its arrow queried once immediately upon being marked, so the query count $N_{\mathrm{q}}$ equals the total number of marked vertices, at most $j$ destinations are repeats (one per unskipped start), and the marked set is closed under arrows of the full map. In the tree experiment, every nonroot arrow is a true parent arrow, so the marked set contains $U$ and $|U|\le N_{\mathrm{q}}$.
+
+In the independent experiment, fix good $\phi$ and an integer $t$ with $256\sqrt{np}\le t\le n$. Notice $t\le n$ forces $p\le t/256^2\le t/256$ and $j\le p\le t$. Consider the first $t$ destinations, padding after exhaustion with independent uniform draws on $[n_0]=\{1,\dots,n_0\}$. Before each of these $t$ draws (having revealed any starts needed to locate the next unmarked source or to detect exhaustion), the next draw hits $[n_0]$ with conditional probability at least $n_0/(4n)\ge 1/10$ by \eqref{e:minor} (and probability $1$ if padding). Because $t\ge 256$, the first $\lfloor t/2\rfloor$ draws have comparison mean $\mu_1=\lfloor t/2\rfloor/10$, satisfying $\mu_1/2>t/64$ and $\mu_1/8>t/240$. By \eqref{e:chern}, fewer than $t/64$ hits of $[n_0]$ occurs with probability at most $e^{-t/240}$.
+
+Condition on this first half. If exhaustion already occurred in the first half, or if the first half contains more than $p$ repeated destinations, then $N_{\mathrm{q}}\ge t$ is impossible. Otherwise, on the hit bound above, all non-repeat hits of $[n_0]$ are pairwise distinct, yielding a prefix-measurable subset $A\subseteq[n_0]$ of at least $t/64-p\ge t/128$ already-marked vertices. Each of the remaining $\lceil t/2\rceil$ draws hits $A$ with conditional probability at least $|A|/(4n)\ge t/(512n)$ (both for real queries by \eqref{e:minor} and for padding). The lower comparison binomial has mean $\mu_2\ge t^2/(1024n)\ge 64p>2p$. On $\{N_{\mathrm{q}}\ge t\}$, every hit of $A$ in the second half is a repeat destination, so at most $j\le p<\mu_2/2$ such hits can occur. By \eqref{e:chern} and $t^2/(8192n)\le t/8192<t/240$,
+\[
+ \Prob_{\mathrm{i}}(N_{\mathrm{q}}\ge t\mid \phi)\le e^{-t/240}+e^{-t^2/(8192n)}\le 2e^{-t^2/(8192n)}.
+\]
+The padding is never used for conditioning on survival. Stopping the exploration at the $t$-th query or exhaustion decides $\{N_{\mathrm{q}}\ge t\}$ using at most $t+j\le 2t$ draws. Applying Lemma~\ref{l:transfer} with $s=2t$ gives
+\[
+ \Prob_{\mathrm{t}}(\good,\,|U|\ge t)\le K(1+4t^2/n)e^{-t^2/(16384n)}\le K'e^{-t^2/(32768n)}.
+\]
+Since $|U|\le n$ is an integer, the bound extends to real thresholds $x\ge 256\sqrt{np}$ via $\lceil x\rceil\ge x$. Integrating $2px^{2p-1}\Prob_{\mathrm{t}}(\good,|U|\ge x)$ with the trivial bound $1$ on $[0,256\sqrt{np}]$ and substituting $u=x^2/(32768n)$ on $[256\sqrt{np},\infty)$ gives
+\[
+ \E_{\mathrm{t}}\big[\ind_{\good}|U|^{2p}\big]\le (256\sqrt{np})^{2p}+K'(32768n)^p\,p!.
+\]
+Using $p!\le p^p$, $\sqrt{32768}<256$, and Cauchy--Schwarz $(\E_{\mathrm{t}}[\ind_{\good}|U|^p])^2\le \E_{\mathrm{t}}[\ind_{\good}|U|^{2p}]$ yields the claim.
+\end{proof}
+
+\step{Counting distinct chords and the cubic lower tail}
+Consider any permutation $P$ with $\dist(P,\opt)\ge k$ and $C(P)-C(\opt)\le t$. Every nontrivial cycle of $P$ relative to $\opt$ must contain at least one chord, because parent arrows are acyclic. Between consecutive chords a cycle follows parent arrows from a chord head toward $J$. Hence all changed rows, including all chord sources, belong to the ancestor union $U$ of the chord heads, so $|U|\ge k$. Let $j\in\{1,\dots,n\}$ be the number of chords used by $P$. By \eqref{e:slack}, their slacks sum to at most $t$. Conditioned on the full tight structure (which fixes $U$ for every head tuple), the chord slacks are independent with densities at most $1$ on $[0,\infty)$ by \eqref{e:chord}, so the probability that a fixed set of $j$ distinct chords has slack sum at most $t$ is at most the simplex volume $t^j/j!$.
+
+Each eligible unordered set of $j$ distinct chords whose sources lie in the ancestor union of their heads corresponds to $j!$ ordered $j$-tuples of distinct cells $((s_1,h_1),\dots,(s_j,h_j))$ with $h_r\in[n]$ and $s_r\in U(h_1,\dots,h_j)$. Summing over all $n^j$ ordered head tuples in $[n]^j$ (allowing repeats only enlarges the bound), rejecting invalid or repeated cells before applying the density bound, and dividing by $j!$ gives
+\begin{equation}\label{e:count}
+ \Prob\big(\good,\,\Delta_n(k)\le t\big)
+ \le \sum_{j=1}^n \frac{(nt)^j}{(j!)^2}\,\E_{\mathrm{t}}\big[\ind_{\good}|U|^j\ind_{\{|U|\ge k\}}\big].
+\end{equation}
+
+Set $z=k^2/n$, $\eta=2^{-26}$, $c_0=2^{-64}$, $t=c_0(k/n)^3$, and suppose $\eta z\ge 1$. For $j>\eta z$, apply Lemma~\ref{l:path} with $p=j$ and use $j!\ge(j/e)^j$. Since $nt\sqrt{n}=c_0z^{3/2}$ and $z/j<\eta^{-1}=2^{26}$, each term is bounded by
+\[
+ K\Big(e^2\cdot 512\,c_0(z/j)^{3/2}\Big)^j\le K\big(2^3\cdot 2^9\cdot 2^{-64}\cdot 2^{39}\big)^j\le K\,4^{-j}.
+\]
+For $1\le j\le \eta z$, apply Lemma~\ref{l:path} with $p=\lceil \eta z\rceil\le 2\eta z$. Multiplying by $(|U|/k)^{p-j}\ge 1$ on $\{|U|\ge k\}$ yields
+\[
+ \E_{\mathrm{t}}\big[\ind_{\good}|U|^j\ind_{\{|U|\ge k\}}\big]
+ \le K k^j\big(512\sqrt{2\eta}\big)^p
+ \le K k^j 4^{-p}
+\]
+because $512\sqrt{2\eta}=2^{-3.5}<1/4$. Retaining only diagonal terms in $(\sum_{j\ge 0}x^j/j!)^2=e^{2x}$ at $x=\sqrt{ntk}=\sqrt{c_0}\,z$ bounds the sum over $1\le j\le \eta z$ by $K 4^{-p}\exp(2\sqrt{c_0}\,z)\le K e^{-\eta z/2}$, since $(\log 4)\eta-2\sqrt{c_0}=(\log 4-2^{-5})\eta>\eta/2$. Summing the geometric tail over $j>\eta z$ as well yields, with an absolute $K$ (for all $k$ with $\eta k^2/n\ge 1$),
+\begin{equation}\label{e:lower}
+ \Prob\big(\good,\,\Delta_n(k)\le c_0(k/n)^3\big)\le K e^{-\eta k^2/(2n)}.
+\end{equation}
+
+\section{An upper bound from disjoint path reservoirs}\label{s:res}
+
+Fix integers $H\ge 2048$ and $R=\lfloor \theta n/H^2\rfloor$, where
+\[
+ \theta=2^{-20},\qquad \xi=\theta/8192,\qquad \zeta=\xi/6400.
+\]
+Assume $R\ge 8/\xi$, which forces $\theta/2\le RH^2/n\le \theta$ and $n\ge 2^{78}$. Call ranks in $\{1,\dots,\lfloor n/4\rfloor\}$ \emph{low}, and ranks in $\{\lfloor n/4\rfloor+1,\dots,n_0\}$ \emph{middle}. A \emph{reservoir} is a vertex set $V_a\subseteq\{1,\dots,n\}\setminus\{J\}$ with specified low entries and middle exits satisfying two conditions. First, for every entry $e$ and exit $x$, the unique parent-arrow path in $T$ from $e$ to $x$ exists, stays in $V_a$, and contains between $H$ and $4H$ vertices. Second, the parent of every exit lies in $V_a$.
+
+\begin{lem}[Uniform path construction]\label{l:reservoir}
+Except on an event of probability at most $K(1+R)e^{-\kappa R}$ jointly with $\good$, there exist $M=\lfloor \xi R/4\rfloor$ pairwise vertex-disjoint reservoirs, each having at least $\xi n/(100R)$ low entries and at least $H/64$ middle exits. From the exits of any reservoir to the entries of any other reservoir, at least $\zeta Hn/R$ cells are chords with deterministic shift zero in \eqref{e:chord}. A valid family of $M$ reservoirs may be selected as a deterministic function of $(T,J)$ alone. Here $K,\kappa>0$ are absolute, independent of $H,n,R$, and may vary between displays.
+\end{lem}
+
+\begin{proof}
+First work in the independent experiment at fixed good $\phi$. There are $n_0-\lfloor n/4\rfloor\ge n/5$ middle ranks, so by \eqref{e:minor} every step of the unrestricted walk with kernel $P$ hits a middle rank with probability at least $1/20$. A uniform low start has point probability $1/\lfloor n/4\rfloor\le 5/n\le 20\beta_i/n$ (since $\beta_i\ge 1/4$ on low ranks). Because $W$ is symmetric, $(\beta^\top P)_l=\sum_i W_{il}=\beta_l$, so all time marginals of the unrestricted walk are bounded entrywise by $20\beta_i/n\le 20/n$.
+
+To bound self-returns, put $a_{n+1}=0$. The identity $W=\sum_{r=1}^n(a_r-a_{r+1})\ind_{[r]}\ind_{[r]}^\top$ with $a_r>a_{r+1}\ge 0$ shows that $W$ is symmetric positive semidefinite. Conjugating $P=\operatorname{diag}(\beta)^{-1}W$ by $\operatorname{diag}(\beta)^{1/2}$ shows that $P$ is similar to a symmetric positive semidefinite matrix, hence has eigenvalues in $[0,1]$ (being stochastic). For every lag $l\ge 1$,
+\[
+ \tr(P^l)\le \tr(P)=\sum_{i=1}^n \pi_i\le 4\sum_{i\le n_0}a_i+\sum_{i>n_0}\frac{1}{i}\le 5.
+\]
+Hence for any two times $t_1<t_2$ with lag $l=t_2-t_1\ge 1$, the return probability satisfies $\Prob(X_{t_2}=X_{t_1})=\sum_i\Prob(X_{t_1}=i)(P^l)_{ii}\le (20/n)\tr(P^l)\le 100/n$.
+
+\step{Spines}
+Run $10R$ long tests of $4H$ positions followed by $R$ short tests of at most $H$ steps, each starting from an independent uniform low rank (independent of the map). Mark every visited vertex (including on failed tests) and stop any test upon hitting an old mark or repeating a vertex within the test. Never inspect $J$. Total draws and total marked vertices are at most $10R(4H)+R(H+1)\le 50RH$, and every start satisfies the $5/n$ probability bound of Lemma~\ref{l:transfer}. Conditional on previous tests, a long test agrees with the unrestricted walk until its first collision, so its collision probability is at most
+\[
+ 4H\cdot\frac{20}{n}\cdot 50RH+\binom{4H}{2}\cdot\frac{100}{n}\le 4800\theta<\frac{1}{100}.
+\]
+Index the $4H$ positions from $0$ to $4H-1$ and require at least $H/64$ middle ranks in each of $[0,H)$ and $[2H,3H)$. The interval $[0,H)$ contains $H-1$ transition steps of mean at least $(H-1)/20>H/21$ (since $H\ge 2048$). By \eqref{e:chern}, failing either count costs at most $2e^{-H/200}<1/4$. Thus each long test succeeds with conditional probability at least $1/2$. Keep the first $R$ successes as pairwise vertex-disjoint \emph{spines}. Obtaining fewer than $R$ spines costs at most $e^{-\kappa R}$ by \eqref{e:chern}.
+
+\step{First hits}
+On the event of $R$ retained spines, give a spine \emph{credit} if a short test first collides (with the previously marked set or itself) by stepping into a middle vertex in the spine's first $H$ positions $[0,H)$. Count each spine at most once. Until $R/2$ spines are credited, at least $(R/2)(H/64)=RH/128$ qualifying target vertices lie on uncredited spines. For each step $t\in\{0,\dots,H-1\}$ of a short test, let $A_t$ be the event that positions $0,\dots,t$ are collision-free and step $t\to t+1$ lands in a qualifying target. Since all qualifying targets are already marked, the events $A_0,\dots,A_{H-1}$ are pairwise disjoint. By the same collision bound, positions $0,\dots,t$ stay collision-free with conditional probability at least $1/2$, after which the fresh arrow from position $t$ hits the qualifying targets with probability at least $RH/(512n)$ by \eqref{e:minor}. Summing over $0\le t\le H-1$, each short test adds a credit with conditional probability at least
+\[
+ \frac{RH^2}{1024n}\ge \frac{\theta}{2048}=4\xi
+\]
+until $R/2$ spines are credited (counting fictitious successes thereafter). By \eqref{e:chern}, obtaining fewer than $\xi R$ credits costs at most $e^{-\kappa R}$. Both failure events are measurable in the partial record. Applying Lemma~\ref{l:transfer} with $s=50RH$ (so $s^2/n\le 2500\theta R$) bounds their combined probability in the tree experiment jointly with $\good$ by $K(1+R)e^{-\kappa R}$.
+
+\step{Many different starts and root removal}
+Now work in the tree experiment with the auxiliary root arrow present, and condition on the entire map and the long tests only. The $R$ retained spines are fixed, and for each retained spine $\sigma$ define $E_\sigma$ to be the set of low ranks outside all retained spines whose unique forward trajectory under the full map hits the union of retained spines for the first time in $\sigma$'s first $H$ positions within $H$ steps. The sets $E_\sigma$ are fixed and pairwise disjoint. Because all retained spines are already marked before the short tests begin, every credit for spine $\sigma$ requires that short test's start to lie in $E_\sigma$, and distinct credited spines use distinct short-test starts.
+
+The $R$ short-test starts remain independent uniform low ranks under this conditioning. All sets $E_\sigma$ with $|E_\sigma|<\xi n/(100R)$ have combined size below $\xi n/100$, hence combined low-start probability at most $(\xi n/100)/(n/5)=\xi/20$. By \eqref{e:chern}, the probability that at least $\xi R/2$ of the $R$ short-test starts land in these small sets is at most $(e/10)^{\xi R/2}$. Combining with the credit bound shows that, outside probability $K(1+R)e^{-\kappa R}$ jointly with $\good$, at least $\xi R/2$ retained spines satisfy $|E_\sigma|\ge \xi n/(100R)$.
+
+For each such spine $\sigma$, form the group $V_\sigma$ consisting of all $4H$ spine positions together with all approach paths from $E_\sigma$, taking $E_\sigma$ as entries and the middle vertices of $\sigma$ in $[2H,3H)$ as exits. Each approach path is simple (a repeat would trap the trajectory in a cycle outside the spines), and approaches to distinct spines are disjoint (since forward trajectories are deterministic). Hence the sets $V_\sigma$ are pairwise vertex-disjoint. Discard the at most one group containing $J$. At least $\lceil\xi R/2\rceil-1\ge \lfloor\xi R/4\rfloor=M$ groups remain (as $\xi R\ge 8$). None contains $J$, so every arrow along every approach path and every spine edge (including the outgoing edge from each exit in $[2H,3H)$, which goes to the next position on the $4H$-vertex spine) is a true parent arrow in $T$. Every entry-to-exit path traverses spine positions $H,\dots,2H-1$ and uses at most $H$ approach vertices and $3H$ spine vertices, so its vertex count lies in $[H,4H]$.
+
+For any exit $v\in V_a$ and any entry $l\in V_b$ ($a\ne b$), $l\ne v$ and $l\ne \mathrm{parent}(v)\in V_a$, so $(\iota(v),l)$ is a chord. Since $v$ is middle and $l$ is low, $u_{\iota(v)}\ge \phi_v>\phi_l$, so the shift $(\phi_l-u_{\iota(v)})_+$ in \eqref{e:chord} is zero. Multiplying exit and entry counts yields at least $(H/64)(\xi n/(100R))=\zeta Hn/R$ zero-shift chords from $V_a$ to $V_b$. Finally, existence of a valid family of $M$ reservoirs is a property of $(T,J)$ alone. Selecting the first valid family in a fixed deterministic order uses neither heights nor chord remainders, and its nonexistence implies failure of the construction above.
+\end{proof}
+
+\subsection{One cycle and the small-distance upper tail}\label{s:cycle}
+
+Set
+\[
+ D=\frac{2^{14}}{\zeta\xi},\qquad
+ \alpha=\frac{\xi\theta}{64},\qquad
+ \delta_*=\frac{\alpha}{4096}.
+\]
+Condition on the full tight structure on the event that a valid family of $M$ reservoirs exists, and pick the canonical family $(V_1,\dots,V_M)$. Between distinct ordered pairs $(a,b)$, the exit-to-entry chord sets are pairwise disjoint (even between $(a,b)$ and $(b,a)$, since exits lie in $V_a$ and entries in $V_b$) and each contains at least $\zeta Hn/R$ independent $\Exp(1)$ zero-shift chords. Draw a directed arc $a\to b$ if at least one chord in this set has slack at most $D/(nH)$, and retain one such chord. The $M(M-1)$ arc events are independent, each missing with probability at most $\exp(-\zeta D/R)$.
+
+Assume $M\ge 20$ and set $b_{\mathrm{dfs}}=\lfloor M/10\rfloor$, so $b_{\mathrm{dfs}}\ge M/20$ and $M\ge \xi R/8$. The number of pairs of disjoint $b_{\mathrm{dfs}}$-subsets of $\{1,\dots,M\}$ is at most $4^M$, so the probability that some disjoint pair has no arc from the first to the second is at most
+\[
+ 4^M\exp(-\zeta D b_{\mathrm{dfs}}^2/R)\le \exp\!\Big(M\big(\log 4-\tfrac{\zeta D\xi}{3200}\big)\Big)=\exp\!\big(M(\log 4-5.12)\big)\le e^{-M}.
+\]
+On the complementary event, run directed depth-first search maintaining a stack (which forms a directed path from bottom to top, including after empty-stack restarts from an unseen vertex), pushing an unseen out-neighbor of the top when available and popping the top permanently otherwise. No popped vertex has an arc to any unseen vertex. Immediately after the $b_{\mathrm{dfs}}$-th pop, fewer than $b_{\mathrm{dfs}}$ vertices remain unseen, so the stack contains at least $M-2b_{\mathrm{dfs}}\ge 8b_{\mathrm{dfs}}$ vertices. An arc from the top $b_{\mathrm{dfs}}$ vertices of the stack to the bottom $b_{\mathrm{dfs}}$ vertices closes a simple directed cycle of length at least $M-4b_{\mathrm{dfs}}\ge M/2$.
+
+Splicing the retained chords along this cycle with the internal parent-arrow paths (each of at least $H$ vertices) yields one simple directed cycle of column ranks. Shifting each row on this cycle to its successor column produces an assignment $P$ whose distance and excess (charging only the at most $R$ chords by \eqref{e:slack}) satisfy
+\begin{equation}\label{e:switch}
+ \dist(P,\opt)\ge \frac{MH}{2}\ge \frac{\xi\theta n}{32H},\qquad
+ C(P)-C(\opt)\le \frac{RD}{nH}\le \frac{\theta D}{H^3}.
+\end{equation}
+For $1\le k\le \delta_*n$, set $H=\lfloor \alpha n/k\rfloor$. Then $H\ge 4096\ge 2048$ and $\alpha n/(2k)\le H\le \alpha n/k$, giving $R\ge \theta k^2/(2\alpha^2 n)$ whenever $\theta k^2/(\alpha^2 n)\ge 2$. Once $k^2/n$ exceeds an absolute constant, $R\ge 8/\xi$ and $M\ge 20$, so \eqref{e:switch} yields $\dist(P,\opt)\ge (\xi\theta/(32\alpha))k=2k\ge k$ and $C(P)-C(\opt)\le 8\theta D\alpha^{-3}(k/n)^3$. Absorbing $(1+R)$ into a smaller absolute exponent $\kappa>0$ gives
+\begin{equation}\label{e:upper}
+ \Prob\big(\good,\,\Delta_n(k)>8\theta D\alpha^{-3}(k/n)^3\big)\le K e^{-\kappa k^2/n}
+\end{equation}
+uniformly for all integers $k\le \delta_*n$ with $k^2/n$ above that absolute constant.
+
+\subsection{Sharpness at fixed multiples of \texorpdfstring{$\sqrt{n}$}{sqrt(n)}}\label{s:sharp}
+
+Fix $L,a>0$ and set $k_n=\lceil L\sqrt{n}\rceil$. Choose a fixed $b_0>0$ small enough that $\theta/(2b_0^2)\ge 8/\xi$, $K(1+R)e^{-\kappa R}\le 1/4$ for all $R\ge \theta/(2b_0^2)$ (using the absolute constants of Lemma~\ref{l:reservoir}), and $\xi\theta/(16b_0)>L$. Set $H=\lfloor b_0\sqrt{n}\rfloor$. For all sufficiently large $n$, we have $b_0\sqrt{n}/2\le H\le b_0\sqrt{n}$, hence
+\[
+ \frac{8}{\xi}\le \frac{\theta}{2b_0^2}\le R\le R_+:=\left\lceil\frac{4\theta}{b_0^2}\right\rceil,\qquad
+ 2\le M\le M_+:=\left\lceil\frac{\xi R_+}{4}\right\rceil,
+\]
+$MH\ge \xi\theta n/(16H)\ge (\xi\theta/(16b_0))\sqrt{n}\ge k_n$, and a valid family of $M$ reservoirs exists with probability at least $1-e^{-n/64}-1/4\ge 1/2$.
+
+Prescribe one cyclic order through all $M$ reservoirs before revealing any chord remainders. Requiring each of the $M$ disjoint links to have a zero-shift chord of slack at most $a(k_n/n)^3/(2M)$ succeeds independently per link with conditional probability at least
+\[
+ 1-\exp\!\left(-\frac{\zeta Hn}{R}\cdot\frac{a(k_n/n)^3}{2M}\right)
+ \ge p_*:=1-\exp\!\left(-\frac{\zeta a b_0 L^3}{4R_+M_+}\right)>0,
+\]
+where all powers of $n$ cancel. The resulting single-cycle switch moves at least $MH\ge k_n$ rows at excess at most $\tfrac{1}{2}a(k_n/n)^3<a(k_n/n)^3$. Thus $\Prob(\Delta_n(k_n)<a(k_n/n)^3)\ge \tfrac{1}{2}p_*^{M_+}>0$ for all sufficiently large $n$, proving the second assertion of Theorem~\ref{t:finite}.
+
+\section{Uniform completion, exceptions, and expected excess}\label{s:patch}
+
+For expansion and alternating augmentation see W\"astlund
+\cite[\S3.3, Lemmas~3.5--3.7]{Was12}. The two disjoint forests below
+build on Shkrob's bipartite construction \cite[Lemmas~3.1--3.2 and (21)]{Shk26}.
+We require simultaneous control after deletion of any one forbidden
+matching, also in the nonbipartite graph.
+
+We now work simultaneously on the complete bipartite graph $K_{N,N}$ ($N\ge 2$) and the undirected complete graph $K_N$ for even $N\ge 4$. Write $m=|V|/2$ for the size of a perfect matching ($m=N$ on $K_{N,N}$ and $m=N/2$ on $K_N$), so $m\ge 2$ and $N\le 2m$. Give each edge an independent exponential length $w_e=NC_e$ ($C_e\sim\Exp(1)$) of mean $N$. Define the per-edge normalized cost and concave modulus
+\[
+ \cost(P)=\frac{1}{m}\sum_{e\in P}w_e,\qquad
+ \psi(x)=\int_0^x\log^2(e/u)\dd u=x\big(\log^2(e/x)+2\log(e/x)+2\big)\quad(0<x\le 1),
+\]
+with $\psi(0)=0$. Direct differentiation confirms $\psi'(x)=\log^2(e/x)>0$ and $\psi''(x)=-2\log(e/x)/x<0$, so $\psi$ is increasing, concave, and continuous with $\psi(1)=5$. On $K_{N,N}$, $\cost(P)=C(P)$. Below, disjoint matchings are edge-disjoint and disjoint forests are vertex-disjoint.
+
+\begin{lem}[Uniform completion]\label{l:patch}
+Set $D_0=2^{20}$. For all sufficiently large $N$, there is an event $\HH$ with $\mathfrak{q}_N:=\Prob(\HH^c)=O(N^{-10})$ on which, simultaneously for every forbidden matching $B$ (possibly empty) and every matching $P$ disjoint from $B$ with $m-r$ edges ($0\le r\le m$), there exists a perfect matching $\widehat{P}$ disjoint from $B$ such that
+\[
+ \cost(\widehat{P})\le \cost(P)+40D_0\psi(r/m),\qquad
+ \frac{|P\mathbin{\triangle}\widehat{P}|}{m}\le 40\psi(r/m).
+\]
+\end{lem}
+
+\begin{proof}
+Set $h=\lfloor N/100\rfloor$ and $L_x=\log(eN/x)$. Let $\HH$ be the event that both properties below hold in the original graph $G$.
+\begin{enumerate}
+ \item For every $1\le x\le h$, every $x$-set $X$ (on one side in $K_{N,N}$), and every set $Y$ of $20x$ eligible external vertices, more than $x$ edges of length at most $D_0L_x$ join $X$ to eligible vertices outside $X\cup Y$.
+ \item For every pair of disjoint $h$-sets (on opposite sides in $K_{N,N}$), more than $h$ edges of length at most $D_0$ join them.
+\end{enumerate}
+For property~(1), there are at least $x(N-21h)$ eligible pairs, and $x(N-21h)\ge xN/2$. Since $D_0L_x/N\le D_0\log(eN)/N\le 1$ uniformly for large $N$ and $1-e^{-v}\ge v/2$ on $[0,1]$, the binomial mean is at least $D_0xL_x/4$, which is at least $2x$. There are at most $2(eN/x)^{21x}=2e^{21xL_x}$ choices of $(X,Y)$. For property~(2), the mean is at least $D_0h^2/(2N)\ge D_0h/400\ge 2h$ (for $N\ge 200$) and there are at most $2(eN/h)^{2h}\le 2e^{2h\log(200e)}$ choices. By \eqref{e:chern} and the monotonicity of $xL_x$ on $[1,h]$,
+\begin{equation}\label{e:cuts}
+ \mathfrak{q}_N=\Prob(\HH^c)\le 2\sum_{x=1}^h e^{-(D_0/32-21)xL_x}+2e^{-(D_0/3200-2\log(200e))h}=O(N^{-10}).
+\end{equation}
+Deleting any matching $B$ removes at most $x$ edges incident to an $x$-set and at most $h$ edges incident to an $h$-set. Hence on $\HH$, in $G\setminus B$, every $x$-set (on one side in $K_{N,N}$, $1\le x\le h$) has at least $20x$ external neighbors at length $\le D_0L_x$, and any two disjoint $h$-sets (on opposite sides in $K_{N,N}$) are joined by an edge of length $\le D_0$.
+
+\step{Two disjoint alternating forests}
+For $r>0$ there are $2r$ free vertices ($r$ per side in $K_{N,N}$). If $r\ge h$, pick two disjoint $h$-sets of free vertices (on opposite sides in $K_{N,N}$) and connect them by one edge outside $B$ of length $\le D_0\le D_0L_r$. If $1\le r<h$, partition the $2r$ free vertices into two disjoint root sets of size $r$ (one per side in $K_{N,N}$) and grow two vertex-disjoint alternating forests whose roots have even depth~$0$.
+
+At the start of a round, each forest has $x$ even vertices (initially $x=r$), and every nonroot vertex belongs to a $P$-edge whose two endpoints lie in the same forest. Thus a forest with $z$ even vertices occupies $r+2(z-r)=2z-r$ vertices. While $x<h$, extend each forest in turn to $y=\min(2x,h)$ even vertices. Throughout both extensions, the two forests together occupy at most $4y\le 8x$ vertices. In $K_{N,N}$, all even vertices of a forest remain on its root side. The $x$ old even vertices of the forest being extended have at least $20x$ external neighbors in $G\setminus B$ at length $\le D_0L_x\le D_0L_r$. At least $12x$ of these lie outside both forests. Since all free vertices are roots and occupied $P$-edges stay inside their forests, all $12x$ are $P$-matched to mates also outside both forests. Even if two such neighbors are mates of each other in $K_N$, they belong to at least $6x$ distinct unused $P$-pairs. Attach $y-x\le x$ distinct unused $P$-pairs (each via one non-$P$ edge of length $\le D_0L_r$ followed by its $P$-edge), increasing depth by at most $2$.
+
+In the case $1\le r<h$, after $\max(0,\lceil\log_2(h/r)\rceil)$ rounds, both forests have $h$ even vertices. Join their even sets by one edge outside $B$ of length $\le D_0$. It lies outside $P$ because occupied $P$-pairs stay inside one forest. Following the two root paths (each ending with a $P$-edge if nonempty) produces a simple alternating path between two free vertices using at most $2\max(0,\lceil\log_2(h/r)\rceil)+1\le 5L_r$ new edges (each of length $\le D_0L_r$). The same length and edge-count bounds hold for the direct edge when $r\ge h$. In either case, flipping the path increases $\cost$ by at most $5D_0L_r^2/m$ and changes at most $10L_r$ edges. Repeating for deficiencies $s=r,r-1,\dots,1$ and using $N\le 2m\implies L_s\le \log 2+\log(em/s)\le 2\log(em/s)$ and integral comparison of the decreasing function $u\mapsto \log^2(e/u)$ gives
+\[
+ \frac{1}{m}\sum_{s=1}^r L_s^2\le \frac{4}{m}\sum_{s=1}^r\log^2(em/s)\le 4\psi(r/m),
+\]
+proving both bounds (with $20D_0\le 40D_0$ and $L_s\le L_s^2$).
+\end{proof}
+
+\subsection{Exceptional costs, completion of Theorem~\ref{t:finite}, and expected excess}\label{s:exc}
+
+Set $B_0=200D_0$. On $\HH$, applying Lemma~\ref{l:patch} to $P=\emptyset$ ($r=m$) yields a perfect matching disjoint from any forbidden matching $B$ with cost at most $40D_0\psi(1)=B_0$. On every input (for $m\ge 2$), ordering the optimal pairs $(u_j,v_j)$ (respecting sides in $K_{N,N}$) and taking $(u_j,v_{j+1})$ cyclically gives a perfect matching disjoint from $\opt$. For every partial or perfect matching $P$, however chosen,
+\begin{equation}\label{e:full}
+ 0\le \cost(P)\le W_N:=\frac{1}{m}\sum_{e\in E(G)}w_e,\qquad
+ \norm{W_N}_2\le \frac{|E(G)|}{m}\sqrt{2}N\le \sqrt{2}N^2,
+\end{equation}
+because $\norm{w_e}_2=\sqrt{2}N$ and $|E(G)|/m\le N$ in both models. By Cauchy--Schwarz,
+\begin{equation}\label{e:bill}
+ h_N:=\E\big[W_N\ind_{\HH^c}\big]\le \sqrt{2}N^2\sqrt{\mathfrak{q}_N}=O(N^{-3}).
+\end{equation}
+Let $\opt_{\mathrm{disj}}$ denote a least-cost perfect matching disjoint from $\opt$. In particular, $\E\cost(\opt_{\mathrm{disj}})\le B_0+h_N$, and any bounded extra charge $\le \la$ on $\HH^c$ contributes at most $\la\mathfrak{q}_N$.
+
+\begin{proof}[Proof of Theorem~\ref{t:finite}]
+Work in $K_{n,n}$ ($N=n$). On $\HH$, the disjoint competitor gives $\Delta_n(k)\le B_0\le B_0\delta_*^{-3}(k/n)^3$ for all $k\ge \delta_*n$. Let $k_0=\lceil w_n\sqrt{n}\rceil$ (if $k_0>n$ the range is empty). Test the dyadic grid $k_l=2^l k_0$ through $n$ for \eqref{e:lower}, and through $\lfloor\delta_*n\rfloor$ (appending $\lfloor\delta_*n\rfloor$ if $k_0\le \lfloor\delta_*n\rfloor$) for \eqref{e:upper}. Since $w_n\to\infty$, for all large $n$ each grid lies in the range of its respective estimate. The appended endpoint costs at most one extra copy of the last upper-grid failure bound. Thus the union-bound failure probability on $\good\cap\HH$ is at most $K\sum_{l\ge 0}e^{-\kappa 4^l w_n^2}\to 0$. Rounding any integer $k\in[k_0,n]$ down on the lower grid and, when $k\le\delta_*n$, up on the upper grid loses at most a factor of $2^3=8$ by monotonicity of $\Delta_n$, giving
+\begin{equation}\label{e:constants}
+ c=\frac{c_0}{8}=2^{-67},\qquad C_+=\max\big\{64\theta D\alpha^{-3},\,B_0\delta_*^{-3}\big\}.
+\end{equation}
+Since $\Prob(\good^c)+\Prob(\HH^c)\le e^{-n/64}+O(n^{-10})\to 0$, the simultaneous bound holds with probability tending to $1$. Sharpness at fixed multiples of $\sqrt{n}$ was proved in Section~\ref{s:sharp}.
+\end{proof}
+
+\begin{prop}[Expected excess at a prescribed distance]\label{p:distance}
+For every deterministic sequence $w_n\to\infty$, uniformly over integers $\lceil w_n\sqrt{n}\rceil\le k\le n$,
+\[
+ (c-o(1))(k/n)^3\le \E\Delta_n(k)\le (C_++o(1))(k/n)^3.
+\]
+\end{prop}
+
+\begin{proof}
+Nonnegativity of $\Delta_n(k)$ and Theorem~\ref{t:finite} give the uniform lower bound. For the upper bound, first work on $\good\cap\HH$. Set $k_j=2^j k$ and let $s_{\max}\ge 0$ be the smallest integer with $k_{s_{\max}}\ge \delta_*n$. If $s_{\max}=0$ then $k\ge \delta_*n$ and $\Delta_n(k)\le B_0\delta_*^{-3}(k/n)^3\le C_+(k/n)^3$ on $\HH$. If $s_{\max}>0$ then $k_{s_{\max}}<2\delta_*n<n$. Let $A_j=\{\Delta_n(k_j)\le C_+(k_j/n)^3\}$. On $\HH$, $A_{s_{\max}}$ always holds by the disjoint competitor. If the smallest $j$ for which $A_j$ holds satisfies $j\ge 1$, then $A_{j-1}^c$ holds and $\Delta_n(k)\le \Delta_n(k_j)\le C_+8^j(k/n)^3$. For large $n$, every $k_{j-1}<\delta_*n$ falls in the range of \eqref{e:upper} (where $8\theta D\alpha^{-3}<C_+$), so with $z=k^2/n\ge w_n^2$,
+\[
+ \frac{\E[\Delta_n(k)\ind_{\good\cap\HH}]}{(k/n)^3}
+ \le C_+\left(1+K\sum_{j=1}^\infty 8^j e^{-\kappa 4^{j-1}z}\right)=C_++o(1)
+\]
+uniformly in $k$ (the series is dominated by its convergent value at $z=1$ and vanishes as $z\to\infty$). On $\HH\cap\good^c$, $\Delta_n(k)\le B_0$. On $\HH^c$, $\Delta_n(k)\le W_n$ via the cyclic-shift competitor. Thus
+\[
+ \E[\Delta_n(k)\ind_{\HH\cap\good^c}]+\E[\Delta_n(k)\ind_{\HH^c}]
+ \le B_0 e^{-n/64}+h_n=O(n^{-3})=o((k/n)^3)
+\]
+uniformly, because $(k/n)^3\ge w_n^3 n^{-3/2}$.
+\end{proof}
+
+\begin{unnumrem}[Second-best assignment gap and conflict with Frieze--Sorkin]
+The chord count \eqref{e:count} and Lemma~\ref{l:path} also control the gap $G_n:=\Delta_n(1)$ between the optimal and second-best assignments. Setting $t=bn^{-3/2}$ in \eqref{e:count}, dropping $\ind_{\{|U|\ge 1\}}$, and applying Lemma~\ref{l:path} with $p=j$ yields $\Prob_{\Exp}(G_n\le bn^{-3/2})\le e^{-n/64}+K\sum_{j\ge 1}(512e^2 b/j^{3/2})^j<1/2$ for small fixed $b>0$ and large $n$. For the upper bound, squaring the dyadic fallback bound of Proposition~\ref{p:distance} at $k=\lceil L\sqrt{n}\rceil$ (with fixed $L$ large enough for \eqref{e:upper}) gives
+\[
+ \E_{\Exp}\big[G_n^2\ind_{\good\cap\HH}\big]
+ \le C_+^2(k/n)^6\left(1+K\sum_{j=1}^\infty 64^j e^{-\kappa 4^{j-1}L^2}\right)=O(n^{-3}),
+\]
+while $G_n\le B_0$ on $\HH\cap\good^c$ contributes $O(e^{-n/64})$, so $\E_{\Exp}[G_n^2\ind_{\HH}]=O(n^{-3})$. Together with $\E_{\Exp}[G_n\ind_{\HH^c}]\le h_n=O(n^{-3})$ from \eqref{e:bill}, this yields $\E_{\Exp}[G_n]=\Theta(n^{-3/2})$.
+
+To transfer to i.i.d.\ $\mathrm{Unif}[0,1]$ entries, set $s:=41D_0\psi(1/n)=O((\log^2 n)/n)$ and let $\widetilde{C}_{ij}:=C_{ij}\wedge s$. For large $n$, every threshold defining $\HH$ in Lemma~\ref{l:patch} is at most $D_0\log(en)/n<s<1$ in unscaled units, so $\HH$ depends only on $\widetilde{C}$ (that is, $C\in\HH\iff \widetilde{C}\in\HH$); since $\Prob_{\mathrm{Unif}}(C_{ij}\le v)=v\ge 1-e^{-v}=\Prob_{\Exp}(C_{ij}\le v)$ on $[0,1]$, $\HH$ also holds under $\mathrm{Unif}[0,1]$ with $\Prob_{\mathrm{Unif}}(\HH^c)\le\mathfrak{q}_n=O(n^{-10})$. On $\HH$, let $P$ be either of the two cheapest assignments of $C$, delete any edge $e\in P$, and set $S:=P\setminus\{e\}$ and $B:=\opt\setminus S$. Then $S\cap B=\emptyset$ and $B\neq\emptyset$ ($B=\{e\}$ if $P=\opt$, and $|B|\ge|\opt\setminus P|\ge 2$ otherwise). Applying Lemma~\ref{l:patch} to $(S,B)$ gives a perfect matching $\widehat{P}$ disjoint from $B$ (hence $\widehat{P}\neq\opt$) with $C(P)\le C(\widehat{P})\le C(P)-C_e+40D_0\psi(1/n)$, forcing $C_e\le 40D_0\psi(1/n)<s$. Because $\widetilde{C}\in\HH$ on the same event, the identical argument applied to $\widetilde{C}$ forces every edge of its two cheapest assignments to lie strictly below $s$. Since $C$ and $\widetilde{C}$ agree on every assignment whose edges all lie below $s$, their two smallest assignment costs coincide on $\HH$, and therefore $G_n\ind_{\HH}$ is determined by $\widetilde{C}$. The single-entry $\chi^2$-divergence of $\mathrm{Unif}[0,1]$ relative to $\Exp(1)$ censored at $s$ is $\int_0^s e^x\dd x+(1-s)^2e^s-1=(2-2s+s^2)e^s-2=O(s^3)$, so for $n^2$ independent entries $1+\chi^2=(1+O(s^3))^{n^2}=1+o(1)$. Hence the total variation distance between the laws of $\widetilde{C}$ vanishes (preserving $\Prob_{\mathrm{Unif}}(G_n>bn^{-3/2},\HH)>1/3$), Cauchy--Schwarz gives $\E_{\mathrm{Unif}}[G_n\ind_{\HH}]\le (\E_{\Exp}[G_n^2\ind_{\HH}])^{1/2}(1+\chi^2)^{1/2}=O(n^{-3/2})$, and $\E_{\mathrm{Unif}}[G_n\ind_{\HH^c}]\le n\Prob_{\mathrm{Unif}}(\HH^c)=O(n^{-9})$, yielding $\E_{\mathrm{Unif}}[G_n]=\Theta(n^{-3/2})$.
+
+This conflicts with the $O(\log n/n^2)$ upper bound of Frieze and Sorkin~\cite[Theorem~3]{FS07}, whose proof (\S5, footnote~8) identifies $G_n$ with the least nonbasic reduced cost. That identity fails on the $3\times 3$ matrix (in units of $10^{-3}$)
+\[
+ C=\begin{pmatrix}100&350&350\\200&150&141\\300&560&240\end{pmatrix},\qquad
+ u=(100,200,300),\qquad \phi=(0,50,60),\qquad
+ \sigma=\begin{pmatrix}0&300&310\\0&0&1\\0&310&0\end{pmatrix},
+\]
+whose five tight edges form a spanning-tree basis with diagonal optimum (cost $490$) and lexicographic permutation excesses $(0,311,300,301,620,310)$: the cheapest nonbasic chord $(2,3)$ has slack $1$, whereas $G_3=300$ because no tight return path goes from column $3$ to column $2$ (checked exactly in \texttt{checks/second\_best\_check.py}).
+\end{unnumrem}
+
+\section{Local approximation of a penalized optimum}\label{s:local}
+
+Return to both models ($K_{N,N}$ with $m=N$ and even $K_N$ with $m=N/2$) under the normalization of Section~\ref{s:patch}. Let $\chi_e=\ind_{\{e\in\opt\}}$ be the true optimum edge indicators. For any possibly data-dependent edge marks $0\le f_e\le 1$ and $\la\ge 0$, define
+\[
+ O_f(P)=\frac{1}{m}\sum_{e\in P}f_e,\qquad
+ V_N^f(\la)=\min_{P\text{ perfect}}\big\{\cost(P)+\la O_f(P)\big\},\qquad
+ B_N^f(\la)=\E V_N^f(\la).
+\]
+Write $B_N(0)=\E\cost(\opt)$. Our goal is to prove convergence of $B_N^\chi(\la)$ to a common limit in both models. We first prove convergence for marks $f$ produced by an inner finite-graph Gibbs law.
+
+\subsection{Truncation to bounded costs and bounded degrees}\label{s:trunc}
+
+Fix $T>0$. Allowing partial matchings with a missing-edge penalty $T$ defines
+\begin{equation}\label{e:saving}
+ \widetilde{V}_{N,T}^f(\la):=\min_{P\text{ partial}}\big\{\cost(P)+\la O_f(P)+T(1-|P|/m)\big\}
+ =T-\frac{1}{m}\max_{\substack{P\subseteq E(G_T)\\ P\text{ matching}}}\sum_{e\in P}(T-w_e-\la f_e)_+,
+\end{equation}
+where $G_T$ retains only edges with $w_e\le T$ (dropping edges with nonpositive saving never lowers the sum, and positive saving implies $w_e<T$). Clearly $\widetilde{V}_{N,T}^f(\la)\le V_N^f(\la)$. On $\HH$, the disjoint competitor of cost $\le B_0$ gives $\widetilde{V}_{N,T}^f(\la)\le B_0+\la$, so a minimizing partial matching $P^*$ has deficiency fraction $s=1-|P^*|/m\le \min\{1,(B_0+\la)/T\}$. Completing $P^*$ via Lemma~\ref{l:patch} ($B=\emptyset$) changes $O_f$ by at most $|P^*\mathbin{\triangle}\widehat{P}|/m\le 40\psi(s)$ (as $0\le f_e\le 1$) and increases $\cost$ by at most $40D_0\psi(s)$. Off $\HH$, $0\le \widetilde{V}_{N,T}^f(\la)$ and $V_N^f(\la)\le W_N+\la$. Taking expectations for $0\le \la\le L$ gives, uniformly over all marks $f$,
+\begin{equation}\label{e:trunc}
+\begin{aligned}
+ 0\le B_N^f(\la)-\E\widetilde{V}_{N,T}^f(\la)&\le A(T,L)+h_N+L\mathfrak{q}_N,\\
+ A(T,L)&=40(D_0+L)\psi\!\big(\min\{1,(B_0+L)/T\}\big),
+\end{aligned}
+\end{equation}
+with $A(T,L)\to 0$ as $T\to\infty$ at fixed $L$.
+
+For an integer $d\ge 1$, form $G_{T,d}$ by deleting from $G_T$ every edge incident to a vertex whose original degree in $G_T$ exceeds $d$ (keeping all marks $f_e$ unchanged). Each deleted vertex can lose at most one matched edge of reward $\le T$, so the normalized maximum reward drops by at most $T/m$ times the count of high-degree vertices. Every vertex has expected degree in $G_T$ at most $N(1-e^{-T/N})\le T$, so Markov's inequality summed over all $2m$ vertices bounds the expected trimming error by $2T^2/d$.
+
+\subsection{Finite Gibbs matchings and local contraction}\label{s:gibbs}
+
+For the matching recursion and decay of logarithmic errors see
+Bayati et al.~\cite[\S3, Theorem~3.2]{BGKNT}. For local limits and
+degree truncation see Bordenave, Lelarge and Salez
+\cite[\S\S3--4 and (24)]{BLS}. We include the weighted finite-graph
+bounds used for both optimizations.
+
+On any finite graph $G$ with $2m$ vertices, maximum degree at most $d$, and edge rewards $0\le r_e\le T$, define the Gibbs law on all matchings (including the empty matching) by $\Prob(P)=Z_G^{-1}\prod_{e\in P}z_e$, where $z_e=e^{\tau r_e}$ ($\tau>0$). Its normalizing constant satisfies $\log Z_G=\tau\E[R(P)]+H\ge \tau\max_P R(P)$, where $R(P)=\sum_{e\in P}r_e$ and $H$ is the Shannon entropy. Since each vertex has at most $d+1$ partner states (unmatched or one of its $\le d$ neighbors), there are at most $(d+1)^{2m}$ matchings, so $H\le 2m\log(d+1)$ by Jensen's inequality. Thus the expected normalized reward $m^{-1}\E[R(P)]$ lies within $2\log(d+1)/\tau$ of the normalized maximum.
+
+Let $x_G(v)=Z_{G-v}/Z_G$ be the probability that $v$ is unmatched and $p_G(uv)$ the probability that edge $uv$ is selected. Partitioning matchings by the partner of $v$ gives $Z_G=Z_{G-v}+\sum_{u\sim v}z_{uv}Z_{G-\{v,u\}}$, yielding the exact identities (valid on any finite graph, including with cycles)
+\begin{equation}\label{e:rec}
+ x_G(v)=\frac{1}{1+\sum_{u\sim v}z_{uv}x_{G-v}(u)},\qquad
+ p_G(uv)=z_{uv}\,x_G(v)\,x_{G-v}(u).
+\end{equation}
+Put $\Lambda_{\mathrm{log}}=\log(1+de^{\tau T})$ and $\rho=de^{\tau T}/(1+de^{\tau T})<1$. On $(-\infty,0]^{\deg(v)}$, the log-update $\varphi(y)=-\log(1+\sum_{u\sim v}z_{uv}e^{y_u})$ maps into $[-\Lambda_{\mathrm{log}},0]$ and has $\sum_{u\sim v}|\partial\varphi/\partial y_u|\le \rho$. Expanding \eqref{e:rec} to depth $l\ge 0$ (tracking the deleted ancestor set separately along each branch) with boundary log-value $0$ incurs log-error at most $\Lambda_{\mathrm{log}}$ at depth $0$, and hence at most $\Lambda_{\mathrm{log}}\rho^l$ at depth $l$ by induction and the mean-value inequality. Write $\widetilde{\xi}_G^{(l)}(v)$ for this estimate of $\log x_G(v)$ at depth $l$. At each vertex deletion use the induced graph with its surviving activities fixed, without retrimming. For each edge $uv$, compute $\log z_{uv}+\widetilde{\xi}_G^{(l)}(v)+\widetilde{\xi}_{G-v}^{(l)}(u)$ in both endpoint orders $(v,u)$ and $(u,v)$, apply the $1$-Lipschitz map $x\mapsto \exp(\min\{x,0\})$ (which recovers the exact probability $p_G(uv)$ from its nonpositive logarithm $\log p_G(uv)$), and average the two values. The resulting relabelling-invariant approximation $\widetilde{p}_G(uv)\in[0,1]$ depends only on the radius-$(l+1)$ neighborhood of $\{u,v\}$ in $G$ and satisfies
+\begin{equation}\label{e:depth}
+ |\widetilde{p}_G(uv)-p_G(uv)|\le \eta(T,d,\tau,l):=\min\{1,\,2\Lambda_{\mathrm{log}}\rho^l\}.
+\end{equation}
+
+\subsection{Common total-variation limit of unmarked neighborhoods}\label{s:ball}
+
+Fix $T'>0$ and an integer radius $r\ge 1$. Root $G_{T'}$ at a uniform vertex, retain edge lengths, and forget vertex names and bipartition labels. We verify that in both $K_{N,N}$ and $K_N$, the law of this rooted radius-$r$ ball converges in total variation to the depth-$r$ Galton--Watson tree with independent $\mathrm{Poisson}(T')$ offspring counts and independent $\mathrm{Unif}[0,T']$ edge lengths.
+
+Explore breadth first to radius $r$ with a cap of $b$ discovered vertices, returning an overflow symbol if exceeded. Before overflow, each expansion sees $N-O(b)$ eligible undiscovered vertices via uninspected edges, so its fresh offspring count is $\mathrm{Bin}(N-O(b),1-e^{-T'/N})$, which converges uniformly in total variation to $\mathrm{Poisson}(T')$ at fixed $b$. All untested eligible pairs among discovered vertices (including boundary pairs at depth $r$) number at most $b^2$, creating an extra edge with probability at most $b^2T'/N\to 0$. Listing fresh edges in an order independent of their values, their conditional densities $e^{-x/N}/[N(1-e^{-T'/N})]$ on $[0,T']$ converge uniformly to $1/T'$. Coupling the at most $b$ counts and lengths successively bounds the capped total-variation discrepancy by $o_N(1)$ at fixed $b$. Finally, counting simple paths shows that the expected uncapped ball size is at most $\sum_{j=0}^r(T')^j$ in both finite graphs and the limiting tree, so Markov's inequality makes both overflow probabilities tend to zero uniformly as $b\to\infty$. Notice that for any $T\le T'$, testing degrees in $G_T$ before trimming uses the same radius-$r$ data with one extra layer.
+
+\subsection{Common local limit for fixed inner marks}\label{s:local-lem}
+
+\begin{lem}[Local approximation of penalized values]\label{l:local}
+Fix a triple $(T_0,d_0,\tau_0)$, and let $f_e$ be the exact Gibbs edge probabilities \eqref{e:rec} on $G_{T_0,d_0}$ with rewards $T_0-w_e$ and parameter $\tau_0$, extended by $0$ off $G_{T_0,d_0}$. For every fixed $\la\ge 0$, the sequences $B_N^f(\la)$ converge as $N\to\infty$ (along even $N$ for $K_N$) to the same finite limit in $K_{N,N}$ and $K_N$. In particular (at $\la=0$), $B_N(0)$ converges to the same limit in both models.
+\end{lem}
+
+\begin{proof}
+Fix $L\ge \la$ and a tolerance $\epsilon>0$. Approximate $B_N^f(\la)$ by $\E\widetilde{V}_{N,T}^f(\la)$ via \eqref{e:trunc}, then trim $G_T$ to $G_{T,d}$ (error $\le 2T^2/d$). Next, replace the exact inner probabilities $f_e$ by their depth-$l_0$ approximations $g_e$ on $G_{T_0,d_0}$ (extended by $0$ off $G_{T_0,d_0}$). By \eqref{e:depth}, $|f_e-g_e|\le \eta_0:=\eta(T_0,d_0,\tau_0,l_0)$ everywhere, so replacing $f$ by $g$ changes $(T-w_e-\la f_e)_+$ by at most $L\eta_0$ per edge and hence changes the normalized maximum over matchings in $G_{T,d}$ by at most $L\eta_0$ (comparing the two maxima \emph{before} introducing the outer Gibbs law avoids any Gibbs-sensitivity bound).
+
+Now set outer rewards $r_e=(T-w_e-\la g_e)_+\in[0,T]$ on $G=G_{T,d}$ and introduce the outer Gibbs law at inverse temperature $\tau$ (error $\le 2\log(d+1)/\tau$). Its expected normalized reward equals $\E[\sum_{u\sim_G v}r_{uv}p_G(uv)]$ for a uniform random vertex $v$ (each edge is counted twice and $|V|=2m$). Replacing $p_G(uv)$ by its depth-$l$ approximation $\widetilde{p}_G(uv)$ incurs error at most $dT\eta$ where $\eta=\eta(T,d,\tau,l)$. Let $\Phi(v)=\sum_{u\sim_G v}r_{uv}\widetilde{p}_G(uv)\in[0,dT]$. Counting hops, $\widetilde{p}_G(uv)$ inspects $G_{T,d}$-edges within distance $l+1$ of $v$ (verifying $G_T$-degrees out to $l+2$), and each inner reward $g_{xy}$ inspects $G_{T_0,d_0}$-edges within distance $l_0+1$ of $\{x,y\}$ (verifying $G_{T_0}$-degrees one step further). Hence $\Phi(v)$ is a bounded measurable function of the unmarked length-labelled ball of radius $l+l_0+5$ in $G_{\max(T,T_0)}$. Collecting all errors gives
+\begin{equation}\label{e:master}
+ \big|B_N^f(\la)-(T-\E\Phi(v))\big|
+ \le A(T,L)+h_N+L\mathfrak{q}_N+\frac{2T^2}{d}+L\eta_0+\frac{2\log(d+1)}{\tau}+dT\eta.
+\end{equation}
+Choose $T$, then $d$, then $l_0$, then $\tau$, then $l$ (in that exact order) so that each of the five parameter-dependent terms on the right of \eqref{e:master} is below $\epsilon$. Fixing all five parameters and sending $N\to\infty$, $h_N+L\mathfrak{q}_N\to 0$ and $T-\E\Phi(v)$ converges to the same limit in both models by total-variation convergence of the ball (Section~\ref{s:ball}). Because $0\le B_N^f(\la)\le B_0+h_N+L$, the diameter of all subsequential limits across both models is at most $10\epsilon$. Sending $\epsilon\downarrow 0$ proves the lemma.
+\end{proof}
+
+\section{Recovering the optimum marks and uniform multiplier control}\label{s:marks}
+
+For the exact inner Gibbs probabilities $f$ of Lemma~\ref{l:local}, $0\le f_e\le 1$ and $\sum_e f_e=\E[|M|\mid w]\le m$. Set $x_{\opt}(f)=1-O_f(\opt)$. For every perfect matching $P$, both signs of $O_f(P)-O_\chi(P)$ are bounded by $x_{\opt}(f)$, as follows.
+\begin{align*}
+ O_f(P)-O_\chi(P)&\le \frac{1}{m}\sum_{e\notin\opt}f_e=\frac{1}{m}\Big(\sum_e f_e-\sum_{e\in\opt}f_e\Big)\le 1-O_f(\opt)=x_{\opt}(f),\\
+ O_\chi(P)-O_f(P)&\le \frac{1}{m}\sum_{e\in\opt}(1-f_e)=x_{\opt}(f).
+\end{align*}
+Comparing sample minima and taking expectations gives
+\begin{equation}\label{e:lip}
+ |O_f(P)-O_\chi(P)|\le x_{\opt}(f),\qquad
+ |B_N^f(\la)-B_N^\chi(\la)|\le \la\E x_{\opt}(f).
+\end{equation}
+The first bound uses $\sum_e f_e\le m$. Section~\ref{s:checks} exhibits a $K_6$ example where depth-$2$ truncated estimates violate this mass bound.
+
+\subsection{Bipartite stability and transfer of mark recovery}\label{s:marks-sub}
+
+In $K_{N,N}$, let $\mathcal{A}_N$ be the simultaneous lower-bound event of Theorem~\ref{t:finite} starting at $\lceil\sqrt{N\log N}\rceil$, and set $u_N=\lceil\sqrt{N\log N}\rceil/N$ and $\nu_N=c(u_N^3+\Prob(\mathcal{A}_N^c))\to 0$. Put $X(P)=1-O_\chi(P)=|P\setminus\opt|/m$. On every input in $K_{N,N}$ and every perfect matching $P$,
+\[
+ \cost(P)-\cost(\opt)\ge cX(P)^3-cu_N^3-c\ind_{\mathcal{A}_N^c}
+\]
+(trivially when $X(P)<u_N$ or on $\mathcal{A}_N^c$, since $\cost(P)\ge \cost(\opt)$ and $X(P)\le 1$). Taking expectations and applying Jensen's inequality to $x\mapsto x^3$ yields, for every (possibly randomized) perfect-matching rule $P$ on $K_{N,N}$,
+\begin{equation}\label{e:jens}
+ \E\big[\cost(P)-\cost(\opt)\big]\ge c(\E X(P))^3-\nu_N.
+\end{equation}
+
+\begin{lem}[Approximation of the true optimum marks]\label{l:marks}
+For integers $i\ge 1$, take $(T_i,d_i,\tau_i)=(i,i^4,i^2)$ in Lemma~\ref{l:local} and let $f^{(i)}$ be the resulting exact inner Gibbs probabilities. For $g\in\{\bi,\co\}$, set $x_{i,N}^g=\E_g[x_{\opt}(f^{(i)})]$ and $r_i^g=\limsup_N x_{i,N}^g$ (over even $N$ for $g=\co$). Then
+\[
+ 0\le r_i^{\co}\le r_i^{\bi}\qquad\text{for all }i\ge 1,\qquad\text{and}\qquad \lim_{i\to\infty}r_i^{\bi}=0.
+\]
+\end{lem}
+
+\begin{proof}
+First work in $K_{N,N}$. Conditioned on the lengths, sample a partial matching $M_i$ from the inner Gibbs law on $G_{T_i,d_i}$ and put $s_i=1-|M_i|/m$. Because every edge of $M_i$ satisfies $w_e\le T_i$, $\cost(M_i)+T_i s_i=T_i-m^{-1}\sum_{e\in M_i}(T_i-w_e)$. Combining the Gibbs entropy error, the trimming error, and \eqref{e:saving} at $\la=0$ tested against $\opt$ gives
+\begin{equation}\label{e:deficit}
+ \E\big[\cost(M_i)+T_i s_i\big]\le B_N(0)+e_i,\qquad
+ e_i:=\frac{2T_i^2}{d_i}+\frac{2\log(d_i+1)}{\tau_i}=\frac{2+2\log(i^4+1)}{i^2}\to 0.
+\end{equation}
+Since $\cost(M_i)\ge 0$ and $B_N(0)\le B_0+h_N$, we have $\E[s_i]\le t_{i,N}:=\min\{1,(B_0+h_N+e_i)/T_i\}$.
+
+Complete $M_i$ to a perfect matching $\widehat{M}_i$ by applying Lemma~\ref{l:patch} ($B=\emptyset$, picking the first valid completion in a fixed order) on $\HH$, and setting $\widehat{M}_i=\opt$ off $\HH$. Pathwise,
+\[
+ \cost(\widehat{M}_i)\le \cost(M_i)+40D_0\psi(s_i)+W_N\ind_{\HH^c},\qquad
+ \frac{|M_i\mathbin{\triangle}\widehat{M}_i|}{m}\le 40\psi(s_i)+2\ind_{\HH^c}.
+\]
+Subtracting $\cost(\opt)$ in the first bound, taking expectations, and using \eqref{e:bill}, \eqref{e:deficit}, and Jensen's inequality for the concave increasing function $\psi$ yields
+\[
+ \E\big[\cost(\widehat{M}_i)-\cost(\opt)\big]\le e_i+40D_0\psi(t_{i,N})+h_N,\qquad
+ \E\left[\frac{|M_i\mathbin{\triangle}\widehat{M}_i|}{m}\right]\le 40\psi(t_{i,N})+2\mathfrak{q}_N.
+\]
+By conditional expectation, $x_{i,N}^{\bi}=\E[1-|\opt\cap M_i|/m]$, and set inclusion $\opt\setminus M_i\subseteq (\opt\setminus\widehat{M}_i)\cup(\widehat{M}_i\setminus M_i)$ gives $1-|\opt\cap M_i|/m\le X(\widehat{M}_i)+|M_i\mathbin{\triangle}\widehat{M}_i|/m$. Applying \eqref{e:jens} to $\widehat{M}_i$ gives
+\[
+ x_{i,N}^{\bi}\le \left(\frac{e_i+40D_0\psi(t_{i,N})+h_N+\nu_N}{c}\right)^{1/3}+40\psi(t_{i,N})+2\mathfrak{q}_N.
+\]
+Letting $N\to\infty$ at fixed $i$ sends $h_N,\nu_N,\mathfrak{q}_N\to 0$ and $t_{i,N}\to \min\{1,(B_0+e_i)/i\}$. Sending $i\to\infty$ then gives $r_i^{\bi}\to 0$.
+
+\step{Transfer to the complete graph}
+For $g\in\{\bi,\co\}$, set $\Gamma_{i,N}^g(\la)=B_N^{f^{(i)},g}(\la)-B_N^g(0)$. Fix $i\ge 1$ and $\la>0$. In $K_{N,N}$, let $P$ minimize $\cost(P)+\la O_\chi(P)$ and put $x=\E X(P)$. By \eqref{e:jens},
+\[
+ B_N^{\chi,\bi}(\la)-B_N^{\bi}(0)\ge cx^3+\la(1-x)-\nu_N\ge \la-K_c\la^{3/2}-\nu_N,\qquad K_c:=\frac{2}{3\sqrt{3c}},
+\]
+maximizing $\la x-cx^3$ at $x=\sqrt{\la/(3c)}$. By \eqref{e:lip}, $\Gamma_{i,N}^{\bi}(\la)\ge \la(1-x_{i,N}^{\bi})-K_c\la^{3/2}-\nu_N$. In $K_N$, testing $\opt$ itself in the inner-mark objective gives $\Gamma_{i,N}^{\co}(\la)\le \la(1-x_{i,N}^{\co})$. Subtracting at every even $N\ge 4$ yields
+\begin{equation}\label{e:transfer}
+ \la\big(x_{i,N}^{\co}-x_{i,N}^{\bi}\big)\le K_c\la^{3/2}+\nu_N+\Gamma_{i,N}^{\bi}(\la)-\Gamma_{i,N}^{\co}(\la).
+\end{equation}
+Divide by $\la$ and take $\limsup$ along even $N$. By Lemma~\ref{l:local} at fixed $(i,\la)$, $\Gamma_{i,N}^{\bi}(\la)-\Gamma_{i,N}^{\co}(\la)\to 0$, and $\nu_N\to 0$, giving $r_i^{\co}\le r_i^{\bi}+K_c\sqrt{\la}$. Sending $\la\downarrow 0$ at fixed $i$ proves $r_i^{\co}\le r_i^{\bi}$.
+\end{proof}
+
+\subsection{Uniform convergence on the entire multiplier half-line}\label{s:pen}
+
+\begin{prop}[Penalized costs up to $\la=\infty$]\label{p:pen}
+Define $V_N^\chi(\infty)=\min\{\cost(P):P\text{ perfect, }P\cap\opt=\emptyset\}$ and $B_N^\chi(\infty)=\E V_N^\chi(\infty)$. There exists a single finite, nondecreasing, $1$-Lipschitz function $B:[0,\infty)\to[0,B_0]$ with $B(\infty):=\sup_{0\le\la<\infty}B(\la)\le B_0$ such that, in both $K_{N,N}$ and (along even $N$) $K_N$,
+\[
+ \sup_{0\le\la\le\infty}\big|B_N^\chi(\la)-B(\la)\big|\longrightarrow 0.
+\]
+\end{prop}
+
+\begin{proof}
+For each fixed finite $\la\ge 0$, $0\le B_N^{\chi,g}(\la)\le B_0+h_N$. By Lemma~\ref{l:local}, \eqref{e:lip}, and Lemma~\ref{l:marks}, the diameter of all subsequential limits of $B_N^{\chi,g}(\la)$ across both models is at most $2\la r_i^{\bi}$ for every $i\ge 1$. Sending $i\to\infty$ proves pointwise convergence to a single limit $B(\la)\in[0,B_0]$. Because each samplewise minimum is nondecreasing and $1$-Lipschitz in $\la$, so are $B_N^\chi$ and $B$. Testing a finite mesh on $[0,L]$ yields uniform convergence on every compact interval $[0,L]$.
+
+Fix $L>0$. On $\HH$, an optimizer $P_L$ for $V_N^\chi(L)$ satisfies $LO_\chi(P_L)\le B_0$ (by comparison with the disjoint competitor), so $O_\chi(P_L)\le \min\{1,B_0/L\}$. Deleting all edges of $P_L\cap\opt$ leaves a partial matching disjoint from $\opt$ of deficiency fraction $O_\chi(P_L)$ and cost $\le V_N^\chi(L)$. Completing it with $B=\opt$ via Lemma~\ref{l:patch} gives $V_N^\chi(\infty)-V_N^\chi(L)\le \mathcal{R}(L):=40D_0\psi(\min\{1,B_0/L\})$. Off $\HH$, $V_N^\chi(\infty)\le W_N$ and $V_N^\chi(L)\ge 0$. Taking expectations yields
+\begin{equation}\label{e:tail}
+ 0\le B_N^\chi(\infty)-B_N^\chi(L)\le \mathcal{R}(L)+h_N.
+\end{equation}
+For any finite $\la\ge L$, passing to the limit in $0\le B_N^\chi(\la)-B_N^\chi(L)\le \mathcal{R}(L)+h_N$ and taking $\sup_{\la<\infty}$ gives $0\le B(\infty)-B(L)\le \mathcal{R}(L)$. Hence for every $\la\in[L,\infty]$ (including $\la=\infty$), both $B_N^\chi(\la)-B_N^\chi(L)$ and $B(\la)-B(L)$ lie in $[0,\mathcal{R}(L)+h_N]$, so
+\[
+ \sup_{\la\in[L,\infty]}\big|B_N^\chi(\la)-B(\la)\big|\le \big|B_N^\chi(L)-B(L)\big|+\mathcal{R}(L)+h_N.
+\]
+Combining this with uniform convergence on $[0,L]$, taking $\limsup_N$, and letting $L\to\infty$ (so $\mathcal{R}(L)\to 0$) proves uniform convergence on $[0,\infty]$.
+\end{proof}
+
+\section{Exact finite duality and proof of Theorem~\ref{t:limit}}\label{s:finish}
+
+For either graph model ($g\in\{\bi,\co\}$, $m\ge 2$) and $0\le\delta\le 1$, define
+\[
+ E_N^g(\delta)=\inf\Big\{\E\big[\cost(P)-\cost(\opt)\big]:\ \E X(P)\ge \delta\Big\},
+\]
+taking the infimum over all measurable conditional distributions $P$ over perfect matchings given the input (including all deterministic rules). On $K_{N,N}$, this agrees with \eqref{e:curve}.
+
+\begin{prop}[Exact finite duality and deterministic attainment]\label{p:dual}
+For $g\in\{\bi,\co\}$, $m\ge 2$, and every $\delta\in[0,1]$, the infimum $E_N^g(\delta)$ is attained by a measurable deterministic rule, and
+\begin{equation}\label{e:dual}
+ E_N^g(\delta)=\sup_{0\le\la<\infty}\big\{B_N^\chi(\la)-B_N(0)-\la(1-\delta)\big\}.
+\end{equation}
+\end{prop}
+
+\begin{proof}
+For every feasible (possibly randomized) rule $P$ and every $\la\ge 0$, taking expectations of $\cost(P)+\la O_\chi(P)\ge V_N^\chi(\la)$ and using $\E O_\chi(P)=1-\E X(P)\le 1-\delta$ gives
+\[
+ \E\big[\cost(P)-\cost(\opt)\big]\ge B_N^\chi(\la)-B_N(0)-\la(1-\delta),
+\]
+establishing weak duality.
+
+For each deterministic finite $\la\ge 0$, let $P_\la$ minimize $\cost(P)+\la O_\chi(P)$, breaking ties by a fixed order. Fix any candidate $\opt=S_0$ and any two distinct perfect matchings $P\ne Q$. A tie between $P$ and $Q$ on $\{\opt=S_0\}$ forces
+\[
+ \sum_{e\in E(G)}\big(\ind_{\{e\in P\}}-\ind_{\{e\in Q\}}\big)w_e=\la\big(|Q\cap S_0|-|P\cap S_0|\big),
+\]
+which defines a proper affine hyperplane in $\mathbb{R}^{|E(G)|}$ and therefore has probability $0$ under the continuous edge-length law. Taking the finite union over all $(S_0,P,Q)$ with $P\ne Q$ shows that $P_\la$ is almost surely strictly unique at this fixed $\la$. On that full-measure event, the positive gap to all other matchings ensures that $P_{\la'}=P_\la$ for all $\la'$ sufficiently close to $\la$. Hence for every deterministic sequence $\la_j\to\la$, $X(P_{\la_j})\to X(P_\la)$ almost surely. Bounded convergence proves continuity of $\bar{d}_N(\la):=\E X(P_\la)$ on $[0,\infty)$.
+
+We have $\bar{d}_N(0)=0$. Letting $Q$ be the deterministic cyclic-shift disjoint competitor, $\la O_\chi(P_\la)\le \cost(Q)$ gives $O_\chi(P_\la)\to 0$ almost surely as $\la\to\infty$, so $\bar{d}_N(\la)\to 1$ by bounded convergence. For $0\le\delta<1$, the intermediate value theorem supplies a finite deterministic $\la\ge 0$ with $\bar{d}_N(\la)=\delta$. The deterministic rule $P_\la$ is feasible and attains equality in weak duality.
+
+At $\delta=1$, feasibility forces $O_\chi(P)=0$ almost surely, so $E_N^g(1)=B_N^\chi(\infty)-B_N(0)$, attained by the deterministic disjoint minimizer. On every input, any matching with positive overlap has $O_\chi(P)\ge 1/m$, so for $\la>m\cost(Q)$ we have $V_N^\chi(\la)=V_N^\chi(\infty)$. Since $0\le V_N^\chi(\la)\le W_N$ and $\E W_N<\infty$ at fixed $N$, dominated convergence gives $\sup_{0\le\la<\infty}B_N^\chi(\la)=\lim_{\la\to\infty}B_N^\chi(\la)=B_N^\chi(\infty)$, proving \eqref{e:dual} at $\delta=1$ as well.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:limit}]
+Define $E:[0,1]\to[0,\infty)$ by
+\[
+ E(\delta)=\sup_{0\le\la<\infty}\big\{B(\la)-B(0)-\la(1-\delta)\big\},
+\]
+where $B$ is the common limit from Proposition~\ref{p:pen}. Each affine function in this supremum has slope $\la\ge0$ and is bounded above on $[0,1]$ by $B(\infty)-B(0)\le B_0$. The choice $\la=0$ gives zero. Hence $E$ is finite, nondecreasing, and convex. Since $B_N^\chi(0)=B_N(0)$, Proposition~\ref{p:dual} and Proposition~\ref{p:pen} yield
+\begin{equation}\label{e:uniform}
+ \sup_{0\le\delta\le 1}\big|E_N^g(\delta)-E(\delta)\big|
+ \le 2\sup_{0\le\la<\infty}\big|B_N^\chi(\la)-B(\la)\big|\longrightarrow 0
+\end{equation}
+in both models (using $|\sup_\la f(\la)-\sup_\la h(\la)|\le \sup_\la|f(\la)-h(\la)|$).
+
+To bound $E(\delta)$, work in $K_{N,N}$. By \eqref{e:jens}, $E_N^{\bi}(\delta)\ge c\delta^3-\nu_N$, so $E(\delta)\ge c\delta^3$ on $[0,1]$. For fixed $\delta\in(0,1]$, selecting a measurable deterministic minimizer for $\Delta_N(\lceil\delta N\rceil)$ on each input produces a feasible rule for $E_N^{\bi}(\delta)$. Applying Proposition~\ref{p:distance} with $w_N=\sqrt{\log N}$ is valid because $\delta N\ge\sqrt{N\log N}$ eventually. It gives
+\[
+ E_N^{\bi}(\delta)\le \E\Delta_N(\lceil\delta N\rceil)\le (C_++o(1))(\lceil\delta N\rceil/N)^3.
+\]
+Sending $N\to\infty$ at fixed $\delta$ yields $E(\delta)\le C_+\delta^3$ (and $E(0)=0$ via $P=\opt$).
+
+Finally, on the complete graph $K_N$ (even $N\ge 4$), $m=N/2$, so for every matching rule $P$,
+\[
+ d_N(P)=\frac{\E|P\setminus\opt|}{N}=\frac{1}{2}\E X(P),\qquad
+ e_N(P)=\frac{\E[w(P)-w(\opt)]}{N}=\frac{1}{2}\E\big[\cost(P)-\cost(\opt)\big].
+\]
+Thus $\ep_N^*(\delta)=\tfrac{1}{2}E_N^{\co}(2\delta)$ for all $\delta\in[0,1/2]$, with attainment by a deterministic rule guaranteed by Proposition~\ref{p:dual}. By \eqref{e:uniform}, $\ep_N^*$ converges uniformly on $[0,1/2]$ to the convex function $\ep(\delta)=\tfrac{1}{2}E(2\delta)$, which satisfies
+\[
+ 4c\,\delta^3=\tfrac{1}{2}c(2\delta)^3\le \ep(\delta)\le \tfrac{1}{2}C_+(2\delta)^3=4C_+\,\delta^3
+ \qquad(\delta\in[0,1/2]).\qedhere
+\]
+\end{proof}
+
+\clearpage
+\section{Almost sure convergence of the penalized costs}\label{s:as}
+
+The expected duality of Proposition~\ref{p:dual} allows a matching rule to
+allocate its disagreement across inputs. To impose the constraint on each
+input, we first show that the random penalized values themselves approach
+the deterministic function in Proposition~\ref{p:pen}. In this section,
+take any joint realization of the graphs across sizes, keeping the prescribed
+independent exponential law within each graph. We suppress the model
+superscript when the same proof applies to both graphs.
+
+\subsection{A concentration estimate for independent coordinates}
+
+\begin{lem}[An atom of large probability]\label{l:atom}
+Suppose $Y$ is a bounded measurable function of at most $N^2$ independent
+coordinates. Each coordinate has a distinguished absent value with probability
+at least $1-U/N$, where $U>0$, and changing any one coordinate changes
+$Y$ by at most $K/N$, where $K>0$. For every $v>0$,
+\begin{equation}\label{e:atom}
+ \Prob(|Y-\E Y|\ge v)\le 2\exp(-Nav/2),\qquad
+ a=\min\{1/K,\,v/(2K^2U)\}.
+\end{equation}
+\end{lem}
+
+\begin{proof}
+Expose the coordinates one by one and write $D_j$ for the increments of
+the successive conditional means of $Y$. With the past fixed, the new
+conditional mean is a function $h$ of the next coordinate. Its oscillation
+is at most $K/N$ by averaging over the same independent future for every
+possible coordinate value. Thus $|D_j|\le K/N$. The conditional variance is at most the conditional mean square deviation of $h$ from its value at
+absence, hence at most $UK^2/N^3$. If $U\ge N$ this also follows directly
+from the oscillation bound. For $|x|\le1$ the exponential series
+gives $e^x\le1+x+x^2$, since $\sum_{k\ge2}1/k!=e-2<1$. Consequently,
+for $|s|\le N/K$,
+\[
+ \E[e^{sD_j}\mid\text{past}]\le 1+s^2 UK^2/N^3\le\exp(s^2 UK^2/N^3).
+\]
+Iteration gives $\E\exp(s(Y-\E Y))\le\exp(s^2 UK^2/N)$.
+Apply Markov's inequality with $s=Na$ and $s=-Na$ to obtain \eqref{e:atom}.
+\end{proof}
+
+\subsection{Concentration with the inner marks fixed}
+
+For an integer $i\ge1$, take $T_i=i$, $d_i=i^4$, $\tau_i=i^2$ and the
+exact marks $f^{(i)}$ of Lemma~\ref{l:marks}. For each finite $\la\ge0$
+write
+\[
+ b_i(\la)=\lim_N B_N^{f^{(i)}}(\la).
+\]
+The triple is fixed, its degree bound is a positive integer, and the
+inner rewards $T_i-w_e$ lie in $[0,T_i]$ on $G_{T_i,d_i}$. The marks
+vanish off this graph. Thus Lemma~\ref{l:local} applies and gives the
+same $b_i$ in both models, with $b_i(0)=B(0)$.
+
+\begin{lem}[Fixed inner parameters]\label{l:fixed}
+On an event of probability one, for every $i\ge1$ and every rational
+$\la\ge0$,
+\[
+ V_N^{f^{(i)}}(\la)\longrightarrow b_i(\la).
+\]
+\end{lem}
+
+\begin{proof}
+Fix $i,\la$ and abbreviate $f=f^{(i)}$. Choose a cutoff $T>0$ and
+an integer depth $l\ge0$. Form the clipped symmetric approximations
+$g_e$ from \eqref{e:depth} on $G_{T_i,d_i}$, extended by zero. Put
+\[
+ Y_N=\widetilde V_{N,T}^{g}(\la)
+     =T-\frac1m\max_{P\ {\rm matching}}\sum_{e\in P}(T-w_e-\la g_e)_+ .
+\]
+Here the maximum runs over all matchings in the original graph, including
+the empty one. Edges above $T$ have zero reward. We keep this maximum
+exact, so an optimizer can change globally without causing a large change
+in the value.
+
+\step{Approximation on the completion event}
+For all large $N$, on $\HH$ of Lemma~\ref{l:patch}, we have
+\begin{equation}\label{e:almosttr}
+ |V_N^f(\la)-Y_N|\le A(T,\la)+\la\eta(T_i,d_i,\tau_i,l)=:\alpha_{T,l}.
+\end{equation}
+Indeed, in \eqref{e:saving} with marks $f$, a minimizing partial matching
+has deficiency fraction at most $\min\{1,(B_0+\la)/T\}$ by nonnegativity
+and the perfect competitor of cost at most $B_0$. It is eligible for
+Lemma~\ref{l:patch} with empty forbidden matching. Since $0\le f_e\le1$,
+the cost and edit bounds there give the pathwise upper error $A(T,\la)$
+as in \eqref{e:trunc}. Replacing $f$ by $g$ changes the reward of each
+edge by at most $\la\eta(T_i,d_i,\tau_i,l)$, and $|P|\le m$.
+Off $\HH$ we have $0\le Y_N\le T$ and $0\le V_N^f(\la)\le W_N+\la$.
+Using \eqref{e:cuts}--\eqref{e:bill} gives
+\begin{equation}\label{e:centering}
+ |B_N^f(\la)-\E Y_N|\le\alpha_{T,l}+h_N+(T+\la)\mathfrak q_N .
+\end{equation}
+
+\step{One changed length}
+With $U=\max(T,T_i)$, replace every edge length above $U$ by an absent
+symbol. This preserves $Y_N$. The resulting coordinates are independent
+and their nonabsence probabilities are $1-e^{-U/N}\le U/N$. Consider
+changing the coordinate of edge $ab$. In the inner threshold graph only
+$a,b$ can change degree. Trimming tests the original degrees once.
+Thus every inserted, removed or reweighted edge of the trimmed graph
+touches $a$ or $b$. The union of the two trimmed graphs has maximum
+degree at most $2d_i$.
+
+Let $S$ be the set within distance $l$ of $\{a,b\}$ in this union,
+including $a,b$ even if isolated. Every changed reward touches $S$.
+To see this, an edge that enters or leaves the inner graph already touches
+$a$ or $b$. For a common edge with unchanged length, the depth-$l$
+logarithms in \eqref{e:rec} inspect only edges traversed by walks of
+at most $l$ steps from its endpoints, with branchwise vertex deletions.
+The deleted sets on identical walks are identical. A first difference
+in a walk must use a changed edge incident to $a$ or $b$, putting one
+starting endpoint in $S$. At depth zero the boundary logarithms are
+constant. The direct change of the outer length on $ab$ also touches $S$.
+
+A matching contains at most $|S|$ edges touching $S$. Each reward lies
+in $[0,T]$, so comparison on the same matching in both directions bounds
+the oscillation of $Y_N$ by
+\[
+ \frac{T|S|}{m}\le \frac{2T}{m}\sum_{j=0}^{l}(2d_i)^j
+ \le\frac{K}{N},\qquad K=4T\sum_{j=0}^{l}(2d_i)^j .
+\]
+Both graphs have at most $N^2$ coordinates and $N\le2m$.
+Lemma~\ref{l:atom} now gives a summable bound for every fixed positive
+deviation. Thus $Y_N-\E Y_N\to0$ almost surely, by taking deviations
+$1/r$ for all positive integers $r$. Indeed the probability of any
+failure after size $n$ is bounded by the tail of the corresponding
+summable series.
+
+\step{Order of limits}
+For each integer $r\ge1$ first take $T$ sufficiently large and then $l$
+sufficiently large that $\alpha_{T,l}\le1/r$, using \eqref{e:trunc}
+and \eqref{e:depth} at fixed $i,\la$. Intersect the resulting countably
+many probability-one events. By \eqref{e:cuts}, $\HH$ also holds
+eventually almost surely. Equations \eqref{e:almosttr} and
+\eqref{e:centering} give
+$\limsup_N|V_N^f(\la)-B_N^f(\la)|\le2/r$ for every $r$ on this
+intersection. Let $r\to\infty$, use Lemma~\ref{l:local}, and intersect
+over $i$ and nonnegative rational $\la$.
+\end{proof}
+
+\subsection{Almost sure recovery of optimum marks}
+
+\begin{prop}[Uniform random values]\label{p:sample}
+In both models, almost surely and in $L^1$,
+\[
+ Z_N:=\sup_{0\le\la\le\infty}|V_N^\chi(\la)-B(\la)|\longrightarrow0 .
+\]
+\end{prop}
+
+\begin{proof}
+Work on the event in Lemma~\ref{l:fixed} on which $\HH$ also holds
+eventually. The following argument converts an expected stability
+bound in the bipartite model into an almost sure estimate in each model.
+For fixed $i$ let $\xi_{i,N}=1-O_{f^{(i)}}(\opt)$ on the given input.
+For any rational $u>0$, testing $\opt$ itself gives
+\[
+ V_N^{f^{(i)}}(u)-V_N^\chi(0)\le u(1-\xi_{i,N}).
+\]
+Since $V_N^\chi(0)=V_N^{f^{(i)}}(0)$, Lemma~\ref{l:fixed} gives
+\begin{equation}\label{e:sampletransfer}
+ \limsup_N \xi_{i,N}\le 1-\frac{b_i(u)-B(0)}{u}.
+\end{equation}
+The right side is deterministic and common to the two models.
+
+To bound it, work in $K_{N,N}$ only. The optimizer at the deterministic
+penalty $u$ with true marks is a measurable perfect-matching rule
+by finite tie breaking. Thus \eqref{e:jens} applies. As in the proof of
+Lemma~\ref{l:marks} preceding \eqref{e:transfer}, with $x$ its expected
+disagreement and $K_c=2/(3\sqrt{3c})$, we get
+\[
+ B_N^{\chi,\bi}(u)-B_N^{\bi}(0)\ge cx^3+u(1-x)-\nu_N
+ \ge u-K_c u^{3/2}-\nu_N .
+\]
+The exact marks are probabilities of a matching law, so their total
+mass is at most $m$ as required by \eqref{e:lip}. The same lower bound for $B_N^{f^{(i)},\bi}(u)-B_N^{\bi}(0)$ holds with $u x_{i,N}^{\bi}$
+subtracted. Take $N\to\infty$ at fixed $i,u$ and use the definition
+of $r_i^{\bi}$ in Lemma~\ref{l:marks}. This yields
+\[
+ b_i(u)-B(0)\ge u(1-r_i^{\bi})-K_c u^{3/2}.
+\]
+In \eqref{e:sampletransfer} we may now send $u\downarrow0$ through
+rationals. We obtain $\limsup_N\xi_{i,N}\le r_i^{\bi}$ in either model.
+
+For each fixed rational $\la\ge0$, comparison on each perfect matching
+by \eqref{e:lip} gives the first estimate below. Taking expectations in
+the bipartite model and passing to the limit by Lemma~\ref{l:local}
+and Proposition~\ref{p:pen} gives the second.
+\[
+ |V_N^\chi(\la)-V_N^{f^{(i)}}(\la)|\le\la\xi_{i,N},\qquad
+ |B(\la)-b_i(\la)|\le\la r_i^{\bi}.
+\]
+Hence $\limsup_N |V_N^\chi(\la)-B(\la)|\le2\la r_i^{\bi}$ for every
+$i$. The parameters here are exactly those of Lemma~\ref{l:marks}, so
+$r_i^{\bi}\to0$. This proves almost sure convergence at all such $\la$.
+
+Both $V_N^\chi$ and $B$ are $1$-Lipschitz on finite intervals since all overlaps
+are in $[0,1]$. A rational mesh of spacing at most $1/r$ on $[0,L]$
+for integer $L$ costs at most $2/r$ in the supremum discrepancy.
+For the tail, on $\HH$, a minimizer at $L>0$ has overlap at most
+$\min(1,B_0/L)$ by comparison with the disjoint matching. Deleting the
+overlap leaves a matching disjoint from $\opt$ with deficiency fraction
+equal to that overlap. Hence Lemma~\ref{l:patch} applies with forbidden
+matching $\opt$. As in Proposition~\ref{p:pen} and \eqref{e:tail},
+\[
+ 0\le V_N^\chi(\infty)-V_N^\chi(L)\le\mathcal R(L),\qquad
+ 0\le B(\infty)-B(L)\le\mathcal R(L).
+\]
+Monotonicity bounds the discrepancy on $[L,\infty]$ by the discrepancy
+at $L$ plus $\mathcal R(L)$. Take $N\to\infty$, then $r\to\infty$,
+then $L\to\infty$. This proves the almost sure assertion.
+
+The supremum is measurable by continuity at finite arguments and
+inclusion of the endpoint. On $\HH$ both functions take values in
+$[0,B_0]$ by the disjoint competitor. On $\HH^c$, $Z_N\le W_N+B_0$
+by \eqref{e:full}. Bounded convergence on $\HH$ and the exceptional
+expectation $h_N+B_0\mathfrak q_N\to0$ by \eqref{e:bill} prove the
+$L^1$ assertion.
+\end{proof}
+
+\section{Imposing the constraint on each input}\label{s:round}
+
+Fix either graph, $m\ge2$, with arbitrary finite nonnegative lengths.
+Take any optimum $\opt$, allowing ties. Suppress $g$ and define
+\begin{equation}\label{e:jsample}
+ \begin{aligned}
+ J_N(t)&=\sup_{\la\ge0}\{V_N^\chi(\la)-V_N^\chi(0)-\la(1-t)\}\\
+ &=\sup_{\la\ge0}\min_{P\ {\rm perfect}}
+   \{\cost(P)-\cost(\opt)+\la(t-X(P))\},\qquad 0\le t\le1 .
+ \end{aligned}
+\end{equation}
+Using $\la=0$ and testing any feasible matching gives $0\le J_N(t)\le D_N(t)$.
+Both vanish at zero. At $t=1$ equality follows from the samplewise argument
+in Proposition~\ref{p:dual}. A disjoint perfect matching $Q_0$ exists by
+cycling the $m\ge2$ optimal pairs, and $\la>m\cost(Q_0)$ excludes every
+matching with positive overlap. Thus beyond this threshold the dual
+objective is nonincreasing. We can restrict the supremum to
+$[0,m\cost(Q_0)+1]$, so $J_N$ is continuous and nondecreasing.
+
+For a matching $R$ of size $m-1$ we permit rearrangement in completing it,
+but forbid all optimal edges outside $R$. In total length units define
+\begin{equation}\label{e:modulus}
+ L_N=\max_{\substack{R\ {\rm matching}\\ |R|=m-1}}
+ \ \min_{\substack{F\ {\rm perfect}\\ F\cap\opt\subseteq R}}
+ \{w(F)-w(R)\},\qquad
+ \omega_N=\min_{e\in\opt}w_e .
+\end{equation}
+Here $w(A)=\sum_{e\in A}w_e$ for any edge set. The disjoint competitor
+makes every minimum finite. Taking $R$ to be $\opt$ minus one edge shows
+$L_N\ge\omega_N$ by optimality.
+
+\begin{lem}[Rounding with one deletion]\label{l:round}
+On every such input, for each $1\le k\le m$,
+\begin{equation}\label{e:sharp}
+ D_N(k/m)\le J_N((k-1)/m)+\frac{L_N-\omega_N}{m}.
+\end{equation}
+In particular, simultaneously for all $t\in[0,1]$,
+\[
+ 0\le D_N(t)-J_N(t)\le (L_N-\omega_N)/m.
+\]
+\end{lem}
+
+\begin{proof}
+Fix any $(k-1)/m<t<k/m$. We construct a matching $R$ of size
+$m-1$ satisfying
+\begin{equation}\label{e:witness}
+ |R\cap\opt|=m-k,\qquad
+ w(R)-w(\opt)\le m J_N(t)-\omega_N .
+\end{equation}
+
+\step{Two minimizers at the same multiplier}
+The inner minimum in \eqref{e:jsample} is the minimum of finitely many
+lines of slopes $t-X(P)$. None is horizontal, and the disjoint line goes
+to $-\infty$ as $\la\to\infty$. Fix a maximizing multiplier $\la$.
+For a small enough displacement only the currently minimizing lines
+can give the minimum, because of the positive gap to each inactive line.
+The right derivative is therefore the smallest active slope and the
+left derivative the largest. At an interior maximum these have opposite
+signs. If the maximum is at zero, $\opt$ gives a positive active slope
+$t$ and the right derivative must be negative. In either case there are
+minimizing perfect matchings $P,Q$ with
+\[
+ |P\setminus\opt|\le k-1,\qquad |Q\setminus\opt|\ge k.
+\]
+This argument allows ties at the input-dependent multiplier.
+
+\step{Rotate one alternating cycle}
+Set $z_e=w_e+\la\chi_e$. The symmetric difference $P\triangle Q$ is
+a vertex-disjoint union of alternating even cycles, since every nonisolated vertex in
+the difference has one incident edge of each matching. On each cycle
+the two sums of $z$ are equal. Otherwise switching that cycle in the
+more expensive matching would improve its penalized value. Thus any
+subset of the cycles can be switched while keeping a perfect minimizer.
+
+Switch cycles in any order until just before the first whole switch
+that would leave at least $k$ edges outside $\opt$. Denote the current
+perfect matching by $P'$. Such a cycle exists because the final matching
+would be $Q$. On that cycle label the old edges $p_i=a_i b_i$ and the new
+edges $q_i=b_i a_{i+1}$ for $1\le i\le d$, where $a_{d+1}=a_1$.
+The differences $z_{q_i}-z_{p_i}$ sum to zero. Following the cyclic argument of Berger et al.~\cite[Lemma~4]{BBGS}, rotate the indexing to start
+immediately after a maximum partial sum, allowing the empty sum. Each
+rotated prefix sum is nonpositive, since wrapping around adds the zero
+total and each prefix ends at a partial sum no larger than the maximum.
+
+\step{Stop immediately before crossing}
+Consider the formal $m$-edge sets
+\[
+ S_j=(P'\setminus\{p_1,\dots,p_j\})\cup\{q_1,\dots,q_j\},
+ \qquad 0\le j\le d .
+\]
+We temporarily allow a repeated endpoint. The rotation ensures
+$\sum_{e\in S_j}z_e\le m V_N^\chi(\la)$ for every $j$.
+Let $j+1$ be the first index with $|S_{j+1}\setminus\opt|\ge k$.
+It exists by the choice of cycle, and a single replacement changes the
+count by at most one. Thus
+\[
+ |S_j\setminus\opt|=k-1,\qquad p_{j+1}\in\opt,\qquad q_{j+1}\notin\opt .
+\]
+Since $|S_j\cap\opt|=m-k+1>m(1-t)$ and $\la\ge0$,
+\[
+ w(S_j)\le m V_N^\chi(\la)-\la(m-k+1)
+ \le w(\opt)+mJ_N(t).
+\]
+Delete $p_{j+1}$ from $S_j$. For $j=0$ this deletes one edge of a
+perfect matching. For $1\le j<d$, the only repeated endpoint is
+$a_{j+1}$, shared by $q_j$ and $p_{j+1}$, and $a_1$ was uncovered.
+The deletion leaves exactly $a_1,b_{j+1}$ free. In both cases the
+resulting set $R$ is a matching of size $m-1$. The deleted edge belongs
+to $\opt$ and saves at least $\omega_N$, proving \eqref{e:witness}.
+
+\step{Complete and take a one-sided limit}
+By \eqref{e:modulus} some perfect $F$ obeys $w(F)\le w(R)+L_N$ and
+$F\cap\opt\subseteq R\cap\opt$. It has at least $k$ edges outside $\opt$.
+Therefore $D_N(k/m)\le J_N(t)+(L_N-\omega_N)/m$ for every $t$ in the
+open interval. Let $t\downarrow(k-1)/m$ and use continuity of $J_N$.
+This proves \eqref{e:sharp}. On $((k-1)/m,k/m]$ the hard curve is
+constant at $D_N(k/m)$ and $J_N$ is nondecreasing. This proves the
+simultaneous bound, including the last interval.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~A]
+Return to the exponential models. On $\HH$ of Lemma~\ref{l:patch},
+for each $R$ in \eqref{e:modulus} use the forbidden matching
+$B=\opt\setminus R$. It is a subset of a matching, shares no edge with
+$R$, and $R$ has deficiency $r=1$. The lemma holds simultaneously for
+all such pairs, including ones chosen after examining all lengths.
+Its completion avoids $B$ and has normalized cost at most
+$\cost(R)+40D_0\psi(1/m)$. Hence $L_N/m\le40D_0\psi(1/m)$. By
+Lemma~\ref{l:round} and nonnegativity of the lengths,
+\begin{equation}\label{e:samplegap}
+ \sup_{0\le t\le1}|D_N(t)-J_N(t)|
+ \le 40D_0\psi(1/m)=O\big((1+\log m)^2/m\big)\quad\text{on }\HH .
+\end{equation}
+
+By Theorem~\ref{t:limit} and its proof in Section~\ref{s:finish}, in
+these same models and per-edge units the expected-overlap limit is
+$E(t)=\sup_{\la\ge0}\{B(\la)-B(0)-\la(1-t)\}$. Comparing this with
+\eqref{e:jsample} and bounding the change of the centered value at each
+multiplier gives
+\[
+ \sup_{0\le t\le1}|J_N(t)-E(t)|\le 2 Z_N .
+\]
+All suprema here are measurable. The multiplier suprema can use rational
+multipliers by continuity. The finite convex function $E$ is continuous
+in the interior. At either endpoint lower semicontinuity as a supremum
+of continuous functions gives the lower limit bound, and convexity
+along a chord from that endpoint gives the upper limit bound. Thus for
+the supremum involving $D_N$ one may use rational targets including
+$0,1$, since $D_N$ is constant on each interval $((k-1)/m,k/m]$.
+
+Now $\sum_N\Prob(\HH^c)<\infty$ by \eqref{e:cuts}. Almost sure uniform
+convergence follows from \eqref{e:samplegap} and Proposition~\ref{p:sample}.
+On $\HH^c$, $0\le J_N\le D_N\le W_N$ by the disjoint competitor and
+\eqref{e:full}. Consequently
+\[
+ \E\sup_{0\le t\le1}|D_N(t)-E(t)|
+ \le 40D_0\psi(1/m)+h_N+2\E Z_N\longrightarrow0
+\]
+by \eqref{e:bill} and Proposition~\ref{p:sample}. The argument permits
+arbitrary dependence across sizes. The uniform deterministic convergence
+in \eqref{e:uniform} gives the same two conclusions with $E_N^g$ in
+place of $E$ by the triangle inequality.
+
+For clarity, even the finite expectations satisfy
+\[
+ E_N^g(t)\ \le\ \E J_N(t)\ \le\ \E D_N^g(t).
+\]
+The first inequality follows from Proposition~\ref{p:dual}, valid for
+these continuous exponential inputs with $m\ge2$, by taking the supremum
+after expectation in \eqref{e:jsample}. The second is pointwise weak
+duality. All three curves converge uniformly to $E$.
+
+Finally, the constants in Theorem~\ref{t:limit} apply because the
+bipartite lengths are $N$ times independent rate-one exponentials,
+and the complete-graph lengths are independent mean-$N$ exponentials
+with $N$ even. The bipartite cost in these units is the original assignment
+sum. Each complete-graph matching has $N/2$ edges, giving
+$E(t)=2\ep(t/2)$ by Theorem~\ref{t:limit}(2). In particular
+$c t^3\le E(t)\le C_+ t^3$ for every $t\in[0,1]$. This completes the
+proof.
+\end{proof}
+
+\clearpage
+\section{The leading cubic coefficient}\label{s:exact}
+
+We now determine the coefficient in the matching units of Theorem~A.
+The graph size always tends to infinity first. In particular, the result
+does not assert a uniform relative error down to the finite-size cutoff.
+
+\begin{mainB}[Exact cubic coefficient]
+Taking the graph size $N\to\infty$ first and then $t\downarrow0$, both
+exponential graph models have the same coefficient
+\[
+ \kappa=\lim_{t\downarrow0}\lim_{N\to\infty}\frac{D_N^g(t)}{t^3}
+       =\lim_{t\downarrow0}\frac{E(t)}{t^3}
+       =\frac{2}{9J^2},\qquad J=\int_0^\infty P(v)Q(v)\dd v,
+\]
+where the inner limit holds almost surely and in $L^1$ by Theorem~A
+(reversing the order of limits gives $+\infty$ at every fixed $N$).
+The functions are specified by the following ordinary differential equations,
+with primes denoting differentiation in $v$.
+\begin{equation}\label{eq:shoot}
+ \begin{aligned}
+ P'&=-h,& Q'&=k,& h'&=P-(P+Q)h,& k'&=(P+Q)k-Q,\\
+ P(0)&=Q(0)=h(0)=k(0)=b .
+ \end{aligned}
+\end{equation}
+There is exactly one $b\in(0,1]$ giving a solution on $[0,\infty)$
+with $P,Q,h,k>0$, $h$ nonincreasing, $k$ nondecreasing,
+$P(\infty)=h(\infty)=0$ and $k(\infty)=1$.
+A rational enclosure is
+\[
+ \boxed{0.53283123540<\kappa<0.53283123543.}
+\]
+For the per-vertex normalization of \eqref{e:ab},
+$\displaystyle\lim_{\delta\downarrow0}\ep(\delta)/\delta^3=4\kappa$.
+\end{mainB}
+
+\step{Strategy}
+For the common limit $B$ of Proposition~\ref{p:pen}, put
+\[
+ G(\la)=\la+B(0)-B(\la).
+\]
+This is the gain from a reward $\la$ per changed edge. We construct a
+tree matching that realizes this value and gives a subgradient $d_\la$
+of $G$. A crucial estimate bounds the third moment of small positive
+message changes by the unpenalized cost excess. This justifies a
+small-penalty limit in the recursive equations. The limit reduces to
+\eqref{eq:shoot}, which gives $d_\la\sim J\sqrt{3\la/2}$. Convex
+duality then yields Theorem~B.
+
+There are two issues in using the recursion suggested by
+\cite{AP,AB,PPR}. We must relate a tree solution to the finite objective,
+and rule out loss of mass in rescaling the solution. We handle the first
+by transferring both a primal and a dual certificate. We require neither
+uniqueness of the three-variable recursion at positive penalty nor a
+deterministic construction of its penalized messages from the edge lengths.
+
+\subsection{A coupled recursion with a positive surcharge}\label{s:rde}
+
+A Poisson weighted infinite tree (PWIT) has independent rate-one
+Poisson processes of child edge lengths at all vertices. Denote the
+points at one vertex by $\xi_i$, ordered increasingly. Attach independent
+copies $(X_i,Y_i,Z_i)$ of a common law to the children, independently of
+the points. Here $X$ without a matching argument denotes a real message.
+Let $\mu$ be the logistic law, $r(x)=1/(1+e^{-x})$ its distribution
+function, and $f(x)=1-r(x)$. We seek a law with $X\sim\mu$ satisfying
+\begin{equation}\label{eq:coupled}
+\begin{aligned}
+ X&=\min_i(\xi_i-X_i),& j&=\arg\min_i(\xi_i-X_i),\\
+ Z&=\min_i(\xi_i-Y_i),&
+ Y&=\min\left\{\xi_j+\la-Z_j,\ \min_{i\ne j}(\xi_i-Y_i)\right\}.
+\end{aligned}
+\end{equation}
+These equalities mean that the output triple has the input law.
+The positive sign of the surcharge on the distinguished edge is essential.
+Section~\ref{s:table} discusses the printed equations.
+
+\begin{lem}[Existence and tail bounds]\label{l:exist}
+For every $\la\ge0$, \eqref{eq:coupled} admits a solution with $Z\le Y$
+almost surely. Solutions can be chosen with exponentially decreasing
+two-sided tails for all three coordinates, with uniform constants in
+$\la$.
+\end{lem}
+
+\begin{proof}
+The number of scores $\xi_i-X_i\le x$ is Poisson of mean
+$\E(x+X)_+=\log(1+e^x)$. Thus their minimum has survival $f$ and is
+attained uniquely. The same counting formula holds with any integrable
+mark in place of $X$, and the score intensity is diffuse by integration
+in $\xi$.
+
+First cap the outputs $Y,Z$ above at $L>0$, leaving $X$ unchanged.
+The transformation preserves the convex set of laws with the specified
+$X$ marginal and $-L\le Z\le Y\le L$. Indeed the distinguished score
+only increases from $\xi_j-Y_j$, and no candidate is below $-L$.
+The set is compact in the weak topology by tightness and closedness.
+The transformation is continuous there. For points up to a fixed cutoff
+$R>2L$ this follows by conditioning on their number and using weak
+convergence of finite products, since ties of the winning score have
+probability zero. Use a fixed dummy output if there are no points.
+Higher points cannot affect the capped minima except via the choice of
+$j$. The probability that this winner has length above $R$ is at most
+\[
+ f(R/2)+\int_R^\infty\Prob(X>u-R/2)\dd u=o(1)
+\]
+uniformly in the input law. This proves continuity. The compact convex
+fixed point theorem therefore gives a capped solution. Equivalently,
+one can cover the set by finitely many weak-metric balls of radius
+$\epsilon$ in the bounded Lipschitz metric, interpolate their centers
+by a continuous partition of unity, and apply Brouwer on their convex
+hull to the interpolated transformation. The resulting fixed points
+have error at most $\epsilon$, and compactness and continuity give an
+exact fixed point.
+
+Write $a(x)=\E(x+Y)_+$, $m_0=a(0)$ and $p(x)=\Prob(Y>x)$ for a
+capped solution. Only one score is raised. Comparing with the first and
+second order statistics before capping, for $x<L$ we obtain
+\[
+ \Prob(Z>x)=e^{-a(x)},\qquad
+ e^{-a(x)}\le p(x)\le (1+a(x))e^{-a(x)} .
+\]
+For $0<x<L$ we have $a'(x)=p(-x)$ almost everywhere, and hence
+\[
+ \frac{\dd}{\dd x}e^{-a(-x)}
+ =p(x)e^{-a(-x)}\le (1+a(x))e^{-a(x)}a'(x).
+\]
+Integration up to $L$, where $a(-L)=0$, gives
+$1-e^{-m_0}\le (m_0+2)e^{-m_0}$. Thus $m_0$ is uniformly bounded.
+Now $a'(x)\ge e^{-a(-x)}\ge e^{-m_0}$ on this interval almost everywhere.
+This gives a uniform exponential upper tail for $Y$, since
+$(1+z)e^{-z}$ decreases on $z\ge0$. For $x>0$ the lower tail satisfies
+$\Prob(Z\le-x)\le a(-x)=\int_x^\infty p(u)\dd u$.
+
+Take a weakly convergent subsequence as $L\to\infty$. The bounds
+pass to its limit, and the limiting law satisfies \eqref{eq:coupled}.
+To compute each minimum up to a fixed ceiling $M$,
+the probability of any point above $R$ giving a score below $M$ is
+bounded by the sum over marks $V=X,Y,Z$ of
+$\int_R^\infty\Prob(V\ge u-M)\dd u$, uniformly small. The choice of
+$j$ has the preceding uniform bound. On the remaining finite set the
+updates are continuous almost surely, and caps $L>M$ do not affect
+these tests. Let $R$, then $M$, tend to infinity. This proves the claim.
+\end{proof}
+
+\subsection{Tree matchings and feasible potentials}\label{s:cert}
+
+Use any solution supplied by Lemma~\ref{l:exist}. For each directed edge
+$u\to v$ its triple is the update on the $u$ side with $v$ excluded.
+To construct the inward messages, start at depth $l$ with independent
+triples of the solution law and propagate toward the root. The joint
+laws through each fixed depth are consistent as $l$ increases by the
+fixed point identity and independence of the subtrees. Extension gives
+all inward messages. Compute the reverse messages outwards, using the
+same rule with the receiving neighbor omitted.
+
+We use the following precise symmetry. In an expectation summed over
+the neighbors $v$ of the root $o$, the measure of the edge-rooted
+marked tree is
+\begin{equation}\label{eq:palm}
+ \dd\xi\ \times\ \text{two independent copies of the inward labelled tree},
+ \qquad 0<\xi<\infty ,
+\end{equation}
+with the reverse messages then determined by the update. Indeed, deleting
+the selected point of a Poisson process in a sum leaves the original
+process in law, integrated against the point intensity. On a bounded
+interval this follows by conditioning on the Poisson count and using
+$n\Prob(N=n)=\E N\,\Prob(N=n-1)$ for $n\ge1$ with independent uniform
+locations and independent marks. Increasing the interval proves the
+identity for nonnegative functions by restriction of the selected point.
+The two sides of \eqref{eq:palm} are interchangeable. In particular,
+for every nonnegative measurable function $g$ of the marked tree with
+an oriented edge distinguished,
+\[
+ \E\sum_{v\sim o}g(o,v)=\E\sum_{v\sim o}g(v,o).
+\]
+All functions of a rooted tree here ignore vertex names. Poisson children
+can be ordered by length, so these objects and the conditional expectations
+below may be realized in standard Borel spaces. A property holding almost
+surely at the root holds at every vertex almost surely by this symmetry,
+first at every neighbor and then by induction on distance.
+
+Declare $a_{uv}=1$ if $\xi_{uv}<X_{u\to v}+X_{v\to u}$ and zero
+otherwise. This symmetric test says exactly that $v$ gives the unique
+minimum score at $u$, so $a$ is a perfect matching. Put
+\[
+ c_{uv}=\xi_{uv}+\la a_{uv},\qquad
+ m_{u\to v}=
+ \begin{cases}Z_{u\to v}&a_{uv}=1,\\ Y_{u\to v}&a_{uv}=0.\end{cases}
+\]
+If $uv$ is the original matched edge, all remaining neighbors have
+unmodified edge costs and send $Y$. Otherwise the original winning
+neighbor remains the winner in the cavity at $u$, sends $Z$, and
+incurs the surcharge. This proves the directed identity
+\begin{equation}\label{eq:msg}
+ m_{u\to v}=\min_{w\sim u,\,w\ne v}(c_{uw}-m_{w\to u}).
+\end{equation}
+Let $s_1(u),s_2(u)$ be the smallest and second smallest scores
+$c_{uv}-m_{v\to u}$. These exist since the scores $\xi-Y$ are
+locally finite below each finite threshold and just one score is raised.
+A tie for the minimum would give equality $c_{uv}=m_{u\to v}+m_{v\to u}$
+on an incident edge. Under \eqref{eq:palm} this restricts $\xi$ to
+one of two specified numbers for fixed half-trees, a null event.
+Consequently
+\[
+ b_{uv}=\ind_{\{c_{uv}<m_{u\to v}+m_{v\to u}\}}
+\]
+is another perfect matching. Its test is symmetric by construction.
+The potential $p_u=(s_1(u)+s_2(u))/2$ satisfies
+\begin{equation}\label{eq:pot}
+ p_u+p_v\le c_{uv},\qquad p_u+p_v=c_{uv}\ \text{if }b_{uv}=1.
+\end{equation}
+Indeed on a chosen edge the cost is both $s_1(u)+s_2(v)$ and
+$s_2(u)+s_1(v)$ by \eqref{eq:msg}. On any other edge it is at least
+each of those sums. The two scores are integrable, being between
+the first and third order statistics of $\xi-Y$. Their lower tails
+are bounded using $\E(Y-x)_+$ and their upper tails by Poisson
+counts with means $\E(x+Y)_+$ growing at least linearly as
+$x\to\infty$. In particular, symmetry and \eqref{eq:pot} give
+$\E\sum_{v\sim o} b_{ov}c_{ov}=2\E p_o$.
+For the original matching $a$, take the first and second scores
+$\xi_{uv}-X_{v\to u}$ at $u$ and let $p^0_u$ be their average.
+The same argument gives feasibility for lengths $\xi$, equality on
+$a$, and $\E\sum_v a_{ov}\xi_{ov}=2\E p^0_o$.
+
+\subsection{Measurability of the original matching}\label{s:endo}
+
+We record a short proof for the logistic recursion, related to the
+bivariate uniqueness argument of Bandyopadhyay \cite{Ban04}.
+Take two conditionally independent draws of the inward $X$ field given
+the entire length-labelled tree. The pairs on the child subtrees are
+independent copies before conditioning, independent of the root process.
+This follows by disintegrating the product law of the child subtrees
+together with their inward fields. For the two root values $X,\widehat X$
+put $q(x)=\Prob(X>x,\widehat X\le x)$. Counting points violating either
+threshold gives
+\[
+ \Prob(X>x,\widehat X>x)=
+ \exp\left(-\int_{-x}^\infty(f(y)+q(y))\dd y\right).
+\]
+Consequently
+\[
+ q(x)=f(x)\left(1-\exp\left\{-\int_{-x}^\infty q(y)\dd y\right\}\right)
+ \le f(x)\int_{-x}^\infty q(y)\dd y .
+\]
+Both sides are integrable against $r(x)\dd x$, since
+$q\le\min(f,r)$ and $\int_{-y}^\infty r(x)f(x)\dd x=r(y)$.
+By Tonelli the two integrals are equal. The exponential inequality
+is strict whenever the inner integral is positive, so $q=0$ almost
+everywhere. Thus $\E|X-\widehat X|=2\int q=0$, and $X$ is measurable
+with respect to the lengths alone. By \eqref{eq:palm} both inward
+half-tree messages on a distinguished edge have this property.
+Hence the reference matching $a$ is a function of the lengths alone.
+
+\subsection{Identification of the limiting value}\label{s:transfer}
+
+\begin{prop}[Value and disagreement]\label{p:pwit}
+Let $d_\la=\E\sum_{v\sim o}(1-a_{ov})b_{ov}$ and write $e_\la$ for
+the mean length at the root in $b$ minus that in $a$, measured without
+the surcharge. Then
+\begin{equation}\label{eq:treeval}
+ B(0)=\E\sum_{v\sim o}a_{ov}\xi_{ov},\qquad
+ B(\la)=\E\sum_{v\sim o}b_{ov}c_{ov},\qquad
+ G(\la)=\la d_\la-e_\la,\quad d_\la\in\partial G(\la).
+\end{equation}
+Here a subgradient supports $G$ from below on $[0,\infty)$.
+\end{prop}
+
+\begin{proof}
+We give details of the finite approximation because the positive-penalty
+matching may use randomness in addition to the edge lengths. We work
+only in $K_{N,N}$, with $m=N$ and independent mean-$N$ exponential
+lengths. By Proposition~\ref{p:pen} its limiting expected values are
+also those of $K_N$ along even $N$. A normalized edge sum
+$m^{-1}\sum_{uv}$, over unordered edges, is the average incident sum
+over uniform vertices. For a potential sum over vertices the factor is
+twice the vertex average.
+
+\step{Projection onto tree lengths}
+For either edge indicator $b$ or $a$, call it $l$, take its conditional
+expectation $\bar l$ given the whole unmarked edge-rooted tree under
+\eqref{eq:palm}, where unmarked means that the lengths are retained.
+The conditioning is well-defined by restricting to $\xi\le j$ for
+integers $j$ and taking consistent versions. The result is symmetric
+by reversal. In particular $\bar a=a$ by Section~\ref{s:endo}.
+Testing against any bounded function of the unmarked tree rooted at $o$
+and summing gives $\sum_v\bar l_{ov}=1$ almost surely. Expected costs
+against any nonnegative unmarked edge function are preserved.
+
+Likewise let $\bar p_o$ be the conditional mean of $p_o$ given the
+unmarked vertex-rooted tree. On each bounded length range, the
+conditional mean of the near endpoint potential under the edge measure
+is this same function evaluated at that endpoint. To see this, multiply
+by a bounded unmarked function of the distinguished edge and sum over
+neighbors. The sum of the test functions is measurable at the root.
+Integrability follows since the cutoff degree has finite second moment
+and the preceding score bounds give finite second moments. Reversal
+does the same for the other endpoint. Thus \eqref{eq:pot} holds as an
+inequality for $\bar p$ on almost every edge, since $c$ is unmarked.
+The same argument applies to $p^0$.
+
+\step{Local approximations}
+For integer $j$ let $l_j$ be the conditional mean of $\bar l$ on
+$\xi\le j$ given the radius-$j$ ball about the distinguished edge in
+the graph of lengths at most $j$, including the distinguished length.
+Set it to zero for $\xi>j$. Use symmetric versions in $[0,1]$. Then
+\begin{equation}\label{eq:l1mark}
+ \E\sum_{v\sim o}(1+\xi_{ov})|l_j(ov)-\bar l_{ov}|\longrightarrow0 .
+\end{equation}
+Indeed on each fixed bounded length range the increasing ball data
+generate the whole unmarked tree, so conditional expectations converge
+in $L^1$. The weighted mass in the remaining tail is bounded by twice
+the corresponding mass of $\bar l$, by conditioning on the observed
+length. That mass tends to zero by the integrability proved above.
+
+For the dual, first clip $\bar p$ to $[-M,M]$. This preserves feasibility
+since if a value is raised from below $-M$ the new sum is nonpositive,
+and otherwise neither value increases. Approximate this clipped value
+by its conditional expectation $p_{M,j}$ given the radius-$j$ ball at
+the vertex with cutoff $j$. For fixed $M$, these bounded functions
+converge almost surely to the clipped value. For every fixed edge
+cutoff $R$ the expected sum of their absolute errors at both endpoints
+over $\xi\le R$ tends to zero, by dominated convergence with the integrable
+cutoff degree and by reversal.
+
+Use these same local functions on finite graphs, assigning zero on exceptional
+balls so that symmetry and range restrictions are preserved. All fixed-cutoff, fixed-radius rooted
+expectations used below pass to the PWIT by the total-variation
+argument in Section~\ref{s:ball}. In fact an incident sum uses one
+extra layer around the root, and we may use the largest of finitely
+many fixed cutoffs. Bounded summands give uniform integrability of
+such sums, since a cutoff-$R$ degree is binomial of mean at most $R$
+and second moment at most $R+R^2$. This also applies to absolute
+deviations of a row sum from one.
+
+\step{Primal approximation on the finite graph}
+Let $s_u=\sum_v l_j(uv)$ on the graph and divide each entry by
+$\max(1,s_u,s_v)$. The resulting matrix has row and column sums at most
+one. The total mass lost is at most $\sum_u(s_u-1)_+$, by charging
+each reduced edge to an endpoint attaining its denominator. By
+\eqref{eq:l1mark} and local convergence, the expected normalized loss
+and the expected deficiency fraction both vanish under
+$\lim_{j\to\infty}\limsup_{N\to\infty}$.
+This matrix is the mean indicator of a random partial matching. Indeed,
+for a substochastic square matrix $T$ the block matrix with diagonal
+blocks $T,T^\top$ and off-diagonal blocks the diagonal matrices of row
+and column deficits, respectively, is doubly stochastic. A perfect
+matching of its positive support exists by the neighborhood count
+from row and column sums and Hall's theorem. Successively subtracting
+the smallest entry on such a matching leaves equal row and column sums
+and eliminates at least one positive entry, giving a convex decomposition.
+Restrict to the first block. Fixed orders make all finite choices measurable.
+
+Complete this random partial matching on $\HH$ by Lemma~\ref{l:patch}
+with empty forbidden matching. Off $\HH$ use $\opt$. If the random
+deficiency fraction is $\rho$, the expected cost increase for
+nonnegative edge costs bounded by $w_e+L$ is at most
+\[
+ 40(D_0+L)\psi(\E\rho)+h_N+L\mathfrak q_N
+\]
+when the cost is $w_e$ plus a mark in $[0,L]$, by the lemma's edit
+bound, Jensen's inequality and \eqref{e:bill}. The expected normalized
+number of edits is at most $40\psi(\E\rho)+2\mathfrak q_N$. Thus the
+completed cost against $w_e$ plus any fixed bounded nonnegative
+local surcharge has limiting upper bound the corresponding tree cost
+of $l$. This uses nonnegativity when decreasing the fractional entries,
+and \eqref{eq:l1mark} for the limit before decreasing them.
+
+\step{Dual approximation on the finite graph}
+For costs $w_e+\theta_e$, $\theta_e\ge0$, every perfect matching has
+normalized cost at least
+\begin{equation}\label{eq:finitedual}
+ \frac1m\sum_u p_{M,j}(u)-
+ \frac1m\sum_{uv:\,w_{uv}\le2M}
+ (p_{M,j}(u)+p_{M,j}(v)-w_{uv}-\theta_{uv})_+ .
+\end{equation}
+This follows by summing the individual inequalities with their
+positive violations. Longer edges have zero violation. For fixed
+local surcharges the expectations converge at fixed $M,j$ by the
+preceding ball argument. When the target surcharge is zero and
+the potential comes from $p^0$, the limiting violation vanishes as
+$j\to\infty$ by clipped feasibility and endpoint convergence. Then
+let $M\to\infty$. Together with the primal approximation for $a$ and
+equality of its cost and $2\E p_o^0$, this proves the first identity
+in \eqref{eq:treeval}.
+
+\step{Recovery of the finite reference}
+Use the completed matching $P_{N,j}$ just constructed for $a$.
+By the first identity and the primal upper bound,
+$\lim_{j\to\infty}\limsup_{N\to\infty}
+\E[\cost(P_{N,j})-\cost(\opt)]=0$. Inequality \eqref{e:jens} applies since the
+inputs are bipartite exponential and the completed rule is a perfect
+matching, including its auxiliary randomness. Thus $\E X(P_{N,j})$
+tends to zero. With $\chi$ the finite optimum indicator this gives
+\begin{equation}\label{eq:finmark}
+ \lim_{j\to\infty}\limsup_{N\to\infty}
+ \E\frac1m\sum_e|a_j(e)-\chi_e|=0 .
+\end{equation}
+Indeed replace $a_j$ first by the scaled matrix, paying the lost mass.
+Its conditional mean representation and convexity of absolute value
+bound the remaining discrepancy by the expected edits plus
+$2\E X(P_{N,j})$.
+
+\step{Positive penalties}
+For a fixed price $\gamma\ge0$ replace the finite surcharge $\gamma\chi$
+by $\gamma a_i$. The error in any normalized matching value or minimum
+is bounded in expectation by $\gamma$ times the error in
+\eqref{eq:finmark}. For the upper bound use the primal approximation
+for $b$ at fixed $i$, let $N$ and then $j$ tend to infinity, and finally
+let $i\to\infty$. Equation \eqref{eq:l1mark} for $a$ gives
+\[
+ B(\gamma)\le \E\sum_{v\sim o} b_{ov}(\xi_{ov}+\gamma a_{ov})
+             =B(0)+e_\la+\gamma(1-d_\la).
+\]
+For the lower bound take $\gamma=\la$ and $p$ from \eqref{eq:pot}
+in \eqref{eq:finitedual}. At fixed $M,i,j$ take $N\to\infty$ and
+then $j\to\infty$. The remaining expected violation is at most
+$\la\E\sum_v |a_i(ov)-a_{ov}|$ by clipped feasibility. Let $i\to\infty$
+using \eqref{eq:l1mark} and \eqref{eq:finmark}, then $M\to\infty$.
+This proves $B(\la)\ge2\E p_o$, giving equality at $\gamma=\la$.
+Subtracting the upper bound for general $\gamma$ from
+$\gamma+B(0)$ proves the subgradient claim.
+\end{proof}
+
+By the independent halves in \eqref{eq:palm}, writing a prime for an
+independent copy and putting $A=Y-X$, we have
+\begin{equation}\label{eq:change}
+ d_\la=\E\left(A+A'-(-X-X')_+\right)_+ .
+\end{equation}
+Indeed an edge newly chosen at the root has
+$\max(0,X+X')<\xi<Y+Y'$, whose interval length is the displayed
+positive part. Also the supporting line in Proposition~\ref{p:pwit}
+and the representation of $E$ in Section~\ref{s:finish} give
+\begin{equation}\label{eq:energy}
+ E(d_\la)=\sup_{\gamma\ge0}\{\gamma d_\la-G(\gamma)\}
+          =\la d_\la-G(\la)=e_\la .
+\end{equation}
+As $G(\la)\ge0$ by testing the finite original optimum and passing to
+the limit, Theorem~\ref{t:limit} gives, with $s=\sqrt{\la}$,
+\begin{equation}\label{eq:scalebounds}
+ c d_\la^3\le e_\la\le \la d_\la,\qquad
+ d_\la\le s/\sqrt c,\qquad e_\la\le s^3/\sqrt c .
+\end{equation}
+Only the lower cubic bound of that theorem is needed here.
+
+\section{The small-penalty limit}\label{s:small}
+
+Set $\la=s^2$ with $0<s\le1$. For each $s$ choose a solution as in
+Lemma~\ref{l:exist}. Constants below may depend on the absolute cubic
+bound but are uniform in $s$. We use $A=Y-X$, $W=X-Z$, so $A+W\ge0$.
+For a vertex viewed in a half-tree let
+\[
+ g_i=\xi_i-X_i-X,\qquad C=\max_{i\ne j}(A_i-g_i).
+\]
+Here $j$ is the original winner. Equations \eqref{eq:coupled} become
+\begin{equation}\label{eq:AW}
+ A=\min(\la+W_j,-C),\qquad W=\max(A_j,C).
+\end{equation}
+Given $X=x$, the winning child type $X_j$ has kernel
+\begin{equation}\label{eq:kernel}
+ K(x,\dd y)=\frac{\ind_{\{y>-x\}}\mu(\dd y)}{r(x)} .
+\end{equation}
+Conditional on this type its marks have the ordinary conditional law.
+Independently, the other children form a Poisson process of gaps $g>0$
+and marks with intensity
+\[
+ \dd g\,\ind_{\{y>-x-g\}}\Prob(X\in\dd y,A\in\dd a,W\in\dd w).
+\]
+Indeed changing variables from length to score gives intensity
+$\dd z\,\ind_{\{y>-z\}}$ times the mark law. Selecting the least
+score $x$ in the Poisson sum imposes a void below $x$ and leaves
+all larger scores independent. Normalizing the intensity at $x$
+gives \eqref{eq:kernel}. These formulas specify versions at each $x$.
+The probability measure
+\[
+ \pi(\dd x)=2r(x)\mu(\dd x)
+\]
+is reversible for $K$, since $\pi(\dd x)K(x,\dd y)$ is symmetric.
+We write $\E_\pi$ for expectation with this changed type law and
+unchanged conditional marks. All unqualified expectations use $\mu$.
+
+\subsection{A moment bound from the original dual slack}
+
+\begin{lem}[Control of positive message changes]\label{l:slackmoment}
+Uniformly as $s\downarrow0$,
+\begin{equation}\label{eq:moment}
+ \E_\pi[A_+^2\min(A_+,1)]=O(s^3).
+\end{equation}
+In particular $\E_\pi[(A_+/s)^{5/2}]=O(1)$ and
+$\E[(A_+/s)^{6/5}]=O(1)$.
+\end{lem}
+
+\begin{proof}
+Let $\eta,\eta'$ be the gaps between the two smallest original scores
+in the two independent halves of \eqref{eq:palm}. On an edge outside
+$a$ write $\xi=X+X'+z$, $z>0$. At its first endpoint the first two
+original scores in the full tree are $X$ and $X+\min(\eta,z)$, and
+similarly at the second. Its original dual slack is therefore
+\begin{equation}\label{eq:slackedge}
+ \xi-p_o^0-p_v^0=\tfrac12\big((z-\eta)_++(z-\eta')_+\big).
+\end{equation}
+By symmetry, summing this slack against $b$ at the root and taking
+expectation gives exactly $e_\la$, since the two endpoint potentials
+sum in expectation to the original expected length. In particular we
+may lower bound $e_\la$ by retaining any subset of newly selected edges.
+
+Fix the second half with $X'=y$ and $A'=t>0$. We claim that for
+$t\ge M s$ with an absolute $M$ sufficiently large, the first half has
+\begin{equation}\label{eq:goodevent}
+ X+y\ge0,\qquad \eta\le t/4,\qquad A\ge-t/4
+\end{equation}
+with probability at least $c_1 r(y)\min(t,1)$ for some $c_1>0$.
+First, \eqref{eq:change} on the event that both halves have
+$X\ge0,A>t/4$ gives
+\[
+ \tfrac{t}{2}\Prob(X\ge0,A>t/4)^2\le d_\la\le s/\sqrt c .
+\]
+Choose $M$ so that the probability on the left before squaring is at
+most $1/4$ whenever $t\ge Ms$. Thus the set of marks
+$\mathcal D=\{X\ge0,A\le t/4\}$ has probability at least $1/4$.
+
+Restrict $x=X$ to $x\ge\max(0,-y)$, with probability
+$\min(1/2,r(y))\ge r(y)/2$. Given this $x$, the winning child is in
+$\mathcal D$ with probability at least $1/4$ by \eqref{eq:kernel}.
+Then $W_j\ge-A_j\ge-t/4$. Among the independent remaining points,
+require at least one with mark in $\mathcal D$ and gap in
+$(0,\min(t/4,1))$. Their mean count is at least
+$\min(t/4,1)/4$. Forbid all points with $A_i-g_i>t/4$.
+The latter set is disjoint from the required set and has intensity at
+most $\int_0^\infty\Prob(A>u)\dd u=\E A_+$, uniformly bounded by
+Lemma~\ref{l:exist}. Independence of disjoint Poisson restrictions and
+$1-e^{-v}\ge v/2$ for $0\le v\le1$ give the asserted probability.
+The first restriction on the other points forces $\eta\le t/4$,
+and the second forces $C\le t/4$. Now \eqref{eq:AW} gives
+\eqref{eq:goodevent}.
+
+On this event every $t/2<z<3t/4$ gives a positive length outside
+$a$ and inside $b$, since $z<A+A'$. Its slack by \eqref{eq:slackedge}
+is at least $t/8$. Integrating in length over this interval and then
+over the halves gives
+\[
+ e_\la\ge \frac{c_1}{32}\E\left[r(X) A_+^2\min(A_+,1)
+                                  \ind_{\{A\ge Ms\}}\right].
+\]
+Use \eqref{eq:scalebounds} and bound the omitted integrand without
+$r(X)$ by $(Ms)^3$ to prove \eqref{eq:moment}.
+
+On $0<A\le1$ the scaled third moment under $\pi$ is now bounded.
+On $A>1$, H\"older's inequality gives
+\[
+ \E_\pi[A^{5/2}\ind_{\{A>1\}}]\le
+ \left(\E_\pi[A^2\ind_{\{A>1\}}]\right)^{5/6}
+ \left(\E_\pi |A|^5\right)^{1/6}=O(s^{5/2}),
+\]
+using the uniform tails. To return to $\mu$, apply H\"older with
+exponents $25/12$ and $25/13$ to $(A_+/s)^{6/5}$ and $1/(2r(X))$
+under $\pi$. The second factor has finite $25/13$ moment since $r(X)$
+has density $2u$ on $0<u<1$ under $\pi$ and $25/13<2$.
+\end{proof}
+
+\subsection{Averaging the conditional equations}
+
+For real $u$ write
+\[
+ H_x(u)=\Prob(A/s>u\mid X=x),\qquad
+ I_x(u)=\Prob(W/s\le u\mid X=x),\qquad
+ F_x(u)=\Prob(C/s\le u\mid X=x).
+\]
+Dependence on $s$ is implicit. Denote by $H(u)$ the function of type
+$x$, and use the same convention for $I,F$. Products are pointwise
+and $K$ acts on the type variable only. With a fresh pair $(X',A')$,
+the independent Poisson competitors give
+\begin{equation}\label{eq:Fc}
+ F_x(u)=\exp\{-s\,T_x(u)\},\qquad
+ T_x(u)=\E\left(A'/s-u-\frac{(-x-X')_+}{s}\right)_+ .
+\end{equation}
+Indeed the interval of gaps contributing a point above $su$ has
+length $(A'-su-(-x-X')_+)_+$. The exponent is finite and continuous
+in $u$, so $C/s$ has no atoms at finite values. Independence of the
+winner and the other points in \eqref{eq:AW} gives the exact relations
+\begin{equation}\label{eq:HI}
+ H(u)=F(-u)\big(1-KI(u-s)\big),\qquad
+ I(u)=F(u)\big(1-KH(u)\big).
+\end{equation}
+These use the strict and weak inequalities as defined, even if a mark
+itself has atoms. Versions for all thresholds can also be obtained
+from conditional laws on rational thresholds by right continuity.
+
+By Lemma~\ref{l:slackmoment}, $T_x(u)$ is uniformly bounded on each
+compact $u$ interval, independently of $x$. In particular $1-F_x(u)=O(s)$
+there. We will also use tightness of $A/s$ from below. Since $-A\le W$,
+for $u>0$ the second equation in \eqref{eq:HI} implies
+\[
+ \Prob_\pi(A/s<-u)\le\Prob_\pi(W/s>u)
+ \le s\,\E(A_+/s)+\pi H(u).
+\]
+The last term is $O(u^{-5/2})$. In fact the first term can be replaced
+by $s\E(A/s-u)_+$, which tends uniformly to zero as $u\to\infty$.
+Tightness under $\pi$ implies tightness under $\mu$ by absolute
+continuity with a fixed integrable density $1/(2r(X))$.
+
+\begin{lem}[Limiting survival function]\label{l:profile}
+From every sequence $s\downarrow0$ we can extract a subsequence along
+which $H_x(u)$ converges, locally uniformly in $u$ and in essential
+supremum over $x$, to a survival function $H_*(u)$ independent of $x$.
+The limiting variable has a finite positive-part moment of order $5/2$.
+With
+\[
+ R(u)=\int_u^\infty H_*(z)\dd z,\qquad \beta=2/3 ,
+\]
+the function is continuously differentiable and satisfies
+\begin{equation}\label{eq:profile}
+ H_*'(u)=\beta\{(1-H_*(u))R(u)-H_*(u)R(-u)\}.
+\end{equation}
+\end{lem}
+
+\begin{proof}
+Eliminating $I$ in \eqref{eq:HI} gives
+\begin{equation}\label{eq:iterate}
+ H(u)=F(-u)\left\{K^2H(u-s)+K\big[(1-F(u-s))(1-KH(u-s))\big]\right\}.
+\end{equation}
+Thus $\|H(u)-K^2H(u-s)\|_\infty=O(s)$ on fixed compact intervals.
+In the uniform coordinates $a=r(x),b=r(y)$, one step is uniform on
+$(1-a,1)$. The two-step density is
+\[
+ \frac{1}{a}\int_{\max(1-a,1-b)}^1\frac{\dd z}{z}
+ =\frac{-\log(1-\min(a,b))}{a}\ge b.
+\]
+It dominates half the density $2b$ of $\pi$. Hence $K^2$ shrinks
+essential oscillation by a factor at most $1/2$. On any compact interval
+iterate \eqref{eq:iterate} for $\lceil\log_2(1/s)\rceil$ steps, bounding
+the errors on a slightly larger compact interval since the total shift
+is $o(1)$. The oscillation of $H(u)$ is at most $O(s)$ by the geometric
+sum and $0\le H\le1$.
+
+Put $H_s(u)=\pi H(u)$. Stationarity gives
+$|H_s(u)-H_s(u-s)|\le C s$ on compact intervals. By monotonicity
+the discrepancy at two points there is at most $C(|u-v|+s)$,
+enlarging the interval by one if necessary. A diagonal subsequence on
+rationals and this bound give locally uniform convergence to a continuous
+nonincreasing $H_*$. Tightness gives its limits $1,0$ at the two ends.
+The oscillation bound proves the conditional assertion. Truncation and
+Lemma~\ref{l:slackmoment} under $\pi$ give the stated limiting moment.
+
+In particular $(X,A/s)$ under the ordinary law converges jointly to
+independent variables of laws $\mu$ and survival $H_*$. This follows
+by integrating $H_x(u)$ against indicators in the type variable.
+For fixed $x,u$, \eqref{eq:Fc} therefore yields
+\[
+ T_x(u)\longrightarrow r(x)R(u).
+\]
+To justify the moving threshold, first truncate the positive part of
+$A'/s$ at height $M$. The discarded expectation tends to zero uniformly
+as $M\to\infty$ by the $6/5$ moment under $\mu$. With this truncation,
+the contribution where $X'<-x$ is confined to a strip of width
+$s(M+|u|)$, of vanishing probability by the bounded logistic density.
+On $X'>-x$ joint convergence applies with a null boundary. The same
+limits hold for a shift $u\mapsto u-s$ by the Lipschitz bound on $T_x$.
+It follows that $(1-F_x(u))/s\to r(x)R(u)$, boundedly on compact
+threshold ranges.
+
+Subtract $K^2 H(u-s)$ from \eqref{eq:iterate}, integrate against $\pi$,
+and divide by $s$. The first term from $F(-u)-1$ tends to
+$-H_*(u)R(-u)\int r\dd\pi$. In the second term replacing the outer
+$F(-u)$ by one has error $O(s)$ after division. Invariance of $\pi$
+then gives the limit $(1-H_*(u))R(u)\int r\dd\pi$. Here
+$\int r\dd\pi=\int_0^1 2z^2\dd z=2/3$. These are limits of the backward
+differences $(H_s(u)-H_s(u-s))/s$, which are uniformly bounded on
+compacts. Integrate over any $[a,b]$. The left integral tends to
+$H_*(b)-H_*(a)$ by the convergence of the two endpoint averages.
+Dominated convergence on the right proves \eqref{eq:profile} with a
+continuous right side.
+\end{proof}
+
+\subsection{Selection of the solution and evaluation of the limit}\label{s:select}
+
+Define for $v\ge0$, with $u=v/\sqrt\beta$,
+\[
+ P(v)=\sqrt\beta\,R(u),\quad Q(v)=\sqrt\beta\,R(-u),\quad
+ h(v)=H_*(u),\quad k(v)=H_*(-u).
+\]
+By \eqref{eq:profile} these functions solve the four differential
+equations in \eqref{eq:shoot}. Initially we know $P(0)=Q(0)$ and
+$h(0)=k(0)$. Differentiating shows
+\[
+ (hk-PQ)'=Pk-hQ-(-hQ+Pk)=0 .
+\]
+Here the control of the tails is important. The $5/2$ moment in
+Lemma~\ref{l:profile} gives $P(v)=O(v^{-3/2})$ as $v\to\infty$,
+while $Q(v)\le Q(0)+v$. Since $h(v)\to0$ and $k(v)\to1$, the
+constant is zero. In particular $P(0)=h(0)=b$. If at any finite
+$v$ one had $P(v)=0$, its tail-integral definition and continuity would give $h(v)=0$
+as well. The system preserves $P=h=0$ in both time directions by
+uniqueness for polynomial differential equations. This would give
+zero initial data for all four functions, contrary to $k(\infty)=1$.
+Thus $P>0$, $Q\ge P>0$, and $hk=PQ$ implies $h,k>0$.
+This proves existence in Theorem~B.
+
+\step{Uniqueness by comparison}
+On any positive solution from \eqref{eq:shoot} set $z=k/Q$. The first
+integral $hk=PQ$ holds for every trial initial value by equality at
+zero. In these variables the system is
+\begin{equation}\label{eq:coop}
+ P'=-P/z,\qquad Q'=zQ,\qquad z'=z(P+Q)-1-z^2,
+ \qquad (P,Q,z)(0)=(b,b,1).
+\end{equation}
+Each right side is nondecreasing in the other two variables in the
+positive region. Thus increasing $b$ increases all three coordinates
+weakly throughout any common interval of positivity. For a direct
+proof, the difference of the larger and smaller solutions solves a
+linear system with coefficient matrix the Jacobian averaged on their
+joining segment. On any compact time interval the off-diagonal entries
+are nonnegative and the diagonal entries are bounded. Multiplying the
+difference by $e^{Cv}$ for sufficiently large $C$ makes all matrix
+entries nonnegative. Successive iteration of the integral equation
+preserves nonnegativity and converges by the exponential series bound
+for bounded matrices. If $b_2>b_1$, this gives
+\[
+ \frac{Q_2(v)}{Q_1(v)}
+ =\frac{b_2}{b_1}\exp\left(\int_0^v(z_2(w)-z_1(w))\dd w\right)
+ \ge b_2/b_1>1 .
+\]
+But every admissible solution has $Q(v)/v\to1$ by $Q'=k\to1$.
+This proves uniqueness, and determines the whole limiting survival
+function on both half-lines.
+
+\step{Disagreement}
+Let $U,U'$ be independent with survival $H_*$. Divide
+\eqref{eq:change} by $s$ and pass to the limit. The positive part
+is bounded by $A_+/s+A'_+/s$, uniformly integrable by
+Lemma~\ref{l:slackmoment}. With positive parts truncated, the part
+where $X+X'<0$ has vanishing contribution by the same shrinking-strip
+argument as in Lemma~\ref{l:profile}. On $X+X'>0$ joint convergence
+and independence in the limit apply. By symmetry of the logistic law,
+$\Prob(X+X'>0)=1/2$. Thus
+\begin{equation}\label{eq:coefd}
+ \lim_{\la\downarrow0}\frac{d_\la}{\sqrt\la}
+ =\frac12\E(U+U')_+
+ =\frac12\int_{\mathbb R}H_*(u)H_*(-u)\dd u
+ =\frac{1}{\sqrt\beta}\int_0^\infty P(v)Q(v)\dd v=:D_* .
+\end{equation}
+The integral identity counts the length of $(-U',U)$ when nonempty.
+The last equality uses $hk=PQ$ and the two equal halves of the
+integral. Moreover $0<PQ=hk\le h=-P'$, so $0<J\le b$. Every sequence
+has a subsequence giving the same value by the uniqueness argument.
+This proves the full limit, with no consistency requirement on the
+selection of the positive-penalty laws across different $\la$.
+
+\step{From the supporting slope to the cubic equivalent}
+The function $G$ is convex, nondecreasing and $1$-Lipschitz with
+$G(0)=0$ by Proposition~\ref{p:pen} and concavity of a minimum of
+affine functions. At differentiability points its derivative equals
+$d_\la$ by Proposition~\ref{p:pwit}. Integrating \eqref{eq:coefd}
+therefore gives
+\[
+ G(\la)=\left(\tfrac23 D_*+o(1)\right)\la^{3/2}.
+\]
+For $0<\epsilon<D_*$, bound $G$ between
+$\tfrac23(D_*\pm\epsilon)\la^{3/2}$ on $[0,\la_0]$ for some
+$\la_0>0$. For $t<G(\la_0)/\la_0$, no $\la\ge\la_0$ improves on
+$\la=0$ in $E(t)=\sup_{\la\ge0}(\la t-G(\la))$, by convexity.
+For each $a=D_*\pm\epsilon$ the maximum of
+$\la t-\tfrac23 a\la^{3/2}$ occurs at $(t/a)^2$ and equals $t^3/(3a^2)$.
+These maximizers are in $[0,\la_0]$ for small $t$. Squeezing and then
+sending $\epsilon$ to zero yields
+\begin{equation}\label{eq:finalcoef}
+ \lim_{t\downarrow0}\frac{E(t)}{t^3}
+ =\frac{1}{3D_*^2}=\frac{\beta}{3J^2}=\frac{2}{9J^2}.
+\end{equation}
+The per-vertex conversion uses $\ep(\delta)=E(2\delta)/2$ from
+Theorem~\ref{t:limit}. This proves the analytic assertions of Theorem~B.
+
+\section{Numerical certificate and comparison with the 2003 fit}\label{s:num}
+
+\subsection{An enclosure using two initial values}\label{s:interval}
+
+Write $J_b(V)=\int_0^V P_b(v)Q_b(v)\dd v$ for a trial solution of
+\eqref{eq:shoot} and let $b_*$ be the unique admissible initial value.
+Use the exact rational decimals
+\[
+ b_-=0.73232280479010,\qquad b_+=0.73232280479013,\qquad V=13/2 .
+\]
+The interval calculation described below gives these outward bounds
+at $V$ and certifies $k>0$ on $[0,V]$ for both trials.
+\[
+\renewcommand{\arraystretch}{1.35}
+\begin{array}{c|cc}
+ &b_-& b_+\\ \hline
+ k(V)&[0.99811,0.99812]&[1.00240,1.00241]\\
+ k'(V)&[-0.01332,-0.01331]&[0.01700,0.01701]\\
+ 10^{12}P(V)&[8.862,8.863]&[8.899,8.900]\\
+ J_b(V)&[0.64580128545848,0.64580128545849]&
+ [0.64580128545941,0.64580128545942]
+\end{array}
+\]
+For these trials $Q$ is increasing, so $z=k/Q>0$ and $P'=-P/z$
+gives $P>0$ throughout. The comparison in \eqref{eq:coop} applies.
+If $b_*\le b_-$ then $k'/Q=(P+Q)z-1$ at $V$ for the admissible
+solution would be negative, contradicting monotonicity of $k$.
+If $b_*\ge b_+$ then $k(V)=z(V)Q(V)>1$, also impossible.
+Hence $b_-<b_*<b_+$. The same comparison bounds the integral on
+$[0,V]$. For the remaining part, on the admissible solution only,
+\[
+ 0\le\int_V^\infty PQ\dd v=\int_V^\infty hk\dd v
+       \le\int_V^\infty h\dd v=P(V).
+\]
+Thus
+\[
+ 0.64580128545848\le J_{b_-}(V)\le J
+ \le J_{b_+}(V)+P_{b_+}(V)\le0.64580128546832.
+\]
+The last bound uses the unrounded enclosures in the code.
+Inverting the squared interval in \eqref{eq:finalcoef} proves the
+numerical assertion of Theorem~B. It also gives
+$0.79094181230<D_*<0.79094181232$ by squaring the endpoints
+and comparing with $3J^2/2$.
+
+\step{Interval arithmetic}
+Run \texttt{python3 checks/certify.py}
+for the enclosure.
+The command \texttt{sh checks/replay.sh} runs all fourteen checks
+from the unpacked archive.
+The Python program uses 832 steps of size $1/128$ with
+Taylor polynomials of degree 46 for \eqref{eq:shoot} and $J'=PQ$,
+$J(0)=0$. Endpoints are integers in units of $2^{-192}$. Addition
+and subtraction are exact, products take the extreme endpoint products,
+and all divisions round down on the left and up on the right.
+For the coefficients scaled by the step size, if $a_n$ denotes the
+order-$n$ vector and $F$ the vector field, the code uses
+\[
+ a_{n+1}=\frac{[t^n]F(\sum_{i=0}^n a_i t^i)}{128(n+1)} .
+\]
+Polynomial products use finite convolution. The sum of the scaled
+coefficients encloses the Taylor polynomial at the next grid point.
+
+The code checks at each step start that $|P|,|Q|\le8$,
+$|h|,|k|\le2$ and $k>1/2$. In the box of radius $1/2$ around these
+four starting values, all four absolute derivatives are bounded by
+$9+18(5/2)=54$. Since $54/128<1/2$, a first-exit argument gives existence
+through the step, containment in the box and $k>0$ throughout.
+The integral coordinate does not feed back into the others.
+
+At any point in the box, the unscaled order-$n$ Taylor coefficients
+of the four coordinates are bounded in absolute value by $9\cdot19^n$.
+Indeed this holds at order zero. At order $n+1$ the coefficient recursion
+bounds each by
+\[
+ \frac{9+2(n+1)9^2}{n+1}\,19^n\le 9\cdot19^{n+1}.
+\]
+For the integral coordinate the same bound holds at positive orders
+by the single convolution for $PQ$. Taylor's theorem at an intermediate
+point bounds each step remainder by $9(19/128)^{47}$. The program
+enlarges every component interval by this amount rounded up on the
+integer grid after every step. This proves enclosure by induction,
+including propagation of all previous errors. Only the two trial
+solutions require numerical integration.
+
+\subsection{Comparison with Aldous and Percus}\label{s:table}
+
+The exponent agrees with the $d=1$ matching prediction of
+Aldous and Percus \cite[pp.~11212--11213, Table~1]{AP}.
+The coefficient in their numerical fit, $2.3$, differs from
+\eqref{eq:finalcoef}. Their matching formulas use the probability
+of a changed partner at a uniform vertex and the mean matched length
+minus $\pi^2/6$. In these units the coefficient is $\kappa$.
+Dividing both the distance count and the length excess by the vertex
+count in $K_N$ gives $4\kappa\in(2.13132494160,2.13132494172)$
+instead. The two factors of two follow directly from $m=N/2$.
+In the convention of \cite[eqs.~(13)--(15) and Fig.~2]{PPR}, changing the cost
+normalization alone gives $\kappa/2$ for excess per vertex against
+the changed fraction of matched edges.
+
+\step{An exact consistency test}
+For an optimizer at penalty $\la$, write $(d,e)$ for its original
+disagreement and excess. Comparison with $\opt$ forces
+$0\le e\le\la d$. For two prices $\la_i<\la_j$, testing their
+solutions against each other gives
+\begin{equation}\label{eq:slopes}
+ \la_i(d_j-d_i)\le e_j-e_i\le\la_j(d_j-d_i).
+\end{equation}
+These constraints hold on every finite instance, in expectation,
+and for limits of such pairs. They also follow from
+\eqref{eq:energy}. At small penalties \eqref{eq:coefd} and the
+asymptotic for $G$ give $e_\la/(\la d_\la)\to1/3$.
+
+The last matching row of \cite[Table~1]{AP} gives
+$(\la,d,e)=(0.20,0.340,0.089)$, whereas $\la d=0.068$.
+All ten matching rows violate the single-price test even allowing
+$0.0005$ rounding in both $d,e$ and $0.005$ in the price.
+Even a common change of units cannot make all the printed data exact
+optimizer pairs up to that rounding. Indeed, any fixed positive
+rescalings reduce to replacing the middle term in \eqref{eq:slopes}
+by $r(e_j-e_i)$ for one $r>0$. From prices $0.18,0.20$ one needs
+\[
+ r\ge \frac{0.175\cdot0.016}{0.010}=0.28,
+ \qquad\text{whereas prices }0.14,0.16\text{ require}\qquad
+ r\le\frac{0.165\cdot0.020}{0.013}=\frac{33}{130}.
+\]
+The check \texttt{table.py} does this arithmetic with exact fractions.
+
+\step{What the disagreement column implies}
+The price and disagreement columns offer a separate check.
+For this calculation alone, take their printed central values as
+exact and leave the excesses unknown. Put $d_0=\la_0=e_0=0$.
+Summing \eqref{eq:slopes} over adjacent pairs gives
+\[
+ L_i=\sum_{j=1}^i\la_{j-1}(d_j-d_{j-1})\le e_i
+ \le\sum_{j=1}^i\la_j(d_j-d_{j-1})=U_i.
+\]
+At $\la_{10}=0.20$ this places $e_{10}$ between $0.01912$ and
+$0.02592$, far below $0.089$. Fitting $e_i=a d_i^3$ by unweighted
+least squares through the origin gives $a=\sum_i d_i^3 e_i/\sum_i d_i^6$.
+The printed excesses give $2.30623<a<2.30624$, reproducing the
+reported $2.3$ to one decimal. Substituting $L_i,U_i$ instead shows
+that any excesses compatible with those prices and disagreements
+must give $0.46437<a<0.68396$. Finally,
+\eqref{eq:coefd}--\eqref{eq:finalcoef} imply
+$\la/(3d_\la^2)\to\kappa$. At the smallest printed price this
+ratio is $0.02/(3\cdot0.112^2)=0.53146\ldots$.
+The last comparison is a finite-price diagnostic and supplies
+no error bound on the limit.
+
+\step{The sign of the printed recursion}
+The distinguished candidate in the displayed $Y$ recursion of
+\cite[p.~11212]{AP} is $\xi_j-(Z_j+\la)$, whereas the inclusion rule
+on the same page charges $+\la$ to the selected original edge.
+The latter cost gives $\xi_j+\la-Z_j$ in \eqref{eq:coupled},
+as required by the directed identity \eqref{eq:msg}. Compare the
+positive surcharge in \cite[eqs.~(19)--(22)]{PPR}.
+
+In fact the printed minus sign cannot have an integrable fixed point
+with $X\sim\mu$ and the ordering $Y\ge Z$ of Lemma~\ref{l:exist}
+when $\la>0$. To see this, let $j$ be the least original score
+and suppose the mark law has positive probability of $Y-Z<\la$.
+The winner has positive probability of this mark event, since its
+type has law $\int\mu(\dd x)K(x,\dd y)$ equivalent to $\mu$, with
+the same conditional marks. Given $X=x$ and the winning marks,
+there is positive probability that all other $\xi_i-Y_i$ exceed
+$\xi_j-Y_j$. The violating points have finite intensity, bounded by
+$\E(\xi_j-Y_j+Y')_+$ with the winning score held fixed and $Y'$ a
+fresh mark. On this event the output $Z$ is $\xi_j-Y_j$ and the
+printed candidate $\xi_j-Z_j-\la$ is strictly smaller, a contradiction.
+Thus $Y-Z\ge\la$ almost surely.
+
+It follows that the winner of $\xi_i-Y_i$ must always be $j$,
+since otherwise an unchanged candidate gives output $Y\le Z$.
+This forces $A=Y-X$ to be constant. Indeed, if $\Prob(A\le a)>0$
+and $\Prob(A\ge a+\epsilon)>0$ for some $\epsilon>0$, restrict
+both events to types above a sufficiently negative finite $-M$ so
+they still have positive probabilities. Conditional on $X>M$, there
+is positive probability of a winning child in the first event and an
+independent competitor in the second at original gap below $\epsilon$.
+That competitor beats the winner in the $Y_i$ scores. Finally if
+$A=a$ almost surely then $Z=X-a$ almost surely. The printed
+distinguished candidate is then $X+a-\la$, incompatible with
+$Y=X+a$.
+
+These are two distinct discrepancies in the published formulas and
+numbers. They establish why the printed fit cannot be used to identify
+the coefficient of the stated optimization problem. The published
+Monte Carlo entries are estimates. Rounding bounds are not statistical
+error bounds, and neither the table nor the sign discrepancy identifies
+which computation generated the reported estimates.
+
+\section{Finite checks for Theorems A and \texorpdfstring{$1$--$2$}{1--2}}\label{s:checks}
+
+The first twelve Python checks in the archive concern Theorems~A, \ref{t:finite}, \ref{t:limit}, and the second-best gap remark in Section~\ref{s:exc}, while \texttt{certify.py} and \texttt{table.py} verify Section~\ref{s:num}.
+All limit arguments above are analytic. We give two examples that help
+separate properties of the finite problem from the assertions in the limit.
+
+\step{Exact and approximate marks}
+Consider $K_{3,3}$ with length matrix $\big(\begin{smallmatrix}1&2&3\\4&1&2\\2&4&1\end{smallmatrix}\big)$ between two triples of vertices, and $K_6$ formed by adding all within-triple edges of length $2$. Take inner parameters $T_0=2$, $d_0=4$, $\tau_0=\log 2$, so surviving edge activities $z_e=e^{\tau_0(T_0-w_e)}$ equal $1$ or $2$.
+\begin{enumerate}
+ \item \emph{Truncated depth-$2$ estimates can violate the total mass bound.} On $K_6$, the clipped symmetrized depth-$2$ approximations $\widetilde{p}_G(e)$ of Section~\ref{s:gibbs} sum to $3067726/831215>3=m$, so no matching distribution has those marginals. Accordingly, \eqref{e:lip} uses exact Gibbs probabilities $f_e$, while truncated estimates enter \eqref{e:master} through uniform error bounds.
+ \item \emph{Finite marked-value increments differ across graphs.} On these inputs, the exact deficits are $x_{\opt}(f)=1/2$ on $K_{3,3}$ and $28/41$ on $K_6$. At $\la=1/5$, the marked-value increments are $1/10$ and $13/205$, differing by $3/82=\la(28/41-1/2)$, even though the true bipartite penalized excess is exactly $1/5$. These are pointwise comparisons with different graph sizes. The expectation in \eqref{e:transfer} is a separate quantity.
+\end{enumerate}
+
+\step{Exact continuous duality on $K_{2,2}$ and $K_4$}
+On $K_{2,2}$ ($r=2$) and $K_4$ ($r=3$), the $r$ perfect matchings are pairwise edge-disjoint, with normalized costs given by independent copies of $(r-1)Y$, where $Y\sim\mathrm{Gamma}(2,1)$ has density $xe^{-x}$. Letting $G$ be the gap between the two smallest costs and conditioning on the minimum gives
+\[
+ \Prob(G>t)=re^{-t}\int_0^\infty xe^{-rx}\big(1+x+t/(r-1)\big)^{r-1}\dd x
+ =e^{-t}\begin{cases}1+t/2 &(r=2),\\ 1+5t/9+t^2/12 &(r=3).\end{cases}
+\]
+At penalty $t\ge 0$, the penalized increment is $\E\min(t,G)$, the expected disagreement is $\delta=\Prob(G<t)$, and the excess $\E[G\ind_{\{G<t\}}]=\E\min(t,G)-t(1-\delta)$ verifies \eqref{e:dual} identically, with mean zero-overlap excesses per matched edge $\E G=3/2$ ($K_{2,2}$) and $31/18$ ($K_4$).
+
+In particular, on $K_{2,2}$ with $0<s<1$ the sample objective
+in \eqref{e:jsample} is $\min(\la,G)-\la(1-s)$ and is maximized at
+$\la=G$. Thus $J_2(s)=sG<D_2^{\bi}(s)=G$ almost surely. Writing
+$q_s$ for the $s$-quantile of $G$ gives
+\[
+ E_2^{\bi}(s)=s\,\E[G\mid G<q_s]<s\,\E G=\E J_2(s)<\E D_2^{\bi}(s).
+\]
+Both finite inequalities can therefore be strict.
+
+\step{Checking the passage to a typical instance}
+Run \texttt{sh checks/replay.sh} from the unpacked archive. Eight scripts from the finite and expected-overlap analysis test the
+constant arithmetic, assignment and tree identities, exploration,
+cycle and completion steps, Gibbs marginals and duality, and \texttt{second\_best\_check.py} verifies the $3\times 3$ counterexample in Section~\ref{s:exc}. The archive's
+README gives the correspondence. Three additional scripts test the
+following statements for Theorem~A, and \texttt{certify.py} and \texttt{table.py} verify Theorem~B and Section~\ref{s:num}.
+\begin{itemize}
+\item \texttt{concentration\_checks.py} tests Lemmas~\ref{l:atom}
+and~\ref{l:fixed} on discrete product laws and examples in both
+families. It checks 43,278 changes of a coordinate and 1,854 conditional
+variance estimates using rational arithmetic.
+\item \texttt{cycle\_witness.py} constructs the matching in
+\eqref{e:witness} for 1,343 targets, including both empty and nonempty
+prefixes, with exact rational multipliers.
+\item \texttt{verify\_rounding.py} checks \eqref{e:sharp} by enumeration
+independently of the rotation. It tests every cost array on $K_{2,2}$
+and $K_4$ with entries in $\{1,2,3\}$ and on $K_{3,3}$ and $K_6$ with
+entries in $\{1,2\}$, plus 27 larger examples. For all 34,117 inputs
+it computes \eqref{e:modulus} and the dual at the grid endpoints.
+Every matching of size $m-1$ can be enumerated by deleting one edge of
+a perfect matching, since its two free vertices are adjacent in the
+original graph. The dual at a grid point is obtained by testing zero and
+all nonnegative line intersections in \eqref{e:jsample}, since it is
+piecewise affine in the multiplier and eventually nonincreasing.
+The 101,586 interval comparisons cover the continuum of targets.
+\end{itemize}
+
+\step{Acknowledgments and research assistance}
+The author acknowledges material research assistance from \emph{Beyond},
+the research system operated by Nth Research Collective, in developing
+and checking the derivations, rational bounds, interval-arithmetic
+certificates, and finite verification scripts. Sole authorship and full
+responsibility for the paper rest with Ian D'Ambrosio.
+
+{\raggedright
+\begin{thebibliography}{17}
+\bibitem{Ald}
+D.~J. Aldous, \emph{The $\zeta(2)$ limit in the random assignment problem}, Random Structures \& Algorithms \textbf{18} (2001), no.~4, 381--418.
+\href{https://doi.org/10.1002/rsa.1015}{doi:10.1002/rsa.1015}.
+
+\bibitem{AB}
+D.~J. Aldous and A.~Bandyopadhyay, \emph{A survey of max-type recursive distributional equations}, Annals of Applied Probability \textbf{15} (2005), no.~2, 1047--1110.
+\href{https://doi.org/10.1214/105051605000000142}{doi:10.1214/105051605000000142}.
+
+\bibitem{AP}
+D.~Aldous and A.~G. Percus, \emph{Scaling and universality in continuous length combinatorial optimization}, Proceedings of the National Academy of Sciences \textbf{100} (2003), no.~20, 11211--11215.
+\href{https://doi.org/10.1073/pnas.1635191100}{doi:10.1073/pnas.1635191100}.
+
+\bibitem{Ban04}
+A.~Bandyopadhyay, \emph{Bivariate uniqueness and endogeny for the logistic recursive distributional equation}, \href{https://arxiv.org/abs/math/0401389}{arXiv:math/0401389} (2004, revised 2006).
+
+\bibitem{BGKNT}
+M.~Bayati, D.~Gamarnik, D.~A. Katz, C.~Nair, and P.~Tetali,
+\emph{Simple deterministic approximation algorithms for counting matchings},
+Proceedings of the 39th Annual ACM Symposium on Theory of Computing (STOC 2007), 122--127.
+
+\bibitem{BBGS}
+A.~Berger, V.~Bonifaci, F.~Grandoni, and G.~Sch\"afer,
+\emph{Budgeted matching and budgeted matroid intersection via the gasoline puzzle},
+Mathematical Programming, Series A.
+\href{https://doi.org/10.1007/s10107-009-0307-4}{doi:10.1007/s10107-009-0307-4}.
+
+\bibitem{BLS}
+C.~Bordenave, M.~Lelarge, and J.~Salez, \emph{Matchings on infinite graphs},
+Probability Theory and Related Fields \textbf{157} (2013), no.~1--2, 183--208.
+
+\bibitem{FS07}
+A.~Frieze and G.~B. Sorkin, \emph{The probabilistic relationship between the assignment and asymmetric traveling salesman problems},
+SIAM Journal on Computing \textbf{36} (2007), no.~5, 1435--1452.
+
+\bibitem{LW}
+S.~Linusson and J.~W\"astlund, \emph{A proof of Parisi's conjecture on the random assignment problem}, Probability Theory and Related Fields \textbf{128} (2004), no.~3, 419--440.
+\href{https://doi.org/10.1007/s00440-003-0308-9}{doi:10.1007/s00440-003-0308-9}.
+
+\bibitem{MP85}
+M.~M\'ezard and G.~Parisi, \emph{Replicas and optimization}, Journal de Physique Lettres \textbf{46} (1985), no.~17, L771--L778.
+
+\bibitem{MP87}
+M.~M\'ezard and G.~Parisi, \emph{On the solution of the random link matching problems}, Journal de Physique \textbf{48} (1987), no.~9, 1451--1459.
+
+\bibitem{Mor26}
+G.~Mordant, \emph{A central limit theorem for the random assignment problem}, \href{https://arxiv.org/abs/2608.05123}{arXiv:2608.05123} (2026).
+
+\bibitem{NPS}
+C.~Nair, B.~Prabhakar, and M.~Sharma, \emph{Proofs of the Parisi and Coppersmith--Sorkin random assignment conjectures}, Random Structures \& Algorithms \textbf{27} (2005), no.~4, 413--444.
+\href{https://doi.org/10.1002/rsa.20084}{doi:10.1002/rsa.20084}.
+
+\bibitem{PPR}
+A.~Pagnani, G.~Parisi, and M.~Rati\'eville, \emph{Near optimal configurations in mean field disordered systems}, Physical Review E \textbf{68} (2003), 046706 (\href{https://arxiv.org/abs/cond-mat/0307250}{arXiv:cond-mat/0307250}).
+
+\bibitem{PW18}
+G.~Parisi and J.~W\"astlund, \emph{Mean field matching and TSP in pseudo-dimension 1}, \href{https://arxiv.org/abs/1801.00034}{arXiv:1801.00034} (2018).
+
+\bibitem{Shk26}
+J.~Shkrob, \emph{Free energy of the bipartite random assignment problem}, \href{https://arxiv.org/abs/2611.30801}{arXiv:2611.30801} (2026).
+
+\bibitem{Was12}
+J.~W\"astlund, \emph{Replica symmetry of the minimum matching},
+Annals of Mathematics \textbf{175} (2012), 1061--1091.
+\href{https://doi.org/10.4007/annals.2012.175.3.2}{doi:10.4007/annals.2012.175.3.2}.
+
+\end{thebibliography}
+}
+
+\end{document}
