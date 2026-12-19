@@ -1,0 +1,130 @@
+\begingroup
+\newcommand{\whereis}[1]{\S\ref{sec:#1}}
+\newcommand{\rulehead}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\rulehead{Parameters and conventions for Algorithm~1.}
+Every run uses the original costs $C_{ij}$ for $i\ne j$. A pin fixes an
+arc. Initially each city forms a path. Rows are path ends and columns
+are path starts. The wiring $q$ sends each start to its end.
+
+\medskip
+\noindent\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}ll@{}}
+\hline
+\rule{0pt}{2.6ex}Runs & $L=\lceil\log_2 n\rceil$, $C_0=1,\ldots,L$, $R_0=L^{10^{23}}$, $R=\lfloor n^{21/25}\rfloor$ & \whereis{restart}\\[3pt]
+Stage $r$ & $J=\lceil\log_2 r\rceil$, $H=\sqrt{n/r}$, $K=\lfloor r^{.008}\rfloor$ & \whereis{stage}\\[3pt]
+Lengths & $h'=\lfloor\sqrt n/r^{500}\rfloor$, $\ell=\lfloor H/r^{.001}\rfloor$, $h=4\lceil H\rceil J^{40}$ & \whereis{stage}\\[3pt]
+Depth limits & Initial: $r$ if $r<R_0$. Main: $d_1=\lceil 10^9r/J\rceil$. & \whereis{stage}\\[3pt]
+Switch & $|\operatorname{supp}\sigma|\le H/r^{.045}$, at most $J^2$ chords, & \whereis{stage}\\
+ & $\operatorname{cost}(P\sigma)-A\le T_r=2^{\lceil\log_2(r^{.06}/(nH))\rceil}$ & \\[3pt]
+Last search & $\kappa_{\rm l}=\lceil n^{8/11}\rceil$, $p_{\rm l}=L^3/\kappa_{\rm l}$, $g=\lceil n^{3/11}\rceil$ & \whereis{lastrule}\\[2pt]
+ & $w=\lfloor n^{5/11}/L^2\rfloor$, $u=\lfloor n/4\rfloor$, $z=\lfloor n/100\rfloor$ & \\[3pt]
+\hline
+\end{tabular*}
+
+\rulehead{Auxiliary data (\whereis{data}, \whereis{lastmoment}).}
+Take $b=n^3$ leading bits from the cyclically next entry of each row,
+using terminating expansions. In row 1 take another $b$ bits per priority,
+in fixed order. Use each row's residual fraction as its diagonal.
+Ignore supplied loops. If a nonloop cost lies outside $[0,1)$, use fixed data instead. Resolve all
+unspecified choices by fixed orders.
+
+\rulehead{Priorities (\whereis{stage}, \whereis{lastrule}).}
+Use the least priority. Index by the least original row of the cycle and
+the following data. For shortest cycles use birth depth, separately for
+each phase. Preserve the birth priority while the same cycle survives.
+For main rule 3 use a third priority table at current depth. Reuse tables across
+branches and starts. For the last search regenerate the data with one
+priority table indexed by epoch number along the branch, length and least row.
+
+\rulehead{Catalogue (\whereis{stage}).}
+Remove the least row. Let $d_j$ be the least matching cost leaving $j$
+free, minus the least such cost over all columns. Restore the row.
+The arrow $i\to P^{-1}(j)$ is tight if $j$ minimizes $C_{ij}+d_j$.
+Other arrows are chords. Require unique optima for the square, each hole
+and the choice of cheapest hole. Require only matched tight cells plus
+one alternative per nonrestored row, forming a tree to the restored row.
+For $r<R_0$ keep only chords with forced minimum at most $A+T_r$ and
+require at most $r^3$ survivors. Split on a shortest cycle if a check fails.
+Otherwise enumerate cyclic
+lists of one to $J^2$ chords. Join them by the forced tight paths.
+Keep each simple cycle of at least two rows satisfying the switch bounds once.
+
+\rulehead{Expansion (\whereis{lastrule}).}
+From one vertex grow $S$ to $\min(2|S|,z)$ using only old parents.
+Repeat to size $z$. Use arrows $x\to y$ with $C_{x,P(y)}\le p_{\rm l}$,
+reversed for backward growth. Keep one path per vertex. Use fixed orders
+and only the indicators. On failure take $S$ before the failed step.
+Peel rows $S$ forward or columns $P(S)$ backward, using the tested $P$.
+
+\rulehead{Table (\whereis{restart}).}
+On the original input minimize path cost from 1 by visited set and last
+city. Start at $\{1\}$ with cost zero. Append each unused city in turn.
+Close full paths to 1 and return a cheapest tour by backtracking.
+
+\newpage
+\newcounter{searchline}
+\newcommand{\stepat}[3]{\stepcounter{searchline}%
+  \hbox to \linewidth{\makebox[1.7em][r]{\scriptsize\arabic{searchline}}%
+  \hskip .8em\hskip #1em\relax #3\hfil\quad{\footnotesize\whereis{#2}}}}
+\newcommand{\blockspace}{\vskip 5pt}
+\noindent\begin{minipage}{\linewidth}
+\hrule height .8pt\vskip 5pt
+\textbf{Algorithm 1.} Minimum directed tour on $n\ge2$ cities\hfill\textit{Definition}\par
+\vskip 4pt\hrule\vskip 6pt
+\fontsize{9.5}{12.2}\selectfont
+\stepat{0}{restart}{\textbf{Interleave} runs $C_0=1,\dots,L$ one step each in separate memories. Return the first answer.}
+\stepat{1}{restart}{Set $r\gets C_0L$. If $n<4$, $r>R_0$ or $R_0>R$, use the table.}
+\stepat{1}{data}{Generate the stage diagonals and priorities from the input.}
+\stepat{1}{restart}{\textbf{Repeat.} If the applicable depth limits sum to at least $n/2$, use the table.}
+\stepat{2}{stage}{Run stage $r$ from the root. Return its tour on success.}
+\stepat{2}{restart}{On failure at $r=R$, run the last search on the original input and return its answer.}
+\stepat{2}{restart}{Otherwise set $r_{\rm end}\gets R_0$ if $r<R_0$, else $R$. Set $r\gets\min(r_{\rm end},\lceil(1+10^{-9})r\rceil)$.}
+\blockspace
+\stepat{0}{branch}{\textbf{Queue.} Start each search with only the unpinned root. Solve every node on insertion.}
+\stepat{1}{branch}{Keep feasible nodes by minimum assignment cost $A$ plus pin costs. Break ties by insertion.}
+\stepat{1}{branch}{\textbf{Extract} the least key. If $\lambda=qP$ for its minimizer $P$ is one cycle, expand and return the tour.}
+\stepat{1}{branch}{\textbf{Split}$(S)$: branch on every pin $(i,j)$ with $i\in S$, $q(j)\notin S$. Insert all children.}
+\stepat{2}{branch}{For each pin delete row $i$ and column $j$. Replace label $i$ by the old $q(j)$.}
+\stepat{1}{branch}{\textbf{Rank}: keep pins and restrictions. Branch on the first differing row in increasing order.}
+\stepat{2}{branch}{Fix earlier entries of $P$. Forbid its entry in the chosen row. Rank permanently in each part.}
+\blockspace
+\stepat{0}{stage}{\textbf{Stage} $r$: start at depth zero, in the initial phase if $r<R_0$, otherwise in the main phase.}
+\stepat{1}{stage}{\textbf{Repeat}: extract and test. On extraction $2^r$ fail the stage if the test fails.}
+\stepat{1}{branch}{If already ranking, rank and continue. Each branch action ends this extraction.}
+\stepat{1}{stage}{Fail at the phase limit in pins. Otherwise let $s_*$ be the shortest cycle length in $\lambda$.}
+\stepat{1}{stage}{\textbf{Initial}: if $s_*\le h'$, split on a shortest cycle.}
+\stepat{2}{stage}{Otherwise enter main here at depth zero with new priorities for this subtree.}
+\stepat{1}{stage}{\textbf{Main}: call cycles of length $\le h$ short. Use the first applicable rule.}
+\stepat{2}{stage}{1. If $s_*\le\ell$, split on a shortest cycle.}
+\stepat{2}{stage}{2. If $s_*>h$, rank.}
+\stepat{2}{stage}{3. If at least $K$ cycles are short, split on the least-priority short cycle at this depth.}
+\stepat{2}{stage}{4. Otherwise run correction on a copy of $\lambda$. Keep the original key and pins.}
+\stepat{3}{stage}{Build the catalogue switch list. Visit original short cycles $S$ by least row.}
+\stepat{4}{stage}{Take the lexicographically first listed switch $\sigma$ passing all four tests:}
+\stepat{5}{stage}{(1) Meet $S$. (2) Avoid other pending short cycles. (3) Avoid earlier switches.}
+\stepat{5}{stage}{(4) On cycles of the current copy $P$ touched by $\sigma$, all $P\sigma$ cycles have length $>h$.}
+\stepat{4}{stage}{If none exists, split on $S$. Otherwise compose the copy on the right by this switch.}
+\stepat{3}{stage}{If all succeed, rank the original minimum without another extraction.}
+\blockspace
+\stepat{0}{lastrule}{\textbf{Last search}: use the table if $n<1000$, $2p_{\rm l}\ge1$ or $w<1$.}
+\stepat{1}{lastmoment}{Regenerate the last search data.}
+\stepat{1}{lastrule}{Start a fresh queue. \textbf{Repeat}: extract and test. At $u$ pins or extraction $2^n$ use the table.}
+\stepat{1}{lastrule}{If ranking, rank. If peeling, process the next line. Each branch ends this extraction.}
+\stepat{1}{lastrule}{Without a guide, take $P_0$ as the true minimum. Expand both ways from every vertex.}
+\stepat{2}{lastrule}{On failure peel outside the epoch. Require a $p_{\rm l}$-arrow from each forward set to each}
+\stepat{2}{lastrule}{backward set or use the table. On success start the epoch with unmarked $G\gets P_0$.}
+\stepat{1}{lastrule}{If $qG$ has girth below $g$, split on a shortest guide cycle. Else set $B\gets G$ and repair $B$.}
+\stepat{2}{lastrule}{For each remaining marked row $a$ in fixed order, expand forward from $a$.}
+\stepat{2}{lastrule}{For each reached $x\ne a$, expand backward from $a$. Exclude vertices at cycle distance $<g$}
+\stepat{2}{lastrule}{from the path to the parent in either search and from the forward path to $x$ on reversal.}
+\stepat{2}{lastrule}{On expansion failure freeze rows $S$ or columns $B(S)$, discard $B$ and peel with $G$.}
+\stepat{2}{lastrule}{Find such an $x$ and backward $y\ne a$ with $C_{x,B(y)}\le 2p_{\rm l}$ or use the table.}
+\stepat{2}{lastrule}{Along the closed path give each row its successor's old column. Clear those marks.}
+\stepat{1}{lastrule}{After all repairs rank the true minimum, even if the guide already had one cycle.}
+\stepat{0}{lastrule}{\textbf{Peel}: in fixed line order branch on all matches except proper closures, one pin per extraction.}
+\stepat{1}{lastrule}{Carry pending lines until done, before any guide test or new epoch.}
+\stepat{0}{lastrule}{\textbf{At each epoch pin} $(i,j)$ restrict $G$ if $G(i)=j$. Otherwise give $G^{-1}(j)$ column $G(i)$.}
+\stepat{1}{lastrule}{Mark the new entry. Preserve old marks only on unchanged entries. Forget the guide at $w$ pins.}
+\vskip 6pt\hrule height .8pt
+\end{minipage}\par
+\endgroup
+\newpage
