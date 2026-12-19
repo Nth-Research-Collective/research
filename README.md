@@ -11,6 +11,7 @@ Read the papers. Run the checks. Challenge the results.
 | [Exact F2 rank of 2x3-by-3x4 matrix multiplication](projects/f2-234-tensor-rank/) | Computational complexity; symbolic computation | Preprint | [Publication](https://doi.org/10.5281/zenodo.21895176) · [Verification](projects/f2-234-tensor-rank/verification/) |
 | [Constant-competitive Dynamic MoE serving](projects/dynamic-moe-serving/) | Data structures and algorithms; machine learning | arXiv submitted | [Publication](https://doi.org/10.5281/zenodo.21918990) · [Verification](projects/dynamic-moe-serving/verification/) |
 | [Waypoint](projects/waypoint/) | Sequence alignment, bioinformatics | Preprint | [Publication](https://doi.org/10.5281/zenodo.25363292) |
+| [Exact asymmetric TSP in polynomial time w.h.p.](projects/random-atsp-polynomial/) | Data structures and algorithms; probability | Preprint | [Publication](https://doi.org/10.5281/zenodo.25404983) · [Verification](projects/random-atsp-polynomial/verification/) |
 
 ## Beyond
 
