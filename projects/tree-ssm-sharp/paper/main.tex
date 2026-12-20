@@ -1,0 +1,636 @@
+\documentclass{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Proper colorings of trees and high-girth graphs have strong spatial mixing at q = Delta + 1},
+  pdfauthor={Ian D'Ambrosio}
+}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{2em}
+
+\title{Proper colorings of trees and high-girth graphs have strong spatial mixing at $q = \Delta + 1$}
+\author{Ian D'Ambrosio\\Nth Research Collective}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In 2023, Chen, Liu, Mani, and Moitra conjectured (Conjecture~1.2) that uniform proper $q$-colorings of trees of maximum degree $\Delta$ exhibit exponential strong spatial mixing down to the uniqueness threshold $q = \Delta + 1$, having proved the bound for $q \ge \Delta + 3$ (whereas Jonasson established weak spatial mixing at $q \ge \Delta + 1$ in 2002). We settle this conjecture in full. For every integer $\Delta \ge 2$ and every finite tree $T$ of maximum degree at most $\Delta$ with finite vertex color lists satisfying $|L_v| \ge \deg_T(v) + 1$, the uniform distribution on proper list colorings exhibits exponential strong spatial mixing with decay rate and prefactor depending only on $\Delta$. For a common palette this yields the sharp worst-case threshold $q = \Delta + 1$.
+
+We also establish the same threshold on finite simple connected graphs of maximum degree at most $\Delta$ and sufficiently large girth $g_0(\Delta)$, proving both exponential strong spatial mixing and exponential decay of total influence. The graph theorem extends to local vertex weights $w_{vi} \in [0,1]$ satisfying the degree budget $\sum_i w_{vi} \ge \deg_G(v) + 1$, and more generally to inhomogeneous antiferromagnetic spin systems whose edge-penalty matrices have row and column sums at most $\theta \in (0,1]$ and whose vertex weight sums are at least $\theta(\deg_G(v) + 1)$. For the $q$-state Potts antiferromagnet with equal-color edge weight $b \in [0,1]$, this gives strong spatial mixing whenever $q \ge (1 - b)(\Delta + 1)$.
+
+The proof weights the Fisher metric by the logarithmic exclusion probability $\ell(x) = -\log(1-x)$. The message total $M(p) = \sum_i \ell(p_i)$ simultaneously controls the normalizing constant via the arithmetic--geometric mean inequality and the cost of propagating tangent perturbations, yielding a strict one-generation contraction below the root. For vertices with at most $61$ children ($3 \le m \le 63$), the final scalar inequality is certified by a bounded exact rational computation using only Python's standard library; all degrees $m \ge 64$ are proved analytically.
+\end{abstract}
+
+\section{Main results and overview}\label{sec:intro}
+
+At zero temperature, the antiferromagnetic Potts model on a colorable finite graph assigns equal probability to all proper colorings. Sensitivity to distant boundary conditions is measured in two ways. Weak spatial mixing (or Gibbs uniqueness) pins spins only far from the root $o$. Strong spatial mixing allows additional common pins arbitrarily close to $o$, requiring the two boundary assignments to agree on all vertices within distance $D-1$ of $o$ while possibly disagreeing at distance $D$ and beyond. Even on a regular tree, common pins induce inhomogeneous surviving color lists at unpinned vertices.
+
+Let $\Delta \in \mathbb{Z}_{\ge 2}$ be an integer, and let $T = (V, E)$ be a finite tree of maximum degree at most $\Delta$. (The cases $\Delta \in \{0,1\}$ are trivial, as every connected component has at most two vertices.) Each vertex $v \in V$ carries a finite color list $L_v$. A proper list coloring assigns to each $v$ a color in $L_v$ so that adjacent vertices receive distinct colors. For a subset $\Lambda \subseteq V$ with $o \in V \setminus \Lambda$ and two feasible proper list colorings $\sigma, \tau$ of $T[\Lambda]$, let $\mu_o^\sigma$ and $\mu_o^\tau$ denote the marginal distributions at $o$ under the uniform measure on proper list colorings of $T$ conditioned on $\sigma$ and $\tau$, respectively. Define
+\[
+  D = \min\bigl\{\mathrm{dist}_T(o, v) : v \in \Lambda,\ \sigma_v \neq \tau_v\bigr\},
+\]
+measured in $T$ before deleting pins, with $D = \infty$ if $\sigma = \tau$. Total variation distance is $\norm{\mu - \nu}_{\TV} = \frac{1}{2}\sum_i |\mu(i) - \nu(i)|$.
+
+\begin{theorem}\label{thm:main}
+Let $\Delta \in \mathbb{Z}_{\ge 2}$ and let $T$ be a finite tree of maximum degree at most $\Delta$. If $|L_v| \ge \deg_T(v) + 1$ for every vertex $v$ of $T$, then for every $o \notin \Lambda$ and all feasible assignments $\sigma, \tau$ on $\Lambda$,
+\[
+  \norm{\mu_o^\sigma - \mu_o^\tau}_{\TV} \le 24\Delta^2 \rho^{D-3},
+  \qquad
+  \rho = \sqrt{1 - \frac{1}{20(\Delta + 1)}},
+\]
+where the right-hand side is understood as $0$ when $D = \infty$. The constants depend only on $\Delta$ and are uniform in $T$, $\Lambda$, $\sigma$, $\tau$, and the lists.
+\end{theorem}
+
+\begin{corollary}\label{cor:sharp}
+Let $\Delta \in \mathbb{Z}_{\ge 2}$ and $q \in \mathbb{Z}_{\ge 2}$. For a common palette of $q$ colors, exponential strong spatial mixing uniform over all finite trees of maximum degree at most $\Delta$ holds if and only if $q \ge \Delta + 1$.
+\end{corollary}
+
+\begin{proof}
+Sufficiency is Theorem~\ref{thm:main} with $L_v = [q]$. For necessity, take $2 \le q \le \Delta$ and let $v_0, v_1, \dots, v_n$ be a path of length $n$. Attach $q-2$ pendant leaves to each $v_k$ ($0 \le k \le n$), obtaining a tree of maximum degree at most $q \le \Delta$. Pin the $q-2$ pendant leaves at every $v_k$ to colors $3, \dots, q$ in both $\sigma$ and $\tau$ (no leaves are added when $q=2$), and pin $v_n$ to color $1$ in $\sigma$ and color $2$ in $\tau$. Both partial assignments extend uniquely along the path using colors $\{1,2\}$, forcing opposite colors at $o = v_0$. Hence $\norm{\mu_{v_0}^\sigma - \mu_{v_0}^\tau}_{\TV} = 1$ at distance $D = n$ for every $n \ge 1$.
+\end{proof}
+
+Theorem~\ref{thm:main} and Corollary~\ref{cor:sharp} settle Conjecture~1.2 of Chen, Liu, Mani, and Moitra~\cite{CLMM} (their account also traces the folklore question to Martinelli, Jonasson, and Weitz). In Section~\ref{sec:graphs}, Theorem~\ref{thm:graph} answers the high-girth question from \cite[Section~9]{CLMM} at the same threshold $q = \Delta + 1$, establishing both exponential strong spatial mixing and exponential decay of total influence for locally weighted colorings satisfying $\sum_i w_{vi} \ge \deg_G(v) + 1$. Section~\ref{sec:soft} extends both theorems to inhomogeneous soft antiferromagnets (Corollary~\ref{cor:soft}), yielding strong spatial mixing for the $q$-state Potts antiferromagnet with equal-color weight $b \in [0,1]$ whenever $q \ge (1-b)(\Delta + 1)$.
+
+\subsection*{Relation to prior and concurrent work}
+For weak spatial mixing (Gibbs uniqueness without common pins), Jonasson~\cite{Jon} established the sharp threshold $q \ge \Delta + 1$ on regular trees in 2002; for the antiferromagnetic Potts model on $\Delta$-regular trees, Wu, Xu, and Yang~\cite{WXY} recently proved the sharp Gibbs uniqueness threshold $b \ge \max\{0, 1 - q/\Delta\}$, excluding the endpoint $(q, b) = (\Delta, 0)$. Uniqueness alone does not control arbitrary common pins near the root. For strong spatial mixing on trees, Ge and \v{S}tefankovi\v{c}~\cite{GS} treated four colors on binary trees, Efthymiou, Galanis, Hayes, \v{S}tefankovi\v{c}, and Vigoda~\cite{EGHS} obtained $q \ge 1.59(\Delta - 1) + \gamma$ for an absolute constant $\gamma > 0$, and Chen, Liu, Mani, and Moitra~\cite{CLMM} reached $q \ge \Delta + 3$ via tree-recursion differentiation and transferred that bound to high-girth spectral independence. Bencs, Berrekkal, and Regts~\cite{BBR} proved tree strong spatial mixing for the Potts antiferromagnet for $q \ge 3$, $\Delta \ge q(\e - 1/2)/(\e - 1)$, and $1 > b \ge 1 - (q/\Delta)(1 - K/\Delta)$ (for a constant $K > 0$), whose degree restriction excludes $q = \Delta + 1$.
+
+In late 2026, several advances addressed Markov-chain mixing and deterministic counting near the uniqueness threshold, with conclusions distinct from our strong spatial mixing endpoint: Shao and Shi~\cite{SS26} proved polynomial-time mixing of Glauber dynamics for $q \ge \Delta + 2$ (Jerrum's conjecture); Boban et~al.~\cite{BCFG} proved optimal $O(n\log n)$ Glauber mixing for $q \ge (1+\delta)\Delta$ when $\Delta \ge \Delta_0(\delta)$; Halld\'orsson and Trehan~\cite{HT26} established entropy tensorization and $O(n\log n)$ mixing under normalized list weight at least $\deg(v) + \max\{2, \delta\Delta\}$; and Chen, Feng, Guo, Zhang, and Zou~\cite{CFGZZ} showed how coupling independence on high-girth graphs yields deterministic approximate counting (their high-girth coloring input uses $q \ge \Delta + 3$ from \cite{CLMM}). None of these results establishes strong spatial mixing on trees or high-girth graphs at $q = \Delta + 1$.
+
+\subsection*{Central idea, worked instance, and roadmap}
+We follow the differential approach of \cite{CLMM}, measuring the speed of tree messages along a smooth interpolation of boundary conditions. The new ingredient is a single function, the logarithmic exclusion probability $\ell(x) = -\log(1-x)$, playing three simultaneous roles for any nonroot message $p$ (whose entries satisfy $p_i \le 1/2$):
+\begin{enumerate}
+\item \emph{Coordinate weight:} setting $F(x) = \ell(x)/x$ and $G(x) = \bigl((1-x)^2 F(x)\bigr)^{-1}$, the weighted Fisher term $G(p_i)/p_i$ equals $\bigl((1-p_i)^2 \ell(p_i)\bigr)^{-1}$, cancelling the Jacobian denominator in weighted Cauchy--Schwarz.
+\item \emph{Normalizing constant bound:} the arithmetic--geometric mean inequality on the tree recursion $t_i = \prod_{j=1}^d (1 - r_{ji})$ gives $Z \ge m \exp(-dA/m)$, where $m = d + 2$ and $A$ is the mean of the child totals $M(r_j) = \sum_i \ell(r_{ji})$.
+\item \emph{Metric prefactor:} dividing the weighted Fisher norm by $2 - M(p) \in [2 - \log 4, 1]$ matches the factor $d(2 - A)$ produced by summing over children, turning the worst-case contraction problem into one explicit scalar inequality (Lemma~\ref{lem:scalar}).
+\end{enumerate}
+
+\noindent\textbf{Worked instance ($d=1$, $m=3$, $\Delta=2$, $q=3$).}
+Consider a path vertex $v$ with one child $u$ and surviving list $L_v = \{1,2,3\}$ ($|L_v| = 3 = d+2$). Evaluate the pointwise Jacobian of Proposition~\ref{prop:contraction} at the boundary message $r = (1/2, 1/2, 0)$ in the fixed-support tangent direction $\dot r = (1, -1, 0)$ (an algebraic tangent vector on the support $\{1,2\}$; Proposition~\ref{prop:contraction} bounds the Jacobian pointwise for every fixed-support tangent vector at $r \in [0, 1/2]^3$). Then $M(r) = 2\ell(1/2) = \log 4$, $2 - M(r) = 2 - \log 4$, and $G(1/2) = 2/\log 2$, so $\norm{\dot r}_r^2 = 8/\bigl(\log 2 \cdot (2 - \log 4)\bigr) \approx 18.81$. The recursion \eqref{eq:rec} gives $t = (1/2, 1/2, 1)$, $Z = 2$, $p = (1/4, 1/4, 1/2)$, and $\dot p = (-1/2, 1/2, 0)$. Since $M(p) = 2\ell(1/4) + \ell(1/2) = \log(32/9)$ and $G(1/4) = 4/\bigl(9\log(4/3)\bigr)$, we obtain $\norm{\dot p}_p^2 \approx 4.22$, giving a contraction ratio $\norm{\dot p}_p^2 / \norm{\dot r}_r^2 \approx 0.2246 < 1 - 1/60 = 59/60$. Even at the tighter large-degree uniform point $r = (1/m, \dots, 1/m)$ with $d = m - 2$ identical children, the quadratic Taylor cancellation in \eqref{eq:core} preserves a margin of at least $1/(20m)$.
+
+\medskip
+\noindent\textbf{Roadmap and dependency map.}
+Section~\ref{sec:metric} reduces to the unpinned component of $o$, introduces the recursion \eqref{eq:rec} and metric \eqref{eq:norm}, and proves the weighted-projection bound (Lemma~\ref{lem:proj}). Section~\ref{sec:contraction} combines Lemma~\ref{lem:proj} with the scalar bound Lemma~\ref{lem:scalar} (proved in Section~\ref{sec:scalar}) to establish one-generation contraction (Proposition~\ref{prop:contraction}). Section~\ref{sec:mainproof} deduces Theorem~\ref{thm:main} from Proposition~\ref{prop:contraction} via linear interpolation at depth $D-1$ and a direct estimate at the root. Section~\ref{sec:graphs} extends Proposition~\ref{prop:contraction} and Theorem~\ref{thm:main} to weighted trees, derives a tree sphere-influence bound \eqref{eq:treeinf}, transfers it to high-girth graphs through an annulus and a stopped random-order coupling, and interpolates boundary weights to prove Theorem~\ref{thm:graph}. Section~\ref{sec:soft} rescales messages by $\theta$ and applies convexity of $\ell$ and concavity of $(1-x)^2\ell(x)$ to deduce Corollary~\ref{cor:soft}. Table~\ref{tab:notation} summarizes the recurring symbols.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}lp{8.6cm}l@{}}
+\toprule
+Symbol & Meaning & First defined \\
+\midrule
+$\Delta \in \mathbb{Z}_{\ge 2}$ & Maximum-degree bound; $\rho = \sqrt{1 - 1/(20(\Delta+1))}$ & Section~\ref{sec:intro} \\
+$d,\ m = d+2$ & Children of a nonroot vertex; minimum surviving list size & Sections~\ref{sec:metric}--\ref{sec:contraction} \\
+$\ell, F, G$ & $-\log(1-x)$, $\ell(x)/x$, and $((1-x)^2 F(x))^{-1}$ on $[0,1/2]$ & Section~\ref{sec:metric} \\
+$H, U, K$ & Envelopes $(1-x/2)/(1-x)^2$, $1 + x/2 + x^2/(3(1-x))$, $(1+h)^2/(4h)$ & Section~\ref{sec:metric} \\
+$M(p),\ \norm{h}_p$ & Message total $\sum_i \ell(p_i)$ and weighted Fisher norm \eqref{eq:norm} & Section~\ref{sec:metric} \\
+$A,\ z$ & Mean child total $d^{-1}\sum_{j=1}^d M(r_j)$ and $Z^{-1}$ bound \eqref{eq:defA} & Section~\ref{sec:contraction} \\
+$\xi_i,\ L_i^*$ & Logarithmic derivative $\sum_j \dot r_{ji}/(1-r_{ji})$ and $-\log t_i$ & Section~\ref{sec:contraction} \\
+$w_{vi},\ \theta,\ C^{uv}$ & Vertex weights in $[0,1]$, scale in $(0,1]$, edge-penalty matrices & Sections~\ref{sec:graphs}--\ref{sec:soft} \\
+\bottomrule
+\end{tabular}
+\caption{Principal symbols used across sections.}\label{tab:notation}
+\end{table}
+
+\section{Messages and their metric}\label{sec:metric}
+
+Delete every pinned vertex in $\Lambda$ from $T$ and remove its assigned color from the list of each unpinned neighbor. Each deleted neighbor removes at most one color from an unpinned vertex while reducing its degree by one, so every surviving vertex $v \in V \setminus \Lambda$ still satisfies $|L_v'| \ge \deg_{T \setminus \Lambda}(v) + 1$ for its reduced list $L_v'$. In particular, every proper list coloring of $T[\Lambda]$ extends greedily to $T$, and distinct connected components of $T \setminus \Lambda$ are independent. Root the component $T_o$ of $o$ at $o$. Every nonroot vertex $v \in T_o \setminus \{o\}$ with $d$ children has degree $d+1$ in $T_o$, hence $|L_v'| \ge d + 2$; the root $o$ has $|L_o'| \ge d + 1$.
+
+The \emph{message} at a vertex $v \in T_o$ is its marginal distribution on its descendant subtree with the edge to its parent removed. If the $d$ children of $v$ send probability vectors $r_1, \dots, r_d$ (extended by zeros outside their own lists) and $v$ has reduced list $L$, then the output message $p$ at $v$ satisfies
+\begin{equation}\label{eq:rec}
+  t_i = \prod_{j=1}^d (1 - r_{ji}), \qquad
+  Z = \sum_{i \in L} t_i, \qquad
+  p_i = \frac{t_i}{Z} \quad (i \in L).
+\end{equation}
+Indeed, fixing color $i$ at $v$ forbids color $i$ at each child, and the child subtrees are independent once $v$ is fixed. (For a leaf $d=0$, the empty product gives $t_i = 1$ and $p_i = 1/|L|$.) By the union bound $\prod_{j=1}^d (1 - r_{ji}) \ge 1 - \sum_{j=1}^d r_{ji}$, arbitrary input probability vectors satisfy
+\begin{equation}\label{eq:zbasic}
+  Z \ge \sum_{i \in L}\left(1 - \sum_{j=1}^d r_{ji}\right)
+    = |L| - \sum_{j=1}^d \sum_{i \in L} r_{ji}
+    \ge |L| - d.
+\end{equation}
+Since $|L| \ge d+2$ at every nonroot vertex, $Z \ge 2$ and therefore $p_i = t_i/Z \le 1/2$ off the root. By induction from the nonroot leaves (where $p_i = 1/|L| \in (0, 1/2]$), every factor $1 - r_{ji}$ is at least $1/2$, so every message is strictly positive on its surviving list.
+
+For $0 \le x \le 1/2$, define
+\[
+  \ell(x) = -\log(1-x), \qquad
+  F(x) = \frac{\ell(x)}{x}, \qquad
+  G(x) = \frac{1}{(1-x)^2 F(x)},
+\]
+with $F(0) = G(0) = 1$ by continuity. For any probability vector $p$ with entries in $[0, 1/2]$ and any tangent vector $h$ vanishing off the support of $p$, define
+\begin{equation}\label{eq:norm}
+  M(p) = \sum_i \ell(p_i), \qquad
+  \norm{h}_p^2 = \frac{1}{2 - M(p)} \sum_{i : p_i > 0} G(p_i)\frac{h_i^2}{p_i}.
+\end{equation}
+Writing $F(x) = \int_0^1 (1 - ux)^{-1}\,\dd u$ shows that $F$ is increasing on $[0, 1/2]$ with $F(0) = 1$ and $F(1/2) = 2\log 2 = \log 4$. Hence $M(p) = \sum_i p_i F(p_i)$ satisfies $1 \le M(p) \le \log 4 < 2$, so $2 - M(p) \in [2 - \log 4, 1]$ and $\norm{h}_p$ is well defined and finite. We use the elementary rational envelopes
+\begin{equation}\label{eq:bounds}
+  1 \le G(x) \le H(x) := \frac{1 - x/2}{(1-x)^2}, \qquad
+  F(x) \le U(x) := 1 + \frac{x}{2} + \frac{x^2}{3(1-x)}.
+\end{equation}
+To verify \eqref{eq:bounds}: on $u \in [0,1]$, the integrand $(1-ux)^{-1}$ is at most $(1-x)^{-1}$ and is convex in $u$, so Jensen's inequality gives $(1 - x/2)^{-1} \le F(x) \le (1-x)^{-1}$, yielding $1 \le (1-x)^{-1} \le G(x) \le H(x)$. For $U(x)$, replace every denominator $k+1 \ge 3$ by $3$ in $F(x) = \sum_{k=0}^\infty x^k/(k+1)$. Both $H$ and $U$ are increasing on $[0, 1/2]$, and $U(1/2) = 17/12 < 2$.
+
+\begin{lemma}[Normalization cost]\label{lem:proj}
+Let $u \in \mathbb{R}^n$ be a Euclidean unit vector, $P = I - uu^\top$, and $B$ a diagonal matrix with diagonal entries in $[1, h]$ for some $h \ge 1$. Then
+\[
+  \norm{B^{1/2} P B^{-1/2}}_{2 \to 2}^2 \le K(h) := \frac{(1+h)^2}{4h}.
+\]
+\end{lemma}
+
+\begin{proof}
+Set $a = B^{1/2}u$ and $b = B^{-1/2}u$, so $B^{1/2}PB^{-1/2} = I - ab^\top$ with $b^\top a = \norm{u}_2^2 = 1$. Choose an orthonormal basis whose first vector is $b/\norm{b}_2$, and decompose $a = (1/\norm{b}_2, c)$ in this basis. For any vector $(s, y)$ with $s \in \mathbb{R}$ and $y \perp b$, we have $(I - ab^\top)(s, y) = (0, y - s\norm{b}_2 c)$. By the triangle and Cauchy--Schwarz inequalities,
+\[
+  \norm{y - s\norm{b}_2 c}_2^2
+  \le \bigl(\norm{y}_2 + |s|\norm{b}_2\norm{c}_2\bigr)^2
+  \le \bigl(\norm{y}_2^2 + s^2\bigr)\bigl(1 + \norm{b}_2^2\norm{c}_2^2\bigr).
+\]
+Since $1 + \norm{b}_2^2\norm{c}_2^2 = \norm{b}_2^2\bigl(\norm{b}_2^{-2} + \norm{c}_2^2\bigr) = \norm{b}_2^2 \norm{a}_2^2$, the squared operator norm is at most $\norm{a}_2^2 \norm{b}_2^2$. For every diagonal entry $x \in [1, h]$, we have $(x-1)(h-x) \ge 0$, so $x + h/x \le 1 + h$. Averaging with weights $u_i^2$ gives $\norm{a}_2^2 + h\norm{b}_2^2 \le 1 + h$, and the arithmetic--geometric mean inequality yields $4h \norm{a}_2^2 \norm{b}_2^2 \le (1+h)^2$.
+\end{proof}
+
+\section{One generation of contraction}\label{sec:contraction}
+
+For an integer $d \ge 1$, set $m = d + 2 \ge 3$. Given probability vectors $r_1, \dots, r_d$ with entries in $[0, 1/2]$, define
+\begin{equation}\label{eq:defA}
+  A = \frac{1}{d}\sum_{j=1}^d M(r_j) \in [1, \log 4], \qquad
+  z = \min\left\{\frac{1}{2},\ \frac{\exp(dA/m)}{m}\right\}.
+\end{equation}
+If $|L| \ge m$, then the output of \eqref{eq:rec} satisfies
+\begin{equation}\label{eq:amgm}
+  Z \ge |L|\exp\left(-\frac{1}{|L|}\sum_{i \in L}\sum_{j=1}^d \ell(r_{ji})\right)
+    \ge |L|\exp\left(-\frac{dA}{|L|}\right)
+    \ge m\exp\left(-\frac{dA}{m}\right),
+\end{equation}
+and hence $Z^{-1} \le z$ by combining \eqref{eq:amgm} with $Z \ge |L| - d \ge 2$ from \eqref{eq:zbasic}. Here the first inequality in \eqref{eq:amgm} is the arithmetic--geometric mean inequality on $\{t_i : i \in L\}$, the second drops nonnegative terms $\ell(r_{ji})$ for $i \notin L$, and the third holds because $x \mapsto x\exp(-c/x)$ has derivative $(1 + c/x)\exp(-c/x) > 0$ and therefore increases for $c = dA \ge 0$. In particular, $p_i = t_i/Z \le z t_i \le z$ for every $i \in L$.
+
+The following one-generation contraction relies on Lemma~\ref{lem:scalar}, which is proved independently in Section~\ref{sec:scalar} and bounds the scalar factor arising at the end of the proof.
+
+\begin{proposition}\label{prop:contraction}
+Let $d \ge 1$ be an integer and $|L| \ge d + 2$. For differentiable input probability vectors $r_1, \dots, r_d$ on fixed supports with entries in $[0, 1/2]$, the output $p$ of \eqref{eq:rec} satisfies
+\[
+  \norm{\dot p}_p^2 \le \left(1 - \frac{1}{20(d+2)}\right) \max_{1 \le j \le d} \norm{\dot r_j}_{r_j}^2.
+\]
+\end{proposition}
+
+\begin{proof}
+For each $i \in L$, put $L_i^* = -\log t_i = \sum_{j=1}^d \ell(r_{ji})$ and $\xi_i = -\dot t_i/t_i = \sum_{j=1}^d \dot r_{ji}/(1 - r_{ji})$. If $L_i^* = 0$, then $r_{ji} = 0$ for all $j$, and since the supports are fixed we also have $\dot r_{ji} = 0$ for all $j$, so $\xi_i = 0$; we interpret $\xi_i^2/L_i^* = 0$ in that case. Whenever $L_i^* > 0$, Cauchy--Schwarz on $\{j : r_{ji} > 0\}$ gives
+\[
+  \frac{\xi_i^2}{L_i^*}
+  \le \sum_{j : r_{ji} > 0} \frac{\dot r_{ji}^2}{(1 - r_{ji})^2 \ell(r_{ji})}.
+\]
+Summing over $i \in L$ and using the exact identity $G(x)/x = \bigl((1-x)^2\ell(x)\bigr)^{-1}$ yields
+\begin{align}
+  \sum_{i \in L} \frac{\xi_i^2}{L_i^*}
+  &\le \sum_{j=1}^d \sum_{i \in L : r_{ji} > 0} G(r_{ji})\frac{\dot r_{ji}^2}{r_{ji}}
+   \le \sum_{j=1}^d \bigl(2 - M(r_j)\bigr)\norm{\dot r_j}_{r_j}^2 \nonumber\\
+  &\le d(2 - A)\max_{1 \le j \le d} \norm{\dot r_j}_{r_j}^2. \label{eq:cauchy}
+\end{align}
+
+Next differentiate $p_i = t_i/Z$: since $\dot t_i = -t_i \xi_i$ and $\dot Z/Z = -\sum_{k \in L} p_k \xi_k$, we obtain $\dot p_i = -p_i \xi_i + p_i \sum_{k \in L} p_k \xi_k$. Setting $u_i = \sqrt{p_i}$ (so $\norm{u}_2 = 1$), $P = I - uu^\top$, and $B = \diag(G(p_i))_{i \in L}$, this reads
+\[
+  \left(\frac{\dot p_i}{\sqrt{p_i}}\right)_{i \in L}
+  = -P \diag(\sqrt{p}) \xi.
+\]
+Since $p_i \le z$, \eqref{eq:bounds} gives $1 \le G(p_i) \le H(z)$ for all $i \in L$, and $M(p) = \sum_{i \in L} p_i F(p_i) \le F(z) \le U(z) < 2$. Writing $B^{1/2} P = (B^{1/2} P B^{-1/2}) B^{1/2}$ and applying Lemma~\ref{lem:proj} with $h = H(z)$, we obtain
+\begin{align*}
+  \norm{\dot p}_p^2
+  &= \frac{1}{2 - M(p)} \norm{B^{1/2} P \diag(\sqrt{p}) \xi}_2^2
+   \le \frac{K(H(z))}{2 - U(z)} \sum_{i \in L} G(p_i) p_i \xi_i^2 \\
+  &\le \frac{K(H(z))}{2 - U(z)} \max_{i \in L}\bigl\{G(p_i) p_i L_i^*\bigr\} \sum_{i \in L} \frac{\xi_i^2}{L_i^*}.
+\end{align*}
+For every $i \in L$, $0 < t_i \le 1$ and $p_i = t_i/Z \le z t_i$, while $x \mapsto H(x)x$ increases on $[0, 1/2]$; hence $G(p_i) p_i L_i^* \le H(z t_i) z t_i \log(1/t_i)$. Combining this bound with \eqref{eq:cauchy} and Lemma~\ref{lem:scalar} completes the proof.
+\end{proof}
+
+\section{The scalar inequality}\label{sec:scalar}
+
+\begin{lemma}\label{lem:scalar}
+For every integer $m = d + 2 \ge 3$, every $A \in [1, \log 4]$, every $t \in (0, 1]$, and $z = \min\{1/2, \exp(dA/m)/m\}$,
+\begin{equation}\label{eq:B}
+  \mathcal{B}(m, A, t)
+  := d(2-A)\,z\,t\log(1/t)\,H(zt)\,\frac{K(H(z))}{2 - U(z)}
+  < 1 - \frac{1}{20m}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We separate $m \ge 64$ (proved analytically) from $3 \le m \le 63$ (certified by a finite exact rational computation independent of $T$). At $t = 1$, $\mathcal{B} = 0$ and \eqref{eq:B} is immediate. On $(0, 1/\e]$, both $t\log(1/t)$ and $H(zt)$ are increasing in $t$, so for the analytic range we may assume $t \in [1/\e, 1)$.
+
+\smallskip
+\noindent\textbf{Case 1: $m \ge 64$.}
+Set $a = A - 1 \in [0, \log 4 - 1]$ and $b = 1 + \log t \in [0, 1)$, so $t = \e^{b-1}$ and $\log(1/t) = 1 - b$. By the Taylor series of $\e$, we have $8/3 < \e < 11/4$. Since $d/m = 1 - 2/m < 1$ and $\e^A \le 4$,
+\[
+  z \le \frac{\e^A}{m} \le \frac{4}{m} \le \frac{1}{16}, \qquad
+  z \le \frac{\e + 4a}{m}, \qquad
+  t \le \e^{-1} + (1 - \e^{-1})b \le \e^{-1} + \tfrac{2}{3}b.
+\]
+The second estimate follows from the mean-value theorem on $\exp$ over $[1, \log 4]$ (whose derivative is at most $4$), and the third uses convexity of $b \mapsto \e^{b-1}$ on $[0, 1]$ together with $\e < 3$. Applying $\log(1 - y) \le -y - y^2/2$ for $y \in [0, 1)$ to $2/m$, $a$, and $b$ gives
+\begin{align}
+  \log\bigl(d(2-A)\,z\,t\log(1/t)\bigr)
+  &\le \log(1 - 2/m) + (1 - 2/m)(1 + a) + \log(1 - a) + b - 1 + \log(1 - b) \nonumber\\
+  &\le -\frac{4}{m} - \frac{a^2 + b^2}{2}. \label{eq:core}
+\end{align}
+
+We bound the three remaining logarithmic terms for $0 \le x \le 1/16$. First,
+\[
+  \log H(x) = \log(1 - x/2) - 2\log(1 - x) = \sum_{k=1}^\infty \frac{2 - 2^{-k}}{k} x^k
+  \le \frac{3}{2}x + \frac{x^2}{1 - x}
+  \le \frac{3}{2}x + \frac{16}{15}x^2
+  \le \frac{8}{5}x,
+\]
+since $(2 - 2^{-k})/k \le 7/8 < 1$ for $k \ge 2$ and $\frac{3}{2} + \frac{1}{15} = \frac{47}{30} < \frac{8}{5}$. Second, $K(h) = \cosh^2\bigl(\frac{1}{2}\log h\bigr)$ and integrating $\tanh v \le v$ ($v \ge 0$) gives $\log\cosh v \le v^2/2$; hence $\log K(H(z)) \le \frac{1}{4}(\log H(z))^2 \le \frac{16}{25}z^2$. Third, set $Y = U(z) - 1 = \frac{z}{2} + \frac{z^2}{3(1-z)}$. For $z \le 1/16$, we have $\frac{1}{3(1-z)} \le \frac{16}{45}$, so $Y \le cz$ with $c = \frac{1}{2} + \frac{1}{45} = \frac{47}{90}$, and thus
+\[
+  -\log(2 - U(z)) = -\log(1 - Y) \le Y + \frac{Y^2}{1 - Y}
+  \le \frac{z}{2} + \left(\frac{16}{45} + \frac{c^2}{1 - c/16}\right)z^2
+  \le \frac{z}{2} + z^2,
+\]
+where the bracketed constant is less than $1$ (checked explicitly in exact arithmetic in the Reproducibility section). Since $t \le 1$ and $\frac{16}{15} + \frac{16}{25} + 1 = \frac{203}{75} < 3$, the three remaining terms in $\log\mathcal{B}$ sum to at most
+\[
+  \left(\frac{3}{2}t + \frac{1}{2}\right)z + 3z^2
+  \le \left(\frac{3}{2\e} + \frac{1}{2}\right)\frac{\e + 4a}{m} + \frac{4b}{m} + \frac{48}{m^2}
+  \le \frac{23}{8m} + \frac{17a}{4m} + \frac{4b}{m} + \frac{48}{m^2},
+\]
+using $\frac{3}{2} + \frac{\e}{2} < \frac{3}{2} + \frac{11}{8} = \frac{23}{8}$ and $4\bigl(\frac{3}{2\e} + \frac{1}{2}\bigr) = \frac{6}{\e} + 2 < \frac{9}{4} + 2 = \frac{17}{4}$. Adding \eqref{eq:core} and completing the squares in $a$ and $b$ yields
+\[
+  \log\mathcal{B}
+  \le -\frac{9}{8m} + \frac{48 + \bigl((17/4)^2 + 16\bigr)/2}{m^2}
+  = -\frac{9}{8m} + \frac{2081}{32m^2}
+  \le -\frac{223}{2048m}
+  < -\frac{1}{10m}
+\]
+for all $m \ge 64$. Finally, for $0 \le x \le 1$, $\e^{-x} \le (1 + x)^{-1} \le 1 - x/2$; setting $x = 1/(10m)$ gives $\mathcal{B} < 1 - 1/(20m)$.
+
+\smallskip
+\noindent\textbf{Case 2: $3 \le m \le 63$.}
+We certify \eqref{eq:B} in exact rational arithmetic (no floating point) using the accompanying standard-library script \texttt{check\_tree\_ssm.py}. Let $R(\cdot)$ denote rounding up to the next multiple of $10^{-8}$, and define
+\[
+  E(r) = R\!\left(\sum_{k=0}^{13} \frac{r^k}{k!} + \frac{r^{13}}{6 \cdot 13!}\right), \qquad
+  N(s) = 2\left(\sum_{k=0}^{11} \frac{v^{2k+1}}{2k+1} + \frac{v^{25}}{25(1 - v^2)}\right),
+  \quad v = \frac{1 - s}{1 + s}.
+\]
+For $0 \le r \le 2$, successive Taylor terms of $\e^r$ after order $13$ decrease by a factor at most $2/14 = 1/7$, so $E(r) \ge \e^r$. For $0 < s \le 1$, the geometric remainder in $-\log s = 2\operatorname{arctanh}(v)$ gives $N(s) \ge -\log s$. In particular, $2N(1/2) < 1.387$, so $\log 4 < 1.387$.
+
+Cover $[1, \log 4]$ by the $194$ subintervals $[a_j, a_j + 1/500]$ with $a_j = 1 + j/500$ ($0 \le j \le 193$), which reach $1.388 > \log 4$. For each $m \in \{3, \dots, 63\}$ and $j$, set
+\[
+  z_+ = \min\left\{\frac{1}{2},\ \frac{E\bigl((a_j + 1/500)d/m\bigr)}{m}\right\}.
+\]
+Cover $(0, 1]$ by $26$ intervals: $(0, 3/8]$ and $[k/40, (k+1)/40]$ for $15 \le k \le 39$. Let $b_+$ be the right endpoint of a $t$-interval, and define $f_+ = 368/1000$ on $(0, 3/8]$ and $f_+ = R\bigl((k/40)N(k/40)\bigr)$ on $[k/40, (k+1)/40]$. Because $\sum_{n=0}^6 1/n! > 1000/368$, we have $1/\e < 368/1000 < 3/8$, so $f_+$ upper-bounds $t\log(1/t)$ on $(0, 3/8]$ (where the global maximum is $1/\e$) and on each $[k/40, (k+1)/40]$ (where $t\log(1/t)$ decreases). Since $2-A \le 2-a_j$, $z \le z_+$, and $H$, $K$ (on $[1,\infty)$), and $U$ are increasing, every box admits the rational upper bound
+\[
+  \mathcal{B}(m, A, t) \le d(2 - a_j)\, z_+\, f_+\, H(z_+ b_+)\,\frac{K(H(z_+))}{2 - U(z_+)}.
+\]
+Exact rational verification confirms that this upper bound is strictly less than $1 - 1/(20m)$ on all $61 \cdot 194 \cdot 26 = 307\,684$ boxes; the largest upper bound is less than $986\,191/10^6$, attained at $m = 63$, $j = 9$, $b_+ = 2/5$ (where the target is $1 - 1/1260 \approx 0.999206$). A second, independent rational certificate in the same archive eliminates the $t$-grid via the unique maximizer of $t \mapsto t\log(1/t)H(zt)$ and confirms all $3 \le m \le 63$ with slack at least $0.008514$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:mainproof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+If $\sigma = \tau$, then $D = \infty$ and $\norm{\mu_o^\sigma - \mu_o^\tau}_{\TV} = 0$. If $D \le 2$, then $24\Delta^2 \rho^{D-3} \ge 24\cdot 4 > 1 \ge \norm{\mu_o^\sigma - \mu_o^\tau}_{\TV}$. Assume therefore that $3 \le D < \infty$.
+
+Delete $\Lambda$ from $T$ as in Section~\ref{sec:metric}. Because $\sigma$ and $\tau$ are defined on the same subset $\Lambda$, the surviving rooted component $T_o$ is identical in both experiments, and distances in $T_o$ agree with distances in $T$ because $T$ is a tree. Every vertex $v \in T_o$ at depth at most $D-2$ has all its pinned neighbors at distance at most $D-1$ from $o$, where $\sigma$ and $\tau$ agree; hence the reduced lists $L_v'$ at all depths at most $D-2$ are identical in the two experiments.
+
+At every vertex $v \in T_o$ of depth $D-1$, pad the two actual messages $r_v^{(\sigma)}, r_v^{(\tau)}$ by zeros on the union of their supports and interpolate linearly:
+\[
+  r_v(s) = (1 - s) r_v^{(\sigma)} + s r_v^{(\tau)}, \qquad s \in [0, 1].
+\]
+Since $D - 1 \ge 2$, every such vertex is nonroot, so $r_{vi}(s) \in [0, 1/2]$ and $|\dot r_{vi}(s)| \le 1/2 \le 1$ for all $s \in [0,1]$. Propagate messages upward to all vertices at depths at most $D-2$ via \eqref{eq:rec} (subtrees ending before depth $D-1$ have constant messages with zero derivative). For every vertex $v$ at depth at most $D-2$ and every $s \in [0, 1]$, each factor $1 - r_{ji}(s)$ is at least $1/2$ and $Z(s) \ge |L_v'| - d \ge 1$ (at least $2$ off the root), so the support of $p_v(s)$ is fixed and equals $L_v'$ on all of $[0, 1]$, with $p_v(0)$ and $p_v(1)$ matching the two boundary experiments.
+
+Consider any vertex $v \in T_o$ at depth $D-2 \ge 1$. Its number of children is $d \le \Delta - 1 < \Delta$. Differentiating \eqref{eq:rec} gives
+\[
+  \left|\frac{\dot t_i}{t_i}\right|
+  = \left|\sum_{j=1}^d \frac{\dot r_{ji}}{1 - r_{ji}}\right|
+  \le \sum_{j=1}^d \frac{1}{1/2} \le 2\Delta,
+\]
+and by averaging over $p_i$, $|\dot Z/Z| = \bigl|\sum_{i \in L_v'} p_i \dot t_i/t_i\bigr| \le 2\Delta$. Hence $|\dot p_i| \le 4\Delta p_i$ for all $i \in L_v'$. Using $G(p_i) \le H(1/2) = 3$ and $2 - M(p) \ge 2 - \log 4 > 3/5$, we obtain
+\[
+  \norm{\dot p}_p^2
+  = \frac{1}{2 - M(p)} \sum_{i \in L_v'} G(p_i) \frac{\dot p_i^2}{p_i}
+  \le \frac{3}{3/5} (4\Delta)^2 \sum_{i \in L_v'} p_i
+  = 80\Delta^2 < (12\Delta)^2,
+\]
+so $\norm{\dot p}_p \le 12\Delta$. Notice that this initialization does not differentiate the metric at depth $D-1$, where supports may differ between $s=0$ and $s=1$.
+
+From depth $D-2$ upward to depth $1$, every nonroot vertex either is a leaf ($\dot p = 0$) or has $1 \le d \le \Delta - 1$ children with fixed supports and entries at most $1/2$. Applying Proposition~\ref{prop:contraction} at each of the $D-3$ levels (zero applications if $D = 3$) and noting $1 - 1/(20(d+2)) \le 1 - 1/(20(\Delta+1)) = \rho^2$ yields
+\[
+  \norm{\dot r_j}_{r_j} \le 12\Delta \rho^{D-3}
+\]
+for every child $j$ of the root $o$.
+
+Finally, let $C = \max_j \norm{\dot r_j}_{r_j}$ over the children of $o$ in $T_o$, setting $C = 0$ if $o$ has no children in $T_o$. (When $o$ is isolated in $T_o$, $p_o(s)$ is constant and $\dot p_o = 0$.) For each child $j$ and each color $i$, $G \ge 1$, $M(r_j) \ge 1$, and $r_{ji} \le 1/2$ imply $\norm{\dot r_j}_{r_j}^2 \ge 2\dot r_{ji}^2$, so $|\dot r_{ji}| \le C$. At the root $o$ ($d \le \Delta$ children), we therefore get $|\dot t_i/t_i| \le 2\Delta C$, $|\dot Z/Z| \le 2\Delta C$, and $|\dot p_{o,i}| \le 4\Delta C p_{o,i}$. Consequently,
+\[
+  \frac{1}{2}\sum_{i \in L_o'} |\dot p_{o,i}(s)|
+  \le 2\Delta C
+  \le 24\Delta^2 \rho^{D-3}
+\]
+for every $s \in [0, 1]$. Integrating from $s = 0$ to $s = 1$ gives Theorem~\ref{thm:main}.
+\end{proof}
+
+\section{Graphs of large girth}\label{sec:graphs}
+
+We now address the large-girth question from \cite[Section~9]{CLMM}. We adapt their random exposure of a sphere while retaining an exponential weight on distant vertices, and we interpolate vertex weights to pass from single-site influence to simultaneous boundary changes.
+
+Let $G = (V, E)$ be a finite simple connected graph of maximum degree at most $\Delta \in \mathbb{Z}_{\ge 2}$. Assign to each vertex $v \in V$ local weights $w_{vi} \in [0, 1]$ on a finite palette $\Omega$ satisfying the degree budget
+\begin{equation}\label{eq:budget}
+  \sum_{i \in \Omega} w_{vi} \ge \deg_G(v) + 1 \qquad (v \in V).
+\end{equation}
+A proper coloring $X : V \to \Omega$ receives probability proportional to $\prod_{v \in V} w_{v, X_v}$. Lists correspond to $\{0,1\}$-valued weights. Deleting a pinned vertex and setting its assigned color's weight to $0$ at every unpinned neighbor reduces each neighbor's weight sum by at most $1$ and its degree by $1$, preserving \eqref{eq:budget}. Hence every proper partial assignment of positive local weights extends greedily to a proper coloring of positive probability. Distances are always measured in the original graph $G$ before deleting pins.
+
+\begin{theorem}\label{thm:graph}
+For each integer $\Delta \ge 2$, there exist finite constants $g_0 \in \mathbb{Z}_{\ge 3}$, $C > 0$, and $c > 0$, depending only on $\Delta$, such that the following hold on every finite simple connected graph $G$ of maximum degree at most $\Delta$ and girth at least $g_0$ (taking the girth of a tree to be $\infty$) under any weight family satisfying \eqref{eq:budget}.
+\begin{enumerate}
+\item For every $\Lambda \subseteq V$, every $o \in V \setminus \Lambda$, and all feasible pinnings $\sigma, \tau$ on $\Lambda$, with $D = \min\{\mathrm{dist}_G(o, v) : v \in \Lambda,\ \sigma_v \neq \tau_v\}$,
+\[
+  \norm{\mu_o^\sigma - \mu_o^\tau}_{\TV} \le C \exp(-c D).
+\]
+\item For every feasible common pinning on $\Lambda$, writing $\nu$ for the conditioned measure, every unpinned vertex $u \in V \setminus \Lambda$, and any two colors $a, b \in \Omega$ with positive probability under $\nu_u$,
+\begin{equation}\label{eq:expinf}
+  \sum_{v \in V} \exp\bigl(c\,\mathrm{dist}_G(u, v)\bigr)
+  \norm{\nu_v^{u=a} - \nu_v^{u=b}}_{\TV} \le C.
+\end{equation}
+\end{enumerate}
+For a common palette of $q$ colors ($w_{vi} = 1$), the threshold $q = \Delta + 1$ remains sharp.
+\end{theorem}
+
+The weight budget \eqref{eq:budget} is essential: without it, assigning weights $(1, 1, \varepsilon)$ to every vertex of a path of length $n$ and pinning one endpoint to $1$ versus $2$ sends the opposite endpoint's total variation distance to $1$ as $\varepsilon \downarrow 0$ for any fixed $n$. Sharpness of $q = \Delta + 1$ follows immediately from Corollary~\ref{cor:sharp}, since every tree has infinite girth.
+
+\subsection{Two weighted tree estimates}\label{sec:wtree}
+
+On a tree with weights satisfying \eqref{eq:budget}, the recursion \eqref{eq:rec} becomes
+\[
+  t_i = \prod_{j=1}^d (1 - r_{ji}), \qquad
+  Z = \sum_{i} w_i t_i, \qquad
+  p_i = \frac{w_i t_i}{Z},
+\]
+where $w_i$ are the surviving weights at the parent vertex and coordinates with $w_i = 0$ are omitted. Equation~\eqref{eq:zbasic} becomes $Z \ge \sum_i w_i - d \ge 2$ at every nonroot vertex, so $p_i \le w_i t_i / 2 \le 1/2$. Writing $W_v = \sum_i w_i \ge m = d + 2$ and applying the weighted arithmetic--geometric mean inequality with normalized weights $w_i/W_v$ yields
+\[
+  \frac{Z}{W_v}
+  \ge \exp\!\left(-\frac{1}{W_v}\sum_i w_i \sum_{j=1}^d \ell(r_{ji})\right)
+  \ge \exp\!\left(-\frac{dA}{W_v}\right),
+\]
+using $w_i \le 1$. Since $x \mapsto x\e^{-dA/x}$ increases and $W_v \ge m$, we again get $Z \ge m\e^{-dA/m}$, $Z^{-1} \le z$, and $p_i = w_i t_i/Z \le z t_i$. Differentiating at fixed parent weights leaves the identity $\dot p_i/\sqrt{p_i} = -\bigl[P\diag(\sqrt{p})\xi\bigr]_i$ unchanged. Therefore Proposition~\ref{prop:contraction} and the proof of Theorem~\ref{thm:main} carry over verbatim with the same constants. Set $S(L) := 24\Delta^2 \rho^{L-3}$.
+
+For any weighted tree $T$ satisfying \eqref{eq:budget}, any common pinning on $\Lambda$, any unpinned vertex $u$, any two colors $a, b$ with positive probability under $\nu_u$, and any integer $R \ge 1$, we also obtain the sphere-influence bound
+\begin{equation}\label{eq:treeinf}
+  \sum_{v : \mathrm{dist}_T(u, v) = R}
+  \norm{\nu_v^{u=a} - \nu_v^{u=b}}_{\TV}
+  \le I(R) := 12\Delta \rho^{R-1}.
+\end{equation}
+To prove \eqref{eq:treeinf}, delete $\Lambda$ and root the component $T_u$ of $u$ at $u$. Vertices outside $T_u$ are independent of $u$ and contribute $0$, while vertices in $S_R := \{v \in T_u : \mathrm{dist}_{T_u}(u,v) = R\}$ have $\mathrm{dist}_{T_u}(u,v) = \mathrm{dist}_T(u,v) = R$. For each $v \in S_R$, let $f_v(i) = \mathbf{1}\{\nu_v^{u=a}(i) > \nu_v^{u=b}(i)\} \in \{0,1\}$, so that $\mathbb{E}_{\nu^{u=a}}[f_v(X_v)] - \mathbb{E}_{\nu^{u=b}}[f_v(X_v)] = \norm{\nu_v^{u=a} - \nu_v^{u=b}}_{\TV}$.
+
+For $s \in \mathbb{R}$, tilt the local weights at every $v \in S_R$ simultaneously by replacing $w_{vi}$ with $w_{vi}\exp(s f_v(i))$, leaving all other vertices unchanged. Let $Z_a(s)$ and $Z_b(s)$ be the restricted partition functions on $T_u$ with $X_u = a$ and $X_u = b$. Differentiating at $s = 0$ gives
+\[
+  \left.\frac{\dd}{\dd s} \log\frac{Z_a(s)}{Z_b(s)}\right|_{s=0}
+  = \sum_{v \in S_R} \bigl(\mathbb{E}_{\nu^{u=a}}[f_v(X_v)] - \mathbb{E}_{\nu^{u=b}}[f_v(X_v)]\bigr)
+  = \sum_{v \in S_R} \norm{\nu_v^{u=a} - \nu_v^{u=b}}_{\TV}.
+\]
+On the other hand, if $c_1, \dots, c_d$ are the children of $u$ in $T_u$ with subtree partition functions $Z_{c_j}(s)$ and child messages $r_j(s)$, then $Z_a(s) = w_{u,a} \bigl(\prod_{j=1}^d Z_{c_j}(s)\bigr) t_{u,a}(s)$ and likewise for $b$. The common factor $\prod_{j=1}^d Z_{c_j}(s)$ and the constant root weights $w_{u,a}, w_{u,b}$ cancel in the logarithmic derivative:
+\[
+  \left.\frac{\dd}{\dd s} \log\frac{Z_a(s)}{Z_b(s)}\right|_{s=0}
+  = \frac{\dot t_{u,a}(0)}{t_{u,a}(0)} - \frac{\dot t_{u,b}(0)}{t_{u,b}(0)}.
+\]
+At each perturbed site $v \in S_R$ (which is nonroot since $R \ge 1$), its descendant subtree has no tilted sites, so $p_{vi}(s) \propto w_{vi}\e^{s f_v(i)} t_{vi}$ has outgoing derivative $\dot p_{vi}(0) = p_{vi}\bigl(f_v(i) - \sum_k p_{vk} f_v(k)\bigr)$. Since $0 \le f_v \le 1$, $|f_v(i) - \sum_k p_{vk} f_v(k)| \le 1$, $G(p_{vi}) \le H(1/2) = 3$, and $2 - M(p_v) \ge 2 - \log 4 > 3/5$, giving $\norm{\dot p_v(0)}_{p_v} \le \sqrt{3/(2-\log 4)} < 3$. Because $\e^{s f_v(i)} > 0$, all supports are fixed on $\mathbb{R}$, and Proposition~\ref{prop:contraction} applies pointwise at $s = 0$ (where every vertex satisfies \eqref{eq:budget}; tilted weights need not satisfy \eqref{eq:budget} for $s \neq 0$). After $R - 1$ contractions from depth $R$ to depth $1$, every child $j$ of $u$ satisfies $\norm{\dot r_j(0)}_{r_j(0)} \le 3\rho^{R-1}$, hence $|\dot r_{ji}(0)| \le 3\rho^{R-1}$. Thus $|\dot t_{u,a}(0)/t_{u,a}(0)| \le 2\Delta \cdot 3\rho^{R-1} = 6\Delta\rho^{R-1}$, and the same for $b$, proving \eqref{eq:treeinf} uniformly in the root weights.
+
+\subsection{An annulus and a stopped random-order coupling}\label{sec:annulus}
+
+Let $H_k = \sum_{j=1}^k 1/j$ for $k \ge 1$ and $H_0 = 0$. Since $H_{\Delta^R} \le 1 + R\log\Delta$ grows linearly in $R$ while $I(R) = 12\Delta\rho^{R-1}$ decays exponentially, fix an integer $R \ge 2$ such that $3 H_{\Delta^R} I(R) < 1/4$. Then fix an integer $K > R + 2$ large enough that
+\[
+  \epsilon := I(R) + 2\Delta^R S(K - R)
+  \quad\text{satisfies}\quad
+  3 H_{\Delta^R} \epsilon < \frac{1}{2}.
+\]
+Set $g_0 := 2K + 2$ and $\alpha := (\log 2)/R$. For every vertex $u$ in a graph $G$ of girth at least $g_0$, the induced subgraph on the closed ball $B_K(u) = \{v \in V : \mathrm{dist}_G(u,v) \le K\}$ is a tree: any edge of $G[B_K(u)]$ outside a breadth-first spanning tree rooted at $u$ would close a cycle of length at most $2K + 1 < g_0$.
+
+\smallskip
+\noindent\textbf{Annulus bound.}
+We claim that on $G$, for every feasible common pinning on $\Lambda$, every unpinned $u \notin \Lambda$, and all colors $a, b$ with positive probability under $\nu_u$,
+\begin{equation}\label{eq:annulus}
+  \sum_{v : \mathrm{dist}_G(u, v) = R} \norm{\nu_v^{u=a} - \nu_v^{u=b}}_{\TV} \le \epsilon.
+\end{equation}
+Let $S_K = \{v \in V : \mathrm{dist}_G(u,v) = K\}$. If $S_K = \emptyset$, then $G = B_K(u)$ is already a tree and \eqref{eq:treeinf} directly gives \eqref{eq:annulus} since $I(R) \le \epsilon$. Suppose $S_K \neq \emptyset$. By greedy extension of the common pins on $\Lambda$, select one feasible assignment $\eta^*$ on $S_K \setminus \Lambda$ consistent with $\Lambda$. Since $K > R + 2 \ge 4 > 1$, no vertex of $S_K$ is adjacent to $u$, so by greedy extension $\eta^*$ is jointly feasible with both $u = a$ and $u = b$. Conditional on $S_K = \eta^*$, the Markov property implies that the law inside $B_K(u)$ is the weighted coloring measure on the tree $G[B_K(u)]$ with common pins on $(\Lambda \cap B_K(u)) \cup S_K$, so \eqref{eq:treeinf} bounds $\sum_{v \in S_R} \norm{\nu_v^{u=a, S_K=\eta^*} - \nu_v^{u=b, S_K=\eta^*}}_{\TV} \le I(R)$.
+
+For each fixed $v \in S_R := \{v : \mathrm{dist}_G(u,v) = R\}$ and either choice $c \in \{a, b\}$, the marginal $\nu_v^{u=c}$ is a mixture of $\nu_v^{u=c, S_K=\eta}$ over feasible assignments $\eta$ on $S_K$. If $v \in \Lambda$, the difference is $0$; otherwise, on the tree $G[B_K(u)]$ every vertex of $S_K$ has distance at least $K - R$ from $v$, so weighted Theorem~\ref{thm:main} yields $\norm{\nu_v^{u=c, S_K=\eta} - \nu_v^{u=c, S_K=\eta^*}}_{\TV} \le S(K - R)$. Averaging over $\eta$ and summing over the at most $\Delta^R$ vertices of $S_R$ gives
+\[
+  \sum_{v \in S_R} \norm{\nu_v^{u=a} - \nu_v^{u=b}}_{\TV}
+  \le I(R) + 2|S_R|\,S(K - R) \le \epsilon,
+\]
+proving \eqref{eq:annulus}.
+
+\smallskip
+\noindent\textbf{Stopped random-order coupling.}
+Fix the finite graph $G$, and let $W$ be the supremum of the left-hand side of \eqref{eq:expinf} with exponent $c = \alpha$, taken over all finite palettes, all weight families satisfying \eqref{eq:budget}, all feasible common pinnings $\Lambda$, all unpinned centers $u \notin \Lambda$, and all colors $a, b$ with positive probability under $\nu_u$. Because every total variation distance is at most $1$, we have $W \le |V|\exp(\alpha\,\mathrm{diam}(G)) < \infty$.
+
+Fix one instance $(w, \Lambda, u, a, b)$. The contribution of vertices with $\mathrm{dist}_G(u,v) \le R$ is at most
+\[
+  B := 2\sum_{j=0}^R \Delta^j,
+\]
+since $\exp(\alpha j) \le \exp(\alpha R) = 2$ for $j \le R$ and at most $\Delta^j$ vertices lie at distance $j$ from $u$. For each $v$ with $\mathrm{dist}_G(u,v) > R$, choose $f_v(i) = \mathbf{1}\{\nu_v^{u=a}(i) > \nu_v^{u=b}(i)\} \in \{0,1\}$ and define
+\[
+  F(X) = \sum_{v : \mathrm{dist}_G(u,v) > R} \exp\bigl(\alpha\,\mathrm{dist}_G(u,v)\bigr) f_v(X_v).
+\]
+Then $\mathbb{E}_{\nu^{u=a}}[F] - \mathbb{E}_{\nu^{u=b}}[F]$ equals the remaining contribution to the sum in \eqref{eq:expinf}.
+
+Let $U = S_R \setminus \Lambda$ be the set of unpinned vertices on the $R$-sphere, with $m_0 := |U| \le \Delta^R$. If $m_0 = 0$, then $S_R \subseteq \Lambda$ separates $u$ from $\{v : \mathrm{dist}_G(u,v) > R\}$, so $\mathbb{E}_{\nu^{u=a}}[F] = \mathbb{E}_{\nu^{u=b}}[F]$. Otherwise reveal the vertices of $U$ in uniformly random order, coupling the two laws step by step until the first disagreement. Given a common agreed history $h_{t-1}$ on the first $t-1$ revealed sites, there remain $k = m_0 - t + 1$ unrevealed sites in $U$. Choose the next site $v_t$ uniformly among these $k$ sites and couple its two conditional marginals $\nu_{v_t}^{u=a, h_{t-1}}$ and $\nu_{v_t}^{u=b, h_{t-1}}$ with disagreement probability equal to their total variation distance. Because $h_{t-1}$ adds only common pins (at distance $R \ge 2$ from $u$, keeping $a$ and $b$ feasible), \eqref{eq:annulus} gives
+\[
+  \mathbb{P}\bigl(X_{v_t} \neq Y_{v_t} \mid h_{t-1}\bigr)
+  = \frac{1}{k} \sum_{v \in U \text{ unrevealed}}
+    \norm{\nu_v^{u=a, h_{t-1}} - \nu_v^{u=b, h_{t-1}}}_{\TV}
+  \le \frac{\epsilon}{k}.
+\]
+Let $\tau$ be the first step $t \in \{1, \dots, m_0\}$ at which $X_{v_t} \neq Y_{v_t}$, or $\tau = \infty$ if all $m_0$ reveals agree. Summing over $t$ yields
+\[
+  \mathbb{P}(\tau < \infty)
+  \le \sum_{t=1}^{m_0} \frac{\epsilon}{m_0 - t + 1}
+  = \epsilon H_{m_0} \le \epsilon H_{\Delta^R}.
+\]
+
+Since at every step before stopping the coupled reveal uses each side's exact conditional marginal, optional stopping on the finite horizon $m_0$ gives
+\[
+  \mathbb{E}_{\nu^{u=a}}[F] - \mathbb{E}_{\nu^{u=b}}[F]
+  = \mathbb{E}\!\left[
+      \mathbb{E}_{\nu^{u=a}}[F \mid X_{\text{revealed}}]
+      - \mathbb{E}_{\nu^{u=b}}[F \mid Y_{\text{revealed}}]
+    \right],
+\]
+evaluated at time $\tau \wedge m_0$. On the event $\{\tau = \infty\}$, all of $S_R$ is identically pinned on both sides, so by the Markov property the two conditional expectations of $F$ are equal. On $\{\tau = t\}$, let $v = v_t \in S_R$ be the first mismatch, with $X_v = i \neq j = Y_v$. Because $R \ge 2$, $u$ and $v$ are nonadjacent, so the hybrid partial assignment $(u = b, h_{t-1}, v = i)$ is proper with positive local weights and therefore feasible by greedy extension. Inserting $\nu^{u=b, h_{t-1}, v=i}$ and using $0 \le f_x \le 1$, we bound the difference at the stopping time by
+\begin{align*}
+  &\bigl|\mathbb{E}_{\nu^{u=a, h_{t-1}, v=i}}[F] - \mathbb{E}_{\nu^{u=b, h_{t-1}, v=i}}[F]\bigr|
+   + \bigl|\mathbb{E}_{\nu^{u=b, h_{t-1}, v=i}}[F] - \mathbb{E}_{\nu^{u=b, h_{t-1}, v=j}}[F]\bigr| \\
+  &\qquad \le W + \exp(\alpha R)\,W = 3W.
+\end{align*}
+Here the first term changes only the single pin at $u$ (bounded by $W$ from the definition of $W$), and the second changes only the single pin at $v$, using $\mathrm{dist}_G(u, x) \le \mathrm{dist}_G(u, v) + \mathrm{dist}_G(v, x) = R + \mathrm{dist}_G(v, x)$ and $\exp(\alpha R) = 2$. Taking expectations, adding the ball contribution $B$, and taking the supremum over all instances yields
+\[
+  W \le B + 3\epsilon H_{\Delta^R} W \le B + \frac{1}{2}W.
+\]
+Since $W < \infty$, it follows that $W \le 2B$. This proves \eqref{eq:expinf} with exponent $\alpha$ (and hence with any $c \in (0, \alpha]$) and constant $2B$ depending only on $\Delta$.
+
+\subsection{Interpolating a distant boundary}\label{sec:interp}
+
+It remains to prove Part~1 of Theorem~\ref{thm:graph}. The cases $D = 1$ (total variation at most $1$) and $D = \infty$ (total variation $0$) are immediate. Assume $2 \le D < \infty$, so $S_D := \{v \in V : \mathrm{dist}_G(o, v) = D\}$ is nonempty.
+
+Condition on all colors on $S_D$. Strictly inside $B_{D-1}(o) = \{v \in V : \mathrm{dist}_G(o,v) \le D-1\}$, the pinnings $\sigma$ and $\tau$ agree on $\Lambda \cap B_{D-1}(o)$. Because $S_D$ separates $B_{D-1}(o)$ from $\{v : \mathrm{dist}_G(o,v) > D\}$, both $\mu_o^\sigma$ and $\mu_o^\tau$ are mixtures over feasible assignments on $S_D$. By convexity of total variation, it suffices to bound $\norm{P_1 - P_0}_{\TV}$ for any two feasible sphere assignments $\xi$ (under $\sigma$) and $\zeta$ (under $\tau$), where $P_0$ and $P_1$ denote the resulting root marginals.
+
+Delete all vertices of $(\Lambda \cap B_{D-1}(o)) \cup \{v : \mathrm{dist}_G(o,v) \ge D\}$, implementing the pins on $(\Lambda \cap B_{D-1}(o)) \cup S_D$ by setting forbidden neighbor color weights to $0$, and let $G'$ be the connected component of $o$ in the remaining induced subgraph. Then $G'$ is finite, simple, and connected, with maximum degree at most $\Delta$ and girth at least $g_0$. Both resulting weight systems $w^0$ (from $\xi$) and $w^1$ (from $\zeta$) satisfy \eqref{eq:budget} on $G'$, and hence so does every convex combination $w(s) = (1-s)w^0 + s w^1$ ($s \in [0, 1]$). Moreover, $w^0$ and $w^1$ can differ only at vertices $v \in V(G')$ adjacent in $G$ to $S_D$, which satisfy $\mathrm{dist}_{G'}(o, v) \ge \mathrm{dist}_G(o, v) = D - 1$. Counting edges from level $D-1$ to level $D$, each such edge forbids at most one color under $\xi$ and one under $\zeta$, changing the $\ell^1$ weight sum by at most $2$; since there are at most $\Delta^D$ such edges,
+\[
+  \sum_{v \in V(G')} \sum_{i \in \Omega} |w_{vi}^1 - w_{vi}^0| \le 2\Delta^D.
+\]
+
+Let $\mu_s$ be the Gibbs measure on $G'$ with weights $w(s)$ and $P_s$ its marginal at $o$. On $0 < s < 1$, the support of $w(s)$ is constant, and at every vertex $v$ with $w_{vi}(s) > 0$ the logarithmic derivative
+\[
+  \psi_{vi}(s) := \frac{w_{vi}^1 - w_{vi}^0}{(1 - s)w_{vi}^0 + s w_{vi}^1}
+\]
+vanishes unless $\mathrm{dist}_{G'}(o, v) \ge D - 1$ and lies in $[-1/(1-s),\, 1/s]$ (an interval of length $s^{-1} + (1-s)^{-1}$). For any root event $E \subseteq \Omega$, if $P_s(E) = 0$ on $(0,1)$ then $P_s'(E) = 0$; otherwise,
+\[
+  P_s'(E) = P_s(E) \sum_{v : \mathrm{dist}_{G'}(o,v) \ge D-1}
+  \Bigl(\mathbb{E}_{\mu_s}[\psi_{v, X_v}(s) \mid X_o \in E] - \mathbb{E}_{\mu_s}[\psi_{v, X_v}(s)]\Bigr).
+\]
+Writing $\mu_s(\cdot \mid X_o \in E)$ and $\mu_s$ as mixtures over colors $a, b$ with positive probability under $P_s$, and using $|\mathbb{E}_{\pi_1}[\psi] - \mathbb{E}_{\pi_2}[\psi]| \le (\max \psi - \min \psi)\norm{\pi_1 - \pi_2}_{\TV}$ together with \eqref{eq:expinf} on $G'$ (proved in Section~\ref{sec:annulus} with constant $2B$ and exponent $\alpha$), we obtain
+\[
+  |P_s'(E)|
+  \le 2B \exp\bigl(-\alpha(D - 1)\bigr)\left(\frac{1}{s} + \frac{1}{1 - s}\right)
+  \qquad (0 < s < 1).
+\]
+
+To control the endpoints near $s = 0$ and $s = 1$, suppose we change the weight vector at a single vertex $v \in V(G')$ from $w_v$ to $\tilde w_v$ while keeping both in budget \eqref{eq:budget}. Relative to the product measure $\nu_{-v} \otimes (\text{counting measure on }\Omega)$, where $\nu_{-v}$ is the Gibbs law on $G' \setminus \{v\}$, the unnormalized density is $f(x_{-v}, i) = w_{vi}\,\mathbf{1}\{i \notin \{x_u : u \sim v\}\}$, whose integral $Z_f$ is at least $1$ by \eqref{eq:budget} (neighbors remove weight at most $\deg_{G'}(v)$). Likewise $Z_{\tilde f} \ge 1$. Since $\|f - \tilde f\|_{L^1} \le \|w_v - \tilde w_v\|_1$ and $|Z_f - Z_{\tilde f}| \le \|f - \tilde f\|_{L^1}$, the triangle inequality gives
+\[
+  \left\|\frac{f}{Z_f} - \frac{\tilde f}{Z_{\tilde f}}\right\|_{L^1}
+  \le \frac{\|f - \tilde f\|_{L^1} + |Z_{\tilde f} - Z_f|}{Z_f}
+  \le 2\|w_v - \tilde w_v\|_1,
+\]
+so the total variation distance between the two laws (and hence between their root marginals) is at most $\|w_v - \tilde w_v\|_1$. Replacing $w_v^0$ by $w_v(\eta)$ one vertex at a time keeps every intermediate weight system in budget \eqref{eq:budget} and yields $\norm{P_\eta - P_0}_{\TV} \le \eta \sum_v \|w_v^1 - w_v^0\|_1 \le 2\Delta^D \eta$. The same bound applies to $\norm{P_1 - P_{1-\eta}}_{\TV}$.
+
+Set $\eta = (2\Delta)^{-D} \le 1/16 < 1/2$. Combining the two endpoint bounds with integration of $|P_s'(E)|$ over $[\eta, 1-\eta]$ (where $\int_\eta^{1-\eta}(s^{-1} + (1-s)^{-1})\,\dd s = 2\log\bigl((1-\eta)/\eta\bigr) \le 2D\log(2\Delta)$) yields
+\[
+  \norm{P_1 - P_0}_{\TV}
+  \le 4\cdot 2^{-D} + 4B D\log(2\Delta)\exp\bigl(-\alpha(D - 1)\bigr).
+\]
+Since $\alpha = (\log 2)/R \le (\log 2)/2 < \log 2$, taking $c = \alpha/2$ and a sufficiently large constant $C$ depending only on $\Delta$ absorbs the linear factor $D$ and proves Theorem~\ref{thm:graph}. \hfill$\square$
+
+\section{Inhomogeneous antiferromagnets}\label{sec:soft}
+
+The proof extends to soft interactions and to edges that penalize several distinct spin pairs. Let $G = (V, E)$ be a finite simple connected graph of maximum degree at most $\Delta \in \mathbb{Z}_{\ge 2}$, and attach to each vertex $v \in V$ a finite spin set $\Omega_v$. Fix a scale parameter $\theta \in (0, 1]$. For each oriented edge $uv$, let $C^{uv}$ be a nonnegative matrix with rows indexed by $\Omega_u$ and columns by $\Omega_v$, satisfying $C^{vu} = (C^{uv})^\top$ and having all row sums and column sums at most $\theta$. Assign edge weight $1 - C^{uv}_{ij} \in [0, 1]$ to the pair $(i, j)$ and vertex weights $w_{vi} \in [0, 1]$ satisfying
+\begin{equation}\label{eq:softbudget}
+  \sum_{i \in \Omega_v} w_{vi} \ge \theta\bigl(\deg_G(v) + 1\bigr) \qquad (v \in V).
+\end{equation}
+A configuration $X$ receives probability proportional to $\prod_{v \in V} w_{v, X_v} \prod_{uv \in E} (1 - C^{uv}_{X_u X_v})$.
+
+\begin{corollary}\label{cor:soft}
+Under \eqref{eq:softbudget}, Theorem~\ref{thm:main} (on finite trees) and both estimates of Theorem~\ref{thm:graph} (on finite simple connected graphs of girth at least $g_0(\Delta)$) hold with the same constants $\rho, g_0, C, c$ depending only on $\Delta$. In particular, for the $q$-state Potts antiferromagnet with equal-color edge weight $b \in [0, 1]$ and weight $1$ on distinct colors, both theorems hold whenever $q \ge (1 - b)(\Delta + 1)$.
+\end{corollary}
+
+Note that the Potts condition $q \ge (1-b)(\Delta + 1)$ is sufficient on trees and high-girth graphs; it is a more restrictive hypothesis than the conjectured general-graph threshold $b \ge \max\{0, 1 - q/\Delta\}$ (with strict inequality $b > 0$ when $q = \Delta$) of \cite[Conjecture~1.8]{CLMM} (for instance, at $q = \Delta = 3$, Corollary~\ref{cor:soft} requires $b \ge 1/4$ rather than $b > 0$).
+
+\begin{proof}
+Pinning a neighbor $u$ to spin $k$ multiplies $w_{vi}$ by $1 - C^{vu}_{ik} \in [0, 1]$, reducing $\sum_i w_{vi}$ by $\sum_i w_{vi} C^{vu}_{ik} \le \sum_i C^{vu}_{ik} \le \theta$. Thus deleting pins preserves \eqref{eq:softbudget}. After specifying all neighbors of an unpinned vertex, its remaining total weight is at least $\theta > 0$, so every partial assignment of positive weight extends greedily.
+
+On a tree, use scaled messages $p_i = \theta\,\mathbb{P}(X_v = i)$ so that $\sum_i p_i = \theta$. For each child $j$ of a vertex $v$ with edge matrix $C_j$, put $Q_j = C_j/\theta$ (all row and column sums at most $1$) and $a_j = Q_j r_j$. The tree recursion becomes
+\[
+  t_i = \prod_{j=1}^d (1 - a_{ji}), \qquad
+  Z = \sum_{i} w_i t_i, \qquad
+  p_i = \frac{\theta w_i t_i}{Z}.
+\]
+By the column-sum bound on $Q_j$, $\sum_i a_{ji} \le \sum_k r_{jk} = \theta$, so $Z \ge \sum_i w_i - d\theta \ge 2\theta$ off the root. Hence every nonroot coordinate satisfies $p_i \le \theta w_i t_i/(2\theta) \le 1/2$, and by the row-sum bound on $Q_j$ each $a_{ji}$ is at most $1/2$ as well.
+
+Replace $M(p)$ and $\norm{h}_p^2$ in \eqref{eq:norm} by
+\[
+  M_\theta(p) = \frac{1}{\theta}\sum_i \ell(p_i), \qquad
+  \norm{h}_{p,\theta}^2 = \frac{1}{\theta\bigl(2 - M_\theta(p)\bigr)} \sum_{i : p_i > 0} G(p_i)\frac{h_i^2}{p_i}.
+\]
+Since $p_i/\theta$ is a probability vector with $p_i \le 1/2$, we still have $1 \le M_\theta(p) \le \log 4$. Because $\ell$ is convex on $[0, 1/2]$ with $\ell(0) = 0$ and each row sum $s_i = \sum_k (Q_j)_{ik} \le 1$, padding by $(1 - s_i)\cdot 0$ gives $\ell(a_{ji}) \le \sum_k (Q_j)_{ik}\ell(r_{jk})$; summing over $i$ and using the column-sum bound yields $\sum_i \ell(a_{ji}) \le \sum_k \ell(r_{jk}) = \theta M_\theta(r_j)$. Weighted AM--GM with $W_v = \sum_i w_i \ge \theta m$ then gives $Z/\theta \ge (W_v/\theta)\exp\bigl(-dA/(W_v/\theta)\bigr) \ge m\exp(-dA/m)$, where $A = d^{-1}\sum_j M_\theta(r_j)$. Combined with $Z \ge 2\theta$, this yields $\theta/Z \le z$ and $p_i \le z t_i$ with $z$ from \eqref{eq:defA}.
+
+For the derivative step, set $g(x) = (1-x)^2 \ell(x)$ on $[0, 1/2]$. Direct differentiation gives $g'(x) = (1-x)(1 - 2\ell(x))$ and $g''(x) = 2\ell(x) - 3 \le \log 4 - 3 < 0$, so $g$ is strictly concave with $g(0) = 0$. Hence $g(a_{ji}) \ge \sum_k (Q_j)_{ik} g(r_{jk})$ by concavity and row sums at most $1$. Whenever $a_{ji} > 0$, Cauchy--Schwarz yields
+\[
+  \frac{\dot a_{ji}^2}{g(a_{ji})}
+  \le \frac{\bigl(\sum_k (Q_j)_{ik}\dot r_{jk}\bigr)^2}{\sum_k (Q_j)_{ik} g(r_{jk})}
+  \le \sum_{k : r_{jk} > 0} (Q_j)_{ik} \frac{\dot r_{jk}^2}{g(r_{jk})},
+\]
+while if $a_{ji} = 0$, nonnegativity of $Q_j$ and fixed supports of $r_j$ force $\dot a_{ji} = 0$, contributing $0$.
+Summing over $i$ (using column sums at most $1$) and over $j$ gives the analogue of \eqref{eq:cauchy} with an extra factor $\theta$ on the right-hand side:
+\[
+  \sum_i \frac{\xi_i^2}{L_i^*}
+  \le \sum_{j=1}^d \sum_{k : r_{jk} > 0} G(r_{jk})\frac{\dot r_{jk}^2}{r_{jk}}
+  \le \theta\,d(2 - A)\max_{1 \le j \le d} \norm{\dot r_j}_{r_j,\theta}^2.
+\]
+In the projection step, set $u_i = \sqrt{p_i/\theta}$, so $\dot p_i/\sqrt{p_i} = -\bigl[(I - uu^\top)\diag(\sqrt{p})\xi\bigr]_i$. The factor $\theta$ cancels the factor $1/\theta$ in $\norm{\dot p}_{p,\theta}^2$, proving Proposition~\ref{prop:contraction} with the exact same contraction factor.
+
+For the initializations and root estimates: $|\dot a_{ji}| \le \max_k |\dot r_{jk}|$ by the row-sum bound on $Q_j$, and both initial bounds at depth $D-2$ and at the tilted $R$-sphere use $\sum_i (p_i/\theta) = 1$, keeping the same constants $12\Delta$ and $3$. At the root, since $0 < \theta \le 1$, $\norm{\dot r_j}_{r_j,\theta}^2 \ge (2/\theta)\dot r_{jk}^2 \ge 2\dot r_{jk}^2$, so $|\dot r_{jk}| \le \norm{\dot r_j}_{r_j,\theta}$ still holds without loss. The root total variation uses the true probabilities $p_i/\theta$, and the root log-odds derivative in \eqref{eq:treeinf} again equals $\dot t_{u,a}/t_{u,a} - \dot t_{u,b}/t_{u,b}$. This proves the tree estimates with the same constants.
+
+For the high-girth argument in Section~\ref{sec:graphs}, conditional independence and greedy extension carry over directly, proving \eqref{eq:expinf} with the same $g_0, \alpha, 2B$. In the boundary interpolation of Section~\ref{sec:interp}, if a vertex $v$ at level $D-1$ has $r$ edges $v u_1, \dots, v u_r$ to $S_D$, then telescoping the products $\prod_{e=1}^r (1 - C^{vu_e}_{i,\xi_{u_e}})$ and $\prod_{e=1}^r (1 - C^{vu_e}_{i,\zeta_{u_e}})$ yields
+\[
+  \sum_{i \in \Omega_v} |w_{vi}^1 - w_{vi}^0|
+  \le \sum_{e=1}^r \sum_{i \in \Omega_v} \bigl(C^{vu_e}_{i,\xi_{u_e}} + C^{vu_e}_{i,\zeta_{u_e}}\bigr)
+  \le 2\theta r,
+\]
+so the total $\ell^1$ weight change across all boundary sites is at most $2\theta\Delta^D$. At the endpoints, the single-site normalizing integral $Z_f$ is at least $\theta$ by \eqref{eq:softbudget}, giving total variation at most $\|w_v - \tilde w_v\|_1/\theta$. The factor $\theta$ cancels, leaving the same combined endpoint bound $4\Delta^D\eta$ and completing the proof of Theorem~\ref{thm:graph}.
+
+Finally, for the $q$-state Potts antiferromagnet with $0 \le b < 1$, set $\Omega_v = [q]$, $w_{vi} = 1$, and $C^{uv} = (1 - b)I_q$; then $\theta = 1 - b \in (0, 1]$ and \eqref{eq:softbudget} holds whenever $q \ge (1 - b)(\Delta + 1)$. At $b = 1$ the measure is a product measure, so both estimates are trivial (for $v = u$ in \eqref{eq:expinf}, the single term is at most $1 \le C$).
+\end{proof}
+
+\section*{Reproducibility}
+The companion archive \texttt{replay.tar.gz} contains the script \texttt{check\_tree\_ssm.py}, a checksum file, and usage instructions. It requires only Python~3.10 or later (standard library only, no floating-point arithmetic, and all checks survive \texttt{python3 -O}). It certifies (i) all rational inequalities used in Case~1 ($m \ge 64$) of Lemma~\ref{lem:scalar}, (ii) all $307\,684$ rational boxes for $3 \le m \le 63$, (iii) an independent grid-free rational certificate over $3\,050$ intervals in $(m, A)$ via the unique maximizer of $t \mapsto t\log(1/t)H(zt)$, and (iv) exact finite-tree checks for Theorem~\ref{thm:main}, Corollary~\ref{cor:sharp}, and the Section~\ref{sec:intro} worked instance.
+
+\section*{Research system disclosure}
+Nth Research Collective operates the research system Beyond. Beyond provided material assistance with the proof, verification code, and manuscript. The author takes responsibility for the work.
+
+\begin{thebibliography}{10}
+
+\bibitem{BBR}
+F. Bencs, K. Berrekkal, and G. Regts,
+\emph{Near optimal bounds for weak and strong spatial mixing for the anti-ferromagnetic Potts model on trees},
+Electron. J. Probab. \textbf{30} (2025),
+\href{https://arxiv.org/abs/2310.04338}{arXiv:2310.04338}.
+
+\bibitem{BCFG}
+M. Boban, X. Chen, W. Feng, H. Guo, J. Liu, K. Liu, X. Yang, and X. Zhang,
+\emph{Optimal mixing of Glauber dynamics for multi-spin systems near the tree uniqueness threshold},
+\href{https://arxiv.org/abs/2612.26738}{arXiv:2612.26738} (December 2026).
+
+\bibitem{CFGZZ}
+X. Chen, W. Feng, H. Guo, X. Zhang, and Z. Zou,
+\emph{Deterministic counting from coupling independence},
+\href{https://arxiv.org/abs/2410.23225}{arXiv:2410.23225} (2024).
+
+\bibitem{CLMM}
+Z. Chen, K. Liu, N. Mani, and A. Moitra,
+\emph{Strong spatial mixing for colorings on trees and its algorithmic applications},
+FOCS 2023; full version \href{https://arxiv.org/abs/2304.01954v3}{arXiv:2304.01954v3} (2024);
+J. ACM, doi:10.1145/3837755.
+
+\bibitem{EGHS}
+C. Efthymiou, A. Galanis, T. P. Hayes, D. \v{S}tefankovi\v{c}, and E. Vigoda,
+\emph{Improved strong spatial mixing for colorings on trees},
+\href{https://arxiv.org/abs/1909.07059}{arXiv:1909.07059} (2019).
+
+\bibitem{GS}
+Q. Ge and D. \v{S}tefankovi\v{c},
+\emph{Strong spatial mixing of $q$-colorings on Bethe lattices},
+\href{https://arxiv.org/abs/1102.2886}{arXiv:1102.2886} (2011).
+
+\bibitem{HT26}
+M. M. Halld\'orsson and C. Trehan,
+\emph{Entropy tensorisation from random restrictions},
+preprint, Hexagon \href{https://hexagonmath.org/abs/2612.03206v1}{2612.03206v1} (December 2026).
+
+\bibitem{Jon}
+J. Jonasson,
+\emph{Uniqueness of uniform random colorings of regular trees},
+Statist. Probab. Lett. \textbf{57} (2002), 243--248.
+
+\bibitem{SS26}
+S. Shao and K. Shi,
+\emph{A proof of Jerrum's conjecture on rapid mixing for graph colorings},
+Hexagon \href{https://hexagonmath.org/abs/2612.00325v2}{2612.00325v2} (December 2026).
+
+\bibitem{WXY}
+W. Wu, Y. Xu, and K. Yang,
+\emph{The sharp uniqueness threshold for the antiferromagnetic Potts model on regular trees},
+\href{https://arxiv.org/abs/2611.32635}{arXiv:2611.32635} (November 2026).
+
+\end{thebibliography}
+
+\end{document}
