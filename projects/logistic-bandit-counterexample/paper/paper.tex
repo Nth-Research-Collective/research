@@ -1,0 +1,811 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,tikz}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Bball}{\mathbf{B}}
+\newcommand{\Ssph}{\mathbf{S}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\kl}{\operatorname{kl}}
+\newcommand{\BR}{\operatorname{BR}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\esssup}{\operatorname{ess\,sup}}
+\newcommand{\Var}{\mathbb{V}}
+
+\allowdisplaybreaks
+\setlength{\emergencystretch}{2em}
+
+\title{A Finite Logistic Bandit Refutes a Published Information-Ratio Bound and Fixes the Exact Slope Exponents}
+\author{Ian D'Ambrosio\\ \small Nth Research Collective}
+\date{December 20, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We construct an explicit finite unit-sphere logistic-bandit instance ($d = 4097$, slope $\beta = 512$, common optimal score $s = \alpha = 1/4$, horizon $T = 2^{160}$) whose first-round Thompson-sampling information ratio exceeds $2^{179}/2880$ and whose Bayesian regret exceeds $T/4$ for every policy. This instance meets every hypothesis of Proposition~4 ($\Gamma_t \le 16d/\alpha^2$) and Theorem~5 of Gouverneur, Oechtering, and Skoglund (TMLR, 2026), as well as Proposition~3 and Theorem~4 of Gouverneur, Rodr\'iguez-G\'alvez, Oechtering, and Skoglund (2025) and Conjecture~1 of Dong and Van Roy (2018), contradicting each statement as published. Because the action and parameter sets lie on opposite sides of a coordinate hyperplane, the containment case ($\Theta \subseteq \mathcal{A}$, Corollary~7 of Gouverneur, Oechtering, and Skoglund, 2026) is untouched. We also pinpoint the exact breakdown in Appendix~C of Gouverneur, Oechtering, and Skoglund (2026), where the claimed surrogate variance-ratio bound already fails by a factor exceeding $609$ at $d = 65$, $\beta = 64$, and $\alpha = 1/4$.
+
+We then answer the negative optimal log-odds conjecture posed by Dong, Ma, and Van Roy (2019). For bounds of the form $\mathrm{poly}(d, 1+\beta, \log(2T)) e^{c\beta}\sqrt{T}$ uniform over unit-ball sets and priors with constant optimal score $s \in (-1,1)$, the sharp exponent is $b(s) = (1-s)/4 + \min(s,0)$. Thus the coefficient grows exponentially in $\beta$ for $-1/3 < s < 0$, decays exponentially for $s < -1/3$, and has unrestricted uniform exponent $1/4$, which is approached by strictly negative scores as $s \uparrow 0$. When the dimension $d$ is fixed, the exponential dependence vanishes: for $d \ge 3$ the sharp slope scaling is $\beta^{(d-2)/4}$ up to logarithms, via a convex boundary-layer contact packing in $\R^{d-1}$; for $d = 2$ it is at most $\log^{3/2}(2+\beta)$; and for $d = 1$ it is $O(1)$. A companion Python standard-library verifier checks the finite witness bounds, worked example shells, explicit proof constants, and Appendix~C ratio certificates in exact rational arithmetic.
+\end{abstract}
+
+\section{Introduction, Model, and Main Results}
+\label{sec:intro}
+
+In a $d$-dimensional Bayesian logistic bandit with known slope parameter $\beta > 0$, the action set $\mathcal{A}$ and parameter set $\Theta$ are nonempty Borel subsets of the closed Euclidean unit ball $\Bball_d(0,1) := \{x \in \R^d : \|x\|_2 \le 1\}$. A parameter $\theta \in \Theta$ is drawn once from a known Borel prior probability measure $\mu$ on $\Theta$. At each round $t \in \{1,\ldots,T\}$, a policy chooses an action $A_t \in \mathcal{A}$ based on the past history $H^{t-1} = (A_1,R_1,\ldots,A_{t-1},R_{t-1})$ and observes a fresh Bernoulli reward $R_t \in \{0,1\}$ with conditional mean
+\begin{equation}\label{eq:model}
+ p(a,\theta) := \sigma(\beta\ip{a}{\theta}),
+ \qquad
+ \sigma(x) := \frac{1}{1+e^{-x}} = \frac{e^x}{1+e^x}.
+\end{equation}
+We assume a Borel measurable maximizing selector $a^\star : \Theta \to \mathcal{A}$ satisfying $\ip{a^\star(\theta)}{\theta} = \sup_{a \in \mathcal{A}} \ip{a}{\theta}$ for every $\theta \in \Theta$. Whenever $\mathcal{A}$ is compact (in particular, in every finite construction below), such a maximizer exists and achieves $\max_{a \in \mathcal{A}} \ip{a}{\theta}$; in all of our lower-bound constructions, $a^\star(\theta)$ is unique. Define the unscaled optimal score $s(\theta) := \ip{a^\star(\theta)}{\theta} \in [-1,1]$, so that the optimal log-odds equal $\beta s(\theta)$, and define the minimax alignment constant $\alpha := \inf_{\theta \in \Theta} s(\theta)$.
+
+Because $\Theta \subseteq \Bball_d(0,1)$ is standard Borel, regular conditional posterior distributions $\mu_t(\cdot) := \Pr(\theta \in \cdot \mid H^{t-1})$ exist for every round $t$. Thompson sampling (TS) draws $\hat\theta_t \sim \mu_t$ independently of $\theta$ given $H^{t-1}$ and plays $A_t = a^\star(\hat\theta_t)$. For any measurable (possibly randomized) policy, the $T$-round Bayesian regret is
+\[
+ \BR_T := \E\!\left[\sum_{t=1}^T \bigl(p(a^\star(\theta),\theta) - p(A_t,\theta)\bigr)\right].
+\]
+Let $\kl(p,q) := p\log(p/q) + (1-p)\log((1-p)/(1-q))$ denote binary Kullback--Leibler divergence in nats (all logarithms in this paper are natural). Conditioned on $H^{t-1}$, the instantaneous TS regret and one-round mutual information about $\theta$ are
+\begin{align*}
+ r_t &:= \E\!\left[p(a^\star(\theta),\theta) - p(A_t,\theta) \mid H^{t-1}\right], \\
+ I_t &:= \iint_{\Theta \times \Theta} \kl\!\bigl(p(a^\star(\hat\theta),\theta'),\, q_t(\hat\theta)\bigr)\, d\mu_t(\hat\theta)\, d\mu_t(\theta'),
+ \qquad
+ q_t(\hat\theta) := \int_{\Theta} p(a^\star(\hat\theta),\theta')\, d\mu_t(\theta').
+\end{align*}
+Since $\hat\theta_t$ is conditionally independent of $\theta$ given $H^{t-1}$ and the reward law depends on $\hat\theta_t$ only through $A_t = a^\star(\hat\theta_t)$, $I_t$ equals the conditional mutual information $\mathrm{I}_t(\theta; R_t, \hat\theta_t) = \mathrm{I}_t(\theta; R_t, A_t)$ used in Gouverneur, Oechtering, and Skoglund~\cite{gpub} (a parameter-information analogue of Russo and Van Roy~\cite{rvr16}, who measure information about $A^\star$; the two agree whenever $a^\star$ is injective, in particular on our Theorem~\ref{th:counter} witness). The round-$t$ TS information ratio is $\Gamma_t := r_t^2 / I_t$ whenever $I_t > 0$. Table~\ref{tab:notation} collects the principal symbols and maps our notation to~\cite{gpub}.
+
+\begin{table}[t]
+\centering
+\caption{Principal notation, parameters, and correspondence with Gouverneur, Oechtering, and Skoglund~\cite{gpub}.}
+\label{tab:notation}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Symbol & Range / type & Meaning & Notation in \cite{gpub} \\
+\midrule
+$d$ & integer $\ge 1$ & Ambient dimension of $\mathcal{A}, \Theta \subseteq \Bball_d(0,1)$ & $d$ \\
+$\beta$ & real $> 0$ & Known logistic slope parameter & $\beta$ \\
+$T$ & integer $\ge 1$ & Time horizon (number of rounds) & $T$ \\
+$\mathcal{A}, \Theta$ & Borel $\subseteq \Bball_d(0,1)$ & Action set and parameter set (finite in witnesses) & $\mathcal{A}, \mathcal{O}$ \\
+$\sigma(\beta x)$ & $(0,1)$ & Logistic mean $(1+e^{-\beta x})^{-1}$ & $\phi_\beta(x)$ \\
+$a^\star(\theta)$ & $\mathcal{A}$ & Measurable maximizer of $\ip{a}{\theta}$ over $a \in \mathcal{A}$ & $\pi_\star(\theta)$ \\
+$s(\theta), \alpha$ & $[-1,1]$ & Optimal score $\ip{a^\star(\theta)}{\theta}$; minimax alignment $\inf_\theta s(\theta)$ & $\alpha = \min_\theta \max_a \ip{a}{\theta}$ \\
+$\mu, \mu_t$ & prob.\ on $\Theta$ & Prior and round-$t$ regular posterior given $H^{t-1}$ & $\mathbb{P}_\Theta, \mathbb{P}_{\Theta \mid H^t}$ \\
+$r_t, I_t, \Gamma_t$ & $\R_{\ge 0}$ & Conditional TS regret, info gain (nats), ratio $r_t^2/I_t$ & $\E_t[\Delta_t], \mathrm{I}_t, \Gamma_t$ \\
+$b(s)$ & $[-1/2, 1/4]$ & Sharp uniform slope exponent $(1-s)/4 + \min(s,0)$ & (not defined) \\
+$L_T$ & $> 1$ & Covering-number log factor $d\log(1+2\beta T) + 1$ & $\mathrm{H}(\Theta_\varepsilon) + \frac{1}{2}\varepsilon^2\beta^2 T$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Statement of main results}
+\label{sec:statements}
+
+Our first result refutes the general-space information-ratio and regret bounds of Gouverneur, Oechtering, and Skoglund~\cite{gpub} (TMLR, 2026), their earlier preprint~\cite{gpre} (2025), and Conjecture~1 of Dong and Van Roy~\cite{dvr} (2018). For any integer $m \ge 1$ and any $s \in (-1,1)$, define $g := (1+s)/2$, $h := (1-s)/2$, and the signed-cube instance in dimension $d = m + 1$ with unit-sphere sets
+\begin{equation}\label{eq:signed-cube}
+ \mathcal{A}_{m,s} := \bigl\{a_v := (\sqrt{g}\,v,\, \sqrt{h})\bigr\}_{v \in V_m},
+ \qquad
+ \Theta_{m,s} := \bigl\{\theta_v := (\sqrt{g}\,v,\, -\sqrt{h})\bigr\}_{v \in V_m},
+\end{equation}
+where $V_m := \{-1,1\}^m / \sqrt{m} \subset \Ssph_m(0,1)$, equipped with the uniform prior $\mu$ on $\Theta_{m,s}$.
+
+\begin{theorem}[Explicit finite counterexample to published bounds]\label{th:counter}
+Take the signed-cube instance~\eqref{eq:signed-cube} with $m = 4096$, $d = 4097$, $\beta = 512$, and $s = 1/4$. Then:
+\begin{enumerate}
+\item[\textup{(a)}] \textup{(Hypotheses met.)} The sets $\mathcal{A}_{4096,1/4}$ and $\Theta_{4096,1/4}$ are finite (hence compact) subsets of the unit sphere $\Ssph_d(0,1) \subset \Bball_d(0,1)$. Every $\theta_v \in \Theta_{4096,1/4}$ has unique optimal action $a^\star(\theta_v) = a_v$ with constant optimal score $s(\theta_v) = 1/4$, so the minimax alignment constant is $\alpha = 1/4 > 0$.
+\item[\textup{(b)}] \textup{(Information-ratio refutation.)} At round~$1$, Thompson sampling incurs $r_1 > 1/4$ and $I_1 < 180 \cdot 2^{-179}$ nats, whence
+\[
+ \Gamma_1 = \frac{r_1^2}{I_1} > \frac{2^{179}}{2880} > 2^{146} \cdot \frac{16d}{\alpha^2}.
+\]
+This contradicts Proposition~4 of~\cite{gpub} ($\Gamma_t \le 16d/\alpha^2 = 1{,}048{,}832$), Proposition~3 of~\cite{gpre} ($\Gamma_t \le 9d/(2\alpha^2) = 294{,}984$), and Conjecture~1 of~\cite{dvr} ($\Gamma_1 \le d/2 = 2048.5$, instantiated with singleton compression cells).
+\item[\textup{(c)}] \textup{(Regret refutation.)} At horizon $T = 2^{160}$, every measurable policy satisfies
+\[
+ \BR_T > \frac{T}{4} = 2^{158} > 2^{58} \cdot \frac{4d}{\alpha}\sqrt{T\log\!\left(3 + 6\sqrt{\frac{\beta T}{2d}}\right)},
+\]
+contradicting Theorem~5 of~\cite{gpub} and Theorem~4 of~\cite{gpre} as published.
+\item[\textup{(d)}] \textup{(Scope.)} Every action in $\mathcal{A}_{4096,1/4}$ has last coordinate $+\sqrt{3/8}$ while every parameter in $\Theta_{4096,1/4}$ has last coordinate $-\sqrt{3/8}$, so $\mathcal{A}_{4096,1/4} \cap \Theta_{4096,1/4} = \emptyset$. The containment hypothesis $\Theta \subseteq \mathcal{A}$ (Corollary~7 of~\cite{gpub}) is not satisfied and remains untouched by this counterexample.
+\end{enumerate}
+\end{theorem}
+
+The underlying phenomenon is not an artifact of one parameter choice. Dong, Ma, and Van Roy~\cite[p.~3]{dmv} conjectured that when the worst-case optimal log-odds are negative, exponential dependence on $\beta$ is inevitable. To state the sharp rate cleanly without hiding exponential dependence inside $|\mathcal{A}|$, we ask for the infimum of exponents $c \in \R$ admitting a uniform bound of the form $\mathrm{poly}(d, 1+\beta, \log(2T)) e^{c\beta} \sqrt{T}$ across all unit-ball instances and priors with a given optimal score profile. Define the piecewise-linear exponent function and log-covering factor
+\begin{equation}\label{eq:bs-LT}
+ b(s) := \frac{1-s}{4} + \min(s,0) =
+ \begin{cases}
+  (1 + 3s)/4, & s \le 0, \\
+  (1 - s)/4,  & s > 0,
+ \end{cases}
+ \qquad
+ L_T := d\log(1 + 2\beta T) + 1.
+\end{equation}
+
+\begin{theorem}[Sharp uniform slope exponent]\label{th:main}
+Let $B := \mu\text{-}\esssup_{\theta \in \Theta} b(s(\theta))$. For every $d \ge 1$, $\beta > 0$, $T \ge 1$, and Borel logistic-bandit instance $(\mathcal{A}, \Theta, \mu, a^\star)$, Thompson sampling satisfies
+\begin{equation}\label{eq:main-upper}
+ \BR_T \le 150\,(1+\beta)\sqrt{d+1}\,e^{\beta B}\sqrt{T L_T}.
+\end{equation}
+Conversely, for every fixed $s \in (-1,1)$ and every $\beta > 0$ satisfying $e^{\beta(h + \min(s,0))} \ge 16$ and $e^{h\beta} \ge 32$ (where $h = (1-s)/2$), the signed-cube instance~\eqref{eq:signed-cube} with $m = \lceil \beta^2 \rceil$ (dimension $d = \lceil \beta^2 \rceil + 1$) and constant optimal score $s(\theta) = s$ at horizon $T = \lfloor e^{h\beta}/16 \rfloor$ forces every measurable policy to incur
+\begin{equation}\label{eq:main-lower}
+ \BR_T \ge \frac{1}{32}\,e^{\beta b(s)}\sqrt{T}.
+\end{equation}
+Consequently, $b(s)$ is the sharp uniform slope exponent at constant optimal score $s \in (-1,1)$: the optimal prefactor grows exponentially in $\beta$ for $-1/3 < s < 1$, decays exponentially for $-1 < s < -1/3$, and the sharp unrestricted uniform exponent is $\sup_{s \in (-1,1)} b(s) = 1/4$. Because $b(s) = (1+3s)/4 \uparrow 1/4$ as $s \uparrow 0$, the sharp uniform exponent remains $1/4$ even when restricted to instances with every optimal score strictly negative. Moreover, the explicit all-negative finite witness~\eqref{eq:signed-cube} with $m = 4096$, $d = 4097$, $\beta = 512$, $s = -1/8$, and $T = 2^{250}$ satisfies $\BR_T / \sqrt{T} > 2^{20}$ for every policy.
+\end{theorem}
+
+The matching lower bound in Theorem~\ref{th:main} uses dimension $d = \lceil \beta^2 \rceil + 1$ growing with $\beta$ (and Section~\ref{sec:exp-lower} shows that dimension linear in $\beta$ already reaches exponent $b(s) - \delta$ for any $\delta > 0$). When the ambient dimension $d$ is held fixed, the exponential dependence on $\beta$ disappears completely and is replaced by an exact power of $\beta$.
+
+\begin{theorem}[Sharp fixed-dimension scaling]\label{th:fixed}
+For every fixed dimension $d \ge 3$, there exists a constant $C_d > 0$ depending only on $d$ such that for every $\beta > 0$, $T \ge 1$, and Borel logistic-bandit instance $(\mathcal{A}, \Theta, \mu, a^\star)$, Thompson sampling satisfies
+\begin{equation}\label{eq:fixed-upper}
+ \BR_T \le C_d\,(1+\beta)^{(d-2)/4}\sqrt{T L_T}.
+\end{equation}
+For $d = 2$, there is an absolute constant $C_2 > 0$ such that $\BR_T \le C_2\,\log^{3/2}(2+\beta)\sqrt{T L_T}$. For $d = 1$, $\BR_T \le 2\sqrt{3}\sqrt{T L_T}$.
+
+Conversely, for each fixed $d \ge 3$, let $k := d - 2$, $K_k := \bigl((1 + e^{-1/8})/(1 - e^{-1/8})\bigr)^k$, and $N := (\lfloor \sqrt{\beta/(2k)} \rfloor + 1)^k$. For every $\beta \ge 2$ large enough that $N \ge 16 K_k$, there is a finite unit-sphere instance in $\R^d$ of cardinality $N$ with constant optimal score $s(\theta) = -1/\beta$ and horizon $T = \lfloor N/(8 K_k) \rfloor = \Theta_d(\beta^{(d-2)/2})$ on which every measurable policy satisfies
+\begin{equation}\label{eq:fixed-lower}
+ \BR_T \ge c_d\,\beta^{(d-2)/4}\sqrt{T},
+ \qquad
+ c_d := \frac{1}{32\sqrt{K_k}\,(2k)^{k/4}} > 0.
+\end{equation}
+\end{theorem}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  % Left panel: b(s) with x_scale = 2.2, y_scale = 2.6 (so y=1/4 is 0.65, y=-1/2 is -1.30)
+  \begin{scope}[xshift=0cm]
+    % Shaded positive-exponent region -1/3 < s < 1
+    \fill[black!8] (-0.733,0) -- (0,0.65) -- (2.2,0) -- cycle;
+    % Axes
+    \draw[->] (-2.55,0) -- (2.65,0) node[right] {\small $s$};
+    \draw[->] (0,-1.55) -- (0,1.45) node[above] {\small $b(s)$};
+    % Ticks (placed in open quadrants away from curve and annotations)
+    \draw (-2.2,0.07) -- (-2.2,-0.07);
+    \node[above,font=\small] at (-2.2,0.10) {$-1$};
+    \draw (-0.733,0.07) -- (-0.733,-0.07);
+    \node[below,font=\small] at (-0.733,-0.12) {$-1/3$};
+    \draw (2.2,0.07) -- (2.2,-0.07);
+    \node[below,font=\small] at (2.2,-0.12) {$1$};
+    \draw (0.07,0.65) -- (-0.07,0.65);
+    \node[left,font=\small] at (-0.12,0.72) {$1/4$};
+    \draw (0.07,-1.30) -- (-0.07,-1.30);
+    \node[right,font=\small] at (0.12,-1.30) {$-1/2$};
+    % Curve b(s)
+    \draw[very thick] (-2.2,-1.30) -- (-0.733,0) -- (0,0.65) -- (2.2,0);
+    % Witness markers: s = -1/8 -> x=-0.275, y=0.406; s = 1/4 -> x=0.55, y=0.488
+    \fill (-0.275,0.406) circle (2.2pt);
+    \draw[thin,->] (-1.38,1.02) -- (-0.35,0.44);
+    \node[above,font=\scriptsize] at (-1.58,1.04) {$s=-1/8,\; b=5/32$};
+    \fill (0.55,0.488) circle (2.2pt);
+    \draw[thin,->] (1.35,1.02) -- (0.62,0.54);
+    \node[above,font=\scriptsize] at (1.65,1.04) {$s=1/4,\; b=3/16$};
+    % Regime annotations in open quadrants with arrows
+    \node[font=\scriptsize] at (-1.20,-1.28) {decay ($b<0$)};
+    \draw[thin,->] (-1.48,-1.12) -- (-1.66,-0.86);
+    \node[font=\scriptsize] at (1.25,-0.92) {growth ($b>0$)};
+    \draw[thin,->] (1.15,-0.75) -- (0.85,0.16);
+    \node[font=\footnotesize] at (0,-1.95) {(a) Sharp uniform slope exponent $b(s)$};
+  \end{scope}
+
+  % Right panel: Signed-cube hyperplane separation geometry
+  \begin{scope}[xshift=8.2cm]
+    % Unit sphere outline
+    \draw[thin,dashed] (0,0) circle (1.55cm);
+    % Separating hyperplane x_{m+1} = 0
+    \draw[thin] (-1.95,0) -- (1.95,0);
+    \node[right,font=\scriptsize] at (1.98,0) {$x_{m+1} = 0$};
+    % Upper action slice x_{m+1} = +sqrt(h)
+    \draw[thick] (-1.22,0.95) -- (1.22,0.95);
+    \node[right,font=\scriptsize] at (1.32,0.95) {$\mathcal{A}_{m,s}$ (top slice)};
+    % Lower parameter slice x_{m+1} = -sqrt(h)
+    \draw[thick] (-1.22,-0.95) -- (1.22,-0.95);
+    \node[right,font=\scriptsize] at (1.32,-0.95) {$\Theta_{m,s}$ (bottom slice)};
+    % Matched pair (a_v, theta_v)
+    \fill (0.52,0.95) circle (2.2pt);
+    \node[above,font=\scriptsize] at (0.52,1.02) {$a_v$};
+    \fill (0.52,-0.95) circle (2.2pt);
+    \node[below,font=\scriptsize] at (0.52,-1.02) {$\theta_v$};
+    \draw[->] (0,0) -- (0.49,0.89);
+    \draw[->] (0,0) -- (0.49,-0.89);
+    % Typical mismatched parameter theta_w
+    \fill (-0.18,-0.95) circle (2.2pt);
+    \node[below,font=\scriptsize] at (-0.18,-1.02) {$\theta_w$};
+    \draw[dashed,->] (0,0) -- (-0.17,-0.89);
+    % Score annotations (cleanly outside the dashed unit sphere)
+    \node[left,font=\scriptsize] at (-1.58,0.45) {$\ip{a_v}{\theta_v} = s$};
+    \node[left,font=\scriptsize] at (-1.58,-0.45) {$\E_w\ip{a_v}{\theta_w} = -h$};
+    \node[font=\footnotesize] at (0,-1.95) {(b) Signed-cube geometry in $\R^{m+1}$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Left: the sharp slope exponent $b(s) = (1-s)/4 + \min(s,0)$ of Theorem~\ref{th:main}, showing exponential growth for $-1/3 < s < 1$, exponential decay for $s < -1/3$, and the two finite witnesses ($s = 1/4$ and $s = -1/8$). Right: geometry of the signed-cube family~\eqref{eq:signed-cube} on $\Ssph_d(0,1)$, where $\mathcal{A}_{m,s}$ lies on the top slice $x_{m+1} = +\sqrt{h}$ and $\Theta_{m,s}$ lies on the bottom slice $x_{m+1} = -\sqrt{h}$, separated by $x_{m+1}=0$.}
+\label{fig:overview}
+\end{figure}
+
+\subsection{Central idea, roadmap, and relation to prior work}
+\label{sec:roadmap}
+
+\paragraph{Central idea.}
+Two complementary mechanisms govern logistic-bandit regret under steep slopes $\beta$. For lower bounds, the signed-cube family~\eqref{eq:signed-cube} separates matched optimal scores $\ip{a_v}{\theta_v} = g - h = s$ from typical mismatched scores $\ip{a_v}{\theta_w} \approx -h$, because random vertices of $\{-1,1\}^m/\sqrt{m}$ are nearly orthogonal. With $m = \lceil \beta^2 \rceil$, every fixed action has prior success probability $q \le 2e^{-h\beta}$: along the all-zero reward transcript, the probability of observing any reward~$1$ by round~$T$ is at most $Tq$, so for $T = \Theta(e^{h\beta})$ any policy remains on the zero transcript with constant probability, paying regret $p_* = \sigma(\beta s) \approx e^{\beta\min(s,0)}$ per round while gaining almost no information in round~$1$. For upper bounds, the only obstacle to a low-rank information-ratio bound is a parameter whose predictive probability $q(\theta)$ is far smaller than its optimal reward $\sigma(u(\theta))$. Partitioning such parameters by $\lfloor u(\theta) \rfloor$ (for Theorem~\ref{th:main}) or into convex boundary-layer contact cells in $\R^{d-1}$ where $|x(\theta,\theta') - u(\theta)| \le (1 + |u(\theta)|)/16$ (for Theorem~\ref{th:fixed}) forces every such cell to reveal measurable Hellinger separation on its own diagonal block.
+
+\paragraph{Roadmap and lemma dependencies.}
+Section~\ref{sec:tools} establishes two general tools: Lemma~\ref{lem:tools} (finite-rank kernel bound, quadratic KL bound, and Hellinger bound) and Lemma~\ref{lem:chain} (lifting a uniform one-round information-ratio bound to $\BR_T$ via the covering log factor $L_T$). Section~\ref{sec:counter} proves Lemma~\ref{lem:zero} (the zero-transcript lower bound for arbitrary measurable randomized policies via the all-zero path measure $\nu_\pi$), walks through a $d = 5$ worked example, proves Theorem~\ref{th:counter}, and diagnoses the exact breakdown in Appendix~C of~\cite{gpub}. Section~\ref{sec:exp} proves Theorem~\ref{th:main}: the upper bound uses Lemmas~\ref{lem:tools} and~\ref{lem:chain}, and the lower bound uses Lemma~\ref{lem:zero} on~\eqref{eq:signed-cube}. Section~\ref{sec:fixed} proves Lemma~\ref{lem:cells} (cellwise information ratio from Lemma~\ref{lem:tools}), Lemma~\ref{lem:pack} (the convex boundary-layer packing in $\R^{d-1}$), and Theorem~\ref{th:fixed} (combining Lemmas~\ref{lem:chain}, \ref{lem:cells}, and~\ref{lem:pack} for $d \ge 2$, a direct three-group argument for $d = 1$, and a spherical-cap lattice with Lemma~\ref{lem:zero} for $d \ge 3$). Section~\ref{sec:verify} documents the exact rational verifier and research-system disclosure.
+
+\paragraph{Relation to prior work.}
+Dong and Van Roy~\cite{dvr} conjectured a one-step compressed information-ratio bound of $d/2$ for all logistic bandits and all $\beta > 0$. Dong, Ma, and Van Roy~\cite{dmv} introduced the fragility dimension $\eta$ to bound TS regret when all optimal log-odds are positive, gave an exponential-in-$d$ fragility packing (Appendix~D.3) and an unbounded-fragility $d=3$ circle whose worst-case optimal score has infimum zero (Appendix~D.2), proved a finite-horizon lower bound under reward-separation thresholds (\cite[Proposition~11]{dmv}), and conjectured inevitable exponential $\beta$-dependence for negative optimal scores (p.~3). Combining~\cite[Proposition~11]{dmv} with the exponential packing of~\cite[Appendix~D.3]{dmv} at slope $\beta = \Theta(\log N)$ already implies an asymptotic violation of both Proposition~4 and Theorem~5 of~\cite{gpub} for large $d$ (contrary to~\cite[p.~7]{gpub}, which claims compatibility with~\cite[Proposition~11]{dmv}). Gouverneur, Rodr\'iguez-G\'alvez, Oechtering, and Skoglund~\cite{gpre} and Gouverneur, Oechtering, and Skoglund~\cite{gpub} nevertheless claimed to remove fragility dimension altogether, stating $\Gamma_t \le 9d/(2\alpha^2)$ in~\cite[Proposition~3]{gpre} and $\Gamma_t \le 16d/\alpha^2$ in~\cite[Proposition~4]{gpub} for all compact $\mathcal{A}, \mathcal{O} \subseteq \Bball_d(0,1)$ with $\alpha > 0$. Theorem~\ref{th:counter} supplies a fully explicit, finite, exact-rational-checked witness ($d = 4097$, $\beta = 512$, $s = \alpha = 1/4$, $T = 2^{160}$) that directly refutes both Proposition~4 and Theorem~5 of~\cite{gpub}, Proposition~3 and Theorem~4 of~\cite{gpre}, and~\cite[Conjecture~1]{dvr}, while leaving the containment case $\Theta \subseteq \mathcal{A}$ (\cite[Corollary~7]{gpub}) untouched. Frequentist permanent-regime analyses~\cite{faury20,abeille} isolate exponential slope dependence into transitory $O(\kappa d^2)$ burn-in terms as $T \to \infty$ for a fixed instance, a different regime from the uniform finite-horizon question resolved by Theorems~\ref{th:main} and~\ref{th:fixed}. Neither Theorem~\ref{th:main} nor Theorem~\ref{th:fixed} claims sharp polynomial prefactors in the joint limit of large $d$ and large $\beta$.
+
+\section{Information-Theoretic Foundations}
+\label{sec:tools}
+
+Fix a round and a regular posterior probability measure $\mu$ on $\Theta$ (dropping the round subscript $t$ inside one-round calculations). For $\theta, \theta' \in \Theta$, write
+\[
+ x(\theta,\theta') := \beta\ip{a^\star(\theta)}{\theta'}, \qquad
+ u(\theta) := x(\theta,\theta) = \beta s(\theta), \qquad
+ q(\theta) := \int_\Theta \sigma(x(\theta,\theta'))\,d\mu(\theta'),
+\]
+\[
+ z(\theta) := \log\frac{q(\theta)}{1-q(\theta)}, \qquad
+ r(\theta) := \sigma(u(\theta)) - q(\theta), \qquad
+ K(\theta,\theta') := \kl\bigl(\sigma(x(\theta,\theta')),\, q(\theta)\bigr).
+\]
+Since $\mathcal{A}, \Theta \subseteq \Bball_d(0,1)$, both $x(\theta,\theta')$ and $z(\theta)$ lie in $[-\beta, \beta]$, and $q(\theta) = \sigma(z(\theta)) \in [\sigma(-\beta), \sigma(\beta)] \subset (0,1)$. The conditional regret is $r = \int_\Theta r(\theta)\,d\mu(\theta) \ge 0$, and the one-round information gain is $I = \iint_{\Theta \times \Theta} K(\theta,\theta')\,d\mu(\theta)\,d\mu(\theta')$. Because $r \le \int_{\{r > 0\}} r(\theta)\,d\mu(\theta)$, we may discard $\{\theta : r(\theta) \le 0\}$ in upper bounds. For any measurable $S \subseteq \Theta$, define $I_S := \iint_{S \times S} K(\theta,\theta')\,d\mu(\theta)\,d\mu(\theta')$.
+
+\begin{lemma}[Three elementary tools]\label{lem:tools}
+Let $S \subseteq \Theta$ be measurable with $r(\theta) \ge 0$ for all $\theta \in S$, and let $A > 0$.
+\begin{enumerate}
+\item[\textup{(a)}] Suppose $D(\theta,\theta') = \sum_{h=1}^k f_h(\theta) g_h(\theta')$ on $S \times S$ with bounded measurable functions $f_h, g_h$, satisfying $D(\theta,\theta) \ge r(\theta)$ and $D(\theta,\theta')^2 \le A K(\theta,\theta')$ for all $\theta, \theta' \in S$. Then
+\[
+ \int_S r(\theta)\,d\mu(\theta) \le \sqrt{k A I_S}.
+\]
+In particular, if $r(\theta)^2 \le A K(\theta,\theta')$ for all $\theta, \theta' \in S$, then $\int_S r(\theta)\,d\mu(\theta) \le \sqrt{A I_S}$.
+\item[\textup{(b)}] For all $x, z \in [-\beta, \beta]$,
+\begin{equation}\label{eq:kl}
+ \kl(\sigma(x),\sigma(z)) \ge \frac{e^{-|z|}}{8e(1+2\beta)^2}(x - z)^2.
+\end{equation}
+\item[\textup{(c)}] For all $p, q \in (0,1)$,
+\begin{equation}\label{eq:hel}
+ \kl(p,q) \ge (\sqrt{p}-\sqrt{q})^2 + (\sqrt{1-p}-\sqrt{1-q})^2.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (a), let $V := \operatorname{span}\{g_1|_S,\ldots,g_k|_S\} \subseteq L^2(S, \mu|_S)$, which has dimension $\ell \le k$. If $\ell = 0$, then every $g_h$ vanishes $\mu$-a.e.\ on $S$, hence $D(\theta,\theta) = 0$ for $\mu$-a.e.\ $\theta \in S$; since $r(\theta) \ge 0$ on $S$, $\int_S r\,d\mu = 0 \le \sqrt{k A I_S}$. Otherwise, choose an $L^2(S,\mu|_S)$-orthonormal basis $v_1,\ldots,v_\ell$ of $V$. Expanding each $g_h|_S = \sum_{m=1}^\ell \gamma_{hm} v_m$ in $L^2(S,\mu|_S)$, there is a single $\mu$-null set $N \subset S$ such that $g_h(\theta') = \sum_{m=1}^\ell \gamma_{hm} v_m(\theta')$ for all $h \in \{1,\ldots,k\}$ and all $\theta' \in S \setminus N$. Setting $c_m(\theta) := \sum_{h=1}^k \gamma_{hm} f_h(\theta)$ gives $D(\theta,\theta') = \sum_{m=1}^\ell c_m(\theta) v_m(\theta')$ for all $\theta \in S$ and $\theta' \in S \setminus N$. On $S \setminus N$ we have $r(\theta) \le D(\theta,\theta) = \sum_{m=1}^\ell c_m(\theta) v_m(\theta)$. By Cauchy--Schwarz over $m$ and $\theta$,
+\[
+ \left(\int_S r(\theta)\,d\mu(\theta)\right)^2
+ \le \left(\sum_{m=1}^\ell \int_S c_m(\theta)^2\,d\mu(\theta)\right)
+     \left(\sum_{m=1}^\ell \int_S v_m(\theta)^2\,d\mu(\theta)\right).
+\]
+Orthonormality gives $\sum_{m=1}^\ell \int_S v_m(\theta)^2\,d\mu(\theta) = \ell \le k$, and Parseval's identity for each $\theta \in S$ gives
+\[
+ \sum_{m=1}^\ell c_m(\theta)^2
+ = \int_S D(\theta,\theta')^2\,d\mu(\theta')
+ \le A \int_S K(\theta,\theta')\,d\mu(\theta').
+\]
+Integrating over $\theta \in S$ yields $(\int_S r\,d\mu)^2 \le k A I_S$. The special case follows by taking $k = 1$, $f_1(\theta) = r(\theta)$, and $g_1(\theta') = 1$.
+
+For (b), fix $z \in [-\beta,\beta]$ and set $F(x) := \kl(\sigma(x),\sigma(z))$. Differentiating gives $F'(x) = \sigma'(x)\log\frac{\sigma(x)(1-\sigma(z))}{(1-\sigma(x))\sigma(z)} = (x-z)\sigma'(x)$, and $F(z) = 0$. Write $\delta := \min(1, |x-z|)$ and $\varepsilon := \operatorname{sgn}(x-z)$. Integrating from $z$ toward $x$ over the first $\delta$ units, every $y = z + \varepsilon t$ with $t \in [0,\delta]$ satisfies $|y| \le |z| + 1$ and $\sigma'(y) = e^{-|y|}/(1+e^{-|y|})^2 \ge e^{-|y|}/4 \ge e^{-|z|-1}/4$. Hence
+\[
+ F(x) = \int_0^{|x-z|} t\,\sigma'(z+\varepsilon t)\,dt
+ \ge \frac{e^{-|z|}}{4e}\int_0^\delta t\,dt
+ = \frac{e^{-|z|}}{8e}\,\delta^2.
+\]
+If $|x-z| \le 1$, then $\delta^2 = (x-z)^2 \ge (x-z)^2/(1+2\beta)^2$; if $|x-z| > 1$, then $|x-z| \le 2\beta < 1+2\beta$, so $(x-z)^2/(1+2\beta)^2 < 1 = \delta^2$. This proves~\eqref{eq:kl}.
+
+For (c), applying $-\log y \ge 1 - y$ ($y > 0$) to $y = \sqrt{q/p}$ and $y = \sqrt{(1-q)/(1-p)}$ yields
+\[
+ \kl(p,q)
+ = 2p\left(-\log\sqrt{\frac{q}{p}}\right) + 2(1-p)\left(-\log\sqrt{\frac{1-q}{1-p}}\right)
+ \ge 2 - 2\sqrt{pq} - 2\sqrt{(1-p)(1-q)},
+\]
+which equals the right-hand side of~\eqref{eq:hel}.
+\end{proof}
+
+\begin{lemma}[From one round to a horizon]\label{lem:chain}
+If $r_t \le G\sqrt{I_t}$ almost surely at every round $t \in \{1,\ldots,T\}$ for the same constant $G \ge 0$, then $\BR_T \le G\sqrt{T L_T}$, where $L_T = d\log(1+2\beta T) + 1$.
+\end{lemma}
+
+\begin{proof}
+Let $H_T := (A_1,R_1,\ldots,A_T,R_T)$ denote the full $T$-round transcript. Let $P_\theta$ be the law of $H_T$ under TS given parameter $\theta \in \Theta$, let $P := \int_\Theta P_\theta\,d\mu(\theta)$ be the marginal law of $H_T$, and let $P_0$ be the reference law of the same TS policy interacting with i.i.d.\ $\mathrm{Bern}(1/2)$ rewards. Because every reward probability lies in $[\sigma(-\beta), \sigma(\beta)] \subset (0,1)$ and the TS action-selection kernel given $H^{t-1}$ is identical under $P_\theta$ and $P_0$, the policy factors cancel identically in the Radon--Nikodym derivative:
+\begin{align*}
+ \ell_T(\theta; H_T) &:= \frac{dP_\theta}{dP_0}(H_T)
+ = 2^T \prod_{t=1}^T p(A_t,\theta)^{R_t}(1-p(A_t,\theta))^{1-R_t}, \\
+ \bar\ell_T(H_T) &:= \frac{dP}{dP_0}(H_T)
+ = \int_\Theta \ell_T(\theta'; H_T)\,d\mu(\theta').
+\end{align*}
+For each round $t$, let $\bar\ell_t(H^t) := \int_\Theta \ell_t(\theta'; H^t)\,d\mu(\theta')$ (with $\bar\ell_0 = 1$). Then $\bar\ell_t(H^t) / (2\bar\ell_{t-1}(H^{t-1}))$ equals $q_t(A_t)^{R_t}(1-q_t(A_t))^{1-R_t}$, where $q_t(A_t) = \int_\Theta p(A_t,\theta')\,d\mu_t(\theta')$ depends on $\hat\theta_t$ only through $A_t = a^\star(\hat\theta_t)$ (even when $a^\star$ is not injective). Telescoping $\log(\ell_T/\bar\ell_T)$ across $t=1,\ldots,T$ and taking expectations gives the chain rule
+\[
+ \sum_{t=1}^T \E[I_t] = \E\!\left[\log\frac{\ell_T(\theta; H_T)}{\bar\ell_T(H_T)}\right].
+\]
+Now set $\varepsilon := 1/(\beta T)$ and choose a maximal $\varepsilon$-separated subset $\mathcal{C} = \{\theta^{(1)},\ldots,\theta^{(M)}\} \subseteq \Theta$ in Euclidean norm. The open balls of radius $\varepsilon/2$ centered at $\mathcal{C}$ are pairwise disjoint and lie inside $\Bball_d(0, 1+\varepsilon/2)$. Comparing $d$-dimensional volumes gives $M(\varepsilon/2)^d \le (1+\varepsilon/2)^d$, so $M \le (1+2/\varepsilon)^d = (1+2\beta T)^d$.
+
+For every $r \in \{0,1\}$ and $x \in \R$, $\frac{d}{dx}\log(\sigma(x)^r(1-\sigma(x))^{1-r}) = r - \sigma(x) \in (-1,1)$. Hence for any $\theta \in \Theta$, picking $\theta^{(j)} \in \mathcal{C}$ with $\|\theta - \theta^{(j)}\|_2 \le \varepsilon$, every round's log-likelihood differs by at most $|\beta\ip{A_t}{\theta - \theta^{(j)}}| \le \beta\varepsilon = 1/T$. Summing over $t = 1,\ldots,T$ yields $\log\bigl(\ell_T(\theta; H_T)/\ell_T(\theta^{(j)}; H_T)\bigr) \le 1$ on every transcript. Letting $Q := M^{-1}\sum_{j=1}^M P_{\theta^{(j)}}$ have density $\ell_Q := M^{-1}\sum_{j=1}^M \ell_T(\theta^{(j)};\cdot)$ with respect to $P_0$, we obtain $\ell_Q(H_T) \ge M^{-1}\ell_T(\theta^{(j)}; H_T)$ and therefore
+\[
+ \log\frac{\ell_T(\theta; H_T)}{\ell_Q(H_T)} \le \log M + 1 \le d\log(1+2\beta T) + 1 = L_T.
+\]
+Subtracting $\E_{P}[\log(\bar\ell_T / \ell_Q)] = D_{\mathrm{KL}}(P \| Q) \ge 0$ (by $-\log y \ge 1 - y$) yields $\sum_{t=1}^T \E[I_t] \le L_T$. Finally, Cauchy--Schwarz over histories and time gives
+\[
+ \BR_T = \sum_{t=1}^T \E[r_t] \le G \sum_{t=1}^T \E[\sqrt{I_t}] \le G\sqrt{T\sum_{t=1}^T \E[I_t]} \le G\sqrt{T L_T}. \qedhere
+\]
+\end{proof}
+
+\section{Zero-Transcript Lower Bound and the Finite Counterexample}
+\label{sec:counter}
+
+\subsection{The zero-transcript method and a worked example}
+
+All lower bounds in this paper stem from one observation: before the first reward $1$ arrives, a policy behaves exactly as it would in an environment that returns $0$ at every round.
+
+\begin{lemma}[Zero-transcript regret lower bound]\label{lem:zero}
+Suppose every $\theta \in \Theta$ has optimal reward $\max_{a \in \mathcal{A}} p(a,\theta) = p_*$, and every fixed action $a \in \mathcal{A}$ has prior mean reward $\int_\Theta p(a,\theta)\,d\mu(\theta) \le q$. Then every measurable (possibly randomized) history-dependent policy $\pi$ satisfies
+\[
+ \BR_T \ge T\bigl(p_*(1 - Tq) - q\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\nu_\pi$ be the probability law on $\mathcal{A}^T$ of the action sequence $\tilde A = (\tilde A_1,\ldots,\tilde A_T)$ generated by running $\pi$ against the deterministic all-zero reward stream $R_1 = \cdots = R_T = 0$ (constructed by the Ionescu--Tulcea theorem from $\pi$'s transition kernels $\pi_t(\cdot \mid a_1,0,\ldots,a_{t-1},0)$). Notice that $\nu_\pi$ does not depend on $\theta$.
+
+For each $t \in \{1,\ldots,T\}$, let $Z_t := \mathbf{1}\{R_1 = \cdots = R_{t-1} = 0\}$ (with $Z_1 = 1$). Conditioned on $\theta$, induction on $t$ shows that for every nonnegative measurable function $f : \mathcal{A}^t \to [0,\infty)$,
+\begin{equation}\label{eq:zero-rn}
+ \E_\theta\!\left[Z_t\, f(A_1,\ldots,A_t)\right]
+ = \E_{\tilde A \sim \nu_\pi}\!\left[f(\tilde A_1,\ldots,\tilde A_t)\prod_{s=1}^{t-1}(1 - p(\tilde A_s,\theta))\right].
+\end{equation}
+Indeed, \eqref{eq:zero-rn} is immediate at $t=1$, and multiplying by $1 - p(A_t,\theta) = \Pr_\theta(R_t = 0 \mid H^{t-1}, A_t)$ and integrating against $\pi_{t+1}(\cdot \mid A_1,0,\ldots,A_t,0)$ advances $t$ to $t+1$. Applying~\eqref{eq:zero-rn} with $f \equiv 1$ and the union bound $1 - \prod_{s=1}^{t-1}(1-u_s) \le \sum_{s=1}^{t-1} u_s$ for $u_s \in [0,1]$, then integrating over $\theta \sim \mu$ via Tonelli's theorem, gives
+\[
+ 1 - \E[Z_t]
+ \le \sum_{s=1}^{t-1} \E_{\tilde A \sim \nu_\pi}\!\left[\int_\Theta p(\tilde A_s,\theta)\,d\mu(\theta)\right]
+ \le (t-1)q \le Tq.
+\]
+Similarly, applying~\eqref{eq:zero-rn} with $f(a_1,\ldots,a_t) = p(a_t,\theta)$ and dropping $\prod_{s=1}^{t-1}(1 - p(\tilde A_s,\theta)) \le 1$ gives $\E[Z_t\,p(A_t,\theta)] \le \E_{\tilde A \sim \nu_\pi}[\int_\Theta p(\tilde A_t,\theta)\,d\mu(\theta)] \le q$. Because $p_* - p(A_t,\theta) \ge 0$ always, we have $p_* - p(A_t,\theta) \ge Z_t(p_* - p(A_t,\theta))$ at every round $t$. Summing expectations over $t = 1,\ldots,T$ yields
+\[
+ \BR_T \ge \sum_{t=1}^T \bigl(p_*\E[Z_t] - \E[Z_t\,p(A_t,\theta)]\bigr)
+ \ge \sum_{t=1}^T \bigl(p_*(1 - Tq) - q\bigr) = T\bigl(p_*(1-Tq) - q\bigr). \qedhere
+\]
+\end{proof}
+
+\paragraph{Worked example ($m = 4$, $d = 5$, $s = 1/4$).}
+Before proving Theorem~\ref{th:counter} at $m = 4096$, we exhibit the signed-cube family~\eqref{eq:signed-cube} at $m = 4$, $d = 5$, $s = 1/4$. Here $g = 5/8$, $h = 3/8$, and $|V_4| = 16$. Every vector $a_v = (\sqrt{5/8}\,v, \sqrt{3/8})$ and $\theta_v = (\sqrt{5/8}\,v, -\sqrt{3/8})$ has squared Euclidean norm $g\|v\|_2^2 + h = 5/8 + 3/8 = 1$. If $v, w \in V_4$ differ in $\ell \in \{0,1,2,3,4\}$ coordinates, then $\ip{w}{v} = 1 - 2\ell/4 = 1 - \ell/2$, so
+\[
+ \ip{a_w}{\theta_v} = g\ip{w}{v} - h = (g - h) - \frac{2g}{m}\ell = \frac{1}{4} - \frac{5}{16}\ell.
+\]
+Table~\ref{tab:worked} lists all five Hamming shells. Only the single matched parameter ($\ell = 0$) has positive score $1/4$; all $15$ mismatched parameters ($\ell \ge 1$) have negative scores, centered at $-h = -3/8$. At $m = 4096$, the Binomial$(4096, 1/2)$ distribution concentrates tightly around $\ell = 2048$ (score $-3/8$), driving the prior success probability $q$ below $2^{-179}$.
+
+\begin{table}[t]
+\centering
+\caption{Exact Hamming-shell decomposition of the signed-cube instance~\eqref{eq:signed-cube} at $m = 4$, $d = 5$, $s = 1/4$ ($g = 5/8$, $h = 3/8$).}
+\label{tab:worked}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+Mismatches $\ell$ & Count $\binom{4}{\ell}$ & First-$m$ product $\ip{w}{v}$ & Score $\ip{a_w}{\theta_v}$ & Sign & Mass $\binom{4}{\ell}/16$ \\
+\midrule
+$0$ & $1$ & $+1$   & $+1/4$   & positive (unique max) & $1/16$ \\
+$1$ & $4$ & $+1/2$ & $-1/16$  & negative              & $4/16$ \\
+$2$ & $6$ & $0$    & $-3/8$   & negative ($=-h$)      & $6/16$ \\
+$3$ & $4$ & $-1/2$ & $-11/16$ & negative              & $4/16$ \\
+$4$ & $1$ & $-1$   & $-1$     & negative              & $1/16$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Proof of the finite counterexample}
+
+We first record the general prior-mean bound for the signed-cube family~\eqref{eq:signed-cube}. For any $m \ge 1$, $s \in (-1,1)$, $g = (1+s)/2$, $h = (1-s)/2$, and any fixed $a_w \in \mathcal{A}_{m,s}$, when $\theta_v$ is uniform on $\Theta_{m,s}$ the coordinate products $\xi_r := m w_r v_r$ ($r = 1,\ldots,m$) are i.i.d.\ Rademacher ($\pm 1$) variables. Using $\sigma(x) \le e^x$ and the termwise inequality $(2k)! \ge 2^k k!$ ($\cosh(y) = \sum_{k=0}^\infty y^{2k}/(2k)! \le \sum_{k=0}^\infty y^{2k}/(2^k k!) = e^{y^2/2}$), we obtain
+\begin{equation}\label{eq:cosh}
+ q := \E_v[\sigma(\beta\ip{a_w}{\theta_v})]
+ \le \E_v[e^{\beta\ip{a_w}{\theta_v}}]
+ = e^{-h\beta}\left(\cosh\frac{g\beta}{m}\right)^m
+ \le \exp\!\left(-h\beta + \frac{g^2\beta^2}{2m}\right).
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{th:counter}]
+We verify the four claims in four steps: unit-sphere hypotheses, the round-$1$ information-ratio bound via~\eqref{eq:cosh}, the horizon-$T$ regret lower bound via Lemma~\ref{lem:zero}, and hyperplane separation. Set $m = 4096$, $d = m + 1 = 4097$, $\beta = 512$, and $s = 1/4$, so $g = 5/8$ and $h = 3/8$.
+
+\emph{Part (a).} For every $v \in V_m$, $\|a_v\|_2^2 = \|\theta_v\|_2^2 = g\|v\|_2^2 + h = 1$, so $\mathcal{A}_{m,s}, \Theta_{m,s} \subset \Ssph_d(0,1) \subset \Bball_d(0,1)$ are finite (hence compact) sets of cardinality $2^{4096}$. For $v, w \in V_m$ differing in $\ell$ coordinates, $\ip{a_w}{\theta_v} = s - 2g\ell/m = 1/4 - 5\ell/16384$. This is uniquely maximized at $\ell = 0$ ($w = v$), so $a^\star(\theta_v) = a_v$ is a bijection with $s(\theta_v) = 1/4$ for all $v$ and minimax alignment $\alpha = \min_\theta \max_a \ip{a}{\theta} = 1/4 > 0$. Thus every hypothesis of Sections~2--3, Proposition~4, and Theorem~5 of~\cite{gpub} (and of~\cite{gpre}) holds, with identical logistic link $\phi_\beta(x) = \sigma(\beta x)$ and natural-logarithm mutual information (verified in~\cite[Proof~3 and Appendix~A, Proof~20]{gpub}).
+
+\emph{Part (b).} Substituting $m = 4096$, $\beta = 512$, $g = 5/8$, and $h = 3/8$ into~\eqref{eq:cosh} yields
+\[
+ -h\beta + \frac{g^2\beta^2}{2m}
+ = -192 + \frac{(25/64)\cdot 512^2}{8192}
+ = -192 + \frac{25}{2}
+ = -\frac{359}{2} < -179.
+\]
+Since $e > 2$, it follows that $q < e^{-179} < 2^{-179}$. Meanwhile, $p_* = \sigma(\beta s) = \sigma(128) > 1/2$. At round~$1$, every action has identical prior mean $q$, so $r_1 = p_* - q > 1/2 - 2^{-179} > 1/4$. Let $h_2(x) := -x\log x - (1-x)\log(1-x)$ denote binary entropy in nats. Dropping the nonnegative conditional entropy $\E[h_2(p(A_1,\theta)) \mid A_1]$ gives $I_1 \le h_2(q)$. For every $x \in (0,1)$, the function $x + (1-x)\log(1-x)$ vanishes at $0$ and has derivative $-\log(1-x) > 0$, so $-(1-x)\log(1-x) < x$ and hence $h_2(x) < x(1 - \log x)$. The map $x \mapsto x(1 - \log x)$ has derivative $-\log x > 0$ on $(0,1)$, so it is strictly increasing there. Using $0 < q < 2^{-179}$ and $\log 2 < 1$ (since $e > 2$) gives
+\[
+ I_1 \le h_2(q) < q(1 - \log q) < 2^{-179}(1 + 179\log 2) < 180 \cdot 2^{-179}.
+\]
+(Note that $I_1 > 0$ because $\sigma(128) > \sigma(128 - 5/32)$ at Hamming distance $\ell = 1$, so $p(A_1,\theta)$ is nonconstant.) Therefore
+\[
+ \Gamma_1 = \frac{r_1^2}{I_1} > \frac{(1/4)^2}{180 \cdot 2^{-179}} = \frac{2^{179}}{2880}.
+\]
+In contrast, $16d/\alpha^2 = 16 \cdot 4097 \cdot 16 = 1{,}048{,}832 < 2^{21}$, and $2^{179}/2880 > 2^{167} > 2^{146}\cdot(16d/\alpha^2)$. This contradicts~\cite[Proposition~4]{gpub}, \cite[Proposition~3]{gpre} ($9d/(2\alpha^2) = 294{,}984$), and~\cite[Conjecture~1]{dvr} ($d/2 = 2048.5$). For the last, take singleton compression cells at round~$1$ in~\cite[Proposition~2]{dvr} for any tolerance $\epsilon > 0$: set the compressed index $\psi := \theta$, set $\tilde\theta_1^\star := \theta$, and take $\tilde\theta_1 := \hat\theta_1$ as an independent TS draw. Conditional independence given $\psi$ is automatic, the realized distortion is $0 \le \epsilon$, the information inequality holds with equality, and $\Gamma_1(\tilde\theta_1^\star;\tilde\theta_1) = \Gamma_1 > 2^{179}/2880 > d/2$. Moreover, even under an existential reading of~\cite[Proposition~2]{dvr} at any tolerance $\epsilon \in (0, 1/8]$, any admissible $\tilde\theta_1^\star$ with singleton $\psi = \theta$ still has expected regret at least $r_1 - \epsilon > 1/8$ and information at most $I_1 < 180 \cdot 2^{-179}$, forcing $\Gamma_1(\tilde\theta_1^\star;\tilde\theta_1) > 2^{179}/11520 > d/2$.
+
+\emph{Part (c).} Set $T = 2^{160}$. Since $p_* > 1/2$ and $q < 2^{-179}$, we have $Tq < 2^{-19}$, so Lemma~\ref{lem:zero} gives
+\[
+ \BR_T \ge T\left(\frac{1}{2}(1 - 2^{-19}) - 2^{-179}\right) > \frac{T}{4} = 2^{158}
+\]
+for every measurable policy. On the other hand, the right-hand side of~\cite[Theorem~5]{gpub} is $\frac{4d}{\alpha}\sqrt{T\log(3 + 6\sqrt{\beta T/(2d)})}$. Here $\frac{4d}{\alpha} = 65{,}552$, and $\frac{\beta T}{2d} = \frac{512 \cdot 2^{160}}{8194} < 2^{156}$, so $3 + 6\sqrt{\beta T/(2d)} < 3 + 6 \cdot 2^{78} < 2^{81}$. Since $\log 2 < 1$, the logarithm is below $81$, and the claimed upper bound is strictly less than $65{,}552 \cdot 2^{80} \cdot 9 = 589{,}968 \cdot 2^{80} < 2^{100}$ (as $589{,}968 < 2^{20}$), smaller than $\BR_T > 2^{158}$ by a factor exceeding $2^{58}$. For~\cite[Theorem~4]{gpre}, the published upper bound is $\frac{3d}{\alpha}\sqrt{T\log\sqrt{3 + 6\beta T/d}}$. Because $2\beta T \ge d$ and $3 + 6\beta T/d < 2^{164}$, we have $\log\sqrt{3 + 6\beta T/d} < 82 < 164$, so $\BR_T$ exceeds even $100(d/\alpha)\sqrt{T\log(3+6\beta T/d)}$, refuting~\cite[Theorem~4]{gpre} as well.
+
+\emph{Part (d).} Every $a_v \in \mathcal{A}_{4096,1/4}$ satisfies $(a_v)_d = +\sqrt{3/8} > 0$ while every $\theta_v \in \Theta_{4096,1/4}$ satisfies $(\theta_v)_d = -\sqrt{3/8} < 0$, so $\mathcal{A}_{4096,1/4} \cap \Theta_{4096,1/4} = \emptyset$. Thus Corollary~7 of~\cite{gpub} (which assumes $\Theta \subseteq \mathcal{A}$ on $\Ssph_d(0,1)$) does not apply.
+\end{proof}
+
+\subsection{Diagnosis of the proof failure in Gouverneur, Oechtering, and Skoglund (2026)}
+\label{sec:diagnosis}
+
+Inspecting Appendix~C of~\cite[pp.~20--23]{gpub} exposes why Proposition~4 fails without containment. Letting $\alpha(\hat\theta) := \max_{\theta \in \Theta}\ip{a^\star(\hat\theta)}{\theta}$, $\Delta_\beta(x,a) := \phi_\beta(a) - \phi_\beta(a-x)$, and $\bar\Delta_\beta(x,a)$ be the tightest upper bound on $\Delta_\beta(x,a)$ with $\bar\Delta_\beta(x,a)/x$ nondecreasing, Appendix~C reduces Proposition~4 to bounding the ratio of expected conditional variances
+\begin{equation}\label{eq:gpub-ratio}
+ \mathcal{R}_\beta := \frac{\E\bigl[\Var\bigl[\bar\Delta_\beta(\alpha(\hat\theta) - \ip{a^\star(\hat\theta)}{\theta},\, \alpha(\hat\theta)) \mid \hat\theta\bigr]\bigr]}{\E\bigl[\Var\bigl[\Delta_\beta(\alpha(\hat\theta) - \ip{a^\star(\hat\theta)}{\theta},\, \alpha(\hat\theta)) \mid \hat\theta\bigr]\bigr]}
+ \le \frac{16}{\alpha^2}
+\end{equation}
+(\cite[p.~23, display before Remark~28]{gpub}). Two concrete errors occur on~\cite[p.~22]{gpub} when attempting to extend Lemma~19 (proved for $\Theta \subseteq \mathcal{A}$ on $\Ssph_d(0,1)$) to general $(\mathcal{A}, \Theta)$:
+
+\begin{enumerate}
+\item \emph{Distorted triplet-conditioning weights and failure of the ratio identity.} Following~\cite[p.~18]{gpub}, the proof rewrites the unconditional expectation $V(F) := \E[(F(\hat\theta,\theta) - F(\hat\theta,\tilde\theta))^2]$ over three i.i.d.\ draws $(\hat\theta, \theta, \tilde\theta)$ as the average $V_{\mathrm{mix}}(F)$ of conditional expectations given $\hat\theta, \theta, \tilde\theta \in \{\theta_0,\theta_1,\theta_2\}$. For a uniform prior on $N$ points, diagonal coincidences ($\theta = \hat\theta$ or $\tilde\theta = \hat\theta$) have unconditional probability $2/N - 1/N^2$, whereas conditioning on three distinct support points inflates that probability to $5/9$ (and to $3/4$ or $1$ when the outer triple repeats a point). This distortion does not cancel in the ratio: take the three-point containment instance $\mathcal{A} = \Theta = \{(1,0), (-3/5, 4/5), (-4/5, 3/5)\} \subset \Ssph_2(0,1)$ with uniform prior at $\beta = 64$. For any symmetric zero-diagonal matrix $F$ with off-diagonal entries $(x_1, x_2, x_3)$, direct enumeration of all $27$ ordered triples yields $V(F) = (8S - 4P)/27$ and $V_{\mathrm{mix}}(F) = (43S - 8P)/243$, where $S := x_1^2 + x_2^2 + x_3^2$ and $P := x_1 x_2 + x_1 x_3 + x_2 x_3$. Here the three off-diagonal gaps $1 - \ip{\theta_i}{\theta_j}$ are $8/5$, $9/5$, and $1/25$, while the threshold of~\cite[Appendix~D]{gpub} satisfies $\delta_{64}(1) \in (1.0657, 1.0658) \subset (1, 3/2)$. Consequently, the numerator $G_{64}$ on~\cite[p.~17]{gpub} has off-diagonal values $(a,b,0)$ with $0 < a < b$ ($P/S < 1/2$). Under the two-sided clipping of~\cite[Appendix~B, p.~18]{gpub}, the shifted denominator $f_{64} \circ \Delta_{64} - \Delta_{64}(1)$ has off-diagonal values $(c,c,0)$ with $c > 0$ ($P/S = 1/2$), yielding
+\[
+ \frac{V(G_{64})}{V(f_{64}\circ\Delta_{64})} - \frac{V_{\mathrm{mix}}(G_{64})}{V_{\mathrm{mix}}(f_{64}\circ\Delta_{64})}
+ = \frac{3(a-b)^2}{26c^2} > 0.0167 > 0.
+\]
+Under the upper-only clipping of~\cite[Appendix~C, p.~22]{gpub}, the denominator has off-diagonal values $(c',c',t')$ with $0 < t' < c'$ ($P/S > 1/2$), so $V/V_{\mathrm{mix}}$ is strictly larger for $G_{64}$ than for the denominator and the ratio identity fails strictly there as well. Both discrepancies are certified on the actual logistic values at $\beta = 64$ in exact rational arithmetic by our companion script.
+\item \emph{Failure of~\eqref{eq:gpub-ratio} without containment.} In~\cite[Lemma~19, Case~(iv), pp.~19--20]{gpub} ($\alpha = 1$), the spherical angle-sum inequality $\sum_{i<j}\arccos(\ip{\theta_i}{\theta_j}) \le 2\pi$ keeps every pairwise gap strictly below $2$ whenever all three gaps exceed $\delta_\beta(1) > 1$, and the bound relies on the inflated triplet diagonal terms $A, B, C$ in the denominator. Without containment, at $\alpha = 1/4$, the signed-cube family~\eqref{eq:signed-cube} satisfies $X_{vw} = \alpha - \ip{a_v}{\theta_w} = 1 - \ip{a_v}{a_w}$, yet $\delta_\beta(1/4) \to 1/4$ while $X$ concentrates around $g = 5/8 > 1/4$. Along $m = \lceil \beta^2 \rceil$, $\Delta_\beta(X, 1/4)$ saturates near $\phi_\beta(1/4)$: the unconditional denominator satisfies $\Var[\Delta_\beta(X, 1/4)] = \Var[\phi_\beta(1/4 - X)] \le \E[\phi_\beta(1/4 - X)] = q \le 2 e^{-3\beta/8}$ by~\eqref{eq:cosh}. Meanwhile, $X$ has mean $5/8$, variance $g^2/m$, and fourth central moment $O(m^{-2})$, so the central Hamming shells lie inside the linear region $X > \delta_\beta(1/4)$ where $\bar\Delta_\beta(X,1/4) = \kappa_\beta(1/4) X$ with $\kappa_\beta(1/4) \to 4$, giving $\Var[\bar\Delta_\beta(X,1/4)] = \Omega(1/m) = \Omega(\beta^{-2})$ and therefore $\mathcal{R}_\beta = \Omega(e^{3\beta/8}/\beta^2)$. Already at $m = 64$, $d = 65$, $\beta = 64$, and $\alpha = 1/4$, exact rational interval arithmetic in our companion script certifies $156092.22 < \mathcal{R}_{64} < 156092.23$, exceeding the claimed bound $16/\alpha^2 = 256$ by more than a factor of $609$.
+\end{enumerate}
+
+\begin{remark}
+Because the three-point counterexample in item~(1) satisfies $\Theta \subseteq \mathcal{A} \subset \Ssph_2(0,1)$, it proves that the ratio identity used in~\cite[Lemma~19, p.~18]{gpub} is invalid and therefore that the published proof of~\cite[Corollary~7]{gpub} is incomplete; however, our counterexample in Theorem~\ref{th:counter} has $\mathcal{A} \cap \Theta = \emptyset$ and does not disprove Corollary~7 itself.
+\end{remark}
+
+\section{Exact Uniform Slope Exponent}
+\label{sec:exp}
+
+\subsection{Proof of the slope-exponent upper bound}
+
+We prove a uniform one-round information-ratio bound with explicit constant $150(1+\beta)\sqrt{d+1}\,e^{\beta B}$ and apply Lemma~\ref{lem:chain}. The proof splits positive-regret parameters into two regimes: rows whose predictive logit $z(\theta)$ is not too far below $(u(\theta)-\beta)/2$ (handled by a rank-$(d+1)$ kernel in Lemma~\ref{lem:tools}) and rows with very small predictive probability (partitioned into integer bins of $u(\theta)$ where a parallelogram bound on conditional means forces Hellinger separation).
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{th:main}]
+Our strategy is to split positive-regret parameters into two cases (moderate versus deep negative predictive logit), bound each case against its diagonal block of $I$, and apply Lemma~\ref{lem:chain}. Fix a round and regular posterior $\mu$ on $\Theta$. Replacing $\Theta$ by a full-$\mu$-measure Borel subset if necessary, we have $b(s(\theta)) \le B$ for every $\theta \in \Theta$ (since $\mu_t \ll \mu$ a.s.\ by Lemma~\ref{lem:chain}, every posterior inherits this full-measure support). Restrict to $S_+ := \{\theta \in \Theta : r(\theta) > 0\}$, where $u(\theta) > z(\theta)$.
+
+\emph{Regime A (moderate predictive logit).} Define
+\[
+ S := \left\{\theta \in S_+ : z(\theta) \ge \frac{u(\theta) - \beta}{2} - 2\right\}.
+\]
+For $\theta \in S$, set $l(\theta) := \sup_{y \in [z(\theta), u(\theta)]} \sigma'(y)$ and define the kernel $D(\theta,\theta') := l(\theta)(x(\theta,\theta') - z(\theta))$ on $S \times S$. Writing $D(\theta,\theta') = \sum_{r=1}^d (\beta l(\theta) a^\star(\theta)_r)\,\theta'_r + (-l(\theta)z(\theta))\cdot 1$, the kernel has rank at most $k = d + 1$ with bounded measurable row and column functions. By the mean value theorem and $u(\theta) > z(\theta)$, $D(\theta,\theta) = l(\theta)(u(\theta) - z(\theta)) \ge \sigma(u(\theta)) - \sigma(z(\theta)) = r(\theta)$.
+
+We bound $l(\theta) e^{|z(\theta)|/2}$ on $S$ by considering the sign of $z(\theta)$:
+\begin{itemize}
+\item If $z(\theta) \ge 0$, then every $y \in [z(\theta), u(\theta)]$ satisfies $y \ge z(\theta) \ge 0$, so $\sigma'(y) \le e^{-y} \le e^{-z(\theta)}$ and hence $l(\theta)e^{|z(\theta)|/2} \le e^{-z(\theta)/2} \le 1$. Furthermore, $u(\theta) > z(\theta) \ge 0$ implies $s(\theta) \in (0,1]$, so $b(s(\theta)) = (1-s(\theta))/4 \ge 0$ and thus $1 \le e^{\beta b(s(\theta))} \le e^{\beta B}$. (Note that if $B < 0$, then $u(\theta) < 0$ everywhere on $\Theta$ and this subcase is empty.)
+\item If $z(\theta) < 0$, then $\sigma'(y) = e^y/(1+e^y)^2 \le e^{\min(0,y)}$ for all $y \in \R$, and monotonicity of $\min(0,y)$ gives $l(\theta) \le e^{\min(0,u(\theta))}$. Since $|z(\theta)| = -z(\theta) \le (\beta - u(\theta))/2 + 2$, we obtain
+\[
+ l(\theta) e^{|z(\theta)|/2}
+ \le e^{\min(0,u(\theta))} e^{(\beta - u(\theta))/4 + 1}
+ = e^{1 + \beta\bigl(\frac{1-s(\theta)}{4} + \min(s(\theta),0)\bigr)}
+ = e^{1 + \beta b(s(\theta))} \le e^{1 + \beta B}.
+\]
+\end{itemize}
+Combining both subcases with Lemma~\ref{lem:tools}(b) gives $D(\theta,\theta')^2 \le 8e^3(1+2\beta)^2 e^{2\beta B} K(\theta,\theta')$ on $S \times S$. Using $1 + 2\beta \le 2(1+\beta)$ and $32 e^3 < 26^2$ (since $e < 2.72$), Lemma~\ref{lem:tools}(a) yields
+\begin{equation}\label{eq:regimeA}
+ \int_S r(\theta)\,d\mu(\theta)
+ \le \sqrt{8e^3(d+1)}\,(1+2\beta)\,e^{\beta B}\sqrt{I_S}
+ \le 26\,(1+\beta)\sqrt{d+1}\,e^{\beta B}\sqrt{I_S}.
+\end{equation}
+
+\emph{Regime B (deep negative predictive logit).} Partition $S_+ \setminus S$ into disjoint integer bins $S_m := \{\theta \in S_+ \setminus S : m \le u(\theta) < m+1\}$ for $m \in \Z$. Since $u(\theta) \in [-\beta,\beta]$, any nonempty bin satisfies $\lfloor -\beta \rfloor \le m \le \lfloor \beta \rfloor$, so there are at most $\lfloor \beta \rfloor - \lfloor -\beta \rfloor + 1 \le 2\beta + 2$ nonempty bins.
+
+Fix a bin $S_m$ of mass $w := \mu(S_m) > 0$, and let $\nu := \mu(\cdot \mid S_m)$ be the conditional distribution on $S_m$. Let $\theta, \theta'$ be independent draws from $\nu$, and write $\bar a := \E_\nu[a^\star(\theta)]$ and $\bar\theta := \E_\nu[\theta]$. By Jensen's inequality, the unit-ball bounds, and $u(\theta) = \beta\ip{a^\star(\theta)}{\theta} \ge m$ on $S_m$,
+\[
+ \|\bar a - \bar\theta\|_2^2
+ \le \E_\nu\bigl[\|a^\star(\theta) - \theta\|_2^2\bigr]
+ = \E_\nu\bigl[\|a^\star(\theta)\|_2^2 + \|\theta\|_2^2 - 2\ip{a^\star(\theta)}{\theta}\bigr]
+ \le 2 - \frac{2m}{\beta}.
+\]
+By the parallelogram identity $4\ip{\bar a}{\bar\theta} = \|\bar a + \bar\theta\|_2^2 - \|\bar a - \bar\theta\|_2^2 \ge -\|\bar a - \bar\theta\|_2^2$, it follows that
+\[
+ \E_{\nu \otimes \nu}[x(\theta,\theta')] = \beta\ip{\bar a}{\bar\theta} \ge -\frac{\beta}{4}\|\bar a - \bar\theta\|_2^2 \ge \frac{m-\beta}{2} =: v.
+\]
+Since $S_m$ is nonempty, $-\beta - 1 < m \le \beta$, whence $-\beta - 1/2 < v \le 0$ and $0 < \beta - v + 1 < 2\beta + 2$. Writing $P_m := \Pr_{\nu \otimes \nu}(x(\theta,\theta') \ge v - 1)$ and bounding $x(\theta,\theta') \le \beta$ on this event and $\le v - 1$ off it gives $v \le \beta P_m + (v - 1)(1 - P_m)$, so
+\[
+ P_m \ge \frac{1}{\beta - v + 1} \ge \frac{1}{2\beta + 2}.
+\]
+For every $\theta \in S_m$, we have $u(\theta) < m + 1$, so $z(\theta) < (u(\theta)-\beta)/2 - 2 < (m + 1 - \beta)/2 - 2 = v - 3/2$. Since $v - 1 \le -1 < 0$ and $(\log\sigma)'(y) = 1 - \sigma(y) \ge 1/2$ for all $y \le 0$, integrating from $z(\theta)$ to $v - 1$ gives $\log\sigma(v-1) - \log q(\theta) > \frac{1}{2}\cdot\frac{1}{2} = \frac{1}{4}$, so $q(\theta) < e^{-1/4}\sigma(v-1)$. On the event $\{x(\theta,\theta') \ge v - 1\}$, we have $\sigma(x(\theta,\theta')) \ge \sigma(v-1) > q(\theta)$, and Lemma~\ref{lem:tools}(c) together with $\sigma(v-1) > \frac{1}{2}e^{v-1} = \frac{1}{2e}e^v$ gives
+\[
+ K(\theta,\theta') \ge \bigl(\sqrt{\sigma(v-1)} - \sqrt{q(\theta)}\bigr)^2
+ \ge (1 - e^{-1/8})^2 \sigma(v-1)
+ \ge c\,e^v,
+ \qquad c := \frac{(1 - e^{-1/8})^2}{2e}.
+\]
+Because $e^{1/8} \ge 1 + 1/8 = 9/8$, we have $1 - e^{-1/8} \ge 1/9$ and hence $c \ge 1/(162e)$. Consequently,
+\[
+ I_{S_m} = w^2 \E_{\nu \otimes \nu}[K(\theta,\theta')] \ge \frac{c w^2 e^v}{2\beta + 2}.
+\]
+On $S_m$, $r(\theta) \le \sigma(u(\theta)) \le e^{\min(0,u(\theta))} \le e^{\min(0,m+1)}$. We claim that $\min(0,m+1) - v/2 \le \beta b(s(\theta)) + 5/4$ for every $\theta \in S_m$:
+\begin{itemize}
+\item If $u(\theta) \ge 0$, then $m + 1 > u(\theta) \ge 0$, so $\min(0,m+1) = 0 = \min(0,u(\theta))$, and $-v/2 = (\beta - m)/4 < (\beta - u(\theta) + 1)/4 = \beta b(s(\theta)) + 1/4$.
+\item If $u(\theta) < 0$, then $\min(0,m+1) \le m + 1 \le u(\theta) + 1 = \min(0,u(\theta)) + 1$, so $\min(0,m+1) - v/2 < \min(0,u(\theta)) + (\beta - u(\theta))/4 + 5/4 = \beta b(s(\theta)) + 5/4$.
+\end{itemize}
+Therefore $\int_{S_m} r(\theta)\,d\mu(\theta) \le w e^{\min(0,m+1)} \le e^{5/4} e^{\beta B} \sqrt{(2\beta+2)/c}\,\sqrt{I_{S_m}}$. Summing over all at most $2\beta + 2$ disjoint bins via Cauchy--Schwarz (using $c \ge 1/(162e)$ and $18\sqrt{2}\,e^{7/4} < 147$) yields
+\begin{equation}\label{eq:regimeB}
+ \sum_m \int_{S_m} r(\theta)\,d\mu(\theta)
+ \le \frac{e^{5/4}}{\sqrt{c}}\,(2\beta+2)\,e^{\beta B}\sqrt{\sum_m I_{S_m}}
+ \le 147\,(1+\beta)\,e^{\beta B}\sqrt{I_{S_+ \setminus S}}.
+\end{equation}
+Since $S$ and the bins $S_m$ are pairwise disjoint, $I_S + \sum_m I_{S_m} \le I$. Adding~\eqref{eq:regimeA} and~\eqref{eq:regimeB} and applying Cauchy--Schwarz ($\sqrt{26^2 + 147^2} < 150$) gives $r \le 150(1+\beta)\sqrt{d+1}\,e^{\beta B}\sqrt{I}$. Lemma~\ref{lem:chain} completes the proof.
+\end{proof}
+
+\subsection{Proof of the slope-exponent lower bound and all-negative witness}
+\label{sec:exp-lower}
+
+\begin{proof}[Proof of the lower bound in Theorem~\ref{th:main}]
+Fix $s \in (-1,1)$, and put $g = (1+s)/2 > 0$, $h = (1-s)/2 > 0$. Notice that $h + \min(s,0)$ equals $(1-s)/2 > 0$ for $s \ge 0$ and $(1+s)/2 > 0$ for $s < 0$, so $h + \min(s,0) > 0$ for all $s \in (-1,1)$. Take $\beta > 0$ satisfying $e^{\beta(h+\min(s,0))} \ge 16$ and $e^{h\beta} \ge 32$.
+
+Consider the signed-cube instance~\eqref{eq:signed-cube} with $m = \lceil \beta^2 \rceil$ (dimension $d = \lceil \beta^2 \rceil + 1$) and horizon $T = \lfloor e^{h\beta}/16 \rfloor \ge 2$. Since $g \in (0,1)$ and $m \ge \beta^2$, \eqref{eq:cosh} gives
+\[
+ q \le \exp\!\left(-h\beta + \frac{g^2\beta^2}{2m}\right) \le e^{1/2} e^{-h\beta} < 2 e^{-h\beta}.
+\]
+The optimal reward satisfies $p_* = \sigma(\beta s) = (1 + e^{-\beta s})^{-1} \ge \frac{1}{2} e^{\beta\min(s,0)}$. By our hypothesis on $\beta$, $q/p_* < 4 e^{-\beta(h+\min(s,0))} \le 1/4$, so $q \le p_*/4$. Also $Tq \le (e^{h\beta}/16)(2e^{-h\beta}) = 1/8$. By Lemma~\ref{lem:zero}, every measurable policy satisfies
+\[
+ \BR_T \ge T\bigl(p_*(1 - 1/8) - p_*/4\bigr) = \frac{5}{8} T p_* > \frac{1}{2} T p_*.
+\]
+Since $e^{h\beta} \ge 32$, we have $T = \lfloor e^{h\beta}/16 \rfloor \ge e^{h\beta}/32$, whence $\sqrt{T} \ge e^{h\beta/2}/\sqrt{32}$. Therefore
+\[
+ \BR_T > \frac{1}{2}\sqrt{T}\cdot \frac{e^{h\beta/2}}{\sqrt{32}} \cdot \frac{1}{2}e^{\beta\min(s,0)}
+ = \frac{1}{16\sqrt{2}}\,e^{\beta(h/2 + \min(s,0))}\sqrt{T}
+ > \frac{1}{32}\,e^{\beta b(s)}\sqrt{T}.
+\]
+At these dimensions $d = \lceil\beta^2\rceil + 1$ and horizons $T = \Theta(e^{h\beta})$, any factor polynomial in $d$, $1+\beta$, and $\log(2T) = \Theta(\beta)$ is subexponential in $\beta$, so no uniform exponent $c < b(s)$ can hold. Taking $\sup_{s \in (-1,1)} b(s) = \sup_{s < 0} b(s) = 1/4$ establishes the sharp unrestricted and negative-score exponents.
+
+For the explicit all-negative witness, take~\eqref{eq:signed-cube} with $m = 4096$, $d = 4097$, $\beta = 512$, $s = -1/8$, and $T = 2^{250}$. Here $g = 7/16$, $h = 9/16$, and at Hamming distance $\ell$ the logit equals $\beta s - (2\beta g/m)\ell = -64 - (7/64)\ell$. Using $2 < e < 11/4$ (checked rationally from $\sum_{j=0}^3 1/j! + 5/(4\cdot 4!) < 11/4$) and $e^{-7/64} \le (1 + 7/64)^{-1}$, summing all $4097$ Hamming shells yields
+\[
+ q \le 2^{-64}\left(\frac{1 + (1 + 7/64)^{-1}}{2}\right)^{4096} < 2^{-260},
+ \qquad
+ p_* = \sigma(-64) > \frac{1}{2}(4/11)^{64}.
+\]
+Substituting into Lemma~\ref{lem:zero} gives $\BR_T / \sqrt{T} > 2^{20}$ for every policy (verified in exact rational arithmetic by our companion script).
+\end{proof}
+
+\begin{remark}[Linear dimension suffices up to $\delta$]\label{rem:lin-dim}
+For any $s \in (-1,1)$ and $0 < \delta < h + \min(s,0)$, taking $m = \lceil \beta/(2\delta) \rceil$ (dimension linear in $\beta$) and $T = \lfloor e^{(h-\delta)\beta}/16 \rfloor$ in~\eqref{eq:cosh} gives $q \le e^{-(h - g^2\delta)\beta} \le e^{-(h-\delta)\beta}$, yielding $\BR_T = \Omega(e^{\beta(b(s) - \delta/2)}\sqrt{T})$.
+\end{remark}
+
+\section{Fixed-Dimension Scaling}
+\label{sec:fixed}
+
+Fix a round and regular posterior $\mu$ on $\Theta$. For each $\theta \in \Theta$, define $H(\theta) := 1 + |u(\theta)| \in [1, 1+\beta]$. We seek a finite Borel partition of $\Theta$ into $N$ cells such that within every cell $C$,
+\begin{equation}\label{eq:close}
+ |x(\theta,\theta') - u(\theta)| \le \frac{H(\theta)}{16}
+ \qquad \text{for all } \theta, \theta' \in C.
+\end{equation}
+Condition~\eqref{eq:close} compares a row's logit $x(\theta,\theta')$ to its own diagonal $u(\theta)$, whereas optimality alone compares $x(\theta,\theta')$ to the column diagonal $u(\theta')$.
+
+\begin{lemma}[Cellwise information-ratio bound]\label{lem:cells}
+If $\Theta$ admits a Borel partition into $N$ cells satisfying~\eqref{eq:close}, then $r \le 72\sqrt{(d+1) N I}$.
+\end{lemma}
+
+\begin{proof}
+We handle each cell in two cases according to whether $z(\theta)$ lies within $H(\theta)/4$ of $u(\theta)$, apply Lemma~\ref{lem:tools} on each subset, and sum across the $N$ cells by Cauchy--Schwarz. Fix a cell $C$ and retain $C_+ := \{\theta \in C : r(\theta) > 0\}$, where $u(\theta) > z(\theta)$. Split $C_+$ into two disjoint Borel subsets:
+\[
+ C_1 := \{\theta \in C_+ : z(\theta) \ge u(\theta) - H(\theta)/4\},
+ \qquad
+ C_2 := \{\theta \in C_+ : z(\theta) < u(\theta) - H(\theta)/4\}.
+\]
+
+\emph{Subset $C_1$.} Set $l(\theta) := \sup_{y \in [z(\theta), u(\theta)]} \sigma'(y)$ and $D(\theta,\theta') := l(\theta)(x(\theta,\theta') - z(\theta))$ on $C_1 \times C_1$. As in Section~\ref{sec:exp}, $D$ has rank at most $d+1$ with bounded measurable factors and $D(\theta,\theta) \ge r(\theta)$. For $\theta, \theta' \in C_1$, both $z(\theta)$ and $x(\theta,\theta')$ lie in $[u(\theta) - H(\theta)/4, u(\theta) + H(\theta)/16]$, so every $y$ between $z(\theta)$ and $x(\theta,\theta')$ satisfies $|y| \le |u(\theta)| + H(\theta)/4$. Integrating $K(\theta,\theta') = \int_{z(\theta)}^{x(\theta,\theta')} (y - z(\theta))\sigma'(y)\,dy$ with $\sigma'(y) \ge \frac{1}{4}e^{-|y|}$ gives
+\[
+ K(\theta,\theta') \ge \frac{1}{8} e^{-|u(\theta)| - H(\theta)/4} \bigl(x(\theta,\theta') - z(\theta)\bigr)^2.
+\]
+Moreover, every $y \in [z(\theta), u(\theta)]$ satisfies $|y| \ge |u(\theta)| - H(\theta)/4$ (when $u(\theta) < 0$, $|y| = -y \ge -u(\theta)$; when $u(\theta) \ge 0$, either $u(\theta) \ge 1/3$ so $y \ge u(\theta) - H(\theta)/4 \ge 0$, or $u(\theta) < 1/3$ so $|u(\theta)| - H(\theta)/4 < 0 \le |y|$). Hence $l(\theta) \le e^{-|u(\theta)| + H(\theta)/4}$, and therefore
+\[
+ D(\theta,\theta')^2 \le 8 e^{-|u(\theta)| + 3H(\theta)/4} K(\theta,\theta')
+ = 8 e^{3/4 - |u(\theta)|/4} K(\theta,\theta')
+ \le 18\, K(\theta,\theta'),
+\]
+using $8 e^{3/4} < 18$. By Lemma~\ref{lem:tools}(a), $\int_{C_1} r\,d\mu \le \sqrt{18(d+1) I_{C_1}}$.
+
+\emph{Subset $C_2$.} For $\theta \in C_2$, put $\tau(\theta) := u(\theta) - H(\theta)/16$. For all $\theta, \theta' \in C_2$, condition~\eqref{eq:close} gives $x(\theta,\theta') \ge \tau(\theta)$, while $z(\theta) < \tau(\theta) - 3H(\theta)/16 < \tau(\theta)$, so $\sigma(x(\theta,\theta')) \ge \sigma(\tau(\theta)) > q(\theta)$.
+\begin{itemize}
+\item If $u(\theta) \ge 1$, then $\tau(\theta) - H(\theta)/16 = (7u(\theta) - 1)/8 > 0$. Because $\sigma'$ is decreasing on $[0,\infty)$, the increment over $[\tau(\theta) - H(\theta)/16, \tau(\theta)] \subset [z(\theta), \tau(\theta)]$ dominates the increment over $[\tau(\theta), u(\theta)]$:
+\[
+ \sigma(\tau(\theta)) - q(\theta) > \sigma(\tau(\theta)) - \sigma(\tau(\theta) - H(\theta)/16) \ge \sigma(u(\theta)) - \sigma(\tau(\theta)).
+\]
+Adding $\sigma(\tau(\theta)) - q(\theta)$ to both sides gives $\sigma(\tau(\theta)) - q(\theta) > r(\theta)/2$. By Lemma~\ref{lem:tools}(c), $K(\theta,\theta') \ge (\sqrt{\sigma(x(\theta,\theta'))} - \sqrt{q(\theta)})^2 \ge (\sigma(\tau(\theta)) - q(\theta))^2/4 > r(\theta)^2/16$.
+\item If $u(\theta) < 1$, then $\tau(\theta) < 1$. For all $y < 1$, $(\log\sigma)'(y) = \sigma(-y) > \sigma(-1) = (1+e)^{-1} > 1/4$ (since $e < 3$). Integrating from $z(\theta)$ to $\tau(\theta)$ over a gap exceeding $3H(\theta)/16 \ge 3/16$ gives $q(\theta) < e^{-3/64}\sigma(\tau(\theta))$, and Lemma~\ref{lem:tools}(c) yields $K(\theta,\theta') \ge (1 - e^{-3/128})^2 \sigma(\tau(\theta))$. Furthermore, $\min(0,\tau(\theta)) \ge 2\min(0,u(\theta)) - 1/8$ (for $0 \le u(\theta) < 1$, $\tau(\theta) \ge -1/16 > -1/8$; for $u(\theta) < 0$, $\tau(\theta) = \frac{17}{16}u(\theta) - \frac{1}{16} > 2u(\theta) - \frac{1}{8}$). Since $r(\theta) < \sigma(u(\theta)) \le e^{\min(0,u(\theta))}$, we have $\sigma(\tau(\theta)) \ge \frac{1}{2}e^{\min(0,\tau(\theta))} \ge \frac{1}{2}e^{-1/8} r(\theta)^2$. Thus $r(\theta)^2 \le A_2 K(\theta,\theta')$ with $A_2 := 2 e^{1/8}(1 - e^{-3/128})^{-2}$. Using $e^{1/8} < 4/3$ and $1 - e^{-3/128} \ge 3/131$ gives $16 < A_2 < 5085$.
+\end{itemize}
+Hence $r(\theta)^2 \le 5085\, K(\theta,\theta')$ throughout $C_2 \times C_2$, and Lemma~\ref{lem:tools}(a) gives $\int_{C_2} r\,d\mu \le \sqrt{5085\, I_{C_2}}$.
+
+Summing over all $N$ disjoint cells by Cauchy--Schwarz (using $r \le \int_{\{r > 0\}} r\,d\mu$, $\sum_C (I_{C_1} + I_{C_2}) \le I$, and $18 + 5085 < 72^2$) yields
+\[
+ r \le \sum_C \left(\int_{C_1} r\,d\mu + \int_{C_2} r\,d\mu\right)
+ \le \sqrt{18(d+1)N \sum_C I_{C_1}} + \sqrt{5085 N \sum_C I_{C_2}}
+ \le 72\sqrt{(d+1)NI}. \qedhere
+\]
+\end{proof}
+
+\begin{lemma}[Convex boundary-layer contact packing]\label{lem:pack}
+For every $d \ge 3$, there exists a constant $N_d > 0$ depending only on $d$ such that $\Theta$ admits a Borel partition satisfying~\eqref{eq:close} with at most $N_d(1+\beta)^{(d-2)/2}$ cells. For $d = 2$, there is an absolute constant $N_2 > 0$ such that at most $N_2\log^3(2+\beta)$ cells suffice.
+\end{lemma}
+
+\begin{proof}
+The plan has four steps: project nonzero parameters onto $2d$ affine charts in $[-1,1]^{d-1}$, peel off two easy small-scale groups (Groups~1 and~2), pack the remaining subgradient-lifted points in a thin boundary layer of a convex set $K$ (Group~3), and sum the resulting cell counts geometrically across dyadic bins. Let $k := d - 1 \ge 1$, $\eta := 1/1024$, and $b := 1 + \eta$. Place $\{0\} \cap \Theta$ in its own cell; on it $x(0,0) = u(0) = 0$. Partition $\Theta \setminus \{0\}$ into $2d$ Borel charts by the signed coordinate of maximal magnitude, breaking ties by smallest coordinate index. Within a fixed chart, apply the coordinate permutation and reflection (an orthogonal map preserving inner products and $\Bball_d(0,1)$) so that every parameter $\theta \in \Theta$ in the chart has the form
+\[
+ \theta = \lambda(\theta)(t(\theta), 1),
+ \qquad \lambda(\theta) \in (0,1],
+ \qquad t(\theta) \in [-1,1]^k,
+\]
+with $\lambda(\theta) \le \|\theta\|_2 \le \sqrt{d}\,\lambda(\theta)$. Write $a^\star(\theta) = (g(\theta), c(\theta))$ with $g(\theta) \in \R^k$, $c(\theta) \in \R$, and set $m(\theta) := \beta\lambda(\theta)/H(\theta) > 0$. Define the convex $1$-Lipschitz support function $h(t) := \sup_{(g,c) \in \mathcal{A}}(g \cdot t + c)$ on $\R^k$, and set $h(\theta) := h(t(\theta)) = g(\theta)\cdot t(\theta) + c(\theta)$. Then $u(\theta) = \beta\lambda(\theta)h(\theta) = m(\theta)H(\theta)h(\theta)$, so $|h(\theta)| < 1/m(\theta)$, and $g(\theta)$ is a subgradient of $h$ at $t(\theta)$: for all $t \in \R^k$, $h(t) \ge h(\theta) + g(\theta)\cdot(t - t(\theta))$. In particular, writing $\Delta(\theta,\theta') := h(\theta') - h(\theta) - g(\theta)\cdot(t(\theta') - t(\theta)) \ge 0$, we have
+\begin{equation}\label{eq:bregman}
+ x(\theta,\theta') = m(\theta')H(\theta')\bigl(h(\theta) + g(\theta)\cdot(t(\theta') - t(\theta))\bigr),
+ \qquad
+ u(\theta') - x(\theta,\theta') = m(\theta')H(\theta')\,\Delta(\theta,\theta') \ge 0.
+\end{equation}
+We partition the chart into three groups (verified to be Borel measurable because $a^\star$ is Borel measurable).
+
+\emph{Group 1 ($m(\theta) \le \eta/\sqrt{d}$).} Here $\beta\|\theta\|_2 \le \beta\sqrt{d}\,\lambda(\theta) = \sqrt{d}\,m(\theta)H(\theta) \le \eta H(\theta)$, which implies $|u(\theta)| \le \eta(1+|u(\theta)|)$ and thus $H(\theta) \le (1-\eta)^{-1}$. For any $\theta, \theta'$ in Group~1, $|x(\theta,\theta')| \le \beta\|\theta'\|_2 \le \eta/(1-\eta)$ and $|u(\theta)| \le \eta/(1-\eta)$, so $|x(\theta,\theta') - u(\theta)| \le 2\eta/(1-\eta) = 2/1023 < 1/16 \le H(\theta)/16$. Thus Group~1 forms a single cell. (Notice that if $\beta \le \eta/\sqrt{d}$, then every point in the chart lies in Group~1.)
+
+\emph{Binning the remainder ($m(\theta) > \eta/\sqrt{d}$).} Split the remaining points by the sign of $u(\theta)$ into $\{u \ge 0\}$ and $\{u < 0\}$, and bin by powers of $b$:
+\[
+ H(\theta) \in [H, bH), \qquad m(\theta) \in [M, bM),
+\]
+where $H = b^{r_1} \in [1, 1+\beta]$ and $M = b^{r_2}$ satisfies $\eta/(b\sqrt{d}) < M \le \beta/H$ (since $MH \le m(\theta)H(\theta) = \beta\lambda(\theta) \le \beta$). Within one sign-and-$(H,M)$ bin, $|u(\theta) - u(\theta')| = |H(\theta) - H(\theta')| \le \eta H$ and $|h(\theta)| \le 1/M$. Write $\rho(\theta) := \|g(\theta)\|_2 \le 1$.
+
+\emph{Group 2 ($\rho(\theta) \le \eta/(M\sqrt{d})$ within an $(H,M)$ bin).} Using~\eqref{eq:bregman}, $m(\theta)H(\theta), m(\theta')H(\theta') \in [MH, b^2 MH)$, $|h(\theta)| \le 1/M$, and $\|t(\theta') - t(\theta)\|_2 \le 2\sqrt{k} < 2\sqrt{d}$, we obtain
+\begin{align*}
+ |x(\theta,\theta') - u(\theta)|
+ &\le |m(\theta')H(\theta') - m(\theta)H(\theta)|\,|h(\theta)|
+    + m(\theta')H(\theta')\rho(\theta)\|t(\theta') - t(\theta)\|_2 \\
+ &\le (b^2 - 1 + 2b^2\eta)H < \frac{H}{16} \le \frac{H(\theta)}{16}.
+\end{align*}
+Hence Group~2 within each $(H,M)$ bin forms a single cell.
+
+\emph{Group 3 ($\rho(\theta) > \eta/(M\sqrt{d})$).} Bin $\rho(\theta) \in [P, bP)$ by powers $P = b^{r_3} \in (\eta/(bM\sqrt{d}), 1]$. Fix a sign of $u$ and a nonempty triple $(H,M,P)$, set $W := MP > \eta/(b\sqrt{d})$, and for each $\theta$ in the triple define the unit normal $n(\theta) := g(\theta)/\rho(\theta) \in \Ssph_k(0,1)$ and the lifted point $y(\theta) := t(\theta) + n(\theta) \in \R^k$. Set $r := (8\sqrt{W})^{-1}$.
+
+We first claim that any subset of the triple whose $y$-values have diameter at most $r$ satisfies~\eqref{eq:close}. Indeed, for two points $\theta, \theta'$ with $\|y(\theta') - y(\theta)\|_2 \le r$, expanding $\Delta(\theta,\theta')/\rho(\theta) + \Delta(\theta',\theta)/\rho(\theta')$ yields
+\[
+ \frac{\Delta(\theta,\theta')}{\rho(\theta)} + \frac{\Delta(\theta',\theta)}{\rho(\theta')}
+ = \bigl(n(\theta') - n(\theta)\bigr)\cdot\bigl(t(\theta') - t(\theta)\bigr)
+   + \bigl(h(\theta') - h(\theta)\bigr)\left(\frac{1}{\rho(\theta)} - \frac{1}{\rho(\theta')}\right).
+\]
+For the first term, $\|y(\theta') - y(\theta)\|_2^2 = \|t(\theta')-t(\theta)\|_2^2 + \|n(\theta')-n(\theta)\|_2^2 + 2(n(\theta')-n(\theta))\cdot(t(\theta')-t(\theta)) \ge 2(n(\theta')-n(\theta))\cdot(t(\theta')-t(\theta))$, so the first term is at most $r^2/2 = 1/(128W)$. For the second term, $|h(\theta') - h(\theta)| \le 2/M$ and $|\rho(\theta)^{-1} - \rho(\theta')^{-1}| \le (b-1)/(bP) < \eta/P$, so the second term is at most $2\eta/W$. Since $\Delta \ge 0$ and $m(\theta')H(\theta')\rho(\theta) \le b^3 W H$, \eqref{eq:bregman} gives
+\[
+ 0 \le u(\theta') - x(\theta,\theta') = m(\theta')H(\theta')\Delta(\theta,\theta')
+ \le b^3 H\!\left(\frac{1}{128} + 2\eta\right).
+\]
+Adding $|u(\theta') - u(\theta)| \le \eta H$ yields $|x(\theta,\theta') - u(\theta)| \le \bigl(b^3(1/128 + 2\eta) + \eta\bigr)H < H/16 \le H(\theta)/16$, proving the claim.
+
+Next we bound the number of diameter-$r$ cells needed in the triple $(H,M,P)$. Define the nonempty compact convex set $K := \{t \in [-1,1]^k : h(t) \le 1/M\}$, which contains every $t(\theta)$ in the triple. For every $t \in K$, subgradient convexity gives $g(\theta)\cdot(t - t(\theta)) \le h(t) - h(\theta) \le 2/M$, so $n(\theta)\cdot(t - t(\theta)) \le 2/(MP) = 2/W$. Hence $\|y(\theta) - t\|_2 \ge n(\theta)\cdot(y(\theta) - t) = 1 - n(\theta)\cdot(t - t(\theta)) \ge 1 - 2/W$ for all $t \in K$. Together with $\|y(\theta) - t(\theta)\|_2 = 1$, this gives the boundary-layer localization
+\[
+ 1 - \frac{2}{W} \le \dist(y(\theta), K) \le 1.
+\]
+All $y(\theta)$ lie in $\Bball_k(0, \sqrt{k}+1)$, so any maximal $r/2$-separated subset $\{y^{(1)},\ldots,y^{(L)}\}$ among the points $y(\theta)$ in the triple is finite. Assigning each $\theta$ to the nearest center $y^{(j)}$ (breaking ties by smallest index $j$) produces $L$ Borel measurable cells, each of $y$-diameter at most $r$. We bound $L$:
+\begin{itemize}
+\item If $W \le 16$, then $r/2 = (16\sqrt{W})^{-1} \ge 1/64$, so the $L$ open balls of radius $1/128$ around the $r/2$-separated centers are pairwise disjoint and lie inside $\Bball_k(0, \sqrt{k}+1+1/128) \subset \Bball_k(0, \sqrt{k}+2)$. Comparing $k$-dimensional volumes gives $L \le (128(\sqrt{k}+2))^k$.
+\item If $W > 16$, set $v := 1 + r/4 < 2$ and $u := 1 - 2/W - r/4$. Since $W > 16$ and $r < 1/32$, we have $u > 1 - 2/16 - 1/128 > 1/2$. Every open ball $B_k(y^{(j)}, r/4)$ is disjoint from the others and satisfies $u < \dist(z, K) < v$ for all $z \in B_k(y^{(j)}, r/4)$, so the $L$ balls fit inside $(K + v\Bball_k) \setminus (K + u\Bball_k)$, where $\Bball_k := \Bball_k(0,1)$. Pick any $t_0 \in K$ and set $K' := K - t_0 \ni 0$. Convexity of $K'$ gives $(u/v)(K' + v\Bball_k) = (u/v)K' + u\Bball_k \subseteq K' + u\Bball_k$, hence $K' + v\Bball_k \subseteq (v/u)(K' + u\Bball_k)$. By translation invariance of $k$-dimensional volume and $K + v\Bball_k \subseteq \Bball_k(0, \sqrt{k}+2)$,
+\[
+ \vol_k(K + v\Bball_k) - \vol_k(K + u\Bball_k)
+ \le \left(1 - \left(\frac{u}{v}\right)^k\right)\vol_k(K + v\Bball_k)
+ \le k(v - u)\,(\sqrt{k}+2)^k \vol_k(\Bball_k),
+\]
+using $1 - (u/v)^k \le k(v-u)/v \le k(v-u)$ since $v > 1$. Because $W > 16$, $2/W < 1/(2\sqrt{W}) = 4r$, so $v - u = 2/W + r/2 < \frac{9}{2}r$. Dividing by $\vol_k(\Bball_k)(r/4)^k$ yields
+\[
+ L \le \frac{9}{2}\,k\,4^k(\sqrt{k}+2)^k\,r^{-(k-1)}
+ = \frac{9}{2}\,k\,4^k 8^{k-1}(\sqrt{k}+2)^k\,W^{(k-1)/2}.
+\]
+\end{itemize}
+In both cases, $L \le C_d'(1 + W^{(k-1)/2})$ for a constant $C_d'$ depending only on $d$.
+
+\emph{Summing cells across bins.} When $d = 2$ ($k = 1$), each triple $(H,M,P)$ uses at most $2 C_2'$ cells. If $\beta \le \eta/\sqrt{2}$, only Group~1 is nonempty ($O(1)$ cells); otherwise $H \in [1, 1+\beta]$, $M \in (\eta/(b\sqrt{2}), \beta]$, and $P \in (\eta/(b\beta\sqrt{2}), 1]$ each take $O(\log(2+\beta))$ power-of-$b$ values, giving at most $N_2\log^3(2+\beta)$ cells in total.
+
+When $d \ge 3$, put $a := (k-1)/2 = (d-2)/2 > 0$. Since $W = MP > \eta/(b\sqrt{d})$, the constant $1$ is absorbed into $C_d''(MP)^a$. For each $(H,M)$, summing over powers $P = b^{r_3} \le 1$ costs at most $C_d'' M^a / (1 - b^{-a})$, which also dominates the single Group~2 cell since $M > \eta/(b\sqrt{d})$. Summing over $M = b^{r_2} \le \beta/H$ costs $O_d((\beta/H)^a)$, and summing over $H = b^{r_1} \ge 1$ converges geometrically because $a > 0$, yielding $O_d(\beta^a)$. Adding the zero-parameter cell and $2d$ Group~1 cells gives at most $N_d(1+\beta)^{(d-2)/2}$ cells.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:fixed}]
+We first assemble the upper bounds for $d \ge 2$ from Lemmas~\ref{lem:chain}, \ref{lem:cells}, and~\ref{lem:pack}, then treat $d = 1$ directly in three sign groups, and finally construct the spherical-cap lattice lower bound for $d \ge 3$ using Lemma~\ref{lem:zero}. For $d \ge 2$, combining Lemmas~\ref{lem:chain}, \ref{lem:cells}, and~\ref{lem:pack} immediately yields~\eqref{eq:fixed-upper} (with $C_d = 72\sqrt{(d+1)N_d}$) and the $d = 2$ bound $\BR_T \le 72\sqrt{3 N_2}\,\log^{3/2}(2+\beta)\sqrt{T L_T}$.
+
+For $d = 1$, $\mathcal{A}, \Theta \subseteq [-1,1]$. Partition $\Theta$ into three disjoint Borel groups $G_+ := \{\theta > 0\}$, $G_- := \{\theta < 0\}$, and $G_0 := \{0\} \cap \Theta$. On each group $G$, the maximizer $a^\star(\theta) \equiv a_G$ is constant: because the selector $a^\star$ achieves $\sup_{a \in \mathcal{A}} a\theta$, every $\theta > 0$ is uniquely maximized by $a_+ = \max \mathcal{A}$, every $\theta < 0$ by $a_- = \min \mathcal{A}$, and $G_0$ contains at most one point $\theta = 0$. Hence for all $\theta, \theta' \in G$, $x(\theta,\theta') = \beta a_G \theta' = u(\theta')$ and $q(\theta) \equiv q_G$ is constant, so $r(\theta') = \sigma(u(\theta')) - q_G = \sigma(x(\theta,\theta')) - q_G$. By Lemma~\ref{lem:tools}(c), $K(\theta,\theta') \ge (\sqrt{\sigma(x(\theta,\theta'))} - \sqrt{q_G})^2 \ge r(\theta')^2/4$. Integrating over $(\theta,\theta') \in G \times G$ gives $I_G \ge \mu(G)\int_G \frac{1}{4}r(\theta')^2\,d\mu(\theta')$, and Cauchy--Schwarz gives $(\int_G r\,d\mu)^2 \le \mu(G)\int_G r^2\,d\mu \le 4 I_G$. Summing over the three disjoint groups yields
+\[
+ r \le 2\bigl(\sqrt{I_{G_+}} + \sqrt{I_{G_-}} + \sqrt{I_{G_0}}\bigr) \le 2\sqrt{3}\sqrt{I},
+\]
+and Lemma~\ref{lem:chain} gives $\BR_T \le 2\sqrt{3}\sqrt{T L_T}$.
+
+For the lower bound when $d \ge 3$, set $k := d - 2 \ge 1$, $\beta \ge 2$, and $s := -1/\beta$, so $g := (1+s)/2 = (1 - 1/\beta)/2 \ge 1/4$ and $h := (1-s)/2 = (1 + 1/\beta)/2$. Set $M := \lfloor \sqrt{\beta/(2k)} \rfloor$ and $Z := \{0,1,\ldots,M\}^k$, of cardinality $N := (M+1)^k \ge (\beta/(2k))^{k/2}$. For every $z \in Z$, $\|z\|_2^2/\beta \le k M^2/\beta \le 1/2$, so
+\[
+ v_z := \left(\frac{z}{\sqrt{\beta}},\, \sqrt{1 - \frac{\|z\|_2^2}{\beta}}\right) \in \Ssph_{k+1}(0,1)
+\]
+is a well-defined unit vector in $\R^{d-1}$. Define the finite unit-sphere action and parameter sets
+\[
+ \mathcal{A} := \bigl\{a_z := (\sqrt{g}\,v_z,\, \sqrt{h})\bigr\}_{z \in Z},
+ \qquad
+ \Theta := \bigl\{\theta_z := (\sqrt{g}\,v_z,\, -\sqrt{h})\bigr\}_{z \in Z},
+\]
+with the uniform prior on $\Theta$. For any $z, z' \in Z$, using $1 - \ip{v_z}{v_{z'}} = \|v_z - v_{z'}\|_2^2/2 \ge \|z - z'\|_2^2/(2\beta)$ and $g \ge 1/4$,
+\[
+ \beta\ip{a_z}{\theta_{z'}}
+ = \beta(g\ip{v_z}{v_{z'}} - h)
+ = -1 - \frac{\beta g}{2}\|v_z - v_{z'}\|_2^2
+ \le -1 - \frac{g}{2}\|z - z'\|_2^2
+ \le -1 - \frac{1}{8}\|z - z'\|_2^2.
+\]
+Hence $a_z$ uniquely maximizes $\ip{a}{\theta_z}$ with $s(\theta_z) = -1/\beta$ and optimal reward $p_* = \sigma(-1) = (1+e)^{-1} > 1/4$. For every fixed action $a_z$, using $\sigma(x) \le e^x$ and $j^2 \ge |j|$ for $j \in \Z$,
+\[
+ \frac{1}{N}\sum_{z' \in Z} \sigma(\beta\ip{a_z}{\theta_{z'}})
+ \le \frac{1}{N}\sum_{z' \in Z} e^{-1 - \|z-z'\|_2^2/8}
+ \le \frac{1}{N}\sum_{w \in \Z^k} e^{-\|w\|_1/8}
+ = \frac{1}{N}\left(1 + 2\sum_{j=1}^\infty e^{-j/8}\right)^k
+ = \frac{K_k}{N}.
+\]
+Take $T := \lfloor N/(8 K_k) \rfloor$. Under the hypothesis $N \ge 16 K_k$, we have $q := K_k/N \le 1/16$, $Tq \le 1/8$, and $T \ge N/(16 K_k)$. Lemma~\ref{lem:zero} gives
+\[
+ \BR_T \ge T\left(\frac{1}{4}\left(1 - \frac{1}{8}\right) - \frac{1}{16}\right)
+ = \frac{5}{32}\,T > \frac{1}{8}\,T
+ \ge \frac{\sqrt{N}}{32\sqrt{K_k}}\sqrt{T}
+ \ge \frac{1}{32\sqrt{K_k}\,(2k)^{k/4}}\,\beta^{(d-2)/4}\sqrt{T}. \qedhere
+\]
+\end{proof}
+
+\section{Verification and Research-System Disclosure}
+\label{sec:verify}
+
+\paragraph{Standard-library verification package.}
+The companion script \texttt{verify\_logistic\_bandit.py} (run via \texttt{python3 -I -B verify\_logistic\_bandit.py} with zero third-party dependencies and zero floating-point arithmetic) checks the specific finite inequalities, constants, and Appendix~C certificates listed below in exact integer and rational arithmetic (\texttt{fractions.Fraction}):
+\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\item Exact rational bounds $2 < 271/100 < e < 272/100 < 11/4$ from the Taylor series with geometric tail.
+\item Exact Hamming-shell recurrence over all $4097$ shells for the Theorem~\ref{th:counter} witness ($d = 4097$, $\beta = 512$, $s = 1/4$, $T = 2^{160}$), certifying $q < 2^{-179}$, $\Gamma_1 > 2^{179}/2880 > 2^{146}(16d/\alpha^2)$, and $\BR_T > T/4 > 2^{58}$ times the right-hand side of~\cite[Theorem~5]{gpub} (alongside the exact arithmetic steps of~\cite[Theorem~4]{gpre} and the existential bound $2^{179}/11520 > d/2$).
+\item Exact Hamming-shell verification of the all-negative witness ($d = 4097$, $\beta = 512$, $s = -1/8$, $T = 2^{250}$, certifying $q < 2^{-260}$ and $\BR_T/\sqrt{T} > 2^{20}$) and the five shells of Table~\ref{tab:worked}.
+\item Exact rational verification of the explicit constants used in Theorems~\ref{th:main}--\ref{th:fixed} and Lemmas~\ref{lem:cells}--\ref{lem:pack} ($C_0 = 150$, $C_{\mathrm{cell}} = 72$, all $\eta$-constants, sample $b(s)$ branches, and $(2k)! \ge 2^k k!$ for $k \le 64$).
+\item Exact rational certification of both Section~\ref{sec:diagnosis} diagnostics: exact quadratic-coefficient verification of $V = (8S - 4P)/27$ and $V_{\mathrm{mix}} = (43S - 8P)/243$ over all $27$ triples together with exact rational enclosures on the actual $\beta = 64$ logistic values of $\{(1,0), (-3/5,4/5), (-4/5,3/5)\}$ for both Appendix~B two-sided clipping (discrepancy $> 0.0167$) and Appendix~C upper-only clipping, plus the rational interval enclosure $156092.22 < \mathcal{R}_{64} < 156092.23$ at $m = 64$, $d = 65$, $\beta = 64$, $\alpha = 1/4$ (exceeding $16/\alpha^2 = 256$ by more than $609\times$).
+\end{enumerate}
+All general analytic bounds, entropy estimates, and asymptotic theorems in Theorems~\ref{th:counter}--\ref{th:fixed} are proved in the text; no floating-point computation or randomized search serves as a proof premise.
+
+\paragraph{Research-system disclosure.}
+The research system Beyond, operated by Nth Research Collective, provided material assistance in proof development, literature auditing, and verification scripting for this manuscript. Ian D'Ambrosio is sole author and accepts full responsibility for all claims, proofs, and software artifacts.
+
+{\small
+\begin{thebibliography}{9}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+
+\bibitem{abeille}
+M.~Abeille, L.~Faury, and C.~Calauz\`enes.
+\newblock Instance-wise minimax-optimal algorithms for logistic bandits.
+\newblock In \emph{Proceedings of the 24th International Conference on Artificial Intelligence and Statistics (AISTATS)}, PMLR 130, pp.~3691--3699, 2021.
+\newblock \url{https://proceedings.mlr.press/v130/abeille21a.html}.
+
+\bibitem{dmv}
+S.~Dong, T.~Ma, and B.~Van Roy.
+\newblock On the performance of Thompson sampling on logistic bandits.
+\newblock In \emph{Proceedings of the 32nd Conference on Learning Theory (COLT)}, PMLR 99, pp.~1158--1160, 2019.
+\newblock Full version: \url{https://arxiv.org/abs/1905.04654}.
+
+\bibitem{dvr}
+S.~Dong and B.~Van Roy.
+\newblock An information-theoretic analysis for Thompson sampling with many actions.
+\newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS)}, vol.~31, 2018.
+\newblock \url{https://arxiv.org/abs/1805.11845}.
+
+\bibitem{faury20}
+L.~Faury, M.~Abeille, C.~Calauz\`enes, and O.~Fercoq.
+\newblock Improved optimistic algorithms for logistic bandits.
+\newblock In \emph{Proceedings of the 37th International Conference on Machine Learning (ICML)}, PMLR 119, pp.~3052--3060, 2020.
+\newblock \url{https://arxiv.org/abs/2002.07530}.
+
+\bibitem{gpre}
+A.~Gouverneur, B.~Rodr\'iguez-G\'alvez, T.~J.~Oechtering, and M.~Skoglund.
+\newblock An information-theoretic analysis of Thompson sampling for logistic bandits.
+\newblock Preprint, arXiv:2412.02861v2, February 2025.
+\newblock \url{https://arxiv.org/abs/2412.02861v2}.
+
+\bibitem{gpub}
+A.~Gouverneur, T.~J.~Oechtering, and M.~Skoglund.
+\newblock An information-theoretic analysis of Thompson sampling for logistic bandit problems.
+\newblock \emph{Transactions on Machine Learning Research (TMLR)}, 2026.
+\newblock \url{https://openreview.net/forum?id=94y5XfiJ7N}.
+
+\bibitem{rvr16}
+D.~Russo and B.~Van Roy.
+\newblock An information-theoretic analysis of Thompson sampling.
+\newblock \emph{Journal of Machine Learning Research}, 17(68):1--30, 2016.
+
+\end{thebibliography}
+}
+
+\end{document}

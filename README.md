@@ -23,6 +23,7 @@ Read the papers. Run the checks. Challenge the results.
 | [No universal torus hoop bound in five spacetime dimensions](projects/torus-hoop-5d/) | General relativity; differential geometry | Preprint | [Publication](https://doi.org/10.5281/zenodo.25459112) · [Verification](projects/torus-hoop-5d/paper/checks/) |
 | [Greedy decision trees for monotone functions: exact worst-case size](projects/greedy-tree-blowup/) | Learning theory; computational complexity | Preprint | [Publication](https://doi.org/10.5281/zenodo.25464062) · [Verification](projects/greedy-tree-blowup/paper/checks/) |
 | [Exact last-iterate exponent for predetermined-step SGD](projects/sgd-last-iterate-exponent/) | Optimization; machine learning | Preprint | [Publication](https://doi.org/10.5281/zenodo.25464064) · [Verification](projects/sgd-last-iterate-exponent/paper/checks/) |
+| [A finite logistic bandit refutes a published information-ratio bound](projects/logistic-bandit-counterexample/) | Learning theory; bandit algorithms | Preprint | [Publication](https://doi.org/10.5281/zenodo.25464226) · [Verification](projects/logistic-bandit-counterexample/paper/checks/) |
 
 ## Beyond
 
