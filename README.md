@@ -15,6 +15,7 @@ Read the papers. Run the checks. Challenge the results.
 | [Exact asymmetric TSP in polynomial time w.h.p.](projects/random-atsp-polynomial/) | Data structures and algorithms; probability | Preprint | [Publication](https://doi.org/10.5281/zenodo.25404983) · [Verification](projects/random-atsp-polynomial/verification/) |
 | [Exact asymmetric TSP in polynomial expected time](projects/random-atsp-expected-time/) | Data structures and algorithms; probability | Preprint | [Publication](https://doi.org/10.5281/zenodo.25429324) · [Verification](projects/random-atsp-expected-time/paper/replay/) |
 | [Cubic scaling and the exact constant for near-optimal random matchings](projects/aldous-percus-cubic/) | Probability; combinatorics | Preprint | [Publication](https://doi.org/10.5281/zenodo.25431799) · [Verification](projects/aldous-percus-cubic/paper/checks/) |
+| [Rainbow Hamilton cycles at the hitting time](projects/rainbow-hamilton-hitting/) | Probability; combinatorics | Preprint | [Publication](https://doi.org/10.5281/zenodo.25433675) · [Verification](projects/rainbow-hamilton-hitting/paper/checks/) |
 
 ## Beyond
 

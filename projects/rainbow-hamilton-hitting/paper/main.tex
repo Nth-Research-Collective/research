@@ -1,0 +1,2134 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,booktabs,tabularx,tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\setlength{\emergencystretch}{2em}
+
+\title{Rainbow Hamilton Cycles at the Hitting Time:\\
+Answering Problem~7 of Frieze}
+\author{Ian D'Ambrosio\\
+\small Nth Research Collective}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This paper answers in the affirmative the hitting-time question posed by Frieze and Loh
+(2014) for all palette sizes $q \ge n$ and restated as Problem~7 by Frieze (2019--2026).
+Consider the simple undirected random graph process $G_0, G_1, \ldots, G_{\binom{n}{2}}$
+on $n$ vertices, where each edge receives an independent uniform color from $[q]$
+independently of the edge ordering.
+Let $\tau_c$ be the first step at which at least $n$ distinct colors have appeared,
+let $\tau_2$ be the first step at which the minimum degree reaches two, and let
+$\tau_{\mathrm{RH}}$ be the first step at which a rainbow Hamilton cycle appears.
+We prove that $\tau_{\mathrm{RH}} = \max\{\tau_c, \tau_2\}$ with high probability,
+uniformly over all integer palette sizes $q \ge n$.
+We also establish a uniform lower bound on the number $R_\tau$ of rainbow Hamilton cycles
+at $\tau = \max\{\tau_c, \tau_2\}$ for all $q \ge n$, together with a matching upper bound
+up to a factor $\exp(o(n))$ whenever $q = n + o(n)$; in particular, for $q = n$,
+$R_\tau = (2e^{-2}\log n)^n \exp(o(n))$ with high probability.
+The proof orients the Poissonized graph, covers all rare orientation and color defects by a
+small family of vertex-disjoint forced paths, preserves an exact degree-constrained uniform
+law on the residual early triples, counts its perfect matchings down to density
+$\frac{1}{2}\log n$, and closes the forced paths using a single partial random identification
+of heads with tails.
+\end{abstract}
+
+\section{Introduction and main results}\label{sec:intro}
+
+Order the $N = \binom{n}{2}$ unordered pairs of $[n] = \{1, \ldots, n\}$ by a uniform
+random permutation $e_1, \ldots, e_N$, and let $G_j$ denote the simple undirected graph
+with edge set $\{e_1, \ldots, e_j\}$ for $0 \le j \le N$.
+Assign each pair $e_j$ an independent uniform color from $[q] = \{1, \ldots, q\}$,
+independently of the edge ordering.
+A subgraph is \emph{rainbow} if its edges carry pairwise distinct colors.
+Define the hitting times
+\[
+ \tau_c = \min\{j : G_j \text{ contains at least } n \text{ distinct edge colors}\},
+ \qquad
+ \tau_2 = \min\{j : \delta(G_j) \ge 2\},
+\]
+where $\delta(G_j)$ is the minimum degree of $G_j$, and let
+\[
+ \tau = \max\{\tau_c, \tau_2\},
+ \qquad
+ \tau_{\mathrm{RH}} = \min\{j : G_j \text{ contains a rainbow Hamilton cycle}\},
+\]
+with the convention $\min\varnothing = \infty$.
+Since every rainbow Hamilton cycle requires minimum degree at least two and at least
+$n$ distinct colors, $\tau_{\mathrm{RH}} \ge \tau$ holds deterministically.
+Write $R_\tau$ for the number of undirected rainbow Hamilton cycles in $G_\tau$, setting
+$R_\infty = 0$.
+Throughout the paper, all logarithms are natural, and an event holds
+\emph{with high probability} (w.h.p.) if its probability tends to $1$ as $n \to \infty$.
+
+\begin{theorem}[Hitting time]\label{thm:hitting}
+For the simple undirected random graph process,
+\[
+ \lim_{n \to \infty}\ \sup_{q \in \mathbb{Z},\, q \ge n}
+ \Pr_q\bigl(\tau_{\mathrm{RH}} \ne \tau \text{ or } \tau = \infty\bigr) = 0.
+\]
+Moreover, uniformly over all integers $q \ge n + \lfloor\sqrt{n}\rfloor$, one has
+$\tau_c < \tau_2 = \tau_{\mathrm{RH}}$ w.h.p., whereas for $q = n$ one has
+$\tau_2 < \tau_c = \tau_{\mathrm{RH}}$ w.h.p.
+\end{theorem}
+
+\begin{theorem}[Number of rainbow Hamilton cycles]\label{thm:count}
+For every integer $q \ge n$, define
+\[
+ \ell_q = \max\left\{\log\frac{n}{q - n + 1},\ \frac{1}{2}\log n\right\},
+ \qquad
+ \Psi_q = n\bigl(\log(2\ell_q) - 2\bigr).
+\]
+For every fixed $\delta > 0$, uniformly over all integers $q \ge n$,
+\[
+ \Pr_q\bigl(R_\tau \ge \exp(\Psi_q - \delta n)\bigr) = 1 - o(1).
+\]
+For every sequence $q = q(n) \ge n$ with $q = n + o(n)$ and every fixed $\delta > 0$,
+\[
+ \Pr_q\bigl(R_\tau \le \exp(\Psi_q + \delta n)\bigr) = 1 - o(1).
+\]
+In particular, at $q = n$, w.h.p.\ $R_\tau = (2e^{-2}\log n)^n \exp(o(n))$.
+\end{theorem}
+
+In Theorems~\ref{thm:hitting} and~\ref{thm:count}, uniformity over a range of $q$ means
+that a single function of $n$ tending to zero bounds the failure probability for all
+choices of $q$ in that range simultaneously.
+In particular, Theorem~\ref{thm:hitting} answers the hitting-time question posed for all
+palettes $q \ge n$ by Frieze and Loh~\cite[Question~4.1]{FLo} (Question~5.1 in the arXiv
+version) and restated as Problem~7 of Frieze~\cite{Frieze}, which asks whether for
+$q = cn$ with $c \ge 1$ there is w.h.p.\ a rainbow Hamilton cycle at time
+$\max\{\tau_c, \tau_2\}$.
+
+\subsection{Related work}\label{sec:related}
+
+For rainbow spanning trees, Frieze and McKay~\cite{FM} proved that in the uniform
+independently colored random graph process, a rainbow spanning tree appears w.h.p.\ at
+$\max\{\tau_c', \tau_{\mathrm{conn}}\}$, where $\tau_c'$ is the first time $n - 1$
+distinct colors appear and $\tau_{\mathrm{conn}}$ is the first time the graph is
+connected.
+For rainbow Hamilton cycles, Cooper and Frieze~\cite{CF} showed that $m \ge 21n\log n$
+edges and $q \ge 21n$ colors suffice in $G_{n,m}$.
+Frieze and Loh~\cite[Theorem~1.1]{FLo} showed in $G(n,p)$ that
+$p = (1 + \varepsilon_0)(\log n)/n$ and $q = (1 + \theta_0)n$ colors suffice whenever
+$\varepsilon_0, \theta_0 > 125/\sqrt{\log\log n}$ (and posed the hitting-time question
+for all $q \ge n$).
+Ferber and Krivelevich~\cite[Theorem~1.1]{FK} proved that for every fixed
+$\varepsilon_0 > 0$, $q = (1 + \varepsilon_0)n$ colors and
+$p = (\log n + \log\log n + \omega(1))/n$ suffice in $G(n,p)$, matching the uncolored
+Hamiltonicity threshold for fixed fractional palette surplus (note that at $q = n$ and
+$p = (\log n + 2\log\log n)/n$, color coverage itself fails w.h.p., so arbitrary
+$o(n)$ surplus cannot be inserted into that threshold).
+For the exact palette $q = n$, Bal and Frieze~\cite[Theorem~1.4]{BF} proved existence at
+$m = K n\log n$ edges for a sufficiently large constant $K$ when $n$ is even (and at
+$m/(n\log n) \to \infty$ when $n$ is odd), and Ferber~\cite{Ferber} used their even-$n$
+result to close the parity gap in $G(n,p)$ at $p \ge K(\log n)/n$ for all $n$.
+In the uncolored process, Glebov and Krivelevich~\cite{GK} proved that at $\tau_2$ the
+number of Hamilton cycles is $(\log n / e)^n e^{o(n)}$ w.h.p., while Problem~9 of
+Frieze~\cite{Frieze} asks for rainbow Hamilton cycle counts at prescribed $p$ and $q$.
+Notice that for $q \ge n + \lfloor\sqrt{n}\rfloor$, $\ell_q = \frac{1}{2}\log n$ gives
+$\exp(\Psi_q) = (\log n / e^2)^n$; the extra factor $e^{-n + o(n)}$ relative to the
+uncolored count reflects the rainbow probability $q!/((q-n)!\,q^n) = e^{-n + o(n)}$ when
+$q = n + o(n)$, while for $q = n$ the extra time up to $\tau_c = (1 + o(1))n\log n$
+doubles the edge density and yields $(2\log n / e^2)^n e^{o(n)}$.
+In a related hypergraph direction, Le\'on and Liu~\cite{LL} proved the hitting-time
+theorem and cycle count $(2\log(2n)/e^2)^n e^{o(n)}$ for loose Hamilton cycles in the
+uniform $3$-graph process on $2n$ vertices; encoding a colored edge $\{i, j\}$ of color
+$c$ as $\{i, j, c\}$ does not reduce Problem~7 to that setting, because here the $n$ color
+sites must occupy the private vertices of the loose cycle and each graph pair receives at
+most one color.
+Our matching count under degree floors in Section~\ref{sec:floor} adapts the entropy and
+reverse-deletion strategy of Kahn~\cite{K1,K2} for Shamir's problem, and the single-cycle
+joining calculation in Section~\ref{sec:joining} uses the permutation cycle-product
+integral of Boccara~\cite{Boccara}.
+
+\subsection{Central idea, roadmap, and worked instance}\label{sec:roadmap}
+
+\paragraph{One central idea.}
+Near $\tau_2$ (when $q \ge n + \lfloor\sqrt{n}\rfloor$, around edge probability
+$p = (\log n + \log\log n)/n$), a random orientation of the graph leaves roughly
+$\sqrt{n/\log n}$ vertices missing an incoming or outgoing arc,
+so no positive fraction of orientations can be free of directional defects.
+Instead, we orient the Poissonized graph with rate-$1/2$ artificial loops, isolate the
+rare \emph{centers} (vertices missing enough early incoming or outgoing arcs, and colors
+with few early appearances), and cover all center vertices and kept center colors by a
+small vertex-disjoint family of \emph{forced paths} of nonloop edges available by the
+stopping time, freely reversing directions on those forced edges only.
+Deleting the tails, heads, and colors used by the forced paths (and all discarded colors)
+leaves a $k \times k \times k$ tripartite triple system of unexposed early triples whose
+conditional distribution is \emph{exact}: a uniform $M$-subset subject only to degree
+lower bounds $h_v \in \{h-2, h-1, h\}$, equal outside a small set of heads.
+Counting perfect matchings of this residual system down to density $\frac{1}{2}\log n$
+and closing the forced paths via a single partial random identification of heads with
+tails produces $\exp(n(\log\ell_q - 2) - o(n))$ directed Hamilton cycles with at most
+$f \le n^{0.6}$ orientation reversals; linearity of expectation then recovers
+$\exp(\Psi_q - o(n))$ undirected cycles in the Poisson model, and a single-pair hybrid
+comparison transfers this count across the moving stopping time to the simple process.
+
+\paragraph{Roadmap and meeting of branches.}
+The argument splits the palette range at $q_0 = n + \lfloor\sqrt{n}\rfloor$:
+\begin{itemize}
+\item \textbf{Section~\ref{sec:floor}} proves Theorem~\ref{thm:floors}: a uniform
+$M$-subset of $[n]^3$ conditioned on degree lower bounds $h_v \sim 10^{-4}\log n$ has
+at least $\exp(n(\log(M/n)-2)-o(n))$ perfect matchings w.h.p.\ across the full density
+band $0.48n\log n \le M \le 1.05n\log n$.
+\item \textbf{Section~\ref{sec:joining}} proves Lemma~\ref{lem:partial}: for the same
+degree-constrained model, even when a fixed bijection $J$ identifies heads with tails and
+up to $n^{0.7}$ heads carry modified lower bounds, at least $\Phi(H)/(2n)$ perfect
+matchings $A$ yield a single cycle $JP_A$ w.h.p., uniformly over all valid records.
+\item \textbf{Section~\ref{sec:transfer}} handles process transfer and large palettes:
+Lemma~\ref{lem:cap} transfers clipped cycle counts from the Poisson process to the simple
+process at the capped stopping time $S$ for $n \le q \le q_0$, explicitly bounding the
+cost of stopping-time advances; Lemmas~\ref{lem:large} and~\ref{lem:lap} reduce all
+$q \ge q_0$ to the single boundary palette $q = q_0$ via two-color averaging.
+\item \textbf{Section~\ref{sec:local}} establishes the local tree structure around
+centers in the oriented Poisson model for $n \le q \le q_0$ (Lemma~\ref{lem:local}) and
+constructs the forced paths using only center-incident information (Lemma~\ref{lem:paths}).
+\item \textbf{Section~\ref{sec:finish}} combines both branches: for $n \le q \le q_0$ it
+applies Lemma~\ref{lem:partial} to the exact residual law, recovers the undirected Poisson
+count by counting traversals with at most $\lfloor n^{0.6}\rfloor$ orientation
+disagreements, and transfers to the simple process by Lemma~\ref{lem:cap}; the two
+branches meet at $q = q_0$, where Lemmas~\ref{lem:large} and~\ref{lem:lap} extend the
+lower bound uniformly to all $q \ge q_0$ (proving Theorem~\ref{thm:hitting}), and a
+first-moment calculation at a deterministic upper time $p^+$ completes Theorem~\ref{thm:count}.
+\end{itemize}
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+Result & Inputs used & Used by \\
+\midrule
+Lemma~\ref{lem:core} (regularity) & Independent (Poisson and hypergeometric tails) & Lemmas~\ref{lem:reverse}, \ref{lem:star}, \ref{lem:partial}; Theorem~\ref{thm:floors} \\
+Lemma~\ref{lem:rowentropy} (row entropy) & Independent (entropy chain rule, Pinsker) & Lemma~\ref{lem:reverse} \\
+Lemma~\ref{lem:reverse} (reverse sampling) & Lemmas~\ref{lem:core}, \ref{lem:rowentropy} & Lemma~\ref{lem:star} \\
+Lemma~\ref{lem:star} (vertex replacement) & Lemmas~\ref{lem:core}, \ref{lem:reverse} & Theorem~\ref{thm:floors} \\
+Theorem~\ref{thm:floors} (matching count) & Lemmas~\ref{lem:core}, \ref{lem:star} & Lemma~\ref{lem:partial} \\
+Lemma~\ref{lem:firstreturn} (first-return integral) & Independent ($\bigwedge^j V$ averaging) & Lemmas~\ref{lem:join}, \ref{lem:partial} \\
+Lemma~\ref{lem:join} (joining criterion) & Lemma~\ref{lem:firstreturn} & Lemma~\ref{lem:partial} \\
+Lemma~\ref{lem:partial} (partial identification) & Lemmas~\ref{lem:core}, \ref{lem:firstreturn}, \ref{lem:join}; Theorem~\ref{thm:floors} & Section~\ref{sec:finish} \\
+Lemma~\ref{lem:cap} (capped transfer) & Independent (hybrid swap, concavity) & Sections~\ref{sec:local}, \ref{sec:finish} \\
+Lemma~\ref{lem:large} (palette reduction) & Independent (two-color averaging) & Section~\ref{sec:finish} \\
+Lemma~\ref{lem:lap} (Laplace monotonicity) & Independent (two-color averaging) & Section~\ref{sec:finish} \\
+Lemma~\ref{lem:local} (local structure) & Independent (Poisson factorial moments) & Lemma~\ref{lem:paths}, Section~\ref{sec:finish} \\
+Lemma~\ref{lem:paths} (forced paths) & Lemmas~\ref{lem:cap}, \ref{lem:local} & Section~\ref{sec:finish} \\
+Theorems~\ref{thm:hitting} and~\ref{thm:count} & Lemmas~\ref{lem:partial}, \ref{lem:cap}, \ref{lem:large}, \ref{lem:lap}, \ref{lem:local}, \ref{lem:paths} & Main results \\
+\bottomrule
+\end{tabularx}
+\caption{Lemma dependency map tracing Theorems~\ref{thm:hitting} and~\ref{thm:count} back to independent premises.}
+\label{tab:deps}
+\end{table}
+
+\paragraph{Worked instance of forced-path contraction.}
+Figure~\ref{fig:contraction} illustrates a schematic contraction of a forced path on
+$n = 6$ vertices with $q = 7$ colors (using an arbitrary toy cutoff and threshold
+$h = 2$ for illustration).
+Suppose vertex $v_2$ is a center vertex (fewer than $2$ early incoming arcs) and color
+$c_1$ is a kept center color (only $1 < 2$ early point), while color $c_7$ is discarded.
+We choose a forced path $v_1 \to v_2 \to v_3$ of $f = 2$ edges using an early edge
+$(v_2, v_1, c_1)$ (whose original orientation $v_2 \to v_1$ is reversed to $v_1 \to v_2$)
+and a late edge $(v_2, v_3, c_2)$ arriving in $(p_*, \widehat{S}]$.
+Deleting the used tails $\{v_1, v_2\}$, heads $\{v_2, v_3\}$, and colors
+$\{c_1, c_2, c_7\}$ leaves $k = n - f = 4$ surviving elements per part:
+$R_{\mathrm{tail}} = \{v_3, v_4, v_5, v_6\}$,
+$R_{\mathrm{head}} = \{v_1, v_4, v_5, v_6\}$, and
+$R_{\mathrm{col}} = \{c_3, c_4, c_5, c_6\}$.
+The closing bijection $J \colon R_{\mathrm{head}} \to R_{\mathrm{tail}}$ sends the
+path start $v_1$ to the path end $v_3$ and fixes $v_4, v_5, v_6$.
+A residual perfect matching $A$ with map
+$P_A \colon (v_3, v_4, v_5, v_6) \mapsto (v_4, v_5, v_6, v_1)$ gives the single $4$-cycle
+$JP_A = (v_3\ v_4\ v_5\ v_6)$, which expands with $v_1 \to v_2 \to v_3$ to the directed
+rainbow Hamilton cycle $v_3 \to v_4 \to v_5 \to v_6 \to v_1 \to v_2 \to v_3$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  vtx/.style={circle,draw,minimum size=20pt,inner sep=1pt,font=\small},
+  center/.style={circle,draw,double,minimum size=20pt,inner sep=1pt,font=\small},
+  forced/.style={->,>=Stealth,very thick},
+  match/.style={->,>=Stealth,dashed,thick},
+  jmap/.style={->,>=Stealth,dotted,thick}
+]
+  % Left panel: forced path and residual matching on 6 vertices
+  \node[vtx] (v1) at (0, 1.5) {$v_1$};
+  \node[center] (v2) at (2.1, 1.5) {$v_2$};
+  \node[vtx] (v3) at (4.2, 1.5) {$v_3$};
+  \node[vtx] (v4) at (4.2, -0.5) {$v_4$};
+  \node[vtx] (v5) at (2.1, -0.5) {$v_5$};
+  \node[vtx] (v6) at (0, -0.5) {$v_6$};
+
+  \draw[forced] (v1) -- node[above,font=\scriptsize] {$c_1$ (rev.)} (v2);
+  \draw[forced] (v2) -- node[above,font=\scriptsize] {$c_2$ (late)} (v3);
+  \draw[match] (v3) -- node[right,font=\scriptsize] {$c_3$} (v4);
+  \draw[match] (v4) -- node[below,font=\scriptsize] {$c_4$} (v5);
+  \draw[match] (v5) -- node[below,font=\scriptsize] {$c_5$} (v6);
+  \draw[match] (v6) -- node[left,font=\scriptsize] {$c_6$} (v1);
+
+  \node[font=\small] at (2.1, -1.45) {(a) Forced path (solid) + matching $A$ (dashed)};
+
+  % Right panel: contracted map J P_A on R_tail = {v3, v4, v5, v6}
+  \begin{scope}[xshift=6.8cm]
+    \node[vtx] (r3) at (3.8, 1.5) {$v_3$};
+    \node[vtx] (r4) at (3.8, -0.5) {$v_4$};
+    \node[vtx] (r5) at (0.4, -0.5) {$v_5$};
+    \node[vtx] (r6) at (0.4, 1.5) {$v_6$};
+
+    \draw[match] (r3) -- node[right,font=\scriptsize] {$JP_A$} (r4);
+    \draw[match] (r4) -- node[below,font=\scriptsize] {$JP_A$} (r5);
+    \draw[match] (r5) -- node[left,font=\scriptsize] {$JP_A$} (r6);
+    \draw[jmap]  (r6) -- node[above=10pt,font=\scriptsize] {$J(P_A(v_6)) = J(v_1) = v_3$} (r3);
+
+    \node[font=\small] at (2.1, -1.45) {(b) Contracted $4$-cycle $JP_A$ on $R_{\mathrm{tail}}$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Worked instance ($n=6, q=7, f=2, k=4$). Double circle marks center vertex $v_2$.
+Solid arrows form the oriented forced path $v_1 \to v_2 \to v_3$ (with early edge $c_1$
+reversed and late edge $c_2$); dashed arrows form a residual perfect matching $A$ on
+$R_{\mathrm{tail}} \times R_{\mathrm{head}} \times R_{\mathrm{col}}$. Closing $v_1$ to $v_3$
+via $J$ contracts the directed Hamilton cycle to the single cycle $JP_A$ on $R_{\mathrm{tail}}$.}
+\label{fig:contraction}
+\end{figure}
+
+Tables~\ref{tab:notation} and~\ref{tab:constants} summarize our global notation and the
+exact order of choice of constants.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}Xl@{}}
+\toprule
+Symbol & Meaning & First use \\
+\midrule
+$n,\ N$ & Vertex count and pair count $N = \binom{n}{2}$ & Section~\ref{sec:intro} \\
+$q,\ \Delta,\ q_0$ & Palette size $q \ge n$, surplus $\Delta = q - n$, split $q_0 = n + \lfloor\sqrt{n}\rfloor$ & Sections~\ref{sec:intro}, \ref{sec:transfer} \\
+$\tau_c,\ \tau_2,\ \tau,\ \tau_{\mathrm{RH}}$ & Discrete hitting times (colors, min degree $2$, $\max$, rainbow Hamilton) & Section~\ref{sec:intro} \\
+$R_\tau,\ \ell_q,\ \Psi_q$ & Undirected rainbow Hamilton count at $\tau$ and scale parameters & Theorem~\ref{thm:count} \\
+$\Phi(H),\ w_H(Z)$ & Perfect matchings of triple system $H$, and $\Phi(H - Z)$ & Section~\ref{sec:floor} \\
+$B,\ H_m,\ D,\ \mathcal{L}$ & Base marked $M$-set, $m$-edge prefix, $D = m/n$, floor event & Section~\ref{sec:floor} \\
+$r_{\mathrm{del}},\ \zeta$ & Auxiliary deletion size $\lceil\nu\log n\rceil$ and retention $\exp(-r_{\mathrm{del}}/D)$ & Lemma~\ref{lem:reverse} \\
+$P_A,\ Q,\ J,\ U_1,\ U_2$ & Matching bijection, random identification, fixed bijection, modified heads $U_1$, tails $U_2 = J(U_1)$ & Section~\ref{sec:joining} \\
+$\sigma_c,\ \sigma_2,\ S,\ \widehat{S},\ X$ & Continuous stopping times, capped time, proxy time, count at $S$ & Sections~\ref{sec:transfer}, \ref{sec:local} \\
+$\mathcal{C},\ f,\ k$ & Center set, forced-edge count $f \le 2|\mathcal{C}|$, residual part size $k = n - f$ & Sections~\ref{sec:local}, \ref{sec:finish} \\
+$R_{\mathrm{tail}}, R_{\mathrm{head}}, R_{\mathrm{col}}$ & Surviving coordinate classes of size $k$ after forced paths & Section~\ref{sec:finish} \\
+\bottomrule
+\end{tabularx}
+\caption{Global notation. Each symbol carries one meaning throughout its scope.}
+\label{tab:notation}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}ll>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+Parameter & Role & Definition / order of choice & Constraints satisfied \\
+\midrule
+$\varepsilon$ & Tuning & $\varepsilon = 10^{-4}$ & $0.48 - \varepsilon - \varepsilon\log(0.48/\varepsilon) > 0.479 > 0.47$ \\
+$a,\ A$ & Derived & $a = \varepsilon/200$,\ $A = 60$ & $10\log n + 30D \le 51D \le AD$; $\frac{105}{200} < 1$ \\
+$\beta,\ C_{\mathrm{star}}$ & Derived & $\beta = a/4$,\ $C_{\mathrm{star}} = 2\beta^{-3}$ & $C_{\mathrm{star}}n/m < \frac{1}{2}$ for $m \ge 0.48n\log n$ \\
+$\delta_n$ & Derived & $\delta_n = (\log n)^{-1/4}$ & $\delta_n^2 n \log n = n\sqrt{\log n} \gg n^{0.55}$ \\
+$q_0$ & Split & $q_0 = n + \lfloor\sqrt{n}\rfloor$ & $\ell_q = \frac{1}{2}\log n$ for $q \ge q_0$ \\
+$p_0,\ T$ & Window & $p_0 = \frac{0.98\log n}{n}$,\ $T = \frac{4\log n}{n}$ & $p_0 < p_* < T$; $NT^2 n^{-0.02} = o(1)$ \\
+$p_*$ & Early & $\frac{2}{n}(\log\frac{n}{\Delta+1} - \sqrt{\log n})$ & $np_*/2 \in [(0.49-o(1))\log n, \log n]$ \\
+$h$ & Floor & $h = \lceil 10^{-4}\log n\rceil$ & $0.49$-rate $> 0.48$; $0.98$-rate $> 0.97$ \\
+$b_{\mathrm{flip}}$ & Cap & $b_{\mathrm{flip}} = \lfloor n^{0.6}\rfloor$ & $f \le 2n^{0.56} \le b_{\mathrm{flip}}$; $\sum_{i=0}^{b_{\mathrm{flip}}}\binom{n}{i} = e^{o(n)}$ \\
+$p^\dagger,\ p^+$ & Aux. & $\frac{\log n + \frac{1}{2}\log\log n}{n}$,\ $\frac{2(\ell_q+\sqrt{\log n})}{n}$ & $\sigma_c \le p^\dagger < \sigma_2$ at $q_0$; $\max\{\sigma_2,\sigma_c\} \le p^+$ for $\Delta = o(n)$ \\
+\bottomrule
+\end{tabularx}
+\caption{Parameters and constants in order of choice ($\varepsilon \to a \to \beta \to C_{\mathrm{star}} = 1.024 \times 10^{21}$), separating tuning choices from derived quantities.}
+\label{tab:constants}
+\end{table}
+
+\section{Counting perfect matchings under degree constraints}\label{sec:floor}
+
+Throughout Sections~\ref{sec:floor} and~\ref{sec:joining}, $n$ denotes the size of each
+of three disjoint vertex classes $X, Y, W$, and $K = X \times Y \times W$ is the complete
+three-partite triple system of size $n^3$.
+A \emph{legal triple} uses one vertex from each of $X, Y, W$.
+A \emph{perfect matching} of a triple system $H \subseteq K$ is a set of $n$ triples
+covering every vertex of $X \cup Y \cup W$ exactly once.
+Write $\Phi(H)$ for the number of perfect matchings of $H$, with $\log 0 = -\infty$.
+For a triple system $H$, write $d_H(v)$ for the degree of vertex $v$ and $d_H(u, v)$ for
+the pair codegree (the number of triples containing both $u$ and $v$).
+Write $H - Z$ for removing a vertex set $Z$ and all incident triples, and $H \setminus T$
+for removing a triple set $T$.
+For any legal triple $Z \in K$, set $w_H(Z) = \Phi(H - Z)$; if $Z \in H$, then $w_H(Z)$
+counts the perfect matchings of $H$ containing $Z$.
+A bound stated with $o(1)$ in a deterministic hypothesis means a fixed deterministic error
+sequence tending to zero.
+We write $n^{-\omega(1)}$ for a quantity smaller than $n^{-c}$ for every fixed $c > 0$
+and all sufficiently large $n$.
+
+Our goal in this section is Theorem~\ref{thm:floors}: mark the first $M$ triples in a
+uniform ordering of $K$, condition on prescribed degree lower bounds in $B = H_M$, and
+track $\log \Phi(H_m)$ downward from $m = n^3$ to $m = M$.
+Averaging $w_{H_m}(e)/\Phi(H_m)$ over all $m$ triples $e \in H_m$ gives $n/m$ whenever
+$\Phi(H_m) > 0$.
+To control martingale deviations, Lemma~\ref{lem:star} shows that whenever $\log\Phi(H_m)$
+stays near its target, the \emph{maximum} edge weight is at most a constant multiple of
+the average.
+
+\paragraph{Elementary tail bounds.}
+For any binomial, Poisson, or hypergeometric random variable $V$ of mean $\mu > 0$ and
+any real $u$, we have $\mathbb{E}[e^{uV}] \le \exp(\mu(e^u - 1))$.
+In the hypergeometric case, for any positive population vector $(x_1, \ldots, x_L)$ and
+sample size $r$, the average of products over $r$-subsets is at most the $r$-th power of
+the population mean: replacing any two entries $x_i, x_j$ by their average $(x_i+x_j)/2$
+leaves every term containing neither unchanged, preserves the paired sum
+$(x_i + x_j)\prod_{a \in A} x_a$ over each $(r - 1)$-subset $A$ disjoint from $\{i, j\}$,
+and weakly increases every term containing both since $x_i x_j \le ((x_i+x_j)/2)^2$.
+Iteratively averaging a largest and smallest entry lowers the sum of squares and converges
+to the constant vector; applying this to the population entries $1$ and $e^u$ yields the
+moment generating function bound.
+Optimizing at $u = \log(b/\mu)$ bounds the lower tail $\Pr(V \le b)$ for $0 < b < \mu$
+and the upper tail $\Pr(V \ge b)$ for $b > \mu$ by
+\begin{equation}\label{eq:chernoff}
+ \exp\bigl(-\mu + b - b\log(b/\mu)\bigr).
+\end{equation}
+In particular, $\Pr(V \ge b) \le (e\mu/b)^b$ for $b \ge \mu$, while for relative error
+$0 < \eta < 1$, $\Pr(V \ge (1+\eta)\mu) \le e^{-\eta^2 \mu/3}$ and
+$\Pr(V \le (1-\eta)\mu) \le e^{-\eta^2 \mu/2}$.
+
+\subsection{Regularity under lower bounds on the degrees}\label{sec:core}
+
+\begin{lemma}[Regularity under degree floors]\label{lem:core}
+Let $K = X \times Y \times W$ with $|X| = |Y| = |W| = n$ and disjoint classes.
+In a uniform ordering of $K$, write $H_m$ for the first $m$ triples and $B = H_M$, where
+$0.48n\log n \le M \le 1.05n\log n$.
+Let $(h_v)_{v \in X \cup Y \cup W}$ be integers with $h_v \sim \varepsilon\log n$
+uniformly in $v$, where $\varepsilon = 10^{-4}$.
+The event
+\[
+ \mathcal{L} = \{d_B(v) \ge h_v \text{ for every } v \in X \cup Y \cup W\}
+\]
+satisfies $\Pr(\mathcal{L}) \ge \exp(-n^{0.55})$ for all large $n$.
+Conditionally on $\mathcal{L}$, with probability $1 - o(1)$ the following hold
+simultaneously:
+\begin{enumerate}
+\item At most $n^{0.62}$ vertices of $B$ satisfy $d_B(v) = h_v$, and for every vertex $x$,
+\[
+ \sum_{v \ne x} \bigl(h_v - d_{B - x}(v)\bigr)_+ \le 8.
+\]
+\item Simultaneously for all $M \le m \le n^3$, writing $H = H_m$ and $D = m/n$,
+\[
+ \frac{\varepsilon}{200} D \le \min_v d_H(v) \le \max_v d_H(v) \le 60 D,
+ \qquad
+ \max_{u \ne v} d_H(u, v) = o(D).
+\]
+\end{enumerate}
+Moreover, the $o(1)$ error bounds depend only on $n$ and the rate at which
+$\max_v |h_v/(\varepsilon\log n) - 1| \to 0$, uniformly over $M \in [0.48n\log n, 1.05n\log n]$.
+\end{lemma}
+
+\begin{proof}
+First sample $M$ independent uniform triples from $K$ \emph{with replacement}.
+The three coordinate words of length $M$ are independent and remain independent under
+$\mathcal{L}_{\mathrm{wr}}$ (interpreting degrees with multiplicity).
+For a single coordinate class, replace the length $M$ by an independent Poisson length
+$N_{\mathrm{Poi}} \sim \mathrm{Poi}(M - n^{0.85})$.
+The letter counts are independent $\mathrm{Poi}(\mu)$ variables with
+$\mu = (M - n^{0.85})/n \ge (0.48 - o(1))\log n$.
+By~\eqref{eq:chernoff} with $b = h_v + 3 \sim \varepsilon\log n$,
+\[
+ \Pr\bigl(\mathrm{Poi}(\mu) \le h_v + 3\bigr)
+ \le \exp\bigl(-\mu + b + b\log(\mu/b)\bigr) \le n^{-0.47}
+\]
+for large $n$, because $0.48 - \varepsilon - \varepsilon\log(0.48/\varepsilon) > 0.479 > 0.47$.
+Hence all $n$ letters in this Poisson word simultaneously meet their floors with
+probability at least $(1 - n^{-0.47})^n \ge \exp(-2n^{0.53})$.
+By~\eqref{eq:chernoff}, $\Pr(N_{\mathrm{Poi}} > M) \le \exp(-\Omega(n^{0.70}/\log n))$.
+Since meeting degree floors is monotone under appending letters, the probability that a
+fixed-length-$M$ word meets all floors is at least
+$\exp(-2n^{0.53}) - \exp(-\Omega(n^{0.70}/\log n)) \ge \frac{1}{2}\exp(-2n^{0.53})$.
+Multiplying across the three independent words gives
+$\Pr(\mathcal{L}_{\mathrm{wr}}) \ge \exp(-7n^{0.53})$ for large $n$.
+
+Next we bound the number of vertices with count at most $h_v + 3$ under
+$\mathcal{L}_{\mathrm{wr}}$.
+In a Poisson word of length $\mathrm{Poi}(M)$, each letter count is independent
+$\mathrm{Poi}(M/n)$ with the same $n^{-0.47}$ tail bound.
+A union bound over sets of $k_0 = \lceil n^{0.60}\rceil$ vertices gives probability at
+most $\binom{n}{k_0} n^{-0.47 k_0} \le (e n^{-0.07})^{k_0} = \exp(-\Omega(n^{0.60}\log n))$.
+Conditioning on total length $M$ divides by $\Pr(\mathrm{Poi}(M) = M) = \Theta(M^{-1/2})$,
+and conditioning on $\mathcal{L}_{\mathrm{wr}}$ divides by at least $\exp(-7n^{0.53})$;
+the product remains $o(1)$.
+Hence, w.h.p.\ under $\mathcal{L}_{\mathrm{wr}}$, each class has at most $n^{0.60}$
+vertices with count at most $h_v + 3$ (and at most $3n^{0.60} \le n^{0.62}$ tight vertices
+in total).
+
+We also show that w.h.p.\ under $\mathcal{L}_{\mathrm{wr}}$ every count is at most
+$10\log n$, without paying the rare-conditioning factor.
+Fix a letter $v$ in one class and let $C_v$ be its count.
+Condition on $C_v \ge h_v$.
+Given $C_v = j$, the remaining $n - 1$ letters follow a uniform multinomial law on $M - j$
+draws, so the conditional probability $g(j)$ that all remaining letters meet their lower
+bounds is nonincreasing in $j$ (coupling $M - j + 1$ draws from $M - j$ draws by adding
+one letter).
+Weighting the law of $C_v \mid \{C_v \ge h_v\}$ by a nonincreasing nonnegative function
+$g$ can only decrease its upper tail (by Chebyshev's covariance inequality for oppositely
+monotone functions).
+Thus
+\[
+ \Pr(C_v > 10\log n \mid \mathcal{L}_{\mathrm{wr}})
+ \le \Pr\bigl(\mathrm{Bin}(M, 1/n) > 10\log n \mid \mathrm{Bin}(M, 1/n) \ge h_v\bigr).
+\]
+The denominator tends to $1$, and since $M/n \le 1.05\log n$, the upper tail
+at $10\log n$ is at most $(1.05 e / 10)^{10\log n} \le n^{-12} = o(1/n)$.
+A union bound over all $3n$ vertices establishes $\max_v d_B(v) \le 10\log n$ w.h.p.
+
+Condition now on fixed degree sequences satisfying these two bounds (max degree at most
+$10\log n$, and at most $n^{0.60}$ vertices per class with count at most $h_v + 3$).
+The three words are independent uniform permutations of their multisets.
+For any pair of positions in $[M]$, the probability of coinciding in a given coordinate is
+at most $10\log n / (M - 1)$, so the expected number of duplicate pairs of triples is
+$O(M^2 (\log n / M)^3) = O((\log n)^2 / n) = o(1)$.
+Thus the event $E_{\mathrm{dist}}$ that all $M$ triples are distinct holds w.p.\ $1 - o(1)$
+under $\mathcal{L}_{\mathrm{wr}}$.
+For any two vertices in different classes, their codegree is hypergeometric with mean
+at most $(10\log n)^2 / M = O(\log n / n)$, so the tail at $4$ is $O((\log n)^4 / n^4)$;
+a union bound over $3n^2$ pairs gives maximum codegree at most $3$ w.h.p.
+In particular, deleting any vertex $x$ reduces the degree of every other vertex $v$ by at
+most $3$, so only vertices with $d_B(v) \le h_v + 3$ can incur a positive deficit
+$(h_v - d_{B-x}(v))_+$.
+For each $x$ and each of the other two classes, the total number of occurrences of
+vertices with count at most $h_v + 3$ in that class is at most $n^{0.60}\max_w(h_w + 3) = O(n^{0.60}\log n)$,
+so the number of occurrences of $x$ paired to such vertices is hypergeometric with mean
+$O(n^{-0.40}\log n)$.
+The probability of at least $5$ such pairings is $O((n^{-0.40}\log n)^5) = O(n^{-2}(\log n)^5) = o(1/n)$.
+Summing over all $3n$ choices of $x$ and both other classes shows that w.h.p.\ every $x$
+has at most $4$ such pairings in each other class, giving total deficit at most $4 + 4 = 8$.
+
+Conditioning on $E_{\mathrm{dist}}$ yields precisely the uniform-ordering law of $B$
+conditioned on $\mathcal{L}$, preserves all $1 - o(1)$ conclusions above, and satisfies
+\[
+ \Pr(\mathcal{L})
+ = \Pr(\mathcal{L}_{\mathrm{wr}} \mid E_{\mathrm{dist}})
+ \ge \Pr(\mathcal{L}_{\mathrm{wr}} \cap E_{\mathrm{dist}})
+ = (1 - o(1))\Pr(\mathcal{L}_{\mathrm{wr}})
+ \ge \exp(-n^{0.55})
+\]
+for large $n$. This proves the probability lower bound and item~1.
+
+For item~2, fix any $B$ meeting item~1 and the base bounds $\max_v d_B(v) \le 10\log n$,
+$\max_{u \ne v} d_B(u, v) \le 3$.
+For each $m \in [M, n^3]$, the added triples $H_m \setminus B$ form a uniform
+$(m - M)$-subset of $K \setminus B$.
+The added degree of each vertex $v$ is hypergeometric with mean
+$\mu_{\mathrm{add}} = (m - M)(n^2 - d_B(v))/(n^3 - M) \le 2D$.
+Since $D \ge 0.48\log n$, the base degree satisfies $d_B(v) \le 10\log n \le 21D$, so
+bounding the added degree by $30D$ yields $d_H(v) \le 51D \le 60D$.
+By~\eqref{eq:chernoff}, the probability that an added degree exceeds $30D$ is at most
+$(2e/30)^{30D} \le n^{-24}$, permitting a union bound over all $3n$ vertices and
+$m \le n^3$.
+For the lower degree bound, if $m \le 100M$ then $D \le 105\log n$, so
+$d_H(v) \ge d_B(v) \ge h_v \ge \frac{\varepsilon}{200} D$ (since $105/200 < 1$).
+If $m > 100M$, then $D \ge 48\log n$ and $\mu_{\mathrm{add}} \ge 0.95D$ for large $n$,
+so the lower tail below $0.475D$ is at most $\exp(-0.95D/8) \le n^{-5.7}$, again
+permitting a union bound over all $3n$ vertices and $m \le n^3$.
+Finally, each added pair codegree has mean at most $2D/n$; setting
+$t = 10 + D/\sqrt{\log n}$ bounds the upper tail by $(2e\sqrt{\log n}/n)^{10}$, which
+beats the $3n^2 \cdot n^3$ union bound and gives $\max_{u \ne v} d_H(u,v) \le 13 + D/\sqrt{\log n} = o(D)$.
+All estimates are uniform in $M$ and depend on $(h_v)$ only through its uniform asymptotic
+rate.
+\end{proof}
+
+\subsection{From matching weights on edges to weights on all triples}\label{sec:reverse}
+
+We adapt the entropy and auxiliary-deletion method of Kahn~\cite{K1,K2} to balanced
+three-partite triple systems.
+Retaining the marks of the base set $B$ during the auxiliary deletion makes the reverse
+sampling distribution exact whenever the surviving marks still satisfy all degree floors.
+
+\begin{lemma}[Row entropy and near-uniformity]\label{lem:rowentropy}
+Let $H_0$ be a simple three-partite triple system with $s$ vertices in each part,
+$s\bar{d}$ triples, and maximum pair codegree $\kappa = o(\bar{d})$.
+Suppose that
+\[
+ \log\Phi(H_0) \ge s(\log\bar{d} - 2) - o(s).
+\]
+For a uniform perfect matching $P$ of $H_0$, write $p_e = \Pr(e \in P)$. Then
+\[
+ \sum_{e \in H_0} |p_e - 1/\bar{d}| = o(s).
+\]
+Moreover, if $\bar{d} \to \infty$ and $P'$ is an independent copy of $P$, then
+$\mathbb{E}|P \cap P'| = o(s)$.
+\end{lemma}
+
+\begin{proof}
+Write $\mathcal{H}(V) = -\sum_i \Pr(V=i)\log\Pr(V=i)$ for Shannon entropy (in nats, with
+$0\log 0 = 0$).
+Index $P$ by its first coordinates, writing $P_x$ for the triple of $P$ at $x$, and set
+$b_0 = s^{-1}\sum_x \mathcal{H}(P_x)$.
+Assign the $s$ first coordinates independent uniform priorities in $[0,1]$, independently
+of $P$, and reveal the triples $P_x$ in increasing order of priority.
+By the chain rule, conditioning on the priority ordering and averaging,
+\[
+ \frac{\log\Phi(H_0)}{s}
+ = \int_0^1 \left(\frac{1}{s}\sum_x \mathbb{E}\bigl[\mathcal{H}(P_x \mid \text{past}(x))
+   \;\big|\; \mathrm{prio}(x) = 1 - t\bigr]\right) dt.
+\]
+For fixed $t \in (0, 1)$, the inner average is bounded above both by $b_0$ (since
+conditioning reduces entropy) and by
+$\frac{1}{s}\sum_x \mathbb{E}[\log(\mathrm{cand}(x)) \mid \mathrm{prio}(x) = 1 - t]$,
+where $\mathrm{cand}(x)$ is the number of triples at $x$ in $H_0$ whose second and third
+coordinates have not yet been covered by earlier revealed triples of $P$.
+
+Fix $P$ and $\mathrm{prio}(x) = 1 - t$.
+A triple $(x, y, w) \in H_0$ whose vertices belong to three distinct triples of $P$ remains
+a candidate with probability $t^2$.
+Every other triple of $H_0$ shares at least one pair with some triple of $P$ (this includes
+the $s$ triples of $P$ itself).
+Each of the $s$ triples of $P$ contains $3$ pairs, and each pair lies in at most $\kappa$
+triples of $H_0$, so at most $3s\kappa$ triples in all rows combined are exceptions.
+Averaging over $x$, $P$, and the remaining priorities yields
+$\frac{1}{s}\sum_x \mathbb{E}[\mathrm{cand}(x) \mid \mathrm{prio}(x) = 1 - t] \le \bar{d}t^2 + 3\kappa$.
+By Jensen's inequality for the logarithm,
+\[
+ \frac{\log\Phi(H_0)}{s}
+ \le \int_0^1 \min\bigl\{b_0,\ \log(\bar{d}t^2 + 3\kappa)\bigr\}\,dt.
+\]
+Since $\kappa/\bar{d} \to 0$, dominated convergence (comparing $\log(t^2 + 3\kappa/\bar{d})$
+with $2\log t$ below and $\log 2$ above) gives
+$\int_0^1 \log(\bar{d}t^2 + 3\kappa)\,dt = \log\bar{d} - 2 + o(1)$.
+If $b_0 \le \log\bar{d} - \eta$ along a subsequence for fixed $\eta > 0$, then on
+$[e^{-\eta/4}, 1]$ we have $\log(\bar{d}t^2 + 3\kappa) \ge \log\bar{d} - \eta/2$, so
+the minimum loses at least $\eta/2$ on an interval of positive length, contradicting the
+hypothesis. Thus $b_0 = \log\bar{d} - o(1)$.
+
+Consider the probability measure on $H_0$ assigning mass $p_e/s$ to each triple $e$.
+Its relative entropy with respect to the uniform measure $1/(s\bar{d})$ on $H_0$ is
+\[
+ \sum_{e \in H_0} \frac{p_e}{s}\log(\bar{d} p_e)
+ = \log\bar{d} - \frac{1}{s}\sum_x \mathcal{H}(P_x) = \log\bar{d} - b_0 = o(1).
+\]
+Partition $H_0$ into $E_+ = \{e \in H_0 : p_e \ge 1/\bar{d}\}$ and $H_0 \setminus E_+$, and set
+$u = \sum_{e \in E_+} p_e/s$ and $v = |E_+|/(s\bar{d})$.
+By convexity of $x\log x$ (data processing), the binary relative entropy of $(u, 1-u)$
+relative to $(v, 1-v)$ is at most $\log\bar{d} - b_0 = o(1)$.
+Since the second derivative of $u\log(u/v) + (1-u)\log((1-u)/(1-v))$ in $u$ is
+$1/u + 1/(1-u) \ge 4$, binary Pinsker's inequality gives $2(u-v)^2 = o(1)$, and hence
+$\frac{1}{s}\sum_{e\in H_0}|p_e - 1/\bar{d}| = 2|u-v| = o(1)$.
+Finally, $\mathbb{E}|P \cap P'| = \sum_{e\in H_0} p_e^2 \le \sum_{e\in H_0} (p_e/\bar{d} + |p_e - 1/\bar{d}|) = s/\bar{d} + o(s) = o(s)$ when $\bar{d} \to \infty$.
+\end{proof}
+
+\begin{lemma}[Reverse sampling with retained marks]\label{lem:reverse}
+Let $K = X \times Y \times W$ with $|X| = |Y| = |W| = n$.
+Let $B$ be a uniform $M$-subset of $K$ subject to integer degree bounds $d_B(v) \ge h_v$
+at every vertex, and let $H = H_m$ be a uniform $m$-triple superset of $B$, where
+$0.48n\log n \le M \le 1.05n\log n$, $M \le m \le n^3$, and $D = m/n$.
+Fix constants $0 < a < A$ and deterministic error sequences, and consider the event
+\begin{align*}
+ &|\{v : d_B(v) = h_v\}| \le n^{0.62},
+ \qquad aD \le d_H(v) \le AD \text{ for every } v, \\
+ &\max_{u \ne v} d_H(u, v) = o(D),
+ \qquad \log\Phi(H) \ge n(\log D - 2) - o(n).
+\end{align*}
+Let $G = H$, or let $G = H - Z$ for a legal triple $Z \in K$ (edge or nonedge) with
+$w_H(Z) \ge n^{-4}\Phi(H)$, and write $K_G$ for the product of the remaining parts of $G$.
+Except on an event of probability $n^{-\omega(1)}$, the displayed conditions imply,
+simultaneously for all such $m$ and $G$, that
+\[
+ w_G(U) = (1 \pm o(1))\,\Phi(G)/D
+ \qquad \text{for all but } o(n^3) \text{ triples } U \in K_G,
+\]
+with deterministic errors uniform in $m$ and $Z$.
+\end{lemma}
+
+\begin{proof}
+Fix $m$ and $Z$ (allowing $Z = \varnothing$ for $G = H$).
+We first note deterministic consequences of the displayed conditions (and
+$w_H(Z) \ge n^{-4}\Phi(H)$ when $Z \ne \varnothing$).
+Both $G$ and every $H_0 = G - U$ with $w_G(U) \ge n^{-4}\Phi(G)$ have part size
+$s = n - O(1)$, average degree $\bar{d} = D(1 + O(1/n))$ (since at most $6AD$ triples are
+removed), and maximum pair codegree $o(\bar{d})$.
+Their log matching counts lose at most $8\log n$ relative to $\log\Phi(H)$, and
+$\log D = O(\log n)$, so Lemma~\ref{lem:rowentropy} applies to $G$ and to every such $H_0$.
+Writing $L = \Phi(G)/D$, Lemma~\ref{lem:rowentropy} and Markov's inequality imply that
+$w_G(e) = (1 \pm o(1))L$ for all but $o(|G|)$ edges $e \in G$, and that in every such
+$H_0$, two independent uniform perfect matchings have expected intersection at most
+$\rho_n n$ for a deterministic sequence $\rho_n = o(1)$ uniform over all qualifying
+instances (by applying Lemma~\ref{lem:rowentropy} to a sequence of worst cases).
+
+\paragraph{Forward deletion.}
+Choose $\nu = \nu_n \to \infty$ slowly enough that $\nu = o(\log n)$ and
+$e^{4\nu}\rho_n = o(1)$.
+Set $r_{\mathrm{del}} = \lceil \nu\log n\rceil$ and $\zeta = \exp(-r_{\mathrm{del}}/D)$.
+Sample a uniform $r_{\mathrm{del}}$-subset $T \subseteq G$ and put $F = G \setminus T$.
+We claim that for every $U \in K_G$ with $w_G(U) \ge n^{-4}\Phi(G)$,
+\[
+ w_F(U) = (1 \pm o(1))\,\zeta\, w_G(U)
+\]
+holds w.p.\ $1 - o(1)$ if $U \notin G$, and with conditional probability $1 - o(1)$ given
+$U \in T$ if $U \in G$.
+
+Indeed, in the first case set $g = |G|$ and $r' = r_{\mathrm{del}}$; in the second case,
+since $U$ cannot appear in any matching of $H_0 = G - U$, deleting $U$ from the sampling
+pool leaves a uniform $(r_{\mathrm{del}}-1)$-subset of $G \setminus \{U\}$, so set
+$g = |G| - 1$ and $r' = r_{\mathrm{del}} - 1$.
+For any fixed set of $j \le 2n$ triples of $H_0$, the probability that $T$ avoids all $j$
+triples is
+\[
+ \prod_{i=0}^{r'-1}\left(1 - \frac{j}{g - i}\right)
+ = \exp\bigl(-r' j / g + o(1)\bigr),
+\]
+because $g = nD + O(D)$, $D \ge 0.48\log n$, and hence the log-approximation error is
+$O(r_{\mathrm{del}} n^2 / g^2 + r_{\mathrm{del}}^2 n / g^2) = O(\nu/\log n + \nu^2/n) = o(1)$.
+Applying this to a single matching ($j = s$) and to the union of two matchings
+($j = 2s - I$, where $I = |P \cap P'|$), the ratio $R = w_F(U)/w_G(U)$ satisfies
+\[
+ \mathbb{E}[R] = (1 + o(1))\zeta,
+ \qquad
+ \mathbb{E}[R^2] = (1 + o(1))\zeta^2\,\mathbb{E}\bigl[\exp(r' I / g)\bigr],
+\]
+using $r's/g = r_{\mathrm{del}}/D + o(1)$.
+Since $0 \le I \le n$ and $r' n / g \le (1+o(1))\nu/0.48 \le 3\nu$, convexity of
+$x \mapsto e^{(r'/g)x}$ on $[0, n]$ gives
+$\mathbb{E}[\exp(r'I/g)] \le 1 + (e^{3\nu} - 1)\mathbb{E}[I]/n \le 1 + (e^{3\nu} - 1)\rho_n = 1 + o(1)$.
+Chebyshev's inequality proves the claim.
+
+\paragraph{Detecting a discrepancy.}
+Fix $0 < \theta < 1/10$.
+Suppose that at least $2\theta |K_G|$ triples in $K_G$ have $w_G(U) \notin [(1-2\theta)L, (1+2\theta)L]$.
+Since all but $o(|G|)$ edges of $G$ have $w_G(e) = (1 \pm o(1))L$, at least $\theta |K_G|$
+of these discrepant triples are nonedges in $K_G \setminus G$.
+Conditionally on any such $(B, H)$, we claim that w.p.\ $1 - o(1)$ over $T$ the following
+three assertions hold simultaneously:
+\begin{enumerate}
+\item $B_0 = B \setminus T$ still satisfies $d_{B_0}(v) \ge h_v$ for every vertex $v$;
+\item fewer than $\theta r_{\mathrm{del}}/20$ triples of $T$ have
+      $w_F(U) \notin [(1-\theta)\zeta L, (1+\theta)\zeta L]$;
+\item at least $\theta |K_G|/2$ triples in $K_G \setminus G$ have
+      $w_F(U) \notin [(1-\theta)\zeta L, (1+\theta)\zeta L]$.
+\end{enumerate}
+For item~1, two draws from $G$ share a vertex with probability at most $3AD/(|G|-1) = O(1/n)$,
+so $T$ is a matching except with probability $O(r_{\mathrm{del}}^2/n) = o(1)$.
+Each of the at most $n^{0.62}$ tight vertices in $B$ has degree at most $AD$ in $G$, so
+$T$ avoids every tight vertex except with probability $O(r_{\mathrm{del}} n^{-0.38}) = o(1)$.
+When $T$ is a matching avoiding all tight vertices, every vertex loses at most one marked
+incidence and tight vertices lose none, so $B_0$ meets all floors.
+For item~2, a uniform member of $T$ is a uniform edge of $G$; all but an $o(1)$ fraction
+of edges of $G$ satisfy $w_G(e) = (1 \pm o(1))L \ge n^{-4}\Phi(G)$, so the conditional
+form of the forward claim and Markov's inequality yield item~2.
+For item~3, any nonedge with $w_G(U) < n^{-4}\Phi(G)$ satisfies
+$w_F(U) \le w_G(U) = o(\zeta L)$ (as $D \le n^2$ and $\zeta \ge e^{-3\nu} = n^{-o(1)}$),
+while the forward claim and Markov's inequality handle the remaining discrepant nonedges.
+
+\paragraph{Reverse sampling with retained marks.}
+Now restore the randomness of $(B, H, T)$ for fixed $m$ and $Z$, imposing \emph{neither}
+the regularity and weight hypotheses \emph{nor} any discrepancy event.
+If $|G| < r_{\mathrm{del}}$, abort the experiment (this cannot occur under the hypotheses).
+Expose the triple record $\mathcal{R} = (F,\ H \setminus G,\ B_0)$, where
+$H \setminus G$ is the set of edges of $H$ meeting $Z$ and $B_0 = B \setminus T$.
+Whenever $B_0$ meets every degree floor $d_{B_0}(v) \ge h_v$, we claim that conditionally
+on $\mathcal{R}$, the deleted set $T$ is \emph{exactly uniform} on the
+$r_{\mathrm{del}}$-subsets of $K_G \setminus F$.
+Indeed, since $B_0 \subseteq H \setminus T = F \cup (H \setminus G)$, every
+$r_{\mathrm{del}}$-subset $T' \subseteq K_G \setminus F$ is disjoint from $F$,
+$H \setminus G$, and $B_0$.
+Reconstructing $H' = F \cup (H \setminus G) \cup T'$ and $B' = B_0 \cup S'$ for any
+$(M - |B_0|)$-subset $S' \subseteq T'$ automatically satisfies $d_{B'}(v) \ge d_{B_0}(v) \ge h_v$
+for every $v$.
+Every admissible pair $(B', H')$ has the same prior probability, the forward selection
+probability of $T'$ from $G' = F \cup T'$ is $\binom{|F| + r_{\mathrm{del}}}{r_{\mathrm{del}}}^{-1}$
+(depending only on $|F|$), and each candidate $T'$ admits exactly
+$\binom{r_{\mathrm{del}}}{M - |B_0|}$ mark completions $S' \subseteq T'$.
+Hence the conditional mass of every $T' \subseteq K_G \setminus F$ of size
+$r_{\mathrm{del}}$ is proportional to
+$\binom{r_{\mathrm{del}}}{M - |B_0|} / \binom{|F| + r_{\mathrm{del}}}{r_{\mathrm{del}}}$,
+independent of $T'$.
+
+Given $\mathcal{R}$, sort $K_G \setminus F$ in nondecreasing order of $w_F$ with a fixed
+tie-breaking rule.
+If $|K_G \setminus F| < \theta |K_G|/2$, item~3 is impossible because
+$K_G \setminus G \subseteq K_G \setminus F$.
+Otherwise, for items~2 and~3 to hold simultaneously for \emph{some} (unexposed) value of
+$L$, at least $\theta |K_G|/2$ triples of $K_G \setminus F$ lie outside the interval
+$[(1-\theta)\zeta L, (1+\theta)\zeta L]$, so by pigeonhole either the first
+$\lfloor\theta |K_G|/4\rfloor$ triples or the last $\lfloor\theta |K_G|/4\rfloor$ triples
+in the sorted order lie entirely outside that interval.
+Consequently, at least one of those two fixed extreme blocks (determined solely by $F$)
+contains fewer than $\theta r_{\mathrm{del}}/20$ triples of $T$.
+Each extreme block has expected intersection at least
+$r_{\mathrm{del}}\lfloor\theta|K_G|/4\rfloor / |K_G| \ge \theta r_{\mathrm{del}}/5$ with
+the uniform sample $T$, so~\eqref{eq:chernoff} bounds the probability of this alternative
+by $2\exp(-c\theta r_{\mathrm{del}}) = n^{-\omega(1)}$ for an absolute constant $c > 0$.
+Therefore, the unconditional probability that items~1--3 hold is $n^{-\omega(1)}$.
+Dividing by the forward probability $1 - o(1)$ shows that the joint probability of the
+displayed hypotheses and a $2\theta$-discrepancy is $n^{-\omega(1)}$.
+
+A union bound over all $m \le n^3$ and $Z \in K \cup \{\varnothing\}$ multiplies by at
+most $n^6 + n^3$, leaving $n^{-\omega(1)}$ for each fixed $\theta > 0$.
+Applying this sequentially to $\theta = 1/j$ ($j = 11, 12, \ldots$) and choosing
+thresholds $n_j$ beyond which the failure probability is at most $n^{-j}$ produces
+deterministic vanishing errors uniform in $m$ and $Z$.
+\end{proof}
+
+\subsection{Changing one vertex of a triple}\label{sec:star}
+
+\begin{lemma}[Single-vertex replacement and maximum edge weight]\label{lem:star}
+In the conditional ordering of Lemma~\ref{lem:core}, for any deterministic sequence
+$\delta_n = o(1)$, with probability $1 - o(1)$ the following implication holds
+simultaneously for all $M \le m \le n^3$.
+Writing $H = H_m$ and $D = m/n$, if
+\begin{equation}\label{eq:many}
+ \log\Phi(H) \ge n(\log D - 2) - \delta_n n,
+\end{equation}
+then
+\begin{equation}\label{eq:max}
+ \max_{e \in H} w_H(e) \le C_{\mathrm{star}}\,\Phi(H)/D,
+\end{equation}
+where $C_{\mathrm{star}} = 2\beta^{-3}$ with $\beta = a/4 = \varepsilon/800$.
+\end{lemma}
+
+\begin{proof}
+Intersect the $1 - o(1)$ events of Lemmas~\ref{lem:core} and~\ref{lem:reverse} with
+$a = \varepsilon/200$, $A = 60$, and the deterministic error sequences from
+Lemma~\ref{lem:core}.
+Consider an index $m$ satisfying~\eqref{eq:many}, a legal triple $Z \in K$ with
+$w_H(Z) \ge n^{-4}\Phi(H)$, and a vertex $x \in Z$.
+Relabel the three parts so that $x \in X$, and write $Z = \{x, y_0, w_0\}$ and $G = H - Z$.
+By Lemma~\ref{lem:reverse} applied to $G$, all but $o(n^3)$ triples $U \in K_G$ satisfy
+$w_G(U) \ge \Phi(G)/(2D)$.
+By averaging over the first coordinate (taking the square root of the exceptional fraction
+as a threshold) and excluding the row $y = y_0$ and column $w = w_0$, there is a
+deterministic sequence $\xi_n = o(1)$ such that for all but $o(n)$ choices of
+$x' \in X \setminus \{x\}$, at most $\xi_n n^2$ pairs $(y, w) \in Y \times W$ fail to
+satisfy
+\begin{equation}\label{eq:goodpair}
+ y \ne y_0,\qquad w \ne w_0,\qquad w_G(\{x', y, w\}) \ge \Phi(G)/(2D).
+\end{equation}
+Call a pair $(y, w) \in Y \times W$ \emph{bad} (for $m, Z, x, x'$) if~\eqref{eq:goodpair}
+fails; crucially, the set of bad pairs depends only on $H - Z$, which is determined by
+$H - x$.
+
+We claim that except on an event of probability $n^{-\omega(1)}$ under the conditional
+law given $\mathcal{L}$, for every $(m, Z, x, x')$ with at most $\xi_n n^2$ bad pairs in
+$H - Z$, strictly fewer than $d_H(x)/2$ triples of $H$ incident to $x$ use a bad pair.
+To prove this, fix an arbitrary constant $A_0 > 0$; we show the exceptional probability is
+$o(n^{-A_0})$.
+First choose fixed constants $C_0 > 10$, $\ell_0 \in \mathbb{Z}$, and $s_0 \in \mathbb{Z}$
+such that $C_0(\log(C_0/1.05) - 1) > A_0 + 3$, $\ell_0 > A_0 + 4$, and
+$s_0 > 3(A_0 + 3)$.
+Repeating the with-replacement word estimates of Lemma~\ref{lem:core} with upper cutoff
+$C_0\log n$ and near-floor cutoff $h_v + \ell_0$:
+\begin{itemize}
+\item the FKG monotone-weighting bound gives
+      $\Pr(\max_v d_B(v) > C_0\log n \mid \mathcal{L}_{\mathrm{wr}}) \le 3n(1+o(1))(1.05e/C_0)^{C_0\log n} = o(n^{-A_0})$;
+\item since $\ell_0$ is fixed, $\Pr(\mathrm{Poi}(M/n) \le h_v + \ell_0) \le n^{-0.47}$
+      still holds for large $n$, so each class has at most $n^{0.60}$ vertices with count
+      at most $h_v + \ell_0$ outside probability
+      $O(\sqrt{M})\exp(-\Omega(n^{0.60}\log n) + 7n^{0.53}) = o(n^{-A_0})$;
+\item conditionally on fixed degree sequences satisfying these two bounds, cross-part
+      codegrees have mean $O(\log n / n)$ and thus stay strictly below $\ell_0$ across all
+      $3n^2$ pairs outside probability $O(n^2 (C'\log n / n)^{\ell_0}) = o(n^{-A_0})$, so
+      only vertices with $d_B(v) \le h_v + \ell_0$ can incur deficits when $x$ is deleted;
+\item for each $x$ and each of the other two classes, pairings of $x$ to vertices of count
+      at most $h_v + \ell_0$ have mean $O(n^{-0.40}\log n)$, so at most $s_0$ pairings
+      occur in each of the $6n$ tests outside probability
+      $O(n(C'' n^{-0.40}\log n)^{s_0}) = o(n^{-A_0})$.
+\end{itemize}
+Conditioning on distinct triples (which holds w.p.\ $1 - o(1)$ under
+$\mathcal{L}_{\mathrm{wr}}$) divides by $1 - o(1)$, so conditionally on $\mathcal{L}$,
+every vertex $x$ satisfies $\sum_{v \ne x} (h_v - d_{B-x}(v))_+ \le 2s_0$ outside an
+event of probability $o(n^{-A_0})$.
+
+Now fix $m, Z, x, x'$ in advance and expose \emph{only} $(H - x, B - x)$, imposing
+neither~\eqref{eq:many} nor any weight condition on $Z$.
+The exposure determines $d = d_H(x) = m - |H - x|$, $b = d_B(x) = M - |B - x|$, the
+deficits $\Delta_v = (h_v - d_{B-x}(v))_+$ for $v \ne x$, and the bad-pair set (since
+$H - Z$ is visible in $H - x$).
+Conditionally on $(H - x, B - x)$, the pairs incident to $x$ in $H$ and $B$ form a
+uniform $d$-subset $S_H \subseteq Y \times W$ together with a uniform $b$-subset
+$S_B \subseteq S_H$, conditioned solely on $S_B$ covering all deficits $\Delta_v$
+($v \ne x$), because every admissible nested pair $(B, H)$ is equally likely and the
+floor $b \ge h_x$ is already settled.
+Consider any exposure of positive probability with $\sum_{v\ne x}\Delta_v \le 2s_0$ and at
+most $\xi_n n^2$ bad pairs.
+Since the exposure has positive probability, we deterministically have
+$d \ge b \ge h_x \ge (\varepsilon/2)\log n$ for large $n$, and some feasible marked
+$b$-subset $S_0$ exists; selecting $\Delta_v$ pairs of $S_0$ incident to each deficient
+vertex $v \ne x$ yields a witness subset $W_0 \subseteq S_0$ of size $j \le 2s_0$ such
+that every $b$-subset containing $W_0$ covers all deficits.
+Before conditioning on the deficits, a uniform $b$-subset of $Y \times W$ contains $W_0$
+with probability
+\[
+ \prod_{i=0}^{j-1}\frac{b - i}{n^2 - i} \ge n^{-2j} \ge n^{-4s_0}
+\]
+for large $n$ (since $b \ge h_x \sim \varepsilon\log n \gg 2s_0$).
+Meanwhile, before conditioning on the deficits, the number of bad pairs in the uniform
+$d$-subset $S_H$ is hypergeometric with mean at most $\xi_n d$, so by~\eqref{eq:chernoff}
+the probability that at least $d/2$ pairs of $S_H$ are bad is at most $(2e\xi_n)^{d/2}$.
+Dividing by $n^{-4s_0}$ bounds the conditional failure probability by
+\[
+ n^{4s_0}(2e\xi_n)^{d/2} = n^{-\omega(1)},
+\]
+since $d \ge (\varepsilon/2)\log n$ and $\xi_n = o(1)$.
+Summing over at most $3n^7$ choices of $(m, Z, x, x')$ and adding the $o(n^{-A_0})$
+deficit-exceedance event yields total failure probability $o(n^{-A_0})$.
+Since $A_0 > 0$ was arbitrary, this proves the claimed $n^{-\omega(1)}$ bound.
+
+Now put $Z' = (Z \setminus \{x\}) \cup \{x'\}$.
+Expanding every perfect matching of $H - Z'$ according to the triple incident to $x$ gives
+the exact identity
+\[
+ w_H(Z') = \sum_{\substack{(x, y, w) \in H \\ y \ne y_0,\, w \ne w_0}} w_G(\{x', y, w\}).
+\]
+On the high-probability event above, for all but $o(n)$ replacements $x' \in X \setminus \{x\}$,
+strictly more than $d/2$ terms in this sum satisfy~\eqref{eq:goodpair}, so
+\[
+ w_H(Z') \ge \frac{d}{2} \cdot \frac{w_H(Z)}{2D} \ge \frac{a}{4}\,w_H(Z) = \beta\, w_H(Z).
+\]
+The same holds for replacements in $Y$ and $W$.
+Suppose for contradiction that some triple $e \in H$ satisfies
+$w_H(e) > 2\beta^{-3}\Phi(H)/D$.
+Replacing its three coordinates successively in a fixed order preserves the lower bound
+$n^{-4}\Phi(H)$ at each intermediate step (since $D \le n^2$), and yields $(1 - o(1))n^3$
+distinct legal triples $U \in K$ with $w_H(U) > 2\Phi(H)/D$, contradicting
+Lemma~\ref{lem:reverse} for $G = H$.
+This establishes~\eqref{eq:max} with $C_{\mathrm{star}} = 2\beta^{-3}$.
+\end{proof}
+
+\subsection{Following the count down to the prescribed size}\label{sec:floors-thm}
+
+\begin{theorem}[Perfect matching count under degree constraints]\label{thm:floors}
+In the setting and notation of Lemma~\ref{lem:core}, conditionally on $\mathcal{L}$,
+\[
+ \log\Phi(B) \ge n\bigl(\log(M/n) - 2\bigr) - o(n)
+\]
+holds with probability $1 - o(1)$, uniformly over $M \in [0.48n\log n, 1.05n\log n]$ and
+$(h_v)$ satisfying $h_v \sim \varepsilon\log n$ at a given uniform rate.
+\end{theorem}
+
+\begin{proof}
+We bound deviations of a stopped martingale under the \emph{unconditioned} uniform
+ordering of $K$; its failure probability will be small enough to divide by
+$\Pr(\mathcal{L}) \ge \exp(-n^{0.55})$.
+
+Set $\delta_n = (\log n)^{-1/4}$ and take $C_{\mathrm{star}}$ from Lemma~\ref{lem:star}.
+Starting from $H_{n^3} = K$, expose the uniform ordering backwards by removing one
+uniform triple $e_m$ from $H_m$ to obtain $H_{m-1}$, for $m = n^3, n^3 - 1, \ldots, M + 1$.
+Stop before removing $e_m$ if either~\eqref{eq:many} or~\eqref{eq:max} fails for $H_m$.
+At each active step $m$, define
+\[
+ r_m = \frac{w_{H_m}(e_m)}{\Phi(H_m)},
+ \qquad
+ U_m = r_m - \frac{n}{m},
+\]
+and set $U_m = 0$ at and after stopping.
+Let $\mathcal{F}_m = \sigma(e_{n^3}, \ldots, e_{m+1})$ be the history of triples removed
+before step $m$; both $H_m$ and the indicator that step $m$ is active are
+$\mathcal{F}_m$-measurable, and use no information about the unexposed marked set $B$.
+Under the unconditioned ordering, $e_m$ is uniform in $H_m$ conditionally on
+$\mathcal{F}_m$, and $\sum_{e \in H_m} w_{H_m}(e) = n\Phi(H_m)$, so
+$\mathbb{E}[U_m \mid \mathcal{F}_m] = 0$.
+Whenever step $m$ is active, $0 \le r_m \le C_{\mathrm{star}} n / m$ (and
+$C_{\mathrm{star}} \ge 1$), so $|U_m| \le b_m := C_{\mathrm{star}} n / m$, with
+\[
+ \sum_{m = M + 1}^{n^3} b_m^2 \le \frac{C_{\mathrm{star}}^2 n^2}{M} = O\left(\frac{n}{\log n}\right).
+\]
+For any conditionally centered variable $|U_m| \le b_m$ and any $u \in \mathbb{R}$,
+convexity of $x \mapsto e^{ux}$ on $[-b_m, b_m]$ yields
+$\mathbb{E}[e^{uU_m} \mid \mathcal{F}_m] \le \cosh(ub_m) \le \exp(u^2 b_m^2 / 2)$.
+Iterating with respect to the filtration $(\mathcal{F}_m)$, optimizing in $u$, and taking
+a union bound over all $j \in [M, n^3]$ shows that under the unconditioned law,
+\[
+ \Pr\left(\max_{M \le j \le n^3} \sum_{m = j + 1}^{n^3} U_m > \frac{\delta_n n}{3}\right)
+ \le n^3 \exp\bigl(-\Omega(n\sqrt{\log n})\bigr).
+\]
+Dividing by $\Pr(\mathcal{L}) \ge \exp(-n^{0.55})$ from Lemma~\ref{lem:core}, this
+exceptional event still has probability $o(1)$ conditionally on $\mathcal{L}$.
+
+Work now conditionally on $\mathcal{L}$, on the $1 - o(1)$ intersection of the bounded
+martingale sums and Lemma~\ref{lem:star}.
+For large $n$, every active step satisfies
+$r_m \le C_{\mathrm{star}} n / m \le C_{\mathrm{star}}/(0.48\log n) < 1/2$, so
+$\log(1 - r_m) \ge -r_m - 2r_m^2$.
+Since $\Phi(K) = (n!)^2 \ge \exp(2n\log n - 2n)$ and
+$\sum_{m=j+1}^{n^3} n/m \le n\log(n^3/j)$, every visited size $j \ge M$ (including any
+first putative stopping size) obeys
+\begin{align*}
+ \log\Phi(H_j)
+ &= \log\Phi(K) + \sum_{m = j + 1}^{n^3} \log(1 - r_m) \\
+ &\ge 2n\log n - 2n - \sum_{m = j + 1}^{n^3} \frac{n}{m}
+      - \frac{\delta_n n}{3} - 2\sum_{m = j + 1}^{n^3} b_m^2 \\
+ &\ge n\bigl(\log(j/n) - 2\bigr) - \delta_n n
+\end{align*}
+for large $n$.
+Thus~\eqref{eq:many} holds at every visited $j$, and Lemma~\ref{lem:star} then supplies
+\eqref{eq:max}, so the process never stops early.
+Evaluating at $j = M$ completes the proof.
+\end{proof}
+
+\section{Joining covers by a single random identification}\label{sec:joining}
+
+To assemble perfect matchings of a tripartite system on tails, heads, and colors into
+single directed cycles, we apply a single random head-to-tail bijection $Q$ simultaneously
+to all matchings.
+All bijections compose from right to left.
+
+\begin{lemma}[First-return integral~\cite{Boccara}]\label{lem:firstreturn}
+Let $P, P'$ be bijections from a set of $n$ tails to a set of $n$ heads, and let $Q$ be
+a uniformly random bijection from heads to tails.
+Suppose $P$ and $P'$ differ on $k > 0$ tails, and let $\ell_1, \ldots, \ell_s$ be the
+lengths of the nontrivial cycles of $P^{-1}P'$. Then
+\[
+ \Pr\bigl(QP,\ QP' \text{ are both single cycles}\bigr)
+ = \frac{1}{n} \int_0^1 \prod_{i=1}^s
+   \bigl((1 - x)^{\ell_i} - (-x)^{\ell_i}\bigr)\,dx.
+\]
+This probability is $0$ if $P$ and $P'$ have opposite signs, and is $(2 + O(1/k))/(nk)$
+uniformly over all pairs with equal signs. If $k = 0$, the probability is $1/n$.
+\end{lemma}
+
+\begin{proof}
+Since $QP$ is a uniform permutation of $n$ elements, it is a single cycle with probability
+$1/n$ (settling $k = 0$).
+Assume $k > 0$ and condition on $QP$ being a single cycle.
+Let $S$ be the set of $k$ tails where $P$ and $P'$ differ.
+Erasing the letters outside $S$ from the cyclic order of $QP$ yields a uniform $k$-cycle
+$C$ on $S$ by relabeling symmetry.
+Put $\sigma = (P^{-1}P')|_S$, a permutation of $S$ with cycle lengths $\ell_1, \ldots, \ell_s$.
+Starting from any $i \in S$, the permutation $QP'$ takes its first step to
+$QP'(i) = (QP)(\sigma(i))$ and thereafter follows $QP$ unchanged until its next visit to
+$S$, landing at $C(\sigma(i))$.
+Because $QP$ is a single cycle and $S \ne \varnothing$, $QP'$ has no cycle disjoint from
+$S$, so $QP'$ is a single cycle if and only if $C\sigma$ is a single $k$-cycle.
+
+Let $V = \{v \in \mathbb{R}^k : \sum_{i=1}^k v_i = 0\}$ be the orthogonal complement of
+the constant vector $\mathbf{1}$, and for any permutation $\rho \in S_k$ write
+$\chi_j(\rho)$ for the trace of the induced action of $\rho$ on $\bigwedge^j V$.
+Since $\det(I - z\rho) = \prod_{\text{cycles }\ell}(1 - z^\ell)$, dividing by $1 - z$
+for $\mathbf{1}$ and setting $z = 1$ yields
+\[
+ k\,\mathbf{1}_{\{\rho \text{ is a single cycle}\}}
+ = \det(I - \rho|_V)
+ = \sum_{j=0}^{k-1} (-1)^j \chi_j(\rho).
+\]
+Applying this to a $k$-cycle $C$ gives $\det(I - z C|_V) = 1 + z + \cdots + z^{k-1}$, so
+$\chi_j(C) = (-1)^j$.
+
+We verify directly that the average operator
+$A_j = \mathbb{E}_C[C|_{\bigwedge^j V}]$ is a scalar multiple of the identity on
+$\bigwedge^j V$ for every $0 \le j \le k - 1$.
+This is immediate for $j = 0$.
+For $1 \le j \le k - 1$, let $T$ be any linear operator on $\bigwedge^j \mathbb{R}^k$
+commuting with all permutations in $S_k$.
+In the standard ordered wedge basis $\{e_A : |A| = j\}$, if $|A \setminus B| \ge 2$ then
+the transposition $\tau$ swapping two elements of $A \setminus B$ satisfies
+$\tau(e_B) = e_B$ and $\tau(e_A) = -e_A$, whence
+$T_{A,B} = \langle e_A, T\tau e_B\rangle = \langle \tau e_A, T e_B\rangle = -T_{A,B} = 0$.
+On the remaining two cases $|A \setminus B| \in \{0, 1\}$, $S_k$ acts transitively on
+ordered pairs $(A, B)$ with signs fixed by the ordering, so the commuting algebra on
+$\bigwedge^j \mathbb{R}^k$ has dimension at most $2$.
+Since $\bigwedge^j \mathbb{R}^k = \bigwedge^j V \oplus (\mathbf{1} \wedge \bigwedge^{j-1} V)$
+has both summands nonzero for $1 \le j \le k - 1$, the identity $I$ and the orthogonal
+projection $\Pi$ onto $\bigwedge^j V$ are linearly independent commuting operators and
+therefore span this space.
+Extending $A_j$ by zero on $\mathbf{1} \wedge \bigwedge^{j-1} V$ produces a commuting
+operator on $\bigwedge^j \mathbb{R}^k$, so $A_j$ is scalar on $\bigwedge^j V$.
+
+Taking traces gives $A_j = \bigl((-1)^j/\binom{k-1}{j}\bigr) I_{\bigwedge^j V}$, and hence
+\[
+ \Pr(C\sigma \text{ is one cycle})
+ = \frac{1}{k}\sum_{j=0}^{k-1} (-1)^j \operatorname{tr}\bigl(A_j \sigma|_{\bigwedge^j V}\bigr)
+ = \frac{1}{k}\sum_{j=0}^{k-1} \frac{\chi_j(\sigma)}{\binom{k-1}{j}}
+ = \int_0^1 \det\bigl((1-x)I + x\sigma\bigr)\,dx,
+\]
+using $\int_0^1 x^j(1-x)^{k-1-j}\,dx = 1/\bigl(k\binom{k-1}{j}\bigr)$ and the fact that
+$\mathbf{1}$ contributes eigenvalue $1$ to $(1-x)I + x\sigma$.
+Factoring the determinant by cycles of $\sigma$ yields the stated integral, because an
+$\ell$-cycle contributes $(1-x)^\ell + (-1)^{\ell-1} x^\ell = (1-x)^\ell - (-x)^\ell$.
+
+Two $n$-cycles must have the same sign, giving $0$ when $\operatorname{sgn}(\sigma) = -1$.
+For even $\sigma$, an even number of the $\ell_i$ are even, so the integrand $F(x)$
+satisfies $F(1-x) = F(x)$.
+For $0 \le x \le 1/2$, factoring out $(1-x)^k$ (discarding positive increments from odd
+$\ell_i$ and using $\prod(1 - u_i) \ge 1 - \sum u_i$ with at most $k/2$ cycles and
+$\ell_i \ge 2$) gives the lower bound
+\[
+ F(x) \ge (1-x)^k - \frac{k}{2} x^2 (1-x)^{k-2},
+\]
+whose integral on $[0, 1/2]$ is $1/k + O(k^{-2})$.
+For the upper bound on $[0, 1/2]$, since $a^\ell + b^\ell \le (a^2 + b^2)^{\ell/2}$ for
+$a, b \ge 0$ and $\ell \ge 2$,
+\[
+ F(x) \le \bigl((1-x)^2 + x^2\bigr)^{k/2} = (1 - 2x + 2x^2)^{k/2} \le e^{-kx + kx^2}.
+\]
+On $[0, 1/2]$ we have $kx^2 \le kx/2$, so
+$e^{-kx + kx^2} - e^{-kx} \le kx^2 e^{-kx/2}$, whose integral on $[0, 1/2]$ is $O(k^{-2})$.
+Integrating $e^{-kx}$ on $[0, 1/2]$ gives $1/k + O(k^{-2})$.
+Doubling for $[0, 1]$ and multiplying by $1/n$ completes the proof.
+\end{proof}
+
+\begin{lemma}[Joining criterion]\label{lem:join}
+Let $H$ be any three-partite triple system on $n$ tails, $n$ heads, and $n$ colors,
+allowing parallel triples counted with multiplicity, and let $\Phi = \Phi(H)$ count its
+perfect matchings.
+For tail $i$ and head $j$, let $m_{ij}$ be the number of triples containing both, and set
+\[
+ d_i = \sum_j m_{ij}, \qquad \bar{D} = \frac{1}{n}\sum_i d_i, \qquad
+ \gamma_i = \max_j m_{ij}, \qquad \Gamma = \Bigl(\prod_{i=1}^n \gamma_i\Bigr)^{1/n}.
+\]
+Assume that as $n \to \infty$,
+\[
+ \bar{D} \to \infty, \qquad \log\Gamma = o(\log\bar{D}), \qquad
+ \log\Phi \ge (1 - o(1))n\log\bar{D}.
+\]
+Independently of $H$, choose a single uniform bijection $Q$ from heads to tails.
+For each matching $A$, let $P_A$ send each tail to its matched head, and let $Y_{\mathrm{cyc}}$
+count the matchings $A$ for which $QP_A$ is a single cycle. Then
+\[
+ \mathbb{E}_Q[Y_{\mathrm{cyc}}] = \frac{\Phi}{n},
+ \qquad
+ \mathbb{E}_Q\Bigl[\Bigl(\frac{n Y_{\mathrm{cyc}}}{\Phi} - 1\Bigr)^2\Bigr]
+ = O\!\left(\frac{\log(4\Gamma) + n^{-1}\log(\bar{D}^n/\Phi)}{\log\bar{D}} + \frac{1}{n}\right)
+ = o(1).
+\]
+In particular, $Y_{\mathrm{cyc}} = (1 + o(1))\Phi/n$ w.h.p.
+\end{lemma}
+
+\begin{proof}
+The mean $\Phi/n$ follows by uniformity of $Q$.
+Since $\Phi > 0$ for large $n$, every row $i$ contains at least one triple, so
+$\gamma_i \ge 1$ for all $i$ and $\Gamma \ge 1$.
+Fix orderings of the three parts and set $\Sigma_{\mathrm{sgn}} = \sum_A \operatorname{sgn}(P_A)$.
+Let $W(z)$ be the $n \times n$ matrix with entry
+$W_{ij}(z) = \sum_{c} z_c$, summed over the $m_{ij}$ triples at $(i, j)$ with
+multiplicities.
+Evaluating $\det W(z) \cdot \prod_{c=1}^n z_c$ at independent uniform signs
+$z_c \in \{\pm 1\}$ and taking expectation extracts the coefficient of $\prod_c z_c$ in
+$\det W(z)$, which equals $\Sigma_{\mathrm{sgn}}$ (any surviving monomial of degree $n$
+must have every exponent odd and hence equal to $1$).
+For every sign vector $z \in \{\pm 1\}^n$, the $i$-th row of $W(z)$ has squared Euclidean
+norm at most $\sum_j m_{ij}^2 \le \gamma_i d_i$, so Hadamard's inequality and AM--GM yield
+\[
+ |\Sigma_{\mathrm{sgn}}|
+ \le \prod_{i=1}^n (d_i \gamma_i)^{1/2}
+ \le (\bar{D}\Gamma)^{n/2}.
+\]
+Thus $|\Sigma_{\mathrm{sgn}}|/\Phi \le \bar{D}^{-(1/2 - o(1))n}$, and the fraction of
+ordered matching pairs $(A, A')$ with equal signs is
+$\frac{1}{2}(1 + (\Sigma_{\mathrm{sgn}}/\Phi)^2) = \frac{1}{2} + o(1)$.
+
+Next put $\alpha_0 = n^{-1}\log(\bar{D}^n/\Phi) \ge 0$ (since $\Phi \le \prod_i d_i \le \bar{D}^n$)
+and $\eta = 2(\alpha_0 + \log(4\Gamma))/\log\bar{D} = o(1)$.
+For a fixed matching $A$ and a prescribed set $I_0 \subseteq [n]$ of $t$ rows where $A'$
+agrees with $P_A$, there are at most $\gamma_i$ choices of triple in each row $i \in I_0$
+and at most $d_i$ in each row $i \notin I_0$.
+Since $\gamma_i \ge 1$ for all $i$ and $(n/(n-t))^{n-t} \le e^{n/e}$ for $t < n$ (as
+$-u\log u \le 1/e$ on $(0, 1]$), the number of such matchings $A'$ is at most
+\[
+ \Bigl(\prod_{i \in I_0} \gamma_i\Bigr) \Bigl(\frac{n\bar{D}}{n - t}\Bigr)^{n - t}
+ \le \Gamma^n e^{n/e} \bar{D}^{n - t}
+\]
+when $t < n$, while for $t = n$ the empty product over $i \notin I_0$ directly yields
+$\prod_{i=1}^n \gamma_i = \Gamma^n \le \Gamma^n e^{n/e}$.
+Since $2e^{1/e} < 4$, summing over all at most $2^n$ subsets $I_0$ of size $t \ge \eta n$
+bounds the fraction of ordered pairs $(A, A')$ agreeing on at least $\eta n$ tails by
+\[
+ \frac{(4\Gamma)^n \bar{D}^{n - \eta n}}{\Phi}
+ = \exp\bigl(n(\log(4\Gamma) + \alpha_0 - \eta\log\bar{D})\bigr)
+ \le 4^{-n}.
+\]
+
+In $\mathbb{E}_Q[Y_{\mathrm{cyc}}^2]/(\Phi/n)^2$, these exceptional pairs contribute at
+most $n 4^{-n}$ (bounding each joint probability by the single-trial probability $1/n$).
+Every remaining pair differs on at least $(1 - \eta)n$ rows; by
+Lemma~\ref{lem:firstreturn} and the sign-agreement fraction, their contribution is at most
+\[
+ \frac{1 + O(1/n)}{1 - \eta}\bigl(1 + (\Sigma_{\mathrm{sgn}}/\Phi)^2\bigr).
+\]
+Subtracting $1$ yields the stated variance bound, and Chebyshev's inequality completes the
+proof.
+\end{proof}
+
+\subsection{When some identifications are already fixed}\label{sec:partial}
+
+The forced paths constructed in Section~\ref{sec:local} alter the residual degree floors
+at a small set of heads and fix the bijection $J$ closing the paths.
+The following lemma isolates the exact free-head symmetry that remains and establishes
+uniformity over all qualifying parameter tuples.
+
+\begin{lemma}[Partial identification]\label{lem:partial}
+Let $K = X \times Y \times W$ with $|X| = |Y| = |W| = n$, and let $H$ be a uniform
+$M$-subset of $K$ conditioned on integer degree lower bounds $d_H(v) \ge h_v$, where
+$0.48n\log n \le M \le 1.05n\log n$ and
+$|h_v - \lceil 10^{-4}\log n\rceil| \le 3$ for every $v \in X \cup Y \cup W$.
+Let $J \colon Y \to X$ be a fixed bijection, and let $U_1 \subseteq Y$ be a subset with
+$u = |U_1| \le n^{0.7}$ such that all heads $y \in Y \setminus U_1$ share a common lower
+bound $h_y = h^*$.
+Then, uniformly over all such choices of $(M, (h_v), U_1, J)$, with probability $1 - o(1)$
+at least $\Phi(H)/(2n)$ perfect matchings $A$ of $H$ satisfy that $JP_A$ is a single
+cycle.
+In particular, with probability $1 - o(1)$ uniformly in $(M, (h_v), U_1, J)$, the number
+of such matchings is at least
+\[
+ \exp\bigl(n(\log(M/n) - 2) - o(n)\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+For each integer $n$, there are only finitely many valid tuples $(M, (h_v), U_1, J)$
+meeting the hypotheses, so the maximum failure probability over all valid tuples is
+attained by a deterministic sequence of worst-case tuples $(M^{(n)}, (h_v^{(n)}), U_1^{(n)}, J^{(n)})$.
+It therefore suffices to prove the $1 - o(1)$ bound for an arbitrary fixed deterministic
+sequence of valid tuples (which automatically satisfies $h_v \sim 10^{-4}\log n$
+uniformly in $v$).
+
+Use $J$ to identify $Y$ with $X$, and set $U_2 = J(U_1) \subseteq X$ ($|U_2| = u$) and
+$R = X \setminus U_2$ ($|R| = r = n - u$).
+We first prove that w.h.p.\ \emph{no} perfect matching $A$ of $H$ produces a permutation
+$P = JP_A$ having a cycle contained entirely in $U_2$.
+Work in the with-replacement coordinate-word model from the proof of Lemma~\ref{lem:core},
+conditioned on fixed degree sequences satisfying $\max_v d_H(v) \le 10\log n$ (which holds
+w.p.\ $1 - o(1)$ under $\mathcal{L}_{\mathrm{wr}}$).
+Expose the tail word.
+For any ordered sequence $(x_1, \ldots, x_j)$ of $j$ distinct vertices of $U_2$
+($1 \le j \le u$) forming a putative directed cycle $x_1 \to x_2 \to \cdots \to x_j \to x_1$,
+there are at most $(10\log n)^j$ choices of distinct positions $(p_1, \ldots, p_j)$ in the
+tail word hosting $x_1, \ldots, x_j$.
+Conditionally on the tail word, the head word is a uniform permutation of its multiset;
+the probability that position $p_i$ carries $x_{i+1}$ (indices modulo $j$) for all
+$1 \le i \le j$ is at most $(10\log n)^j / (M)_j$, where $(M)_j = M(M-1)\cdots(M-j+1)$.
+Since $j \le u \le n^{0.7} = o(M)$ and $M \ge 0.48n\log n$, we have
+$M - j + 1 \ge 0.47n\log n$ for all $j \le u$ and large $n$.
+Summing over all $1 \le j \le u$ and at most $u^j$ sequences gives expected cycle count
+at most
+\[
+ \sum_{j=1}^u \frac{u^j (10\log n)^{2j}}{(M)_j}
+ \le \sum_{j=1}^u \left(\frac{C_1 u \log n}{n}\right)^j
+ \le \sum_{j=1}^u \bigl(C_1 n^{-0.3}\log n\bigr)^j = o(1)
+\]
+for an absolute constant $C_1$.
+Conditioning on distinct triples (which holds w.p.\ $1 - o(1)$ under
+$\mathcal{L}_{\mathrm{wr}}$) transfers this bound to $H$.
+
+Now fix a realization of $H$ on the $1 - o(1)$ event where: (i)~no matching has a cycle
+confined to $U_2$, (ii)~$\Phi_* = \Phi(H) \ge \exp(n(\log(M/n) - 2) - \delta_n n) \ge (\log n)^{(1-o(1))n}$
+(by Theorem~\ref{thm:floors}), and (iii)~$\max_v d_H(v) \le 10\log n$ and
+$\max_{u'\ne v'} d_H(u', v') \le 3$ (from the proof of Lemma~\ref{lem:core}).
+For any permutation $P = JP_A$ with no cycle confined to $U_2$, define its projection
+$\bar{P}$ on $R$ by erasing the letters of $U_2$ from each cycle of $P$ (equivalently,
+$\bar{P}(x)$ is the first return to $R$ along the iterates $P(x), P^2(x), \ldots$).
+Because every cycle of $P$ meets $R$, $\bar{P}$ is a bijection on $R$ with the exact same
+number of cycles as $P$, and hence $\operatorname{sgn}(\bar{P}) = (-1)^u \operatorname{sgn}(P)$.
+Let $Q$ be a uniformly random permutation of $X$ that fixes $U_2$ pointwise and permutes
+$R$ uniformly.
+Since $Q$ acts as the identity on $U_2$ and maps $R$ to $R$, a cycle of $QP$ confined to
+$U_2$ would already be a cycle of $P$ confined to $U_2$, which is impossible; moreover,
+along any first-return path $x \to u_1 \to \cdots \to u_t \to y$ ($u_i \in U_2, y \in R$),
+$QP$ leaves the intermediate steps in $U_2$ untouched and alters only the final landing
+from $y$ to $Q(y)$.
+Hence $\overline{QP} = Q\bar{P}$, and $QP$ is a single cycle on $X$ if and only if
+$Q\bar{P}$ is a single cycle on $R$.
+
+Since $\max_v d_H(v) \le 10\log n$, $\max_{u'\ne v'} d_H(u',v') \le 3$, and
+$\Phi_* \ge (\log n)^{(1-o(1))n}$, the determinant and agreement bounds in the proof of
+Lemma~\ref{lem:join} apply to the full maps $\{P_A\}$ with $\Gamma \le 3$ and
+$\bar{D} \le 10\log n$: the equal-sign fraction is $\frac{1}{2} + o(1)$, and outside a
+fraction at most $4^{-n}$ of ordered pairs $(A, A')$, the full maps $P_A, P_{A'}$ agree on
+at most $\eta n = o(n)$ tails.
+Projection preserves sign agreement (using the head ordering transported from $X$ via $J$,
+so $\operatorname{sgn}(\bar{P}_A) = (-1)^u \operatorname{sgn}(JP_A) = (-1)^u \operatorname{sgn}(P_A)$;
+any fixed change of head ordering contributes a common sign factor that cancels across pairs).
+For any two maps $P, P'$, a new agreement $\bar{P}(x) = \bar{P}'(x)$ at $x \in R$ with
+$P(x) \ne P'(x)$ can arise only if $P(x) \in U_2$ or $P'(x) \in U_2$; since $P$ and $P'$
+are bijections, at most $2u$ elements of $R$ can satisfy this.
+Hence every nonexceptional projected pair $(\bar{P}_A, \bar{P}_{A'})$ differs on at least
+$r - \eta n - 2u = r - o(r)$ elements of $R$.
+
+Let $Y$ count matchings $A$ for which $QJP_A$ is a single cycle (equivalently,
+$Q\bar{P}_A$ is a single cycle on $R$).
+Then $\mathbb{E}_Q[Y] = \Phi_*/r$.
+By Lemma~\ref{lem:firstreturn} on $R$ (note that any pair with $\bar{P}_A = \bar{P}_{A'}$
+agrees on all $r - 2u > \eta n$ unshifted rows and is already in the $4^{-n}$ exceptional
+fraction),
+\[
+ \frac{\mathbb{E}_Q[Y^2]}{(\Phi_*/r)^2}
+ \le r 4^{-n} + \left(\frac{1}{2} + o(1)\right)\frac{(2 + o(1))r}{r - \eta n - 2u}
+ = 1 + o(1).
+\]
+By Chebyshev's inequality, $Y \ge \Phi_*/(2r) \ge \Phi_*/(2n)$ holds with probability
+$1 - o(1)$ over $Q$, and therefore jointly over $(H, Q)$.
+
+Finally, let $\mathcal{E}(H, J)$ denote the event that $H$ has at least $\Phi(H)/(2n)$
+perfect matchings $A$ with $JP_A$ a single cycle.
+For every fixed permutation $Q$ of $X$ fixing $U_2$, let $\pi_Q = J^{-1}QJ$ be the
+corresponding permutation of $Y$ fixing $U_1$, and let $\pi_Q(H)$ be the triple system
+obtained by relabeling each head $y$ as $\pi_Q(y)$.
+Because all heads in $Y \setminus U_1$ share the common lower bound $h^*$, the law of $H$
+is invariant under $\pi_Q$: $\pi_Q(H) \stackrel{d}{=} H$.
+Moreover, $A \mapsto \pi_Q(A)$ is a bijection of matchings with
+$JP_{\pi_Q(A)} = J\pi_Q P_A = QJP_A$, so $\mathcal{E}(\pi_Q(H), J) = \mathcal{E}(H, QJ)$.
+Taking expectations and averaging over $Q$ yields
+\[
+ \Pr_H\bigl(\mathcal{E}(H, J)\bigr)
+ = \mathbb{E}_Q\bigl[\Pr_H\bigl(\mathcal{E}(H, QJ)\bigr)\bigr]
+ = \Pr_{H, Q}\bigl(\mathcal{E}(H, QJ)\bigr)
+ = 1 - o(1).
+\]
+The factor $1/(2n) = \exp(-O(\log n))$ is absorbed into $\exp(-o(n))$.
+\end{proof}
+
+\section{Comparing processes at the stopping time and across palettes}\label{sec:transfer}
+
+Couple the discrete simple process with continuous time by giving each unordered pair
+$e \in \binom{[n]}{2}$ an independent uniform arrival time in $[0, 1]$ and an independent
+uniform color in $[q]$; sorting pairs by arrival time produces the exact discrete process
+$G_0, \ldots, G_N$ almost surely.
+We compare this \emph{simple process} with the \emph{Poisson process}, in which each
+unordered pair $e \in \binom{[n]}{2}$ has an independent rate-$1$ Poisson stream of
+arrivals, each arrival receiving an independent uniform color in $[q]$.
+Parallel copies in the Poisson process count separately toward vertex degrees and toward
+rainbow Hamilton cycle counts. Neither process contains loops.
+
+Write $\sigma_2$ and $\sigma_c$ for the continuous arrival times at which minimum degree
+reaches two and the number of distinct colors reaches $n$, respectively (using $\infty$
+if unmet).
+Set
+\[
+ q_0 = n + \lfloor\sqrt{n}\rfloor, \qquad
+ p_0 = \frac{0.98\log n}{n}, \qquad
+ T = \frac{4\log n}{n}, \qquad
+ S = \min\bigl\{T,\, \max\{\sigma_2, \sigma_c\}\bigr\}.
+\]
+The graph at time $t$ includes arrivals at time $t$.
+Let $X$ count the undirected rainbow Hamilton cycles present at the capped time $S$.
+Comparing at $S$ confines the hybrid swap to arrivals in $[0, T]$.
+Crucially, adding a copy of an edge can advance the stopping time $S$ and thereby remove
+later edges that formed a cycle; the next lemma bounds this stopping-time movement
+explicitly.
+
+\begin{lemma}[Comparison at the capped stopping time]\label{lem:cap}
+Uniformly over all integers $n \le q \le q_0$, in both the simple and Poisson processes,
+\[
+ \Pr\bigl(p_0 < \max\{\sigma_2, \sigma_c\} \le T\bigr) = 1 - o(1).
+\]
+Moreover, for $F_L(x) = \min\{1, x/L\}$ with any deterministic $L > 0$,
+\[
+ \mathbb{E}_{\mathrm{simple}}\bigl[F_L(X)\bigr]
+ \ge \mathbb{E}_{\mathrm{Poisson}}\bigl[F_L(X)\bigr] - o(1),
+\]
+uniformly in $L > 0$ and $n \le q \le q_0$.
+\end{lemma}
+
+\begin{proof}
+Consider any hybrid process in which each unordered pair independently follows either its
+simple law or its Poisson law, allowing one designated pair to be omitted entirely.
+At any time $p \in \{p_0, T\}$, the probability that a specified color has not appeared is
+at most $\exp(-(N - 1)p/q)$ (multiplying $1 - p/q \le e^{-p/q}$ or $e^{-p/q}$ over all
+at least $N - 1$ active pairs).
+The degree of any vertex dominates $\mathrm{Bin}(n - 2, 1 - e^{-p})$ (counting only
+distinct neighbors), so the probability of degree below $2$ is at most
+$(1 + O(np))e^{-(n - 3)p}$.
+At $p = T = 4\log n / n$, $(N - 1)T/q = (2 - o(1))\log n$ and $(n - 3)T = (4 - o(1))\log n$,
+so a union bound over all $q \le q_0$ colors and $n$ vertices gives
+$\Pr(\max\{\sigma_2, \sigma_c\} > T) = o(1)$.
+
+At $p = p_0 = 0.98\log n / n$, let $I$ count isolated vertices.
+Each active pair is absent up to $p_0$ with probability $1 - p_0$ or $e^{-p_0}$, so
+$\mathbb{E}[I] = (1 + o(1))n^{0.02}$ (as $np_0^2 = o(1)$).
+Two distinct vertices share at most one pair, so their joint isolation probability is at
+most the product of their marginals divided by $1 - p_0$.
+Chebyshev's inequality gives
+\[
+ \Pr(I = 0) \le \frac{\operatorname{Var}(I)}{(\mathbb{E}[I])^2}
+ \le \frac{1}{\mathbb{E}[I]} + \frac{p_0}{1 - p_0} = O(n^{-0.02}),
+\]
+which implies $\Pr(\sigma_2 \le p_0) = O(n^{-0.02})$.
+All bounds above are uniform over the hybrid law, the omitted pair, and $n \le q \le q_0$.
+
+Now replace the pair streams one pair $e \in \binom{[n]}{2}$ at a time from Poisson to
+simple, holding all other pairs fixed.
+A \emph{mark} $a = (t_a, c_a)$ on $e$ consists of a uniform time $t_a \in [0, T]$ and an
+independent uniform color $c_a \in [q]$.
+Up to time $T$, the simple law on $e$ places one mark with probability $T$ and none with
+probability $1 - T$, while the Poisson law places a $\mathrm{Poi}(T)$ number of i.i.d.\
+marks.
+For any finite list $V$ of marks on $e$, write $S(V)$ for the resulting capped stopping
+time, $f(V) = F_L(X(V))$, and $s_- = S(\varnothing)$.
+Call a mark $a$ \emph{exceptional} if $S(\{a\}) < s_-$, and let $\alpha$ be the
+conditional probability (given the other streams) that a fresh mark $a$ is exceptional.
+
+Adding marks can only increase degrees and colors, so $S(V) \le s_-$.
+Hence $X(V)$ is bounded above by the cycle count $X_{s_-}(V)$ at the \emph{fixed} time
+$s_-$.
+Because a Hamilton cycle uses at most one copy of $e$, we have
+$X_{s_-}(V) = x_0 + \sum_{a \in V} w(a)$ with $x_0 = X(\varnothing)$ and $w(a) \ge 0$.
+Since $F_L$ is nondecreasing and concave on $[0, \infty)$,
+\[
+ f(V) \le F_L\Bigl(x_0 + \sum_{a \in V} w(a)\Bigr)
+ \le f(\varnothing) + \sum_{a \in V} \bigl(F_L(x_0 + w(a)) - f(\varnothing)\bigr).
+\]
+If $a$ is nonexceptional then $S(\{a\}) = s_-$, so $F_L(x_0 + w(a)) = f(\{a\})$ exactly;
+if $a$ is exceptional then $F_L(x_0 + w(a)) - f(\{a\}) \le 1$ since $0 \le F_L \le 1$.
+For $|V| \in \{0, 1\}$, $f(V) = f(\varnothing) + \sum_{a \in V}(f(\{a\}) - f(\varnothing))$
+holds with equality.
+Therefore, for every finite list $V$,
+\[
+ f(V) \le f(\varnothing) + \sum_{a \in V}\bigl(f(\{a\}) - f(\varnothing)\bigr)
+ + \mathbf{1}_{\{|V| \ge 2\}}\sum_{a \in V}\mathbf{1}_{\{a \text{ exceptional}\}}.
+\]
+Taking expectations over $V$ under the Poisson law, the first two terms give
+$f(\varnothing) + T(\mathbb{E}_a[f(\{a\})] - f(\varnothing)) = \mathbb{E}_{\mathrm{simple}}[f(V)]$,
+while the last term has expectation
+$\sum_{r \ge 2} e^{-T}\frac{T^r}{r!}\, r\alpha = T(1 - e^{-T})\alpha \le T^2\alpha$.
+
+To bound $\mathbb{E}[\alpha]$, observe that if (i)~$s_- > p_0$, (ii)~both endpoints of $e$
+already have degree at least $2$ at time $p_0$ without $e$, and (iii)~the color $c_a$ has
+already appeared by time $p_0$ without $e$, then adding $a$ does not alter either
+stopping test at any time $t \ge p_0$; since at least one test still fails at $p_0$
+without $e$ (hence also with $a$ for every $t \le p_0$), we have $S(\{a\}) = s_-$, so $a$
+is not exceptional.
+By the hybrid window bounds at $p_0$ with $e$ omitted,
+\begin{align*}
+ \mathbb{E}[\alpha]
+ &\le O(n^{-0.02}) + 2\cdot O(\log n)e^{-(n-3)p_0} + e^{-(N-1)p_0/q} \\
+ &= O(n^{-0.02}) + n^{-0.98 + o(1)} + n^{-0.49 + o(1)}
+ = O(n^{-0.02}).
+\end{align*}
+Summing $T^2\mathbb{E}[\alpha]$ over all $N = \binom{n}{2}$ pair swaps incurs a total
+error of at most $N T^2 \mathbb{E}[\alpha] = O((\log n)^2 n^{-0.02}) = o(1)$, independent
+of $L$ and uniform for $n \le q \le q_0$.
+\end{proof}
+
+\begin{lemma}[Reduction to $n \le q \le q_0$]\label{lem:large}
+In the simple undirected process, uniformly over all integers $q \ge q_0 = n + \lfloor\sqrt{n}\rfloor$,
+we have $\sigma_c < \sigma_2$ w.h.p.
+Moreover, if $\Pr_{q_0}(\text{rainbow Hamilton cycle at }\sigma_2) = 1 - o(1)$, then the
+same holds uniformly for all integers $q \ge q_0$.
+\end{lemma}
+
+\begin{proof}
+First take $q = q_0$ and set $p^\dagger = (\log n + \frac{1}{2}\log\log n)/n$.
+At time $p^\dagger$, the expected number of missing colors is
+\[
+ q_0\bigl(1 - p^\dagger/q_0\bigr)^N
+ = (1 + o(1))\sqrt{n}\,(\log n)^{-1/4},
+\]
+because $N p^\dagger / q_0 = \frac{1}{2}\log n + \frac{1}{4}\log\log n + O(n^{-1/2}\log n)$.
+By Markov's inequality, w.h.p.\ at most $\lfloor\sqrt{n}\rfloor = q_0 - n$ colors are
+missing at $p^\dagger$, so at least $n$ colors have appeared and $\sigma_c \le p^\dagger$.
+
+Let $Z_1$ count vertices of degree $1$ at time $p = p^\dagger$.
+Then $\mathbb{E}[Z_1] = n(n-1)p(1-p)^{n-2} \sim \sqrt{\log n}$.
+For two distinct vertices, let $b_i = \Pr(\mathrm{Bin}(n-2, p) = i)$ for $i \in \{0, 1\}$.
+Conditionally on their shared pair, the remaining incident edge sets are independent, so
+the covariance of their degree-$1$ indicators equals
+\[
+ (1 - p)b_1^2 + p b_0^2 - \bigl((1 - p)b_1 + p b_0\bigr)^2 = p(1 - p)(b_1 - b_0)^2.
+\]
+Since $b_0/b_1 = (1-p)/((n-2)p) = o(1)$ and the marginal probability is at least $(1-p)b_1$,
+summing over pairs gives $\operatorname{Var}(Z_1) \le \mathbb{E}[Z_1] + O(p)(\mathbb{E}[Z_1])^2$.
+Chebyshev's inequality yields $\Pr(Z_1 = 0) = o(1)$, so w.h.p.\ $\sigma_c \le p^\dagger < \sigma_2$
+at $q = q_0$.
+
+Now fix any uncolored graph $G$ and color its edges independently according to an
+arbitrary probability vector $\mathbf{p} = (p_1, \ldots, p_q)$.
+We claim that both $\Pr(\ge n \text{ distinct colors})$ and
+$\Pr(G \text{ has a rainbow Hamilton cycle})$ increase weakly when any two entries
+$p_1, p_2$ are replaced by their average $(s/2, s/2)$, where $s = p_1 + p_2$.
+The case $s = 0$ is trivial, so assume $s > 0$.
+Expose the set $U$ of edges assigned to $\{1, 2\}$ and the exact color in $\{3, \ldots, q\}$
+of every edge outside $U$.
+Conditionally on this exposure, the edges in $U$ receive independent colors in $\{1, 2\}$
+with probabilities $x = p_1/s$ and $1 - x = p_2/s$.
+For color coverage, the only nonconstant case occurs when exactly $n - 2$ colors appear
+outside $U$ and $r = |U| \ge 2$, in which case coverage requires both colors $1$ and $2$
+to appear on $U$; its probability $1 - x^r - (1-x)^r$ is maximized at $x = 1/2$.
+For rainbow Hamiltonicity, discard every Hamilton cycle of $G$ that has a repeated
+resolved color outside $U$ or uses at least $3$ edges of $U$ (which can never be rainbow).
+If any surviving cycle uses at most $1$ edge of $U$, it is automatically rainbow
+(probability $1$).
+Otherwise, every surviving cycle uses exactly $2$ edges of $U$.
+Form the auxiliary graph $H_U$ on vertex set $U$ joining two edges whenever some surviving
+cycle uses both.
+No surviving cycle is rainbow precisely when every connected component $C$ of $H_U$ is
+monochromatic, an event of probability
+\[
+ \prod_{C}\bigl(x^{|C|} + (1 - x)^{|C|}\bigr).
+\]
+Each factor $x^{|C|} + (1 - x)^{|C|}$ is positive, symmetric about $1/2$, and convex on
+$[0, 1]$, so every factor (and hence the product) is minimized at $x = 1/2$.
+
+For any $q \ge q_0$, pad the uniform vector on $[q_0]$ with $q - q_0$ zeros.
+Repeatedly averaging a largest and smallest entry lowers the sum of squares by half the
+squared range and therefore converges to the uniform vector on $[q]$.
+Since both probabilities are polynomials in $\mathbf{p}$, both increase weakly from $q_0$
+to $q$.
+Applying the coverage inequality to $G$ at $p^\dagger$ yields
+$\sup_{q \ge q_0} \Pr_q(\sigma_c > p^\dagger) \le \Pr_{q_0}(\sigma_c > p^\dagger) = o(1)$,
+which together with $\Pr(\sigma_2 \le p^\dagger) = o(1)$ proves $\sigma_c < \sigma_2$
+uniformly for $q \ge q_0$.
+Because the uncolored graph at $\sigma_2$ does not depend on the edge colors, applying
+the Hamiltonicity inequality conditionally on $G(\sigma_2)$ proves the second assertion.
+\end{proof}
+
+\begin{lemma}[Monotonicity of the Laplace transform in $q$]\label{lem:lap}
+For any fixed uncolored graph $G$, let $X_q$ be its number of rainbow Hamilton cycles
+under independent uniform edge colors in $[q]$.
+For every $0 < z < 1$, $\mathbb{E}[z^{X_q}]$ is nonincreasing in $q$.
+\end{lemma}
+
+\begin{proof}
+Apply the two-color exposure from Lemma~\ref{lem:large} to an arbitrary color distribution
+$\mathbf{p}$.
+Let $u_0$ be the number of surviving Hamilton cycles using at most $1$ edge of $U$, and
+for each pair $\{i, j\} \subseteq U$ let $m_{ij}$ be the number of surviving Hamilton
+cycles whose intersection with $U$ is $\{i, j\}$.
+Writing $\xi_i \in \{1, 2\}$ for the unresolved color at $i \in U$, we have
+$X = u_0 + \sum_{i < j} m_{ij}\mathbf{1}_{\{\xi_i \ne \xi_j\}}$, and hence
+\[
+ z^{X} = z^{u_0} \prod_{i < j}
+ \Bigl(z^{m_{ij}} + (1 - z^{m_{ij}})\mathbf{1}_{\{\xi_i = \xi_j\}}\Bigr).
+\]
+Since $0 < z < 1$, every factor has nonnegative coefficients.
+Expanding the product expresses $\mathbb{E}[z^X \mid \text{exposure}]$ as a nonnegative
+linear combination of probabilities of the form $\Pr(\xi_i = \xi_j \text{ for all } \{i,j\} \in E)$,
+each of which equals $\prod_C (x^{|C|} + (1-x)^{|C|})$ over the components $C$ of $(U, E)$
+and is therefore minimized at $x = 1/2$.
+Padding with zeros and taking the limit of max--min averaging shows that
+$\mathbb{E}[z^{X_q}]$ is nonincreasing in $q$.
+\end{proof}
+
+\section{Local structure and forced paths}\label{sec:local}
+
+Throughout Sections~\ref{sec:local} and~\ref{sec:finish}, we work in the Poisson process
+with $n \le q \le q_0 = n + \lfloor\sqrt{n}\rfloor$ and write $\Delta = q - n \in [0, \lfloor\sqrt{n}\rfloor]$.
+Give each undirected Poisson copy an independent fair orientation, and add at each vertex
+an independent rate-$1/2$ Poisson stream of loops, each colored independently and uniformly
+from $[q]$.
+Loops never enter the stopping tests $\sigma_2, \sigma_c$ and are never used in forced
+paths or Hamilton cycles.
+By Poisson splitting, the oriented streams at the $n^2 q$ ordered triples
+$(i, j, c) \in [n] \times [n] \times [q]$ are independent and identically distributed,
+each of rate $1/(2q)$.
+Call a single arrival in $[0, T]$ a \emph{point}, and call a point \emph{early} if its
+arrival time lies in $[0, p_*]$, where
+\[
+ p_* = \frac{2}{n}\left(\log\frac{n}{\Delta + 1} - \sqrt{\log n}\right).
+\]
+For all large $n$ and $0 \le \Delta \le \lfloor\sqrt{n}\rfloor$, we have
+$p_0 \le p_* < T$ and $np_*/2 = (1 + o(1))\ell_q \in [(0.49 - o(1))\log n, \log n]$
+uniformly in $q$.
+
+Treat graph vertices $[n]$ and colors $[q]$ as disjoint sets of \emph{sites}.
+Form the bipartite \emph{incidence multigraph} on points (up to time $T$) versus sites,
+joining each point $(i, j, c)$ to its tail $i$, its head $j$, and its color $c$ (so a
+loop $(v, v, c)$ creates two parallel incidences at $v$).
+All distances in this section are measured in this incidence multigraph.
+Set $h = \lceil 10^{-4}\log n\rceil$.
+Define the set $\mathcal{C}$ of \emph{centers} to consist of:
+\begin{itemize}
+\item every vertex with fewer than $h$ early tails \emph{or} fewer than $h$ early heads
+      (counting each loop in both directions), and
+\item every color with fewer than $h$ early points (including loops).
+\end{itemize}
+
+\begin{lemma}[Local structure around centers]\label{lem:local}
+Uniformly over all integers $n \le q \le q_0$, with probability $1 - o(1)$ the following
+all hold:
+\begin{enumerate}
+\item $|\mathcal{C}| \le n^{0.56}$, strictly more than $\Delta = q - n$ colors have no
+      early point, every site has at most $30\log n$ nonloop incidences through $T$, and
+      every site is incident to at most one loop point through $T$.
+\item The ball of radius $50$ about every center in the incidence multigraph is acyclic,
+      counting parallel incidences as a cycle of length $2$.
+\item Joining two distinct centers whenever their distance is at most $12$ produces a
+      graph whose connected components all have size at most $2$.
+      Moreover, every vertex with fewer than $h$ early nonloop copies lies at distance
+      strictly greater than $12$ from every other center.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We first bound the probability that a fixed tuple of distinct sites simultaneously
+satisfies center tests (or the stronger test of having fewer than $h$ early nonloop
+copies at a vertex).
+At each ordinary center vertex, fix one direction (tail or head) as a witness (factor of
+$2$ per vertex).
+For each specified site, restrict attention to early nonloop points contributing to its
+test that avoid all other specified sites.
+These restricted cell sets are pairwise disjoint (each vertex test fixes its own vertex
+and forbids all other specified vertices and colors; each color test fixes its own color
+and forbids all specified vertices).
+The unrestricted means are $np_*/2$ for one direction at a vertex, $n^2 p_*/(2q)$ for a
+color, and $(n - 1)p_*$ for both nonloop directions at a vertex.
+Since $n/q \ge 1 - n^{-1/2}$ and removing loops plus $O(1)$ forbidden sites changes each
+mean by $O(\log n / n)$, the restricted Poisson means are at least $(0.49 - o(1))\log n$
+for each ordinary center test and at least $(0.98 - o(1))\log n$ for the stronger vertex
+test.
+By~\eqref{eq:chernoff}, since $0.49 - \varepsilon - \varepsilon\log(0.49/\varepsilon) > 0.48$
+and $0.98 - \varepsilon - \varepsilon\log(0.98/\varepsilon) > 0.97$, the independent
+restricted test probabilities are at most $n^{-0.48}$ and $n^{-0.97}$, respectively, for
+all large $n$.
+
+In particular $\mathbb{E}|\mathcal{C}| = O(n^{0.52})$, so Markov's inequality gives
+$|\mathcal{C}| \le n^{0.56}$ w.h.p.
+The number of colors with no early point (even counting loops) is binomial with mean
+\[
+ q\exp\left(-\frac{n^2 p_*}{2q}\right)
+ \ge n\exp\left(-\frac{np_*}{2}\right)
+ = (\Delta + 1)\exp(\sqrt{\log n}),
+\]
+since $n/q \le 1$.
+By~\eqref{eq:chernoff}, this exceeds $\Delta$ with probability
+$1 - \exp(-\Omega(e^{\sqrt{\log n}})) = 1 - o(1)$ uniformly in $\Delta$, which also
+implies $\sigma_c > p_*$ and hence $S > p_*$.
+The number of loop points through $T$ has Poisson mean $T/2$ at a vertex and $nT/(2q)$ at
+a color, so a union bound over all sites shows that the probability of any site seeing
+two or more loops is $O(n T^2) = O((\log n)^2 / n) = o(1)$.
+Each site has Poisson nonloop count of mean at most $4\log n$, so by~\eqref{eq:chernoff}
+all sites have at most $30\log n$ nonloop incidences w.h.p. This proves item~1.
+
+To bound finite incidence patterns containing prescribed centers, consider any fixed
+connected incidence template with $r$ distinct point nodes (each carrying all three of its
+incidences) and $s$ distinct site nodes.
+There are $O(n^s)$ injective assignments of sites and a bounded number of role choices.
+For a fixed assignment, let $b_k$ be the number of template point nodes mapped to cell $k$
+($\sum_k b_k = r$).
+In a cell with Poisson count $Z_k$ of mean $\lambda = T/(2q)$ on $[0, T]$ (with i.i.d.\
+uniform arrival times given $Z_k$), any bounded event indicator $f$ satisfies the exact
+factorial-moment identity
+\[
+ \mathbb{E}\bigl[(Z_k)_{b_k} f(Z_k)\bigr] = \lambda^{b_k}\,\mathbb{E}\bigl[f(Z_k + b_k)\bigr],
+\]
+where adding $b_k$ points inserts $b_k$ independent uniform arrival times on $[0, T]$.
+Because low-count tests are decreasing in the point configuration, inserting points can
+only reduce $\mathbb{E}[f]$.
+Multiplying across independent cells, the expected number of realizations of a template
+with $a_0$ ordinary center tests and $b_0$ stronger vertex tests at distinct sites is at
+most
+\[
+ O\bigl(n^s (T/(2q))^r n^{-0.48 a_0 - 0.97 b_0}\bigr)
+ = O\bigl(n^{s - 2r - 0.48 a_0 - 0.97 b_0} (\log n)^r\bigr).
+\]
+In the template, there are $r + s$ vertices and exactly $3r$ incidence edges.
+Connectivity yields $3r \ge r + s - 1$ (so $s - 2r \le 1$), while a cycle (including a
+length-$2$ cycle from a loop or a length-$4$ cycle from two distinct points sharing two
+sites) yields $3r \ge r + s$ (so $s - 2r \le 0$).
+
+A cycle in the radius-$50$ ball about a center yields a connected cyclic witness with
+$a_0 = 1$ and $r \le 101$ points (take one edge outside a breadth-first tree of the ball,
+its tree paths to the center, and complete each point to all three incidences); each of
+the finitely many types has expectation $O(n^{-0.48}(\log n)^{101}) = o(1)$.
+A component of at least three centers yields a connected witness of bounded size with
+$a_0 = 3$, giving $s - 2r - 3(0.48) \le 1 - 1.44 = -0.44 < 0$.
+A path of length at most $12$ from a vertex passing the stronger test to a distinct center
+yields a connected witness with $a_0 = 1, b_0 = 1$, giving
+$s - 2r - 0.48 - 0.97 \le 1 - 1.45 = -0.45 < 0$.
+Summing over the finitely many templates proves items~2 and~3.
+\end{proof}
+
+\subsection{Revealed center information and forced paths}\label{sec:paths}
+
+Reveal the center set $\mathcal{C}$ and all points incident to $\mathcal{C}$ through $T$,
+including their arrival times, colors, and original orientations.
+Using \emph{only} this revealed information, define a proxy stopping time $\widehat{S}$ as
+the earliest time $t \in [p_*, T]$ at which:
+\begin{enumerate}
+\item every center vertex in $\mathcal{C}$ has at least two nonloop copies by time $t$, and
+\item $(q - |\mathcal{C}_{\mathrm{col}}|) + |\{c \in \mathcal{C}_{\mathrm{col}} : c \text{ has a nonloop copy by } t\}| \ge n$,
+      where $\mathcal{C}_{\mathrm{col}}$ is the set of center colors.
+\end{enumerate}
+Report failure if no such $t \in [p_*, T]$ exists.
+On the $1 - o(1)$ events of Lemmas~\ref{lem:cap} and~\ref{lem:local}, we have
+$p_* < S \le T$, every noncenter vertex already has at least $2h - 2 \ge 2$ nonloop
+incidences by $p_*$, and every noncenter color already has at least $h - 1 \ge 1$ nonloop
+point by $p_*$ (using at most one loop per site).
+Hence $\widehat{S} = S$ holds w.h.p.
+
+On the same events, more than $\Delta = q - n$ colors have no early point and therefore
+belong to $\mathcal{C}_{\mathrm{col}}$, so $q - |\mathcal{C}_{\mathrm{col}}| < n$.
+Using only the revealed record, if $\widehat{S}$ is undefined or
+$q - |\mathcal{C}_{\mathrm{col}}| > n$, report failure; otherwise, \emph{keep} all
+$q - |\mathcal{C}_{\mathrm{col}}|$ noncenter colors together with the first
+$n - (q - |\mathcal{C}_{\mathrm{col}}|)$ center colors seen on nonloop copies through
+$\widehat{S}$ (breaking ties by a fixed order), reporting failure if fewer than that many
+such center colors exist, and \emph{discard} the remaining $\Delta$ center colors.
+
+\begin{lemma}[Forced paths covering all centers]\label{lem:paths}
+Uniformly for $n \le q \le q_0$, with probability $1 - o(1)$ the revealed center record
+determines a family of vertex-disjoint paths of nonloop copies arriving by $\widehat{S}$
+with the following properties:
+\begin{enumerate}
+\item Every chosen copy is incident to at least one center. The chosen copies carry
+      pairwise distinct kept colors, every kept center color occurs, and every center
+      vertex has degree $2$ in the union of the paths.
+\item Orient each path consistently (reversing original orientations where needed).
+      If $f$ copies are chosen, delete their $f$ tails, their $f$ heads, and their $f$
+      colors, as well as all $\Delta$ discarded colors. Each remaining coordinate class
+      has size $k = n - f$, where $f \le 2|\mathcal{C}|$.
+\item In the array of early points with their \emph{original} orientations, erase every
+      point having at least one deleted coordinate. Each surviving coordinate loses at
+      most $2$ early incidences, and the total number of erased early points (hence the
+      number of surviving heads losing any incidence) is $O(n^{0.56}\log n)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We first define a total measurable selection rule using \emph{only} the revealed center
+record.
+If $\widehat{S}$ is undefined, $q - |\mathcal{C}_{\mathrm{col}}| > n$, or the color
+selection above reports failure, report failure.
+Otherwise, call a revealed center-incident copy \emph{eligible} if it is a nonloop copy
+with arrival time at most $\widehat{S}$.
+Among all subsets of eligible copies whose underlying graph is a linear forest
+(vertex-disjoint union of paths) and that satisfy item~1, select the lexicographically
+first subset in a fixed deterministic ordering of the eligible copies, take its nonempty
+path components, and orient each path from its smaller-labeled endpoint to its
+larger-labeled endpoint; report failure if no such subset exists.
+This rule depends solely on the revealed center record and never consults unrevealed
+neighborhoods.
+Moreover, every selected subset automatically obeys $f \le 2|\mathcal{C}|$: charging each
+chosen copy to one incident center assigns at most $2$ copies to each center vertex
+(degree $2$) and at most $1$ copy to each kept center color (distinct colors), so
+$f \le 2|\mathcal{C}_{\mathrm{vert}}| + |\mathcal{C}_{\mathrm{col}}| \le 2|\mathcal{C}|$.
+
+We now prove that on the $1 - o(1)$ events of Lemmas~\ref{lem:cap} and~\ref{lem:local},
+at least one eligible subset exists (so the selection succeeds) and any selected subset
+satisfies items~2 and~3.
+
+Every site of a copy incident to a center lies at distance at most $2$ from that center.
+Therefore, copies chosen for distinct components of the center-distance-$\le 12$ graph
+from Lemma~\ref{lem:local} have pairwise disjoint vertex and color sets (any shared site
+would place two centers within distance $4 \le 12$).
+Inside any component of size $1$ or $2$, all points incident to its centers and all their
+sites lie inside the radius-$14$ ball of a center, which is acyclic by
+Lemma~\ref{lem:local}(2).
+In particular, no loop occurs on any center or its neighbors, two distinct copies at a
+vertex have distinct other endpoints and distinct colors, and the underlying graph of any
+subset of nonloop copies in the component is a forest.
+We check all five possible component types (using that every center vertex in a $2$-center
+component has at least $h$ early nonloop copies by Lemma~\ref{lem:local}(3)):
+\begin{itemize}
+\item \emph{One or two center colors (no center vertex):} choose one nonloop copy through
+      $\widehat{S}$ for each kept center color. There are at most $2$ copies; they cannot
+      be parallel by acyclicity, so they form one or two vertex-disjoint paths.
+\item \emph{One center vertex $v$ (no center color):} by definition of $\widehat{S}$, $v$
+      has at least $2$ nonloop copies by $\widehat{S}$. Choose any $2$; all colors at $v$
+      are noncenter colors (hence kept) and distinct by acyclicity, giving a path of
+      length $2$.
+\item \emph{Two center vertices $v, w$:} all incident colors are noncenters (hence kept).
+      Choose $2$ early nonloop copies at $v$ avoiding $w$ (at most $1$ copy joins $v$ and
+      $w$ by acyclicity; $h - 1 \ge 2$). Then choose $2$ early nonloop copies at $w$
+      avoiding $v$ and the $2$ colors used at $v$ (at most $3$ copies are excluded by
+      acyclicity; $h - 3 \ge 2$). Each vertex outside $\{v, w\}$ receives at most $1$
+      edge from each star, so the $4$ edges form a forest of maximum degree $2$ with
+      distinct kept colors.
+\item \emph{One center vertex $v$ and one center color $c$:} if $c$ is discarded, choose
+      $2$ early nonloop copies at $v$ avoiding color $c$ (at most $1$ excluded; $h - 1 \ge 2$).
+      If $c$ is kept, first pick one nonloop copy $P_c$ of $c$ through $\widehat{S}$.
+      If $P_c$ is incident to $v$, add one early nonloop copy at $v$ of color distinct
+      from $c$; otherwise add two early nonloop copies at $v$ of colors distinct from $c$.
+      Every vertex other than $v$ receives at most $1$ edge from $P_c$ and at most $1$
+      from $v$'s star, giving a forest of maximum degree $2$ with distinct kept colors.
+\end{itemize}
+Across all components, this constructs an eligible linear forest satisfying item~1, so the
+lexicographic selection succeeds.
+For any selected eligible family, orienting each nonempty path consistently deletes $f$
+distinct tails, $f$ distinct heads, and $f$ distinct kept colors; together with the
+$\Delta = q - n$ discarded colors, each of the three remaining classes has size
+$k = n - f$, with $f \le 2|\mathcal{C}|$.
+Every center vertex has both its tail and head deleted, and every center color is deleted
+(either kept and used, or discarded). This proves items~1 and~2.
+
+For item~3, let $v$ be the site of a surviving coordinate (a surviving tail, a surviving
+head, or a surviving color); necessarily $v \notin \mathcal{C}$.
+Suppose an early point $P$ contributes to this coordinate in its original direction and is
+erased because some coordinate of $P$ at a site $w$ was deleted.
+We must have $w \ne v$: if $v$ is a color, its single coordinate survives; if $v$ is a
+vertex with one deleted coordinate (as a path endpoint), then $w = v$ forces $P$ to be a
+loop at $v$, which lies within distance $3$ of the center on $v$'s forced path,
+contradicting acyclicity of the radius-$50$ ball.
+Since $w$ has a deleted coordinate, either $w \in \mathcal{C}$ (so $v, P, w$ is a simple
+path of length $2$ from $v$ to a center) or $w \notin \mathcal{C}$ lies on a chosen copy
+$Q$ incident to some center $z \in \mathcal{C}$.
+In the latter case, $v, P, z$ is a simple path of length $2$ if $P = Q$, and
+$v, P, w, Q, z$ is a simple path of length $4$ if $P \ne Q$ (as $v, w, z$ are distinct
+sites and $P, Q$ are distinct points).
+Thus $P$ is the first point on a simple path of length at most $4$ from $v$ to some center
+$z$.
+At most two centers can lie within distance $4$ of $v$ (three such centers would have
+pairwise distances at most $8 \le 12$, contradicting Lemma~\ref{lem:local}(3)), and for
+each such center $z$, the simple path from $v$ to $z$ is unique by acyclicity of the
+radius-$50$ ball about $z$.
+Hence at most $2$ early points at the surviving coordinate of $v$ can be erased.
+Finally, at most $3f + \Delta \le 6n^{0.56} + \sqrt{n}$ coordinates are deleted, and by
+Lemma~\ref{lem:local}(1) each site has $O(\log n)$ incidences through $T$, so at most
+$O(n^{0.56}\log n)$ early points are erased in total.
+\end{proof}
+
+\section{Completing the paths and proving the main theorems}\label{sec:finish}
+
+\subsection{Exact conditional distribution of the remaining triples}\label{sec:residual}
+
+Continue in the oriented Poisson-plus-loops process for $n \le q \le q_0$.
+Perform the following two-stage exposure without conditioning on any unrevealed local
+events from Lemma~\ref{lem:local}:
+\begin{enumerate}
+\item Reveal $\mathcal{C}$ and all points incident to $\mathcal{C}$ through $T$. Compute
+      $\widehat{S}$, the kept and discarded colors, and the forced path family of
+      Lemma~\ref{lem:paths} (reporting failure if none exists).
+      Let $D_{\mathrm{tail}}, D_{\mathrm{head}}, D_{\mathrm{col}}$ be the deleted
+      coordinates, and form the three \emph{disjoint} tagged coordinate classes
+      $R_{\mathrm{tail}} = ([n] \setminus D_{\mathrm{tail}}) \times \{\mathrm{tail}\}$,
+      $R_{\mathrm{head}} = ([n] \setminus D_{\mathrm{head}}) \times \{\mathrm{head}\}$,
+      and $R_{\mathrm{col}} = ([q] \setminus D_{\mathrm{col}}) \times \{\mathrm{col}\}$,
+      each of size $k = n - f$ (treating tail and head coordinates of the same physical
+      vertex separately).
+\item Expose the early streams (on $[0, p_*]$) of \emph{all} ordered cells $(i, j, c)$
+      having at least one deleted coordinate ($i \in D_{\mathrm{tail}}$ or
+      $j \in D_{\mathrm{head}}$ or $c \in D_{\mathrm{col}}$), including empty cells, in
+      their original orientations.
+      For each surviving tagged coordinate
+      $v \in R_{\mathrm{tail}} \cup R_{\mathrm{head}} \cup R_{\mathrm{col}}$,
+      let $b_v$ be the number of erased early points at coordinate $v$ and put
+      $h_v = h - b_v$.
+      Also reveal the total number $M$ of early points in the unexposed box
+      $K_{\mathrm{rem}} = R_{\mathrm{tail}} \times R_{\mathrm{head}} \times R_{\mathrm{col}}$ and the
+      indicator $E_{\mathrm{simple}}$ that every cell in $K_{\mathrm{rem}}$ has count at most $1$.
+\end{enumerate}
+
+\paragraph{Exact conditional law.}
+For almost every compatible record where Stage~1 succeeds and $E_{\mathrm{simple}}$ holds,
+the support $H$ of early points in $K_{\mathrm{rem}} = R_{\mathrm{tail}} \times R_{\mathrm{head}} \times R_{\mathrm{col}}$
+is \emph{exactly} a uniform $M$-subset of $K_{\mathrm{rem}}$ conditioned solely on the coordinate degree
+lower bounds $d_H(v) \ge h_v$ for all
+$v \in R_{\mathrm{tail}} \cup R_{\mathrm{head}} \cup R_{\mathrm{col}}$.
+
+To verify this despite the data-dependent selection of the box $K_{\mathrm{rem}}$, fix the discrete
+choices in a compatible record $r$ (the center set $\mathcal{C}$, the forced paths, the
+deleted sets, and $M$), which fixes the residual box $K_{\mathrm{rem}}$.
+Because every center vertex lies in $D_{\mathrm{tail}} \cap D_{\mathrm{head}}$ and
+every center color lies in $D_{\mathrm{col}}$, every cell incident to $\mathcal{C}$ lies
+outside $K_{\mathrm{rem}}$ (even if a forced early edge was reversed when orienting its path).
+Hence, for any candidate simple support $A \subseteq K_{\mathrm{rem}}$ of size $M$, the exposed
+outside data already settle every center test on $\mathcal{C}$ and every deleted
+coordinate at noncenters, while each surviving tagged coordinate $v$ passes its noncenter
+test $\ge h$ if and only if $d_A(v) + b_v \ge h$, i.e.\ $d_A(v) \ge h_v$.
+When these bounds hold, combining $A$ with the exposed outside data reproduces the exact
+center set $\mathcal{C}$, all streams incident to $\mathcal{C}$ through $T$, $\widehat{S}$,
+the forced paths, the deleted sets, and all Stage~2 streams; early arrival times inside
+$K_{\mathrm{rem}}$ and late streams on $(p_*, T]$ outside $\mathcal{C}$ never enter Stages~1--2.
+Integrating out those unused times on this fixed-box branch, the joint measure of the
+exposed record $dr$ and simple residual support $A \subseteq K_{\mathrm{rem}}$ has density
+\[
+ \nu(dr)\, e^{-k^3 \lambda}\lambda^M\,
+ \mathbf{1}_{\{|A| = M,\ A \subseteq K_{\mathrm{rem}},\ d_A(v) \ge h_v \text{ for all } v\}},
+ \qquad \lambda = \frac{p_*}{2q},
+\]
+where $\nu$ depends only on the exposed cells and the tests they alone settle.
+Normalizing in $A$ yields the exact uniform conditional kernel on admissible $M$-subsets
+of $K_{\mathrm{rem}}$.
+
+\paragraph{Good records and cycle expansion.}
+Before erasures, the total number of early points is $\mathrm{Poi}(n^2 p_* / 2)$, which
+deviates from its mean $n(\log\frac{n}{\Delta+1} - \sqrt{\log n})$ by at most $n^{2/3}$
+w.h.p.\ by Chebyshev's inequality.
+The probability that any cell in $[n] \times [n] \times [q]$ receives two or more early
+points is at most $n^2 q (p_*/(2q))^2 / 2 = O((\log n)^2 / n) = o(1)$, so
+$E_{\mathrm{simple}}$ holds w.h.p.
+Call an exposed record \emph{good} if Stage~1 succeeds, $E_{\mathrm{simple}}$ holds, and
+\begin{align*}
+ &f \le 2n^{0.56}, \qquad k = n - f, \qquad
+  M = n\left(\log\frac{n}{\Delta + 1} - \sqrt{\log n}\right) + O(n^{2/3}), \\
+ &0.48k\log k \le M \le 1.05k\log k, \qquad M/k = (1 + o(1))\ell_q, \\
+ &h - 2 \le h_v \le h \text{ for all } v, \qquad
+  |U_1| \le k^{0.7}, \quad \text{where } U_1 = \{y \in R_{\mathrm{head}} : h_y \ne h\}.
+\end{align*}
+Combining the early-count bounds with Lemmas~\ref{lem:local} and~\ref{lem:paths}, the
+exposed record is good with probability $1 - o(1)$ uniformly for $n \le q \le q_0$.
+Notice also that since $n - 2n^{0.56} \le k \le n$, we have
+$0 \le \log n - \log k = O(n^{-0.44})$, so
+$|h_v - \lceil 10^{-4}\log k\rceil| \le 3$ for all $v$ and large $n$.
+
+Define the fixed bijection $J \colon R_{\mathrm{head}} \to R_{\mathrm{tail}}$ by mapping
+the unused head at the start of each oriented forced path to the unused tail at the end of
+that same path, and mapping each vertex outside the forced paths from its head tag to its
+tail tag.
+All heads outside $U_1$ share the common lower bound $h$.
+Applying Lemma~\ref{lem:partial} at part size $k$ conditionally on each good record with
+uniform failure envelope $a_k \to 0$, the averaged failure probability is at most
+$\Pr(\text{record not good}) + \sup_{k \ge n - 2n^{0.56}} a_k = o(1)$ (uniformly for
+$n \le q \le q_0$).
+Hence, with probability $1 - o(1)$, the residual triple system $H$ contains at least
+\[
+ \exp\bigl(k(\log(M/k) - 2) - o(k)\bigr)
+ = \exp\bigl(n(\log\ell_q - 2) - o(n)\bigr)
+\]
+perfect matchings $A$ such that $JP_A$ is a single $k$-cycle on $R_{\mathrm{tail}}$
+(using $f\log\log n = o(n)$).
+
+We verify that each such matching $A$ expands with the forced paths to a distinct directed
+rainbow Hamilton cycle on $[n]$ available by $S$:
+\begin{itemize}
+\item \emph{Single cycle on $[n]$:} following $A$ from a tail in $R_{\mathrm{tail}}$ to a
+      head in $R_{\mathrm{head}}$, then traversing the forced path (if any) to its end in
+      $R_{\mathrm{tail}}$, executes precisely the map $JP_A$. Since no forced path forms a
+      cycle, the union of $A$ and the forced paths is a single directed Hamilton cycle on
+      $[n]$ if and only if $JP_A$ is a single $k$-cycle.
+\item \emph{No artificial loops:} no vertex of a forced path lies in both $R_{\mathrm{tail}}$
+      and $R_{\mathrm{head}}$, and for any vertex $v$ outside the paths, a loop $(v,v,c) \in A$
+      would create a fixed point $(JP_A)(v) = J(v) = v$, impossible for a single $k$-cycle
+      with $k > 1$.
+\item \emph{Rainbow and no reused forced copy:} the $f$ forced copies use distinct colors
+      in $D_{\mathrm{col}}$ and the $k$ edges of $A$ use all $k$ distinct colors in
+      $R_{\mathrm{col}} = [q] \setminus D_{\mathrm{col}}$, so all $n$ colors are pairwise
+      distinct and no forced copy can be reused in $A$.
+\item \emph{Distinct traversals and availability:} on $E_{\mathrm{simple}}$ each edge of
+      $A$ identifies a unique early copy in $R_{\mathrm{tail}} \times R_{\mathrm{head}} \times R_{\mathrm{col}}$,
+      so distinct matchings yield distinct directed traversals (with parallel copies
+      distinguished). Intersecting with the $1 - o(1)$ events $p_* < S$ and $\widehat{S} = S$,
+      every forced edge and every early edge of $A$ is present by time $S$.
+\end{itemize}
+Finally, every edge of $A$ keeps its original orientation, so each constructed directed
+Hamilton cycle disagrees with the original orientations in at most $f \le 2n^{0.56}$ edges.
+
+\subsection{Recovering the undirected count}\label{sec:undirected}
+
+Let $\mathcal{D}$ denote the collection of all undirected nonloop Poisson copies, their
+arrival times, and their colors through $T$.
+Both the capped stopping time $S$ and the number $X$ of undirected rainbow Hamilton cycles
+present at $S$ are deterministic functions of $\mathcal{D}$.
+The original orientations of all nonloop copies are independent fair coin flips,
+independent of $\mathcal{D}$ and of the artificial loops.
+
+Set $b_{\mathrm{flip}} = \lfloor n^{0.6}\rfloor$, and let $Z$ count \emph{all} directed
+traversals (up to cyclic shift) of the $X$ undirected rainbow Hamilton cycles at $S$ that
+disagree with the original orientations on at most $b_{\mathrm{flip}}$ edges.
+Since $f \le 2n^{0.56} \le b_{\mathrm{flip}}$ for large $n$, Section~\ref{sec:residual}
+yields that for every fixed $\delta > 0$, uniformly for $n \le q \le q_0$,
+\[
+ \Pr\bigl(Z \ge L_0\bigr) = 1 - o(1),
+ \qquad L_0 = \exp\bigl(n(\log\ell_q - 2 - \delta/8)\bigr).
+\]
+Fix $\mathcal{D}$.
+Each of the $X$ undirected rainbow Hamilton cycles at $S$ uses $n$ distinct nonloop copies
+and has exactly $2$ directed traversals; each traversal agrees with the independent fair
+orientations on at least $n - b_{\mathrm{flip}}$ edges with probability
+$2^{-n}\sum_{i=0}^{b_{\mathrm{flip}}} \binom{n}{i}$.
+By linearity of expectation (requiring no independence between cycles and no knowledge of
+how forced paths were chosen),
+\[
+ \mathbb{E}[Z \mid \mathcal{D}]
+ = 2X \cdot 2^{-n} \sum_{i=0}^{b_{\mathrm{flip}}} \binom{n}{i}
+ = X \exp(-n\log 2 + o(n)),
+\]
+since $\sum_{i=0}^{b_{\mathrm{flip}}}\binom{n}{i} \le (b_{\mathrm{flip}} + 1) n^{b_{\mathrm{flip}}} = \exp(O(n^{0.6}\log n)) = \exp(o(n))$.
+Let $\phi(\mathcal{D}) = \Pr(Z < L_0 \mid \mathcal{D})$.
+Then $\mathbb{E}[\phi(\mathcal{D})] = \Pr(Z < L_0) = o(1)$, so by Markov's inequality
+$\Pr(\phi(\mathcal{D}) \le 1/2) = 1 - o(1)$.
+On the event $\{\phi(\mathcal{D}) \le 1/2\}$, we have $\mathbb{E}[Z \mid \mathcal{D}] \ge \frac{1}{2}L_0$
+and hence
+\[
+ X \ge \frac{1}{2} L_0 \exp(n\log 2 - o(n)) \ge \exp(\Psi_q - \delta n / 4)
+\]
+for all large $n$.
+Thus $\Pr_{\mathrm{Poisson}}(X \ge \exp(\Psi_q - \delta n/4)) = 1 - o(1)$ uniformly for
+$n \le q \le q_0$.
+
+\subsection{The simple process and all palette sizes}\label{sec:all-q}
+
+Fix $\delta > 0$.
+For $n \le q \le q_0$, apply Lemma~\ref{lem:cap} with $L = \exp(\Psi_q - \delta n / 4)$.
+Since $\mathbb{E}_{\mathrm{Poisson}}[F_L(X)] \ge \Pr_{\mathrm{Poisson}}(X \ge L) = 1 - o(1)$,
+Lemma~\ref{lem:cap} gives $\mathbb{E}_{\mathrm{simple}}[F_L(X)] = 1 - o(1)$, and hence
+$\Pr_{\mathrm{simple}}(X < L/2) \le 2(1 - \mathbb{E}_{\mathrm{simple}}[F_L(X)]) = o(1)$.
+By Lemma~\ref{lem:cap}, $S = \max\{\sigma_2, \sigma_c\} < T$ w.h.p., so $X = R_\tau$
+w.h.p.\ in the coupled simple process.
+Therefore, uniformly over $n \le q \le q_0$,
+\begin{equation}\label{eq:low-short}
+ \Pr_q\bigl(R_\tau \ge \exp(\Psi_q - \delta n / 2)\bigr) = 1 - o(1).
+\end{equation}
+
+Now consider $q \ge q_0 = n + \lfloor\sqrt{n}\rfloor$, where $\ell_q = \frac{1}{2}\log n$
+and $\Psi_q = \Psi_* := n(\log\log n - 2)$ is constant in $q$.
+Let $X_q$ denote the number of rainbow Hamilton cycles in the simple graph at $\sigma_2$.
+At $q = q_0$, Lemma~\ref{lem:large} gives $\sigma_c < \sigma_2$ w.h.p., so
+$X_{q_0} = R_\tau$ w.h.p.\ and~\eqref{eq:low-short} implies
+$\Pr(X_{q_0} \ge \exp(\Psi_* - \delta n/2)) = 1 - o(1)$.
+Set $z = \exp(-\exp(-\Psi_* + 3\delta n / 4)) \in (0, 1)$.
+On $\{X_{q_0} \ge \exp(\Psi_* - \delta n/2)\}$ we have
+$z^{X_{q_0}} \le \exp(-e^{\delta n/4})$, so $\mathbb{E}[z^{X_{q_0}}] = o(1)$.
+Applying Lemma~\ref{lem:lap} conditionally on the uncolored graph at $\sigma_2$ gives
+\[
+ \sup_{q \ge q_0} \mathbb{E}[z^{X_q}] \le \mathbb{E}[z^{X_{q_0}}] = o(1).
+\]
+On $\{X_q < \exp(\Psi_* - \delta n)\}$ we have $z^{X_q} \ge \exp(-e^{-\delta n/4}) = 1 - o(1)$,
+whence $\sup_{q \ge q_0} \Pr(X_q < \exp(\Psi_* - \delta n)) = o(1)$.
+Combining this with $\sup_{q \ge q_0} \Pr_q(\sigma_c \ge \sigma_2) = o(1)$ from
+Lemma~\ref{lem:large} yields
+\[
+ \sup_{q \ge q_0} \Pr_q\bigl(R_\tau < \exp(\Psi_* - \delta n)\bigr) = o(1).
+\]
+Together with~\eqref{eq:low-short}, this proves the uniform lower bound of
+Theorem~\ref{thm:count}.
+Because $\exp(\Psi_q - \delta n) \ge 1$ for large $n$ and $\tau_{\mathrm{RH}} \ge \tau$
+deterministically, this also proves $\sup_{q \ge n}\Pr_q(\tau_{\mathrm{RH}} \ne \tau \text{ or } \tau = \infty) = o(1)$
+and $\tau_c < \tau_2 = \tau_{\mathrm{RH}}$ uniformly for $q \ge q_0$.
+
+To complete Theorem~\ref{thm:hitting}, we verify that $\tau_2 < \tau_c$ w.h.p.\ at $q = n$.
+At time $p = \frac{3\log n}{2n}$ in the simple process, the probability that a vertex has
+degree at most $1$ is at most $(1 + np)(1 - p)^{n-2} = O(n^{-3/2}\log n)$, so
+$\sigma_2 \le p$ w.h.p.\ by a union bound.
+On the other hand, the expected number of missing colors at time $p$ is
+$n(1 - p/n)^N \sim n^{1/4}$, and the indicators of missing colors have nonpositive
+pairwise covariance since $1 - 2p/n \le (1 - p/n)^2$; Chebyshev's inequality therefore
+gives $\sigma_c > p \ge \sigma_2$ w.h.p.
+This completes the proof of Theorem~\ref{thm:hitting}.
+
+\subsection{Upper bound for a sublinear surplus}\label{sec:upper}
+
+Let $q = n + \Delta$ with $0 \le \Delta = o(n)$, and set
+\[
+ p^+ = \frac{2(\ell_q + \sqrt{\log n})}{n}.
+\]
+Since $np^+ \ge \log n + 2\sqrt{\log n}$, the expected number of vertices of degree at
+most $1$ at $p^+$ in the simple process is at most
+$n(1 + np^+)(1 - p^+)^{n-2} = O(\log n \cdot e^{-2\sqrt{\log n}}) = o(1)$, so
+$\sigma_2 \le p^+$ w.h.p.
+For color coverage at $p^+$, the expected number of missing colors is at most
+\[
+ q\left(1 - \frac{p^+}{q}\right)^N
+ \le q\exp\left(-\frac{n - 1}{q}\bigl(\ell_q + \sqrt{\log n}\bigr)\right).
+\]
+If $\Delta \le n^{3/4}$, then $(n-1)/q = 1 - O(n^{-1/4})$ and $ne^{-\ell_q} \le \Delta + 1$,
+so this expectation is $(1 + o(1))ne^{-\ell_q}e^{-\sqrt{\log n}} = o(\Delta + 1)$.
+If $\Delta > n^{3/4}$ (with $\Delta = o(n)$), then $\ell_q = \frac{1}{2}\log n$ and
+$(n-1)/q = 1 - o(1)$, so this expectation is $n^{1/2 + o(1)} = o(\Delta + 1)$.
+In both cases, Markov's inequality implies that w.h.p.\ at most $\Delta$ colors are
+missing at $p^+$, so $\sigma_c \le p^+$ and hence $\max\{\sigma_2, \sigma_c\} \le p^+$ w.h.p.
+
+At the deterministic time $p^+$, the expected number of undirected rainbow Hamilton cycles
+in the simple process is
+\[
+ \mathbb{E}[R_{p^+}]
+ = \frac{(n - 1)!}{2}\,(p^+)^n\,\frac{q!}{\Delta!\, q^n}.
+\]
+By Stirling's formula, $\log((n-1)!/2) = n\log n - n + O(\log n)$,
+$\log((p^+)^n) = n\log(2\ell_q) - n\log n + o(n)$ (as $\ell_q \ge \frac{1}{2}\log n$), and
+\[
+ \log\frac{q!}{\Delta!\, q^n}
+ = -n + \Delta\log\frac{q}{\Delta} + O(\log n)
+ = -n + o(n)
+\]
+(taking $0\log\infty = 0$ when $\Delta = 0$, and using $(\Delta/q)\log(q/\Delta) \to 0$
+when $\Delta \ge 1$ and $\Delta = o(n)$).
+Therefore $\mathbb{E}[R_{p^+}] = \exp(\Psi_q + o(n))$.
+Since $R_\tau \le R_{p^+}$ on $\{\max\{\sigma_2, \sigma_c\} \le p^+\}$, Markov's
+inequality yields $\Pr_q(R_\tau > \exp(\Psi_q + \delta n)) = o(1)$ for every fixed
+$\delta > 0$.
+This completes the proof of Theorem~\ref{thm:count}.
+
+\section{Reproducible finite checks}\label{sec:checks}
+
+The proofs of Theorems~\ref{thm:hitting} and~\ref{thm:count} are entirely analytic and
+rely on no numerical assumptions.
+As an independent sanity check on the finite algebraic identities, rational tail
+exponents, and conditioning symmetries used in the proof, the companion archive
+\texttt{paper/checks/} provides self-contained Python scripts (run via \texttt{sh replay.sh}
+with no external dependencies) mapped in Table~\ref{tab:checks}.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}ll>{\raggedright\arraybackslash}X@{}}
+\toprule
+Script & Paper statement tested & Finite verification performed \\
+\midrule
+\texttt{core.py} & Lemmas~\ref{lem:core}, \ref{lem:star}, \ref{lem:local} & Exact rational verification of tail rates and $C_{\mathrm{star}}$ \\
+\texttt{reverse.py} & Lemma~\ref{lem:reverse} & Exact mark-completion counts and survival moments ($n=2,3,4$) \\
+\texttt{local.py} & Lemmas~\ref{lem:rowentropy}, \ref{lem:star} & Replacement identity on $2$-cube ($6144$ tests) and candidate counts \\
+\texttt{join.py} & Lemmas~\ref{lem:firstreturn}, \ref{lem:join} & Exact integral on all $8$-letter cycle types and determinant moments \\
+\texttt{partial.py} & Lemma~\ref{lem:partial} & Exhaustive $6$-letter projection, parity, and agreement bounds \\
+\texttt{stopping.py} & Lemmas~\ref{lem:cap}, \ref{lem:large}, \ref{lem:lap} & $K_4$ clipped stopping-time comparison and two-color averaging \\
+\texttt{paths.py} & Lemma~\ref{lem:paths} & $13$ acyclic center neighborhoods ($1378$ orientations, $2$-loss check) \\
+\texttt{residual.py} & Sections~\ref{sec:residual}, \ref{sec:undirected} & Residual floor equivalence ($n=4,q=5$) and traversal identity \\
+\texttt{stress\_tests.py} & Sections~\ref{sec:floor}, \ref{sec:transfer}--\ref{sec:finish} & Ordered-draw residual law, loop-free/pair-free negative controls, $K_4$/$K_5$, exact rational exponent bounds \\
+\texttt{adaptive\_and\_k4.py} & Sections~\ref{sec:intro}, \ref{sec:floor}, \ref{sec:finish} & Adaptive exposure uniformity ($28{,}056$ records), exact $K_4$ stopped process, strict rational bounds \\
+\bottomrule
+\end{tabularx}
+\caption{Map from finite verification scripts in \texttt{paper/checks/} to the statements tested.}
+\label{tab:checks}
+\end{table}
+
+\paragraph{Acknowledgments.}
+This work was developed with material assistance from Beyond, the research system operated
+by Nth Research Collective. The author takes sole responsibility for all results, proofs,
+and text.
+
+\begin{thebibliography}{12}
+\bibitem{BF}
+D.~Bal and A.~M.~Frieze,
+Rainbow matchings and Hamilton cycles in random graphs,
+\emph{Random Structures \& Algorithms} \textbf{48} (2016), 503--523.
+
+\bibitem{Boccara}
+G.~Boccara,
+Nombre de repr\'esentations d'une permutation comme produit de deux cycles de longueurs donn\'ees,
+\emph{Discrete Mathematics} \textbf{29} (1980), 105--134.
+
+\bibitem{CF}
+C.~Cooper and A.~M.~Frieze,
+Multi-coloured Hamilton cycles in random edge-coloured graphs,
+\emph{Combinatorics, Probability and Computing} \textbf{11} (2002), 129--133.
+
+\bibitem{Ferber}
+A.~Ferber,
+Closing gaps in problems related to Hamilton cycles in random graphs and hypergraphs,
+\emph{Electronic Journal of Combinatorics} \textbf{22} (2015), P1.61.
+
+\bibitem{FK}
+A.~Ferber and M.~Krivelevich,
+Rainbow Hamilton cycles in random graphs and hypergraphs,
+in \emph{Recent Trends in Combinatorics}, IMA Volumes in Mathematics and its Applications
+\textbf{159}, Springer, 2016, pp.~167--189.
+
+\bibitem{Frieze}
+A.~M.~Frieze,
+\emph{Hamilton Cycles in Random Graphs: a bibliography},
+Section~2.6.1, Problem~7, \href{https://arxiv.org/abs/1901.07139v28}{arXiv:1901.07139v28} (2019--2026).
+
+\bibitem{FLo}
+A.~M.~Frieze and P.-S.~Loh,
+Rainbow Hamilton cycles in random graphs,
+\emph{Random Structures \& Algorithms} \textbf{44} (2014), 328--354.
+
+\bibitem{FM}
+A.~M.~Frieze and B.~D.~McKay,
+Multicolored trees in random graphs,
+\emph{Random Structures \& Algorithms} \textbf{5} (1994), 45--56.
+
+\bibitem{GK}
+R.~Glebov and M.~Krivelevich,
+On the number of Hamilton cycles in sparse random graphs,
+\emph{SIAM Journal on Discrete Mathematics} \textbf{27} (2013), 27--42.
+
+\bibitem{K1}
+J.~Kahn,
+Hitting times for Shamir's problem,
+\emph{Transactions of the American Mathematical Society} \textbf{375} (2022), 627--668.
+
+\bibitem{K2}
+J.~Kahn,
+Asymptotics for Shamir's problem,
+\emph{Advances in Mathematics} \textbf{422} (2023), 109019.
+
+\bibitem{LL}
+J.~Le\'on and X.~Liu,
+Hitting time for loose Hamilton cycles in the random hypergraph process,
+\href{https://arxiv.org/abs/2610.29894}{arXiv:2610.29894} (2026).
+\end{thebibliography}
+
+\end{document}
