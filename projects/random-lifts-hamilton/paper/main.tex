@@ -1,0 +1,724 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{thm}{Theorem}\newtheorem{lem}[thm]{Lemma}\newtheorem{prop}[thm]{Proposition}
+\newcommand{\E}{\mathbb E}\newcommand{\Prob}{\mathbb P}\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{\operatorname{tr}}\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dd}{\operatorname{det}'}
+\newcommand{\KL}{D_{\rm KL}}\newcommand{\ee}{\mathrm e}
+\newcommand{\ent}{\mathsf H}\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\step}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+
+\title{Random lifts of regular graphs are Hamiltonian}
+\author{Ian D'Ambrosio\\ \small Nth Research Collective}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that a random $n$-lift of any fixed connected loopless $d$-regular multigraph with $d\ge3$ is Hamiltonian with probability tending to one as $n\to\infty$. This answers a question of Linial (2005), including the case of the complete graph $K_4$ listed as open in Frieze's bibliography of Hamilton cycles in random graphs. We also determine the exponential growth rate and an asymptotic equivalent of the expected number of Hamilton cycles, and the limit law of the count divided by its mean. Only odd short cycles contribute to the limiting fluctuations. The proof applies small subgraph conditioning to a restricted family of spanning degree-two subgraphs with prescribed local pair counts. Its main new ingredient is an exact asymptotic formula for the probability that randomly wired paths of prescribed endpoint types close into one cycle, which we apply after conditioning on the common edges of two such subgraphs. Finally, in the spirit of Cooper's theorem that the union of two random permutations has no directed Hamilton cycle, we show that random lifts of directed bases with in- and outdegree two and a connected tail--head split, such as the complete bidirected triangle, are non-Hamiltonian with high probability.
+\end{abstract}
+
+\section{Statement and strategy}
+Fix a finite connected loopless $d$-regular graph $G$ with $g$ vertices and $m$ edges, $d\ge3$. Parallel edges are allowed and distinguished. Replace every vertex by $n$ labelled points and every edge by an independent uniform bijection between its two fibres. Write $N=gn$ and let $X_{\rm all}$ count undirected Hamilton cycles in the resulting lift. All limits are for fixed $G$ and $n\to\infty$.
+
+\begin{thm}\label{th:main}
+With probability tending to one the lift is Hamiltonian. More precisely, writing $h$ for binary entropy in nats, with $\log 0=-\infty$,
+\[
+ \frac{\log X_{\rm all}}{N}\ \xrightarrow{\Prob}\
+ \log\binom d2-\frac d2 h(2/d).
+\]
+\end{thm}
+
+Linial asked in 2005 whether random lifts of regular graphs are Hamiltonian \cite{linial}. We use the connected formulation of \L{}uczak, Witkowski and Witkowski \cite[Problem~2]{lww}, since disconnected bases have disconnected lifts. The case $K_4$ is Problem~41 in Frieze's bibliography \cite{frieze}. Burgin, Chebolu, Cooper and Frieze \cite{bccf} proved Hamiltonicity of random lifts of $K_h$ and $K_{h,h}$ for all sufficiently large $h$. Theorem~1 of \cite{lww} covers bases of minimum degree at least five that contain two edge-disjoint Hamilton cycles with nonbipartite union. Neither result covers $K_4$, or cubic and quartic bases in general. Greenhill, Janson and Ruci\'nski \cite{gjr} proposed small subgraph conditioning \cite{rw,janson} for this question and used it for perfect matchings in lifts. That suggestion is the starting point here. Section~\ref{sec:all} also gives an asymptotic equivalent for the expected number of Hamilton cycles and a limit law for the full count divided by its mean.
+
+We count a restricted family of spanning degree-two subgraphs, called covers. Every fibre must have a prescribed, almost uniform number of points using each pair of incident base edges. Fixing these integers makes the second moment of covers a sum over just one overlap per base edge. An entropy inequality eliminates distant overlaps. The remaining Gaussian integral gives the precise second moment.
+
+The issue is joining the covers. In the two-cover calculation we expose the bijections on the edges used by both covers first. A shared closed cycle is fatal. Otherwise contract the shared paths. The two remaining sets of bijections are now independent, but their types remember the same path exposure. We compute the probability of joining typed paths into one cycle, including its constant. The proof is self-contained apart from standard results. We multiply the two conditional probabilities before averaging over the common edges.
+
+\step{Notation}
+Index the $2m$ incidences by $i=(v,e)$, with $\bar i$ at the other end of $e$, and write $F$ for this reversing permutation matrix. Let $B_{ij}=1$ if $j$ is at the vertex of $\bar i$ and $j\ne\bar i$, zero otherwise. Put
+\[
+ c=(d-1)^{-1},\qquad r=c^2,\qquad P=cB,\qquad
+ \lambda_\ell=\tr(B^\ell)/(2\ell).
+\]
+The nonbacktracking transition matrix $P$ is irreducible. Indeed one may reverse any edge by taking a detour from its far end to a cycle and back in the graph with that edge deleted. Every component there has minimum degree at least two. Concatenating such reversals with ordinary paths gives the assertion. For a matrix $K$ with simple eigenvalue one, $\dd(I-K)$ denotes the product of the remaining $1-\lambda$, with algebraic multiplicities.
+
+\section{Joining paths with prescribed endpoint types}\label{sec:join}
+
+The following calculation allows the last random wiring to be split into a
+fixed number of independent bijections. The paths may already incorporate
+arbitrary deterministic connections. A path of length zero is allowed if its
+two free ends are distinguished.
+
+\begin{lem}\label{lem:join}
+There are $s$ labelled unoriented paths with labelled ends. The $2q$ end
+types are paired by a fixed-point-free involution $i\mapsto\bar i$ with
+permutation matrix $F$, where $q$ is fixed. Put $L_i=L_{\bar i}$ for the
+number of ends of type $i$, $D=\diag(L_i)$ and $A_{ij}$ for the number of
+paths with ends of types $i,j$, counting a path twice on the diagonal.
+Independently for each pair, choose a uniform bijection between its two
+sets of ends, and join the corresponding ends. Suppose $L_i/s$ has a
+positive limit for each $i$ and $FD^{-1}A$ tends to an irreducible
+stochastic matrix $K$. Then
+\begin{equation}\label{eq:J}
+ \Prob(\text{one cycle})=(1+o(1))\frac{\sqrt{\pi}}{2\sqrt{s}}
+                  \sqrt{\dd(I-K)} .
+\end{equation}
+The limit is taken as $s\to\infty$. Here the reduced determinant of $I-K$ is the product of its nonzero
+eigenvalues, with multiplicity. No aperiodicity assumption is needed.
+\end{lem}
+
+\begin{proof}
+Write $h=1,\ldots,q$ for the pairs, choose a representative $i_h$ in
+each, and write $l_h=L_{i_h}$, so $\sum_h l_h=s$.
+
+\step{An exact count}
+Give every path an independent fair orientation, including paths with
+both ends of the same type. Represent a path directed from $i$ to $j$
+by the labelled arc $\bar i\to j$. An allowed successor starts at the
+type $\bar j$, so directed cyclic orders respecting the wiring are
+precisely Euler tours of the arcs, up to cyclic shift. Let $M$ be their
+adjacency matrix and $m_i$ their indegrees. The outdegree at $i$ is
+$L_i-m_{\bar i}$. Hence the balance event is
+\[
+ {\cal B}=\{R_h=0\text{ for all }h\},\qquad
+ R_h=m_{i_h}+m_{\bar i_h}-l_h,\quad \sum_h R_h=0 .
+\]
+On balance, work on the active types $m_i>0$. Let $\tau$ count directed
+spanning trees toward a fixed active root, taking $\tau=0$ if there is
+no such tree. The number of cyclic tours is
+$\tau\prod_{i:m_i>0}(m_i-1)!$. Indeed, prescribe a first outgoing arc
+at the root. At all other types the last exits form a tree toward the
+root. Conversely, prescribe those last exits and order the remaining
+arcs freely, subject to the first arc at the root. Following those
+orders stops at the root by balance. If any arcs remain, balance of
+the unused arcs and the unused last exits propagate an unused arc to
+the root, a contradiction. This proves the needed form of the BEST
+formula.
+
+Put $W=\tau/\prod_{i:m_i>0}m_i$ on balance and $W=0$ otherwise.
+In particular $0\le W\le1$ by the choices of exits. Each successful
+wiring gives two traversals. Dividing the oriented count by twice the
+number of wirings gives the exact probability
+\begin{equation}\label{eq:joinexact}
+ \frac12\,\E\left[
+ {\bf 1}_{\cal B}\, W
+ \prod_{h=1}^q\frac{2^{l_h}}{\binom{l_h}{m_{i_h}}}\right].
+\end{equation}
+When all types are active and the arc graph is strongly connected, set
+$P=\diag(m_i)^{-1}M$. By the directed matrix-tree theorem the principal
+cofactor at $i$ of $I-P$ is $\tau/\prod_{j\ne i} m_j$. Indeed the
+cofactors of the balanced Laplacian $\diag(m_i)-M$ agree since both
+null vectors are constant. Summing these cofactors of $I-P$ gives
+$\dd(I-P)$, as seen from the coefficient of $x$ in $\det(xI+I-P)$.
+Thus $W=\dd(I-P)/s$. To check the cofactor convention directly, expand the deleted Laplacian by row multilinearity. Each nonroot vertex chooses one outgoing arc, contributing a row $e_j^\top-e_k^\top$ for an arc $j\to k$, with the root column removed. A directed cycle makes the determinant zero by summing its rows. A tree pointing to the root gives determinant one by ordering the vertices by distance to the root. This also handles parallel arcs and loops.
+
+\step{Uniform control off the central region}
+Group paths by unordered pair of types, indexed by $a$. For each
+nonempty class choose a reference direction and let $k_a$ be its
+size and $z_a$ the number oriented that way. On the diagonal distinguish
+the two ends by their labels. The $z_a$ are independent fair binomials.
+Put $u_a=z_a/k_a-1/2$. At each of the two ends of a class write $b$
+for the deviation from $1/2$ of the fraction of paths ending there,
+so the two values are $u_a,-u_a$. The weighted average of these deviations
+at type $i$ is $v_i=m_i/L_i-1/2$, with each class end weighted by $k_a$.
+On balance $v_{\bar i}=-v_i$. Use the even convex function
+\[
+ f(x)=(1/2+x)\log(1+2x)+(1/2-x)\log(1-2x)
+ \quad (|x|\le1/2),
+\]
+with continuous endpoint values. The orientation cost and the gain
+in \eqref{eq:joinexact} are respectively
+\[
+ H=\sum_a k_af(u_a),\qquad
+ T=\frac12\sum_i L_i f(v_i)=\sum_h l_h f(v_{i_h}) \quad\text{on }{\cal B}.
+\]
+Since $f''\ge4$ in the interior, Jensen's inequality with its quadratic
+remainder gives
+\[
+ H-T\ \ge\ \sum_{\text{class ends at }i} k_a(b-v_i)^2 ,
+\]
+where the sum includes all types and counts both ends.
+
+In fact $T\le(1-\eta)H$ on balance for some $\eta>0$ and all large $s$.
+Otherwise along a sequence with $H>0$ and $(H-T)/H\to0$, divide all
+deviations by $\sqrt{H/s}$. The normalized $v_i$ are bounded since
+$f(x)$ is comparable to $x^2$ and $L_i$ is of order $s$. Pass to a
+convergent subsequence. Each class with positive limiting proportion
+forces its two limiting normalized endpoint averages to be opposites,
+by the remainder bound. Balance also makes partners opposite. Hence
+the limiting normalized averages agree along every transition of $K$,
+and by irreducibility they are constant and therefore zero. This gives
+$T/H\to0$, a contradiction.
+
+Here and below constants may depend on the limiting data. Stirling's
+bounds give, uniformly for $0\le z\le k$,
+\[
+ 2^{-k}\binom{k}{z}
+ \le C_\eta (k+1)^{-1/2}
+       e^{-(1-\eta/2)k f(z/k-1/2)},\qquad
+ \frac{2^k}{\binom{k}{z}}
+ \le C\sqrt{k+1}\, e^{k f(z/k-1/2)} .
+\]
+In the first inequality the loss in the exponent absorbs the
+prefactor near the endpoints. Thus the contribution at a balanced
+vector $z$ in \eqref{eq:joinexact} is at most
+\[
+ C s^{q/2} W \prod_a (k_a+1)^{-1/2}
+ \exp\left(-c_0\sum_a\frac{(z_a-k_a/2)^2}{k_a+1}\right)
+\]
+for some $c_0>0$. When $H\le\epsilon s$ for sufficiently small fixed
+$\epsilon$, all entries of $M/s$ are within $O(\sqrt\epsilon)$ of
+those of $FA/(2s)$ by Cauchy--Schwarz. All types are then active
+and irreducibility persists, giving $W=O(1/s)$. The region
+$H>\epsilon s$ contributes exponentially little even using $W\le1$,
+since the number of classes is bounded and $f(x)=O(x^2)$.
+
+Contract each pair of types to one vertex. The classes of positive
+limiting proportion between these vertices form a connected graph
+by irreducibility of $K$. Choose $q-1$ classes forming a spanning tree.
+Varying their $z_a$ by one changes $R$ by the signed incidence columns
+of this tree. Deleting any one row gives a unimodular matrix, by leaf
+elimination. Given the other $z_a$, there is exactly one integral
+choice of the tree variables for balance before imposing their ranges.
+Their prefactors contribute $O(s^{-(q-1)/2})$. Summing the remaining
+Gaussian bounds over all integers shows that the part with any
+$|z_a-k_a/2|>B\sqrt{k_a+1}$ is
+$O(s^{-1/2} e^{-c_1 B^2})$ for fixed $B\ge1$ as $s\to\infty$,
+for some $c_1>0$. To obtain this bound one can reserve half of the
+Gaussian exponent for the tail before summing. For $q=1$ the tree
+is empty.
+
+\step{The central integral}
+Set $S=\lim D^{-1/2} A D^{-1/2}$ and
+$y_i=2(m_i-L_i/2)/\sqrt{L_i}$. Before imposing balance, $y$ has a
+centered normal limit $Y$ with covariance $I-S$. Indeed a path
+between distinct types contributes opposite fluctuations to its ends
+and a diagonal path contributes none. This gives covariance
+$I-D^{-1/2}AD^{-1/2}$ exactly, and the limit follows by the binomial
+central limit theorem for the finitely many classes. Write $U,V$ for
+the matrices with columns $(e_{i_h}+e_{\bar i_h})/\sqrt2$ and
+$(e_{i_h}-e_{\bar i_h})/\sqrt2$ respectively. Then
+\[
+ (U^\top y)_h=\sqrt{2/l_h}\,R_h,\qquad
+ U^\top y\perp w_s=(\sqrt{l_h/s})_{h=1}^q .
+\]
+Let $w=\lim w_s$. The balanced lattice cell volume in $w_s^\perp$ is
+\[
+ \Delta_s=\left(\frac{2^{q-1}s}{\prod_h l_h}\right)^{1/2}.
+\]
+Indeed the basis vectors are
+$\sqrt{2/l_h}\,e_h-\sqrt{2/l_q}\,e_q$ for $h<q$ and the Gram
+matrix is
+$\diag(2/l_h)_{h<q}+(2/l_q)\one\one^\top$,
+with determinant $\Delta_s^2$. For $q=1$ the balance constraint is automatic and $\Delta_s=1$. The tree calculation above shows that
+there is no additional index. Let $G$ denote the restriction of
+$U^\top(I-S)U$ to $w^\perp$. It is positive definite there since the
+limiting tree fluctuations span that space.
+
+For clarity, the local normal calculation at balance gives, for every
+bounded continuous $g$,
+\begin{equation}\label{eq:joinlocal}
+ \frac{\E[{\bf 1}_{\cal B}\,g(y)]}{\Delta_s}
+ \ \longrightarrow\
+ \frac{\E[g(Y)\mid U^\top Y=0]}
+      {(2\pi)^{(q-1)/2}\sqrt{\det G}} .
+\end{equation}
+To see this directly, center the variables for classes of positive
+limiting proportion and divide by $\sqrt{s}$. Use as coordinates
+$(R_1,\ldots,R_{q-1})/\sqrt{s}$ together with the scaled nontree
+variables of these classes. The absolute Jacobian is one by the
+tree determinant. Conditional on all sublinear classes, their effect
+is a translation tending to zero in probability on this scale, since their total variance is $o(s)$. For any realization of those variables, conditioning also on the linear nontree variables leaves at most one balanced tree assignment. Its probability is $O(s^{-(q-1)/2})$ by the maximal binomial masses. This bound is uniform in the translation and is $O(\Delta_s)$, so atypical translations are negligible even after local normalization. On
+bounded boxes Stirling's formula for each linear class gives the
+product normal density with variances $\lim k_a/(4s)$ times the
+lattice mesh volume, with uniform relative error $o(1)$. At $R=0$
+the tree entries determined by the other entries lie in their ranges
+on such boxes for all large $s$ and bounded scaled translations.
+Summing over the free coordinates is a Riemann sum, leaving the
+factor $s^{-(q-1)/2}$ for the fixed coordinates. Changing these
+coordinates to $U^\top y$ multiplies that volume by
+$s^{(q-1)/2}\Delta_s$, as computed above. Integrating the joint
+normal density on this slice gives \eqref{eq:joinlocal}. The omitted
+tails vanish after division by $\Delta_s$ by the same tree summation
+using just binomial masses, without $W$ or the reciprocal binomials.
+This argument also covers bounded or absent classes and a singular
+covariance of $Y$ away from the balance coordinates.
+
+On bounded central boxes, $P\to K$ uniformly and Stirling gives
+\[
+ W=(\dd(I-K)+o(1))/s,\qquad
+ \prod_h\frac{2^{l_h}}{\binom{l_h}{m_{i_h}}}
+ =(1+o(1))\prod_h\sqrt{\pi l_h/2}\,
+             \exp(\|V^\top y\|^2/4)
+ \quad\text{on }{\cal B}.
+\]
+The displayed product uses
+$\sum_h 2(m_{i_h}-l_h/2)^2/l_h=\|V^\top y\|^2/4$ on balance.
+The weighted tail estimate controls the unbounded exponential in this substitution.
+In particular one can apply the preceding Riemann sum argument on
+fixed boxes in the independent class variables and then let the
+boxes increase.
+
+\step{Evaluation}
+Let $B_0$ be the conditional covariance of $V^\top Y$ given
+$U^\top Y=0$. On the symmetric coordinates perpendicular to $w$
+and the antisymmetric coordinates, put $J=U^\top S V$ with range
+restricted to $w^\perp$. Then
+\[
+ B_0=I-V^\top S V-J^\top G^{-1}J,\qquad
+ I-FS\ \text{on }(Uw)^\perp\ \text{has matrix }\
+ \begin{pmatrix}G&-J\\ J^\top&I+V^\top S V\end{pmatrix}.
+\]
+Indeed $S(Uw)=Uw$, and $K$ is similar to $FS$ by the limiting
+diagonal change of scale. Thus $I-FS$ has a simple null direction
+$Uw$ and preserves its orthogonal complement. The Schur complement
+gives
+\[
+ \dd(I-K)=\det G\,\det(2I-B_0).
+\]
+The rightmost matrix is positive semidefinite since $\|S\|\le1$,
+and nonsingular by this identity, hence positive definite. Gaussian
+integration, also valid for singular $B_0$ by diagonalization, gives
+\[
+ \E[\exp(\|V^\top Y\|^2/4)\mid U^\top Y=0]
+       =2^{q/2}/\sqrt{\det(2I-B_0)} .
+\]
+Using determinant one for a zero-dimensional space, the asymptotic
+value of \eqref{eq:joinexact} is therefore
+\[
+ \frac{\dd(I-K)}{2s}
+ \left(\prod_h\sqrt{\pi l_h/2}\right)
+ \frac{\Delta_s\,2^{q/2}}{(2\pi)^{(q-1)/2}\sqrt{\dd(I-K)}}
+ =\frac{\sqrt{\pi}}{2\sqrt{s}}\sqrt{\dd(I-K)} .
+\]
+\end{proof}
+
+\section{Prescribing local pairs}
+Let $b=\binom d2$ and $p=2/d$. At each point over $v$, select a two-element subset $S$ of its incident base edges. Prescribe an inventory $m_{v,S}=n/b+O(1)$ summing to $n$ at each $v$, with the same usage $a_e=\sum_{S\ni e}m_{v,S}$ at both ends of $e$. Thus $a_e=pn+O(1)$. A compatible selection has the same status (used or unused) on both ends of every lifted edge. Such selections biject to covers of the given inventory.
+
+\step{Existence for every large $n$}
+Write $n=tb+u$ with $0\le u<b$. Start with $t$ copies of each pair. Take a perfect matching in the bipartite double cover of $G$, which exists by Hall's theorem. Indeed any left set $A$ sends $d|A|$ edges into neighbors with total degree $d|N(A)|$, and the parts have equal size. Project its edges back with multiplicities and multiply by $u$. The resulting nonnegative integers $f_e$ have sum $2u$ at every vertex. At $v$ we can add bounded \emph{signed} pair counts with indicator sum $(f_e)_{e\ni v}$. Indeed the integer span of vectors $e_i+e_j$, $i\ne j$, contains every difference $e_i-e_j$ by using a third coordinate, and hence every vector of even sum. The signed counts total $u$. Only finitely many residues and vertices occur and $t$ tends to infinity, so the final inventory is positive. This construction allows bridges and does not require a perfect matching of $G$ itself.
+
+\step{First moment}
+Fix one such inventory throughout. Let $Y$ count its covers and $X$ its single-cycle covers. Independence of the base-edge bijections gives
+\begin{equation}\label{eq:Yfirst}
+ \E Y=\frac{\prod_v(n!/\prod_S m_{v,S}!)}{\prod_e \binom n{a_e}} .
+\end{equation}
+Conditional on compatibility of a fixed selection, match used ports across each base edge by an independent uniform bijection. Unused ports have independent residual bijections. Each point supplies a path of length zero with two selected ports. The type transition of Lemma~\ref{lem:join} tends to $P$. Hence
+\begin{equation}\label{eq:Jfirst}
+ \frac{\E X}{\E Y}\sim J_N:=\frac{\sqrt\pi}{2\sqrt N}\sqrt{\dd(I-P)} ,
+ \qquad
+ \log\E X=N\left(\log b-\tfrac d2 h(p)\right)+O(\log n).
+\end{equation}
+
+The same exponential rate is an upper bound on the expected number of all covers. To see this, let $\mu$ be any law on two-subsets of $[d]$, $q_i=\mu\{S:i\in S\}$, and $\pi$ the uniform law. We have
+\begin{equation}\label{eq:KL}
+ 2\KL(\mu\Vert\pi)\ge
+ \sum_i \KL({\rm Ber}(q_i)\Vert{\rm Ber}(p)),
+\end{equation}
+with equality only for $\mu=\pi$. For the inclusion terms use the variational entropy inequality with weight $\prod_{i\in S}(q_i/p)$. The coordinate ratios $q_i/p$ and $(1-q_i)/(1-p)$ each average to one over $i$, since $\sum_i q_i=2$. The inclusion product has mean under $\pi$ at most one by the elementary symmetric mean inequality, strictly less unless the $q_i$ coincide. Thus $\KL(\mu\Vert\pi)\ge\sum_i q_i\log(q_i/p)$. Use complementary sets for the other terms, with zero weights interpreted by continuity. If the $q_i$ all coincide, the right side of \eqref{eq:KL} vanishes. This proves strictness. Equivalently,
+$\ent(\mu)-\frac12\sum_i h(q_i)\le\log b-\frac d2 h(p)$.
+Apply this at each vertex to the inventory proportions in \eqref{eq:Yfirst}. Each edge is counted twice. There are only polynomially many inventories and the factorial errors are uniformly $O(\log n)$. In particular Markov's inequality supplies the upper half of Theorem~\ref{th:main}.
+
+\section{The second moment of the cover count}\label{sec:overlap}
+
+\begin{prop}\label{prop:Y}
+For the prescribed inventories,
+\[
+ \frac{\E Y^2}{(\E Y)^2}\longrightarrow \det(I-rB)^{-1/2}.
+\]
+In the law weighted by ordered pairs of covers, the probability that any
+local joint frequency table differs by more than a fixed positive amount
+from the product of two uniform laws is exponentially small in $n$.
+\end{prop}
+
+\begin{proof}
+At each base vertex $v$, write $\mathcal A_v$ for the $b=\binom d2$
+pairs of incident edges and $\mu_v(S)=m_{v,S}/n$. Independently choose
+two assignments of this inventory to the fibre, each uniformly, and do this
+independently at the different vertices. Let $nQ_v(S,T)$ count the sites
+assigned $(S,T)$. The two margins of $Q_v$ equal $\mu_v$. For each
+incident edge $e$ put
+\[
+ h_{v,e}=n\sum_{S,T:\ e\in S\cap T}Q_v(S,T).
+\]
+Let $p_v$ be the joint mass function of the $d$ overlaps and $p_e$ the
+one-coordinate mass function at either end of $e$. Thus
+\[
+ p_e(j)=\frac{\binom{a_e}j\binom{n-a_e}{a_e-j}}{\binom n{a_e}} .
+\]
+A lift can realize both assignments only if the two overlaps agree across
+each edge. For common value $h_e$ the matching must preserve the four
+membership classes, of sizes $h_e,a_e-h_e,a_e-h_e,n-2a_e+h_e$.
+The probability is the product of the four factorials divided by $n!$.
+Relative to the square of the single-assignment probability
+$\binom n{a_e}^{-1}$ this gives $1/p_e(h_e)$. Consequently
+\begin{equation}\label{eq:jointoverlap}
+ \frac{\E Y^2}{(\E Y)^2}
+ =\sum_{h}\frac{\prod_v p_v(h_{\partial v})}{\prod_e p_e(h_e)},
+\end{equation}
+where $\partial v$ lists the incidences and the sum uses only positive
+denominator terms. This also specifies the pair law. Weight the original
+assignment pairs by the agreement indicator times $\prod_e p_e(h_e)^{-1}$
+and normalize. Given these assignments the lift bijections are independent
+uniform bijections within each of the four blocks on every edge.
+
+\step{Entropy and strictness}
+For a local table $Q$ of margins $\mu$, put
+$I(Q)=\KL(Q\Vert\mu\otimes\mu)$ and let $I_i(Q)$
+be the mutual information between the two membership indicators at
+incidence $i$. Put
+\[
+ L(Q)=I(Q)-\tfrac12\sum_i I_i(Q).
+\]
+Suppose first that $\mu$ is uniform. Apply \eqref{eq:KL} to the
+conditional law of $T$ given $S$ under $Q$ and average over $S$. This gives
+\[
+ 2I(Q)\ \ge\ \sum_i I(S\,\mathord{;}\,\one_{\{i\in T\}})
+ \ \ge\ \sum_i I_i(Q).
+\]
+The first inequality is strict unless all conditional laws are uniform.
+The second holds because replacing $S$ by its $i$th indicator can
+only reduce information, by convexity of relative entropy. Hence
+$L(Q)>0$ except at the product law.
+
+We need uniform quadratic separation for the rounded margins.
+Put $p_i=\mu(i\in S)$, $s_i=p_i(1-p_i)$ and
+$u_i(S)=(\mathbf 1_{\{i\in S\}}-p_i)/\sqrt{s_i}$. Write
+$Q=(1+f)\mu\otimes\mu$ with both conditional means of $f$ zero.
+Inner products below use the product law. Taylor expansion gives
+\[
+ 2L(Q)=\|f\|_2^2-\tfrac12\sum_i
+ \langle f,u_i\otimes u_i\rangle^2+O(\|f\|_2^3).
+\]
+Indeed the joint density of the two binary indicators relative to the
+product of their margins differs from one by the projection onto
+$u_i\otimes u_i$. The Gram matrix of these functions converges to
+\[
+ K=(1-r)I_d+r\mathbf 1\mathbf 1^{\mathsf T},
+\]
+since distinct membership indicators in a uniform pair have correlation
+$-1/(d-1)$. Its largest eigenvalue is $1+(d-1)r<2$. The expansion is
+uniform near the limiting product because all reference probabilities
+are bounded below. By compactness and the strict inequality away from
+that product, some $\kappa>0$ therefore gives, for all large $n$,
+\begin{equation}\label{eq:overlapgap}
+ L(Q_v)\ge\kappa\|Q_v-\mu_v\otimes\mu_v\|^2
+\end{equation}
+in Euclidean table norm.
+
+\step{Lattice and tails}
+A table with fixed margins has $l=(b-1)^2$ free integer counts, obtained
+by dropping the last row and column. On integer differences the overlap
+map is onto $\mathbb Z^d$. Indeed a rectangular move with rows $A,A'$
+and columns $C,C'$ changes the overlap by the coordinatewise product of
+$\mathbf 1_A-\mathbf 1_{A'}$ and $\mathbf 1_C-\mathbf 1_{C'}$.
+For distinct $i,j,k$ choose the differences to be
+$e_i-e_j$ and $e_i-e_k$, respectively, using rows $\{i,k\},\{j,k\}$ and columns $\{i,j\},\{k,j\}$. The result is $e_i$, including for $d=3$. Thus integral lifts of
+the coordinate vectors and an integer basis of the kernel form a lattice
+basis. Gluing along the edges leaves $m+g(l-d)=gl-m$ free integer
+coordinates, namely the common overlaps and the local kernel coordinates. The affine system has an integer point, for example the diagonal tables pairing each assignment with itself. Translating to the real product centers can shift the mesh but does not change its covolume.
+
+For clarity, expand the numerator in \eqref{eq:jointoverlap} into tables.
+Each local table has probability
+\[
+ \frac{\prod_S (n\mu_v(S))!^2}{n!\prod_{S,T}(nQ_v(S,T))!}.
+\]
+By Stirling's bounds the summand for a tuple of tables is at most a
+polynomial in $n$ times $\exp(-n\sum_v L(Q_v))$, since each edge
+information occurs twice in the local sums. There are only polynomially
+many tables. This proves exponential suppression outside any fixed
+neighborhood of the products, before normalization. In a sufficiently
+small fixed neighborhood all cells and all four edge blocks have sizes
+bounded below by a positive multiple of $n$. The local prefactors are
+then at most $C n^{-l/2}$ per table and $C\sqrt n$ per inverse edge mass.
+By \eqref{eq:overlapgap} the full summand is bounded by
+\[
+ C n^{-(gl-m)/2}
+ \exp\left(-\kappa n\sum_v\|Q_v-\mu_v\otimes\mu_v\|^2\right).
+\]
+The products agree on the real overlap centers $a_e^2/n$ in count units.
+The fixed lattice basis identifies the exponent with a negative definite
+quadratic form in centered free counts divided by $\sqrt n$, up to a
+constant bound by norm equivalence. Comparison with Gaussian integrals
+therefore makes the contribution of
+$\max_e|h_e-a_e^2/n|>M\sqrt n$ vanish as $M\to\infty$, uniformly in
+the limit in $n$.
+
+\step{Central sum}
+Put $s=p(1-p)$ and $x_e=(h_e-a_e^2/n)/(s\sqrt n)$.
+Writing $\phi_K$ for the centered normal density of covariance $K$ and
+$\phi_1$ for the standard univariate density, uniformly on bounded $x$
+we have
+\[
+ p_v(h_{\partial v})=(s\sqrt n)^{-d}
+     \bigl(\phi_K(x_{\partial v})+o(1)\bigr),\qquad
+ p_e(h_e)=(s\sqrt n)^{-1}\bigl(\phi_1(x_e)+o(1)\bigr).
+\]
+Here is a verification of the local limit used in the first formula.
+Sample $n$ independent pairs with law $\mu_v\otimes\mu_v$, then condition
+on both margins. Before conditioning use the vector of the first $b-1$
+indicators from each margin and the $d$ overlap indicators. Support
+differences span the full integer lattice, since the rectangular moves
+supply the last $d$ unit vectors and the margin projections span the rest.
+For this vector and the margin vector alone, Fourier inversion gives the
+usual Gaussian local limit. Indeed off any neighborhood of zero on the
+torus the characteristic function is uniformly bounded away from modulus
+one by full span and convergence to positive cell probabilities. Near
+zero the centered characteristic function has logarithm
+$-t^{\mathsf T}\Sigma_n t/2+O(|t|^3)$ with uniformly positive definite
+covariance $\Sigma_n$. Rescaling by $\sqrt n$ gives convergence by
+Gaussian domination, uniformly in the bounded centered target.
+Dividing at the mean margins yields the conditional covariance given by
+linear regression. The residual of the $i$th product indicator is
+$(\one_{i\in S}-p_i)(\one_{i\in T}-p_i)=s_i u_i(S)u_i(T)$, giving limiting covariance $s^2K$. The second
+formula follows by the same calculation for one coordinate.
+
+Let $U$ duplicate each edge coordinate onto its two incidences and
+$\mathcal K$ be block diagonal with $g$ blocks $K$. As $gd=2m$ the
+central sum is a Riemann sum for a Gaussian integral with precision matrix
+$D_0=U^{\mathsf T}\mathcal K^{-1}U-I_m$. This matrix is positive
+definite because $U^{\mathsf T}U=2I_m$ and $\lambda_{\max}(K)<2$.
+Passing first to the limit on bounded boxes and then using the tails gives
+\[
+ \lim_{n\to\infty}\frac{\E Y^2}{(\E Y)^2}
+  =(\det\mathcal K\det D_0)^{-1/2}.
+\]
+Finally $UU^{\mathsf T}=I+F$. By Sylvester's determinant identity,
+\[
+ \det\mathcal K\det D_0
+ =(-1)^m\det(\mathcal K-UU^{\mathsf T})
+ =\det(I-(\mathcal K-I)F)=\det(I-rB),
+\]
+using $\det F=(-1)^m$ and the nonbacktracking transition on incidences
+(here $(\mathcal K-I)F=rB^{\mathsf T}$). The positive limit also justifies the earlier
+exponential estimate after normalizing the pair law.
+\end{proof}
+
+\section{Two covers and their common paths}\label{sec:two}
+Use the law weighting each lift by $Y^2$ and distinguishing a uniformly chosen ordered pair of its inventory covers, called red and blue. The desired joint probability is $\E X^2/\E Y^2$. At each base vertex the empirical distribution of the two choices tends to independent uniform two-subsets by Proposition~\ref{prop:Y}. We may require convergence with exceptional probability $o(n^{-2})$, by taking a sufficiently slowly decreasing error bound in the exponential estimate for each fixed deviation. Explicitly, choose increasing thresholds $n_j$ so that the probability for tolerance $1/j$ is at most $n^{-3}$ whenever $n\ge n_j$. Use this tolerance on $[n_j,n_{j+1})$. Errors of this size are negligible even for the joint event of order $1/n$.
+
+Fix the local choices in this range with consistent edge totals. Across every base edge there are four independent uniform bijections, for the common, red-only, blue-only and unused ports. All four sizes are linear in $n$. First reveal just the common bijections. In each cover the resulting subgraph consists of paths (including isolated vertices) and cycles. In this range a cycle rules out success because there are linearly many exclusive edges. Identical Hamilton covers, for instance, lie outside the range and are already covered by the exceptional probability bound. Each path has two available ports of each cover, counted separately. Contract it in each cover. Conditional on all common bijections, the two completion experiments are independent. Both have
+\[
+ s'=\sum_e(a_e-h_e)=(\alpha+o(1))N,\qquad
+ \alpha=1-p=\frac{1-c}{1+c},
+\]
+paths, where $h_e$ is the common usage at $e$. We count paths also when cycles occur, ignoring those cycles in the path counts.
+
+\step{Probability of no common cycle}
+The counts of common cycles of each bounded length $\ell\ge2$ tend jointly to independent Poisson variables of means
+\[
+ \mu_\ell=\tr((cP)^\ell)/(2\ell)=\lambda_\ell r^\ell.
+\]
+Indeed for a rooted directed nonbacktracking base word, a point must use both incident word edges in both selections. Its number of choices is $(b^{-2}+o(1))n$ and the required common edge has probability $(p^2 n)^{-1}(1+o(1))$. Their product per step is $c^2+o(1)$. Use distinct lifted vertices, even at repeated base vertices. For finitely many vertex-disjoint cycles, sampling without replacement changes these factors by $1+o(1)$. Distinct common cycles cannot intersect. Dividing by the $2\ell$ root and direction choices gives all joint factorial moments, including for length two with parallel base edges.
+
+To control longer cycles start from any common outgoing port. At each new arrival via a common edge the fraction of eligible arrival ports whose point has a second common edge tends initially to $c<1$. This follows by conditioning two independent uniform pairs on both containing the incoming edge. For the first $\epsilon n$ steps, even after removing all exposed ports, the continuation probability is at most a fixed $\rho<1$ for sufficiently small $\epsilon>0$. Indeed the available pool has size at least $h_e-\epsilon n$ and initially at most $(c+o(1))h_e$ of its ports allow continuation. Every previously visited internal vertex has exhausted its two common ports. Through this same time horizon the chance to close at the starting point in any one step is at most $C/n$, since at most one of its ports remains available. Explore only until closure or termination. Summing over $O(n)$ starts bounds the probability of any cycle longer than $L$ by $O(\rho^{L-1})+O(n\rho^{\lfloor\epsilon n\rfloor-1})$. Therefore
+\begin{equation}\label{eq:nocommon}
+ \Prob(\text{no common cycle})\ \longrightarrow\
+ \exp(-\sum_{\ell\ge2}\mu_\ell)=\sqrt{\det(I-cP)} .
+\end{equation}
+Here $\tr P=0$ and $c<1$. All these conclusions hold along every sequence of compatible local choices tending to the stated law.
+
+
+\step{The transition after contraction}
+Start at an exclusive red port, interpreted as an arrival after crossing a specified base edge. Red uses the arriving edge and in the limit chooses its other edge uniformly among the $d-1$ alternatives. Blue avoids the arriving edge, so the other red edge is common with probability $2/(d-1)=2c$. If it is common, the next arrival is at a point with both colours using the incoming edge. Red again chooses uniformly, but now the other red edge is common with probability $c$. These probabilities are the same for each specified alternative. Fixed-length explorations have these limiting laws by sampling without replacement in linear pools. Truncating after $L$ steps costs $O(\rho^{L-1})$ by the preceding argument. Thus the limiting transition for red, and likewise for blue, is
+\begin{equation}\label{eq:K}
+ K=(1-2c)P+2c(1-c)P^2(I-cP)^{-1}.
+\end{equation}
+In Lemma~\ref{lem:join} the row of type $i$ starts at a uniformly chosen exclusive port of type $\bar i$. The calculation gives the expected entries of $FD^{-1}A$ after contraction. Every power $P^j$ with $j\ge2$ has a strictly positive coefficient in this series. For any two types take a walk in $P$ connecting them and append a return walk at the destination if necessary to obtain length at least two. Thus $K$ is entrywise positive. This includes $d=3$.
+
+The empirical entries concentrate. Transposing two images of a common bijection cuts two common edges and reconnects the pieces. Only paths with endpoints in the affected components can change their paired endpoints. There are at most four such endpoints per cover before the change, and common cycles have none. Each entry of the path count matrix consequently changes by $O(1)$. In a sequential exposure of each permutation two alternatives at a given step have completions coupled by one transposition. The bounded-difference martingale inequality over $O(n)$ steps gives error probability $\exp(-\Omega_\epsilon(n))$ for every fixed entry deviation $\epsilon n$. The denominators are fixed and linear. The conditional expectations converge uniformly in the prescribed shrinking range by the calculation along every sequence above. Adding the maximal bias to an $n^{-1/4}$ tolerance for the normalized entries gives a vanishing tolerance at cost $o(n^{-2})$. This is unconditional given the choices, without assuming independence from the event in \eqref{eq:nocommon}.
+
+\step{The constant}
+Use Lemma~\ref{lem:join} separately on the independent exclusive wirings after the common exposure. Its estimate is uniform on the shrinking neighborhoods by the sequential formulation of the lemma. On the exceptional set use probability at most one. From \eqref{eq:K},
+\[
+ I-K=(I-P)(I+cP)(I-cP)^{-1},\qquad
+ \frac{\dd(I-K)}{\dd(I-P)}
+   =\alpha\,\frac{\det(I+cP)}{\det(I-cP)} .
+\]
+The factor $\alpha$ removes the eigenvalue-one direction of $P$ from the last two determinants. It cancels $s'/N$ in the squared joining probability. Using \eqref{eq:nocommon} gives
+\[
+ \frac{\E X^2}{\E Y^2 J_N^2}\ \longrightarrow\
+ \frac{\det(I+cP)}{\sqrt{\det(I-cP)}} .
+\]
+Together with Proposition~\ref{prop:Y}, \eqref{eq:Jfirst}, and $cP=rB$, this yields
+\begin{equation}\label{eq:finalratio}
+ \frac{\E X^2}{(\E X)^2}\ \longrightarrow\ \frac{\det(I+rB)}{\det(I-rB)} .
+\end{equation}
+
+\section{Short cycles and the probability of success}
+Let $Z_\ell$ count undirected cycles of length $\ell$ in the whole lift, with parallel pairs counted at length two. For a bounded set of lengths these variables converge jointly to independent Poisson variables of means $\lambda_\ell$. The argument for common cycles now uses $n$ choices at each vertex and probability $(1+o(1))/n$ per edge. Intersecting distinct cycles have more edges than vertices in their union component and contribute $o(1)$ to every fixed factorial moment. There are only finitely many types at fixed total length.
+
+Under the law with density $X/\E X$ we claim the means become $\lambda_\ell(1+\delta_\ell)$, with independence in the limit, where
+\[
+ \delta_\ell=(-c)^\ell-c^\ell.
+\]
+First weight by $Y/\E Y$ and distinguish one cover. Draw the prescribed inventories uniformly among points in each fibre and wire the used and unused ports separately. This is the planted law by \eqref{eq:Yfirst}. On a fixed directed base word prescribe whether each successive lifted edge is used (state 1) or unused (state 0). Each point provides the joint probability for the states of two distinct incidences. Each edge divides by the marginal of its state, because its pool has size $a_e$ or $n-a_e$. Thus on summing the cyclic products the limiting factor is the trace of the $\ell$th power of the transition matrix of one status given the other,
+\[
+ Q=\begin{pmatrix}1-2c&2c\\1-c&c\end{pmatrix}.
+\]
+The eigenvalues are $1,-c$. The zero in the $00$ position when $d=3$ means that adjacent unused edges are impossible. The all-used word has weight $c^\ell$. A cycle of this word lies inside the distinguished cover and prevents that cover from being a Hamilton cycle. Other covers of the same lift are not affected.
+
+For any fixed vertex-disjoint collection of cycles without an all-used one, the required used edges form paths. Expose the prescribed wirings and contract those paths. Every type count changes by $O(1)$, and the remaining used bijections are independently uniform within their new pools. By Lemma~\ref{lem:join} the conditional probability of a single cycle is $(1+o(1))J_N$, also if unused edges have been prescribed. This cancels the normalization in passing to the $X$-weighted law. For intersecting patterns even the crude $O(n^{-1})$ bound under the $Y$-weighted law survives division by $J_N$. The joint factorial moments prove the claim, since any fixed mixed power has bounds from higher factorial moments, and the target finite vector of Poisson counts has a finite moment generating function near zero. Lengths with $\lambda_\ell=0$ are identically absent.
+
+\step{Closing the second moment}
+This is the small subgraph conditioning method of Robinson and Wormald \cite{rw} and Janson \cite{janson}, carried out directly for the restricted count $X$. The trace expansion for the logarithms in \eqref{eq:finalratio} gives
+\[
+ \log\frac{\det(I+rB)}{\det(I-rB)}
+ =\sum_{\ell\ge2}\frac{(1-(-1)^\ell)r^\ell\tr(B^\ell)}{\ell}
+ =\sum_{\ell\ge2}\lambda_\ell\delta_\ell^2<\infty.
+\]
+Only odd lengths contribute. Every $\delta_\ell>-1$. Put $U_n=X/\E X$. For independent $Z_\ell^\infty\sim{\rm Poi}(\lambda_\ell)$ put
+\[
+ W_L=\prod_{\ell=2}^L(1+\delta_\ell)^{Z_\ell^\infty}
+           \exp(-\lambda_\ell\delta_\ell).
+\]
+This mean-one martingale is bounded in $L^2$, with second moment $\exp(\sum_{\ell=2}^L\lambda_\ell\delta_\ell^2)$. Its limit $W$ is positive almost surely. Indeed the centered logarithm series has summable variances and its mean series converges absolutely. The two Poisson limits just proved give, for any bounded function $f$ of the counts through $L$,
+\[
+ \lim_n \E\big[(U_n-f(Z))^2\big]
+ =\E W^2-2\E[W_L f(Z^\infty)]+\E f(Z^\infty)^2.
+\]
+For fixed $L$ let $f_L$ be the function defining $W_L$. All $\delta_\ell\le0$, so it is bounded by $\exp(-\sum_{\ell\le L}\lambda_\ell\delta_\ell)$. The likelihood ratio of the tilted Poisson vector to the original is exactly $f_L$ on its support. Hence
+\[
+ \lim_{n\to\infty}\E\big[(U_n-f_L(Z))^2\big]
+ =\E W^2-\E W_L^2\xrightarrow[L\to\infty]{}0 .
+\] By bounded Lipschitz tests this proves $U_n\Rightarrow W$. In particular $\Prob(X=0)\to0$ and $\log U_n/N\to0$ in probability. Since $X_{\rm all}\ge X$, this proves the lower half and completes Theorem~\ref{th:main}. \hfill$\square$
+
+\section{The number of all Hamilton cycles}\label{sec:all}
+The same argument gives a sharper conclusion. In particular the normalized count concentrates at one on every bipartite base. One must sum over the inventories to see the correct power of $n$.
+
+Give the $gb$ real coordinates $x_{v,S}$ their ordinary Euclidean metric. Let $\mathcal H$ be the subspace defined by zero sums at each $v$ and equality of the two sums $\sum_{S\ni e}x_{v,S}$ at the ends of each $e$. Denote the common sum by $z_e$. Write $V$ for the Euclidean covolume in $\mathcal H$ of $\mathcal H\cap\mathbb Z^{gb}$. With $s_0=p(1-p)$ put
+\[
+ H[x]= b\sum_{v,S}x_{v,S}^2 - s_0^{-1}\sum_e z_e^2,\qquad
+ C_G=\frac{b^{gb/2}s_0^{m/2}}{V\sqrt{\det_{\mathcal H} H}} .
+\]
+Use an orthonormal basis of $\mathcal H$ for the determinant. Write $\beta=1$ for a bipartite base and $0$ otherwise, and $\psi=\log b-(d/2)h(p)$.
+
+\begin{thm}\label{th:all}
+With $J_N$ from \eqref{eq:Jfirst} and $W$ the short-cycle product from the preceding section,
+\[
+ \E X_{\rm all}\sim C_G (2\pi n)^{\beta/2} J_N e^{N\psi},
+ \qquad \frac{X_{\rm all}}{\E X_{\rm all}}\Rightarrow W
+ \quad\text{with convergence of second moments}.
+\]
+For bipartite $G$ this last convergence is in mean square to one.
+\end{thm}
+\begin{proof}
+First, $\dim\mathcal H=g(b-1)-m+\beta$. To see this, orient the base edges to write each equality as a difference. A dependence of these differences on the vertex zero-sum space assigns signed coefficients to incidences, opposite across each edge. At each vertex the sums on all pairs must agree, so all incidence coefficients there agree, by $d\ge3$. Connectivity now gives exactly $\beta$ degrees of freedom. At a vertex the Gram matrix of standardized membership indicators under uniform pairs has diagonal one and off-diagonal $-c$, hence norm $1+c$. Applying the resulting squared projection bound to the function $S\mapsto b x_{v,S}$ and summing yields
+\[
+  2\sum_e z_e^2/s_0\le (1+c)b\sum_{v,S} x_{v,S}^2 .
+\]
+In particular $H$ is positive definite.
+
+For any feasible inventory $t$ write $X_t,Y_t$ for its two counts as in Section 3. Let $x=t-n/b$ denote the coordinatewise deviations. For $\|x\|=O(\sqrt n)$, Stirling's formula in \eqref{eq:Yfirst} gives uniformly
+\[
+ \E Y_t=(1+o(1)) e^{N\psi}
+ (2\pi n)^{(m-g(b-1))/2} b^{gb/2}s_0^{m/2}
+ \exp\{-H[x]/(2n)\}.
+\]
+The linear terms vanish by the vertex sums and $\sum_e z_e=0$. For $\|x\|\le\epsilon n$ with sufficiently small fixed $\epsilon$, Taylor's bound and positivity give an upper bound of the same form with a constant prefactor and exponent $-H[x]/(4n)$. Farther out there is a strict exponential loss by \eqref{eq:KL} and compactness. Throughout $\|x\|=o(n)$ we have $\E X_t\sim J_N\E Y_t$ by Lemma~\ref{lem:join}, in the sense of every such sequence. For sufficiently small fixed $\epsilon$ the ratio is also $O(J_N)$ throughout $\|x\|\le\epsilon n$, by subsequence compactness and irreducibility for all nearby transition matrices. The admissible deviations are a translate of the integer lattice above, cut off by nonnegativity, with a bounded representative by Section 3. Thus summing the Gaussian contributes
+$(2\pi n)^{\dim\mathcal H/2}/(V\sqrt{\det_{\mathcal H}H})$
+to first order, by Riemann sums. This proves the formula for the mean.
+
+For all sequences with $\|x\|=o(n)$ the preceding second-moment and short-cycle proofs for $X_t$ apply unchanged. Indeed the overlap argument takes limits of the margins, using their exact values for centering. Its strict quadratic bound is uniform near uniform margins. All path and short-cycle calculations require only convergence of the local proportions. In particular, for fixed $L$ and the bounded function $f_L$ defining $W_L$, the squared error in approximating $X_t/\E X_t$ by $f_L(Z)$ has the same limit for every such sequence. This is uniform on $\|x\|\le n^{2/3}$ by contradiction along a subsequence.
+
+We check the outer inventories also in second moment. At a vertex let $Q$ now be any joint law of two pairs $S,T$ and $Q_i$ its two-bit membership law. Write $\pi$ for the uniform pair law and $\nu={\rm Ber}(p)$. Then
+\[
+ D(Q\Vert\pi^{\otimes 2})\ \ge \tfrac12\sum_i D(Q_i\Vert\nu^{\otimes 2}),
+\]
+where $D$ denotes relative entropy. Apply \eqref{eq:KL} to $S$ and to $T$ given $S$, then use convexity to condition on just the first membership bit in each coordinate. Equality requires the product of uniform pair laws. Expanding the count $\E Y_t^2$ into joint types, its exponential rate is $2N\psi$ minus $n$ times the sum of these gaps, with $O(\log n)$ error per log summand. Indeed the vertex multinomials supply $n\ent(Q)$ and the inverse edge multinomials subtract $n\ent(Q_i)$ once per edge. The linear cross-entropy terms are constant after summation because each pair has size two. This proves strict exponential suppression outside $\|x\|\le\epsilon n$. Inside this neighborhood the same gap at each vertex is the sum of the two marginal gaps from \eqref{eq:KL} (with factor one half) and $L(Q)$ of Section 4. The latter is nonnegative by \eqref{eq:overlapgap} for all sufficiently close margins. The former give, after summation, at least a constant times $\|x\|^2/n^2$ by the positive Hessian above. Hence
+\[
+ \sum_{\|x\|>n^{2/3}}\|X_t\|_{L^2}
+ \le\sum_{\|x\|>n^{2/3}}(\E Y_t^2)^{1/2}
+ =o(\E X_{\rm all}),
+\]
+since the number of types and inventories is polynomial. Let $A_n$ be the central set $\|x\|\le n^{2/3}$ and $w_t=\E X_t/\E X_{\rm all}$. For fixed $L$ the triangle inequality gives
+\[
+ \left\|\frac{X_{\rm all}}{\E X_{\rm all}}-f_L(Z)\right\|_2
+ \le\sum_{t\in A_n}w_t\left\|\frac{X_t}{\E X_t}-f_L(Z)\right\|_2
+ +\frac{\sum_{t\notin A_n}\|X_t\|_2}{\E X_{\rm all}}
+ +\|f_L\|_\infty\sum_{t\notin A_n}w_t .
+\]
+The last two terms vanish, and the first has upper limit at most $(\E W^2-\E W_L^2)^{1/2}$. Let $L$ increase. Bounded Lipschitz tests give the distributional limit, and the reverse triangle inequality for norms gives convergence of second moments, since $\|f_L(Z)\|_2\to\|W_L\|_2$ for each fixed $L$. Bipartite bases have no odd closed words, so $W=1$ there.
+\end{proof}
+
+\step{A closed form for the mean}
+The lattice constant admits a useful check. Let $A_G$ count edge multiplicities in the adjacency matrix, set $L_G=dI-A_G$ and $Q_G=dI+A_G$, and let $\tau(G)$ count spanning trees with edges distinguished. Then
+\[
+ \frac{\E X_{\rm all}}{e^{N\psi}}\ \sim \begin{cases}
+ \pi\sqrt{(d-2)/d},&G\text{ bipartite},\\[2pt]
+ \sqrt{\pi(d-2)\tau(G)/(n\det Q_G)},&G\text{ nonbipartite}.
+ \end{cases}
+\]
+We derive this expression from Theorem~\ref{th:all}. Use $\operatorname{det}_{*}$ for the product of the nonzero eigenvalues of a symmetric matrix. On the vertex zero-sum space $E$ let $T$ take pair coordinates to their incidence sums, and let $R$ take the differences of those sums along oriented edges. Then $\mathcal H=\ker R$. At each vertex $TT^\top=(d-2)(I-\one\one^\top/d)$ by counting pairs and projecting off constants. On $\ker T$ the form $H$ has eigenvalue $b$ with multiplicity $g(b-d)$. On its orthogonal complement in $\mathcal H$, $2\sum_e z_e^2=(d-2)\|x\|^2$, giving the other eigenvalue $d(d-2)/4$ with multiplicity $m-g+\beta$.
+
+The lattice $\Lambda=E\cap\mathbb Z^{gb}$ has covolume $b^{g/2}$ by taking differences from a last coordinate in each fibre. Write $D_G$ for the vertex-by-edge oriented incidence matrix. The image $R\Lambda$ is generated by $D_{G,ve}e_e-D_{G,vf}e_f$ over incident edges $e,f$, since differences of pairs realize all local coordinate differences. In the quotient these relations identify all edge generators up to sign. With a bipartition orient all edges from one part to the other, so the image is the integer sum-zero lattice of covolume $\sqrt m$. Otherwise following an odd cycle equates a generator with its negative. Total parity is preserved and surjects onto $\mathbb Z/2$, so the image has index two. Denote its covolume by $a$, respectively $\sqrt m$ or $2$.
+
+Extending a basis of $\ker R\cap\Lambda$ by lifts of an image basis and projecting the latter orthogonally off the kernel gives $V=b^{g/2}\sqrt{\operatorname{det}_{*}(RR^\top)}/a$. Indeed the volume expansion of $R$ on that complement is the product of its nonzero singular values. Since $D_GD_G^\top=L_G$,
+\[
+ RR^\top=(d-2)(2I-D_G^\top D_G/d),\qquad
+ \operatorname{det}_{*}(RR^\top)=(d-2)^{m-\beta}2^{m-g}d^{\beta-g}\operatorname{det}_{*} Q_G .
+\]
+For the last identity compare the nonzero spectra of the two Gram matrices, accounting for the $m-g$ additional zero eigenvalues of $D_G^\top D_G$.
+
+Let $C$ indicate the vertex of each incidence, so $B=F(CC^\top-I)$, $C^\top C=dI$ and $C^\top FC=A_G$. Factoring out $I+uF$ and using Sylvester's identity yields
+\[
+ \det(I-uB)=(1-u^2)^{m-g}\det((1+(d-1)u^2)I-uA_G).
+\]
+The factor for the constant vector is $(1-u)(1-(d-1)u)$. Divide by $1-(d-1)u$ and put $u=c$ to obtain $\dd(I-P)=(1-c^2)^{m-g}(1-c)c^{g-1}\operatorname{det}_{*}L_G$. Substitution gives
+\[
+ C_G^2\dd(I-P)=(d-2)(4/d^2)^\beta a^2\frac{\operatorname{det}_{*} L_G}{\operatorname{det}_{*} Q_G}.
+\]
+In the bipartite case a diagonal sign change conjugates $L_G$ to $Q_G$. Otherwise $Q_G$ is nonsingular since its quadratic form sums $(x_u+x_v)^2$ over edges. The matrix-tree identity $\operatorname{det}_{*} L_G=g\tau(G)$ and Theorem~\ref{th:all} finish the calculation.
+\step{Example}
+For two vertices joined by three parallel edges, the three omission counts agree at both vertices and sum to $n$. Thus $V=2\sqrt3$, $H$ has both eigenvalues $3/4$ on $\mathcal H$, and $\dd(I-P)=9/8$. The predicted mean is $\pi(4/3)^n/\sqrt3$ to first order. There is an independent finite formula. For $n\ge2$, let $w$ run through proper cyclic edge colourings on $2n$ indexed positions with three named colours, and $a_i(w)$ count colour $i$. Then
+\[
+ \E X_{\rm all}=\frac1{2n\,n!}\sum_w\prod_{i=1}^3(n-a_i(w))!.
+\]
+Indeed the $n!^2/(2n)$ alternating cyclic orders each require three prescribed partial matchings, one per colour. The ratio of this exact formula to the prediction at $n=100$ is $0.986526$.
+
+\clearpage
+\section{A different outcome for directed lifts}
+Frieze \cite[\S6.5, Problem 60]{frieze} asks for high-probability Hamiltonicity of a random lift of the complete bidirected triangle. With independent bijections for the two opposite arcs, as in \cite{cf}, the conclusion is reversed. Cooper \cite{cooper} proved that the union of two independent uniform random permutations of $[n]$ has no directed Hamilton cycle with high probability. That digraph is the random lift of one vertex with two loops. The proposition below extends this conclusion to simple bases. For in- and outdegree at least three, Cooper, Frieze and Molloy \cite{cfm} proved that random regular digraphs are Hamiltonian with high probability.
+
+\begin{prop}
+For any fixed finite simple directed base of indegree and outdegree two whose bipartite tail--head split is connected, a random $n$-lift is non-Hamiltonian with probability tending to one.
+\end{prop}
+\begin{proof}
+The split graph is a single even cycle. Its random lift has $C$ components, with $C$ distributed as the cycle count of a uniform permutation of $n$ letters, by taking the product of successive independent bijections or inverses. In particular $C/\log n\to1$ in probability, by the independent Bernoulli insertion construction of a uniform permutation. Each component offers exactly two perfect matchings. After generating the split lift we can identify heads with tails using an independent uniform bijection inside each original vertex fibre, since conditional on these bijections the relabelled arc maps still have the required independent uniform law.
+
+Fix one of the $2^C$ matchings and reveal every identification except that in one fibre. A closed cycle already present precludes a spanning cycle. Otherwise the paths induce a bijection of the $n$ open ends across the remaining fibre. Its composition with the last uniform identification is one cycle with probability $1/n$. Thus the conditional chance that any matching succeeds is at most $\min(1,2^C/n)$, which tends to zero in probability and in mean since $\log 2<1$. The split of the bidirected triangle is a six-cycle.
+
+The same proof gives a rate. For $0<t<1$ apply $\min(1,x)\le x^t$ and the Bernoulli insertion formula to obtain
+\[
+ \Prob(\text{Hamiltonian})\le n^{-t}\prod_{j=1}^n\left(1+\frac{2^t-1}j\right)
+ =O\big(n^{2^t-1-t}\big).
+\]
+Taking $t=\log(1/\log 2)/\log 2$ gives an upper bound $O(n^{-0.086})$.
+\end{proof}
+
+
+\paragraph{Acknowledgments.}
+This work was developed with material assistance from Beyond, the research system operated by Nth Research Collective. The author takes sole responsibility for all results, proofs, and text.
+
+\begin{thebibliography}{9}\small
+\bibitem{bccf} K. Burgin, P. Chebolu, C. Cooper and A. Frieze, \emph{Hamilton cycles in random lifts of graphs}, European J. Combin. \textbf{27} (2006), 1282--1293.
+\bibitem{cf} P. Chebolu and A. Frieze, \href{https://doi.org/10.1137/060670808}{\emph{Hamilton cycles in random lifts of directed graphs}}, SIAM J. Discrete Math. \textbf{22} (2008).
+\bibitem{cooper} C. Cooper, \emph{The union of two random permutations does not have a directed Hamilton cycle}, Random Structures Algorithms \textbf{17} (2001), 95--98.
+\bibitem{cfm} C. Cooper, A. Frieze and M. Molloy, \emph{Hamilton cycles in random regular digraphs}, Combin. Probab. Comput. \textbf{3} (1994), 39--50.
+\bibitem{frieze} A. Frieze, \href{https://arxiv.org/abs/1901.07139v28}{\emph{Hamilton cycles in random graphs: a bibliography}}, arXiv:1901.07139v28 (3 July 2026), Problems 41 and 60.
+\bibitem{gjr} C. Greenhill, S. Janson and A. Ruci\'nski, \href{https://arxiv.org/abs/0907.0958}{\emph{On the number of perfect matchings in random lifts}}, Combin. Probab. Comput. \textbf{19} (2010), especially Sections 1 and 5.
+\bibitem{janson} S. Janson, \emph{Random regular graphs: asymptotic distributions and contiguity}, Combin. Probab. Comput. \textbf{4} (1995), 369--405.
+\bibitem{linial} N. Linial, \href{https://www.cs.huji.ac.il/~nati/PAPERS/lifts_talk.pdf}{\emph{Lifts of graphs}}, lecture slides, 2005, slide 28, Problem 2.
+\bibitem{lww} T. \L{}uczak, \L{}. Witkowski and M. Witkowski, \href{https://arxiv.org/abs/1306.2057}{\emph{Hamilton cycles in random lifts of graphs}}, European J. Combin. \textbf{49} (2015), 105--116, Problem 2 and Theorem 1.
+\bibitem{rw} R. W. Robinson and N. C. Wormald, \emph{Almost all regular graphs are Hamiltonian}, Random Structures Algorithms \textbf{5} (1994), 363--374.
+\end{thebibliography}
+\end{document}
