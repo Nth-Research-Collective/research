@@ -12,7 +12,8 @@ This paper is not peer reviewed.
 
 ## Paper and archive
 
-- Publication and permanent archive: [doi:10.5281/zenodo.25464226](https://doi.org/10.5281/zenodo.25464226)
+- Publication and permanent archive: [doi:10.5281/zenodo.25465103](https://doi.org/10.5281/zenodo.25465103)
+- Version 2 corrects Theorem 1(c): it now compares against Theorem 5 as published in TMLR (02/2026), where beta sits outside the inner square root. The same finite witness exceeds that bound by a factor above 2^58. Version 1 compared against an earlier author-hosted form of the bound.
 - All versions: [doi:10.5281/zenodo.25464225](https://doi.org/10.5281/zenodo.25464225)
 - [PDF](paper/paper.pdf) and LaTeX source ([paper.tex](paper/paper.tex))
 - [Checks](paper/checks/): what the script verifies

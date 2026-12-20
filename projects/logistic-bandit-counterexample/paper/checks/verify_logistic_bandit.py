@@ -147,7 +147,13 @@ def verify_main_counterexample(e_lo, e_hi):
     assert Q(beta * T, 2 * d) < 2 ** 156
     assert 3 + 6 * (2 ** 78) < 2 ** 81
     assert 2 * beta * T >= d
-    tmlr_thm5_sq_upper = prefactor ** 2 * T * 81
+    draft_thm5_sq_upper = prefactor ** 2 * T * 81  # author-hosted copy: beta inside the inner root
+    assert br_lower ** 2 > (2 ** 116) * draft_thm5_sq_upper
+    # Journal (TMLR 02/2026) Theorem 5: (4d/alpha) sqrt(T log(3 + 6 beta sqrt(T/(2d)))).
+    assert 10 * prefactor == 655520 < 2 ** 20
+    assert 2 * d > 2 ** 13 and Q(T, 2 * d) < 2 ** 148  # so sqrt(T/(2d)) < 2^74
+    assert 3 + 6 * beta * 2 ** 74 < 2 ** 86  # natural log below 86 < 100
+    tmlr_thm5_sq_upper = prefactor ** 2 * T * 86
     assert br_lower ** 2 > (2 ** 116) * tmlr_thm5_sq_upper
     assert 3 + Q(6 * beta * T, d) < 2 ** 164
     assert br_lower ** 2 > (100 * d / s) ** 2 * T * 164
