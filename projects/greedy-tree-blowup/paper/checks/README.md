@@ -2,7 +2,7 @@
 
 Stdlib-only Python 3 verification suite accompanying the manuscript:
 
-> **Greedy Top-Down Decision Trees for Monotone Functions Have Worst-Case Size $\exp(\Theta(\min\{n,(\log s)^{3/2}\}))$**  
+> **The Smallest Greedy Top-Down Decision Tree That $\varepsilon$-Approximates a Monotone Function Has Worst-Case Size $\exp(\Theta(\min\{n,(\log s)^{3/2}\}))$**  
 > Ian D'Ambrosio, Nth Research Collective
 
 ## Requirements

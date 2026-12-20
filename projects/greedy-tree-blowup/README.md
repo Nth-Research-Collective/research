@@ -1,4 +1,4 @@
-# Greedy Top-Down Decision Trees for Monotone Functions Have Worst-Case Size exp(Θ(min{n, (log s)^{3/2}}))
+# The Smallest Greedy Top-Down Decision Tree That ε-Approximates a Monotone Function Has Worst-Case Size exp(Θ(min{n, (log s)^{3/2}}))
 
 ## Result
 
@@ -10,7 +10,8 @@ This paper is not peer reviewed.
 
 ## Paper and archive
 
-- Publication and permanent archive: [doi:10.5281/zenodo.25464062](https://doi.org/10.5281/zenodo.25464062)
+- Publication and permanent archive: [doi:10.5281/zenodo.25465111](https://doi.org/10.5281/zenodo.25465111)
+- Version 2 retitles the paper to state that the theorem controls the smallest qualifying greedy tree with error at most ε. The mathematics is unchanged.
 - All versions: [doi:10.5281/zenodo.25464061](https://doi.org/10.5281/zenodo.25464061)
 - [PDF](paper/paper.pdf) and LaTeX source ([paper.tex](paper/paper.tex))
 - [Checks](paper/checks/): what the script verifies
