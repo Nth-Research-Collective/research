@@ -25,6 +25,8 @@ Read the papers. Run the checks. Challenge the results.
 | [Exact last-iterate exponent for predetermined-step SGD](projects/sgd-last-iterate-exponent/) | Optimization; machine learning | Preprint | [Publication](https://doi.org/10.5281/zenodo.25464064) · [Verification](projects/sgd-last-iterate-exponent/paper/checks/) |
 | [A finite logistic bandit refutes a published information-ratio bound](projects/logistic-bandit-counterexample/) | Learning theory; bandit algorithms | Preprint | [Publication](https://doi.org/10.5281/zenodo.25465103) · [Verification](projects/logistic-bandit-counterexample/paper/checks/) |
 | [Ordinary Thompson sampling has Bayesian regret at most 2d√T in linear bandits](projects/thompson-sampling-optimal/) | Learning theory; bandit algorithms | Preprint | [Publication](https://doi.org/10.5281/zenodo.25465119) · [Verification](projects/thompson-sampling-optimal/paper/checks/) |
+| [Worst-case realizable list replicability is 2^Θ(d) for Littlestone dimension d](projects/list-replicability-exponent/) | Learning theory; online learning | Preprint | [Publication](https://doi.org/10.5281/zenodo.25466792) · [Verification](projects/list-replicability-exponent/paper/checks/) |
+| [The sharp separator constant in Simon's inequality for the Potts and random-cluster models](projects/potts-separator-sharp/) | Probability; statistical mechanics | Preprint | [Publication](https://doi.org/10.5281/zenodo.25466801) · [Verification](projects/potts-separator-sharp/paper/checks/) |
 
 ## Beyond
 

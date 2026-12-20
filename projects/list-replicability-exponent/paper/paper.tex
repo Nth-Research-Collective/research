@@ -1,0 +1,573 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+
+\hypersetup{
+  pdftitle={Worst-case realizable list replicability is 2\string^Theta(d) for Littlestone dimension d},
+  pdfauthor={Ian D'Ambrosio}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\LD}{\operatorname{Ldim}}
+\newcommand{\LR}{\operatorname{LR}}
+\newcommand{\VC}{\operatorname{VCdim}}
+\newcommand{\err}{\operatorname{err}}
+\newcommand{\herr}{\widehat{\operatorname{err}}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\HH}{\mathcal{H}}
+\newcommand{\GG}{\mathcal{G}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+
+\setlength{\emergencystretch}{2em}
+
+\title{Worst-case realizable list replicability is \texorpdfstring{$2^{\Theta(d)}$}{2\string^Theta(d)} for Littlestone dimension \texorpdfstring{$d$}{d}}
+\author{Ian D'Ambrosio\\Nth Research Collective}
+\date{December 20, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We determine the exponential order of the worst-case realizable list replicability number as a function of Littlestone dimension, a quantitative question studied by Bun, Livni, and Moran (2020), Chase, Moran, and Yehudayoff (2023), Chase, Chornomaz, Moran, and Yehudayoff (2023), and Blondal, Hatami, Lalov, and Tretiak (2026). For every integer $d \ge 1$, over all nonempty classes $\HH \subseteq \{0,1\}^X$ of total binary functions of Littlestone dimension $d$ on a countable domain $X$, we prove that the aggregate realizable list replicability number $\LR(\HH) = \sup_{\epsilon \in (0,1)}\LR_\epsilon(\HH)$ satisfies
+\[
+  2^{d-1} \;\le\; \sup_{X,\,\HH:\,\LD(\HH)=d} \LR(\HH) \;\le\; 8d\,2^{36d} \;\le\; 2^{39d},
+\]
+with the upper bound $\LR_\epsilon(\HH) \le 8d\,2^{36d} \le 2^{39d}$ holding uniformly over the accuracy parameter $\epsilon \in (0,1)$, so the worst-case value is $2^{\Theta(d)}$. By the equivalence between list replicability and global stability, the worst-case global stability parameter is $2^{-\Theta(d)}$. This removes the $\log d$ factor from the exponent of the general upper bound $2^{O(d\min\{\log d, v^*\})}$ of Blondal, Hatami, Lalov, and Tretiak (2026) (for positive dual VC dimension $v^* \ge 1$) without any assumption on $v^*$, and yields a deterministic learner with sample complexity $2^{O(d)}\epsilon^{-2}\log(2/\epsilon)\log(2/\delta)$ and a list depending on $P$ and $\epsilon$ but independent of the confidence parameter $\delta$.
+
+The proof constructs a hierarchy of iterated pointwise majorities backed by finite-support distributions selected via a factorial penalty on Littlestone dimension. Charging a majority backed by rank $r$ exactly $r$ units ensures that expanding any hypothetical depth-$(4d-t)$ shattered tree of the $t$-th class produces a single complete binary query tree of fixed depth $4d$ whose paths all lie within $\lfloor d/12\rfloor$ errors of $\HH$, which is impossible by a path-encoding count. The same construction applies to arbitrary (non-realizable) distributions and yields a deterministic learner achieving error $(1+\eta)\inf_{h\in\HH}\err_P(h)+\epsilon$: for each fixed $\eta \in (0,1]$, the list may depend on $P$, $\eta$, and $\epsilon$ but is independent of $\delta$, and its size is at most $8d\lceil(512/\eta)^{4d}\rceil$, uniformly in $\epsilon$.
+\end{abstract}
+
+\section{Introduction and main results}\label{sec:intro}
+
+Let $X$ be a nonempty countable set and let $\HH \subseteq \{0,1\}^X$ be a nonempty class of total binary functions. Because $X \times \{0,1\}$ is countable, we equip it with the discrete $\sigma$-algebra, so every subset and every function $f : X \to \{0,1\}$ is measurable. For a probability law $P$ on $X \times \{0,1\}$, define the population error of $f : X \to \{0,1\}$ by $\err_P(f) = P(\{(x,y) \in X \times \{0,1\} : f(x) \ne y\})$. A law $P$ is \emph{realizable} by $\HH$ if some $h \in \HH$ satisfies $\err_P(h) = 0$. All upper bounds in this paper remain valid under the weaker condition $\inf_{h \in \HH}\err_P(h) = 0$.
+
+\begin{definition}[List replicability and global stability~\cite{blm,cmy}]\label{def:lr}
+Fix a nonempty class $\HH \subseteq \{0,1\}^X$. For $\epsilon \in (0,1)$ and an integer $L \ge 1$, a (possibly randomized, possibly improper) learner $\mathcal{A}$ is \emph{$(\epsilon,L)$-list replicable} for $\HH$ if for every $\delta \in (0,1)$ there exists a finite sample size $n \ge 1$ such that for every realizable law $P$ on $X \times \{0,1\}$ there exists a set $\Lambda \subseteq \{0,1\}^X$ of at most $L$ predictors satisfying
+\[
+  \PP_{S \sim P^n}[\mathcal{A}(S) \in \Lambda] \ge 1 - \delta
+  \qquad\text{and}\qquad
+  \err_P(f) \le \epsilon \quad \text{for every } f \in \Lambda.
+\]
+Here $\Lambda$ may depend on $P$, $\epsilon$, and $\delta$ (our upper-bound learner produces $\Lambda$ independent of $\delta$), is fixed before sampling, and may contain functions outside $\HH$. Write $\LR_\epsilon(\HH)$ for the least such $L$ (or $\infty$ if none exists), and define the \emph{list replicability number} by $\LR(\HH) = \sup_{\epsilon \in (0,1)} \LR_\epsilon(\HH)$.
+
+Similarly, for $\epsilon \in (0,1)$ and $\rho \in (0,1]$, a learner $\mathcal{A}$ is \emph{$(\epsilon,\rho)$-globally stable} for $\HH$ if there exists a finite sample size $n \ge 1$ such that for every realizable $P$ there is a predictor $h_P \in \{0,1\}^X$ with $\err_P(h_P) \le \epsilon$ and $\PP_{S \sim P^n}[\mathcal{A}(S) = h_P] \ge \rho$. Define $\rho_\epsilon(\HH)$ as the supremum of all achievable $\rho$, and define the \emph{global stability parameter} by $\rho(\HH) = \inf_{\epsilon \in (0,1)} \rho_\epsilon(\HH)$.
+\end{definition}
+
+A \emph{binary query tree} (or mistake tree) of depth $s \ge 0$ over $X$ is a complete rooted binary tree of depth $s$ in which each internal vertex is labeled by a point of $X$ and its two outgoing edges are labeled $0$ and $1$. It is \emph{shattered} by $\HH$ if along every root-to-leaf path there exists $h \in \HH$ matching every edge label at every queried vertex on that path. For $s = 0$, the single-leaf tree is shattered if and only if $\HH \ne \varnothing$. The \emph{Littlestone dimension} (or \emph{rank}) $\LD(\HH)$ is the largest $s \ge 0$ for which $\HH$ shatters a depth-$s$ binary query tree, or $\infty$ if unbounded, with the convention $\LD(\varnothing) = -1$. Thus $\LD(\HH) = 0$ if and only if $|\HH| = 1$. Rank is monotone under inclusion: $\GG_1 \subseteq \GG_2$ implies $\LD(\GG_1) \le \LD(\GG_2)$. Moreover, if $\LD(\HH) = r \ge 0$, then for every $x \in X$ at least one of the two restrictions $\HH_{x \to b} = \{h \in \HH : h(x) = b\}$ ($b \in \{0,1\}$) satisfies $\LD(\HH_{x \to b}) < r$, since otherwise placing $x$ at the root above two depth-$r$ shattered trees would shatter a depth-$(r+1)$ tree.
+
+\subsection{Main results and comparison with prior work}\label{sec:results}
+
+\begin{theorem}[Worst-case realizable list replicability exponent]\label{thm:main}
+For every integer $d \ge 1$,
+\[
+  2^{d-1} \;\le\; \sup_{X,\,\HH:\,\LD(\HH)=d} \LR(\HH)
+  \;\le\; 8d\,2^{36d} \;\le\; 2^{39d},
+\]
+where the supremum ranges over all nonempty countable domains $X$ and nonempty classes $\HH \subseteq \{0,1\}^X$ with $\LD(\HH) = d$. The upper bound $\LR_\epsilon(\HH) \le 8d\,2^{36d} \le 2^{39d}$ holds uniformly for every $\epsilon \in (0,1)$ and is achieved by deterministic learners with sample complexity $2^{O(d)}\epsilon^{-2}\log(2/\epsilon)\log(2/\delta)$ and a list $\Lambda$ depending on $P$ and $\epsilon$ but independent of $\delta$. The lower bound holds for the aggregate quantity $\LR(\HH)$ and all randomized learners. For $d = 0$, every singleton class satisfies $\LR(\HH) = 1$.
+\end{theorem}
+
+The same learner and analysis extend directly to arbitrary (not necessarily realizable) distributions at the cost of a fixed multiplicative slack $1 + \eta$ on the optimal class error.
+
+\begin{theorem}[Multiplicative agnostic approximation]\label{thm:approx}
+Let $X$ be a nonempty countable set, let $\HH \subseteq \{0,1\}^X$ be nonempty with $\LD(\HH) = d \ge 1$, and fix $\eta \in (0,1]$. For every $\epsilon,\delta \in (0,1)$ there exists a deterministic learner using sample size
+\[
+  n \;=\; (512/\eta)^{O(d)} \epsilon^{-2} \log(2/\epsilon) \log(2/\delta)
+\]
+such that for every probability law $P$ on $X \times \{0,1\}$ there is a set $\Lambda \subseteq \{0,1\}^X$, depending on $P$, $\eta$, and $\epsilon$ but independent of $\delta$, of size at most $L = 8d\lceil (512/\eta)^{4d}\rceil$ (uniformly in $\epsilon$), satisfying $\PP_{S \sim P^n}[\mathcal{A}(S) \in \Lambda] \ge 1 - \delta$ and
+\[
+  \err_P(f) \;\le\; (1+\eta)\inf_{h \in \HH}\err_P(h) + \epsilon
+  \qquad \text{for every } f \in \Lambda.
+\]
+\end{theorem}
+
+\begin{corollary}[Global stability exponent]\label{cor:gs}
+For every integer $d \ge 1$, the worst-case global stability parameter over countable domains satisfies
+\[
+  \frac{3}{32d\,2^{36d}} \;\le\; \inf_{X,\,\HH:\,\LD(\HH)=d} \rho(\HH) \;\le\; 2^{-(d-1)},
+\]
+so $\inf_{X,\HH:\LD(\HH)=d}\rho(\HH) = 2^{-\Theta(d)}$.
+\end{corollary}
+
+\paragraph{Relation to prior bounds.}
+Bun, Livni, and Moran~\cite{blm} introduced global stability and proved that every class of Littlestone dimension $d$ has $\rho(\HH) \ge 2^{-2^{O(d)}}$. Chase, Moran, and Yehudayoff~\cite{cmy} introduced list replicability in PAC learning, established the quantitative equivalence $\rho(\HH) = 1/\LR(\HH)$ on countable domains, and recorded the resulting upper bound $\LR(\HH) \le 2^{2^{O(d)}}$. Chase, Chornomaz, Moran, and Yehudayoff~\cite{ccmy} proved the exponential lower bound $\LR(\HH) \ge 2^{d-1}$ (indeed $1 + \lfloor 2^d/2\rfloor = 2^{d-1}+1$ for $2^d$ coordinate projections) and proved that agnostic list replicability with an $\epsilon$-independent list size and additive error $\mathrm{OPT}+\epsilon$ (where $\mathrm{OPT} = \inf_{h \in \HH}\err_P(h)$) is possible only for finite classes. Blondal, Gao, Hatami, and Hatami~\cite{bghh} characterized $\epsilon$-dependent agnostic list replicability by finite Littlestone dimension.
+
+Most closely related, Blondal, Hatami, Lalov, and Tretiak~\cite{bhlt} proved two bounds on countable domains: a general bound $\LR(\HH) \le (d+2)^d = 2^{O(d\log d)}$ with sample complexity $2^{O(d^2\log d)}\epsilon^{-2}\delta^{-(d+1)}$~\cite[Theorem~3.1]{bhlt}, and, for positive Littlestone and dual VC dimensions $d, v^* = \VC^*(\HH) \ge 1$, a second bound $\LR(\HH) \le 2^{O(d v^*)}$~\cite[Theorem~3.2]{bhlt}, combining to $\LR(\HH) \le 2^{O(d\min\{\log d, v^*\})}$ (in the degenerate case $v^* = 0$, every hypothesis is constant, so $|\HH| \le 2$ and $\LR(\HH) \le 2$). Because $v^*$ can be as large as $2^d$ (already attained by the coordinate-projection class in Section~\ref{sec:lower}), their general worst-case bound retains a $\log d$ factor in the exponent. Theorem~\ref{thm:main} removes that $\log d$ factor completely. Compared with~\cite[Theorem~3.1]{bhlt}, it also improves the sample complexity dependence on $d$ and $\delta$ from $2^{O(d^2\log d)}\epsilon^{-2}\delta^{-(d+1)}$ to $2^{O(d)}\epsilon^{-2}\log(2/\epsilon)\log(2/\delta)$ (at the cost of an extra $\log(2/\epsilon)$ factor;~\cite[Theorem~3.2]{bhlt} already permits logarithmic $\delta$-dependence when $v^*$ is bounded) and produces a $\delta$-independent list. In addition, Theorem~\ref{thm:approx} shows that replacing additive excess $\mathrm{OPT}+\epsilon$ by $(1+\eta)\mathrm{OPT}+\epsilon$ restores list sizes independent of $\epsilon$ for all Littlestone classes (while the list itself may depend on $P$, $\eta$, and $\epsilon$, not on $\delta$); setting $\eta = \epsilon$ also recovers additive excess at most $2\epsilon$ (since $\mathrm{OPT} \le 1$) with an $\epsilon$-dependent list size via an improper majority learner, matching the characterization-level distinction between~\cite{ccmy} and~\cite{bghh}. Combined with Hopkins and Moran~\cite[Theorem~4.1]{hm}, Theorem~\ref{thm:main} also tightens the general shared-randomness upper bound for replicable learning to $O(d + \log(1/\rho_{\mathrm{rep}}))$ bits for disagreement tolerance $\rho_{\mathrm{rep}}$, because an amplified list learner at failure $\delta \le 1/2$ has collision probability at least $(1-\delta)^2/L \ge 1/(4L)$ by Cauchy--Schwarz.
+
+The exponent constants remain separated ($d-1$ versus $39d$), the sample complexity remains exponential in $d$, and our construction uses unrestricted computation to evaluate Littlestone dimension and empirical minimizers.
+
+\subsection{Central idea, worked instance, and proof roadmap}\label{sec:roadmap}
+
+\paragraph{Central idea.}
+We follow the high-level strategy of~\cite{bhlt} of passing from $\HH$ to a finite sequence of auxiliary majority classes and summing their list sizes, but we change both the auxiliary class and its indexing. Fix $D = 4d$. Given a class $\GG$ and an integer $1 \le r \le D$, define $A_r(\GG)$ to contain the pointwise majorities of finitely supported probability measures $\nu$ on $\GG$ whose support has rank exactly $r$ and puts mass at most $\eta r / (96D)$ on every strictly lower-rank subclass (Section~\ref{sec:majority}). We then index the hierarchy by the \emph{cumulative rank charged}:
+\[
+  \HH_0 = \HH, \qquad \HH_t = \bigcup_{r=1}^{t} A_r(\HH_{t-r}) \quad (1 \le t \le D).
+\]
+A majority backed by rank $r$ costs $r$ units of budget. When expanding a hypothetical shattered tree of $\HH_t$ of depth $D - t$ back down to $\HH_0$, each replacement of a majority $g \in A_r(\HH_{j-r})$ by a depth-$r$ shattered tree from its witness support increases the path length by $r$ and adds at most $r/48$ disagreements on the preceding queries. Because the step ranks along every path sum to $t$, every branch reaches depth exactly $D = 4d$ simultaneously and accumulates at most $t/48 \le d/12$ errors relative to $\HH_0$. Counting noisy paths on a single complete depth-$4d$ tree then yields a contradiction, proving $\LD(\HH_t) < D - t$ and $\HH_D = \varnothing$.
+
+\paragraph{Worked instance.}
+To see how $A_r(\GG)$ behaves on an infinite class, take $X = \mathbb{N}$ and the singleton (star) class $\HH = \{\ind_{\{i\}} : i \in \mathbb{N}\}$, which has $\LD(\HH) = 1$, $D = 4$, and $\eta = 1$. Let $\mu$ be uniform on $q = 96D + 1 = 385$ distinct singletons in $\HH$. Every proper nonempty subset of size $1$ has rank $0$ and score $\mu(U)p_0 = 1/385$, whereas the full support $S$ of size $385$ has rank $1$ and score $\mu(S)p_1 = 1 \cdot (1/384) > 1/385$. Thus rank-penalized maximization selects $S$ rather than an individual atom. Every rank-$0$ subclass (singleton) has $\nu$-mass $1/385 < 1/(96D)$, and the pointwise majority $g \in A_1(\HH)$ is the all-zeros function, which lies outside $\HH$. On any sequence of at most $D = 4$ query points, at least $385 - 4 = 381$ singletons in $S$ agree with $g$ everywhere on the sequence, forming a subclass of rank $1$.
+
+\paragraph{Algorithm and parameters.}
+Figure~\ref{fig:algo} states the complete deterministic learner, and Table~\ref{tab:params} collects all parameters, their dependencies, and where each constraint is enforced.
+
+\begin{figure}[t]
+\centering
+\fbox{\begin{minipage}{0.94\linewidth}
+\small\linespread{1.3}\selectfont
+\textbf{Deterministic List-Replicable Learner $\mathcal{A}(\HH, d, \eta, \epsilon, \delta)$}\\[4pt]
+\textbf{Precomputation (depends only on $\HH, d, \eta, \epsilon, \delta$; see Sections~\ref{sec:majority}--\ref{sec:transfer}):}
+\begin{enumerate}\setlength{\itemsep}{3pt}
+  \item Set $D = 4d$, $N = \lceil (512/\eta)^D \rceil$, $L = 2DN$, $\delta_0 = 1/(4L)$, $\alpha = \epsilon/(2D)$, $k = \lceil 8DN^2/\delta_0 \rceil$, $\beta = \delta_0/(2Dk)$, $a = \alpha/2$, $m = \lceil 16a^{-2}[D\log(48D/a^2)+\log(4/\beta)] \rceil$, and $M = \lceil 32L^2\log(2/\delta) \rceil$ (Table~\ref{tab:params}; Sections~\ref{sec:majority} and~\ref{sec:transfer}).
+  \item Determine $I = \{t \in \{0,\dots,D-1\} : \HH_t \ne \varnothing\}$ (Section~\ref{sec:iter}; $\HH_D = \varnothing$ by Lemma~\ref{lem:term}).
+  \item For each $t \in I$, fix a deterministic empirical risk minimizer $A_t : (X \times \{0,1\})^m \to \HH_t$ (Section~\ref{sec:transfer}, Lemma~\ref{lem:proper}).
+\end{enumerate}
+\textbf{Single Run $\mathcal{A}_0$ (draws $|I|km \le Dkm$ i.i.d.\ samples):}
+\begin{enumerate}\setlength{\itemsep}{3pt}
+  \item For each $t \in I$, partition $km$ fresh samples into $k$ batches $S_{t,1},\dots,S_{t,k}$ of size $m$, compute $h_{t,j} = A_t(S_{t,j})$ for $1 \le j \le k$, and let $\mu_t$ be the empirical distribution of $(h_{t,1},\dots,h_{t,k})$ (Section~\ref{sec:transfer}).
+  \item Set $t \leftarrow 0$.
+  \item While $\max_{h \in \supp(\mu_t)} \mu_t(h) < 1/N$:
+  \begin{enumerate}\setlength{\itemsep}{2pt}
+    \item Choose a nonempty $S^* \subseteq \supp(\mu_t)$ maximizing $\mu_t(S)p_{\LD(S)}$ (breaking ties deterministically by earliest batch-index tuple), and set $r = \LD(S^*) \ge 1$ (Section~\ref{sec:majority}, Lemma~\ref{lem:select}).
+    \item Set $t \leftarrow t + r$ (guaranteed $t \in I$ and $t < D$ by Lemma~\ref{lem:term}).
+  \end{enumerate}
+  \item Return $h_{t,j^*}$ for the smallest $j^* \in \{1,\dots,k\}$ with $\mu_t(h_{t,j^*}) \ge 1/N$ (Section~\ref{sec:transfer}).
+\end{enumerate}
+\textbf{Confidence Amplification (draws $M|I|km \le MDkm$ i.i.d.\ samples total):}
+\begin{enumerate}\setlength{\itemsep}{3pt}
+  \item Run $\mathcal{A}_0$ independently $M$ times to obtain predictors $H_1,\dots,H_M$.
+  \item Return $H_{i^*}$ for the smallest $i^* \in \{1,\dots,M\}$ whose value attains the maximum frequency in $(H_1,\dots,H_M)$ (Section~\ref{sec:transfer}).
+\end{enumerate}
+\end{minipage}}
+\caption{Pseudocode of the deterministic list-replicable learner proving Theorem~\ref{thm:approx} and (for $\eta = 1$) the upper bound of Theorem~\ref{thm:main}.}
+\label{fig:algo}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabular}{@{}llll@{}}
+\toprule
+Symbol & Role & Value / Rule & Dependencies \\
+\midrule
+$d$ & Input Littlestone dimension & $\LD(\HH) \ge 1$ & Input class $\HH$ \\
+$\eta$ & Input relative error slack & $\eta \in (0,1]$ ($\eta = 1$ in Thm.~\ref{thm:main}) & Input \\
+$\epsilon,\delta$ & Input accuracy and confidence & $\epsilon,\delta \in (0,1)$ & Input \\
+$D$ & Rank budget / tree depth & $4d$ & $d$ (Section~\ref{sec:majority}) \\
+$p_r$ & Rank penalty ($0 \le r \le D$) & $r!\,(\eta/(96D))^r$ & $D,\eta,r$ (Section~\ref{sec:majority}) \\
+$N$ & Inverse heavy-atom threshold & $\lceil (512/\eta)^D \rceil$ & $D,\eta$ (Section~\ref{sec:majority}) \\
+$L$ & Fixed list size bound & $2DN$ ($8d\,2^{36d}$ for $\eta=1$) & $D,N$ (Section~\ref{sec:transfer}) \\
+$\delta_0$ & Single-run failure budget & $1/(4L)$ & $L$ (Section~\ref{sec:transfer}) \\
+$\alpha$ & Per-class ERM error slack & $\epsilon/(2D)$ & $\epsilon,D$ (Section~\ref{sec:transfer}) \\
+$k$ & Batches per nonempty class & $\lceil 8DN^2/\delta_0 \rceil$ & $D,N,\delta_0$ (Section~\ref{sec:transfer}) \\
+$\beta$ & Per-batch ERM failure budget & $\delta_0/(2Dk)$ & $\delta_0,D,k$ (Section~\ref{sec:transfer}) \\
+$m$ & Examples per ERM batch & $\lceil 16a^{-2}[D\log(48D/a^2)+\log(4/\beta)] \rceil$, $a=\alpha/2$ & $D,\alpha,\beta$ (Lemma~\ref{lem:proper}) \\
+$M$ & Independent amplification runs & $\lceil 32L^2\log(2/\delta) \rceil$ & $L,\delta$ (Section~\ref{sec:transfer}) \\
+\bottomrule
+\end{tabular}
+\caption{Parameters of the learner and analysis. None of $D,p_r,N,L,\delta_0,\alpha,k,\beta,m$ depend on $\delta$, so the list $\Lambda$ is independent of $\delta$.}
+\label{tab:params}
+\end{table}
+
+\paragraph{Roadmap and dependency map.}
+Section~\ref{sec:majority} defines $A_r(\GG)$ and proves two independent lemmas: Selection (Lemma~\ref{lem:select}) finds either a heavy atom of mass at least $1/N$ or a majority in $A_r(\GG)$ with controlled error, and Extension (Lemma~\ref{lem:extend}) preserves rank $r$ after restricting to functions with at most $r/48$ disagreements on any sequence of at most $D$ queries. Section~\ref{sec:iter} proves Noisy Path Counting (Lemma~\ref{lem:count}, independent of Section~\ref{sec:majority}) and combines it with Extension (Lemma~\ref{lem:extend}) to prove Termination (Lemma~\ref{lem:term}): $\LD(\HH_t) < D - t$ for all $0 \le t \le D$ and $\HH_D = \varnothing$. Section~\ref{sec:transfer} derives Empirical Minimization (Lemma~\ref{lem:proper}) from the noiseless case of Lemma~\ref{lem:count}, and combines Lemmas~\ref{lem:select}, \ref{lem:term}, and~\ref{lem:proper} with $L_2$ empirical concentration and frequency amplification to prove Theorem~\ref{thm:approx}, the upper bound of Theorem~\ref{thm:main}, and the lower bound of Corollary~\ref{cor:gs}. Section~\ref{sec:lower} is self-contained and proves the matching lower bounds of Theorem~\ref{thm:main} and Corollary~\ref{cor:gs} via Ky Fan's lemma (Lemma~\ref{lem:fan}), a local simplex coloring lemma (Lemma~\ref{lem:colors}), and the coordinate-projection class.
+
+\section{Choosing a majority by rank}\label{sec:majority}
+
+Throughout Sections~\ref{sec:majority}--\ref{sec:transfer}, fix $d = \LD(\HH) \ge 1$ and $\eta \in (0,1]$, and set
+\[
+  D = 4d, \qquad
+  p_r = r!\left(\frac{\eta}{96D}\right)^r \quad (0 \le r \le D), \qquad
+  N = \left\lceil\left(\frac{512}{\eta}\right)^D\right\rceil.
+\]
+We have $p_0 = 1$ and, for $1 \le r \le D$,
+\[
+  \frac{p_r}{p_{r-1}} = \frac{\eta r}{96D} \le \frac{1}{96} < 1,
+\]
+so $p_0 > p_1 > \dots > p_D > 0$. Moreover, $p_D \ge 1/N$. Indeed, $n! \ge (n/3)^n$ for every integer $n \ge 1$ by induction: the base case $n=1$ is $1 \ge 1/3$, and the induction step uses $(1+1/n)^n = \sum_{j=0}^n \binom{n}{j}n^{-j} \le \sum_{j=0}^n 1/j! \le 1 + 1 + \sum_{j=2}^{\infty} 2^{-(j-1)} = 3$, giving $((n+1)/3)^{n+1}/(n/3)^n = ((n+1)/3)(1+1/n)^n \le n+1$. Applying this to $n = D$ yields
+\[
+  p_D = D!\left(\frac{\eta}{96D}\right)^D
+  \ge \left(\frac{\eta}{288}\right)^D
+  \ge \left(\frac{\eta}{512}\right)^D
+  \ge \frac{1}{N}.
+\]
+
+For any class $\GG \subseteq \{0,1\}^X$ and any integer $1 \le r \le D$, define the auxiliary class $A_r(\GG) \subseteq \{0,1\}^X$ as follows. A function $g : X \to \{0,1\}$ belongs to $A_r(\GG)$ if and only if there exist a finite set $S \subseteq \GG$ with $\LD(S) = r$ and a probability measure $\nu$ with $\supp(\nu) = \{h \in S : \nu(h) > 0\} = S$ satisfying
+\begin{equation}\label{eq:thin}
+  U \subseteq S, \quad \LD(U) < r
+  \quad\Longrightarrow\quad
+  \nu(U) \le \frac{\eta r}{96D},
+\end{equation}
+such that $g$ is the pointwise majority of $\nu$. Notice that for every $x \in X$, at least one of the two restrictions $S_{x \to 0}$ and $S_{x \to 1}$ has rank strictly less than $r$, and hence has $\nu$-mass at most $\eta r/(96D) \le 1/96 < 1/2$ by~\eqref{eq:thin}. Since $\nu(S_{x\to 0}) + \nu(S_{x\to 1}) = 1$, there is never a tie, $g(x)$ is uniquely defined for every $x \in X$, and
+\begin{equation}\label{eq:agreement}
+  \nu\{h \in S : h(x) \ne g(x)\} \le \frac{\eta r}{96D}
+  \qquad \text{for every } x \in X.
+\end{equation}
+We call such a pair $(S,\nu)$ a \emph{rank-$r$ witness} for $g \in A_r(\GG)$. Note that $A_r(\varnothing) = \varnothing$ for every $r \ge 1$.
+
+\begin{lemma}[Selection]\label{lem:select}
+Suppose $\GG \subseteq \{0,1\}^X$ satisfies $\LD(\GG) \le D$ and $\mu$ is any finitely supported probability measure on $\GG$, with support $\supp(\mu) = \{h \in \GG : \mu(h) > 0\}$. Let $S^* \subseteq \supp(\mu)$ be any nonempty subset maximizing $\mu(S)\,p_{\LD(S)}$. Then:
+\begin{enumerate}
+  \item If $\LD(S^*) = 0$, then $S^* = \{h\}$ for some $h \in \supp(\mu)$ with $\mu(h) \ge 1/N$.
+  \item If $r = \LD(S^*) \ge 1$, then $1 \le r \le \LD(\GG)$ and the pointwise majority $g$ of $\nu = \mu(\cdot \mid S^*)$ lies in $A_r(\GG)$ and satisfies
+  \[
+    \err_P(g) \;\le\; \frac{1}{1 - \eta r/(96D)} \max_{h \in \supp(\mu)} \err_P(h)
+  \]
+  simultaneously for every probability law $P$ on $X \times \{0,1\}$.
+\end{enumerate}
+In particular, if $\max_{h \in \supp(\mu)} \mu(h) < 1/N$, then every maximizer $S^*$ satisfies alternative~2.
+\end{lemma}
+\begin{proof}
+Because $\supp(\mu)$ is finite and nonempty, a maximizer $S^* \subseteq \supp(\mu)$ of $\mu(S)\,p_{\LD(S)}$ exists. Since $\LD(\supp(\mu)) \le \LD(\GG) \le D$ and $p$ is decreasing, comparing $S^*$ with $\supp(\mu)$ gives
+\[
+  \mu(S^*)\,p_{\LD(S^*)} \ge \mu(\supp(\mu))\,p_{\LD(\supp(\mu))} \ge p_D \ge \frac{1}{N}.
+\]
+If $\LD(S^*) = 0$, then $S^* = \{h\}$ is a singleton and $p_0 = 1$, so $\mu(h) \ge 1/N$, giving the first alternative.
+
+Otherwise set $r = \LD(S^*)$. Then $1 \le r \le \LD(\supp(\mu)) \le \LD(\GG) \le D$ and $\mu(S^*) > 0$. Define the conditional measure $\nu = \mu(\cdot \mid S^*)$; since $S^* \subseteq \supp(\mu)$, every $h \in S^*$ has $\nu(h) > 0$, so $\supp(\nu) = S^*$. For any $U \subseteq S^*$ with $\LD(U) < r$, either $U = \varnothing$ (so $\nu(U) = 0$), or $U$ is nonempty with $0 \le \LD(U) \le r - 1$, in which case maximality of $S^*$ and monotonicity of $p$ give
+\[
+  \nu(U) = \frac{\mu(U)}{\mu(S^*)} \le \frac{p_r}{p_{\LD(U)}} \le \frac{p_r}{p_{r-1}} = \frac{\eta r}{96D}.
+\]
+Thus $(S^*,\nu)$ satisfies~\eqref{eq:thin}, so its pointwise majority $g$ lies in $A_r(\GG)$. For any $(x,y) \in X \times \{0,1\}$ with $g(x) \ne y$, every $h \in S^*$ agreeing with $g$ at $x$ also misclassifies $(x,y)$, so~\eqref{eq:agreement} yields
+\[
+  \left(1 - \frac{\eta r}{96D}\right)\ind[g(x) \ne y]
+  \le \sum_{h \in S^*} \nu(h)\,\ind[h(x) \ne y].
+\]
+Taking expectations under any law $P$ (using linearity over the finite set $S^*$) gives
+\[
+  \left(1 - \frac{\eta r}{96D}\right)\err_P(g)
+  \le \sum_{h \in S^*} \nu(h)\,\err_P(h)
+  \le \max_{h \in S^*} \err_P(h)
+  \le \max_{h \in \supp(\mu)} \err_P(h).
+\]
+Dividing by $1 - \eta r/(96D) > 0$ completes the proof.
+\end{proof}
+
+\begin{lemma}[Extension]\label{lem:extend}
+Let $g \in A_r(\GG)$ have a rank-$r$ witness $(S,\nu)$ for some $1 \le r \le D$. For any sequence $x_1,\dots,x_\ell \in X$ of length $\ell \le D$ (repetitions allowed), the subclass
+\[
+  S' = \bigl\{h \in S : |\{i \in \{1,\dots,\ell\} : h(x_i) \ne g(x_i)\}| \le r/48\bigr\}
+\]
+satisfies $\LD(S') = r$.
+\end{lemma}
+\begin{proof}
+Let $Z(h) = \sum_{i=1}^\ell \ind[h(x_i) \ne g(x_i)]$. By~\eqref{eq:agreement}, $\ell \le D$, and $\eta \le 1$,
+\[
+  \E_{h \sim \nu}[Z(h)]
+  = \sum_{i=1}^\ell \nu\{h \in S : h(x_i) \ne g(x_i)\}
+  \le \ell\,\frac{\eta r}{96D}
+  \le \frac{r}{96}.
+\]
+By Markov's inequality on the nonnegative random variable $Z$,
+\[
+  \nu(S \setminus S') = \nu(Z > r/48) \le \frac{\E_{h \sim \nu}[Z(h)]}{r/48} \le \frac{1}{2},
+\]
+so $\nu(S') \ge 1/2$. Because every $U \subseteq S$ with $\LD(U) < r$ satisfies $\nu(U) \le \eta r/(96D) \le 1/96 < 1/2$ by~\eqref{eq:thin}, we cannot have $\LD(S') < r$. Since $S' \subseteq S$ and $\LD(S) = r$, monotonicity of rank gives $\LD(S') = r$.
+\end{proof}
+
+\section{A bound on all iterations}\label{sec:iter}
+
+Define $\HH_0 = \HH$ and, recursively for $1 \le t \le D$,
+\[
+  \HH_t = \bigcup_{r=1}^{t} A_r(\HH_{t-r}).
+\]
+The index $t$ records the sum of the witness ranks used in successive majority steps: applying $A_r$ adds $r$ to the index. This definition does not assume any a priori rank bound on $\HH_1,\dots,\HH_D$. For integers $n \ge 0$ and $k \ge 0$, write $B(n,k) = \sum_{j=0}^{\min\{n,k\}} \binom{n}{j}$.
+
+\begin{lemma}[Counting noisy paths]\label{lem:count}
+Let $\GG \subseteq \{0,1\}^X$ be a nonempty class with $\LD(\GG) \le s < \infty$. On any fixed complete binary query tree $T$ of depth $n \ge 0$ (repetitions of query points along paths allowed), at most $B(n,s)\,B(n,k)$ root-to-leaf paths $(b_1,\dots,b_n) \in \{0,1\}^n$ have the property that some $h \in \GG$ agrees with the path labels at all except at most $k$ positions along the path.
+\end{lemma}
+\begin{proof}
+We use the deterministic Standard Optimal Algorithm (SOA) for $\GG$. Starting from the version space $V_0 = \GG$, at step $i$ given query $x_i$, SOA predicts $\hat{y}_i \in \{0,1\}$ maximizing $\LD(V_{i-1, x_i \to y})$ (breaking ties by $\hat{y}_i = 0$), and after receiving the true label $y_i = h(x_i)$ updates $V_i = V_{i-1, x_i \to y_i}$. For any $h \in \GG$, we have $h \in V_i$ for all $i$, so $V_i$ stays nonempty and $\LD(V_i) \ge 0$. Whenever $\hat{y}_i \ne y_i$, the restriction $V_i = V_{i-1,x_i \to y_i}$ has rank no larger than $V_{i-1,x_i \to \hat{y}_i}$; by the splitting property of Littlestone dimension, the smaller of the two restrictions has rank strictly less than $\LD(V_{i-1})$. (In particular, if $x_i$ was queried earlier, then $V_{i-1,x_i \to 1-y_i} = \varnothing$ has rank $-1 < 0 \le \LD(V_{i-1})$, so SOA makes no mistake on repeated queries.) Hence $\LD(V_i)$ strictly decreases at every mistake, and SOA makes at most $\LD(\GG) \le s$ mistakes on any query sequence labeled by $h$.
+
+Now, for each path $b = (b_1,\dots,b_n)$ satisfying the hypothesis, fix one witnessing $h \in \GG$ and let $(x_1,\dots,x_n)$ be the sequence of queries along path $b$. Define two subsets of $\{1,\dots,n\}$:
+\[
+  E = \{i : b_i \ne h(x_i)\}, \qquad
+  M = \{i : \hat{y}_i \ne h(x_i)\},
+\]
+where $\hat{y}_i$ is the SOA prediction at step $i$ when fed the queries $(x_1,\dots,x_n)$ and true labels $(h(x_1),\dots,h(x_n))$. By assumption $|E| \le k$, and by the mistake bound above $|M| \le s$.
+
+We show that $(M,E)$ uniquely determines $b$ by induction on $i = 1,\dots,n$. Suppose $b_1,\dots,b_{i-1}$ and $V_{i-1}$ have been recovered (initially empty prefix and $V_0 = \GG$). The prefix $b_1,\dots,b_{i-1}$ specifies the depth-$(i-1)$ node of $T$, and hence its query $x_i$. From $V_{i-1}$ and $x_i$, compute the SOA prediction $\hat{y}_i$. Using $M$, recover $y_i = \hat{y}_i \oplus \ind[i \in M] = h(x_i)$ and update $V_i = V_{i-1,x_i \to y_i}$. Using $E$, recover $b_i = y_i \oplus \ind[i \in E]$. Thus the map $b \mapsto (M,E)$ is injective. Since there are $B(n,s)$ subsets $M$ of size at most $s$ and $B(n,k)$ subsets $E$ of size at most $k$, at most $B(n,s)\,B(n,k)$ such paths exist.
+\end{proof}
+
+\begin{lemma}[Termination]\label{lem:term}
+For every $0 \le t \le D$, we have $\LD(\HH_t) < D - t$. In particular, $\HH_D = \varnothing$.
+\end{lemma}
+\begin{proof}
+Suppose for contradiction that $\LD(\HH_t) \ge D - t$ for some $0 \le t \le D$. Then $\HH_t$ shatters a complete binary query tree $T_0$ of depth $D - t$ (for $t = D$, a single-leaf depth-$0$ tree witnessed by any $g \in \HH_D$). Assign to each leaf $v$ of $T_0$ a witness $g_v \in \HH_t$ matching all $D - t$ edge labels along the path to $v$, and set its remaining budget to $j_v = t$.
+
+We iteratively expand the tree while maintaining the following invariant at every leaf $v$:
+\begin{itemize}
+  \item $0 \le j_v \le t$ and the depth of $v$ is $D - j_v$;
+  \item $v$ carries a predictor $g_v \in \HH_{j_v}$ that disagrees with the edge labels along the path from the root to $v$ on at most $(t - j_v)/48$ positions.
+\end{itemize}
+This invariant holds on $T_0$ because $j_v = t$ and $g_v$ has $0$ disagreements on the path to $v$.
+
+While some leaf $v$ satisfies $j_v > 0$, choose an integer $1 \le r \le j_v$ such that $g_v \in A_r(\HH_{j_v - r})$, together with a rank-$r$ witness $(S,\nu)$ for $g_v$ in $\HH_{j_v - r}$. Let $x_1,\dots,x_{D-j_v}$ be the sequence of queries along the path from the root to $v$ (length $D - j_v \le D$). By Extension (Lemma~\ref{lem:extend}), the subclass $S' \subseteq S \subseteq \HH_{j_v - r}$ of functions disagreeing with $g_v$ on at most $r/48$ of these $D - j_v$ positions has $\LD(S') = r$, and therefore shatters a complete binary query tree $T_v$ of depth $r$. Attach $T_v$ at $v$. For each leaf $w$ of $T_v$, choose a witness $h_w \in S' \subseteq \HH_{j_v - r}$ matching all $r$ edge labels inside $T_v$, and set $g_w = h_w$ and $j_w = j_v - r$. Then $w$ has depth $(D - j_v) + r = D - j_w$, and $h_w$ makes $0$ disagreements on the last $r$ positions while on the first $D - j_v$ positions each disagreement of $h_w$ with the path label is either a disagreement of $h_w$ with $g_v$ or of $g_v$ with the path label. Hence $h_w$ disagrees with the full root-to-$w$ path on at most
+\[
+  \frac{t - j_v}{48} + \frac{r}{48} = \frac{t - j_w}{48}
+\]
+positions, preserving the invariant.
+
+Because $j_v$ strictly decreases by $r \ge 1$ at every expansion and stays nonnegative, the process terminates in finitely many steps with $j_w = 0$ at every leaf $w$. Every leaf then has depth $D - 0 = D$, so the resulting tree $T$ is a single complete binary query tree of depth $D = 4d$. At each of its $2^D$ leaves, the final witness $g_w \in \HH_0 = \HH$ disagrees with the path labels on at most $t/48 \le D/48 = d/12$ positions, hence on at most $\lfloor d/12\rfloor$ positions.
+
+On the other hand, for any $0 < z < 1$ and integers $0 \le k \le n$, the binomial theorem gives
+\[
+  B(n,k) = \sum_{j=0}^{k} \binom{n}{j}
+  \le \sum_{j=0}^{k} \binom{n}{j} z^{j-k}
+  \le z^{-k} \sum_{j=0}^{n} \binom{n}{j} z^j
+  = z^{-k}(1+z)^n.
+\]
+Applying this with $z = 1/3$ to $B(4d,d)$ and with $z = 1/47$ to $B(4d,\lfloor d/12\rfloor)$ (using $47^{\lfloor d/12\rfloor} \le 47^{d/12}$), we obtain
+\[
+  B(4d,d)\,B(4d,\lfloor d/12\rfloor)
+  \le \left[3\left(\frac{4}{3}\right)^4 \cdot 47^{1/12}\left(\frac{48}{47}\right)^4\right]^d
+  = \left[\frac{256}{27}\left(\frac{48}{47}\right)^4 47^{1/12}\right]^d
+  < 16^d = 2^D.
+\]
+The strict inequality $\frac{256}{27}(48/47)^4 47^{1/12} < 16$ is equivalent, upon dividing by $16$ and raising both sides to the twelfth power, to $47(48/47)^{48} < (27/16)^{12}$ (equivalently $47 \cdot 16^{12} \cdot 48^{48} < 27^{12} \cdot 47^{48}$). This holds directly by the elementary bound $(1 + 1/47)^{47} \le 3$ from Section~\ref{sec:majority} together with $(27/16)^3 = 19683/4096 > 4$:
+\[
+  47\left(\frac{48}{47}\right)^{48}
+  = 48\left(1 + \frac{1}{47}\right)^{47}
+  \le 48 \cdot 3 = 144 < 256 = 4^4 < \left(\frac{27}{16}\right)^{12}.
+\]
+This contradicts Lemma~\ref{lem:count} applied to $\HH$ on $T$ with $n = 4d$, $s = d$, and $k = \lfloor d/12\rfloor$. Thus $\LD(\HH_t) < D - t$ for all $0 \le t \le D$. For $t = D$, $\LD(\HH_D) < 0$ implies $\HH_D = \varnothing$.
+\end{proof}
+
+\section{Learning with short lists}\label{sec:transfer}
+
+We first record a self-contained uniform convergence bound for empirical risk minimization (ERM) on classes of finite Littlestone dimension. For a sample $S = ((x_1,y_1),\dots,(x_m,y_m)) \in (X \times \{0,1\})^m$, write $\herr_S(h) = m^{-1}\sum_{i=1}^m \ind[h(x_i) \ne y_i]$. Because $\herr_S(h)$ takes values in the finite set $\{0,1/m,\dots,1\}$, every nonempty class $\GG \subseteq \{0,1\}^X$ attains $\min_{h \in \GG}\herr_S(h)$ on every sample $S$. Since $(X \times \{0,1\})^m$ is countable, we may fix a deterministic ERM map $A : (X \times \{0,1\})^m \to \GG$ choosing one minimizer for each sample; its image is countable, so for every law $P$ the output distribution of $A(S)$ ($S \sim P^m$) is a discrete probability distribution on a countable set of predictors.
+
+\begin{lemma}[Empirical minimization]\label{lem:proper}
+Let $D \ge 1$ and let $\GG \subseteq \{0,1\}^X$ be nonempty with $\LD(\GG) \le D$. For any $\alpha,\beta \in (0,1)$, set $a = \alpha/2$ and
+\[
+  m \;\ge\; 16\,a^{-2}\bigl[D\log(48D/a^2) + \log(4/\beta)\bigr]
+  \;=\; O\bigl(\alpha^{-2}[D\log(2D/\alpha) + \log(2/\beta)]\bigr).
+\]
+Then for every probability law $P$ on $X \times \{0,1\}$, any empirical risk minimizer $\hat{h} \in \GG$ on $m$ independent samples from $P$ satisfies $\err_P(\hat{h}) \le \inf_{h \in \GG}\err_P(h) + \alpha$ with probability at least $1 - \beta$.
+\end{lemma}
+\begin{proof}
+Let $E_1 \subseteq (X \times \{0,1\})^m$ be the event that $\sup_{h \in \GG}|\herr_{S_1}(h) - \err_P(h)| > a$. Because $(X \times \{0,1\})^m$ is countable with the discrete $\sigma$-algebra, $E_1$ is measurable. On $E_1^c$, for every $h \in \GG$,
+\[
+  \err_P(\hat{h}) \le \herr_{S_1}(\hat{h}) + a \le \herr_{S_1}(h) + a \le \err_P(h) + 2a = \err_P(h) + \alpha,
+\]
+and taking the infimum over $h \in \GG$ gives the desired bound. It therefore suffices to prove $\PP(E_1) \le \beta$.
+
+Note that $D \ge 1$, $a < 1/2$, and $\beta < 1$ imply $48D/a^2 > 192 > e$ and $4/\beta > 4 > e$, so $m a^2 \ge 16(1+1) = 32 \ge 2$. For each $S_1 \in E_1$, fix one witness $h_{S_1} \in \GG$ with $|\herr_{S_1}(h_{S_1}) - \err_P(h_{S_1})| > a$. Draw an independent ghost sample $S_2 \sim P^m$. Conditional on a fixed realization $S_1 \in E_1$, $\herr_{S_2}(h_{S_1})$ has mean $\err_P(h_{S_1})$ and variance at most $1/(4m)$, so Chebyshev's inequality gives
+\[
+  \PP_{S_2}\bigl(|\herr_{S_2}(h_{S_1}) - \err_P(h_{S_1})| > a/2\bigr)
+  \le \frac{1/(4m)}{(a/2)^2} = \frac{1}{m a^2} \le \frac{1}{2}.
+\]
+Whenever $|\herr_{S_2}(h_{S_1}) - \err_P(h_{S_1})| \le a/2$, the triangle inequality yields $|\herr_{S_1}(h_{S_1}) - \herr_{S_2}(h_{S_1})| > a/2$. Thus
+\[
+  \PP(E_1) \;\le\; 2\,\PP_{S_1,S_2}\Bigl(\exists h \in \GG : |\herr_{S_1}(h) - \herr_{S_2}(h)| > a/2\Bigr).
+\]
+
+Write $S_1 = (z_1,\dots,z_m)$ and $S_2 = (z'_1,\dots,z'_m)$ with $z_i = (x_i,y_i)$ and $z'_i = (x'_i,y'_i)$. Swapping $(z_i,z'_i)$ independently according to fair signs $\sigma_1,\dots,\sigma_m \in \{-1,1\}$ preserves the joint law of $(S_1,S_2)$. Conditional on $(S_1,S_2)$, consider the fixed non-adaptive query tree of depth $2m$ that queries $x_1,\dots,x_m,x'_1,\dots,x'_m$ in order. By the noiseless case ($k=0$) of Lemma~\ref{lem:count} for $\GG$, the restriction of $\GG$ to these $2m$ points produces at most $B(2m,D)$ distinct prediction vectors. Encoding any subset of $\{1,\dots,2m\}$ of size at most $D$ as a sorted $D$-tuple padded with zeros gives $B(2m,D) \le (2m+1)^D$.
+
+For each fixed prediction vector, let $c_i = \ind[h(x_i) \ne y_i] - \ind[h(x'_i) \ne y'_i] \in \{-1,0,1\}$. After applying the swaps, $\herr_{S_1}(h) - \herr_{S_2}(h)$ is distributed as $m^{-1}\sum_{i=1}^m c_i \sigma_i$. For any $s \in \mathbb{R}$ and $|c_i| \le 1$, comparing power series using $(2j)! \ge 2^j j!$ yields
+\[
+  \E[\exp(s c_i \sigma_i)] = \cosh(s c_i)
+  = \sum_{j=0}^{\infty} \frac{(s c_i)^{2j}}{(2j)!}
+  \le \sum_{j=0}^{\infty} \frac{s^{2j}}{2^j j!}
+  = \exp(s^2/2).
+\]
+By independence and Markov's inequality with $s = a/2$,
+\[
+  \PP_\sigma\biggl(\frac{1}{m}\sum_{i=1}^m c_i\sigma_i > \frac{a}{2}\biggr)
+  \le \exp\biggl(\frac{ms^2}{2} - \frac{msa}{2}\biggr)
+  = \exp\biggl(-\frac{m a^2}{8}\biggr),
+\]
+and the same bound holds for the negative tail. Taking a union bound over the at most $(2m+1)^D$ prediction vectors and multiplying by $2$ gives
+\[
+  \PP(E_1) \le 4(2m+1)^D \exp\biggl(-\frac{m a^2}{8}\biggr).
+\]
+Using $2m + 1 \le 3m$ (as $m \ge 1$) and $\log x \le x$ for $x = m a^2/(16D) > 0$, we obtain
+\[
+  \log(2m+1) \le \log(3m) = \log\biggl(\frac{48D}{a^2}\biggr) + \log\biggl(\frac{m a^2}{16D}\biggr)
+  \le \log\biggl(\frac{48D}{a^2}\biggr) + \frac{m a^2}{16D}.
+\]
+Hence the chosen lower bound on $m$ implies
+\[
+  D\log(2m+1) + \log(4/\beta)
+  \le \frac{m a^2}{16} + D\log\biggl(\frac{48D}{a^2}\biggr) + \log\biggl(\frac{4}{\beta}\biggr)
+  \le \frac{m a^2}{8},
+\]
+and therefore $\PP(E_1) \le \beta$.
+\end{proof}
+
+\begin{proof}[Proof of the upper bounds (Theorems~\ref{thm:main} and~\ref{thm:approx}, Corollary~\ref{cor:gs})]
+Fix $d = \LD(\HH) \ge 1$, $\eta \in (0,1]$, and $\epsilon,\delta \in (0,1)$, and adopt the parameters in Table~\ref{tab:params} and the learner in Figure~\ref{fig:algo}:
+\[
+  D = 4d, \quad N = \lceil (512/\eta)^D \rceil, \quad L = 2DN, \quad
+  \delta_0 = \frac{1}{4L}, \quad \alpha = \frac{\epsilon}{2D}, \quad
+  k = \left\lceil \frac{8DN^2}{\delta_0}\right\rceil, \quad \beta = \frac{\delta_0}{2Dk},
+\]
+with $m$ from Lemma~\ref{lem:proper} and $M = \lceil 32L^2\log(2/\delta)\rceil$. Let $I = \{t \in \{0,\dots,D-1\} : \HH_t \ne \varnothing\}$; then $0 \in I$ and $1 \le |I| \le D$. By Lemma~\ref{lem:term}, every $t \in I$ satisfies $\LD(\HH_t) < D - t \le D$, and $\HH_D = \varnothing$.
+
+For each $t \in I$, fix a deterministic ERM map $A_t : (X \times \{0,1\})^m \to \HH_t$, let $q_t$ be the distribution of $A_t(S)$ for $S \sim P^m$ (supported on the countable image $\mathcal{C}_t$ of $A_t$), let $\mu_t$ be the empirical distribution of the $k$ independent batch outputs $h_{t,1},\dots,h_{t,k}$ in a single run $\mathcal{A}_0$, and set $e_t = \inf_{h \in \HH_t}\err_P(h)$. Define the good event $\mathcal{E}$ that both of the following hold simultaneously for every $t \in I$:
+\begin{enumerate}
+  \item $\err_P(h_{t,j}) \le e_t + \alpha$ for every $j \in \{1,\dots,k\}$;
+  \item $\sup_{h \in \mathcal{C}_t} |\mu_t(h) - q_t(h)| \le 1/(2N)$.
+\end{enumerate}
+By Lemma~\ref{lem:proper} and a union bound over $|I|k \le Dk$ batches, the first property fails with probability at most $Dk\beta = \delta_0/2$. For the second property, for each $t \in I$ and $h \in \mathcal{C}_t$, $k\mu_t(h) \sim \mathrm{Binomial}(k,q_t(h))$, so Tonelli's theorem gives
+\[
+  \E\biggl[\sum_{h \in \mathcal{C}_t} (\mu_t(h) - q_t(h))^2\biggr]
+  = \frac{1}{k}\sum_{h \in \mathcal{C}_t} q_t(h)\bigl(1 - q_t(h)\bigr)
+  \le \frac{1}{k}.
+\]
+Because $\sup_h|\mu_t(h) - q_t(h)| > 1/(2N)$ implies $\sum_{h \in \mathcal{C}_t}(\mu_t(h)-q_t(h))^2 > 1/(4N^2)$, Markov's inequality and a union bound over $|I| \le D$ classes bound the failure probability of the second property by $D \cdot (1/k)/(1/(4N^2)) = 4DN^2/k \le \delta_0/2$. Hence $\PP(\mathcal{E}) \ge 1 - \delta_0$.
+
+We next check that the walk in $\mathcal{A}_0$ always terminates. At any visited index $t \in I$, if $\mu_t$ has an atom of mass at least $1/N$, the walk outputs $h_{t,j^*}$ and stops. Otherwise, Lemma~\ref{lem:select} applied to $\GG = \HH_t$ (which has $\LD(\HH_t) < D - t \le D$) produces an integer $r$ with $1 \le r \le \LD(\HH_t)$ and a majority $g \in A_r(\HH_t)$. Since $t + r \le t + \LD(\HH_t) < D$ by Lemma~\ref{lem:term} and $A_r(\HH_t) \subseteq \HH_{t+r}$, the class $\HH_{t+r}$ is nonempty, so $t + r \in I$. Thus $t$ strictly increases within $I \subseteq \{0,\dots,D-1\}$, guaranteeing termination after $s \le D - 1$ moves (visiting $s + 1 \le D$ classes).
+
+Now suppose $\mathcal{E}$ holds, and let $0 = t_0 < t_1 < \dots < t_s < D$ be the visited indices, with step ranks $r_j = t_j - t_{j-1} \ge 1$ ($1 \le j \le s$). At each move $j$, every $h \in \supp(\mu_{t_{j-1}})$ has $\err_P(h) \le e_{t_{j-1}} + \alpha$, so the majority $g \in A_{r_j}(\HH_{t_{j-1}}) \subseteq \HH_{t_j}$ supplied by Lemma~\ref{lem:select} satisfies
+\[
+  e_{t_j} \le \err_P(g) \le \frac{e_{t_{j-1}} + \alpha}{1 - \eta r_j/(96D)}.
+\]
+Write $c_j = 1 - \eta r_j/(96D) \in (0,1)$. Unrolling this recurrence by induction on $s$ (using $0 < c_j \le 1$) and adding $\alpha$ for the final batch output $\hat{h} = h_{t_s,j^*}$ gives
+\[
+  \err_P(\hat{h}) \le e_{t_s} + \alpha
+  \le \frac{e_0 + s\alpha}{\prod_{j=1}^s c_j} + \alpha
+  \le \frac{e_0 + (s+1)\alpha}{\prod_{j=1}^s c_j}
+  \le \frac{e_0 + D\alpha}{\prod_{j=1}^s c_j}.
+\]
+Because $\sum_{j=1}^s r_j = t_s < D$, the elementary inequality $\prod_{j=1}^s (1 - x_j) \ge 1 - \sum_{j=1}^s x_j$ (for $x_j \in [0,1]$) gives $\prod_{j=1}^s c_j \ge 1 - \eta/96$. Since $D\alpha = \epsilon/2$ and $\eta \in (0,1]$ implies both $1 - \eta/96 \ge 1/2$ and $(1+\eta)(1 - \eta/96) = 1 + \eta(95-\eta)/96 \ge 1$, we conclude that
+\[
+  \err_P(\hat{h}) \le \frac{e_0 + \epsilon/2}{1 - \eta/96} \le (1+\eta)e_0 + \epsilon.
+\]
+Furthermore, on $\mathcal{E}$, $\mu_{t_s}(\hat{h}) \ge 1/N$ and $|\mu_{t_s}(\hat{h}) - q_{t_s}(\hat{h})| \le 1/(2N)$ imply $q_{t_s}(\hat{h}) \ge 1/(2N)$. Define the fixed list
+\[
+  \Lambda = \bigcup_{t \in I} \Bigl\{h \in \mathcal{C}_t : q_t(h) \ge \frac{1}{2N} \text{ and } \err_P(h) \le (1+\eta)e_0 + \epsilon\Bigr\}.
+\]
+Because $q_t$ is a probability distribution, at most $2N$ predictors satisfy $q_t(h) \ge 1/(2N)$ for each $t \in I$, so $|\Lambda| \le 2DN = L$. None of $I, q_t, N, \alpha, \beta, m$ depend on $\delta$, so $\Lambda$ is independent of $\delta$, and $\PP(\mathcal{A}_0 \in \Lambda) \ge \PP(\mathcal{E}) \ge 1 - \delta_0$.
+
+Note already that for $\eta = 1$ and $e_0 = 0$, pigeonhole over $\Lambda$ gives some $h^* \in \Lambda$ with $\err_P(h^*) \le \epsilon$ and
+\[
+  \PP(\mathcal{A}_0 = h^*) \ge \frac{1 - \delta_0}{L} \ge \frac{3}{4L} = \frac{3}{32d\,2^{36d}},
+\]
+proving the lower bound of Corollary~\ref{cor:gs}.
+
+To amplify confidence to $1 - \delta$ while keeping the same fixed list $\Lambda$, let $h^* \in \Lambda$ satisfy $Q(h^*) \ge 3/(4L)$, where $Q$ is the output law of $\mathcal{A}_0$, while $Q(\Lambda^c) \le \delta_0 = 1/(4L)$. For the $M = \lceil 32L^2\log(2/\delta)\rceil$ independent runs $H_1,\dots,H_M$, define $Z_i = \ind[H_i = h^*] - \ind[H_i \notin \Lambda] \in \{-1,0,1\}$. Whenever $\sum_{i=1}^M Z_i > 0$, the empirical count of $h^*$ strictly exceeds the combined count of all predictors outside $\Lambda$, so the most frequent output $H_{i^*}$ must lie in $\Lambda$. Note that $\E[Z_i] = Q(h^*) - Q(\Lambda^c) \ge 1/(2L)$. For an independent copy $Z'$ of $Z = Z_1$, Jensen's inequality gives $\E[e^{s(\E Z - Z)}] \le \E[e^{s(Z' - Z)}]$ for every $s > 0$. Since $W = Z' - Z$ is symmetric and satisfies $|W| \le 2$, we have $\E[e^{sW}] = \E[\cosh(sW)] \le \cosh(2s) \le \exp(2s^2)$ by the same power-series bound $(2j)! \ge 2^j j!$. By independence and Markov's inequality with $s = 1/(8L)$,
+\[
+  \PP\biggl(\sum_{i=1}^M Z_i \le 0\biggr)
+  \le \PP\biggl(\sum_{i=1}^M (\E Z_i - Z_i) \ge \frac{M}{2L}\biggr)
+  \le \exp\biggl(M\Bigl(2s^2 - \frac{s}{2L}\Bigr)\biggr)
+  = \exp\biggl(-\frac{M}{32L^2}\biggr)
+  \le \frac{\delta}{2} < \delta.
+\]
+Hence $\mathcal{A}$ outputs an element of $\Lambda$ with probability at least $1 - \delta$. (Note that fixing the ERM maps $A_t$ once for all $\delta \in (0,1)$ and running $M = \lfloor n/(|I|km)\rfloor$ complete independent blocks of $\mathcal{A}_0$ on any sample of size $n \ge |I|km$, discarding any leftover examples, defines a single learner working simultaneously for all $\delta \in (0,1)$ as in Definition~\ref{def:lr}.)
+
+Finally, the total sample size is at most $MDkm$. Substituting $D = 4d$, $N = \lceil(512/\eta)^{4d}\rceil$, $L = 2DN$, $k = \lceil 32DN^2 L\rceil$, $M = \lceil 32L^2\log(2/\delta)\rceil$, and $m = O(D^2\epsilon^{-2}[D\log(2D^2/\epsilon)+\log(Dk/\delta_0)])$ gives $MDkm = (512/\eta)^{O(d)}\epsilon^{-2}\log(2/\epsilon)\log(2/\delta)$ (using $\log(2/\epsilon) \ge \log 2$ and $\log(2/\delta) \ge \log 2$ for $\epsilon,\delta \in (0,1)$). This proves Theorem~\ref{thm:approx}. Setting $\eta = 1$ for realizable $P$ ($e_0 = 0$) gives $L = 8d\,2^{36d} \le 2^{39d}$ (since $8d \le 2^{3d}$ for all $d \ge 1$), proving the upper bound of Theorem~\ref{thm:main}. For $d = 0$, returning the unique member of $\HH$ gives $\LR(\HH) = 1$.
+\end{proof}
+
+\section{Why exponential dependence is necessary}\label{sec:lower}
+
+To make the paper self-contained, we include an elementary parity proof of the $2^{d-1}$ lower bound of Chase, Chornomaz, Moran, and Yehudayoff~\cite{ccmy} (who proved the sharp value $2^{d-1}+1$ for coordinate projections via a local Borsuk--Ulam theorem). All geometric spaces in this section are finite-dimensional. A \emph{simplex} is the convex hull of affinely independent vertices, its \emph{faces} are the convex hulls of nonempty subsets of its vertices, and the \emph{mesh} of a triangulation is the maximum diameter of its simplices.
+
+\begin{lemma}[Ky Fan's lemma]\label{lem:fan}
+Let $K$ be the boundary of the $m$-dimensional cross-polytope, namely $\{u \in \mathbb{R}^m : \sum_{i=1}^m |u_i| = 1\}$, triangulated by the simplices spanned by nonempty subsets of $\{\pm e_1,\dots,\pm e_m\}$ containing no opposite pair. Take any finite number of iterated barycentric subdivisions of $K$. Label every resulting vertex $v$ by a nonzero integer $\lambda(v)$ such that $\lambda(-v) = -\lambda(v)$ and no edge $\{u,v\}$ has $\lambda(u) + \lambda(v) = 0$. Then some $(m-1)$-simplex of the subdivision has $m$ vertices whose labels have distinct absolute values and alternating signs when ordered by absolute value.
+\end{lemma}
+\begin{proof}
+For $1 \le j \le m$, let $K_j = K \cap \{u_{j+1} = \dots = u_m = 0\}$ and let $U_j = K_j \cap \{u_j \ge 0\}$. Each iterated barycentric subdivision preserves $K_j$, $U_j$, and antipodes (the barycenter of $-\tau$ is the negative of the barycenter of $\tau$). We first check by induction on the number of subdivisions that for $j \ge 2$, every codimension-one face of a top $(j-1)$-simplex of $U_j$ is incident to $1$ top simplex of $U_j$ if it lies in $K_{j-1}$, and to $2$ top simplices of $U_j$ otherwise. On the initial triangulation of $U_j$, dropping $+e_j$ leaves a $(j-2)$-simplex in $K_{j-1}$ with unique completion $+e_j$, while dropping $\sigma_i e_i$ ($i < j$) admits exactly the two completions $+e_i$ and $-e_i$. Under one barycentric subdivision, top simplices are maximal chains $\tau_0 \subsetneq \tau_1 \subsetneq \dots \subsetneq \tau_{j-1}$ of faces of $U_j$ with $\dim \tau_r = r$. Omitting $\tau_0$ leaves $2$ choices (the two vertices of $\tau_1$); omitting $\tau_r$ for $0 < r < j-1$ leaves $2$ choices (the two elements of $\tau_{r+1}\setminus\tau_{r-1}$); and omitting $\tau_{j-1}$ leaves the exact number of old top simplices incident to $\tau_{j-2}$, which is $1$ on $K_{j-1}$ and $2$ in the interior.
+
+Call a simplex \emph{positive alternating} if its vertex labels have distinct absolute values and alternating signs starting with a plus when ordered by increasing absolute value; define \emph{negative alternating} similarly. Fix any $(j-1)$-simplex $\Delta$. Because all vertices of $\Delta$ are pairwise adjacent, no two carry opposite labels, so any two vertices with equal absolute label share the same sign. Order the $j$ labels of $\Delta$ by nondecreasing absolute value as $(a_1,\dots,a_j)$, and let $B = \{r \in \{1,\dots,j-1\} : \operatorname{sgn}(a_r) = \operatorname{sgn}(a_{r+1})\}$. Every tie $|a_r| = |a_{r+1}|$ satisfies $r \in B$. We count codimension-one faces of $\Delta$ (obtained by deleting one entry $a_i$) that are positive alternating:
+\begin{itemize}
+  \item If $|B| = 0$, then $\Delta$ is alternating (positive or negative). Deleting $a_j$ (when $a_1 > 0$) or $a_1$ (when $a_1 < 0$) yields a positive alternating face, while deleting the other endpoint starts with a minus and deleting an interior entry creates an equal-sign adjacency. Thus there is exactly $1$ positive alternating face.
+  \item If $|B| = 1$, say $B = \{r\}$, then a deletion can remove the equal-sign pair (and any tie at $(r,r+1)$) only if it deletes $a_r$ or $a_{r+1}$. Because $\operatorname{sgn}(a_r) = \operatorname{sgn}(a_{r+1})$, the two resulting sign sequences are identical and both have strictly increasing absolute values, so either both are positive alternating ($2$ faces) or neither is ($0$ faces).
+  \item If $|B| \ge 2$, no single deletion can eliminate all equal-sign adjacencies (including when $B$ contains consecutive indices $r,r+1$, where deleting $a_{r+1}$ still leaves $\operatorname{sgn}(a_r) = \operatorname{sgn}(a_{r+2})$), so there are $0$ positive alternating faces.
+\end{itemize}
+Thus the number of positive alternating codimension-one faces of $\Delta$ is odd if and only if $\Delta$ is alternating of either sign.
+
+Let $\alpha^+(K_j)$ be the number of positive alternating $(j-1)$-simplices of $K_j$. By antipodal symmetry, negation maps positive alternating top simplices of $-U_j$ bijectively onto negative alternating top simplices of $U_j$, so $\alpha^+(K_j)$ equals the total number of alternating top simplices (positive or negative) of $U_j$. Summing the number of positive alternating codimension-one faces over all top simplices of $U_j$ modulo $2$, interior faces cancel in pairs and boundary faces in $K_{j-1}$ each appear once, giving $\alpha^+(K_j) \equiv \alpha^+(K_{j-1}) \pmod{2}$. For $K_1 = \{+e_1,-e_1\}$, exactly one vertex has a positive label, so $\alpha^+(K_1) = 1$. By induction, $\alpha^+(K_m)$ is odd and hence nonzero.
+\end{proof}
+
+For $m \ge 2$, the mesh of iterated barycentric subdivisions tends to $0$ in every norm. Indeed, for nested faces $\tau_0 \subsetneq \tau_1$ of a simplex $\sigma$ with $a < b \le m$ vertices, the barycenter $c(\tau_1)$ equals $(a/b)c(\tau_0) + ((b-a)/b)c(\tau_1\setminus\tau_0)$, so $\|c(\tau_1) - c(\tau_0)\| \le (1 - a/b)\operatorname{diam}(\sigma) \le ((m-1)/m)\operatorname{diam}(\sigma)$. Because the diameter of a simplex in any norm is attained at a pair of vertices, each subdivision contracts the mesh by at least $(m-1)/m$.
+
+\begin{lemma}[Local coloring]\label{lem:colors}
+Color the probability simplex $\Delta_{m-1} = \{v \in \mathbb{R}_{\ge 0}^m : \sum_{i=1}^m v_i = 1\}$ with finitely many colors so that vectors of disjoint supports have different colors. Then for every $\eta > 0$ there is a subset of $\Delta_{m-1}$ of $\ell_1$-diameter less than $\eta$ on which at least $\lceil m/2\rceil$ distinct colors appear.
+\end{lemma}
+\begin{proof}
+The case $m = 1$ is immediate. Assume $m \ge 2$. For each $u \in K$, choose a sign $s(u) \in \{-1,1\}$ such that $\sum_{i=1}^m (s(u)u_i)_+ \ge 1/2$, where $a_+ = \max(a,0)$; when both signs give $1/2$, set $s(u)$ to the sign of the first nonzero coordinate of $u$, so that $s(-u) = -s(u)$ everywhere on $K$. Set $b = 1/(4m)$, $w_i(u) = (s(u)u_i - b)_+$, and $v(u) = w(u)/\|w(u)\|_1$. Since $(s(u)u_i - b)_+ \ge (s(u)u_i)_+ - b$, summing over $i$ gives $\|w(u)\|_1 \ge 1/2 - mb = 1/4 > 0$, so $v(u) \in \Delta_{m-1}$ is well-defined and satisfies $v(-u) = v(u)$.
+
+Identify the finite set of colors with $\{1,\dots,C\}$, and label each vertex $u$ of an iterated barycentric subdivision of $K$ with $\ell_1$-mesh strictly less than $\min\{2b,\eta/8\}$ by $\lambda(u) = s(u)\cdot\mathrm{color}(v(u))$. Then $\lambda(-u) = -\lambda(u)$. If an edge $\{u,u'\}$ had $\lambda(u) = -\lambda(u')$, then $s(u) = -s(u')$ and $\mathrm{color}(v(u)) = \mathrm{color}(v(u'))$, so $v(u)$ and $v(u')$ could not have disjoint supports. Hence some coordinate $i$ would satisfy $w_i(u) > 0$ and $w_i(u') > 0$, forcing $s(u)u_i > b$ and $-s(u)u'_i > b$ and therefore $\|u - u'\|_1 \ge |u_i - u'_i| > 2b$, contradicting the mesh bound. Thus Lemma~\ref{lem:fan} produces an $(m-1)$-simplex with $m$ vertices of distinct absolute labels. At least $\lceil m/2\rceil$ of these vertices share one sign $s \in \{-1,1\}$ and have distinct colors. For any two vertices $u,u'$ with $s(u) = s(u')$, we have $\|w(u) - w(u')\|_1 \le \|u - u'\|_1$, and hence
+\begin{align*}
+  \|v(u) - v(u')\|_1
+  &= \left\|\frac{w(u)-w(u')}{\|w(u)\|_1} + w(u')\left(\frac{1}{\|w(u)\|_1} - \frac{1}{\|w(u')\|_1}\right)\right\|_1 \\
+  &\le \frac{2\|w(u)-w(u')\|_1}{\|w(u)\|_1}
+  \le 8\|u - u'\|_1 < \eta.
+\end{align*}
+The points $v(u)$ for these $\lceil m/2\rceil$ vertices therefore form a set of $\ell_1$-diameter less than $\eta$ bearing at least $\lceil m/2\rceil$ distinct colors.
+\end{proof}
+
+\begin{proof}[Proof of the lower bounds of Theorem~\ref{thm:main} and Corollary~\ref{cor:gs}]
+Fix $d \ge 1$ and set $m = 2^d$, $X = \{0,1\}^m$, and $\HH = \{h_1,\dots,h_m\}$ where $h_i(x) = x_i$. Any depth-$s$ shattered tree requires $2^s$ distinct functions, so $\LD(\HH) \le d$. Conversely, any subset of $[m]$ of size $2^k$ ($k \ge 1$) can be split into two halves of size $2^{k-1}$ by querying a vector $x \in \{0,1\}^m$ equal to $0$ on the first half and $1$ on the second; induction gives $\LD(\HH) = d$.
+
+For each nonempty $S \subseteq [m]$, let $P_S$ be the uniform distribution on $\{(x,y) \in \{0,1\}^m \times \{0,1\} : x_i = y \text{ for all } i \in S\}$, which has support size $2^{m - |S| + 1} \le 2^m$. For $v \in \Delta_{m-1}$, define
+\[
+  P_v = \sum_{\varnothing \ne S \subseteq [m]} |S|\left(\min_{i \in S} v_i - \max_{i \notin S} v_i\right)_+ P_S,
+\]
+taking the empty maximum to be $0$. For $t \in (0,1]$, the superlevel set $\{i \in [m] : v_i \ge t\}$ equals $S$ on an interval of length $(\min_{i \in S}v_i - \max_{i \notin S}v_i)_+$, so integrating its cardinality over $t \in (0,1]$ shows that the weights sum to $\sum_{i=1}^m v_i = 1$. Every $S$ with positive weight contains every coordinate $i^*$ maximizing $v_i$, so $\err_{P_v}(h_{i^*}) = 0$ and $P_v$ is realizable. Because each weight is a continuous function of $v$, the probability $v \mapsto P_v(x,y)$ is continuous on $\Delta_{m-1}$ for every $(x,y)$.
+
+Suppose $v,v' \in \Delta_{m-1}$ have disjoint supports. Define $x \in \{0,1\}^m$ by $x_i = 0$ if $v_i > 0$ and $x_i = 1$ otherwise. Every $S$ receiving positive weight in $P_v$ satisfies $S \subseteq \supp(v)$, so $P_S(x,0) = 2^{-(m-|S|+1)} \ge 2^{-m}$, giving $P_v(x,0) \ge 2^{-m}$. Similarly $P_{v'}(x,1) \ge 2^{-m}$. For any predictor $f : X \to \{0,1\}$, either $f(x) = 1$ (so $\err_{P_v}(f) \ge 2^{-m}$) or $f(x) = 0$ (so $\err_{P_{v'}}(f) \ge 2^{-m}$). Hence no predictor can achieve error at most $\epsilon = 2^{-m-1}$ under both $P_v$ and $P_{v'}$.
+
+Now suppose a (possibly randomized) learner $\mathcal{A}$ is $(\epsilon,L)$-list replicable for $\HH$ at $\epsilon = 2^{-m-1}$. Instantiate it at confidence parameter $\delta = 1/(4L)$ with finite sample size $n_0$. Because $X$ is finite, the set $\{0,1\}^X$ of all predictors is finite, and for each $f \in \{0,1\}^X$ the output probability $q_f(v) = \PP_{S \sim P_v^{n_0}}[\mathcal{A}(S) = f]$ is a finite polynomial in the probabilities $P_v(x,y)$, hence uniformly continuous on the compact simplex $\Delta_{m-1}$. For each $v \in \Delta_{m-1}$, let $\Lambda_v$ be the guaranteed list of size at most $L$ (each member having $\err_{P_v}(f) \le \epsilon$ and $\sum_{f \in \Lambda_v} q_f(v) \ge 1 - \delta$). Color $v$ by a predictor $f(v) \in \{0,1\}^X$ maximizing $q_f(v)$. Then
+\[
+  q_{f(v)}(v) \ge \max_{f \in \Lambda_v} q_f(v) \ge \frac{1 - \delta}{L} \ge \frac{3}{4L} > \delta.
+\]
+Since all predictors outside $\Lambda_v$ have combined probability at most $\delta$, we must have $f(v) \in \Lambda_v$, and hence $\err_{P_v}(f(v)) \le \epsilon$. Therefore vectors of disjoint supports receive different colors. Choose $\eta > 0$ such that $\|v - v'\|_1 < \eta$ implies $|q_f(v) - q_f(v')| < 1/(4L)$ for all $f \in \{0,1\}^X$. By Lemma~\ref{lem:colors}, there is a subset $U \subseteq \Delta_{m-1}$ of $\ell_1$-diameter less than $\eta$ bearing at least $\lceil m/2\rceil = 2^{d-1}$ distinct colors. Fix any $v_0 \in U$. For every $u \in U$,
+\[
+  q_{f(u)}(v_0) > q_{f(u)}(u) - \frac{1}{4L} \ge \frac{3}{4L} - \frac{1}{4L} = \frac{1}{2L} > \delta,
+\]
+so every color $f(u)$ ($u \in U$) belongs to $\Lambda_{v_0}$. Thus $L \ge |\Lambda_{v_0}| \ge 2^{d-1}$, completing the proof of Theorem~\ref{thm:main}.
+
+The upper bound of Corollary~\ref{cor:gs} follows in the same way: if a learner is $(\epsilon,\rho)$-globally stable at $\epsilon = 2^{-m-1}$, color each $v \in \Delta_{m-1}$ by a predictor $f(v)$ with $\err_{P_v}(f(v)) \le \epsilon$ and $q_{f(v)}(v) \ge \rho$. Disjoint supports receive different colors. For any $\gamma \in (0,\rho)$, uniform continuity and Lemma~\ref{lem:colors} yield a point $v_0 \in \Delta_{m-1}$ at which at least $m/2 = 2^{d-1}$ distinct predictors each have output probability strictly greater than $\rho - \gamma$. Summing gives $1 \ge 2^{d-1}(\rho - \gamma)$, and letting $\gamma \to 0$ gives $\rho \le 2^{-(d-1)}$.
+\end{proof}
+
+\paragraph{Verification and research-system disclosure.}
+A companion standard-library Python script (\texttt{check\_list\_replicability.py}) runs exact rational and integer checks of the arithmetic certificates used in Sections~\ref{sec:majority}--\ref{sec:transfer}, exhaustive finite combinatorial checks of rank-penalized selection, noisy path encoding on adaptive query trees with repeated queries, cumulative-rank schedules, alternating-face parity, and simplex mixtures, and floating-point numerical spot checks of the ERM sample-size and amplification MGF bounds. All universal theorems and exact inequalities are proved independently in the text above.
+
+This manuscript was prepared with material assistance from Beyond, the research system operated by Nth Research Collective, in proof verification, exposition, and computational checks. Ian D'Ambrosio is sole author and accepts full responsibility for all claims and proofs.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{bghh}
+A. Blondal, S. Gao, H. Hatami, and P. Hatami.
+\emph{Stability and list-replicability for agnostic learners}.
+COLT, 2025. \href{https://arxiv.org/abs/2501.05333}{arXiv:2501.05333}.
+
+\bibitem{bhlt}
+A. Blondal, P. Hatami, C. Lalov, and S. Tretiak.
+\emph{Near-optimal list replicability from Littlestone dimension}.
+2026. \href{https://arxiv.org/abs/2610.32853}{arXiv:2610.32853}.
+
+\bibitem{blm}
+M. Bun, R. Livni, and S. Moran.
+\emph{An equivalence between private classification and online prediction}.
+FOCS, 2020. \href{https://arxiv.org/abs/2003.00563}{arXiv:2003.00563}.
+
+\bibitem{ccmy}
+Z. Chase, B. Chornomaz, S. Moran, and A. Yehudayoff.
+\emph{Local Borsuk--Ulam, stability, and replicability}.
+STOC, 2024. \href{https://arxiv.org/abs/2311.01599}{arXiv:2311.01599}.
+
+\bibitem{cmy}
+Z. Chase, S. Moran, and A. Yehudayoff.
+\emph{Replicability and stability in learning}.
+FOCS, 2023. \href{https://arxiv.org/abs/2304.03757}{arXiv:2304.03757}.
+
+\bibitem{hm}
+M. Hopkins and S. Moran.
+\emph{The role of randomness in stability}.
+ICML, 2025. \href{https://arxiv.org/abs/2502.08007}{arXiv:2502.08007}.
+\end{thebibliography}
+
+\end{document}
