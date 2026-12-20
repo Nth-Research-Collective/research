@@ -17,6 +17,7 @@ Read the papers. Run the checks. Challenge the results.
 | [Cubic scaling and the exact constant for near-optimal random matchings](projects/aldous-percus-cubic/) | Probability; combinatorics | Preprint | [Publication](https://doi.org/10.5281/zenodo.25431799) · [Verification](projects/aldous-percus-cubic/paper/checks/) |
 | [Rainbow Hamilton cycles at the hitting time](projects/rainbow-hamilton-hitting/) | Probability; combinatorics | Preprint | [Publication](https://doi.org/10.5281/zenodo.25433675) · [Verification](projects/rainbow-hamilton-hitting/paper/checks/) |
 | [Random lifts of regular graphs are Hamiltonian](projects/random-lifts-hamilton/) | Probability; combinatorics | Preprint | [Publication](https://doi.org/10.5281/zenodo.25437717) · [Verification](projects/random-lifts-hamilton/paper/checks/) |
+| [Hamiltonicity of random lifts has no zero–one law](projects/random-lifts-zero-one/) | Probability; combinatorics | Preprint | [Publication](https://doi.org/10.5281/zenodo.25452831) · [Verification](projects/random-lifts-zero-one/paper/checks/) |
 
 ## Beyond
 

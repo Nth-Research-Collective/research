@@ -1,0 +1,264 @@
+\section{Directed lifts of the looped complete digraph}\label{completion}
+Let $D_3$ have vertex set $\{1,2,3\}$ and one arc $(i,j)$ for each ordered pair, including $i=j$. Its random directed $n$-lift uses an independent uniform bijection from the tail fibre to the head fibre on every arc. The same rule applies to loops.
+
+\begin{theorem}\label{directed-three}
+The random directed $n$-lift of $D_3$ has a directed Hamilton cycle with probability tending to one.
+\end{theorem}
+
+Frieze's Problem~60 asks about $\vec K_3$ \cite[Section~6.5]{survey}. The complete digraph in the cited work of Chebolu and Frieze uses arcs between distinct vertices \cite{chebolu}. It has six arcs at order three. Theorem~\ref{directed-three} instead uses all nine arcs and does not assert the loopless statement.
+
+A directed cycle cover uses one incoming and one outgoing arc at each lifted vertex. We count covers with prescribed numbers of arcs of each type. Then a tour count gives the probability that one or both marked covers form a single cycle. Short cycle counts account for the variance that remains. We give the full calculation for $D_3$.
+
+\subsection{The cover moments}
+Let $N=3n$ and $m=9$. Split each base type into an outgoing and an incoming copy. Each arc gives one edge joining its two copies, so the split graph $H$ is $K_{3,3}$. The two copies of a lifted point carry the same point label. An incidence of $H$ is a pair $(v,e)$ with $v$ an endpoint of $e$. Let $B$ be the matrix on incidences whose step crosses the current edge and chooses a different edge at the far vertex. Each possible step has entry 1. All other entries are zero.
+
+Prescribe arc counts $a_e=n/3+O(1)$ that sum to $n$ at every split vertex. Partition the edges into the three perfect matchings $\{(i,i+j):i\in\{1,2,3\}\}$ for $j=0,1,2$, with indices modulo three. Assign $\lfloor n/3\rfloor$ to every edge. Add 1 on the first $n\bmod3$ matchings.
+
+At each split vertex, assign its $n$ points to its three edges with these counts. This gives $n!/\prod_{e\ni v}a_e!$ assignments at $v$. For a fixed assignment, the map on each edge must send the $a_e$ selected tail points to the $a_e$ selected head points. The probability is $a_e!(n-a_e)!/n!=1/\binom{n}{a_e}$. The edge maps are independent. A compatible assignment gives exactly one cover, and each cover specifies its assignment. Let $Y$ count these covers and $X$ count those consisting of one cycle. Thus
+\begin{equation}\label{ey}
+ \E Y=\frac{\prod_{v\in V(H)}(n!/\prod_{e\ni v} a_e!)}{\prod_e\binom{n}{a_e}}.
+\end{equation}
+Weighting the lift distribution by $Y/\E Y$ and marking a uniformly chosen counted cover defines the one-cover law. Equivalently, select the assignments independently and uniformly. Wire the selected and unselected pools on each edge by independent uniform bijections.
+
+\begin{proposition}\label{second}
+With the prescribed counts above,
+\[
+ \frac{\E Y^2}{(\E Y)^2}\longrightarrow \det(I-B/4)^{-1/2}.
+\]
+Under weighting by $Y^2/\E Y^2$, mark a uniformly chosen ordered pair of counted covers. Under this two-cover law the local joint frequency tables converge to the product of two uniform laws. Any fixed positive deviation has exponentially small probability.
+\end{proposition}
+\begin{proof}
+Start with two independent assignments at each split vertex. At $v$, order its three incident edges and let $nQ$ be the joint count table. Both margins have counts $a_1,a_2,a_3$. There are $n!/\prod_{i,j}(nQ_{ij})!$ ways to place the pair labels. Divide by the square of the number of assignments to get the table mass
+\[
+ t_v(Q)=\frac{\prod_i(a_i!)^2}{n!\prod_{i,j}(nQ_{ij})!}.
+\]
+The overlap count for edge $e$ is its diagonal count $k_e=nQ_{ee}$. Its marginal mass is
+$b_e(k)=\binom{a_e}{k}\binom{n-a_e}{a_e-k}/\binom n{a_e}$.
+Both assignments can be compatible only if the overlaps agree at both ends of each edge. For such an edge let $a=a_e$ and $k=k_e$. Its four classes have sizes $k,a-k,a-k,n-2a+k$. The ratio of the joint compatibility probability to the square of the one-assignment probability is
+\[
+ \frac{k!\,(a-k)!^2\,(n-2a+k)!}{n!}\binom{n}{a}^{\!2}
+ =\frac{1}{b_e(k)}.
+\]
+The left side counts bijections that map each tail class to the matching head class. Multiplying at independent edges and summing over assignments yields
+\begin{equation}\label{sumtables}
+ \frac{\E Y^2}{(\E Y)^2}=\sum_{\text{agreeing tables}}
+ \frac{\prod_v t_v(Q_v)}{\prod_e b_e(k_e)}.
+\end{equation}
+Given the tables in the two-cover law, their placements are independent and uniform at the split vertices. Independent uniform bijections wire the four classes of each edge.
+
+\paragraph{Entropy bound.}
+For the local proportion vector $p_v=(a_i/n)_i$, denote it by $p$ in this paragraph. Let $I(Q)=\sum Q_{ij}\log(Q_{ij}/(p_i p_j))$. Let $I_i$ be the mutual information of the two indicators of label $i$. We use $0\log0=0$. Uniformly for large $n$ and some $c_0>0$,
+\begin{equation}\label{gap}
+ I(Q)-\tfrac12\sum_i I_i\ge c_0\|Q-pp^{\mathsf T}\|^2,
+\end{equation}
+where the norm is Euclidean on the cells.
+For probability vectors $q,p$ on three labels, let $D(q\|p)$ be their relative entropy and $D_i$ the binary relative entropy at coordinate $i$. Direct expansion gives
+\begin{align*}
+ 2D(q\|p)-\sum_i D_i&=F(q)-F(p)-\nabla F(p)\cdot(q-p),\\
+ F(q)&=\sum_i[q_i\log q_i-(1-q_i)\log(1-q_i)].
+\end{align*}
+At $p=(1/3,1/3,1/3)$ the linear term vanishes on the simplex. The center is the unique minimum of $F$. On the boundary $F=0$ and at the center $F=\log(3/4)<0$. An interior minimizer has equal coordinates: averaging two unequal coordinates $x>y$ decreases $F$, since $x+y<1$ and $\log(x(1-x)/(y(1-y)))>0$. The Hessian at the center is $(3/2)I$. Taylor's formula near the center and compactness away from the center give a lower bound $c\|q-p\|^2$ uniformly for $p$ close to the center and all $q$.
+
+For each first label $j$, let $q^{(j)}$ be the row $Q_{j,\cdot}/p_j$. The weighted sum of $D(q^{(j)}\|p)$ with weights $p_j$ is $I(Q)$. For each fixed $i$, the weighted sum of $D_i(q^{(j)}\|p)$ is the mutual information of the first label and the indicator of second label $i$. Group the first label according to whether it is $i$. Convexity of binary divergence gives a lower bound $I_i$ on that sum. The weighted sum of squared deviations is $\sum_{ij}(Q_{ij}-p_i p_j)^2/p_i\ge\|Q-pp^{\mathsf T}\|^2$. This proves \eqref{gap}.
+
+\paragraph{Lattice and tails.}
+Before imposing nonnegativity, use the four upper-left counts as free integer coordinates. Replace them by the three diagonals and the $(1,2)$ count. The $(3,3)$ count equals $2a_3-n$ plus the sum of the four old counts. This formula recovers the omitted $(2,1)$ count by integer subtraction. Thus the change has determinant of absolute value one. Identifying the two diagonals of the same edge leaves $m$ overlap coordinates and one extra cell per split vertex. The dimension is $d_0=m+6$.
+
+Stirling bounds make each summand in \eqref{sumtables} at most a polynomial in $n$ times
+\[
+ \exp[-n\textstyle\sum_v(I(Q_v)-\tfrac12\sum_i I_i(Q_v))].
+\]
+To see the bound, use $\log b!=b\log b-b+O(\log(n+1))$ for $0\le b\le n$, with zero contribution from $b\log b$ at zero. The resulting exponents are $-nI(Q)$ in $t_v$ and $-nI_e$ in $b_e$, where $I_e$ is the indicator mutual information. Each $I_e$ occurs at both ends of $e$. There are at most $(n+1)^{d_0}$ tables. By \eqref{gap}, the mass outside any fixed $\epsilon$-neighborhood of the products is at most a polynomial times $\exp(-c_0 n\epsilon^2)$.
+
+Choose $\epsilon$ so that all cells and status classes have linear size inside the neighborhood. Stirling's formula there gives
+\[
+ t_v(Q)=\frac{1+O(n^{-1})}{(2\pi n)^2}
+ \frac{\prod_i p_i}{\sqrt{\prod_{i,j}Q_{ij}}}\exp(-nI(Q)).
+\]
+The corresponding two-by-two formula has prefactor $(2\pi n)^{-1/2}$ and uses the two indicator margins. The remaining square-root factors are bounded above and below by positive constants. Thus the summand is at most
+\[
+ C n^{-d_0/2}\exp\bigl(-c_0 n\textstyle\sum_v\|Q_v-p_vp_v^{\mathsf T}\|^2\bigr).
+\]
+Center the free counts at their product values and divide by $\sqrt n$. Every free coordinate is a cell of some table. Thus $n$ times the sum of squared table deviations bounds the squared norm of the scaled coordinates. Put a cube of side $n^{-1/2}$ at each scaled lattice point, including for noninteger centers. Norms in each cube differ by at most $\sqrt{d_0/n}$. Hence the sum of the bound outside a box of radius $M$ is bounded by a constant times a Gaussian integral outside radius $M-1$ for large $n$. This tends to zero as $M\to\infty$.
+
+\paragraph{Gaussian integral.}
+Set $s_0=2/9$ and $x_e=(k_e-a_e^2/n)/(s_0\sqrt n)$. For positive definite $K$, write $\phi_K$ for the centered normal density of covariance $K$, with $\phi_1$ in dimension one. At a split vertex the three scaled overlaps have limiting covariance
+\[
+ G_0=\tfrac34 I_3+\tfrac14\one\one^{\mathsf T}.
+\]
+Put $z=\sqrt n(Q-pp^{\mathsf T})$. Its row and column sums vanish. Taylor expansion of the entropy gives
+\[
+ nI(Q)=\frac12\sum_{ij}\frac{z_{ij}^2}{p_i p_j}+O_M(n^{-1/2})
+       =\frac92\sum_{ij}z_{ij}^2+O_M(n^{-1/2})
+\]
+on bounded boxes of radius $M$. The linear term cancels because the cell deviations sum to zero. The Stirling prefactor converges after multiplication by $n^2$. Its limit normalizes the density in the four free coordinates: the masses sum to one, and the preceding tail bound applies with $I(Q)$ alone by \eqref{gap}. Euclidean volume on the zero-margin subspace differs from free-coordinate volume by a constant. In Euclidean volume the Gaussian is the orthogonal projection of nine independent normals of variance $1/9$. Left and right projection by $I-\one\one^{\mathsf T}/3$ gives covariance $(\one_{i=j}-1/3)^2/9$ between $z_{ii}$ and $z_{jj}$. Dividing by $s_0^2$ gives $G_0$.
+
+For the two-by-two table write $p=a_e/n$ and let $d=k_e/n-p^2$. The four deviations from the product table are $d,-d,-d,d$. The quadratic entropy term is $d^2/(2p^2(1-p)^2)$ with error $O(|d|^3)$. At the product, the square-root factor in the two-by-two Stirling formula is $1/(p(1-p))$. Since $p(1-p)=s_0+O(n^{-1})$, the mass on bounded boxes is $(s_0\sqrt n)^{-1}(\phi_1(x_e)+o(1))$ uniformly.
+
+Scale each extra count by $1/\sqrt n$ after centering. Real centers translate the lattice only. On bounded boxes the mesh factor for each of the six local densities is $(s_0\sqrt n)^{-3}n^{-1/2}$. Inverse edge masses contribute $m$ factors $s_0\sqrt n$. Their product is the global lattice mesh $(s_0\sqrt n)^{-m}n^{-3}$. All coordinates in a fixed scaled box are feasible for large $n$ because product cells have linear size. The normalized summand converges uniformly on such boxes. The Gaussian tail bound extends the Riemann limit to the entire space. Each extra coordinate occurs in one density, and integrating it gives the three-coordinate marginal $\phi_{G_0}$. The limit is
+\[
+ \int_{\mathbb R^m}\frac{\prod_v\phi_{G_0}(x_{\partial v})}{\prod_e\phi_1(x_e)}\,dx
+ = (\det\mathcal K\det D_0)^{-1/2},\qquad
+ D_0=U^{\mathsf T}\mathcal K^{-1}U-I_m.
+\]
+Here $x_{\partial v}$ lists the three incident coordinates, $\mathcal K$ has one block $G_0$ per split vertex, and $U$ duplicates each edge coordinate onto its two incidences. The matrix $D_0$ is positive definite because $U^{\mathsf T}U=2I_m$ and $\lambda_{\max}(G_0)=3/2$.
+
+Let $F_0$ exchange opposite incidences. Then $UU^{\mathsf T}=I+F_0$ and $\det(F_0)=(-1)^m$. The identity $\det(I+AB)=\det(I+BA)$ gives
+\[
+ \det\mathcal K\det D_0=(-1)^m\det(\mathcal K-UU^{\mathsf T})
+ =\det(I-(\mathcal K-I)F_0)=\det(I-B/4),
+\]
+where $(\mathcal K-I)F_0=B^{\mathsf T}/4$. The limit is positive. The earlier bound outside the fixed neighborhood divided by this limit gives the claimed exponential concentration.
+\end{proof}
+
+\subsection{Joining paths into a cycle}\label{join}
+Suppose $s$ labeled directed paths have start and end types. Zero-length paths are allowed. Let $A_{ij}$ count the paths with types $i,j$. Assume the row sum and column sum at each type $i$ agree, with common value $L_i>0$ after dropping empty types. Independently match ends of each type to starts of that type by a uniform bijection.
+
+\begin{lemma}\label{tour}
+Let $W=\diag(L_i)^{-1}A$. Let $d(W)$ be the coefficient of $z$ in $\det((1+z)I-W)$. The probability of a single cycle is $d(W)/s$ and is at most $1/\max_i L_i$.
+\end{lemma}
+\begin{proof}
+Treat the paths as labeled arcs between types. Fix a first arc at a root type $r$. A successful wiring gives a unique Euler tour starting with this arc. The last outgoing arc at each nonroot type gives a tree directed toward $r$. Indeed, following a last exit to another nonroot must lead to a later last exit.
+
+Conversely, fix such a tree and orders of the outgoing arcs that respect the last exits and the first arc. Following the orders can stop only at $r$, by balance. If arcs remain unused, the remaining arcs form a balanced graph. At a nonroot with unused arcs the last exit is unused. Thus unused exits propagate along the tree to $r$, where the process has exhausted the exits. This is impossible.
+
+The tour count is $t_r\prod_i(L_i-1)!$, with $t_r$ the tree count. There are $\prod_i L_i!$ wirings. The principal cofactor at $r$ of $\diag(L_i)-A$ equals $t_r$. For this claim, expand by choosing one outgoing arc per nonroot row. The chosen row for $i\to j$ is $e_i^{\mathsf T}-e_j^{\mathsf T}$ restricted to nonroot columns. Choices containing a cycle give dependent rows. Tree choices give determinant one after ordering by distance. Since the wiring count does not depend on the root, $t_r$ is root independent. Summing principal cofactors of $I-W$ gives $d(W)=\sum_r L_r t_r/\prod_i L_i$, proving the formula. Choosing a root with maximal $L_r$ and using $t_r\le\prod_{i\ne r}L_i$ proves the bound.
+\end{proof}
+
+Index the path types by the $m$ arcs of $D_3$, using the missing incoming arc type at the start and the missing outgoing arc type at the end. Put
+\[
+ P_{ef}=\tfrac13\one_{\{\mathrm{head}(e)=\mathrm{tail}(f)\}},\qquad
+ J=\one\one^{\mathsf T}/m.
+\]
+The matrix $P$ is doubly stochastic. There is exactly one intermediate arc from the head of $e$ to the tail of $f$. Hence $P^2=J$. On the subspace orthogonal to $\one$, $P^2=0$. The eigenvalues are one copy of 1 and $m-1$ copies of 0. Thus $d(P)=1$ and $\tr(P^\ell)=1$ for each $\ell\ge1$.
+
+In the one-cover law every point initially forms a path of length zero. For a pair of compatible types $e,f$, count points with incoming label $e$ and outgoing label $f$. The two uniform subsets are independent, of sizes $a_e,a_f$. Their intersection has mean $a_ea_f/n$ and variance at most $n$. Thus $\E|W_{ef}-P_{ef}|=O(n^{-1/2})$ after division by $L_e=a_e$. For incompatible pairs both entries are zero. The coefficient $d$ is a polynomial and has bounded first derivatives on $[0,1]^{m\times m}$. Hence $\E d(W)=1+O(n^{-1/2})$. By Lemma~\ref{tour} and the definition of the one-cover law,
+\begin{equation}\label{jx}
+ \E X/\E Y=\frac{1+O(n^{-1/2})}{N}.
+\end{equation}
+
+\subsection{Joining both covers}\label{twocovers}
+Under the two-cover law, mark the two covers red and blue. The event that they are both Hamilton cycles has probability $\E X^2/\E Y^2$. We estimate it by exposing tables, placements, and then common bijections, in that order.
+
+\paragraph{Exceptional tables.}
+Set $\eta_n=n^{-1/4}$. Keep tables for which every $\|Q_v-p_vp_v^{\mathsf T}\|\le\eta_n$. For an omitted table, \eqref{gap} gives a factor at most $\exp(-c_0\sqrt n)$ in \eqref{sumtables}. The other factors and the number of tables have polynomial upper bounds in $n$. Normalize by the second-moment ratio, which is bounded away from zero by Proposition~\ref{second}. Thus the exceptional probability is at most
+\[
+ C n^A\exp(-c_0\sqrt n)=o(n^{-2})
+\]
+for constants $C,A$. Bound the joint success probability by one on these tables.
+
+\paragraph{Exceptional placements.}
+Fix a retained table at every split vertex. At an original type, the incoming and outgoing pair labels have independent uniform placements. For any incoming pair of count $b$ and outgoing pair of count $d$, their intersection count $M$ is hypergeometric. Its mean and variance are
+\[
+ \E M=bd/n,\qquad
+ \operatorname{Var}(M)=d\frac{b}{n}\left(1-\frac{b}{n}\right)\frac{n-d}{n-1}\le n
+ \quad(n>1).
+\]
+Thus each four-label frequency differs from its conditional mean by more than $\eta_n$ with probability at most $n^{-1/2}$. There are only $3\cdot 3^4$ such frequencies. The exceptional placement probability is $O(n^{-1/2})$, uniformly on retained tables. On each retained placement the four-label frequencies are $1/81+O(\eta_n)$, since the two marginal pair frequencies are $1/9+O(\eta_n)$.
+
+To convert this placement probability into a joint success bound, retain the tables but allow all placements. Expose the common bijections only. The common subgraph has indegree and outdegree at most one. Its components are directed paths, including isolated points, and directed cycles. On the retained tables each common class has size $k_e=n/9+O(n\eta_n)$. The number of path components does not depend on the placement or the common maps. It is the number of points minus the number of common arcs, since each path contributes one to this difference and each cycle contributes zero. In particular, with $c=1/3$,
+\[
+ s'=N-\sum_e k_e=\sum_e(a_e-k_e)=(1-c)N+O(n\eta_n).
+\]
+If there is a common cycle, joint success is impossible: the cycle is already closed in each cover, and exclusive arcs remain. Otherwise contract each path. For each cover use its exclusive incoming arc for the start type and its exclusive outgoing arc for the end type. There are $a_e-k_e$ ends and the same number of starts of each type $e$. The red and blue exclusive maps are independent conditional on the common maps. Lemma~\ref{tour} bounds each tour probability by $m/s'$. Hence joint success has probability at most $m^2/(s')^2=O(n^{-2})$ on all these placements and common maps. The exceptional placements contribute $O(n^{-5/2})$ to joint success. This bound does not require an $o(n^{-2})$ bound on their placement probability alone.
+
+\paragraph{Common cycles.}
+From now on keep both tables and placements. Consider a rooted cyclic arc word of length $\ell$. At each position the incoming red and blue choices must match the prescribed incoming arc. The outgoing choices must both match the prescribed outgoing arc. There are $n(1/81+O(\eta_n))$ points with those labels. Exclude at most $\ell-1$ earlier points at each choice. If an arc type is required $b_e$ times, the wiring factor is $1/(k_e)_{b_e}$. For a fixed word the product tends to $9^{-\ell}$, with relative error $O_\ell(\eta_n)$ uniform in tables and placements. This is the product of the transition entries of $cP$ along the word. Count all words and divide by $\ell$ for the root. The limiting mean is $\tr((cP)^\ell)/\ell=c^\ell/\ell$.
+
+Distinct common cycles cannot intersect because the common indegree and outdegree are at most one. For each fixed ordered list of cycle lengths use the same count, excluding points in all preceding cycles. The wiring factors have bounded indices. Thus every fixed joint factorial moment tends to the corresponding product of Poisson factorial moments, uniformly on the retained placements. In particular the probability of no cycles through length $L$ tends to $\exp(-\sum_{\ell\le L}c^\ell/\ell)$. This last limit follows by the upper and lower Bonferroni sums for the total count through $L$ and convergence of the exponential series.
+
+For longer cycles, start at any point with a common outgoing arc. Follow the common maps until the walk stops or closes. Each new target is uniform in the unused part of its head pool. Its size before exploration is $k_e\ge n/10$ for large $n$. The fraction with a common outgoing arc is $c+O(\eta_n)\le1/2$. This follows by summing the three matching outgoing label pairs for the fixed common incoming pair. In the first $t_n=\lfloor n/40\rfloor$ steps at most $n/40$ targets can have been used in any pool. A step continues without closing with probability at most $(k_e/2)/(3k_e/4)=2/3$. Set $\rho=2/3$. The chance to close at the start on any such step is at most $1/(k_e-n/40)=O(n^{-1})$. A previously visited point other than the start is not available because it has already used its common incoming port.
+
+For $L<\ell\le t_n$, closing on step $\ell$ has probability at most $C\rho^{\ell-1}/n$ from a fixed start. The total probability for these lengths over all starts is at most $CN\rho^L/(n(1-\rho))$. A cycle longer than $t_n$ requires $t_n$ consecutive steps without closure or termination. The chance from all starts is at most $N\rho^{t_n}$. These bounds are uniform. Take $n\to\infty$ at fixed $L$, then $L\to\infty$, to obtain
+\begin{equation}\label{noc}
+ \Prb(\text{no common cycle})\longrightarrow
+ \exp(-\textstyle\sum_{\ell\ge1}c^\ell/\ell)=1-c.
+\end{equation}
+
+\paragraph{Contracted path types.}
+Start at a uniform red-exclusive incoming port of type $e$. Its incoming red label is $e$ and its blue label differs. For a fixed pair of outgoing labels, sum $1/81+O(\eta_n)$ over the two possible blue incoming labels and divide by the start pool frequency $2/9+O(\eta_n)$. The resulting conditional frequency is $1/9+O(\eta_n)$. After crossing a common arc, the incoming pair is fixed and equal. For a fixed outgoing pair, divide its frequency $1/81+O(\eta_n)$ by the common head pool frequency $1/9+O(\eta_n)$. The same outgoing pair frequencies result before removing used targets. Along any history with at most $L$ exposed matches, each pool loses at most $L$ points. Thus the next outgoing pair has probability $1/9+O(\eta_n+L/n)$ uniformly on a fixed compatible pair.
+
+In the limit, the outgoing red type has the transition $P$, and its status is common with probability $c$, independently of that type. When the outgoing type is common, follow it. When it is exclusive, record the terminal type. A start with no common incoming arc cannot reach a common cycle. Up to $L$ decisions, the probability of each specified history converges uniformly to the probability in the limiting transition model. There are finitely many such histories. The chance that the path has not stopped is at most $\rho^{L-1}$ for fixed $L\le t_n$, using the bound on continuation after its first step. Let $L\to\infty$. The terminal law from start type $e$ tends to row $e$ of
+\[
+ K=(1-c)\sum_{j\ge1}c^{j-1}P^j=(1-c)P+cJ.
+\]
+Let $W_R$ be the row-normalized red path matrix, counting only path components. Conditional on the common maps, $W_R(e,f)$ is the probability of terminal type $f$ from a uniform red start of type $e$. Its square is the probability that both of two independent such starts end at $f$. To estimate this square, explore both paths to depth $L$. The second start hits an already exposed point with probability $O_L(n^{-1})$ because its pool has linear size. At every subsequent exposure the unused head pool has linear size. The chance to hit any of the at most $2L+2$ points already seen is $O_L(n^{-1})$. Thus collisions have total probability $O_L(n^{-1})$. On histories without collisions, the same outgoing-pair estimate applies with $2L$ used targets instead of $L$. The joint distribution of the two truncated histories converges to the product limit. The chance that either history exceeds $L$ has upper bound $2\rho^{L-1}$. Let $L\to\infty$. The first and second moments of $W_R(e,f)$ tend to $K_{ef}$ and $K_{ef}^2$. The variance vanishes, uniformly on the retained placements. The identical argument with the two labels exchanged gives convergence in probability of $W_B$ to $K$ for blue. Neither argument conditions on having no common cycle.
+
+Since $P^2=PJ=JP=J$ and $J^2=J$, we have $K^2=J$. The matrix $K$ is doubly stochastic, so as for $P$ the coefficient $d(K)$ is one. The two $d$ factors converge to one in probability by continuity of the coefficient in the matrix entries. They are bounded between zero and $m$ by the tour lemma. Their product converges in mean to one, uniformly on retained placements. If $A$ is the event of no common cycle, then
+\[
+ \left|\E[\one_A d(W_R)d(W_B)]-\Prb(A)\right|
+ \le \E|d(W_R)d(W_B)-1|=o(1).
+\]
+This avoids an independence assumption between path types and cycle counts. Conditional independence of the exclusive maps gives the joint success probability on a retained placement as $(1-c+o(1))/(s')^2$ by \eqref{noc}. The retained tables and placements have total probability $1-o(1)$. Add the $o(n^{-2})$ contribution from exceptional tables and the $O(n^{-5/2})$ contribution from exceptional placements. Since $s'=(1-c)N+o(n)$ uniformly, this gives
+\[
+ \frac{\E X^2}{\E Y^2}\sim\frac{1-c}{((1-c)N)^2}.
+\]
+Combining Proposition~\ref{second} with \eqref{jx} gives
+\begin{equation}\label{secondX}
+ \frac{\E X^2}{(\E X)^2}\longrightarrow
+ \mathcal R:=\frac1{1-c}\det(I-B/4)^{-1/2}.
+\end{equation}
+
+\subsection{Short cycles and the remaining variance}\label{short}
+We use small subgraph conditioning as in \cite{rw}. Count directed simple cycles of lengths $\ell\ge1$, including loops. Also count undirected simple cycles of even lengths $\ell\ge2$ in the bipartite split. In this family require distinct original lifted points after identifying the two split copies. Call these cycles alternating. Each lifted arc retains its base name.
+
+For a fixed list of lengths and families, the counts under the original law converge jointly to independent Poisson variables with means $\lambda$. Under weighting by $X/\E X$ the limits have means $\lambda(1+\delta)$. The parameters are
+\[
+\begin{array}{lcc}
+\toprule
+\text{Family and length}&\lambda&\delta\\
+\midrule
+\text{Directed, }\ell\ge1&3^\ell/\ell&-3^{-\ell}\\
+\text{Alternating, even }\ell\ge2&\tr(B^\ell)/(2\ell)&2^{-\ell}\\
+\bottomrule
+\end{array}
+\]
+Omit zero means. We verify the parameters and independence below.
+
+\paragraph{Original law.}
+For directed cycles there are $\tr((3P)^\ell)=3^\ell$ rooted arc words. For alternating cycles there are $\tr(B^\ell)$ rooted oriented words. Divide by $\ell$ in the first case and $2\ell$ in the second to remove roots and directions. At fixed length a word gives $n^\ell(1+O_\ell(n^{-1}))$ point assignments. Indeed, each position has $n$ choices before excluding at most $\ell-1$ earlier points. If the word uses arc $e$ in $b_e$ positions, it prescribes $b_e$ distinct matches for that arc. The probability is $\prod_e(n)_{b_e}^{-1}=n^{-\ell}(1+O_\ell(n^{-1}))$. This proves the means in the table. The calculation for a list of disjoint cycles with total length $b$ has the same relative error $O_b(n^{-1})$, so its limiting factor is the product of the means.
+
+When cycles intersect, count $E$ distinct arcs and $V$ points in the union. Forget directions but keep arc identities. Each component contains a cycle. A component containing two distinct cycles has cycle rank at least two: the cycles give distinct nonzero vectors in the binary cycle space, so the vectors are independent. An alternating cycle stays simple after identifying split copies by the distinct-point requirement. It cannot be a directed cycle with the same arcs. At each point the alternating cycle uses two arcs on the same split side, whereas a directed cycle uses one on each side. Thus if distinct cycles intersect, $E\ge V+1$. Each intersection pattern has $O_b(n^V)$ point assignments. Its wiring probability is $O_b(n^{-E})$, or zero for inconsistent matches. There are finitely many patterns at fixed $b$, so their total is $O_b(n^{-1})$.
+
+\paragraph{One-cover law.}
+For a disjoint list with total length $b$, mark each prescribed arc selected or unselected. At a split vertex that requires $g_i$ occurrences of label $i$ on specified distinct points, the assignment probability is $\prod_i(a_i)_{g_i}/(n)_{\sum_i g_i}$. This is $\prod_i (1/3)^{g_i}(1+O_b(n^{-1}))$. Summing over allowed label choices gives the probabilities of their required statuses. The split assignments are independent. At an arc with $u$ required selected matches and $v$ required unselected matches the wiring factor is $1/[(a_e)_u(n-a_e)_v]$. Compared to the original factor $1/(n)_{u+v}$, this contributes $c^{-u}(1-c)^{-v}(1+O_b(n^{-1}))$. Impossible status patterns have probability zero.
+
+On a directed cycle the two statuses at a point concern different split vertices. In the limit they are independent. Each arc supplies two incidence factors equal to its status probability and divides by that probability once. Summing the product over statuses gives $(c+(1-c))^\ell=1$, with $c^\ell$ from the all-selected case. On an alternating cycle the two constraints at a point concern distinct edges at the same split vertex. In the limit exactly one of three edges is selected uniformly. If the first edge is selected, the second is unselected. If the first is unselected, the two remaining choices are equally likely. The conditional transition matrix, in order unselected, selected, is
+\[
+ T=\begin{pmatrix}1/2&1/2\\1&0\end{pmatrix}.
+\]
+The product of the joint status probabilities around the cycle divides by one marginal per arc by the wiring factor. This leaves the product of the conditional transitions along the cycle. Summing over statuses gives $\tr(T^\ell)=1+(-1/2)^\ell$ since the eigenvalues are $1$ and $-1/2$. All selected is impossible because $T$ has a zero at the selected-to-selected entry.
+
+\paragraph{Hamilton-cycle weighted law.}
+To obtain this law, condition the marked cover on being one cycle. For a disjoint list of bounded cycles, an all-selected directed cycle makes this impossible once $N>b$. Otherwise the selected prescriptions form paths: a proper subset of a directed cycle breaks it into paths, and selected arcs of an alternating cycle cannot be adjacent. Expose the required matches in their status pools. Conditional on the labels at the prescribed points, their wiring probability is fixed and does not affect the placement of other labels. Those other labels are still uniform with at most $O(b)$ changes in the margins per fibre. The two assignments on its unprescribed points are independent. Status restrictions are a finite mixture of these full-label prescriptions.
+
+Contract the selected paths. The number $s$ of paths lies between $N-b$ and $N$. Their start and end counts for arc $e$ equal $a_e$ minus the number of its prescribed selected arcs, so the counts are balanced. Before contraction the mean absolute entry deviations from $P$ are $O_b(n^{-1/2})$ by the same intersection estimate as for \eqref{jx}, with at most $O(b)$ fixed points and count changes. The contraction removes or changes at most $2b$ path records. Each entry therefore changes by $O_b(n^{-1})$ after normalization. All remaining selected matches are independent and uniform in the residual pools. Lemma~\ref{tour} and the polynomial bound on $d$ give conditional success $(1+O_b(n^{-1/2}))/N$, uniformly over possible prescriptions. Dividing by \eqref{jx} changes the one-cover factors by $1+O_b(n^{-1/2})$. Hence the shift for each directed cycle comes from removing the all-selected contribution $c^\ell$, while the alternating factors remain unchanged. The factors multiply for disjoint lists.
+
+For an intersecting prescription of $E$ distinct arcs at $V$ points, condition on the marked assignments. All status pools have linear size, giving wiring probability $O(n^{-E})$ uniformly in those assignments, or zero if incompatible. After exposure, a selected cycle prevents success. Otherwise contract the selected paths. At least $N-E$ paths remain, and the tour bound gives success probability at most $m/(N-E)$. Dividing by \eqref{jx} preserves the bound $O(n^{-E})$ under Hamilton-cycle weighting. There are $O(n^V)$ point choices for each pattern and $E\ge V+1$ for distinct intersecting cycles. This proves that their contributions vanish.
+
+Consequently all joint factorial moments converge to those of the indicated Poisson vectors under both laws. First moments give tightness. Higher moments give uniform integrability of each fixed moment. The independent Poisson vector has finite exponential moments and is determined by its moments.
+
+\paragraph{Conditioning.}
+The rows of $B$ sum to 2 and its odd traces vanish by bipartiteness. The absolutely convergent series for $-\log(1-z)$ applied to the eigenvalues in \eqref{secondX} gives
+\[
+ \log\mathcal R=\sum_{\ell\ge1}\frac{3^{-\ell}}{\ell}
+ +\sum_{\ell\ge1}\frac{\tr(B^\ell)}{2\ell\,4^\ell}
+ =\sum_j\lambda_j\delta_j^2,
+\]
+where $j$ lists the two families and lengths. Thus these families account for the full second-moment constant; no other cycle count is needed.
+
+For completeness, put $V_n=X/\E X$. Let $Z_n$ be the count vector for a finite initial list, and $Z$ its original-limit Poisson vector. The likelihood ratio of the weighted limit to the original limit is
+\[
+ W(Z)=\prod_{j\text{ in list}}(1+\delta_j)^{Z_j}\exp(-\lambda_j\delta_j)>0.
+\]
+It satisfies $\E W^2=\exp(\sum_{\rm list}\lambda_j\delta_j^2)$ and $\E W^{-1}\le\mathcal R^{3/2}$. The latter follows from the Poisson formula $\E W^{-1}=\exp(\sum_{\rm list}\lambda_j\delta_j^2/(1+\delta_j))$ and $1+\delta_j\ge2/3$. For bounded $g$, convergence on the countable space under both laws gives
+\[
+ \lim_{n\to\infty}\E(V_n-g(Z_n))^2=\mathcal R-\E W^2+\E(W-g(Z))^2.
+\]
+Take $g=\min(W,M)$ for $M>1$. If $V_n=0$, either $g(Z_n)\le\eta$ or the squared error exceeds $\eta^2$. For $0<\eta<1$, the limiting probability of the first event is at most $\eta\mathcal R^{3/2}$ by the inverse moment bound. Therefore
+\[
+ \limsup_{n\to\infty}\Prb(X=0)
+ \le\eta\mathcal R^{3/2}+\eta^{-2}
+ \bigl(\mathcal R-\E W^2+\E(W-g(Z))^2\bigr).
+\]
+Let $M\to\infty$, increase the list to exhaust both families, and then let $\eta\downarrow0$. The bound vanishes. This proves Theorem~\ref{directed-three}.

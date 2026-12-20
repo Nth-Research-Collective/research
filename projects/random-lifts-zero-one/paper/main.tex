@@ -1,0 +1,227 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm,microtype,booktabs,tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Hamiltonicity of random lifts has no zero-one law},pdfauthor={Ian D'Ambrosio}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\good}{\mathcal G}
+\title{Hamiltonicity of random lifts has no zero--one law}
+\author{Ian D'Ambrosio\\Nth Research Collective}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+In 2005, Nathan Linial asked whether Hamiltonicity of random lifts obeys a zero--one law for every fixed base graph. We give a negative answer even for simple bipartite bases of arbitrarily high vertex connectivity. For an explicit 12-vertex multigraph, the Hamiltonicity probability converges to a limit between $161/480$ and $71/144$. A six-cycle with forced paths gives a coloring problem on the cycles of three independent random permutations. Frieze's three-permutation theorem supplies the completion step for the multigraph. A separate directed completion theorem gives simple bases with the same limit.
+\end{abstract}
+
+\section{The 12-vertex example}
+Let $G$ be a fixed finite loopless multigraph with distinguished edges. Its random $n$-lift $L_n(G)$ replaces each vertex by $n$ points, called its fibre. Each edge gives a uniform perfect matching between the two fibres, independently of every other edge. All limits below take $n\to\infty$ with the base fixed. An event occurs with high probability if its probability tends to one.
+
+Linial asked whether for every $G$ almost every or almost none of its lifts have a Hamiltonian circuit \cite[Problem~1, slide~28]{linial}. \L{}uczak, Witkowski and Witkowski restated the question in \cite[Problem~1]{lww}. Their positive theorem assumes minimum degree at least five and two edge-disjoint Hamilton cycles whose union is not bipartite. A separate preprint treats connected regular bases of degree at least three \cite{regular}. Neither formulation of Problem~1 explicitly addresses parallel edges. Theorem~\ref{simple} answers the question for simple graphs. We first give a shorter counterexample that allows parallel edges.
+
+\begin{theorem}\label{main}
+There is a constant $p$ with
+\[
+ \frac13 < \frac{161}{480}\le p\le \frac{71}{144}<\frac12
+\]
+such that $\Prb(L_n(G)\text{ is Hamiltonian})\to p$ for the fixed loopless multigraph $G$ in Figure~\ref{base}.
+\end{theorem}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.16cm,y=.9cm,line cap=round]
+ \coordinate (1) at (1.55,-.68); \coordinate (2) at (1.55,.68);
+ \coordinate (3) at (0,1.30); \coordinate (4) at (-1.55,.68);
+ \coordinate (5) at (-1.55,-.68); \coordinate (6) at (0,-1.30);
+ \coordinate (a) at (5.15,1.30); \coordinate (b) at (5.15,-1.30);
+ \draw[red!70!black,thick] (1)--(2) (3)--(4) (5)--(6);
+ \draw[blue!70!black,thick] (2)--(3) (4)--(5) (6)--(1);
+ \draw (1)--(2.27,0)--(2) (4)--(-2.27,0)--(5) (3)--(a) (6)--(b);
+ \draw (a)--(b) (a) .. controls (4.25,.65) and (4.25,-.65) .. (b)
+   (a) .. controls (6.05,.65) and (6.05,-.65) .. (b);
+ \foreach \x/\y in {2.27/0,-2.27/0,2.83/1.30,2.83/-1.30}
+   \draw[fill=white] (\x,\y) circle (2.5pt);
+ \foreach \i/\side in {1/below,2/above,3/above,4/above,5/below,6/below}
+   \fill (\i) circle (2pt) node[\side] {$\i$};
+ \fill (a) circle (2pt) node[above] {$a_1$};
+ \fill (b) circle (2pt) node[below] {$b_1$};
+\end{tikzpicture}
+\caption{The 12-vertex base. Each hollow point is a vertex of degree two. The three edges on the right are parallel.}\label{base}
+\end{figure}
+
+Start with the cycle $1,2,3,4,5,6,1$. Add paths of length two between $(1,2)$, $(4,5)$, $(3,a_1)$ and $(6,b_1)$, with distinct interior vertices. Join $a_1$ and $b_1$ by three edges.
+
+Each lifted point over a vertex of degree two forces both incident edges into a Hamilton cycle. The forced paths leave two choices on each lifted component of the six-cycle. Section~\ref{reduction} finds the choices that do not trap a smaller cycle. Frieze's theorem completes the resulting paths with high probability. Sections~\ref{limit} and~\ref{bounds} prove convergence and bound the probability of finding such a choice. Section~\ref{connected} builds the simple examples, using the directed result proved in Section~\ref{completion}.
+
+\section{Reduction to three permutations}\label{reduction}
+Each added path lifts to $n$ disjoint paths that must occur in full in any Hamilton cycle. Suppress the internal vertices and retain the resulting uniform endpoint bijection. Call the paths between 1 and 2 and between 4 and 5 the bypasses.
+
+Write $[n]=\{1,\ldots,n\}$. Relabel the six fibres along the path $1,2,3,4,5,6$ so that its five edge maps are identities. Let $\pi$ be the map from 6 to 1. Let $\sigma$ and $\tau$ be the bypass maps from 1 to 2 and from 4 to 5. Conditional on the five relabeling maps, $\pi,\sigma,\tau$ are independent uniform permutations.
+
+Every point of the six fibres already has one forced edge. It needs one ordinary cycle edge. Each component of the lifted six-cycle corresponds to a cycle of $\pi$ and has exactly two perfect matchings. Color its labels red for the matching $12,34,56$, or blue for $23,45,61$. Write $R$ and $S$ for the red and blue sets. Define $\good_n$ as the event that a coloring satisfies both exclusions:
+\begin{equation}\label{good}
+ \text{No cycle of $\sigma$ lies in $R$, and no cycle of $\tau$ lies in $S$.}
+\end{equation}
+Here and below, fixed points count as cycles.
+
+\begin{lemma}\label{paths}
+A coloring satisfying \eqref{good} gives $n$ paths from the fibre of 3 to the fibre of 6. They cover the six fibres and the bypass interiors. A violated exclusion produces a proper closed component.
+\end{lemma}
+\begin{proof}
+A cycle of $\sigma$ contained in $R$ closes up with the ordinary matching at $12$. A cycle of $\tau$ contained in $S$ closes up at $45$.
+For the remaining components, cut each $\tau$-cycle at its red labels. Start at $3_i$ with $i$ red, go to $4_i$, and follow the bypass to $5_{\tau(i)}$. At a blue label return to 4 and repeat. At the first red label go to 6. These paths use each piece of the cut cycles once.
+
+For blue $i$, start at $3_i$ and go to $2_i$. Follow the inverse bypass to 1 and return to 2 at red labels. At the first blue label $j$, go from 1 to $6_{\pi^{-1}(j)}$. This cuts the $\sigma^{-1}$-cycles at blue labels. The ends partition the fibre of 6 because $\pi$ preserves both colors. All selected edges and all bypass interiors belong to these paths or the closed components described above.
+\end{proof}
+
+For example, take $n=2$, $\pi$ the identity and $\sigma=\tau=(1\ 2)$. Color 1 red and 2 blue. After suppression, the paths are
+\[
+ (3_1,4_1,5_2,4_2,5_1,6_1),\qquad
+ (3_2,2_2,1_1,2_1,1_2,6_2).
+\]
+If both bypass permutations are identities instead, each singleton contains a fixed point of each bypass. Neither color is available there.
+
+\paragraph{Completion for the multigraph.}
+Let $q_n=\Prb(\good_n)$. Lemma~\ref{paths} gives the upper bound $q_n$ on the Hamiltonicity probability. For the lower bound, expose the forced paths and the lifted six-cycle, but not the three parallel edge maps. On $\good_n$, choose the first valid coloring in a fixed order. Extend its paths through the forced connections to give $n$ disjoint paths from the fibre of $a_1$ to the fibre of $b_1$. They cover the lift.
+
+Contract each path to one point. Regard the $a_1$ end as outgoing and the $b_1$ end as incoming. The three parallel edge maps now give three uniform permutations of the contracted points. Conditional on the chosen paths they remain independent because the endpoint relabeling composes each unexposed map with fixed bijections. A directed Hamilton cycle expands to an undirected Hamilton cycle by traversing each path from its $b_1$ end to its $a_1$ end.
+
+Frieze's theorem says that the directed union of three independent uniform permutations of $[n]$ is Hamiltonian with high probability \cite[Theorem~2]{frieze}. It uses the union of their arc sets. Collapsing repeated arcs does not change existence, and for $n>1$ a loop cannot belong to a Hamilton cycle. Let $u_{1,n}$ be the success probability in that theorem. We have
+\begin{equation}\label{sandwich}
+ q_nu_{1,n}\le\Prb(L_n(G)\text{ is Hamiltonian})\le q_n.
+\end{equation}
+The lower bound uses just one valid coloring, not independence between different colorings.
+
+\section{Convergence}\label{limit}
+Write $(n)_k=n(n-1)\cdots(n-k+1)$, with $(n)_0=1$. Say a permutation hits a set if the set contains a whole cycle of the permutation.
+
+\begin{lemma}\label{hits}
+For disjoint nonempty sets of sizes $s_1,\ldots,s_k$ in $[n]$, a uniform permutation hits all the sets with probability $\prod_i s_i/(n)_k$.
+\end{lemma}
+\begin{proof}
+Expand each hit event by inclusion--exclusion on contained cycles. A specified disjoint collection using $b$ labels occurs with probability $1/(n)_b$. On a given set of $a$ labels within one marked set, the signed sum of nonempty collections equals $\sum_{\rho\in S_a}(-1)^{1+\#\mathrm{cycles}(\rho)}$. It is 1 for $a=1$ and zero for $a\ge2$, by pairing permutations of opposite sign. Only one label per set survives.
+\end{proof}
+
+Order the cycles of $\pi$ by their least labels. Color the first $m$ cycles, or all cycles if fewer exist. Test only bypass cycles contained in the colored labels. Write $q_{n,m}$ for the probability that a partial coloring passes, and $r_m$ for the fraction of labels left uncolored. For one fixed assignment, extend it by coloring the remainder red. Conditional on $\pi$, the probability that the partial assignment passes and its extension fails is at most $r_m$. Only the red exclusion can change. By Lemma~\ref{hits}, the red avoidance probability decreases by $r_m$ when the red set grows by $nr_m$ labels. Take the union bound before choosing an assignment. This gives
+\begin{equation}\label{trunc}
+ 0\le q_{n,m}-q_n\le \E\min(1,2^m r_m)
+ \le 2^{m/2}\E\sqrt{r_m}\le (2\sqrt{2}/3)^m.
+\end{equation}
+For the last bound, the cycle of the least remaining label has uniform size on $1,\ldots,b$ if $b>0$ labels remain. This follows by counting the ordered companions of that label. The permutation of the residual labels is uniform. The conditional mean of the square root of the new fraction of the $b$ labels is at most
+\[
+ \frac1b\sum_{j=0}^{b-1}\sqrt{j/b}\le \int_0^1\sqrt{x}\,dx=2/3.
+\]
+Once no labels remain the fraction stays zero.
+
+For fixed $m$, generate the successive sizes as $\lceil bU_i\rceil$ with independent $U_i$ uniform on $(0,1)$, using zero when $b=0$. The first $m$ size fractions and the remainder converge almost surely to $x_i=U_i\prod_{j<i}(1-U_j)$ and $r=\prod_{j\le m}(1-U_j)>0$. Conditional on the blocks, only their sizes affect the partial coloring test.
+
+To compute the probability that every coloring in a nonempty family $\mathcal F$ passes, consider $\sigma$ first. A cycle is forbidden if its labels are red in at least one coloring in $\mathcal F$. Let $w_\ell$ be the probability of that event for $\ell$ independent draws of block indices with masses $x_i$ and uncolored mass $r$. For a fixed length cutoff $L$, the count of forbidden cycles has limiting factorial moments $(\sum_{\ell\le L}w_\ell/\ell)^j$ of every fixed order $j$. For each ordered list of lengths with total $b$, choose distinct labels and divide by each cycle length for rotation. The factor $(n)_b$ cancels the wiring probability $1/(n)_b$. Bounded sampling without replacement gives the independent-draw limit. Bonferroni inequalities give limiting probability $\exp(-\sum_{\ell\le L}w_\ell/\ell)$ of no such cycle. The expected number of longer forbidden cycles is at most $\sum_{\ell>L}(1-r_m)^\ell/\ell$. This bound tends to zero as $L\to\infty$ after $n\to\infty$.
+
+Thus the limiting red avoidance probability is
+\[
+ A_R(\mathcal F,x)=\prod_{\varnothing\ne J\subseteq\mathcal F}
+ \left(1-\sum_{i\text{ red in every }f\in J}x_i\right)^{(-1)^{|J|+1}}.
+\]
+This follows from inclusion--exclusion for $w_\ell$ and the series for $-\log(1-z)$. Define $A_S$ by using blue instead of red. Independence gives the product $A_RA_S$ for the common passing event. Inclusion--exclusion over the family of all $2^m$ colorings and bounded convergence now give a limit $p_m$ of $q_{n,m}$. By \eqref{trunc}, the limsup and liminf of $q_n$ differ by at most $(2\sqrt{2}/3)^m$ for every $m$. Hence $q_n\to p$, with $0\le p_m-p\le(2\sqrt{2}/3)^m$.
+
+\section{Bounds on the limit}\label{bounds}
+\paragraph{Lower bound.}
+For a block $C$ of size $s$ chosen using only $\pi$, try $R=C$ and $R=C^c$. With $x=s/n$, each choice works with probability $x(1-x)$. For both to work, each bypass must miss both sets. By Lemma~\ref{hits} and inclusion--exclusion, this has probability $(s(n-s)/(n)_2)^2$. These formulas include the empty complement for $n\ge2$. The probability that at least one choice works converges uniformly to
+\[ f(x)=2x(1-x)-x^2(1-x)^2. \]
+First choose the block containing label 1. Its size is uniform, so the limiting bound is $\int_0^1 f(x)\,dx=3/10$. Improve the choice by taking the larger block containing 1 or 2. For positive $s,t$ with $s+t\le n$, the probability that these labels are in distinct blocks of sizes $s,t$ respectively is $1/(n(n-1))$. Given the first block size $s$, label 2 lies outside with probability $(n-s)/(n-1)$. Its block size is then uniform on $1,\ldots,n-s$. Since $f(y)\ge f(x)$ on $x\le y\le 1-x$, the limiting gain is
+\[
+ \int_0^{1/2}\int_x^{1-x}(f(y)-f(x))\,dy\,dx=\frac{17}{480}.
+\]
+This gives $p\ge161/480$.
+
+\paragraph{Upper bound.}
+Let $Z$ count blocks hit by both bypasses. Each such block forbids both colors. The expected number of blocks of size $s$ is $1/s$. For positive $s,t$ with $s+t\le n$, the expected number of ordered distinct blocks of sizes $s,t$ is $1/(st)$. Both facts follow by choosing the distinct labels and dividing by the cycle lengths for rotation. Lemma~\ref{hits} gives
+\[
+ \E Z=\sum_{s=1}^n\frac{s}{n^2}\longrightarrow\frac12,\qquad
+ \E\binom Z2=\frac12\sum_{s+t\le n}\frac{st}{(n)_2^2}
+ \longrightarrow\frac1{48}.
+\]
+Bonferroni gives a limiting lower bound $1/2-1/48$ on failure.
+
+For an additional failure event, take two distinct blocks $C,D$ of sizes $s,t$ and let the rest $F$ have size $z=n-s-t$. Require $\tau$ to hit $C,D$ and miss $F$. Require $\sigma$ to miss $C,D,F$ separately but hit $C\cup D$. The two blocks must both be red, which violates the red exclusion. Here $Z=0$. The pair is unique because $\tau$ hits exactly those two blocks and $\sigma$ hits none individually. Reversing the roles of the bypasses gives disjoint events.
+
+Each requirement has probability $st/(n)_2-stz/(n)_3=st(s+t-2)/(n)_3$ for $n\ge3$. For $\tau$, subtract the three-set hit probability from the two-set hit probability. For $\sigma$, subtract the probability of missing $C\cup D,F$ separately from that of missing $C,D,F$ separately. The calculation also holds for $z=0$. By independence and the ordered block count, the extra failure probability tends to
+\[
+ \lim_{n\to\infty}\sum_{s+t\le n}\frac{st(s+t-2)^2}{(n)_3^2}
+ =\int_0^1\int_0^{1-x}xy(x+y)^2\,dy\,dx=\frac1{36}.
+\]
+The two bypass orders cancel the factor $1/2$ for unordered block pairs. Thus $p\le1-1/2+1/48-1/36=71/144$. Since $q_n\to p$ and $u_{1,n}\to1$, \eqref{sandwich} proves Theorem~\ref{main}.
+
+\section{Simple bases}\label{connected}
+\begin{theorem}\label{simple}
+The limit $p$ of Theorem~\ref{main} also occurs for the explicit simple graph on 18 vertices and the simple bipartite graph on 22 vertices below. For each fixed integer $r\ge3$, it occurs for the explicit simple $r$-vertex-connected graphs of orders $2r+18$ and $4r+22$ below. The latter is bipartite.
+\end{theorem}
+
+\subsection{Two small bases}
+Replace the three parallel edges in Figure~\ref{base} by $K_{3,3}$ on $a_1,a_2,a_3$ and $b_1,b_2,b_3$. Add a path of length two between $a_i$ and $b_i$ for $i=2,3$. This gives $12+4+2=18$ vertices. To get the 22-vertex graph, lengthen the bypasses and the paths at $a_2b_2,a_3b_3$ to length three. All path interiors are distinct. In the latter graph give the $a_i$ the bipartition color of 3 and the $b_i$ that of 6. Each edge of $K_{3,3}$ goes between the colors, and the path lengths permit alternating colors along every added path.
+
+For both graphs the bypasses and connections to $a_1,b_1$ are still forced. Composing the added edge maps along a path gives an independent uniform endpoint bijection. Thus the coloring criterion and its probability $q_n$ are unchanged. For the lower bound choose a valid coloring before exposing any ordinary $a_i b_j$ edge. Extend its paths to the $a_1,b_1$ fibres. For $i=2,3$, use the lifted paths with endpoints over $a_i,b_i$ to complete the cover.
+
+Contract each path with ends over $a_i,b_i$ to a point of type $i$. Direct the unexposed edges from the $a$ end to the $b$ end. As in the multigraph, endpoint relabeling preserves independence and uniformity. Each ordered pair of types now has one uniform bijection. This includes a loop at each base type, from the ordinary edge $a_i b_i$. Let $u_{3,n}$ be the probability that this directed lift has a directed Hamilton cycle. By Lemma~\ref{paths} and expansion of a directed cycle, we obtain
+\begin{equation}\label{sandwich-simple}
+ q_nu_{3,n}\le\Prb(L_n(G)\text{ is Hamiltonian})\le q_n.
+\end{equation}
+Theorem~\ref{directed-three} proves that $u_{3,n}\to1$. Therefore both simple examples have the same limit as the multigraph.
+
+\subsection{High vertex connectivity}
+The independent set in each replacement below has just enough incident edges available to a Hamilton cycle. Equality in this count forces the two links to the old graph.
+
+\paragraph{Simple graphs.}
+Delete the middle vertex between 3 and $a_1$ in the 18-vertex graph. Insert an independent set $P_0$ of size $r+1$ and a set $Q_0$ of size $r$. Make every vertex of $Q_0$ universal, including all edges within $Q_0$. Add one link from 3 and one from $a_1$ to distinct members of $P_0$. These are the only edges between $P_0$ and the old vertices. The order is $2r+18$. Deleting fewer than $r$ vertices leaves a universal vertex. A member of $P_0$ outside the links has degree $r$.
+
+The $P_0$ fibres require $2(r+1)n$ cycle incidences. At most $2rn$ come from $Q_0$ and at most $2n$ from the links. Equality forces the links in full and uses all cycle incidences at $Q_0$. The other edges at $Q_0$ cannot change the old degree-two conditions. Therefore $\good_n$ is still necessary.
+
+For sufficiency, fix an alternating spanning path in $K_{r+1,r}$ whose ends are the designated vertices of $P_0$. Put those vertices first and last in the list of $P_0$. Insert a different member of $Q_0$ in each gap. Include the two links. The lift of this path covers all new vertices and gives a uniform endpoint bijection independent of the ordinary $a_i b_j$ edges. This gives the lower bound of \eqref{sandwich-simple}.
+
+\paragraph{Bipartite graphs.}
+In the 22-vertex graph replace the two middle vertices on the paths $3$ to $a_1$ and $6$ to $b_1$. They have opposite colors. For each, use a disjoint complete bipartite graph on $P_i,Q_i$ of sizes $r+1,r$. Give $P_i$ the deleted color and add the two links as above. Join each $Q_i$ to every surviving old vertex of the opposite color and join $Q_1$ completely to $Q_2$. The order is $4r+22$.
+
+After fewer than $r$ deletions, the two remaining $Q$ sets form a connected complete bipartite graph. Every other remaining vertex has a neighbor in that graph. A member of $P_i$ outside the two links has degree $r$. The same incidence count and spanning-path choice apply to each replacement separately. They give \eqref{sandwich-simple} and finish the proof of Theorem~\ref{simple}.
+
+All the bases in Theorems~\ref{main} and~\ref{simple} are non-Hamiltonian. At $n=1$ both bypasses hit the sole block, so the necessary coloring criterion fails. The zero--one question for Hamiltonian bases is not settled by these examples.
+
+\input{completion.tex}
+
+\section*{Reproducibility}
+The companion archive \texttt{replay.tar.gz} contains the replay script, a checksum, and instructions. Run \texttt{check\_linial\_lifts.py} with Python 3.10 or later. The script uses only the standard library. It checks the cycle-hit identity, the coloring criterion, and the rational integrals. It also tests the tour count and the directed moment identities on small instances.
+
+The table gives finite checks of \eqref{sandwich} and \eqref{sandwich-simple}, with $h=1$ for order 12 and $h=3$ otherwise. Normalize the five ordinary path edges and the forced paths, except for one edge of each bypass. These edges form a forest. Six independent maps remain for order 12 and twelve for orders 18 and 22. The script searches the full undirected lift directly. It compares that answer to directed completion over distinct passing routes. These finite checks do not prove the limit.
+\[
+\begin{array}{rrrccc}
+\toprule
+ |V(G)|&n&\text{Lifts}&q_nu_{h,n}&\Prb(\text{Hamiltonian})&q_n\\
+\midrule
+12&2&64&7/64&7/64&1/8\\
+12&3&46\,656&1027/5832&83/432&13/54\\
+18,22&2&4096\text{ each}&59/512&59/512&1/8\\
+\bottomrule
+\end{array}
+\]
+
+\section*{Research system disclosure}
+Nth Research Collective operates the research system Beyond. Beyond provided material assistance with the construction, proof, replay code, and manuscript. The author takes responsibility for the work.
+
+\begin{thebibliography}{9}
+\bibitem{linial} N. Linial, \href{https://www.cs.huji.ac.il/~nati/PAPERS/lifts_talk.pdf\#page=28}{\emph{Lifts of graphs}}, lecture slides, summer 2005, slide~28.
+\bibitem{lww} T. \L{}uczak, \L{}. Witkowski and M. Witkowski, \href{https://arxiv.org/abs/1306.2057}{\emph{Hamilton cycles in random lifts of graphs}}, European J. Combin. \textbf{49} (2015), 105--116.
+\bibitem{regular} I. D'Ambrosio, \href{https://doi.org/10.5281/zenodo.25437717}{\emph{Random lifts of regular graphs are Hamiltonian}}, 2026.
+\bibitem{frieze} A. Frieze, \href{https://doi.org/10.1002\%2F1098-2418\%28200101\%2918\%3A1\%3C83\%3A\%3AAID-RSA6\%3E3.0.CO\%3B2-I}{\emph{Hamilton cycles in the union of random permutations}}, Random Structures \& Algorithms \textbf{18} (2001), no.~1, 83--94. \href{https://web.archive.org/web/20221020142208id_/https://www.math.cmu.edu/~af1p/Texfiles/2perms.pdf\#page=2}{Author preprint, Theorem~2}.
+\bibitem{chebolu} P. Chebolu and A. Frieze, \href{https://doi.org/10.1137/060670808}{\emph{Hamilton cycles in random lifts of directed graphs}}, SIAM J. Discrete Math., 2008.
+\bibitem{survey} A. Frieze, \emph{Hamilton cycles in random graphs: a bibliography}.\par
+\href{https://arxiv.org/abs/1901.07139v28}{arXiv:1901.07139v28} (2026).
+\bibitem{gjr} C. Greenhill, S. Janson and A. Ruci\'nski, \href{https://arxiv.org/abs/0907.0958}{\emph{On the number of perfect matchings in random lifts}}, Combin. Probab. Comput. \textbf{19} (2010).
+\bibitem{rw} R. W. Robinson and N. C. Wormald, \emph{Almost all regular graphs are Hamiltonian}, Random Structures Algorithms \textbf{5} (1994), 363--374.
+\end{thebibliography}
+\end{document}
