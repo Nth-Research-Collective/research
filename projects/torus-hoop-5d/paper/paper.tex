@@ -1,0 +1,639 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[hidelinks,pdftitle={No universal torus hoop bound holds in five spacetime dimensions},pdfauthor={Ian D'Ambrosio}]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Sph}{\mathbb{S}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\lk}{\operatorname{lk}}
+\newcommand{\Area}{\operatorname{area}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\dd}{\mathrm{d}}
+
+\title{No universal torus hoop bound holds in five spacetime dimensions}
+\author{Ian D'Ambrosio\\[3pt]\small Nth Research Collective}
+\date{December 20, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We disprove Conjecture~3 of Cveti\v c, Gibbons, and Pope (2011), which proposes a universal upper bound on the torus-foliation Birkhoff invariant $\beta(g)$ of a five-dimensional spherical apparent horizon in terms of its ADM energy $E$, together with the five-dimensional case of their Conjecture~6. For every $0<\varepsilon\le 2^{-17}$ we construct smooth, complete, asymptotically flat, time-symmetric initial data on a four-manifold, realized as a Cauchy slice of a smooth $(4+1)$-dimensional spacetime satisfying the strict dominant energy condition, containing a connected, strictly stable outermost apparent horizon $(S,g)$ diffeomorphic to $\Sph^3$ such that $\beta(g)\ge \pi$ for all smooth torus foliations (and $\ge \pi/2$ in a continuous-foliation generalization) while $\vol_g(S)\le 8\pi^2\varepsilon$ and $0<E<\frac{35\pi}{32}(4\varepsilon)^{2/3}<\frac{3\pi}{2}(4\varepsilon)^{2/3}$. Hence $\beta(g)/E\to\infty$ as $\varepsilon\to 0$, and no universal constant can hold. The construction glues two small-volume Berger three-spheres across a positive-scalar-curvature neck to trap two separated Hopf circle bundles inside disjoint balls; homology persistence across nested separating tori forces a large leaf, while an explicit positive-scalar-curvature path to the round sphere produces a Moser-normalized collar and an asymptotically flat end with a strictly positive scalar-curvature tail. The examples use a geometric matter source without stationarity and address nested foliations rather than unrestricted nonnested sweepouts.
+\end{abstract}
+
+\section{Introduction, main theorem, and comparison with prior work}
+\label{sec:intro}
+
+We work in units $G_5=c=1$ with spacetime signature $(-++++)$ and Einstein equation $G_{\alpha\beta}=8\pi T_{\alpha\beta}$. Following Gibbons \cite{Gibbons,Gibbons2012} and Cveti\v c, Gibbons, and Pope \cite[Sec.~1 and Sec.~3]{CGP}, consider an asymptotically flat Cauchy hypersurface $\Sigma$ in a $(4+1)$-dimensional spacetime satisfying the dominant energy condition (DEC), containing an outermost marginally outer trapped three-sphere $(S,g)$ (an apparent horizon), with total energy $E$ given by the ADM mass of the chosen asymptotically flat end (see \cite[p.~3 and footnotes~2--3]{CGP}; for time-symmetric data, \cite[Sec.~1.1]{Gibbons2012} treats the outermost minimal surface as the apparent horizon).
+
+To formulate Thorne's hoop conjecture in five spacetime dimensions, Cveti\v c, Gibbons, and Pope \cite[Sec.~3, (3.1)--(3.2)]{CGP} consider real-valued foliations $f\colon S\to\R$ whose generic level sets $f^{-1}(s)$ are two-tori and whose two singular leaves are linked circles at the extrema, taking the infimum over $f$ of the maximum torus area $\max_s \Area_g(f^{-1}(s))$. Normalizing the range of $f$ to $[0,1]$, define the slightly broader smooth torus-foliation invariant
+\begin{equation}\label{eq:beta-def}
+  \beta(g;f)=\sup_{0<s<1}\Area_g\bigl(f^{-1}(s)\bigr),
+  \qquad
+  \beta(g)=\inf_f \beta(g;f),
+\end{equation}
+where the infimum runs over smooth foliations $f\colon S\to [0,1]$ whose intermediate levels $f^{-1}(s)$ ($0<s<1$) are smoothly embedded two-tori separating $\{f<s\}$ from $\{f>s\}$ and whose extrema $f^{-1}(0),f^{-1}(1)$ are smooth circles (without requiring the extrema to be linked; smooth circles have zero two-dimensional area, and the supremum equals the maximum whenever attained). Every admissible smooth foliation in \cite[(3.1)--(3.2)]{CGP} lies in this class, so any lower bound on \eqref{eq:beta-def} gives the same lower bound for Cveti\v c, Gibbons, and Pope's smooth invariant, while Lemma~\ref{lem:top}(b) also covers continuous foliations with linked extremal circles. In \cite[abstract and Conjecture~6, (1.13) with $D=5$, $N=2$]{CGP} and \cite[(2.1)]{MP}, Conjecture~3 of \cite{CGP} proposes
+\[
+  \beta(g)\le \frac{16\pi}{3}\,E.
+\]
+For the neutral static five-dimensional Schwarzschild--Tangherlini black hole of horizon radius $r_+=\sqrt{2m}$, one has $E=\frac{3\pi}{4}m$ \cite[(3.4), (3.6), (3.12)]{CGP} and the standard Clifford torus foliation has maximum leaf area $2\pi^2 r_+^2 = 4\pi^2 m = \frac{16\pi}{3}E$, matching the coefficient in Conjecture~3 for that explicit foliation (without claiming that the Clifford foliation attains the infimum \eqref{eq:beta-def}). Equation~(1.8) in the arXiv text of \cite{CGP} prints an extra factor of $\pi$ on the right-hand side ($\frac{16\pi}{3}\pi E$). Because our examples make $\beta(g)/E$ arbitrarily large, they refute both coefficients and every universal constant.
+
+\begin{theorem}\label{thm:main}
+For every $0<\varepsilon\le 2^{-17}$ there exist smooth, complete, time-symmetric initial data $(M^4,q)$ with two asymptotically flat ends and a connected, strictly stable outermost minimal three-sphere $(S,g)\subset (M^4,q)$ such that:
+\begin{enumerate}
+  \item For every smooth torus foliation $f$ of $(S,g)$ (without assuming the two singular circles are linked), $\beta(g;f)\ge \pi$, so $\beta(g)\ge \pi$. The admissible foliation class is nonempty, so $\beta(g)<\infty$.
+  \item In the continuous-foliation generalization of Lemma~\ref{lem:top}(b), where
+  \[
+    \beta_{\mathrm{cont}}(g)=\inf_f\sup_{0\le s\le 1}\mathcal{H}^2_g\bigl(f^{-1}(s)\bigr)
+  \]
+  runs over continuous functions $f\colon S\to[0,1]$ with linked piecewise smooth extremal circles and a dense set of smooth separating torus levels, $\beta_{\mathrm{cont}}(g)\ge \pi/2$.
+  \item The horizon volume and ADM energy of each end satisfy
+  \begin{equation}\label{eq:main-bounds}
+    \vol_g(S)\le 8\pi^2\varepsilon,
+    \qquad
+    0<E<\frac{35\pi}{32}(4\varepsilon)^{2/3}<\frac{3\pi}{2}(4\varepsilon)^{2/3}.
+  \end{equation}
+  \item $(M^4,q)$ embeds as the $t=0$ Cauchy hypersurface of a smooth $(4+1)$-dimensional spacetime $((-t_0,t_0)\times M^4,\mathbf{g})$ satisfying the strict dominant energy condition everywhere.
+\end{enumerate}
+In particular, $\varepsilon=2^{-17}$ gives $E<3\pi/2048$, hence $\beta(g)/E>2048/3$ and $\beta_{\mathrm{cont}}(g)/E>1024/3$, both exceeding $16\pi^2/3>16\pi/3$.
+\end{theorem}
+
+\paragraph{Central idea and roadmap.}
+A single Berger three-sphere $(\Sph^3,h_\tau)$ with small Hopf fibers ($\tau=\varepsilon$) has positive scalar curvature and small volume $2\pi^2\varepsilon$, yet its standard torus foliation by Hopf latitudes has leaf areas at most $2\pi^2\varepsilon$, so a single Berger sphere fails to force a large torus. Our mechanism glues \emph{two} copies of $(\Sph^3,h_\varepsilon)$ across a small positive-scalar-curvature neck placed away from their northern Hopf solid tori $N_1,N_2$ (Figure~\ref{fig:construction}). The proof then proceeds in three independent steps that meet in Theorem~\ref{thm:main}:
+\begin{enumerate}
+  \item \emph{Topological obstruction} (Section~\ref{sec:topology}, Lemma~\ref{lem:top}): Because $N_1$ and $N_2$ lie in disjoint three-balls $\mathcal{B}_1,\mathcal{B}_2\subset\Sph^3$, any torus foliation $f$ either has a single leaf meeting every Hopf fiber of one $N_i$ (forcing area $\ge 2a=\pi$ for smooth foliations by Sard's theorem and even transverse intersection count, or $\ge a=\pi/2$ in the continuous setting) or produces two nested separating tori $s_1\le s_2$ separating linked fibers $(A_1,B_1)$ in $\mathcal{B}_1$ and $(A_2,B_2)$ in $\mathcal{B}_2$. Since $\mathcal{B}_1\cap \mathcal{B}_2=\emptyset$, $\lk(A_1,B_2)=0$, contradicting the one-dimensional side-homology pairing across nested tori.
+  \item \emph{Intrinsic geometry and PSC path} (Section~\ref{sec:intrinsic}, Lemma~\ref{lem:intr}): Flattening small south-polar balls in both Berger copies to round patches and joining them by an explicit positive-scalar-curvature neck produces $g$ on $\Sph^3$ with $\vol_g(\Sph^3)\le 8\pi^2\varepsilon$ and $R_g>0$, together with an explicit smooth path of positive-scalar-curvature metrics from $g$ to the unit round metric $\bar h$.
+  \item \emph{Small-energy extension and DEC spacetime} (Sections~\ref{sec:extension}--\ref{sec:spacetime}, Lemma~\ref{lem:ext} and Proof of Theorem~\ref{thm:main}): Moser normalization makes the volume form constant along the path, yielding a positive-scalar-curvature collar, an asymptotically flat end with strictly positive tail $R_q=3r_0^3/r^5$ and $E<\frac{35\pi}{32}r_0^2$, even reflection to an outermost strictly stable horizon, and an explicit Lorentzian strip $\mathbf{g}=-\dd t^2+q+t^2P$ whose strictly positive energy density $G_{00}=\frac{3r_0^3}{2r^5}+O(t^2r^{-6})$ dominates momentum and stress uniformly to infinity.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.92, every node/.style={font=\small}]
+  % Left ball \mathcal{B}_1
+  \draw[thick] (-3.6,0) circle (2.0);
+  \node at (-3.6,2.35) {Ball $\mathcal{B}_1\subset \Sph^3$};
+  % Solid torus N1 inside \mathcal{B}_1
+  \draw[thick,fill=black!6] (-3.6,0.05) ellipse (1.28 and 0.90);
+  \draw[fill=white] (-3.6,0.05) ellipse (0.44 and 0.28);
+  \node at (-3.6,0.62) {$N_1$};
+  % Two fibers A1 and B1 in N1
+  \draw[thick,dashed] (-4.42,0.05) ellipse (0.18 and 0.36);
+  \node at (-4.42,-1.18) {$A_1$};
+  \draw[thick] (-2.78,0.05) ellipse (0.18 and 0.36);
+  \node at (-2.78,-1.18) {$B_1$};
+
+  % PSC Neck connecting \mathcal{B}_1 and \mathcal{B}_2
+  \draw[thick] (-1.63,0.34) .. controls (-0.6,0.16) and (0.6,0.16) .. (1.63,0.34);
+  \draw[thick] (-1.63,-0.34) .. controls (-0.6,-0.16) and (0.6,-0.16) .. (1.63,-0.34);
+  \node at (0,0.72) {PSC neck};
+  \node at (0,-0.72) {waist $r=a_0$};
+
+  % Right ball \mathcal{B}_2
+  \draw[thick] (3.6,0) circle (2.0);
+  \node at (3.6,2.35) {Ball $\mathcal{B}_2\subset \Sph^3$};
+  % Solid torus N2 inside \mathcal{B}_2
+  \draw[thick,fill=black!6] (3.6,0.05) ellipse (1.28 and 0.90);
+  \draw[fill=white] (3.6,0.05) ellipse (0.44 and 0.28);
+  \node at (3.6,0.62) {$N_2$};
+  % Two fibers A2 and B2 in N2
+  \draw[thick,dashed] (2.78,0.05) ellipse (0.18 and 0.36);
+  \node at (2.78,-1.18) {$A_2$};
+  \draw[thick] (4.42,0.05) ellipse (0.18 and 0.36);
+  \node at (4.42,-1.18) {$B_2$};
+
+  % Bottom schematic of nested levels
+  \draw[thick,-{Stealth}] (-4.8,-2.65) -- (4.8,-2.65);
+  \node[left] at (-4.8,-2.65) {$f=0$};
+  \node[right] at (4.8,-2.65) {$f=1$};
+  \fill (-1.6,-2.65) circle (2.2pt);
+  \node[above] at (-1.6,-2.53) {$s_1$};
+  \fill (1.6,-2.65) circle (2.2pt);
+  \node[above] at (1.6,-2.53) {$s_2$};
+  \node at (-3.3,-3.08) {$A_1\subset \{f<s_1\}$};
+  \node at (3.3,-3.08) {$B_2\subset \{f>s_2\}$};
+  \node at (0.0,-3.55) {nested sides: $U_1\subset U_2$ and $V_2\subset V_1$};
+\end{tikzpicture}
+\caption{Geometric mechanism of Lemma~\ref{lem:top} and Lemma~\ref{lem:intr}. Two disjoint closed three-balls $\mathcal{B}_1,\mathcal{B}_2\subset \Sph^3$ are joined by a small positive-scalar-curvature neck and contain untouched northern Hopf solid tori $N_1,N_2$. If no leaf covers either base hemisphere, smooth separating torus levels $s_1\le s_2$ separate linked pairs $(A_i,B_i)$ in each $N_i$, while $A_1\subset \mathcal{B}_1$ and $B_2\subset \mathcal{B}_2$ satisfy $\lk(A_1,B_2)=0$, contradicting the rank-one side-homology pairing across nested tori.}
+\label{fig:construction}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabular}{@{}llll@{}}
+\toprule
+Symbol & Role & Rule / range & Depends on \\
+\midrule
+$\varepsilon$ & Input & $0<\varepsilon\le 2^{-17}$ & Fixed at start \\
+$d, L_{\mathrm{p}}$ & Tuning (Lemma~\ref{lem:intr}) & $d$ small, $L_{\mathrm{p}}\ge 1$ large: $R(\widetilde H_\tau)>5$, patch vol $<2\pi^2\varepsilon$ & $\varepsilon$ \\
+$b$ & Tuning (Lemma~\ref{lem:intr}) & $0<b<\min(\tfrac14,\sin(de^{-L_{\mathrm{p}}}))$, $16\sqrt2\,\pi b^3<2\pi^2\varepsilon$ & $\varepsilon,d,L_{\mathrm{p}}$ \\
+$a_0$ & Tuning (Lemma~\ref{lem:intr}) & $0<a_0<b/4$, $a_0\|\xi'\|_\infty/b<b^2/4$ & $b,\xi$ \\
+$r_0$ & Derived (Lemma~\ref{lem:ext}) & $r_0=(\vol_g(\Sph^3)/(2\pi^2))^{1/3}\le (4\varepsilon)^{1/3}$ & $g$ \\
+$L$ & Tuning (Lemma~\ref{lem:ext}) & $L\ge 2r_0$ large enough that $R_q>0$ on collar $[0,L]$ & $r_0,\gamma_s$ \\
+$\mu_\infty, E$ & Derived (Lemma~\ref{lem:ext}) & $\mu_\infty<\frac{35}{12}r_0^2$, $E=\frac{3\pi}{8}\mu_\infty<\frac{35\pi}{32}r_0^2$ & $r_0,L,\lambda$ \\
+$t_0$ & Tuning (Theorem~\ref{thm:main}) & $t_0>0$ small: $\frac12 q\le h(t)\le 2q$ and strict DEC on $(-t_0,t_0)$ & $q$ \\
+\bottomrule
+\end{tabular}
+\caption{Parameter choice order. Every constant is chosen strictly in the order listed, with no circular dependencies and distinct symbols $L_{\mathrm{p}}$ (patch cutoff scale) and $L$ (collar length).}
+\label{tab:params}
+\end{table}
+
+\subsection{Comparison with prior literature and scope}
+\label{sec:prior}
+
+Several foundational results in geometric analysis and mathematical relativity sit near the ingredients of Theorem~\ref{thm:main}, and it is essential to state precisely how our result differs from each.
+
+\paragraph{Four-dimensional hoop counterexamples.}
+Mantoulidis and Schoen \cite[Sec.~4]{MS} refuted Gibbons's four-dimensional circle hoop inequality $\beta(g)\le 4\pi m_{\mathrm{ADM}}$ (Conjecture~1 of \cite{CGP}) and even its weaker closed-geodesic form $\ell(g)\le 4\pi m_{\mathrm{ADM}}$ (Conjecture~2). Their intrinsic obstruction on $\Sph^2$ uses Croke's smoothed bi-equilateral triangle, whose large systolic ratio already forces $\beta(g)\ge \ell(g)>4\pi m_{\mathrm{ADM}}$. In five spacetime dimensions, Cveti\v c, Gibbons, and Pope noted that Conjecture~4 (the closed-geodesic bound) does not follow from Conjecture~3 \cite[Sec.~1]{CGP}; in our examples, conversely, the Hopf fibers are closed geodesics of length $2\pi\varepsilon\to 0$ while the torus-foliation width stays bounded below by $\pi$, so the obstruction is genuinely two-dimensional and topological rather than systolic.
+
+\paragraph{Berger spheres and min-max widths.}
+Ambrozio and Montezuma \cite[Theorem~1.3.2 and Sec.~4.2]{AM} proved that the volume-normalized Simon--Smith two-sphere width is unbounded above along the one-parameter family of Berger metrics $(\Sph^3,h_\tau)$, even among metrics of positive Ricci curvature. That result does not transfer to torus foliations on a single Berger sphere: in coordinates $z_1=\sqrt{s}\,e^{i\phi}$, $z_2=\sqrt{1-s}\,e^{i\psi}$ ($0<s<1$), the induced metric on each latitude torus $f(z)=|z_1|^2=s$ has area element squared $\tau^2 s(1-s)$, so
+\begin{equation}\label{eq:single-berger}
+  \Area_{h_\tau}\bigl(f^{-1}(s)\bigr)
+  =4\pi^2\tau\sqrt{s(1-s)}\le 2\pi^2\tau,
+  \qquad
+  \frac{\beta(h_\tau)}{\vol_{h_\tau}(\Sph^3)^{2/3}}
+  \le (2\pi^2\tau)^{1/3}\longrightarrow 0
+\end{equation}
+as $\tau\to 0$. Similarly, Chen and Gaspar \cite[Corollary~D]{CG} proved that for $\tau\in(0,1/\pi)$, the first three Almgren--Pitts widths (and corresponding normalized Allen--Cahn widths) of a single Berger sphere are attained by minimal Clifford tori of area $2\pi^2\tau\to 0$, contrasting sharply with the Simon--Smith sphere widths. In the time-symmetric, outer-minimizing setting, the five-dimensional Riemannian Penrose inequality of Bray and Lee \cite[Theorem~1.3]{BL} gives $E\ge \frac{3\pi}{8}\tau^{2/3}$, so \eqref{eq:single-berger} yields $\beta(h_\tau)/E\le \frac{16\pi}{3}\tau^{1/3}\to 0$; thus this collapsing single-Berger-sphere family cannot produce a time-symmetric outer-minimizing counterexample to Conjecture~3, motivating our construction gluing two separated Hopf families.
+
+\paragraph{Linked solid tori in three-dimensional geometry.}
+Glynn-Adey and Zhu \cite[Remark~1.3 and Sec.~2]{GZ} embedded a pair of linked solid tori in a Riemannian three-disk $D^3$, equipping each solid torus with a short circle factor and a negatively curved hyperbolic disk factor, to obstruct genus-zero contractions and subdivisions of $D^3$ (see also their discussion of Papasoglu--Swenson in \cite[Remark~1.3]{GZ}). Their hyperbolic product metric fails the pointwise positive scalar curvature condition used in our time-symmetric construction (more generally, Galloway and Schoen \cite[Theorem~2.1]{GS} establish positive Yamabe type for higher-dimensional marginally outer trapped horizons, apart from an exceptional Ricci-flat case where the outward null second fundamental form and the relevant matter contraction vanish, rather than pointwise positive scalar curvature), and addresses genus-zero maps on a disk. Our Lemma~\ref{lem:top} instead uses two \emph{unlinked} disjoint balls each containing an internal Hopf family of mutually linked circles, paired with positive scalar curvature and single-generator homology persistence across nested tori.
+
+\paragraph{Horizon extensions with small ADM mass.}
+Cabrera Pacheco and Miao \cite[Theorem~1.1]{CM} proved that every positive-scalar-curvature metric on $\Sph^3$ is realized as the outermost apparent horizon of a four-dimensional asymptotically flat manifold with nonnegative scalar curvature ($R\ge 0$) and ADM mass arbitrarily close to the Riemannian Penrose threshold $m=r_0^2/2$ ($E=\frac{3\pi}{4}m$), using Marques's path-connectedness theorem for positive scalar curvature on $\Sph^3$. Li and Mantoulidis \cite[Theorem~1.5]{LM} established an existence-or-emptiness dichotomy for apparent-horizon Bartnik extensions of metrics in $\overline{\mathcal{M}_{1/2}^{>0}(M)}$ on closed connected orientable topologically PSC three-manifolds and computed the exact apparent-horizon Bartnik mass for $\Sph^3$. Neither paper provides an intrinsic torus-width lower bound on $\Sph^3$. Moreover, because exact Schwarzschild exteriors have $R\equiv 0$ near infinity, they do not directly supply the strictly positive scalar-curvature decay needed for our elementary DEC spacetime strip. We therefore construct the PSC path directly in Lemma~\ref{lem:intr} (without invoking Marques's theorem) and build an explicit extension in Lemma~\ref{lem:ext} with $R_q=3r_0^3/r^5>0$ on the ends.
+
+\paragraph{Scope and open directions.}
+Conjecture~3 was previously tested on charged rotating five-dimensional black holes in \cite{CGP} and on five-dimensional black rings ($S^2\times S^1$ horizon topology) in \cite{MP}. Our lower bounds cover every admissible smooth foliation in \cite[(3.1)--(3.2)]{CGP} (as well as the continuous-foliation generalization in Lemma~\ref{lem:top}(b)), where $f$ is a single function whose sublevel sets are nested. Allowing arbitrary nonnested one-parameter families of cycles or time-dependent isotopies of leaves could lower the infimum, so we make no claim about unrestricted Almgren--Pitts min-max widths (cf.\ \cite{CG}). Likewise, our spacetime uses a smooth geometric matter tensor obeying the strict DEC without prescribing a specific field equation; stationary, vacuum, or dynamical collapse versions of the five-dimensional hoop conjecture remain open.
+
+\section{Why two separated Hopf families force a large leaf}
+\label{sec:topology}
+
+\begin{lemma}\label{lem:top}
+Let $(\Sph^3,g)$ be a Riemannian three-sphere containing two disjoint smoothly embedded closed three-balls $\mathcal{B}_1,\mathcal{B}_2\subset\Sph^3$. Suppose each $\operatorname{int}(\mathcal{B}_i)$ contains a smoothly embedded compact solid torus $N_i$ equipped with a smooth circle fibration $p_i\colon N_i\to D_i$ over a closed Riemannian two-disk $D_i$ of area $a>0$ with smooth boundary, such that:
+\begin{enumerate}
+  \item $|(\dd p_i)_y(v)|_{D_i}\le |v|_g$ for all $y\in N_i$ and $v\in T_y N_i$;
+  \item any two distinct fibers $F_x=p_i^{-1}(x)$ and $F_{x'}=p_i^{-1}(x')$ ($x\neq x'\in D_i$) have nonzero linking number $\lk(F_x,F_{x'})\neq 0$ in $\Sph^3$.
+\end{enumerate}
+Then:
+\begin{enumerate}
+  \item[\textup{(a)}] For every continuous function $f\colon\Sph^3\to[0,1]$ whose intermediate levels $f^{-1}(s)$ ($0<s<1$) are smoothly embedded separating two-tori (with open sides $\{f<s\}$ and $\{f>s\}$) and whose extremal leaves $C_-=f^{-1}(0)$ and $C_+=f^{-1}(1)$ are smooth circles (without requiring $\dd f\neq 0$ or any linking assumption on $C_-,C_+$),
+  \[
+    \sup_{0<s<1}\Area_g\bigl(f^{-1}(s)\bigr)\ge 2a.
+  \]
+  \item[\textup{(b)}] For every continuous function $f\colon\Sph^3\to[0,1]$ whose extremal levels $C_-=f^{-1}(0)$ and $C_+=f^{-1}(1)$ are piecewise smooth circles with $\lk(C_-,C_+)\neq 0$ and for which a dense set of $s\in(0,1)$ have $f^{-1}(s)$ a smoothly embedded separating two-torus with open sides $\{f<s\}$ and $\{f>s\}$,
+  \[
+    \sup_{0\le s\le 1}\mathcal{H}^2_g\bigl(f^{-1}(s)\bigr)\ge a,
+  \]
+  where $\mathcal{H}^2_g$ is two-dimensional Hausdorff measure normalized to agree with smooth surface area.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Fix a candidate function $f\colon\Sph^3\to[0,1]$ satisfying the hypotheses of either (a) or (b). For each $i\in\{1,2\}$ and each $x\in D_i$, the fiber $F_x=p_i^{-1}(x)$ is compact and connected, so $f(F_x)=[m_i(x),M_i(x)]$ where
+\[
+  m_i(x)=\min_{F_x} f, \qquad M_i(x)=\max_{F_x} f.
+\]
+Local triviality of the circle bundle $p_i\colon N_i\to D_i$ and compactness of $\Sph^1$ imply that $m_i$ and $M_i$ are continuous on $D_i$.
+
+\emph{Case 1: Some ball has $\max_{D_i} m_i \le \min_{D_i} M_i$.}
+Choose $s\in[\max_{D_i} m_i,\min_{D_i} M_i]$. For every $x\in D_i$ we have $m_i(x)\le s\le M_i(x)$, so connectedness of $F_x$ yields $f^{-1}(s)\cap F_x\neq\emptyset$. Thus $p_i(f^{-1}(s)\cap N_i)=D_i$.
+
+We first prove $\mathcal{H}^2_g(f^{-1}(s)\cap N_i)\ge a$, which establishes~(b) in Case~1. Fix $\delta>0$. Because $N_i$ and $D_i$ are compact with smooth boundaries and $\|\dd p_i\|\le 1$, we can cover $N_i$ by finitely many open coordinate neighborhoods (half-ball charts at $\partial N_i$) on each of which $g$ and the disk metric are $(1+\delta)^{1/2}$-bi-Lipschitz to Euclidean metrics on convex domains, so $p_i$ is $(1+\delta)$-Lipschitz on each chart. Partitioning $f^{-1}(s)\cap N_i$ into finitely many disjoint Borel subsets subordinate to these charts, the covering definition of $\mathcal{H}^2$ gives
+\[
+  a=\mathcal{H}^2_{D_i}(D_i)
+  \le (1+\delta)^2\,\mathcal{H}^2_g\bigl(f^{-1}(s)\cap N_i\bigr).
+\]
+Letting $\delta\downarrow 0$ yields $\mathcal{H}^2_g(f^{-1}(s))\ge a$.
+
+Under the smooth hypotheses of~(a), the extremal circles $C_\pm$ are smooth one-manifolds, so $\mathcal{H}^2_g(C_\pm)=0<a$. Hence $s\notin\{0,1\}$, so $0<s<1$ and $T=f^{-1}(s)$ is a smoothly embedded closed two-torus separating $\Sph^3$ into the disjoint open sets $\{f<s\}$ and $\{f>s\}$. Let $\pi_i=p_i|_{T\cap\operatorname{int}(N_i)}\colon T\cap\operatorname{int}(N_i)\to\operatorname{int}(D_i)$. This is a smooth map between smooth two-manifolds without boundary, and for every $x\in\operatorname{int}(D_i)$ we have $F_x\subset\operatorname{int}(N_i)$ and therefore $\pi_i^{-1}(x)=T\cap F_x$. By Sard's theorem, almost every $x\in\operatorname{int}(D_i)$ is a regular value of $\pi_i$. At any $y\in \pi_i^{-1}(x)$ over a regular value $x$, $\dd(\pi_i)_y\colon T_y T\to T_x D_i$ is surjective; since $\ker(\dd p_i)_y=T_y F_x$, this means $T_y T+T_y F_x=T_y\Sph^3$, so $F_x$ intersects $T$ transversely at every point of $T\cap F_x$. Because $T$ is a smoothly embedded hypersurface separating $\{f<s\}$ from $\{f>s\}$, each transverse intersection of the closed circle $F_x$ with $T$ crosses between these two disjoint open sets. Thus $\#(T\cap F_x)$ is an even integer. Since $T\cap F_x\neq\emptyset$, we have $\#\pi_i^{-1}(x)\ge 2$ for almost every $x\in\operatorname{int}(D_i)$. Moreover, $\|\dd p_i\|\le 1$ implies that the two-dimensional Jacobian satisfies $J_2 \pi_i\le 1$ everywhere on $T\cap\operatorname{int}(N_i)$. By the smooth area formula,
+\[
+  \Area_g(T)
+  \ge \Area_g\bigl(T\cap\operatorname{int}(N_i)\bigr)
+  \ge \int_{T\cap\operatorname{int}(N_i)} J_2 \pi_i\,\dd A_g
+  = \int_{\operatorname{int}(D_i)} \#\pi_i^{-1}(x)\,\dd A_{D_i}
+  \ge 2a,
+\]
+proving~(a) in Case~1.
+
+\emph{Case 2: $\min_{D_i} M_i < \max_{D_i} m_i$ for both $i=1,2$.}
+We show this case is impossible. Each open interval $I_i=(\min_{D_i} M_i,\max_{D_i} m_i)$ is nonempty and lies in $(0,1)$. By hypothesis we may pick $s_i\in I_i$ such that $T_i=f^{-1}(s_i)$ is a smoothly embedded separating two-torus with closed sides $U_i=\{f\le s_i\}$ and $V_i=\{f\ge s_i\}$. Because $s_i>\min_{D_i} M_i$ and $s_i<\max_{D_i} m_i$, there exist points $x_i^-,x_i^+\in D_i$ such that the whole fiber $A_i=F_{x_i^-}$ lies in $\operatorname{int}(U_i)=\{f<s_i\}$ and the whole fiber $B_i=F_{x_i^+}$ lies in $\operatorname{int}(V_i)=\{f>s_i\}$. Relabel the two balls so that $s_1\le s_2$. Choosing orientations arbitrarily,
+\begin{equation}\label{eq:links}
+  \lk(A_1,B_1)\neq 0, \qquad \lk(A_2,B_2)\neq 0, \qquad \lk(A_1,B_2)=0.
+\end{equation}
+The third equality holds because $A_1\subset \mathcal{B}_1$ bounds a two-chain inside the closed ball $\mathcal{B}_1$, which is disjoint from $\mathcal{B}_2\supset B_2$.
+
+Now let $T\subset\Sph^3$ be any smoothly embedded separating two-torus with closed sides $U,V$ ($U\cup V=\Sph^3$, $U\cap V=T$). Taking small open collar thickenings $\widetilde U,\widetilde V$ of $U,V$ that deformation-retract onto $U,V$ with $\widetilde U\cap\widetilde V\simeq T$, the Mayer--Vietoris exact sequence over $\R$ gives
+\[
+  0=H_2(\Sph^3;\R)\longrightarrow H_1(T;\R)\longrightarrow
+  H_1(U;\R)\oplus H_1(V;\R)\longrightarrow H_1(\Sph^3;\R)=0.
+\]
+Since $\dim H_1(T;\R)=2$, we obtain $\dim H_1(U;\R)+\dim H_1(V;\R)=2$. (Equivalently, with piecewise smooth real chains, any pair of one-cycles $X\subset\operatorname{int}(U)$ and $Y\subset\operatorname{int}(V)$ satisfies $X-Y=\partial\Sigma$ in a stereographic chart off $X\cup Y$; subdividing $\Sigma$ into pieces in $\widetilde U$ and $\widetilde V$ separates $X$ and $Y$ by a cycle in the collar $\widetilde U\cap\widetilde V\simeq T$.)
+
+As justified in Section~\ref{sec:linking}, the linking number $\lk(X,Y)$ of cycles $X\subset\operatorname{int}(U)$ and $Y\subset\operatorname{int}(V)$ depends only on their homology classes in $H_1(U;\R)$ and $H_1(V;\R)$, because any two-chain in $U$ bounding $X-X'$ can be pushed slightly into $\operatorname{int}(U)$ along a collar of $T$, staying disjoint from $Y\subset\operatorname{int}(V)$. Thus $\lk\colon H_1(U;\R)\times H_1(V;\R)\to\R$ is bilinear. The existence of one pair with $\lk(A,B)\neq 0$ forces both spaces to have dimension at least one, hence both have dimension exactly one, and every pair of nonzero classes across $T$ has nonzero linking number.
+
+We now reach a contradiction with \eqref{eq:links} in both parts:
+\begin{itemize}
+  \item Under~(b), $\lk(C_-,C_+)\neq 0$, with $C_-\subset\operatorname{int}(U_1)\subset\operatorname{int}(U_2)$ and $C_+\subset\operatorname{int}(V_2)\subset\operatorname{int}(V_1)$. Since $H_1(U_1;\R)$ and $H_1(V_2;\R)$ are one-dimensional and spanned by $[C_-]$ and $[C_+]$, we have $[A_1]=x[C_-]$ in $H_1(U_1;\R)$ and $[B_2]=y[C_+]$ in $H_1(V_2;\R)$ with $x\neq 0$ and $y\neq 0$ (by $\lk(A_1,B_1)\neq 0$ and $\lk(A_2,B_2)\neq 0$). Because $s_1\le s_2$, $B_2\subset\operatorname{int}(V_2)\subset\operatorname{int}(V_1)=\Sph^3\setminus U_1$ is disjoint from the bounding chain in $\operatorname{int}(U_1)$ for $A_1-xC_-$, so $\lk(A_1,B_2)=x\lk(C_-,B_2)$. Likewise, $C_-\subset\operatorname{int}(U_1)\subset\operatorname{int}(U_2)=\Sph^3\setminus V_2$ is disjoint from the bounding chain in $\operatorname{int}(V_2)$ for $B_2-yC_+$, so $\lk(C_-,B_2)=y\lk(C_-,C_+)$. Hence
+  \[
+    0=\lk(A_1,B_2)=xy\,\lk(C_-,C_+)\neq 0,
+  \]
+  contradicting \eqref{eq:links}.
+  \item Under~(a), we do not assume $\lk(C_-,C_+)\neq 0$ or a smooth product structure on the band $f^{-1}([s_1,s_2])$. If $s_1=s_2$, then $U_1=U_2$ and $V_1=V_2$, so $[A_1]\neq 0$ in $H_1(U_1;\R)$ and $[B_2]\neq 0$ in $H_1(V_1;\R)$ directly give $\lk(A_1,B_2)\neq 0$, contradicting \eqref{eq:links}. If $s_1<s_2$, write $U_s=\{f\le s\}$ and $V_s=\{f\ge s\}$ for every $s\in[s_1,s_2]$. Each $T_s=f^{-1}(s)$ is a connected smoothly embedded two-torus in $\Sph^3$, so $\Sph^3\setminus T_s$ has two connected components (by Alexander duality) coinciding with $\{f<s\}$ and $\{f>s\}$. Hence $U_s$ is a connected compact orientable three-manifold with torus boundary $\partial U_s=T_s$. Doubling $U_s$ along $T_s$ yields a closed orientable three-manifold whose Euler characteristic vanishes by Poincar\'e duality, so $0=2\chi(U_s)-\chi(T_s)=2\chi(U_s)$. Since $b_0(U_s)=1$ and $b_3(U_s)=0$, we obtain $b_1(U_s)=1+b_2(U_s)\ge 1$, and symmetrically $b_1(V_s)\ge 1$. Combined with $b_1(U_s)+b_1(V_s)=2$ from Mayer--Vietoris, this forces $\dim H_1(U_s;\R)=1$ for every $s\in[s_1,s_2]$.
+
+  Now fix $s\in[s_1,s_2]$ and choose a smooth product collar $T_s\times[-1,1]\subset\Sph^3$ of $T_s$ with $T_s\times[-1,0)\subset\{f<s\}$ and $T_s\times(0,1]\subset\{f>s\}$. Set $U_s^-=U_s\setminus(T_s\times(-1,0])$ and $U_s^+=U_s\cup(T_s\times[0,1])$. Because $U_s^-\subset\{f<s\}$ and $\Sph^3\setminus\operatorname{int}(U_s^+)\subset\{f>s\}$ are compact and $f$ is continuous, there exists $\delta_s>0$ such that for all $v,w\in(s-\delta_s,s+\delta_s)\cap[s_1,s_2]$ with $v\le w$,
+  \[
+    U_s^- \subset U_v \subset U_w \subset U_s^+.
+  \]
+  Because $U_s^+$ deformation-retracts onto $U_s^-$ along the collar, the composite $H_1(U_s^-;\R)\to H_1(U_v;\R)\to H_1(U_w;\R)\to H_1(U_s^+;\R)$ is an isomorphism between one-dimensional vector spaces. Since $\dim H_1(U_v;\R)=\dim H_1(U_w;\R)=1$, the middle inclusion map $H_1(U_v;\R)\to H_1(U_w;\R)$ must also be an isomorphism. Covering the compact interval $[s_1,s_2]$ by finitely many open intervals $(s-\delta_s,s+\delta_s)$ and composing along a finite chain $s_1=t_0<t_1<\dots<t_k=s_2$ shows that the inclusion $H_1(U_1;\R)\to H_1(U_2;\R)$ is an isomorphism. Therefore $[A_1]\neq 0$ in $H_1(U_2;\R)$, while $[B_2]\neq 0$ in $H_1(V_2;\R)$, giving $\lk(A_1,B_2)\neq 0$ and again contradicting \eqref{eq:links}. \qedhere
+\end{itemize}
+\end{proof}
+
+\subsection{Smooth justification of the linking properties}
+\label{sec:linking}
+
+For completeness we record a short differential-form verification of the linking properties used in Lemma~\ref{lem:top}. Around an oriented smoothly embedded circle $B\subset\Sph^3$, trivialize its normal bundle using an orthonormal normal frame corrected for terminal rotation, obtaining oriented tubular coordinates $(t,x,y)\in\Sph^1\times D^2_\rho$ in which $\dd t\wedge\dd x\wedge\dd y$ is positively oriented. Let $\omega_B=\varphi(x,y)\,\dd x\wedge\dd y$ be a smooth two-form supported in the interior of the tube with $\int_{D^2_\rho}\varphi\,\dd x\,\dd y=1$, extended by zero to a closed two-form on $\Sph^3$.
+
+We claim $\omega_B=\dd\alpha_B$ for a smooth one-form $\alpha_B$ on $\Sph^3$. Choose a point $p_0\notin\operatorname{supp}\omega_B$ and identify $\Sph^3\setminus\{p_0\}$ with $\R^3$. On $\R^3$, the radial primitive
+\[
+  \tilde\alpha_x(v)=\int_0^1 t\,(\omega_B)_{tx}(x,v)\,\dd t
+\]
+satisfies $\dd\tilde\alpha=\omega_B$. Near $p_0$ (outside a large ball in $\R^3$), $\dd\tilde\alpha=\omega_B=0$. Since a punctured ball around $p_0$ deformation-retracts onto $\Sph^2$, which is simply connected, $\tilde\alpha=\dd u$ on a punctured neighborhood of $p_0$. Picking a smooth cutoff $\chi$ equal to $1$ near $p_0$ and supported in that neighborhood, $\alpha_B=\tilde\alpha-\dd(\chi u)$ vanishes near $p_0$ and therefore extends smoothly to $\Sph^3$ with $\dd\alpha_B=\omega_B$.
+
+For any disjoint oriented piecewise smooth circle $A\subset\Sph^3\setminus B$, take the tube around $B$ disjoint from $A$ and set $\lk(A,B)=\int_A\alpha_B$. If $A=\partial\Sigma$ for a smooth two-chain $\Sigma$ transverse to $B$, Stokes' theorem gives $\int_A\alpha_B=\int_\Sigma\omega_B$, which in normal disk coordinates equals the signed intersection count of $\Sigma$ with $B$ (in particular $|\lk(A,B)|=1$ for a single transverse intersection). For smooth disjoint circles $A,B$ with disjoint tubes, $\dd(\alpha_A\wedge\alpha_B)=\omega_A\wedge\alpha_B-\alpha_A\wedge\omega_B$, so Stokes' theorem on $\Sph^3$ gives
+\[
+  \int_A\alpha_B
+  =\int_{\Sph^3}\omega_A\wedge\alpha_B
+  =\int_{\Sph^3}\alpha_A\wedge\omega_B
+  =\int_{\Sph^3}\omega_B\wedge\alpha_A
+  =\int_B\alpha_A.
+\]
+Here the outer equalities use that $\dd\alpha_B=0$ on the tube around $A$, so $\int_{A\times\{(x,y)\}}\alpha_B$ is independent of $(x,y)$ and factors out against $\int_{D^2}\varphi=1$, while $\dd t\wedge\dd x\wedge\dd y = +\,\dd x\wedge\dd y\wedge\dd t$ and $\alpha_A\wedge\omega_B=+\,\omega_B\wedge\alpha_A$. Holding one tube fixed and shrinking the other proves independence of tube choices. Stokes' theorem on either side gives homological invariance and bilinearity, and moving one curve at a time over small subintervals shows invariance under smooth isotopy through disjoint pairs. For piecewise smooth $A,B$, smooth approximation inside disjoint neighborhoods preserves both the homology classes and the value of $\lk$.
+
+\section{Small-volume metrics of positive scalar curvature and a path to the round sphere}
+\label{sec:intrinsic}
+
+\begin{lemma}\label{lem:intr}
+For every $0<\varepsilon\le 2^{-17}$ there exists a smooth metric $g$ on $\Sph^3$ of strictly positive scalar curvature with $\vol_g(\Sph^3)\le 8\pi^2\varepsilon$ satisfying the hypotheses of Lemma~\ref{lem:top} with $a=\pi/2$. Moreover, $g$ is joined to the unit round metric $\bar h$ on $\Sph^3$ by a smooth path of metrics of strictly positive scalar curvature.
+\end{lemma}
+
+\begin{proof}
+We construct the family in four steps following the parameter order in Table~\ref{tab:params}.
+
+\emph{Step 1: Berger spheres and Hopf fibrations.}
+On the unit sphere $\Sph^3\subset\C^2$ with standard round metric $h$, define the one-form $\eta_z(v)=\langle iz,v\rangle_{\R}$ and the Berger metrics
+\[
+  h_\tau = h + (\tau^2-1)\eta^2, \qquad \varepsilon\le\tau\le 1.
+\]
+The Hopf map $p\colon\Sph^3\to\Sph^2(1/2)\subset\R^3$,
+\[
+  p(z_1,z_2)=\Bigl(\Re(z_1\overline z_2),\,\Im(z_1\overline z_2),\,\tfrac12(|z_1|^2-|z_2|^2)\Bigr),
+\]
+satisfies $|p(z)|^2=\frac14|z|^4=\frac14$ on $\Sph^3$, has circle fibers $e^{i\theta}z$, and satisfies $|\dd p_z(v)|^2=|z|^2|v|^2-\langle iz,v\rangle_{\R}^2=|v|_h^2-\eta_z(v)^2$ on $T_z\Sph^3$. Since $h_\tau(v,v)=(|v|_h^2-\eta_z(v)^2)+\tau^2\eta_z(v)^2\ge |\dd p_z(v)|^2$, the map $p$ is a Riemannian submersion for every $\tau>0$, so $\|\dd p_z\|\le 1$. The closed northern hemisphere $D_+=\{p_3\ge 0\}\subset\Sph^2(1/2)$ is a smooth closed disk of area $\frac12\cdot 4\pi(1/2)^2=\pi/2$. On the solid torus $N=p^{-1}(D_+)=\{|z_1|\ge |z_2|\}$, every fiber has a unique representative with $z_1\in(0,1]$, giving a smooth global trivialization $N\cong D_+\times\Sph^1$. Any two distinct fibers have $|\lk|=1$: a unitary rotation maps the first fiber to $\{z_2=0\}$, the second fiber then avoids $\{z_2=0\}$ and can be isotoped through fibers over the contractible punctured sphere $\Sph^2(1/2)\setminus\{(0,0,1/2)\}$ to $\{z_1=0\}$, and $\{z_2=0\}$ bounds the hemisphere $\{\Im z_2=0,\,\Re z_2\le 0\}$ meeting $\{z_1=0\}$ transversely at $(0,-1)$ alone (and avoiding the south-polar basepoint $(0,1)$ excised in Step~3).
+
+Rescaling only the unit-length Hopf fiber direction by $\tau$ yields $\vol_{h_\tau}(\Sph^3)=2\pi^2\tau$. Identifying $\Sph^3\subset\C^2$ with unit quaternions via $z=z_1+z_2 j$, the right-invariant vector fields $e_1(z)=-jz$, $e_2(z)=-kz$, $e_3(z)=-iz/\tau$ form an $h_\tau$-orthonormal frame with cyclic Lie brackets $[e_1,e_2]=2\tau e_3$, $[e_2,e_3]=(2/\tau)e_1$, $[e_3,e_1]=(2/\tau)e_2$. Writing $c_{ij}^k=\langle[e_i,e_j],e_k\rangle$, the Koszul formula $2\Gamma_{ij}^k=c_{ij}^k-c_{jk}^i+c_{ki}^j$ gives $\nabla_{e_i}e_i=0$, $\Gamma_{12}^3=\tau$, $\Gamma_{23}^1=\tau$, $\Gamma_{31}^2=2/\tau-\tau$, and the remaining coefficients by skew-symmetry in the last two indices. Substituting into $R(e_i,e_j)=\nabla_{e_i}\nabla_{e_j}-\nabla_{e_j}\nabla_{e_i}-\nabla_{[e_i,e_j]}$ yields sectional curvatures $K(e_1,e_2)=4-3\tau^2$ and $K(e_2,e_3)=K(e_3,e_1)=\tau^2$, hence scalar curvature
+\[
+  R_{h_\tau}=2\bigl((4-3\tau^2)+\tau^2+\tau^2\bigr)=8-2\tau^2\ge 6
+  \qquad (\varepsilon\le\tau\le 1).
+\]
+
+\emph{Step 2: Preparing round balls.}
+Take two copies of $\Sph^3$ and fix the south-polar basepoint $q_0=(0,1)\notin N$ in each. Because $[\varepsilon,1]$ is compact and the frame $(e_1,e_2,e_3)$ at $q_0$ depends smoothly on $\tau\in[\varepsilon,1]$, geodesic normal coordinates $\phi_\tau\colon B_{r_*}(0)\subset\R^3\to\Sph^3\setminus N$ exist on a uniform Euclidean ball $B_{r_*}(0)$ disjoint from $N$ (by the inverse function theorem with parameters applied to the geodesic exponential map). In these coordinates write $H_\tau=\phi_\tau^*h_\tau$ and $H_*=\phi_1^*h_1$. Uniformly for $\tau\in[\varepsilon,1]$ and $r=|x|<r_*$, both metrics satisfy $H=I+O(r^2)$, $\partial H=O(r)$, and $\partial^2 H=O(1)$.
+
+Fix a smooth cutoff $\psi\colon\R\to[0,1]$ equal to $0$ on $(-\infty,0]$ and $1$ on $[1,\infty)$. For $0<d<r_*/2$ and $L_{\mathrm{p}}\ge 1$, replace $H_\tau$ on $r<d$ by
+\[
+  \widetilde H_\tau = (1-\chi)H_\tau + \chi H_* = H_\tau + \chi D_\tau,
+  \qquad
+  \chi(x)=\psi\Bigl(\frac{\log(d/r)}{L_{\mathrm{p}}}\Bigr),
+  \qquad
+  D_\tau = H_* - H_\tau.
+\]
+Then $\widetilde H_\tau=H_\tau$ for $r\ge d$, $\widetilde H_\tau=H_*$ (exactly unit round) for $r\le d e^{-L_{\mathrm{p}}}$, and at $\tau=1$ we have $D_1\equiv 0$ so $\widetilde H_1\equiv H_*$. Since $L_{\mathrm{p}}\ge 1$, direct differentiation gives $|\partial\chi|\le C/(L_{\mathrm{p}}r)$ and $|\partial^2\chi|\le C/(L_{\mathrm{p}}r^2)$, while $D_\tau=O(r^2)$ and $\partial D_\tau=O(r)$ uniformly in $\tau$. Consequently $\partial\widetilde H_\tau=O(r)$ and
+\[
+  \partial^2\widetilde H_\tau
+  =(1-\chi)\partial^2 H_\tau + \chi\partial^2 H_* + O(1/L_{\mathrm{p}}).
+\]
+In coordinates, the scalar curvature has the form $R(H)=H^{ij}H^{kl}(\partial_k\partial_j H_{il}-\partial_i\partial_j H_{kl})+Q(H,\partial H)$, where $Q$ is quadratic in $\partial H$ with smooth coefficients in $H,H^{-1}$. Since $\widetilde H_\tau,H_\tau,H_*$ all equal $I+O(d^2)$ with first derivatives $O(d)$ on $r<d$, we obtain uniformly on $r<d$ and $\tau\in[\varepsilon,1]$,
+\[
+  R(\widetilde H_\tau)=(1-\chi)R(H_\tau)+\chi R(H_*)+O(d^2+1/L_{\mathrm{p}})\ge 6-C(d^2+1/L_{\mathrm{p}}).
+\]
+Choose $d$ sufficiently small and $L_{\mathrm{p}}\ge 1$ sufficiently large so that $R(\widetilde H_\tau)>5$ everywhere and the total volume of both modified balls $\{r<d\}$ is strictly less than $2\pi^2\varepsilon$ (since each modified ball has volume $O(d^3)$).
+
+To work on a fixed ball independent of $\tau$, pick a smooth radial cutoff $\zeta$ equal to $1$ on $[0,d]$ and supported in $[0,r_*)$, and define the time-dependent vector field on $\Sph^3$
+\[
+  V_\tau(q)=\zeta\bigl(|\phi_\tau^{-1}(q)|\bigr)\,(\partial_\tau\phi_\tau)\bigl(\phi_\tau^{-1}(q)\bigr)
+\]
+inside $\phi_\tau(B_{r_*}(0))$ and $V_\tau=0$ outside. Let $\Psi_\tau\colon\Sph^3\to\Sph^3$ be its flow starting from $\Psi_\varepsilon=\mathrm{id}$. For every $x\in\overline{B_d(0)}$, $\gamma(\tau)=\phi_\tau(x)$ satisfies $\gamma'(\tau)=V_\tau(\gamma(\tau))$ and $\gamma(\varepsilon)=\phi_\varepsilon(x)$, so ODE uniqueness yields $\Psi_\tau\circ\phi_\varepsilon=\phi_\tau$ on $\overline{B_d(0)}$. Moreover $V_\tau\equiv 0$ on $N$, so $\Psi_\tau|_N=\mathrm{id}_N$. Pulling back the modified metric $\tilde h_\tau$ by $\Psi_\tau$ gives a smooth PSC family $\hat h_\tau=\Psi_\tau^*\tilde h_\tau$ on $\Sph^3$ that equals $h_\tau$ on $N$ and is identically the fixed unit round metric $H_*$ on the fixed ball $\phi_\varepsilon(B_{de^{-L_{\mathrm{p}}}}(0))$.
+
+\emph{Step 3: Joining the pieces across a PSC neck.}
+On the fixed round ball $\phi_\varepsilon(B_{de^{-L_{\mathrm{p}}}}(0))$ of each copy, introduce the area radius $r=\sin(\text{geodesic distance})$, in which the unit round metric is $(1-r^2)^{-1}\dd r^2+r^2 h_2$, where $h_2$ is the unit metric on $\Sph^2$. Choose
+\[
+  0<b<\min\Bigl(\frac14,\sin(d e^{-L_{\mathrm{p}}})\Bigr)
+  \qquad\text{such that}\qquad
+  16\sqrt2\,\pi b^3<2\pi^2\varepsilon.
+\]
+Fix a smooth nonincreasing cutoff $\xi\colon\R\to[0,1]$ with $\xi=1$ on $(-\infty,1/2]$ and $\xi=0$ on $[3/4,\infty)$, and choose $0<a_0<b/4$ so small that $a_0\|\xi'\|_\infty/b<b^2/4$. Excise $\{r<b\}$ from both copies and join their boundaries by two identical copies of the annulus $a_0\le r\le b$ glued smoothly at $r=a_0$, with metric
+\[
+  g_{\mathrm{neck}}=\frac{\dd r^2}{1-p(r)/r}+r^2 h_2,
+  \qquad
+  p(r)=r^3+(a_0-a_0^3)\xi(r/b).
+\]
+Near $r=b$ ($r>3b/4$), $\xi(r/b)=0$ so $p(r)=r^3$ and $g_{\mathrm{neck}}$ agrees identically with the unit round metric. Near $r=a_0$ ($r<b/2$), $\xi(r/b)=1$ so $p(a_0)=a_0$ and $p'(r)=3r^2$. On the transition $[b/2,3b/4]$, since $r^2\ge b^2/4$ and $\xi'\le 0$,
+\[
+  2r^2 \le 3r^2-\frac{b^2}{4} < p'(r) \le 3r^2 \le 3b^2 < \frac{3}{16} < \frac12.
+\]
+Hence $0<p'(r)<\frac12$ on all of $[a_0,b]$. Integrating $1-p'>\frac12$ from $a_0$ to $r$ gives $r-p(r)\ge\frac12(r-a_0)>0$, so $1-p(r)/r\ge (r-a_0)/(2r)>0$ on $(a_0,b]$. Across the waist $r=a_0$, setting $r=a_0+y^2$ (with $y$ signed across the two halves) gives $r-p(r)=(r-a_0)(1-r^2-a_0 r-a_0^2)$ near $y=0$, so
+\[
+  \frac{\dd r^2}{1-p(r)/r}
+  =\frac{4(a_0+y^2)}{1-(a_0+y^2)^2-a_0(a_0+y^2)-a_0^2}\,\dd y^2,
+\]
+which is smooth, even, and strictly positive at $y=0$ since $1-3a_0^2>13/16>0$.
+
+By the slice scalar-curvature formula proved in Lemma~\ref{lem:ext} below (applied in dimension $n=2$ with $\sigma=1$ to $\dd u^2+r(u)^2h_2$), the scalar curvature of the neck is $2(1-r'^2-2rr'')/r^2=2p'(r)/r^2$ (using $r'^2=1-p/r$), which exceeds $4$ everywhere on $(a_0,b]$ and equals $6$ at the waist by continuity. The radial proper length of one half is bounded by
+\[
+  \int_{a_0}^b \sqrt{\frac{2r}{r-a_0}}\,\dd r
+  \le \sqrt{2b}\int_{a_0}^b \frac{\dd r}{\sqrt{r-a_0}}
+  = 2\sqrt{2b}\sqrt{b-a_0} < 2\sqrt2\,b,
+\]
+and every sphere has area $4\pi r^2\le 4\pi b^2$, so the two halves together have volume at most $16\sqrt2\,\pi b^3<2\pi^2\varepsilon$.
+
+Gluing the two boundary spheres by an orientation-reversing round isometry yields the connected sum $\Sph^3\#\Sph^3\cong\Sph^3$, carrying a smooth family of PSC metrics $g_\tau$ ($\varepsilon\le\tau\le 1$). The two original complements of the excised balls form disjoint closed three-balls $\mathcal{B}_1,\mathcal{B}_2\subset\Sph^3$ whose interiors contain the untouched northern Hopf solid tori $N_1,N_2$ (linking inside each $\mathcal{B}_i$ is unchanged because curves in $\mathcal{B}_i$ bound chains inside $\mathcal{B}_i$). At $\tau=\varepsilon$, setting $g=g_\varepsilon$, the volume is bounded by the two Berger spheres ($4\pi^2\varepsilon$), the two patch modifications ($<2\pi^2\varepsilon$), and the neck ($<2\pi^2\varepsilon$), giving $\vol_g(\Sph^3)\le 8\pi^2\varepsilon$.
+
+\emph{Step 4: Conformal path to the unit round metric.}
+At $\tau=1$, each $\hat h_1=\Psi_1^*h_1$ is isometric to the unit round sphere, so $g_1$ is globally rotationally symmetric on $\Sph^3$: $g_1=\dd u^2+r(u)^2 h_2$ for $u\in[0,U_{\max}]$, with exact unit round caps $r(u)=\sin u$ near $u=0$ and $r(u)=\sin(U_{\max}-u)$ near $u=U_{\max}$. Define the conformal coordinate $x(u)=\int_{U_{\max}/2}^u \dd s/r(s)\in(-\infty,\infty)$, so $g_1=r^2(\dd x^2+h_2)$. On the unit round sphere $\bar h=\dd\theta^2+\sin^2\theta\,h_2$, setting $x=\log\tan(\theta/2)$ yields $\bar h=\operatorname{sech}^2 x\,(\dd x^2+h_2)$. Hence $g_1=w^4\bar h$ where $w=(r\cosh x)^{1/2}>0$. Near $u=0$, $x(u)=\log\tan(u/2)+c_-$ for a constant $c_-$, so $r=\operatorname{sech}(x-c_-)$ and
+\[
+  w^2 = \frac{\cosh x}{\cosh(x-c_-)} = \frac{1+e^{2x}}{e^{c_-}+e^{-c_-}e^{2x}}.
+\]
+In stereographic coordinates $y\in\R^3$ centered at the pole $x=-\infty$, where $\bar h=(1+|y|^2/4)^{-2}|\dd y|^2$, one has $|y|=2e^x$, so $e^{2x}=|y|^2/4$ is smooth in $y$ and $w^2(0)=e^{-c_-}>0$. Thus $w$ extends smoothly and positively across both poles.
+
+For any positive smooth function $v$ on $(\Sph^3,\bar h)$, writing $e^{2\phi}=v^4$ ($\phi=2\log v$), the Christoffel difference tensor is $C_{ij}^k=\delta_i^k\phi_j+\delta_j^k\phi_i-\bar h_{ij}\phi^k$, whose contraction in the three-dimensional Ricci formula gives $R_{e^{2\phi}\bar h}=e^{-2\phi}(6-4\Delta_{\bar h}\phi-2|\nabla\phi|_{\bar h}^2)$ with $\Delta_{\bar h}=\divg\nabla$. Substituting $\phi=2\log v$ gives
+\[
+  R_{v^4\bar h}=v^{-5}(-8\Delta_{\bar h}v+6v).
+\]
+Because $-8\Delta_{\bar h}v+6v$ is linear in $v$ and strictly positive at $v=w$ (where $R_{g_1}>0$) and at $v=1$ (where $R_{\bar h}=6$), it remains strictly positive along the linear interpolation $v_s=(1-s)w+s>0$ ($0\le s\le 1$). Concatenating $\tau\mapsto g_\tau$ with $s\mapsto v_s^4\bar h$ after smooth reparametrizations constant near the endpoints gives the required smooth PSC path from $g$ to $\bar h$.
+\end{proof}
+
+\section{Small-energy asymptotically flat extension with an outermost horizon}
+\label{sec:extension}
+
+\begin{lemma}\label{lem:ext}
+Let $g$ be a smooth metric on $\Sph^3$ joined to a round metric by a smooth path of metrics of strictly positive scalar curvature, and put $r_0=(\vol_g(\Sph^3)/(2\pi^2))^{1/3}$. Then there exists a smooth, complete, two-ended asymptotically flat Riemannian four-manifold $(M^4,q)$ of strictly positive scalar curvature $R_q>0$ in which $(S,g)$ embeds as a strictly stable outermost minimal hypersurface (with respect to both ends). Outside a compact set, each end is isometric to
+\begin{equation}\label{eq:end-tail}
+  q=\frac{\dd r^2}{1-\mu(r)/r^2}+r^2\gamma_1,
+  \qquad
+  \mu(r)=\mu_\infty-\frac{r_0^3}{r}
+  \qquad (r\ge \tfrac32 r_0),
+\end{equation}
+where $\gamma_1$ is a unit round metric on $\Sph^3$, $R_q=3r_0^3/r^5>0$, and the ADM energy of each end satisfies
+\[
+  0<E=\frac{3\pi}{8}\mu_\infty<\frac{35\pi}{32}r_0^2<\frac{3\pi}{2}r_0^2.
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: Moser volume-form normalization.}
+Rescale each metric along the given PSC path to volume $2\pi^2$ and reparametrize smoothly so that the path $\tilde g_s$ ($0\le s\le 1$) is constant near $s=0$ and $s=1$, with $\tilde g_0=r_0^{-2}g$ and $\tilde g_1$ a unit round metric. Let $\omega_s=\dd\vol_{\tilde g_s}$, so $\int_{\Sph^3}\dot\omega_s=0$ and $\dot\omega_s=0$ near $s=0,1$. We construct a smoothly varying family of two-forms $\alpha_s$ on $\Sph^3$ with $\dd\alpha_s=\dot\omega_s$ and $\alpha_s=0$ whenever $\dot\omega_s=0$.
+
+Cover $\Sph^3$ by two punctured-sphere charts $W_1=\Sph^3\setminus\{p_1\}\cong\R^3$ and $W_2=\Sph^3\setminus\{p_2\}\cong\R^3$ ($p_1\neq p_2$) with partition of unity $\chi_1+\chi_2=1$, and fix a smooth compactly supported three-form $\varpi$ in $W_1\cap W_2$ with $\int_{\Sph^3}\varpi=1$. Setting $c(s)=\int_{\Sph^3}\chi_1\dot\omega_s$, the three-forms $\mu_{1,s}=\chi_1\dot\omega_s-c(s)\varpi$ and $\mu_{2,s}=\chi_2\dot\omega_s+c(s)\varpi$ sum to $\dot\omega_s$, have fixed compact support in $W_1$ and $W_2$ respectively, depend linearly on $\dot\omega_s$, and each integrate to zero. In Euclidean coordinates on $\R^3$, any $F\in C_c^\infty(\R^3)$ with $\int_{\R^3}F=0$ can be written linearly as a compactly supported divergence: fix $\rho\in C_c^\infty(\R)$ with $\int_\R \rho=1$, set $G(y,z)=\int_\R F(t,y,z)\,\dd t$ and $K(z)=\int_\R G(t,z)\,\dd t$, and define
+\begin{align*}
+  Y_1(x,y,z)&=\int_{-\infty}^x\bigl(F(t,y,z)-\rho(t)G(y,z)\bigr)\,\dd t,\\
+  Y_2(x,y,z)&=\rho(x)\int_{-\infty}^y\bigl(G(t,z)-\rho(t)K(z)\bigr)\,\dd t,\\
+  Y_3(x,y,z)&=\rho(x)\rho(y)\int_{-\infty}^z K(t)\,\dd t.
+\end{align*}
+Since $\int_\R K(z)\,\dd z=\int_{\R^3}F=0$, each $Y_j$ lies in $C_c^\infty(\R^3)$ and $\partial_x Y_1+\partial_y Y_2+\partial_z Y_3=F$. Contracting $Y=(Y_1,Y_2,Y_3)$ with $\dd x\wedge\dd y\wedge\dd z$ gives a compactly supported two-form whose exterior derivative is $F\,\dd x\wedge\dd y\wedge\dd z$. Summing the primitives from $W_1$ and $W_2$ produces $\alpha_s$ with $\dd\alpha_s=\dot\omega_s$ and $\alpha_s=0$ near $s=0,1$.
+
+Define the smooth time-dependent vector field $X_s$ on $\Sph^3$ by $\iota_{X_s}\omega_s=-\alpha_s$, and let $\Phi_s$ be its flow starting at $\Phi_0=\mathrm{id}$. Then $\partial_s(\Phi_s^*\omega_s)=\Phi_s^*(\dot\omega_s+\dd\iota_{X_s}\omega_s)=0$, so $\Phi_s^*\omega_s=\omega_0$ identically. Setting $\gamma_s=\Phi_s^*\tilde g_s$ yields a smooth PSC path from $\gamma_0=r_0^{-2}g$ to a unit round metric $\gamma_1=\Phi_1^*\tilde g_1$, constant near $s=0,1$, with $\tr_{\gamma_s}\dot\gamma_s=0$ pointwise.
+
+\emph{Step 2: Slice curvature formulas and the PSC collar.}
+Consider any metric $\sigma\,\dd u^2+h(u)$ on an interval times an $n$-manifold, with $\sigma\in\{+1,-1\}$. Put $B=\frac12 h'$ and $H=\tr_h B$. The only Christoffel symbols beyond the intrinsic spatial ones are $\Gamma^u_{ij}=-\sigma B_{ij}$ and $\Gamma^i_{uj}=B^i_j$. Direct substitution into the Ricci tensor formula yields
+\begin{align}
+  \Ric_{uu}&=-H'-|B|_h^2, \qquad
+  \Ric_{ui}=\nabla^j B_{ij}-\partial_i H, \label{eq:slice-ric1}\\
+  \Ric_{ij}&=\Ric(h)_{ij}-\sigma\bigl(B'_{ij}+HB_{ij}-2B_{ik}B^k_j\bigr). \label{eq:slice-ric2}
+\end{align}
+Since $(h^{ij})'=-2B^{ij}$, we have $\tr_h B'=H'+2|B|_h^2$, and tracing \eqref{eq:slice-ric1}--\eqref{eq:slice-ric2} gives the slice scalar curvature
+\begin{equation}\label{eq:slice-R}
+  R = R_h - \sigma\bigl(2H'+H^2+|B|_h^2\bigr).
+\end{equation}
+
+Now take $n=3$, $\sigma=1$, and for $L>0$ define the collar metric on $[0,L]\times\Sph^3$:
+\[
+  q = \dd u^2 + r(u)^2\gamma_{u/L},
+  \qquad
+  r(u)=r_0\Bigl(1+\frac{u^2}{4L^2}\Bigr).
+\]
+Because $\tr_{\gamma}\dot\gamma=0$, the shape operator $B^i_j=(r'/r)\delta^i_j+(2L)^{-1}\gamma^{ik}\dot\gamma_{kj}$ satisfies $H=3r'/r$ and $|B|_h^2=3(r'/r)^2+|\dot\gamma|_\gamma^2/(4L^2)$. Hence \eqref{eq:slice-R} yields
+\begin{equation}\label{eq:collar-R}
+  R_q = \frac{R_{\gamma_{u/L}}}{r^2} - \frac{6r''}{r} - 6\Bigl(\frac{r'}{r}\Bigr)^2
+        - \frac{|\dot\gamma|_\gamma^2}{4L^2}.
+\end{equation}
+On $[0,L]$ we have $r(u)\in[r_0,\frac54 r_0]$, $r'(u)\le r_0/(2L)$, and $r''(u)=r_0/(2L^2)$, while $R_{\gamma_s}$ has a strict positive lower bound by compactness. Thus all negative terms in \eqref{eq:collar-R} are $O(L^{-2})$ uniformly, so choosing $L\ge 2r_0$ sufficiently large guarantees $R_q>0$ on $[0,L]$. At $u=0$, the induced metric is $r_0^2\gamma_0=g$ and $B|_{u=0}=0$; for every $u\in(0,L]$, the outward mean curvature $H(u)=3r'(u)/r(u)$ is strictly positive.
+
+\emph{Step 3: Asymptotically flat end and ADM energy.}
+Near $u=L$, $\gamma_{u/L}\equiv\gamma_1$ is the fixed unit round metric, $r(L)=\frac54 r_0=:r_1$, and $r'(u)^2=r_0(r-r_0)/L^2$. Writing the metric in the area radius $r$ gives
+\[
+  q = \frac{\dd r^2}{1-\mu_0(r)/r^2} + r^2\gamma_1,
+  \qquad
+  \mu_0(r)=r^2\Bigl(1-\frac{r_0(r-r_0)}{L^2}\Bigr)
+\]
+near $r=r_1$. For any metric of the form $(1-\mu(r)/r^2)^{-1}\dd r^2+r^2\gamma_1$, substituting $r'^2=1-\mu/r^2$ and $r''=\mu/r^3-\mu'/(2r^2)$ into \eqref{eq:collar-R} (with $R_{\gamma_1}=6$ and $\dot\gamma=0$) yields $R_q=3\mu'(r)/r^3$.
+
+Set $r_2=\frac32 r_0$. Differentiating $\mu_0$ gives
+\[
+  \frac{\mu_0'(r)}{r}=2-\Bigl(\frac{3r}{r_0}-2\Bigr)\frac{r_0^2}{L^2}.
+\]
+For $r\in[r_1,r_2]$ we have $\frac{3r}{r_0}-2\in[\frac74,\frac52]$; since $L\ge 2r_0$, $\frac{\mu_0'(r)}{r}\in[\frac{11}{8},2)\subset(0,2)$ and $\mu_0(r_1)=r_1^2(1-r_0^2/(4L^2))>0$. On $[r_1,\infty)$ the tail rate $r_0^3/r^2$ also satisfies $0<r_0^3/r^2<2r$ (because $r_0^3<2(\frac54 r_0)^3$). Choose a smooth cutoff $\lambda\colon[r_1,\infty)\to[0,1]$ equal to $1$ near $r_1$ and $0$ on $[r_2,\infty)$, and define $\mu(r)$ for $r\ge r_1$ by $\mu(r_1)=\mu_0(r_1)$ and
+\[
+  \mu'(r)=\lambda(r)\mu_0'(r)+(1-\lambda(r))\frac{r_0^3}{r^2}.
+\]
+Because $\lambda\equiv 1$ near $r_1$ and $\gamma_{u/L}\equiv\gamma_1$ near $u=L$, all derivatives match smoothly at the seam $r=r_1$. Since $0<\mu'(r)<2r=(r^2)'$ for all $r\ge r_1$, both $\mu(r)$ and $r^2-\mu(r)$ are strictly increasing, so $0<\mu(r)<r^2$ everywhere and $R_q=3\mu'(r)/r^3>0$ everywhere on $[r_1,\infty)$. For $r\ge r_2$, $\mu'(r)=r_0^3/r^2$, giving \eqref{eq:end-tail} with $R_q=3r_0^3/r^5>0$ and
+\[
+  0<\mu_\infty=\mu(r_2)+\frac{r_0^3}{r_2}<r_2^2+\frac{r_0^3}{r_2}
+  =\Bigl(\frac94+\frac23\Bigr)r_0^2=\frac{35}{12}r_0^2<4r_0^2.
+\]
+Radial proper length $\int_{r_1}^\infty (1-\mu(r)/r^2)^{-1/2}\,\dd r$ diverges, so the end is complete.
+
+In asymptotically Euclidean coordinates $x\in\R^4$ with $r=|x|$ and $n=x/r$, the metric is $q_{ij}=\delta_{ij}+F(r)n_i n_j$ where $F(r)=\mu(r)/(r^2-\mu(r))=\mu_\infty r^{-2}+O(r^{-3})$ with differentiated estimates. Using $\partial_j n_i=(\delta_{ij}-n_i n_j)/r$, direct expansion gives $(\partial_j q_{ij}-\partial_i q_{jj})n_i=3F(r)/r$ (the $F'$ terms cancel identically). Since the Euclidean three-sphere $|x|=r$ has volume $2\pi^2 r^3$, the ADM energy in units $G_5=1$ is
+\[
+  E=\frac{1}{16\pi}\lim_{r\to\infty}
+    \int_{|x|=r}(\partial_j q_{ij}-\partial_i q_{jj})n_i\,\dd A_{\mathrm{Eucl}}
+   =\frac{1}{16\pi}\lim_{r\to\infty}\frac{3F(r)}{r}\cdot 2\pi^2 r^3
+   =\frac{3\pi}{8}\mu_\infty.
+\]
+Combined with $\mu_\infty<\frac{35}{12}r_0^2<4r_0^2$, this gives $0<E<\frac{35\pi}{32}r_0^2<\frac{3\pi}{2}r_0^2$.
+
+\emph{Step 4: Even reflection, strict stability, and outermost property.}
+Extend $u\in[0,\infty)$ to be radial proper length along the end and glue two identical copies along $u=0$ by even reflection to $M^4=\R\times\Sph^3$. Because $\gamma_{u/L}\equiv\gamma_0$ for small $u$ and $r(u)=r_0(1+u^2/(4L^2))$ is even in $u$, the reflected metric $q$ is smooth across $S=\{u=0\}$, complete, and has equal ADM energy on both ends.
+
+For a small normal graph $\Sigma_\delta=\{u=\delta v\}$ over $S=\{u=0\}$, the metric in the region where $\gamma=\gamma_0=r_0^{-2}g$ is $q=\dd u^2+(r(u)/r_0)^2 g$, so the induced volume element on $\Sigma_\delta$ relative to $\dd\vol_g$ is
+\[
+  \Bigl(\frac{r(\delta v)}{r_0}\Bigr)^3
+  \Bigl(1+\delta^2\frac{r_0^2}{r(\delta v)^2}|\nabla v|_g^2\Bigr)^{1/2}
+  = 1 + \frac{\delta^2}{2}\Bigl(|\nabla v|_g^2+\frac{3}{2L^2}v^2\Bigr) + O(\delta^4).
+\]
+Thus the second variation of area is $\int_S\bigl(|\nabla v|_g^2+\frac{3}{2L^2}v^2\bigr)\,\dd\vol_g>0$ for every nonzero $v$, proving strict stability of $S$.
+
+Every slice $\Sigma_u=\{u\}\times\Sph^3$ for $u>0$ has strictly positive outward mean curvature $H(\Sigma_u)>0$ (namely $3r'/r>0$ on $(0,L]$ and $\frac{3}{r}\sqrt{1-\mu/r^2}>0$ on $r\ge r_1$). Suppose a closed smooth hypersurface $\Sigma\subset M^4$ bounds a domain toward the positive end with outward mean curvature $H_\Sigma\le 0$ (or is any closed minimal hypersurface) and meets $\{u>0\}$. At a point $p\in\Sigma$ where $u|_\Sigma$ attains its maximum $u_{\max}>0$, $\Sigma$ is tangent to $\Sigma_{u_{\max}}$ from $\{u\le u_{\max}\}$, with outward unit normal $\nu_\Sigma=\partial_u=\nabla_q u$. Taking an orthonormal basis $\{e_1,e_2,e_3\}$ of $T_p\Sigma=T_p\Sigma_{u_{\max}}$, the intrinsic Laplacian satisfies
+\[
+  \Delta_\Sigma u(p)
+  =\sum_{a=1}^3\bigl(\nabla^2_q u(e_a,e_a)-\langle\nabla_{e_a}\nu_\Sigma,e_a\rangle\bigr)
+  =H(\Sigma_{u_{\max}})-H_\Sigma(p)>0,
+\]
+contradicting $\Delta_\Sigma u(p)\le 0$ at a maximum. For time-symmetric data ($K=0$), the outgoing null expansion toward the positive end equals the outward mean curvature; slices $\{u\}\times\Sph^3$ with $u<0$ near $0$ have strictly negative outward expansion toward the positive end. Hence $S=\{u=0\}$ is the unique outermost minimal hypersurface and outermost apparent horizon for the positive end, and by reflection symmetry also for the negative end.
+\end{proof}
+
+\section{Spacetime realization, strict DEC, and remarks}
+\label{sec:spacetime}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Fix $0<\varepsilon\le 2^{-17}$ and apply Lemma~\ref{lem:intr} to obtain $(S,g)$ on $\Sph^3$ with $R_g>0$, $\vol_g(S)\le 8\pi^2\varepsilon$, satisfying Lemma~\ref{lem:top} with $a=\pi/2$, and joined by a smooth PSC path to $\bar h$. Lemma~\ref{lem:top} gives $\beta(g)\ge 2a=\pi$ for smooth torus foliations and $\beta_{\mathrm{cont}}(g)\ge a=\pi/2$ in the continuous generalization. Admissible smooth torus foliations exist: transporting $f_0(z_1,z_2)=|z_1|^2$ from the standard three-sphere through a diffeomorphism $\Sph^3\to S$ yields a smooth torus foliation with finite maximum area by compactness, so $\beta(g)<\infty$.
+
+Applying Lemma~\ref{lem:ext} gives the complete two-ended asymptotically flat manifold $(M^4,q)$ with $r_0^3=\vol_g(S)/(2\pi^2)\le 4\varepsilon$, proving \eqref{eq:main-bounds}. For $\varepsilon=2^{-17}$, we have $r_0\le 1/32$, hence $E<\frac{3\pi}{2}(1/32)^2=3\pi/2048$, giving $\beta(g)/E>2048/3$ and $\beta_{\mathrm{cont}}(g)/E>1024/3$, both strictly greater than $16\pi^2/3>16\pi/3$ (using $\pi<4$).
+
+To realize $(M^4,q)$ as a Cauchy slice of a smooth DEC spacetime without invoking an evolution theorem, define on $(-t_0,t_0)\times M^4$ the Lorentzian metric
+\begin{equation}\label{eq:spacetime}
+  \mathbf{g}=-\dd t^2 + h(t),
+  \qquad
+  h(t)=q+t^2 P,
+  \qquad
+  P=-\Ric(q)+\frac{1}{6}R_q\,q,
+\end{equation}
+and set $T=G(\mathbf{g})/(8\pi)$, which is automatically divergence-free by the contracted Bianchi identity. Because $q$ is smooth on the compact core and satisfies \eqref{eq:end-tail} on both ends, $P$ is uniformly bounded in $q$-norm. Hence for sufficiently small $t_0>0$, $h(t)$ is uniformly equivalent to $q$ ($\frac12 q\le h(t)\le 2q$) on $(-t_0,t_0)\times M^4$, and $t\mapsto -t$ is a time-reflection symmetry fixing the slice $\{t=0\}$ with zero extrinsic curvature ($K=0$).
+
+At $t=0$, we have $B=\frac12 h'(0)=0$, $B'(0)=P$, and in spatial dimension $n=4$, $\tr_q P=-R_q+\frac46 R_q=-\frac13 R_q$. Applying the slice Ricci formulas \eqref{eq:slice-ric1}--\eqref{eq:slice-R} with $\sigma=-1$ at $t=0$ gives $\Ric_{00}=-\tr_q P=\frac13 R_q$, $\Ric_{0i}=0$, $\Ric_{ij}=\Ric(q)_{ij}+P_{ij}=\frac16 R_q q_{ij}$, and $\mathbf{R}=-\Ric_{00}+q^{ij}\Ric_{ij}=\frac13 R_q$. Therefore, at $t=0$,
+\[
+  G_{00}=\frac{1}{2}R_q>0,
+  \qquad
+  G_{0i}=0,
+  \qquad
+  G_{ij}=0.
+\]
+On any compact subset of $M^4$, continuity and $R_q>0$ preserve the strict DEC uniformly for sufficiently small $|t|$.
+
+On each asymptotically flat end $r\ge\frac32 r_0$, write $F(r)=1-\mu_\infty/r^2+r_0^3/r^3$ for the inverse radial coefficient in \eqref{eq:end-tail}. The radial and tangential sectional curvatures of $q$ are $-F'/(2r)$ and $(1-F)/r^2$, from which direct contraction yields the exact eigenvalues of $q^{-1}P$:
+\[
+  p_r = \frac{3\mu_\infty}{r^4}-\frac{4r_0^3}{r^5},
+  \qquad
+  p_\Omega = -\frac{\mu_\infty}{r^4}+\frac{r_0^3}{r^5}
+  \quad(\text{multiplicity }3).
+\]
+In the asymptotically Euclidean chart on each end, spatial derivatives of $P$ of order $k\in\{0,1,2\}$ decay as $O(r^{-4-k})$. Since $h=q+t^2P$, we have $h^{-1}-q^{-1}=O(t^2 r^{-4})$, $B=tP$, $B'=P$, $\Ric(h)-\Ric(q)=O(t^2 r^{-6})$ from the Christoffel formula, and $H'=\tr_q P+O(t^2 r^{-8})$. Furthermore, by the contracted Bianchi identity $\divg_q\Ric(q)=\frac12\dd R_q$, the $O(t)$ term in $\Ric_{0i}=\nabla^{(h)j}B_{ij}-\partial_i H$ vanishes identically everywhere on $M^4$:
+\[
+  \divg_q P - \dd(\tr_q P)
+  = \Bigl(-\frac12+\frac16\Bigr)\dd R_q - \Bigl(-\frac13\Bigr)\dd R_q = 0.
+\]
+Consequently, \eqref{eq:slice-ric1}--\eqref{eq:slice-R} give uniformly for small $|t|$ and $r\ge\frac32 r_0$:
+\[
+  G_{00}=\frac{3r_0^3}{2r^5}+O(t^2 r^{-6}),
+  \qquad
+  |G_{0\cdot}|_h=O(|t|^3 r^{-9}),
+  \qquad
+  \|G_{\mathrm{spatial}}\|_h=O(t^2 r^{-6}),
+\]
+where $|G_{0\cdot}|_h^2=h^{ij}G_{0i}G_{0j}$ and $\|G_{\mathrm{spatial}}\|_h$ is the operator norm of $h^{ik}G_{kj}$. (Even without the Bianchi cancellation, $|G_{0\cdot}|_h=O(|t|r^{-5})$ already satisfies $|G_{0\cdot}|_h/G_{00}=O_\varepsilon(|t|)$ as $t\to 0$.) Because $r_0^3>0$ is fixed at fixed $\varepsilon$, shrinking $t_0>0$ ensures
+\[
+  G_{00} > 2|G_{0\cdot}|_h + \|G_{\mathrm{spatial}}\|_h
+\]
+simultaneously on both ends and on the intervening compact region.
+
+For any future-directed causal nonzero vector $v=(v^0,\vec v)$ normalized to $v^0=1$ (so $|\vec v|_h\le 1$), the current $J^\alpha=-T^\alpha{}_\beta v^\beta$ satisfies
+\[
+  8\pi J^0 = G_{00}+G_{0i}v^i \ge G_{00}-|G_{0\cdot}|_h,
+  \qquad
+  8\pi|\vec J|_h \le |G_{0\cdot}|_h + \|G_{\mathrm{spatial}}\|_h.
+\]
+Thus $8\pi(J^0-|\vec J|_h)\ge G_{00}-2|G_{0\cdot}|_h-\|G_{\mathrm{spatial}}\|_h>0$, so $J^\alpha$ is strictly future-directed timelike everywhere, establishing the strict dominant energy condition on $(-t_0,t_0)\times M^4$.
+
+Finally, any future-directed causal curve in $(-t_0,t_0)\times M^4$ can be parametrized by $t\mapsto(t,c(t))$ with $|\dot c(t)|_{h(t)}\le 1$, hence $|\dot c(t)|_q\le\sqrt2$. By completeness of $(M^4,q)$, no inextendible causal curve can terminate at an interior time $|t|<t_0$, so every inextendible causal curve meets $\{t=0\}$ exactly once. Thus $\{t=0\}$ is a smooth Cauchy hypersurface.
+\end{proof}
+
+\begin{remark}[Stricter horizon convention with $\theta_-<0$]\label{rem:strict-theta}
+On a time-symmetric slice, both null expansions vanish at $S=\{u=0\}$. If one requires an outermost apparent horizon with $\theta_+=0$ and strictly negative inward expansion $\theta_-<0$, perturb \eqref{eq:spacetime} inside the constant-path collar by setting
+\[
+  \mathbf{g}_\kappa = -\dd t^2 + q - 2\kappa t\chi(u)\,q + t^2 P,
+\]
+where $\chi\in C_c^\infty((-u_1,u_1),[0,1])$ is an even cutoff supported inside the region where $\gamma_{|u|/L}\equiv\gamma_0$ and equal to $1$ on $[-u_0,u_0]$. First restrict to the smaller time strip $(-t_0/2,t_0/2)\times M^4$. Because $[-t_0/2,t_0/2]\times\operatorname{supp}\chi$ is compact and the unperturbed metric $\mathbf{g}$ satisfies the strict DEC there, continuity ensures that $\mathbf{g}_\kappa$ satisfies the strict DEC on $(-t_0/2,t_0/2)\times M^4$ for all sufficiently small $\kappa>0$, while both asymptotically flat ends and their ADM energy $E$ are unchanged. At $t=0$, the extrinsic curvature is $K=-\kappa\chi(u)q$, so on any slice $\Sigma_u=\{u\}\times\Sph^3$ ($u\ge 0$) the null expansions toward the positive end are $\theta_\pm(\Sigma_u)=-3\kappa\chi(u)\pm 3r'(u)/r(u)$. Since $r'(u)/r(u)=2u/(4L^2+u^2)$ is strictly increasing on $[0,L]$ and vanishes at $u=0$, choosing $u_*\in(0,u_0)$ small enough that $\kappa=r'(u_*)/r(u_*)$ satisfies the DEC threshold gives $\theta_+(\Sigma_{u_*})=0$, $\theta_-(\Sigma_{u_*})=-6\kappa<0$, and $\theta_+(\Sigma_u)>0$ for all $u>u_*$. At the outermost maximum $u_{\max}>u_*$ of any closed weakly outer trapped surface $\Sigma$, $\tr_\Sigma K=\tr_{\Sigma_{u_{\max}}}K$, so $\Delta_\Sigma u=\theta_+(\Sigma_{u_{\max}})-\theta_+(\Sigma)>0$, a contradiction. The induced metric on $\Sigma_{u_*}$ is the homothety $(r(u_*)/r_0)^2 g$ with factor $>1$, so $\beta$ strictly increases while $E$ is unchanged.
+\end{remark}
+
+\paragraph{Verification and research-system disclosure.}
+The accompanying standard-library Python script \texttt{check\_torus\_hoops.py} verifies exact rational and Laurent-polynomial algebraic identities used in the proofs (Hopf norm and submersion identity, Berger frame brackets, connection, and curvature, 3D conformal scalar curvature, slice Ricci and scalar curvature formulas in dimensions $n=2,3,4$ for both signatures, Moser-collar trace-free identities, neck and end mass derivatives, ADM Cartesian flux, eigenvalues of $P$, the contracted Bianchi cancellation $\divg_q P=\dd(\tr_q P)$, and all rational bounds). The global topological, compactness, stability, outermostness, and uniform time-strip arguments are proved analytically in the text and are not checked by the script; the proof uses no floating-point estimates or finite search over foliations.
+
+This research was carried out with material assistance from Beyond, the research system operated by Nth Research Collective, in proof construction, symbolic verification, and manuscript preparation. The author accepts full responsibility for all claims and proofs in this paper.
+
+\begin{thebibliography}{12}
+\raggedright
+
+\bibitem{AM}
+L.~Ambrozio and R.~Montezuma,
+On the min-max width of unit volume three-spheres,
+\emph{J.~Differential Geom.} 126 (2024), no.~3, 875--907. \arx{1809.03638}.
+
+\bibitem{BL}
+H.~L.~Bray and D.~A.~Lee,
+On the Riemannian Penrose inequality in dimensions less than $8$,
+\emph{Duke Math. J.} 148 (2009), no.~1, 81--106. \arx{0705.1128}.
+
+\bibitem{CM}
+A.~J.~Cabrera Pacheco and P.~Miao,
+Higher dimensional black hole initial data with prescribed boundary metric,
+\emph{Math. Res. Lett.} 25 (2018), no.~3, 937--956. \arx{1505.01800}.
+
+\bibitem{CG}
+J.~Chen and P.~Gaspar,
+Volume spectrum of fiber bundles and the widths of Berger spheres,
+preprint (2025). \arx{2505.09548}.
+
+\bibitem{CGP}
+M.~Cveti\v c, G.~W.~Gibbons, and C.~N.~Pope,
+More about Birkhoff's invariant and Thorne's hoop conjecture for horizons,
+\emph{Class. Quantum Grav.} 28 (2011), 195001. \arx{1104.4504}.
+
+\bibitem{GS}
+G.~J.~Galloway and R.~Schoen,
+A generalization of Hawking's black hole topology theorem to higher dimensions,
+\emph{Commun. Math. Phys.} 266 (2006), 571--576. \arx{gr-qc/0509107}.
+
+\bibitem{Gibbons}
+G.~W.~Gibbons,
+Birkhoff's invariant and Thorne's hoop conjecture,
+preprint (2009). \arx{0903.1580}.
+
+\bibitem{Gibbons2012}
+G.~W.~Gibbons,
+What is the shape of a black hole?,
+preprint (2012). \arx{1201.2340}.
+
+\bibitem{GZ}
+P.~Glynn-Adey and Z.~Zhu,
+Subdividing three-dimensional Riemannian disks,
+\emph{J.~Topol. Anal.} 9 (2017), no.~3, 533--550. \arx{1508.03746}.
+
+\bibitem{LM}
+C.~Li and C.~Mantoulidis,
+Metrics with $\lambda_1(-\Delta+kR)\ge 0$ and flexibility in the Riemannian Penrose inequality,
+\emph{Commun. Math. Phys.} 401 (2023), no.~2, 1831--1877. \arx{2106.15709}.
+
+\bibitem{MS}
+C.~Mantoulidis and R.~Schoen,
+On the Bartnik mass of apparent horizons,
+\emph{Class. Quantum Grav.} 32 (2015), 205002. \arx{1412.0382}.
+
+\bibitem{MP}
+A.~H.~Mujtaba and C.~N.~Pope,
+The hoop conjecture for black rings,
+\emph{Phys. Lett. B} 719 (2013), 454--457. \arx{1211.6030}.
+
+\end{thebibliography}
+\end{document}

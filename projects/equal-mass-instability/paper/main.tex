@@ -1,0 +1,609 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,microtype,booktabs,tikz}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\allowdisplaybreaks
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{Every planar equal-mass relative equilibrium is spectrally unstable}
+\author{Ian D'Ambrosio\\ \small Nth Research Collective}
+\date{20 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For every integer $n \ge 3$, we prove that every collision-free planar circular relative equilibrium of $n$ equal positive point masses in the Newtonian $n$-body problem is spectrally unstable. This settles the equal-mass case of Moeckel's Problem~15 in the problem list of Albouy, Cabral, and Santos (2012), extending the threshold $n \ge 24{,}306$ proved by Roberts (1999) to all $n \ge 3$. A positive radial kernel built from the Bessel function $J_0$ combines the second spectral moment and the virial identity to exclude every $n \ge 10$ without classifying configurations, and encloses all pairwise distances for $n \in \{8, 9\}$ in short explicit intervals. For $n \in \{8, 9\}$, we obtain a classification-free contradiction on random triples of bodies by combining second and fourth spectral moments, projected force-balance identities, Chebyshev angular positive-semidefiniteness, and an incident-edge kernel minorant, certified over the closed triangle domain by exact rational and integer Bernstein arithmetic. For $3 \le n \le 7$, we use published configuration counts together with outward-rounded integer interval arithmetic to certify existence, pairwise separation, and instability of all $34$ equivalence classes. As a corollary, spectral stability for general positive masses requires a uniform separation from equal masses across all $n \ge 3$, with an explicit bound $n \max_i m_i / \sum_j m_j > 2900/2863$ for every $n \ge 10$.
+\end{abstract}
+
+\section{Main results, worked examples, and proof roadmap}\label{sec:intro}
+
+In a planar circular relative equilibrium of the Newtonian $n$-body problem, $n$ point masses $m_1, \dots, m_n > 0$ at distinct positions $x_1, \dots, x_n \in \mathbb{R}^2$ rotate rigidly around their center of mass at a nonzero constant angular velocity $\omega \in \mathbb{R} \setminus \{0\}$ under their mutual Newtonian attraction. Equivalently, $x = (x_1, \dots, x_n)$ is a planar central configuration. A central question in celestial mechanics is Moeckel's Problem~15 in the problem list of Albouy, Cabral, and Santos~\cite{ACS}: must every linearly stable planar relative equilibrium possess a dominant mass (for instance, one body carrying at least ten times the combined mass of the others)?
+
+The comment to Problem~15 in~\cite{ACS} isolates the equal-mass consequence: no planar relative equilibrium of equal masses should be stable. For $n = 3$, this follows from the classical stability analysis of Euler's collinear and Lagrange's equilateral solutions. For $n = 4$, Albouy~\cite{Albouy96} classified all four equal-mass shapes, and recently Hu and Wu~\cite{HW26} settled Moeckel's Problems~15 and~16 for all positive four-body masses. For large $n$, Roberts~\cite{Rob} used a trace obstruction on the rotating-frame linearization to prove spectral instability of every equal-mass planar relative equilibrium for $n \ge 24{,}306$. All remaining sizes $5 \le n \le 24{,}305$ remained open.
+
+We resolve the equal-mass question for every $n \ge 3$.
+
+\begin{theorem}\label{thm:main}
+For every integer $n \ge 3$, every collision-free planar circular relative equilibrium of $n$ equal positive point masses in the Newtonian $n$-body problem is spectrally unstable: the linearization of the rotating-frame equations of motion, restricted to the symplectically reduced phase space, has at least one eigenvalue with strictly positive real part.
+\end{theorem}
+
+\begin{remark}[Scope and dependencies]\label{rem:scope}
+The restriction $n \ge 3$ is sharp: a circular two-body relative equilibrium has $W = \{0\}$, so its two-dimensional symplectically reduced phase space consists solely of the Kepler homographic modes with eigenvalues $\pm\mathrm{i}$ (and all eight full-space eigenvalues are $0, 0, \pm\mathrm{i}, \pm\mathrm{i}, \pm\mathrm{i}$). Theorem~\ref{thm:main} covers collinear, degenerate, and asymmetric central configurations, both senses of rotation, and all labelings. Eccentric (elliptic) homographic motions, non-Newtonian force laws, and spatial configurations are outside the statement. Spectral instability implies that over one period $2\pi/|\omega|$ the linearized flow has a Floquet multiplier of modulus strictly greater than $1$, so the reduced fixed point is neither spectrally stable nor linearly stable. For $n \ge 8$, the proof is completely independent of any classification of central configurations. For $n = 4$, exhaustiveness uses Albouy's classification~\cite{Albouy96}, and for $n \in \{5, 6, 7\}$ it uses the computer-assisted classification theorem of Moczurad and Zgliczy\'nski~\cite[Theorem~1]{MZ}, relying only on their upper bounds ($5, 9, 14$) on the number of shapes up to similarity, reflection, and relabeling.
+\end{remark}
+
+Theorem~\ref{thm:main} also yields a uniform separation from equal masses for general positive masses, settling the neighborhood formulation attributed to Moeckel (see~\cite{Moe94} for the dominant-mass regime).
+
+\begin{corollary}\label{cor:unequal}
+There exists an absolute constant $\delta > 0$ such that for every integer $n \ge 3$ and every positive mass vector $(m_1, \dots, m_n)$ supporting a spectrally stable planar circular relative equilibrium, the largest mass fraction $P = \max_{1 \le i \le n} m_i / \sum_{j=1}^n m_j$ satisfies $n P > 1 + \delta$. Explicitly, for every $n \ge 10$,
+\[
+  n P > \frac{290 n}{200 n + 863} \ge \frac{2900}{2863}.
+\]
+\end{corollary}
+
+\subsection*{Central idea and proof roadmap}
+
+After normalizing units so that each mass, the gravitational constant, and $|\omega|$ equal $1$, a relative equilibrium solves $x_i = \sum_{j \ne i} (x_i - x_j) r_{ij}^{-3}$, where $r_{ij} = |x_i - x_j|$. Removing the eight trivial symmetry and Kepler eigenvalues from the $4n \times 4n$ rotating-frame linearization matrix $B$ leaves an invariant shape-space complement $W \times W$ inside the $(4n - 6)$-dimensional symplectically reduced tangent space $T_{\mathrm{red}} = K_{\mathrm{hom}} \oplus (W \times W)$. Spectral stability forces all reduced eigenvalues to be purely imaginary, which implies three necessary inequalities on the spectral moments $T_k = (-1)^k \operatorname{tr}(B^{2k}) - 6$:
+\[
+  T_1 \ge 0, \qquad T_2 \ge 0, \qquad T_1^2 - T_2 \ge 0.
+\]
+Here $T_1 \ge 0$ is equivalent to $\sum_{i < j} r_{ij}^{-3} \le n - \tfrac{3}{2}$, while centering and force balance give the virial identity $\sum_{i < j} (r_{ij}^{-1} - r_{ij}^2 / n) = 0$.
+
+The proof splits into three branches that meet directly at Theorem~\ref{thm:main}:
+\begin{enumerate}
+  \item \emph{Large $n \ge 10$ (Section~\ref{sec:bessel}).} Roberts~\cite{Rob} compared $\sum r_{ij}^{-3}$ against the virial identity via H\"older-type inequalities, which cannot see the two-dimensional geometry of point distances and loses a large factor. By subtracting a positive linear combination of the positive-semidefinite planar Bessel kernels $J_0(k r'_{ij})$, we construct a strictly positive radial function $K_{10}(r) > 0$ whose pair sum is bounded above by a negative budget for every $n \ge 10$. The same mechanism for $s \in \{8, 9\}$ forces every pairwise distance into an explicit bounded interval $(a_n, 4.6)$, with $a_8 = 0.86$ and $a_9 = 1$.
+  \item \emph{Intermediate $n \in \{8, 9\}$ (Section~\ref{sec:triangles}).} The second moment $T_1 \ge 0$ alone cannot exclude $n = 8$, as Example~\ref{ex:heptagon} below proves. We pass to the empirical distribution of side lengths $(r, s, t)$ of a uniformly random ordered triple of distinct bodies. Combining $T_1 \ge 0$, the fourth-moment test $T_2 \ge 0$, projected pairwise force-balance identities, positive-semidefinite Chebyshev angular sums, and (for $n = 8$) an incident-edge bound from $K_8$, we assemble a function $F(r, s, t)$ with $\mathbb{E}[F] \le 0$ whose cyclic sum $\Psi(r, s, t) = F(r, s, t) + F(s, t, r) + F(t, r, s)$ satisfies $(rst)^{10} \Psi(r, s, t) > 0$ on the entire closed triangle domain $a_n \le r \le s \le t \le 4.6$, $t \le r + s$. Pointwise division by $(rst)^{10} > 0$ before taking expectation gives $0 < \mathbb{E}[\Psi] = 3 \mathbb{E}[F] \le 0$.
+  \item \emph{Small $3 \le n \le 7$ (Section~\ref{sec:small}).} Published classification theorems bound the number of planar equal-mass shapes up to similarity, reflection, and relabeling by $2, 4, 5, 9, 14$ for $n = 3, 4, 5, 6, 7$. We exhibit $34$ certified boxes via Banach contraction in outward-rounded integer interval arithmetic, separate all shapes at each $n$ by disjoint enclosures of the normalized moment of inertia $\sum_i |x_i|^2$, and verify that every box violates $T_1 \ge 0$, $T_2 \ge 0$, or $T_1^2 - T_2 \ge 0$ with margin at most $-0.484$.
+\end{enumerate}
+
+Table~\ref{tab:roadmap} summarizes the dependency flow across sections, and Table~\ref{tab:notation} collects the principal symbols used throughout the paper.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Result & Inputs & Output supplied & Feeds into \\
+\midrule
+Lemma~\ref{lem:splitting} & Force law~\eqref{eq:force} & Splitting $T_{\mathrm{red}} = K_{\mathrm{hom}} \oplus (W \times W)$ & Prop.~\ref{prop:traces} \\
+Prop.~\ref{prop:traces} & Lemma~\ref{lem:splitting} & $T_1, T_2, T_1^2 - T_2 \ge 0$; $O(2) \times S_n$ inv. & Props.~\ref{prop:small}, \ref{prop:bessel}, \ref{prop:triangles} \\
+Lemma~\ref{lem:collinear-n3} & Force law~\eqref{eq:force} & Collinear uniqueness; $n = 3$ classes & Prop.~\ref{prop:small} \\
+Prop.~\ref{prop:small} & Prop.~\ref{prop:traces}, Lemma~\ref{lem:collinear-n3}, \cite{Albouy96,MZ} & Instability for $3 \le n \le 7$ (34 boxes) & Thm.~\ref{thm:main} \\
+Lemma~\ref{lem:bessel-psd} & Planar geometry & $n + 2 \sum_{i<j} J_0(k r'_{ij}) \ge 0$ & Prop.~\ref{prop:bessel}, Cor.~\ref{cor:unequal} \\
+Prop.~\ref{prop:bessel} & Prop.~\ref{prop:traces}, Lemma~\ref{lem:bessel-psd} & Excludes $n \ge 10$; $a_n < r_{ij} < 4.6$ & Thm.~\ref{thm:main}, Prop.~\ref{prop:triangles} \\
+Lemma~\ref{lem:constraints} & Props.~\ref{prop:traces}, \ref{prop:bessel} & $\mathbb{E}[L_2], \mathbb{E}[L_4], \mathbb{E}[V] \le 0$, $\mathbb{E}[hD] = 0$, $\mathbb{E}[W_{a,f}] \ge 0$ & Prop.~\ref{prop:triangles} \\
+Prop.~\ref{prop:triangles} & Prop.~\ref{prop:bessel}, Lemma~\ref{lem:constraints} & $(rst)^{10} \Psi > 0$ on $\mathcal{T}_n$; excludes $n = 8, 9$ & Thm.~\ref{thm:main} \\
+Cor.~\ref{cor:unequal} & Thm.~\ref{thm:main}, Lemma~\ref{lem:bessel-psd} & $n P > 1 + \delta$ ($> 2900/2863$ for $n \ge 10$) & Unequal masses \\
+\bottomrule
+\end{tabular}
+\caption{Lemma dependency map from basic equations to Theorem~\ref{thm:main} and Corollary~\ref{cor:unequal}.}
+\label{tab:roadmap}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Symbol & Meaning & First defined \\
+\midrule
+$n$, $m = \binom{n}{2}$ & Number of equal-mass bodies ($n \ge 3$) and pairs & Secs.~\ref{sec:intro}, \ref{sec:triangles} \\
+$x_i \in \mathbb{R}^2$, $r_{ij} = |x_i - x_j|$ & Normalized positions ($m_0 = G = \omega = 1$) and distances & Sec.~\ref{sec:setup} \\
+$U(x)$, $A = D^2 U(x)$, $J$ & Newtonian potential, its $2n \times 2n$ Hessian, $\pi/2$ rotation & Sec.~\ref{sec:setup} \\
+$B$, $T_{\mathrm{red}}$, $W = (E \oplus L)^\perp$ & $4n \times 4n$ linearization, $(4n-6)$-dim reduced space, shape space & Sec.~\ref{sec:setup} \\
+$T_1, T_2$ & Reduced spectral moments $(-1)^k \operatorname{tr}(B^{2k}) - 6$ ($k = 1, 2$) & Prop.~\ref{prop:traces} \\
+$K_s(r)$, $B_s(n)$, $a_n$ & Positive Bessel kernel ($s \in \{8, 9, 10\}$), budget, cutoff & Sec.~\ref{sec:bessel} \\
+$r, s, t$, $z$ & Side lengths of random ordered triple $(i, j, k)$; cosine at $k$ & Sec.~\ref{sec:triangles} \\
+$L_2, L_4, D, W_{a,f}, V$ & Spectral, force, Chebyshev angular, and incident-edge tests & Sec.~\ref{sec:triangles} \\
+$F(r,s,t)$, $\Psi(r,s,t)$ & Dual combination ($\mathbb{E}[F] \le 0$) and symmetric cyclic sum & Sec.~\ref{sec:triangles} \\
+\bottomrule
+\end{tabular}
+\caption{Notation summary.}
+\label{tab:notation}
+\end{table}
+
+\subsection*{Two worked examples}
+
+Before developing the machinery, two explicit central configurations illustrate why the second spectral moment $T_1$ is insufficient on its own and how the fourth moment $T_2$ enters. Both examples are verified in exact rational arithmetic by \texttt{check\_examples.py}.
+
+\begin{example}[Equilateral triangle, $n = 3$]\label{ex:equilateral}
+Place three unit masses at the vertices of an equilateral triangle of side length $r = 3^{1/3}$ centered at the origin. Each side satisfies $r^{-3} = 1/3$, and by centering $\sum_{j \ne i} (x_i - x_j) = 3 x_i$, so the force equation~\eqref{eq:force} holds identically. By Proposition~\ref{prop:traces},
+\[
+  \operatorname{tr}(A) = 2 \sum_{i < j} r_{ij}^{-3} = 2 \cdot 3 \cdot \frac{1}{3} = 2, \qquad T_1 = 2(2n - 3 - \operatorname{tr}(A)) = 2(3 - 2) = 2 > 0.
+\]
+Thus the second-moment obstruction $T_1 \ge 0$ passes. For the fourth moment, each pair contributes $20 r^{-6} = 20/9$, and each of the $6$ ordered triples of distinct vertices has angle $\pi/3$ ($z = 1/2$), contributing $(9 z^2 - 4) r^{-6} = (-7/4)/9$. Hence
+\[
+  \operatorname{tr}(A^2) = 3 \cdot \frac{20}{9} + 6 \cdot \left(-\frac{7}{36}\right) = \frac{20}{3} - \frac{7}{6} = \frac{11}{2}, \qquad T_2 = 2\bigl(\operatorname{tr}(A^2) - 6\operatorname{tr}(A) + 2n - 3\bigr) = -7 < 0,
+\]
+certifying spectral instability immediately (agreeing with the classical reduced characteristic polynomial $u^4 + u^2 + 9/4$ of Gascheau and Routh).
+\end{example}
+
+\begin{example}[Centered regular heptagon, $n = 8$]\label{ex:heptagon}
+Place one unit mass at the origin and seven unit masses equally spaced on the circle of radius $R$. By rotational symmetry, the central mass is in equilibrium and tangential forces on outer masses cancel. The chords of the regular heptagon have lengths $R b_j$ with $b_j = 2 \sin(\pi j / 7)$ ($j = 1, 2, 3$). At each outer vertex, the two chords of class $j$ project radially by $\sin(\pi j / 7) = b_j / 2$, so unit angular velocity gives $R = R^{-2} + \sum_{j=1}^3 2(b_j/2)/(R b_j)^2$, hence $R^3 = 1 + \sum_{j=1}^3 b_j^{-1}$. Counting the $7$ radial edges and $7$ chords of each class yields
+\[
+  \sum_{i < j} r_{ij}^{-3} = \frac{7\bigl(1 + \sum_{j=1}^3 b_j^{-3}\bigr)}{1 + \sum_{j=1}^3 b_j^{-1}}.
+\]
+The squares $y_j = b_j^2$ are the three positive roots of $y^3 - 7y^2 + 14y - 7 = 0$ (by the seventh-root-of-unity identity). Exact rational bisection and integer square roots in \texttt{check\_examples.py} certify
+\[
+  6.19941314 < \sum_{i < j} r_{ij}^{-3} < 6.19941315 < 6.5 = n - \frac{3}{2},
+\]
+so $T_1 > 0$. This actual eight-body relative equilibrium satisfies the second-moment test, proving that no refinement of $T_1 \ge 0$ alone (nor any radial kernel built solely from $T_1$ and the virial identity) can exclude $n = 8$. The fourth spectral moment $T_2$ and angular constraints in Section~\ref{sec:triangles} are therefore genuinely necessary.
+\end{example}
+
+\section{Normalization, symplectic reduction, and trace obstructions}\label{sec:setup}
+
+Consider $n \ge 3$ equal positive point masses $m_1 = \dots = m_n = m_0 > 0$ moving in $\mathbb{R}^2$ under Newtonian gravity with gravitational constant $G > 0$. Choose the center of mass as the origin and fix units of mass, time, and length equal to $m_0$, $1/|\omega|$, and $(G m_0 / \omega^2)^{1/3}$, respectively, reversing plane orientation if $\omega < 0$ so that the relative equilibrium rotates counterclockwise at angular velocity $+1$. Write $x = (x_1, \dots, x_n) \in (\mathbb{R}^2)^n \setminus \Delta$, where $\Delta = \{x : x_i = x_j \text{ for some } i \ne j\}$ is the collision set, and define
+\[
+  r_{ij} = |x_i - x_j|, \qquad U(x) = \sum_{1 \le i < j \le n} r_{ij}^{-1}, \qquad A = D^2 U(x).
+\]
+In an inertial frame, Newton's equation is $\ddot{y} = \nabla U(y)$, where $\nabla_{x_i} U(x) = -\sum_{j \ne i} (x_i - x_j) r_{ij}^{-3}$. Passing to the co-rotating frame $y(t) = \exp(t J) x(t)$, where $J = \operatorname{diag}(J_2, \dots, J_2)$ acts on each $\mathbb{R}^2$ block by $J_2 = \begin{psmallmatrix} 0 & -1 \\ 1 & 0 \end{psmallmatrix}$, gives $\ddot{x} + 2 J \dot{x} = x + \nabla U(x)$. A relative equilibrium is a constant solution $x$ of $f(x) := x + \nabla U(x) = 0$, that is,
+\begin{equation}\label{eq:force}
+  x_i = \sum_{j \ne i} (x_i - x_j) r_{ij}^{-3} \quad (1 \le i \le n).
+\end{equation}
+Summing~\eqref{eq:force} over $i$ cancels the right-hand side by antisymmetry in $(i, j)$, so every solution of~\eqref{eq:force} automatically satisfies $\sum_{i=1}^n x_i = 0$. Taking the inner product of~\eqref{eq:force} with $x$ collects $|x_i - x_j|^2 r_{ij}^{-3} = r_{ij}^{-1}$ once per unordered pair, giving $\sum_{i=1}^n |x_i|^2 = U(x)$. Combining this with the centered identity $\sum_{i < j} r_{ij}^2 = n \sum_{i=1}^n |x_i|^2 - |\sum_{i=1}^n x_i|^2$ yields the virial relation
+\begin{equation}\label{eq:virial}
+  \sum_{1 \le i < j \le n} r_{ij}^2 = n \sum_{i=1}^n |x_i|^2 = n U(x) = n \sum_{1 \le i < j \le n} r_{ij}^{-1}.
+\end{equation}
+
+Writing $v = \dot{x}$, the first-order linearization at $(x, 0)$ is $(\dot{\xi}, \dot{\eta}) = B (\xi, \eta)$ with
+\begin{equation}\label{eq:B}
+  B = \begin{pmatrix} 0 & I \\ C & -2J \end{pmatrix}, \qquad B^2 = \begin{pmatrix} C & -2J \\ -2JC & C - 4I \end{pmatrix}, \qquad C = I + A,
+\end{equation}
+where $I = I_{2n}$ and we used $J^2 = -I$.
+
+\begin{lemma}[Invariant splitting and symplectic reduction]\label{lem:splitting}
+Let $x \in (\mathbb{R}^2)^n \setminus \Delta$ solve~\eqref{eq:force}. Define the translation subspace $E = \{(u, \dots, u) : u \in \mathbb{R}^2\}$, the scaling-rotation subspace $L = \operatorname{span}\{x, Jx\}$, and the orthogonal complement $W = (E \oplus L)^\perp \subset \mathbb{R}^{2n}$. Then:
+\begin{enumerate}
+  \item $E$ and $L$ are orthogonal two-dimensional subspaces invariant under both $A$ and $J$, and $W$ is also invariant under both $A$ and $J$.
+  \item The decomposition $\mathbb{R}^{4n} = (E \times E) \oplus (L \times L) \oplus (W \times W)$ is $B$-invariant. The characteristic polynomials of $B|_{E \times E}$ and $B|_{L \times L}$ are $(u^2 + 1)^2$ and $u^2 (u^2 + 1)$, respectively.
+  \item The tangent space $T_{\mathrm{red}} = \bigl(\ker(d L_z) \cap (E^\perp \times E^\perp)\bigr) / \operatorname{span}\{(Jx, 0)\}$ of the $\mathrm{SE}(2)$ symplectically reduced phase space has dimension $4n - 6$ and splits $B_{\mathrm{red}}$-invariantly as
+  \[
+    T_{\mathrm{red}} = K_{\mathrm{hom}} \oplus (W \times W), \qquad K_{\mathrm{hom}} = \frac{(L \times L) \cap \ker(d L_z)}{\operatorname{span}\{(Jx, 0)\}},
+  \]
+  where $B_{\mathrm{red}}$ is the operator induced by $B$ on $T_{\mathrm{red}}$. On the two-dimensional Kepler homographic subspace $K_{\mathrm{hom}}$, $B_{\mathrm{red}}|_{K_{\mathrm{hom}}}$ has characteristic polynomial $u^2 + 1$ (eigenvalues $\pm\mathrm{i}$). Consequently, $B_{\mathrm{red}}$ has an eigenvalue with strictly positive real part if and only if $B|_{W \times W}$ does, if and only if $B$ does.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $x$ is collision-free and $n \ge 3$, we have $x \ne 0$, and $\langle x, Jx \rangle = 0$ by skew-symmetry of $J$, so $\dim L = 2$. Because $\sum_{i=1}^n x_i = 0$ and $\sum_{i=1}^n J_2 x_i = 0$, we have $L \perp E$. Clearly $J(E) = E$ and $J(L) = L$.
+
+Translation invariance of $U$ gives $A|_E = 0$. Since $U$ is homogeneous of degree $-1$, its gradient is homogeneous of degree $-2$, so differentiating $\nabla U(\alpha x) = \alpha^{-2} \nabla U(x)$ at $\alpha = 1$ gives $Ax = -2 \nabla U(x) = 2x$. Differentiating rotational covariance $\nabla U(\exp(\theta J) x) = \exp(\theta J) \nabla U(x)$ at $\theta = 0$ gives $A(Jx) = J \nabla U(x) = -Jx$. Thus $E$ and $L$ are $A$-invariant. Because $A$ is symmetric and $J$ is skew-symmetric, for any $w \in W$ and $z \in E \oplus L$ we have $\langle Aw, z \rangle = \langle w, Az \rangle = 0$ and $\langle Jw, z \rangle = -\langle w, Jz \rangle = 0$, so $W$ is invariant under both $A$ and $J$.
+
+Consequently $(E \times E)$, $(L \times L)$, and $(W \times W)$ are $B$-invariant. On $E \times E$, $C|_E = I_2$, so $\det(u I_4 - B|_{E \times E}) = \det(u(u I_2 + 2 J_2) - I_2) = (u^2 - 1)^2 + 4 u^2 = (u^2 + 1)^2$. On $L \times L$ in the basis $\{x, Jx\}$, $C|_L = \operatorname{diag}(3, 0)$ and $J|_L = J_2$, so $\det(u I_4 - B|_{L \times L}) = \det\begin{psmallmatrix} u^2 - 3 & -2u \\ 2u & u^2 \end{psmallmatrix} = u^2(u^2 - 3) + 4u^2 = u^2(u^2 + 1)$.
+
+In canonical rotating coordinates $(x, p)$ with $p = \dot{x} + Jx$, fixing the center of mass at the origin and total linear momentum at zero restricts variations $(\delta x, \delta p)$ to $E^\perp \times E^\perp$ (equivalently $(\delta x, \delta v) \in E^\perp \times E^\perp$, since $J(E^\perp) = E^\perp$). The angular momentum $L_z = \langle Jx, p \rangle$ has differential $\delta L_z = \langle Jx, \delta p \rangle + \langle J \delta x, p \rangle = \langle Jx, \delta v \rangle + 2 \langle x, \delta x \rangle$, which vanishes identically on $W \times W$ and on the rotational orbit direction $(Jx, 0) \in L \times \{0\}$. Since $E^\perp = L \oplus W$ and $B(Jx, 0) = (0, (I + A)Jx) = (0, 0)$, the $\mathrm{SE}(2)$ symplectically reduced tangent space $T_{\mathrm{red}} = \bigl(\ker(d L_z) \cap (E^\perp \times E^\perp)\bigr) / \operatorname{span}\{(Jx, 0)\}$ has dimension $(4n - 4) - 2 = 4n - 6$ and splits $B_{\mathrm{red}}$-invariantly as $K_{\mathrm{hom}} \oplus (W \times W)$. Inside $(L \times L) \cap \ker(d L_z)$, the two classes $e_1 = [(0, x)]$ and $e_2 = [(x, -2 Jx)]$ form a basis of $K_{\mathrm{hom}}$; direct evaluation gives $B(0, x) = (x, -2Jx)$ and $B(x, -2Jx) = (-2Jx, 3x + 4J^2 x) = -2(Jx, 0) - (0, x)$, so $B_{\mathrm{red}} e_1 = e_2$ and $B_{\mathrm{red}} e_2 = -e_1$. Hence $B_{\mathrm{red}}|_{K_{\mathrm{hom}}}$ has characteristic polynomial $u^2 + 1$ and eigenvalues $\pm\mathrm{i}$. Since all eigenvalues on $(E \times E) \oplus (L \times L)$ and on $K_{\mathrm{hom}}$ have real part $0$, the operators $B_{\mathrm{red}}$, $B|_{W \times W}$, and $B$ have the same eigenvalues with strictly positive real part.
+\end{proof}
+
+\begin{proposition}[Trace obstructions and symmetry invariance]\label{prop:traces}
+Define $T_k = (-1)^k \operatorname{tr}(B^{2k}) - 6$ for $k = 1, 2$. Then
+\begin{align}
+  T_1 &= 2\bigl(2n - 3 - \operatorname{tr}(A)\bigr), \label{eq:T1}\\
+  T_2 &= 2\bigl(\operatorname{tr}(A^2) - 6 \operatorname{tr}(A) + 2n - 3\bigr), \label{eq:T2}
+\end{align}
+where
+\begin{equation}\label{eq:trA}
+  \operatorname{tr}(A) = 2 \sum_{1 \le i < j \le n} r_{ij}^{-3}.
+\end{equation}
+Both $T_1$ and $T_2$ are invariant under all orthogonal transformations of $\mathbb{R}^2$ (including reflections) and all permutations of the $n$ bodies. If $B|_{W \times W}$ is spectrally stable, then
+\begin{equation}\label{eq:tests}
+  T_1 \ge 0, \qquad T_2 \ge 0, \qquad T_1^2 - T_2 \ge 0.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Taking block traces in~\eqref{eq:B} with $\operatorname{tr}(I_{2n}) = 2n$ gives
+\[
+  \operatorname{tr}(B^2) = \operatorname{tr}(C) + \operatorname{tr}(C - 4I) = 2\operatorname{tr}(C) - 8n = 2\operatorname{tr}(A) - 4n.
+\]
+Squaring $B^2$ gives diagonal blocks $C^2 - 4C$ and $4 J C J + (C - 4I)^2$. By trace cyclicity, $\operatorname{tr}(J C J) = \operatorname{tr}(J^2 C) = -\operatorname{tr}(C)$ without requiring $A$ and $J$ to commute. Therefore
+\[
+  \operatorname{tr}(B^4) = 2\operatorname{tr}(C^2) - 16\operatorname{tr}(C) + 32n = 2\operatorname{tr}(A^2) - 12\operatorname{tr}(A) + 4n,
+\]
+since $\operatorname{tr}(C^2) = 2n + 2\operatorname{tr}(A) + \operatorname{tr}(A^2)$. Substituting into $T_1 = -\operatorname{tr}(B^2) - 6$ and $T_2 = \operatorname{tr}(B^4) - 6$ yields~\eqref{eq:T1} and~\eqref{eq:T2}.
+
+For each unordered pair $\{i, j\}$ with unit separation vector $v_{ij} = (x_i - x_j)/r_{ij}$, the pair potential $r_{ij}^{-1}$ adds $H_{ij} = r_{ij}^{-3}(3 v_{ij} v_{ij}^\top - I_2)$ to the diagonal $2 \times 2$ blocks $A_{ii}, A_{jj}$ and $-H_{ij}$ to the off-diagonal blocks $A_{ij}, A_{ji}$. Since $\operatorname{tr}(3 v_{ij} v_{ij}^\top - I_2) = 1$, summing over all diagonal blocks gives~\eqref{eq:trA}. Under any orthogonal transformation $Q \in O(2)$ (including a reflection, even though reflections reverse $J$) and any body permutation $\pi \in S_n$, the Hessian transforms by orthogonal conjugation $A \mapsto P A P^\top$ where $P = \pi \otimes Q$. Hence $\operatorname{tr}(A)$ and $\operatorname{tr}(A^2)$ are invariant, and by~\eqref{eq:T1}--\eqref{eq:T2} so are $T_1$ and $T_2$.
+
+Now suppose $B|_{W \times W}$ has no eigenvalue with strictly positive real part. Because $\operatorname{tr}(B) = \operatorname{tr}(-2J) = 0$ and all eight eigenvalues on $(E \oplus L) \times (E \oplus L)$ have real part $0$, the sum of the real parts of the $4n - 8$ eigenvalues of $B|_{W \times W}$ is $0$. Hence every eigenvalue of $B|_{W \times W}$ has real part $0$ and takes the form $\mathrm{i}\alpha_j$ with $\alpha_j \in \mathbb{R}$ (counted with algebraic multiplicity, regardless of Jordan blocks). The eight trivial eigenvalues $0, 0, \pm\mathrm{i}, \pm\mathrm{i}, \pm\mathrm{i}$ contribute $(-1)^k \cdot 6 \cdot (\pm\mathrm{i})^{2k} = 6$ to $(-1)^k \operatorname{tr}(B^{2k})$. Subtracting $6$ gives
+\[
+  T_1 = \sum_{j=1}^{4n-8} \alpha_j^2 \ge 0, \qquad T_2 = \sum_{j=1}^{4n-8} \alpha_j^4 \ge 0, \qquad T_1^2 - T_2 = \sum_{j \ne \ell} \alpha_j^2 \alpha_\ell^2 \ge 0. \qedhere
+\]
+\end{proof}
+
+\section{Certification for three through seven bodies}\label{sec:small}
+
+We define two planar central configurations of $n$ equal masses to be equivalent if one can be obtained from the other by a composition of translation, positive scaling, an orthogonal transformation of $\mathbb{R}^2$ (rotation or reflection), and relabeling of the bodies.
+
+\begin{lemma}[Collinear uniqueness and $n = 3$ classification]\label{lem:collinear-n3}
+For every $n \ge 3$, there is at most one equivalence class of collinear planar equal-mass central configurations. For $n = 3$, there are at most two equivalence classes in total (one collinear and one equilateral).
+\end{lemma}
+
+\begin{proof}
+Rotate a collinear solution of~\eqref{eq:force} onto the horizontal axis and relabel the bodies so that $x_1 < x_2 < \dots < x_n$ in $\mathbb{R}$. On the convex ordered chamber $\{x \in \mathbb{R}^n : x_1 < \dots < x_n\}$, the function $\Phi(x) = \tfrac{1}{2}\sum_{i=1}^n x_i^2 + \sum_{i<j}(x_j - x_i)^{-1}$ is strictly convex because $t \mapsto t^{-1}$ is convex on $(0, \infty)$ and $\tfrac{1}{2}\sum_i x_i^2$ has Hessian $I_n$. Every collinear solution of~\eqref{eq:force} is a critical point of $\Phi$, so $\Phi$ has at most one critical point on the chamber (Moulton~\cite{Mou10}).
+
+For $n = 3$ and a noncollinear solution of~\eqref{eq:force}, centering gives $x_1 = \tfrac{1}{3}((x_1 - x_2) + (x_1 - x_3))$. Comparing this with~\eqref{eq:force}, namely $x_1 = (x_1 - x_2) r_{12}^{-3} + (x_1 - x_3) r_{13}^{-3}$, and using linear independence of the two side vectors $x_1 - x_2$ and $x_1 - x_3$ forces $r_{12}^{-3} = r_{13}^{-3} = 1/3$. Repeating at vertex $2$ gives $r_{23}^{-3} = 1/3$, forcing the equilateral triangle.
+\end{proof}
+
+For $n = 4$, Albouy~\cite{Albouy96} proved that there are exactly three noncollinear equivalence classes of planar equal-mass central configurations, giving $4$ classes in total with the collinear class. For $n = 5, 6, 7$, Moczurad and Zgliczy\'nski~\cite[Theorem~1]{MZ} gave a rigorous computer-assisted proof (using interval arithmetic and the Krawczyk operator) establishing a complete list of planar equal-mass central configurations up to translation, scaling, rotation, reflection, and relabeling; their exact counts (including the collinear shape) are $5, 9, 14$ for $n = 5, 6, 7$, respectively. Only these upper bounds on the number of equivalence classes enter our proof; the approximate numerical coordinates in~\cite{MZ} are not assumed to be accurate.
+
+\begin{proposition}[Certified instability for $3 \le n \le 7$]\label{prop:small}
+Every planar equal-mass central configuration with $3 \le n \le 7$ violates at least one of the three necessary spectral-stability inequalities~\eqref{eq:tests}, and is therefore spectrally unstable.
+\end{proposition}
+
+\begin{proof}
+Fix the gauge $y_1 = 0$ with $x_{1,x} > 0$ (where $x_1 = (x_{1,x}, y_1)$), and let $g : \mathbb{R}^{2n-1} \to \mathbb{R}^{2n-1}$ be the square system obtained from $f(x) = x + \nabla U(x)$ by setting $y_1 = 0$ and omitting the $y_1$-component $f_{1,y}(x)$. By rotational invariance of $U$ and skew-symmetry of $J$, every $x$ satisfies $\langle Jx, f(x) \rangle = 0$. At any zero of $g$, all components of $f(x)$ except possibly $f_{1,y}(x)$ vanish, reducing this identity to $x_{1,x} f_{1,y}(x) = 0$. Because $x_{1,x} > 0$, every zero of $g$ is a full solution of~\eqref{eq:force}.
+
+The script \texttt{check\_small\_cc.py} specifies $34$ rational centers $a \in 10^{-13}\mathbb{Z}^{2n-1}$ (refined from the approximate coordinates in~\cite[Appendix~A.2]{MZ}), with $2, 4, 5, 9, 14$ centers for $n = 3, 4, 5, 6, 7$. All interval operations use integer endpoints in units of $1/S$ with $S = 10^{26}$, rounding every product, reciprocal, and square root outwards (for positive $[p, q]/S$, the square root is enclosed by $[\lfloor\sqrt{pS}\rfloor, \lfloor\sqrt{qS}\rfloor + 1]/S$). On the closed sup-norm box $X = \{x : \|x - a\|_\infty \le R\}$ with $R = 10^{-10}$, the script verifies $x_{1,x} > 0$, verifies $r_{ij}^2 > 0$ for every pair (excluding collisions), computes $Y$ as the exact rational inverse over $\mathbb{Q}$ of the midpoint matrix of $Dg(a)$ (enclosed in $1/S$ intervals), and checks for every row $i \in \{1, \dots, 2n-1\}$ that
+\[
+  |(Y g(a))_i| + R \sum_{j=1}^{2n-1} \sup_{x \in X} |(I - Y Dg(x))_{ij}| < R.
+\]
+By the mean value inequality, the Newton-like map $\Phi_Y(x) = x - Y g(x)$ maps the complete closed box $X$ into its interior and is a strict $\ell_\infty$-contraction on $X$. Hence $\Phi_Y$ has a unique fixed point $x^* \in X$, and invertibility of $Y$ yields $g(x^*) = 0$, hence $f(x^*) = 0$.
+
+For any solution of~\eqref{eq:force}, centering fixes translation and unit angular velocity fixes scale, so the moment of inertia $I(x) = \sum_{i=1}^n |x_i|^2$ is invariant under all orthogonal transformations and body permutations. For each fixed $n \in \{3, \dots, 7\}$, \texttt{check\_small\_cc.py} verifies that the interval enclosures of $I(x^*)$ over the boxes are pairwise disjoint (the minimum separation across all pairs is greater than $2.02 \times 10^{-5}$). Thus the $34$ certified solutions represent $2, 4, 5, 9, 14$ distinct equivalence classes, saturating the upper bounds from Lemma~\ref{lem:collinear-n3}, \cite{Albouy96}, and~\cite[Theorem~1]{MZ}.
+
+Finally, on each box $X$, the script encloses the $4n \times 4n$ matrix $B$, its powers $B^2, B^4$, and the quantities $T_1, T_2, T_1^2 - T_2$. Every one of the $34$ boxes certifies a strict violation of~\eqref{eq:tests} with upper endpoint at most $-0.484$ (the largest upper endpoint across all $34$ boxes is below $-0.48455$, occurring at $n = 6$). Table~\ref{tab:small} records the first violated test for each shape. By Proposition~\ref{prop:traces}, the violation holds for every configuration in the equivalence class, including reflected and relabeled representatives.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+First violated test & $n=3$ & $n=4$ & $n=5$ & $n=6$ & $n=7$ & Total \\
+\midrule
+$T_1 < 0$ & 1 & 1 & 2 & 5 & 9 & 18 \\
+$T_2 < 0$ & 1 & 1 & 3 & 4 & 5 & 14 \\
+$T_1^2 - T_2 < 0$ & 0 & 2 & 0 & 0 & 0 & 2 \\
+\midrule
+Certified distinct classes & 2 & 4 & 5 & 9 & 14 & 34 \\
+\bottomrule
+\end{tabular}
+\caption{First violated spectral-stability test~\eqref{eq:tests} across all $34$ certified equal-mass equivalence classes for $3 \le n \le 7$. The two $n=4$ classes caught by $T_1^2 - T_2 < 0$ are the two strictly concave shapes.}
+\label{tab:small}
+\end{table}
+
+\section{A planar radial kernel and the cutoff at ten}\label{sec:bessel}
+
+We now show that the second-moment inequality $T_1 \ge 0$ and the virial identity~\eqref{eq:virial}, namely
+\begin{equation}\label{eq:two-sums}
+  \sum_{1 \le i < j \le n} r_{ij}^{-3} \le n - \frac{3}{2}, \qquad \sum_{1 \le i < j \le n} \left(r_{ij}^{-1} - \frac{r_{ij}^2}{n}\right) = 0,
+\end{equation}
+already exclude every $n \ge 10$ and confine all pairwise distances to short explicit intervals when $n \in \{8, 9\}$.
+
+\begin{lemma}[Bessel positive-semidefiniteness]\label{lem:bessel-psd}
+Define the zeroth-order Bessel function $J_0$ by
+\[
+  J_0(t) = \frac{1}{2\pi} \int_0^{2\pi} \cos(t \cos\theta)\,d\theta = \sum_{j=0}^\infty \frac{(-1)^j (t/2)^{2j}}{(j!)^2}.
+\]
+For any $n$ points $y_1, \dots, y_n \in \mathbb{R}^2$ with $r'_{ij} = |y_i - y_j|$ and any real frequency $k$,
+\begin{equation}\label{eq:bessel-psd}
+  n + 2 \sum_{1 \le i < j \le n} J_0(k r'_{ij}) \ge 0.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+At fixed $t$, the Maclaurin series of $\cos(t \cos\theta)$ converges uniformly in $\theta \in [0, 2\pi]$. Integrating termwise and using $\frac{1}{2\pi} \int_0^{2\pi} \cos^{2j}\theta\,d\theta = \binom{2j}{j} 4^{-j}$ (by expanding $\cos\theta = \tfrac{1}{2}(e^{\mathrm{i}\theta} + e^{-\mathrm{i}\theta})$) gives the series representation of $J_0(t)$. For $u(\theta) = (\cos\theta, \sin\theta)$, rotational invariance of the circle average gives $\frac{1}{2\pi} \int_0^{2\pi} \cos(k \langle u(\theta), y_i - y_j \rangle)\,d\theta = J_0(k r'_{ij})$. Expanding the squared modulus gives
+\[
+  0 \le \frac{1}{2\pi} \int_0^{2\pi} \left|\sum_{i=1}^n \exp\bigl(\mathrm{i} k \langle u(\theta), y_i \rangle\bigr)\right|^2 d\theta = n + 2 \sum_{1 \le i < j \le n} J_0(k r'_{ij}). \qedhere
+\]
+\end{proof}
+
+For a scaling parameter $s \in \{8, 9, 10\}$, choose exact terminating decimals $\lambda, \beta > 0$ and finite lists of positive pairs $(k, c_k)$ from Table~\ref{tab:kernels}, and define the radial kernel
+\begin{equation}\label{eq:Ks}
+  K_s(r) = r^{-3} - \lambda\left(r^{-1} - \frac{r^2}{s}\right) - \beta - \sum_k c_k J_0(k r) \qquad (r > 0).
+\end{equation}
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}ccclcc@{}}
+\toprule
+$s$ & $\lambda$ & $\beta$ & $(k, c_k)$ pairs & $B_s(s)$ & Tail at $r \ge 8$ \\
+\midrule
+$10$ & $0.381$ & $0.290$ & $(1.8, 0.641),\; (3, 0.232)$ & $-37/200$ & $49111/40000$ \\
+$9$ & $0.381$ & $0.315$ & $(1.8, 0.345),\; (1.9, 0.307),\; (3, 0.039),\; (3.1, 0.182),\; (6.8, 0.012)$ & $57/400$ & $35081/24000$ \\
+$8$ & $0.384$ & $0.340$ & $(1.9, 0.669),\; (3.17, 0.217),\; (7, 0.009)$ & $14/25$ & $1789/1000$ \\
+\bottomrule
+\end{tabular}
+\caption{Exact decimal parameters for the radial kernels $K_s(r)$ in~\eqref{eq:Ks}, their budgets $B_s(s)$, and the lower bounds $\lambda(64/s - 1/8) - \beta - \sum_k c_k$ on $[8, \infty)$.}
+\label{tab:kernels}
+\end{table}
+
+\begin{proposition}[Exclusion of $n \ge 10$ and distance enclosure for $n = 8, 9$]\label{prop:bessel}
+Every spectrally stable planar equal-mass relative equilibrium satisfies $n \le 9$. Moreover, if $n \in \{8, 9\}$, then every pairwise distance satisfies
+\begin{equation}\label{eq:dist-range}
+  a_n < r_{ij} < 4.6 \qquad (1 \le i < j \le n),
+\end{equation}
+where $a_8 = 0.86$ and $a_9 = 1$.
+\end{proposition}
+
+\begin{proof}
+Given a spectrally stable equilibrium of $n$ equal masses and a parameter $s \in \{8, 9, 10\}$, rescale the positions to $y_i = (s/n)^{1/3} x_i$ with pairwise distances $r'_{ij} = (s/n)^{1/3} r_{ij}$. Then $(r'_{ij})^{-3} = (n/s) r_{ij}^{-3}$ and $(r'_{ij})^{-1} - (r'_{ij})^2/s = (n/s)^{1/3}(r_{ij}^{-1} - r_{ij}^2/n)$. Summing~\eqref{eq:Ks} over all $\binom{n}{2}$ unordered pairs and applying~\eqref{eq:two-sums} together with Lemma~\ref{lem:bessel-psd} (using $c_k > 0$) gives
+\begin{equation}\label{eq:budget}
+  \sum_{1 \le i < j \le n} K_s(r'_{ij}) \le B_s(n) := \frac{n(n - 3/2)}{s} - \frac{\beta n(n - 1)}{2} + \frac{n}{2} \sum_k c_k.
+\end{equation}
+
+We certify below that $K_s(r) > 0$ for all $r > 0$ in all three rows of Table~\ref{tab:kernels}, and that $K_s(r) > B_s(s)$ for $r \in (0, a_s] \cup [4.6, \infty)$ when $s \in \{8, 9\}$. Taking $s = 10$, we compute
+\[
+  \frac{B_{10}(n)}{n} = \frac{n - 3/2}{10} - \frac{0.290(n - 1)}{2} + \frac{0.641 + 0.232}{2} = 0.4315 - 0.045 n.
+\]
+At $n = 10$ this equals $-0.0185 < 0$, and its slope $-0.045$ is strictly negative, so $B_{10}(n) < 0$ for every $n \ge 10$, contradicting $K_{10}(r'_{ij}) > 0$ in~\eqref{eq:budget}. For $s = n \in \{8, 9\}$, no rescaling occurs ($r'_{ij} = r_{ij}$), and $B_8(8) = 14/25 = 0.56$, $B_9(9) = 57/400 = 0.1425$. Since every summand $K_n(r_{pq})$ is strictly positive, each individual pair satisfies $K_n(r_{ij}) < \sum_{p < q} K_n(r_{pq}) \le B_n(n)$, which forces $a_n < r_{ij} < 4.6$ by the outer bounds.
+
+\emph{Exact rational verification of the kernel inequalities.}
+For $r \ge 8$, the integral definition gives $|J_0(t)| \le 1$, and dropping $r^{-3} > 0$ yields
+\[
+  K_s(r) > \lambda\left(\frac{64}{s} - \frac{1}{8}\right) - \beta - \sum_k c_k,
+\]
+because $r \mapsto r^2/s - r^{-1}$ is strictly increasing on $(0, \infty)$. The right-hand values listed in Table~\ref{tab:kernels} strictly exceed $\max(0, B_s(s))$ in every row.
+
+For $0 < r \le 8$, replace each $J_0(k r)$ by its partial sum through $j = 100$. Across Table~\ref{tab:kernels}, every frequency satisfies $k \le 7$, so $k r \le 56$. The first omitted term ($j = 101$) is strictly negative for $r > 0$, and the ratio of consecutive omitted magnitudes satisfies
+\[
+  \frac{(k r / 2)^2}{(j + 1)^2} \le \left(\frac{56}{204}\right)^2 < 1 \qquad (j \ge 101).
+\]
+Hence the alternating tail is strictly negative on $(0, 8]$, so the degree-$200$ partial sum is a strict upper bound on $J_0(k r)$. Because $c_k > 0$, substituting this partial sum into~\eqref{eq:Ks} gives a lower bound $K_s^-(r) \le K_s(r)$ on $(0, 8]$. For any threshold $h \in \{0, B_s(s)\}$, multiplying by $r^3$ produces a polynomial $r^3(K_s^-(r) - h)$ of degree $d_K = 203$ with constant coefficient $1$.
+
+The script \texttt{check\_bessel.py} verifies strict positivity of these degree-$203$ polynomials on $[0, 8]$ for $h = 0$ ($s = 10, 9, 8$) and on $[0, a_s]$ and $[4.6, 8]$ for $h = B_s(s)$ ($s = 8, 9$) by exact integer Bernstein subdivision. Mapping an interval $[L, U]$ affinely to $[0, 1]$ expresses a polynomial as $\sum_{i=0}^{d_K} p_i x^i$, whose Bernstein coefficients $b_j = \sum_{i \le j} p_i \binom{j}{i} / \binom{d_K}{i}$ satisfy $\sum_{j=0}^{d_K} b_j \binom{d_K}{j} x^j (1 - x)^{d_K-j} = \sum_{i=0}^{d_K} p_i x^i$. Since the Bernstein basis functions are nonnegative and sum to $1$, positivity of all $b_j$ certifies strict positivity on $[L, U]$. Clearing positive denominators yields pure integer coefficients; whenever any coefficient is nonpositive, the script bisects via exact integer de Casteljau shifts ($2^{d_K}$ common factor per split). On $[0, 8]$, $s = 10, 9, 8$ pass in $3, 6, 3$ terminal intervals at maximum depths $2, 5, 2$, respectively; all four outer intervals pass with zero splits.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  % Axes: x = 2*(r - 0.75) for r in [0.75, 5.0], y = 5*K for K in [0, 0.90]
+  \draw[->] (0,0) -- (8.8,0) node[right] {$r$};
+  \draw[->] (0,0) -- (0,4.85) node[above] {$K_s(r)$};
+
+  % X ticks: r = 1, 2, 3, 4, 4.6
+  \foreach \r/\lab in {1.0/1, 2.0/2, 3.0/3, 4.0/4, 4.6/4.6} {
+    \pgfmathsetmacro{\xx}{(\r - 0.75)*2.0}
+    \draw (\xx, 0) -- (\xx, -0.10) node[below, font=\footnotesize] {\lab};
+  }
+  % Y ticks: 0, 0.2, 0.4, 0.6, 0.8
+  \foreach \y/\lab in {0.0/0, 0.2/0.2, 0.4/0.4, 0.6/0.6, 0.8/0.8} {
+    \pgfmathsetmacro{\yy}{\y*5.0}
+    \draw (0, \yy) -- (-0.10, \yy) node[left, font=\footnotesize] {\lab};
+  }
+
+  % Budget lines
+  \draw[dashed, thin] (0, 2.80) -- (8.6, 2.80);
+  \node[below, font=\footnotesize] at (2.5, 2.74) {$B_8(8) = 0.56$};
+  \draw[dotted, thick] (0, 0.7125) -- (8.6, 0.7125);
+  \node[above, font=\footnotesize] at (2.5, 0.76) {$B_9(9) = 0.1425$};
+
+  % Vertical markers for a_8 = 0.86 (x=0.22), a_9 = 1.0 (x=0.50), 4.6 (x=7.70)
+  \draw[thin, gray] (0.22, 0) -- (0.22, 2.80);
+  \draw[thin, gray] (0.50, 0) -- (0.50, 0.7125);
+  \draw[thin, gray] (7.70, 0) -- (7.70, 2.80);
+  \node[below, font=\scriptsize] at (0.22, -0.35) {$a_8$};
+
+  % Curves K_10 (thick solid), K_9 (medium dashed), K_8 (solid)
+  \draw[thick]
+    (0.22,2.88) -- (0.38,1.65) -- (0.54,0.89) -- (0.70,0.45) -- (0.86,0.20) -- (1.02,0.07) -- (1.18,0.02) -- (1.34,0.01) -- (1.50,0.02) -- (1.66,0.04) -- (1.82,0.05) -- (1.98,0.07) -- (2.14,0.07) -- (2.30,0.07) -- (2.46,0.07) -- (2.62,0.06) -- (2.78,0.05) -- (2.94,0.04) -- (3.10,0.03) -- (3.26,0.02) -- (3.42,0.02) -- (3.58,0.02) -- (3.74,0.02) -- (3.90,0.03) -- (4.06,0.04) -- (4.22,0.04) -- (4.38,0.05) -- (4.54,0.05) -- (4.70,0.05) -- (4.86,0.05) -- (5.02,0.04) -- (5.18,0.03) -- (5.34,0.02) -- (5.50,0.01) -- (5.66,0.01) -- (5.82,0.01) -- (5.98,0.03) -- (6.14,0.06) -- (6.30,0.11) -- (6.46,0.18) -- (6.62,0.27) -- (6.78,0.40) -- (6.94,0.55) -- (7.10,0.73) -- (7.26,0.95) -- (7.42,1.19) -- (7.58,1.45) -- (7.74,1.74) -- (7.90,2.05) -- (8.06,2.37) -- (8.22,2.70) -- (8.38,3.03);
+
+  \draw[thick, dashed]
+    (0.22,2.85) -- (0.38,1.61) -- (0.54,0.86) -- (0.70,0.42) -- (0.86,0.18) -- (1.02,0.06) -- (1.18,0.01) -- (1.34,0.00) -- (1.50,0.01) -- (1.66,0.02) -- (1.82,0.03) -- (1.98,0.03) -- (2.14,0.03) -- (2.30,0.02) -- (2.46,0.01) -- (2.62,0.01) -- (2.78,0.00) -- (2.94,0.00) -- (3.10,0.00) -- (3.26,0.00) -- (3.42,0.00) -- (3.58,0.00) -- (3.74,0.00) -- (3.90,0.00) -- (4.06,0.00) -- (4.22,0.01) -- (4.38,0.01) -- (4.54,0.01) -- (4.70,0.02) -- (4.86,0.02) -- (5.02,0.01) -- (5.18,0.01) -- (5.34,0.00) -- (5.50,0.00) -- (5.66,0.01) -- (5.82,0.03) -- (5.98,0.08) -- (6.14,0.14) -- (6.30,0.23) -- (6.46,0.35) -- (6.62,0.51) -- (6.78,0.69) -- (6.94,0.90) -- (7.10,1.14) -- (7.26,1.40) -- (7.42,1.69) -- (7.58,2.00) -- (7.74,2.32) -- (7.90,2.66) -- (8.06,3.00) -- (8.22,3.35) -- (8.38,3.69);
+
+  \draw[thick, densely dotted]
+    (0.22,2.81) -- (0.38,1.59) -- (0.54,0.85) -- (0.70,0.43) -- (0.86,0.19) -- (1.02,0.07) -- (1.18,0.02) -- (1.34,0.01) -- (1.50,0.01) -- (1.66,0.02) -- (1.82,0.03) -- (1.98,0.03) -- (2.14,0.02) -- (2.30,0.02) -- (2.46,0.01) -- (2.62,0.01) -- (2.78,0.01) -- (2.94,0.01) -- (3.10,0.01) -- (3.26,0.01) -- (3.42,0.01) -- (3.58,0.01) -- (3.74,0.01) -- (3.90,0.01) -- (4.06,0.01) -- (4.22,0.01) -- (4.38,0.01) -- (4.54,0.02) -- (4.70,0.01) -- (4.86,0.01) -- (5.02,0.01) -- (5.18,0.01) -- (5.34,0.02) -- (5.50,0.04) -- (5.66,0.07) -- (5.82,0.13) -- (5.98,0.22) -- (6.14,0.33) -- (6.30,0.48) -- (6.46,0.66) -- (6.62,0.87) -- (6.78,1.12) -- (6.94,1.39) -- (7.10,1.70) -- (7.26,2.02) -- (7.42,2.37) -- (7.58,2.73) -- (7.74,3.10) -- (7.90,3.47) -- (8.06,3.84) -- (8.22,4.20);
+
+  % Legend box in clear upper-center region (generous spacing from budget line and curves)
+  \draw[fill=white] (3.00, 3.32) rectangle (6.80, 4.72);
+  \draw[thick] (3.20, 4.44) -- (3.85, 4.44);
+  \node[right, font=\footnotesize] at (3.95, 4.44) {$K_{10}(r)$ ($n \ge 10$)};
+  \draw[thick, dashed] (3.20, 4.02) -- (3.85, 4.02);
+  \node[right, font=\footnotesize] at (3.95, 4.02) {$K_9(r)$ ($n = 9$)};
+  \draw[thick, densely dotted] (3.20, 3.60) -- (3.85, 3.60);
+  \node[right, font=\footnotesize] at (3.95, 3.60) {$K_8(r)$ ($n = 8$)};
+\end{tikzpicture}
+\caption{The three strictly positive radial kernels $K_{10}, K_9, K_8$ on $[0.86, 4.94]$. Each stays strictly above $0$ on the middle plateau and rises above the budgets $B_8(8) = 0.56$ and $B_9(9) = 0.1425$ outside $(a_8, 4.6) = (0.86, 4.6)$ and $(a_9, 4.6) = (1, 4.6)$, respectively.}
+\label{fig:kernels}
+\end{figure}
+
+\section{Classification-free exclusion of eight and nine bodies}\label{sec:triangles}
+
+Suppose now that $n \in \{8, 9\}$ and $x$ is a spectrally stable planar equal-mass relative equilibrium. Set $m = \binom{n}{2}$ and $b = (2n - 3)/m$. Choose a uniformly random ordered triple $(i, j, k)$ of distinct body labels from $\{1, \dots, n\}$, and define the random side lengths and cosine of the angle at vertex $k$:
+\[
+  r = r_{ij}, \qquad s = r_{ik}, \qquad t = r_{jk}, \qquad z = \frac{s^2 + t^2 - r^2}{2 s t}.
+\]
+This definition of $z$ remains exact for collinear triples ($z = \pm 1$). By symmetry of the uniform distribution on ordered distinct triples, the joint law of $(r, s, t)$ is invariant under all six permutations of its coordinates, and by Proposition~\ref{prop:bessel} every realization lies in $(a_n, 4.6)^3$ and satisfies the triangle inequalities.
+
+Let $C_0(z) = 1$, $C_1(z) = z$, and $C_{a+1}(z) = 2 z C_a(z) - C_{a-1}(z)$ denote the Chebyshev polynomials of the first kind, so that $C_a(\cos\phi) = \cos(a\phi)$ for all $\phi \in \mathbb{R}$. Define the test functions of $(r, s, t)$:
+\begin{align}
+  L_2 &= 2 r^{-3} - b, \label{eq:L2}\\
+  L_4 &= 12 r^{-3} - 20 r^{-6} - (n - 2)(18 z^2 - 8) s^{-3} t^{-3} - b, \label{eq:L4}\\
+  D &= r^2 - 2 r^{-1} - \frac{n - 2}{2}\left(\frac{r^2 + s^2 - t^2}{s^3} + \frac{r^2 + t^2 - s^2}{t^3}\right), \label{eq:D}\\
+  W_{a, f} &= f(r)^2 + (n - 2) f(s) f(t) C_a(z), \label{eq:Waf}
+\end{align}
+for integer $a \ge 1$ and any real-valued function $f$ on $(a_n, 4.6)$. For $n = 8$, set
+\begin{equation}\label{eq:H}
+  H(r) = \left(\frac{0.86}{r}\right)^{10} \left(\frac{3 - r}{2}\right)^{12} \ge 0,
+\end{equation}
+and suppose $P, Q$ are Laurent polynomials satisfying
+\begin{equation}\label{eq:minorants}
+  P(r) \le K_8(r), \qquad Q(r) \le H(r)\bigl(K_8(r) - 0.56\bigr) \qquad \text{for all } r \in [0.86, 4.6].
+\end{equation}
+Set $V = Q(r) + 6 H(r)\bigl(P(s) + P(t)\bigr)$ when $n = 8$, and $V = 0$ when $n = 9$.
+
+\begin{lemma}[Expectation constraints on random triangles]\label{lem:constraints}
+Under the hypotheses above, every test function~\eqref{eq:L2}--\eqref{eq:Waf} is symmetric in $(s, t)$, and:
+\begin{enumerate}
+  \item $\mathbb{E}[L_2] \le 0$ and $\mathbb{E}[L_4] \le 0$.
+  \item $\mathbb{E}[h(r) D] = 0$ for every real function $h$ on $(a_n, 4.6)$.
+  \item $\mathbb{E}[W_{a, f}] \ge 0$ for every integer $a \ge 1$ and every real function $f$ on $(a_n, 4.6)$.
+  \item $\mathbb{E}[V] \le 0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Symmetry in $(s, t)$ holds by inspection of~\eqref{eq:L2}--\eqref{eq:Waf} and $V$.
+
+\emph{1. Spectral constraints.} Since every unordered pair $\{i, j\}$ occurs with probability $1/m$, we have $m \mathbb{E}[L_2] = 2 \sum_{i<j} r_{ij}^{-3} - (2n - 3) = -T_1 / 2 \le 0$ by~\eqref{eq:T1}, \eqref{eq:trA}, and~\eqref{eq:tests}. For $L_4$, write $S(v) = 3 v v^\top - I_2$ for a unit vector $v \in \mathbb{R}^2$. Direct calculation gives $\operatorname{tr}(S(v)^2) = 2^2 + (-1)^2 = 5$ and $\operatorname{tr}(S(v) S(w)) = 9 \langle v, w \rangle^2 - 4$. Because $A$ is symmetric, $\operatorname{tr}(A^2)$ sums the squared Frobenius norms of all $2 \times 2$ blocks. Each unordered pair $\{i, j\}$ appears in four blocks ($A_{ii}, A_{jj}, A_{ij}, A_{ji}$), contributing $4 \cdot 5 r_{ij}^{-6} = 20 r_{ij}^{-6}$. Cross terms between two distinct pairs occur only inside diagonal blocks $A_{kk}$, where each ordered pair $(i, j)$ of distinct neighbors of $k$ contributes $\operatorname{tr}(H_{ki} H_{kj}) = (9 z^2 - 4) s^{-3} t^{-3}$. Since there are $n(n - 1)(n - 2) = 2 m (n - 2)$ ordered triples $(i, j, k)$, taking expectation gives
+\[
+  \operatorname{tr}(A^2) = m\,\mathbb{E}\bigl[20 r^{-6} + (n - 2)(18 z^2 - 8) s^{-3} t^{-3}\bigr].
+\]
+Combining this with $6 \operatorname{tr}(A) = m\,\mathbb{E}[12 r^{-3}]$ and $2n - 3 = m b$ yields $m\,\mathbb{E}[L_4] = 6\operatorname{tr}(A) - \operatorname{tr}(A^2) - (2n - 3) = -T_2 / 2 \le 0$ by~\eqref{eq:T2} and~\eqref{eq:tests}.
+
+\emph{2. Force constraints.} Subtracting~\eqref{eq:force} for body $j$ from body $i$ and taking the inner product with $x_i - x_j$ gives
+\[
+  r_{ij}^2 = \frac{2}{r_{ij}} + \sum_{k \notin \{i, j\}} \left\langle x_i - x_j,\, \frac{x_i - x_k}{r_{ik}^3} - \frac{x_j - x_k}{r_{jk}^3} \right\rangle.
+\]
+By the law of cosines, $2 \langle x_i - x_j, x_i - x_k \rangle = r_{ij}^2 + r_{ik}^2 - r_{jk}^2$ and $-2 \langle x_i - x_j, x_j - x_k \rangle = r_{ij}^2 + r_{jk}^2 - r_{ik}^2$, valid including collinear triples. Averaging over the $n - 2$ equally likely choices of $k \notin \{i, j\}$ gives $\mathbb{E}[D \mid i, j] = 0$, hence $\mathbb{E}[h(r) D] = \mathbb{E}[h(r)\,\mathbb{E}[D \mid i, j]] = 0$.
+
+\emph{3. Angular constraints.} Let $\theta_{ki}$ denote the polar angle of $x_i - x_k$, so $\cos(\theta_{ki} - \theta_{kj}) = z$. Expanding the squared modulus and using $\cos(a(\theta_{ki} - \theta_{kj})) = C_a(z)$ gives
+\[
+  0 \le \sum_{k=1}^n \left|\sum_{i \ne k} f(r_{ik}) \exp(\mathrm{i} a \theta_{ki})\right|^2 = \sum_{k=1}^n \sum_{i \ne k} f(r_{ik})^2 + \sum_{\text{distinct } i, j, k} f(r_{ik}) f(r_{jk}) C_a(z).
+\]
+There are $n(n - 1)$ diagonal terms (and $r_{ik}$ has the same marginal distribution as $r_{ij}$) and $n(n - 1)(n - 2)$ ordered triple terms. Dividing by $n(n - 1)$ yields $\mathbb{E}[W_{a, f}] \ge 0$.
+
+\emph{4. Incident-edge constraint for $n = 8$.} For $n = 9$, $V = 0$ is trivial. For $n = 8$, fix a pair $\{i, j\}$. The $28$ unordered pairs partition into $\{i, j\}$, the $12$ edges $\{i, k\}$ and $\{j, k\}$ ($k \notin \{i, j\}$) incident to exactly one of $i, j$, and the $15$ edges disjoint from $\{i, j\}$. Since $K_8 > 0$ on $(0, \infty)$ and $\sum_{p < q} K_8(r_{pq}) \le B_8(8) = 0.56$ by Proposition~\ref{prop:bessel}, dropping the $15$ disjoint edges gives
+\[
+  K_8(r_{ij}) - 0.56 + \sum_{k \notin \{i, j\}} \bigl(K_8(r_{ik}) + K_8(r_{jk})\bigr) \le 0.
+\]
+Writing the sum as $6\,\mathbb{E}[K_8(s) + K_8(t) \mid i, j]$, multiplying by $H(r_{ij}) \ge 0$ (which vanishes harmlessly at $r_{ij} = 3$), and applying the lower bounds~\eqref{eq:minorants} gives $\mathbb{E}[V \mid i, j] \le 0$, hence $\mathbb{E}[V] \le 0$.
+\end{proof}
+
+\begin{proposition}[Trivariate certificate and exclusion of $n = 8, 9$]\label{prop:triangles}
+No planar equal-mass relative equilibrium with $n \in \{8, 9\}$ is spectrally stable.
+\end{proposition}
+
+\begin{proof}
+The integer tables \texttt{FITS} and \texttt{DUALS} in \texttt{dual\_data.py} specify the exact rational data of the certificate. (These dual weights were found by linear programming on sampled triangles with angular terms added from negative eigenvectors; neither the solver nor the sampling enters the proof.) From the two $23$-entry rows $p, q$ of \texttt{FITS}, define
+\[
+  P(r) = 10^{-30} \sum_{i=0}^{22} p_i r^{i - 10} - 10^{-5}, \qquad Q(r) = 10^{-30} \sum_{i=0}^{22} q_i r^{i - 10} - 10^{-7}.
+\]
+In \texttt{DUALS[$n$]}, dividing the first row by $10^{13}$ gives $(c_0, \dots, c_{11})$ with $c_0, c_1, c_{11} \ge 0$ (and $c_{11} = 0$ for $n = 9$). Set
+\[
+  h(r) = \sum_{i=0}^8 c_{i+2} r^{e_i}, \qquad (e_0, \dots, e_8) = (1, 0, -1, -2, -3, -4, -5, -6, -8).
+\]
+Each remaining entry $(a, u)$ of \texttt{DUALS[$n$]} ($20$ entries for $n = 8$, $13$ for $n = 9$, all with $1 \le a \le 6$) specifies $f(r) = 10^{-13} \sum_{i=0}^5 u_i r^{1 - i}$. Form
+\[
+  F(r, s, t) = c_0 L_2 + c_1 L_4 + h(r) D + c_{11} V - \sum_{(a, f)} W_{a, f},
+\]
+and define its cyclic sum
+\[
+  \Psi(r, s, t) = F(r, s, t) + F(s, t, r) + F(t, r, s).
+\]
+Because $F$ is symmetric in $(s, t)$, $\Psi$ is invariant under all six permutations of $(r, s, t)$.
+
+The script \texttt{check\_triangles.py} first certifies~\eqref{eq:minorants} on $[0.86, 4.6]$ by replacing $K_8$ with its certified lower bound $K_8^-$ from Section~\ref{sec:bessel} and applying exact integer univariate Bernstein subdivision to the polynomials
+\[
+  r^{10}\bigl(K_8^-(r) - P(r)\bigr), \qquad r^{13}\Bigl(H(r)\bigl(K_8^-(r) - 0.56\bigr) - Q(r)\Bigr),
+\]
+of degrees $210$ and $215$, which pass in $3$ and $1$ terminal intervals, respectively. Thus Lemma~\ref{lem:constraints} applies and yields $\mathbb{E}[F] \le 0$.
+
+Next, \texttt{check\_triangles.py} expands $M_n(r, s, t) := (rst)^{10} \Psi(r, s, t)$ in exact rational Laurent arithmetic, checks full symmetry in $(r, s, t)$, and verifies that every exponent lies in $\{0, \dots, 22\}$. Converting successively along each axis to the tensor-product Bernstein basis of degree $d = 22$ on $[a_n, 4.6]^3$ and clearing a positive common denominator produces an integer tensor of $23^3 = 12{,}167$ coefficients. Starting from $[a_n, 4.6]^3$, the script recursively covers the closed sorted triangle domain
+\[
+  \mathcal{T}_n = \bigl\{(r, s, t) \in [a_n, 4.6]^3 : r \le s \le t \le r + s\bigr\}
+\]
+by applying three exact integer tests to each sub-box $\mathcal{B} = [r_0, r_1] \times [s_0, s_1] \times [t_0, t_1]$:
+\begin{enumerate}
+  \item \emph{Strict impossibility discard:} discard $\mathcal{B}$ if $r_0 > s_1$, $s_0 > t_1$, or $r_1 + s_1 < t_0$ (equality is retained, so every point of $\mathcal{T}_n$ remains covered).
+  \item \emph{Direct positivity:} accept $\mathcal{B}$ if every scaled Bernstein coefficient $b_\nu$ is strictly positive.
+  \item \emph{Collinear-boundary multiplier test:} let $y_\nu$ be the Bernstein coefficients (at any common positive scale) of the affine function $r + s - t$ on $\mathcal{B}$, obtained by evaluating $r + s - t$ on the uniform grid points with axis fractions $\nu_j / 22$. Require $y_\nu < 0$ for every $\nu$ with $b_\nu \le 0$, set $u = \max_{b_\nu \le 0} (b_\nu / y_\nu) \ge 0$, and require $b_\nu > u y_\nu$ for every $\nu$ with $y_\nu \ge 0$. Since the index set is finite, increasing $u$ by a sufficiently small $\varepsilon > 0$ yields $u' = u + \varepsilon > 0$ such that $b_\nu - u' y_\nu > 0$ for all $\nu$. Hence $M_n(r, s, t) - u'(r + s - t) > 0$ throughout $\mathcal{B}$, which forces $M_n(r, s, t) > 0$ wherever $r + s - t \ge 0$, including on the degenerate collinear boundary $r + s = t$.
+\end{enumerate}
+If no test accepts or discards $\mathcal{B}$, the script bisects the next coordinate in cyclic order $(r, s, t)$ via exact integer de Casteljau subdivision and recurses on both children. Every branch terminates in $808$ visited boxes (maximum depth $18$) for $n = 8$ and $198$ visited boxes (maximum depth $12$) for $n = 9$.
+
+Consequently, $(rst)^{10} \Psi(r, s, t) > 0$ holds pointwise on $\mathcal{T}_n$. Dividing pointwise by $(rst)^{10} > 0$ and using full permutation symmetry of $\Psi$, we conclude that $\Psi(r, s, t) > 0$ for every realization of the random triple $(i, j, k)$. Taking the unweighted expectation now gives
+\[
+  0 < \mathbb{E}[\Psi(r, s, t)] = 3\,\mathbb{E}[F(r, s, t)] \le 0,
+\]
+a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Combine Propositions~\ref{prop:small} ($3 \le n \le 7$), \ref{prop:bessel} ($n \ge 10$), and~\ref{prop:triangles} ($n \in \{8, 9\}$).
+\end{proof}
+
+\section{Uniform instability near equal masses}\label{sec:unequal}
+
+We conclude by proving Corollary~\ref{cor:unequal}, which extends Theorem~\ref{thm:main} to a uniform neighborhood of equal masses across all $n \ge 3$.
+
+\begin{proof}[Proof of Corollary~\ref{cor:unequal}]
+Normalize units so that $G = |\omega| = 1$ and the total mass is $\sum_{i=1}^n m_i = 1$; write $p_i = m_i > 0$ for the mass fractions and $P = \max_{1 \le i \le n} p_i$. In the centered rotating frame, a central configuration solves $x_i = \sum_{j \ne i} p_j (x_i - x_j) r_{ij}^{-3}$, and the weighted virial identity reads
+\[
+  \sum_{1 \le i < j \le n} p_i p_j r_{ij}^2 = \sum_{i=1}^n p_i |x_i|^2 = \sum_{1 \le i < j \le n} p_i p_j r_{ij}^{-1}.
+\]
+In the rotating-frame linearization, the position Hessian becomes $M^{-1} D^2 U(x)$, where $M = \operatorname{diag}(p_1 I_2, \dots, p_n I_2)$. The same trivial symmetry subspaces $E$ and $L$ remove the eight eigenvalues $0, 0, \pm\mathrm{i}, \pm\mathrm{i}, \pm\mathrm{i}$, and Roberts~\cite[Theorem~2.1]{Rob} (identical to Proposition~\ref{prop:traces} with $M^{-1} D^2 U$ in place of $A$) gives the necessary spectral-stability bound
+\begin{equation}\label{eq:unequal-trace}
+  \operatorname{tr}\bigl(M^{-1} D^2 U(x)\bigr) = \sum_{1 \le i < j \le n} (p_i + p_j) r_{ij}^{-3} \le 2n - 3.
+\end{equation}
+
+\emph{Case 1: $n \ge 10$.} Rescale to $y_i = 10^{1/3} x_i$ with $r'_{ij} = 10^{1/3} r_{ij}$, so $(r'_{ij})^{-3} = \tfrac{1}{10} r_{ij}^{-3}$ and the weighted virial sum $\sum_{i < j} p_i p_j \bigl((r'_{ij})^{-1} - (r'_{ij})^2/10\bigr)$ vanishes. Using the amplitudes $p_i$ in the angular average of Lemma~\ref{lem:bessel-psd} gives
+\[
+  0 \le \frac{1}{2\pi} \int_0^{2\pi} \left|\sum_{i=1}^n p_i \exp\bigl(\mathrm{i} k \langle u(\theta), y_i \rangle\bigr)\right|^2 d\theta = \sum_{i=1}^n p_i^2 + 2 \sum_{1 \le i < j \le n} p_i p_j J_0(k r'_{ij}).
+\]
+Observe that $2 p_i p_j \le P(p_i + p_j)$, $\sum_{i=1}^n p_i^2 \le P \sum_{i=1}^n p_i = P$, and $2 \sum_{i < j} p_i p_j = 1 - \sum_{i=1}^n p_i^2 \ge 1 - P$. Weighting the strictly positive kernel $K_{10}$ from Table~\ref{tab:kernels} ($\beta = 0.290$, $\sum_k c_k = 0.873$) by $2 p_i p_j$ and applying~\eqref{eq:unequal-trace} gives
+\begin{align*}
+  0 < 2 \sum_{1 \le i < j \le n} p_i p_j K_{10}(r'_{ij})
+  &\le \frac{P}{10} \sum_{i < j} (p_i + p_j) r_{ij}^{-3} - \beta(1 - P) + \Bigl(\sum_k c_k\Bigr) P \\
+  &\le \left(\frac{2n - 3}{10} + 1.163\right) P - 0.290 = \frac{200 n + 863}{1000} P - \frac{290}{1000}.
+\end{align*}
+Rearranging yields $n P > 290 n / (200 n + 863)$, which is strictly increasing in $n$ and therefore at least $2900/2863 > 1$ for every $n \ge 10$.
+
+\emph{Case 2: $3 \le n \le 9$.} Fix $n \in \{3, \dots, 9\}$, and suppose for contradiction that there exists a sequence of spectrally stable relative equilibria with mass fractions $p^{(k)} \to (1/n, \dots, 1/n)$ (equivalently $n P^{(k)} \to 1$). For large $k$, every $p_i^{(k)} \ge 1/(2n)$, so~\eqref{eq:unequal-trace} forces $r_{ij}^{(k)} \ge \bigl(n(2n - 3)\bigr)^{-1/3} > 0$, preventing collisions uniformly. The force equation then bounds every position uniformly: $|x_i^{(k)}| \le \sum_{j \ne i} p_j^{(k)} (r_{ij}^{(k)})^{-2}$. Passing to a convergent subsequence yields a collision-free planar equal-mass central configuration $x^\infty$ solving~\eqref{eq:force} (up to scaling by $n^{1/3}$). Because the reduced linearized matrices converge and roots of characteristic polynomials depend continuously on matrix entries, every eigenvalue of the reduced linearization at $x^\infty$ lies on the imaginary axis, contradicting Theorem~\ref{thm:main}. Taking $\delta > 0$ smaller than both $37/2863$ and the finitely many margins for $3 \le n \le 9$ completes the proof.
+\end{proof}
+
+\subsection*{Reproducibility and research-system disclosure}
+
+The complete verification package (\texttt{verify\_all.py}, \texttt{check\_examples.py}, \texttt{check\_small\_cc.py}, \texttt{check\_bessel.py}, \texttt{check\_triangles.py}, and \texttt{dual\_data.py}) is bundled with this manuscript as ancillary files (\texttt{verifier/}). It uses only the Python~3 standard library with exact integer and rational arithmetic and executes in under $20$ seconds on a single CPU core. Every inequality and certificate in this paper was also independently reproduced from scratch using separate algorithms (analytical derivative bounds with direct Hessian traces for $3 \le n \le 7$, homogeneous Horner positivity for the radial kernels and minorants, and Lagrange-grid interpolation with fixed-axis Bernstein subdivision for $n \in \{8, 9\}$).
+
+\emph{Research-system disclosure.} The author developed this work with the material assistance of Beyond, the research system operated by Nth Research Collective, in literature verification, dual certificate discovery, and independent proof auditing. The author accepts sole responsibility for the theorem, proofs, and verification artifacts.
+
+\begin{thebibliography}{9}
+
+\bibitem{Albouy96}
+A.~Albouy,
+\emph{The symmetric central configurations of four equal masses},
+in Hamiltonian Dynamics and Celestial Mechanics, Contemp.\ Math.\ \textbf{198}, Amer.\ Math.\ Soc., Providence, RI, 1996, pp.~131--135.
+\href{https://doi.org/10.1090/conm/198/02494}{doi:10.1090/conm/198/02494}.
+
+\bibitem{ACS}
+A.~Albouy, H.~E.~Cabral, and A.~A.~Santos,
+\emph{Some problems on the classical $N$-body problem},
+Celestial Mech.\ Dynam.\ Astronom.\ \textbf{113} (2012), no.~4, 369--375;
+\href{https://arxiv.org/abs/1305.3191}{arXiv:1305.3191}.
+
+\bibitem{HW26}
+X.~Hu and L.~Wu,
+\emph{Moeckel's stability conjectures for circular relative equilibria and regimes of elliptic instability in the planar four-body problem},
+preprint (2026), \href{https://arxiv.org/abs/2612.05960}{arXiv:2612.05960v2}.
+
+\bibitem{MZ}
+M.~Moczurad and P.~Zgliczy\'nski,
+\emph{Central configurations in planar $n$-body problem with equal masses for $n = 5, 6, 7$},
+Celestial Mech.\ Dynam.\ Astronom.\ \textbf{131} (2019), no.~10, Art.~46;
+\href{https://doi.org/10.1007/s10569-019-9920-6}{doi:10.1007/s10569-019-9920-6};
+\href{https://arxiv.org/abs/1812.07279}{arXiv:1812.07279}.
+
+\bibitem{Moe94}
+R.~Moeckel,
+\emph{Linear stability of relative equilibria with a dominant mass},
+J.\ Dynam.\ Differential Equations \textbf{6} (1994), no.~1, 37--51.
+\href{https://doi.org/10.1007/BF02219187}{doi:10.1007/BF02219187}.
+
+\bibitem{Mou10}
+F.~R.~Moulton,
+\emph{The straight line solutions of the problem of $n$ bodies},
+Ann.\ of Math.\ (2) \textbf{12} (1910), no.~1, 1--17.
+\href{https://doi.org/10.2307/2007159}{doi:10.2307/2007159}.
+
+\bibitem{Rob}
+G.~E.~Roberts,
+\emph{Spectral instability of relative equilibria in the planar $n$-body problem},
+Nonlinearity \textbf{12} (1999), no.~4, 757--769.
+\href{https://doi.org/10.1088/0951-7715/12/4/302}{doi:10.1088/0951-7715/12/4/302}.
+
+\end{thebibliography}
+
+\end{document}

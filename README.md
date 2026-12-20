@@ -19,6 +19,8 @@ Read the papers. Run the checks. Challenge the results.
 | [Random lifts of regular graphs are Hamiltonian](projects/random-lifts-hamilton/) | Probability; combinatorics | Preprint | [Publication](https://doi.org/10.5281/zenodo.25437717) · [Verification](projects/random-lifts-hamilton/paper/checks/) |
 | [Hamiltonicity of random lifts has no zero–one law](projects/random-lifts-zero-one/) | Probability; combinatorics | Preprint | [Publication](https://doi.org/10.5281/zenodo.25452831) · [Verification](projects/random-lifts-zero-one/paper/checks/) |
 | [Strong spatial mixing for colorings of trees at q = Δ + 1](projects/tree-ssm-sharp/) | Probability; combinatorics | Preprint | [Publication](https://doi.org/10.5281/zenodo.25458830) · [Verification](projects/tree-ssm-sharp/paper/checks/) |
+| [Every planar equal-mass relative equilibrium is spectrally unstable](projects/equal-mass-instability/) | Dynamical systems; celestial mechanics | Preprint | [Publication](https://doi.org/10.5281/zenodo.25459110) · [Verification](projects/equal-mass-instability/paper/verifier/) |
+| [No universal torus hoop bound in five spacetime dimensions](projects/torus-hoop-5d/) | General relativity; differential geometry | Preprint | [Publication](https://doi.org/10.5281/zenodo.25459112) · [Verification](projects/torus-hoop-5d/paper/checks/) |
 
 ## Beyond
 
