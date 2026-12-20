@@ -1,0 +1,853 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,microtype,booktabs,tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Ordinary Thompson Sampling Has Bayesian Regret at Most 2d sqrt(T) in Linear Bandits},
+  pdfauthor={Ian D'Ambrosio}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\bE}{\mathbb{E}}
+\newcommand{\bP}{\mathbb{P}}
+\newcommand{\bR}{\mathbb{R}}
+\newcommand{\bF}{\mathbb{F}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cX}{\mathcal{X}}
+\newcommand{\As}{A^\star}
+\newcommand{\Is}{I^\star}
+
+\setlength{\emergencystretch}{2em}
+
+\title{Ordinary Thompson Sampling Has Bayesian Regret at Most \texorpdfstring{$2d\sqrt{T}$}{2d sqrt(T)} in Linear Bandits}
+\author{Ian D'Ambrosio\\ Nth Research Collective}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Gouverneur, Rodr\'iguez-G\'alvez, Oechtering, and Skoglund (2024, Section~6) asked whether the original Thompson sampling algorithm, updating its posterior after every observation, attains $O(d\sqrt{T})$ Bayesian regret in $d$-dimensional stochastic linear bandits, removing the $\sqrt{\log T}$ factor of Dong and Van Roy (2018) without modifying the algorithm. We answer this question in the affirmative. Under a known prior of finite second moment, bounded features, independent identically distributed contexts, and conditional reward second moment at most one, exact Thompson sampling has expected regret at most $d/\sqrt{t}$ in round $t$ and total Bayesian regret at most $2d\sqrt{T}$, uniformly over priors and action sets, including continuous menus. The guarantee is Bayesian under the true prior rather than frequentist under a misspecified prior. The proof tracks a single coordinate-invariant matrix Lyapunov potential, the root fidelity $F(C_t,M_t)=\tr((M_t^{1/2}C_tM_t^{1/2})^{1/2})$ of the posterior covariance $C_t$ and the optimal-action second moment $M_t$, and extends directly to increasing generalized linear links whose secant slopes are bounded above and bounded away from zero, with bounded predictive variance. For finite menus of at most $K\ge 2$ actions per context and at most $S\ge 1$ contexts, we prove that both the worst-case Bayesian regret of ordinary Thompson sampling and the minimax optimal Bayesian regret equal $\Theta(\min\{T,\sqrt{DLT}\})$, where $D=\min(d,KS)$ and $L=\min\{D,1+\log K,1+\log(KS/D)\}$. Finally, via a non-constructive minimax transfer, we obtain the upper bound $O(\min\{T,\sqrt{D L_{\mathrm{adv}} T}\})$ with $L_{\mathrm{adv}}=1+\log\min\{K,KS/D\}$ in the adversarial contextual linear bandit model of Ito (2024), removing its minimum-context-mass assumption.
+\end{abstract}
+
+\section{Introduction and Main Results}
+\label{sec:intro}
+
+In a $d$-dimensional stochastic linear bandit, a learner interacts over $T$ rounds with an unknown linear reward model and balances exploration against exploitation. Exact (ordinary) Thompson sampling draws an environment from the current posterior distribution at each round, selects the optimal action for that draw, observes the scalar reward, and updates the posterior after every single observation.
+
+For Bayesian regret under a known prior, Russo and Van Roy~\cite{RussoVanRoy2014} introduced the information-ratio framework and bounded regret via the entropy of the optimal action, which can diverge on large or continuous menus. Dong and Van Roy~\cite{DongVanRoy2018} obtained a dimension-dependent bound $O(d\sqrt{T\log T})$ for finite action sets via rate-distortion theory, and Gouverneur, Rodr\'iguez-G\'alvez, Oechtering, and Skoglund~\cite{Gouverneur2025} extended that $O(d\sqrt{T\log T})$ analysis to infinite and continuous action spaces. To remove the $\sqrt{\log T}$ factor, Gouverneur, Rodr\'iguez-G\'alvez, Oechtering, and Skoglund~\cite{Gouverneur2024} analyzed a modified algorithm, Two Steps Thompson Sampling (which updates the posterior every two rounds), via a chaining argument under a smooth-reward increment condition, and explicitly asked in Section~6 whether the original Thompson sampling algorithm itself achieves $O(d\sqrt{T})$ regret. (As noted in Remark~\ref{rem:prior-work}, Definitions~5 and~7 of~\cite{Gouverneur2024} taken literally impose a subgaussian bound on uncentered increments, which forces equal conditional means; our proof uses a direct second-moment assumption and requires no increment condition.)
+
+Separately, for contextual linear bandits with finite menus of $K$ actions across $S$ independent identically distributed contexts, Ito~\cite{Ito2024} proved an adversarial upper bound of $O(\sqrt{dT\log^+(K\min\{1,S/d\})})$ plus lower-order terms depending on $1/\min_x \nu(x)$ via Follow-the-Regularized-Leader with Tsallis entropy, together with a matching lower bound when $K\le 2^d\le K^S$. Section~4 of~\cite{Ito2024} left open both the exact minimax rate across arbitrary $(d,K,S)$ and the removal of the minimum-context-mass assumption.
+
+\subsection{Formal model and scope}
+\label{sec:model}
+
+\begin{definition}[Stochastic contextual linear bandit and ordinary Thompson sampling]
+\label{def:model}
+Fix integers $d\ge 1$ and $T\ge 1$, and let $(\Omega,\mathcal{B}_\Omega)$ and $(\cX,\mathcal{B}_\cX)$ be standard Borel spaces.
+\begin{enumerate}
+\item \emph{Environment and prior.} An environment $\omega\in\Omega$ is drawn once from a known prior probability measure $\pi$ on $\Omega$. It determines a measurable parameter vector $\theta=\theta(\omega)\in\bR^d$ with $\bE[\|\theta\|_2^2]<\infty$.
+\item \emph{Contexts and bounded menus.} In each round $t=1,\dots,T$, a context $X_t\in\cX$ is drawn independently from a fixed probability measure $\nu$ on $\cX$, independent of $\omega$ and of all past observations and learner randomness. Each context $x\in\cX$ specifies a measurable action set with known feature vectors $\cA(x)\subset\bR^d$ satisfying $\sup_{x\in\cX}\sup_{a\in\cA(x)}\|a\|_2<\infty$. Let $\cS=\operatorname{span}(\bigcup_{x\in\cX}\cA(x))\subseteq\bR^d$ and $D_0=\dim(\cS)\le d$. A fixed action set is the one-context case $|\cX|=1$.
+\item \emph{Maximizing selector.} There is a fixed measurable selector $\As(x,\theta)$ attaining $\max_{a\in\cA(x)}a^\top\theta$. When actions carry explicit labels $i\in\{1,\dots,K\}$ with feature vectors $a_i(x)\in\bR^d$, we fix a measurable maximizing label selector $\Is(x,\theta)$ choosing an element of $\arg\max_{i\in\{1,\dots,K\}}a_i(x)^\top\theta$, and set $\As(x,\theta)=a_{\Is(x,\theta)}(x)$.
+\item \emph{Rewards and public history.} Let $\cH_t=(X_1,I_1,Y_1,\allowbreak\dots,\allowbreak X_{t-1},I_{t-1},Y_{t-1})$ denote the history before round $t$, where $I_s$ is the chosen action (identified with its feature vector $A_s\in\cA(X_s)$ when labels are not distinguished). After selecting $I_t$ with feature $A_t\in\cA(X_t)$, the learner observes a scalar reward $Y_t\in\bR$ obeying, almost surely,
+\begin{equation}
+\label{eq:reward-model}
+\bE[Y_t\mid \omega,\cH_t,X_t,I_t]=A_t^\top\theta,
+\qquad
+\bE[Y_t^2\mid \omega,\cH_t,X_t,I_t]\le 1.
+\end{equation}
+\item \emph{Ordinary Thompson sampling.} At round $t$, given $\cH_t$, the learner draws a conditionally independent copy $\tilde\omega_t\sim\bP(\omega\in\cdot\mid\cH_t)$ (which exists as a regular conditional probability because $\Omega$ and the history spaces are standard Borel), sets $\tilde\theta_t=\theta(\tilde\omega_t)$, observes $X_t$, plays $I_t=\Is(X_t,\tilde\theta_t)$ with feature $A_t=\As(X_t,\tilde\theta_t)$, observes $Y_t$, and updates the posterior to $\cH_{t+1}=(\cH_t,X_t,I_t,Y_t)$.
+\item \emph{Bayesian regret.} The round-$t$ expected regret and total Bayesian regret are
+\[
+r_t := \bE\bigl[\As(X_t,\theta)^\top\theta - A_t^\top\theta\bigr],
+\qquad
+\cR_T := \sum_{t=1}^T r_t.
+\]
+\end{enumerate}
+\end{definition}
+
+\begin{remark}[Scope: Bayesian versus frequentist regret]
+\label{rem:scope}
+All expectations in Theorem~\ref{thm:main} and Proposition~\ref{prop:glm} are taken over the joint distribution of $(\omega,X_{1:T},I_{1:T},Y_{1:T})$ under the true prior $\pi$, which is known to the learner. The results are Bayesian regret guarantees for exact posterior sampling; they do not give a frequentist worst-case guarantee for a fixed unknown parameter under a misspecified prior.
+\end{remark}
+
+\subsection{Main theorems}
+\label{sec:statements}
+
+\begin{theorem}[Sharp Bayesian regret of ordinary Thompson sampling]
+\label{thm:main}
+Consider the stochastic contextual linear bandit model of Definition~\ref{def:model}.
+\begin{enumerate}
+\item \emph{Unrestricted menus.} For arbitrary measurable menus (including continuous menus), ordinary Thompson sampling satisfies
+\begin{equation}
+\label{eq:main-unrestricted}
+r_t \le \frac{D_0}{\sqrt{t + D_0 - 1}} \le \frac{d}{\sqrt{t}}
+\qquad (t=1,\dots,T),
+\qquad\text{and}\qquad
+\cR_T \le 2d\sqrt{T},
+\end{equation}
+uniformly over all priors $\pi$ with $\bE[\|\theta\|_2^2]<\infty$, all context laws $\nu$, and all bounded menus. (If $D_0=0$, then $r_t=0$.)
+\item \emph{Finite menus: matching worst-case rate.} Suppose each context has at most $K\ge 2$ labeled actions and there are at most $S\ge 1$ contexts (taking $S=\infty$ for an unrestricted measurable context space). Set
+\begin{equation}
+\label{eq:DL-def}
+D := \min(d,KS),
+\qquad
+L := \begin{cases}
+\min\{D,\ 1+\log K,\ 1+\log(KS/D)\} & \text{if } S<\infty,\\
+\min\{D,\ 1+\log K\} & \text{if } S=\infty.
+\end{cases}
+\end{equation}
+Then ordinary Thompson sampling satisfies
+\begin{equation}
+\label{eq:main-finite-upper}
+\cR_T \le \sqrt{8e}\,\min\!\left\{T,\ \sqrt{DLT}\right\}.
+\end{equation}
+Conversely, for every $(d,K,S,T)$ with $d\ge 1$, $K\ge 2$, $S\ge 1$ (or $S=\infty$), and $T\ge 1$, there exists a problem instance with a finite prior, unit-norm features ($\|a\|_2=1$), binary observations $Y_t\in\{-1,1\}$ (hence $\bE[Y_t^2\mid\omega,\cH_t,X_t,I_t]=1$), and $\|\theta\|_2\le 1$ whenever $T\ge d^2$, such that every learner policy incurs Bayesian regret at least
+\begin{equation}
+\label{eq:main-finite-lower}
+\cR_T \ge c_0\,\min\!\left\{T,\ \sqrt{DLT}\right\},
+\qquad
+c_0 := \frac{1}{1024}\sqrt{\frac{\log 2}{384}} > 4.1\times 10^{-5}.
+\end{equation}
+In particular, one fixed menu ($S=1$) of unbounded size gives the matching order $\Theta(\min\{T,d\sqrt{T}\})$. A singleton menu ($K=1$) always yields $\cR_T=0$.
+\end{enumerate}
+\end{theorem}
+
+The root-fidelity matrix drift proof of~\eqref{eq:main-unrestricted} does not require linearity of the reward mean or a bound on the raw second moment; it uses only an increasing link whose secant slopes are bounded above and bounded away from zero, and a bound on the conditional predictive variance.
+
+\begin{proposition}[Generalized linear extension]
+\label{prop:glm}
+Keep the setting of Definition~\ref{def:model}, but replace~\eqref{eq:reward-model} by a conditional mean $\bE[Y_t\mid\omega,\cH_t,X_t,I_t]=g(A_t^\top\theta)$ for a known increasing link $g:\bR\to\bR$ whose secant slopes all satisfy
+\[
+0 < m_0 \le \frac{g(u)-g(v)}{u-v} \le L_0 \qquad (u\ne v),
+\]
+together with a conditional predictive variance bound $\Var(Y_t\mid\cH_t,X_t,I_t)\le V$ almost surely for a constant $V>0$. Then ordinary Thompson sampling has round-$t$ expected regret and total Bayesian regret bounded by
+\[
+r_t^{(g)} := \bE\bigl[g(\As(X_t,\theta)^\top\theta) - g(A_t^\top\theta)\bigr]
+\le \frac{L_0}{m_0} D_0 \sqrt{\frac{V}{t+D_0-1}}
+\le \frac{L_0}{m_0} d\sqrt{\frac{V}{t}},
+\qquad
+\cR_T^{(g)} \le \frac{2L_0}{m_0} d\sqrt{VT}.
+\]
+(If $D_0=0$, then $r_t^{(g)}=0$.)
+\end{proposition}
+
+\begin{remark}[Standard unit-ball and subgaussian-noise normalization]
+\label{rem:normalization}
+The conditional second moment assumption $\bE[Y_t^2\mid\omega,\cH_t,X_t,I_t]\le 1$ in Definition~\ref{def:model} is strictly weaker than bounded rewards $Y_t\in[-1,1]$ and implies both $|A_t^\top\theta|\le 1$ almost surely (and hence $|\As(X_t,\theta)^\top\theta|\le 1$ almost surely on the played support, as shown in Section~\ref{sec:finite-upper}) and $\Var(Y_t\mid\cH_t,X_t,I_t)\le 1$. Conversely, in the unit-ball linear bandit model where $|a^\top\theta|\le 1$ and additive reward noise has conditional variance at most $\sigma^2$, the predictive variance is at most $V=1+\sigma^2$ (since $\Var(A_t^\top\theta\mid\cH_t,X_t,I_t)\le 1$), so Proposition~\ref{prop:glm} with $m_0=L_0=1$ yields $r_t\le d\sqrt{(1+\sigma^2)/t}$ and $\cR_T\le 2d\sqrt{(1+\sigma^2)T}$.
+\end{remark}
+
+Our finite-menu analysis also transfers existentially to the adversarial contextual linear bandit model of Ito~\cite[Section~3.1]{Ito2024}. Let $1\le S,d,T<\infty$ and $K\ge 2$. The context law $\nu$ on $\{1,\dots,S\}$ and features $a_i(x)\in\bR^d$ are known to the learner. Before drawing $X_t\sim\nu$ in round $t$, a nonanticipating (possibly adaptive and randomized) adversary selects a vector $\theta_t\in\bR^d$ satisfying $|a_i(x)^\top\theta_t|\le 1$ for all $x,i$, and a conditional reward law supported on $[-1,1]$ with mean $a_i(x)^\top\theta_t$. Regret is measured against the best fixed mapping $J:\{1,\dots,S\}\to\{1,\dots,K\}$ outside the expectation:
+\[
+\cR_T^{\mathrm{adv}} := \sup_{J:\{1,\dots,S\}\to\{1,\dots,K\}} \bE\!\left[\sum_{t=1}^T\bigl(a_{J(X_t)}(X_t)^\top\theta_t - a_{I_t}(X_t)^\top\theta_t\bigr)\right].
+\]
+
+\begin{corollary}[Existential minimax bound for adversarial contextual linear bandits]
+\label{cor:adv}
+For all integers $K\ge 2$ and $1\le S,d,T<\infty$, let $D=\min(d,KS)$ and $L_{\mathrm{adv}}=1+\log\min\{K,KS/D\}$. For every menu geometry $\{a_i(x)\}$ and every context distribution $\nu$ on $\{1,\dots,S\}$, there exists a randomized behavioral learner policy whose adversarial expected regret against every nonanticipating adversary satisfies
+\[
+\cR_T^{\mathrm{adv}} \le \sqrt{8e}\,\min\!\left\{T,\ \sqrt{D L_{\mathrm{adv}} T}\right\},
+\]
+with no dependence on $\min_x\nu(x)$. Together with the worst-case lower bound~\eqref{eq:main-finite-lower}, the minimax expected regret over all menu geometries and context laws matches $\Theta(\min\{T,\sqrt{D L_{\mathrm{adv}} T}\})$ up to universal constants whenever $\log K\le D$.
+\end{corollary}
+
+\begin{remark}[Existential nature and open regime of Corollary~\ref{cor:adv}]
+\label{rem:adv-scope}
+Corollary~\ref{cor:adv} is non-constructive: it proves existence of a minimax policy via finite-dimensional hyperplane separation and compactness on the simplex of sign-game strategies, rather than giving a polynomial-time algorithm. Moreover, when $\log K > D$, Corollary~\ref{cor:adv} does not recover the dimension cap $L\le D$ of Theorem~\ref{thm:main}, because the root-fidelity covariance recursion in Section~\ref{sec:fidelity} relies on a time-invariant latent parameter $\theta$.
+\end{remark}
+
+\begin{remark}[Relation to recent prior work]
+\label{rem:prior-work}
+Five comparisons clarify the position of Theorem~\ref{thm:main}. First, Gouverneur et al.~\cite{Gouverneur2024} achieved $O(d\sqrt{T})$ for Two Steps Thompson Sampling under Definitions~5 and~7, which require $\log\bE[e^{\lambda(R_a-R_b)}]\le \lambda^2\rho(a,b)^2/2$ for all ordered pairs $(a,b)$ and all $\lambda>0$ without centering; by Jensen's inequality, $\lambda\bE[R_a-R_b]\le \lambda^2\rho(a,b)^2/2$, and dividing by $\lambda\downarrow 0$ forces $\bE[R_a]=\bE[R_b]$ for all $a,b$. Theorem~\ref{thm:main} requires no increment assumption and applies to the unmodified algorithm. Second, Wang~\cite{Wang2026} obtained a log-free $O(d\sqrt{T})$ frequentist bound on fixed compact subsets of the unit ball via phased arm elimination with G-optimal design, a different algorithm in the non-contextual fixed-set setting. Third, Zhu, Duchi, and Van Roy~\cite{ZhuDuchiVanRoy2026} studied linear-Gaussian Thompson sampling with an unbounded Gaussian prior $\mathcal{N}(\mu_0,\Sigma_0)$ and showed that a prior-diffusiveness burn-in $d r\sqrt{\tr(\Sigma_0)}$ is unavoidable without a uniform predictive variance bound; this aligns with the explicit dependence on $\sqrt{V}$ in Proposition~\ref{prop:glm}. Fourth, Ito~\cite[Corollary~2, Section~3.4]{Ito2024} proved adversarial contextual linear bandit bounds assuming $\nu(x)\ge 1/L$ for all $x$ and a matching lower bound when $K\le 2^d\le K^S$; Theorem~\ref{thm:main} resolves the complete $(d,K,S,T)$ stochastic landscape and Corollary~\ref{cor:adv} removes the minimum-context-mass assumption existentially. Fifth, for adversarially ordered (non-i.i.d.) action-set sequences, Li, Wang, and Zhou~\cite[Theorems~2 and~10]{LiWangZhou2019} proved $\Omega(\sqrt{dT\log(T/d)\log K})$ lower bounds for $K\le 2^{d/2}$ under their horizon conditions (yielding $\Omega(d\sqrt{T\log T})$ when $K=2^{d/2}$ and $T\ge d^5$), showing that the i.i.d.-context assumption in Definition~\ref{def:model} is essential for log-$T$-free rates; meanwhile, the $S=\infty$ lower-bound form $\Omega(\min\{\sqrt{dT\log K},d\sqrt{T}\})$ is known from Dani, Hayes, and Kakade~\cite{DaniHayesKakade2008} and He, Zhang, and Zhang~\cite[Section~4.1.2]{HeZhangZhang2022}, and Section~\ref{sec:lower} provides a unified construction matching all four parameters $(d,K,S,T)$.
+\end{remark}
+
+\subsection{Central idea, roadmap, and notation}
+\label{sec:roadmap}
+
+Why do earlier analyses of linear Thompson sampling lose a $\sqrt{\log T}$ factor? Rate-distortion and chaining bounds discretize the action space at a resolution that depends on $T$, introducing a metric-entropy logarithm. Instead, we keep the geometry continuous and track two coupled positive semidefinite matrices conditioned on the history $\cH_t$:
+\[
+C_t := \Cov(\beta\mid\cH_t),
+\qquad
+M_t := \bE\bigl[\As(X,\theta)\As(X,\theta)^\top\mid\cH_t\bigr],
+\]
+where $\beta=P_{\cS}\theta$ is the orthogonal projection of $\theta$ onto the feature span $\cS$ and $X\sim\nu$ is an independent fresh context. As observations arrive, $M_t$ is a martingale (the posterior expectation of a fixed bounded function of $\theta$), while $C_t$ contracts in conditional expectation in the Loewner order along the played feature directions. A $GL(D_0)$-invariant coupling of $C_t$ and $M_t$ is their root fidelity
+\[
+F(C_t,M_t) := \tr\!\left((M_t^{1/2} C_t M_t^{1/2})^{1/2}\right)
+= \inf_{Z\succ 0}\frac{\tr(C_t Z)+\tr(M_t Z^{-1})}{2}.
+\]
+Choosing the variational test matrix $Z$ that balances $(C_t+\epsilon I, M_t+\epsilon I)$ and reusing the same $Z$ at round $t+1$ yields a one-line self-bounding cubic drift $\bE_0[F(C_{t+1},M_{t+1})]\le F(C_t,M_t) - m_0^2 F(C_t,M_t)^3/(2V D_0^2)$. Taking expectations and inverting squares produces $r_t\le (L_0/m_0)D_0\sqrt{V/(t+D_0-1)}$ with no discretization and no logarithm.
+
+The rest of the paper follows three independent branches that meet in Theorem~\ref{thm:main} and Corollary~\ref{cor:adv}, illustrated in Figure~\ref{fig:dep-map}:
+\begin{itemize}
+\item \emph{Section~\ref{sec:fidelity}} works out a concrete $2$-dimensional anisotropic example (Example~\ref{ex:anisotropic}) and proves the unrestricted-menu bound~\eqref{eq:main-unrestricted} and the generalized linear extension Proposition~\ref{prop:glm} via Lemmas~\ref{lem:fidelity}--\ref{lem:recursion}.
+\item \emph{Section~\ref{sec:finite-upper}} proves the finite-menu upper bound~\eqref{eq:main-finite-upper} by pairing a fixed reference context $x$ with the actual played context and tracking the Tsallis potential $P_q=\int\sum_i p_i(x)^q\,d\nu(x)$ through a single observation (Lemmas~\ref{lem:leverage}--\ref{lem:tsallis}).
+\item \emph{Section~\ref{sec:lower}} proves the matching lower bound~\eqref{eq:main-finite-lower} for every $(d,K,S,T)$ using degree-$\le 2$ polynomial graph vectors over $\bF_q$ (Lemma~\ref{lem:poly-graphs}), a stopped likelihood-ratio supermartingale per block (Lemmas~\ref{lem:lr-martingale}--\ref{lem:block-lower}), and a four-regime integer parameter fit (Lemma~\ref{lem:param-fit}).
+\item \emph{Section~\ref{sec:adversarial}} proves Corollary~\ref{cor:adv} by applying the finite-menu potential to adaptive sign-feedback priors, invoking finite-dimensional hyperplane separation and compactness on the finite learner simplex, and compressing real rewards in $[-1,1]$ into unbiased signs.
+\end{itemize}
+Table~\ref{tab:notation} collects the principal symbols and constants used across sections.
+
+\begin{table}[t]
+\centering
+\caption{Notation and parameters across sections. Each symbol keeps a single meaning within its scope.}
+\label{tab:notation}
+\footnotesize
+\begin{tabular}{@{}llll@{}}
+\toprule
+Symbol & Role & Range / Rule & Source \\
+\midrule
+$d, T$ & Ambient dimension, horizon & Integers $d,T\ge 1$ & Def.~\ref{def:model} \\
+$K, S$ & Max menu size, context count & $K\ge 2$, $S\ge 1$ (or $S=\infty$) & Thm.~\ref{thm:main} \\
+$D_0, D$ & Feature-span and effective dim. & $D_0=\dim(\cS)\le d$, $D=\min(d,KS)$ & Def.~\ref{def:model}, Thm.~\ref{thm:main} \\
+$L, L_{\mathrm{adv}}$ & Effective log factors & $L=\min\{D,1+\log K,1+\log(KS/D)\}$ & Thm.~\ref{thm:main}, Cor.~\ref{cor:adv} \\
+$\cH_t, \bE_0$ & History before round $t$, $\bE[\cdot\mid\cH_t]$ & Standard Borel filtration & Def.~\ref{def:model}, \S\ref{sec:fidelity} \\
+$\beta, \mu_t, C_t$ & Projected param., mean \& cov. & $\beta=P_{\cS}\theta$, $\mu_t=\bE_0[\beta]$, $C_t=\Cov(\beta\mid\cH_t)$ & \S\ref{sec:fidelity} \\
+$M_t$ & Optimal-action second moment & $\bE[\As(X,\theta)\As(X,\theta)^\top\mid\cH_t]\in\mathbb{S}_+^{D_0}$ & \S\ref{sec:fidelity} \\
+$F(C,M)$ & Root fidelity potential & $\tr((M^{1/2}CM^{1/2})^{1/2})\ge 0$ & Lem.~\ref{lem:fidelity} \\
+$m_0, L_0, V$ & Link slopes, pred.\ variance & $0<m_0\le L_0$, $V>0$ (linear: $1,1,1$) & Prop.~\ref{prop:glm} \\
+$\rho_t, \Gamma_t$ & Cond.\ regret, info.\ integral & $\rho_t=\bE_0[\text{regret}_t]$, $\Gamma_t=\int\sum_i p_i^q u_i^\top M_t u_i\,d\nu$ & \S\ref{sec:finite-upper} \\
+$p_i(x), u_i(x)$ & Posterior label prob.\ \& shift & $p_i=\bP_0(J_x=i)$, $u_i=\bE_0[\beta\mid J_x=i]-\mu_t$ & \S\ref{sec:finite-upper} \\
+$P_q, q$ & Tsallis potential, exponent & $P_q=\int\sum_i p_i^q\,d\nu$, $q=1-(2+\log A)^{-1}$ & Lem.~\ref{lem:tsallis} \\
+$n, m, h, N$ & Lower-bound block parameters & $n\le S$, $nmh\le D$, $N^m\le K$, $B=N/h\ge 2$ & \S\ref{sec:lower} \\
+$\delta, \eta$ & Signal scale, per-block scale & $\delta=\frac{1}{64}\min\{1,\sqrt{nm^2 h(\log B)/T}\}$, $\eta=\delta/m$ & \S\ref{sec:lower} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  node distance=9mm and 9mm,
+  box/.style={draw, rounded corners=2pt, align=center, font=\footnotesize, inner sep=6pt, minimum height=10mm},
+  arr/.style={-{Latex[length=2mm]}, thick}
+]
+  % Column 1 (left): Root fidelity branch
+  \node[box, text width=3.9cm] (fid) {Lemma~\ref{lem:fidelity}: Variational\\root fidelity potential};
+  \node[box, text width=3.9cm, below=of fid] (cov) {Lemma~\ref{lem:cov-drop}: Posterior\\covariance contraction};
+  \node[box, text width=3.9cm, below=of cov] (drift) {Lemmas~\ref{lem:drift}--\ref{lem:recursion}: Cubic\\drift and recurrence};
+
+  % Column 2 (center): Lower bound branch
+  \node[box, text width=3.9cm, right=of fid] (poly) {Lemma~\ref{lem:poly-graphs}: Polynomial-\\graph block vectors};
+  \node[box, text width=3.9cm, below=of poly] (lr) {Lemmas~\ref{lem:lr-martingale}--\ref{lem:block-lower}:\\Stopped-LR lower bound};
+  \node[box, text width=3.9cm, below=of lr] (fit) {Lemma~\ref{lem:param-fit}: Four-regime\\parameter fit};
+
+  % Column 3 (right): Finite-menu upper branch
+  \node[box, text width=3.9cm, right=of poly] (lev) {Lemma~\ref{lem:leverage}: Leverage\\bound via pseudoinverse};
+  \node[box, text width=3.9cm, below=of lev] (tsal) {Lemma~\ref{lem:tsallis}: Reference-\\context Tsallis drop};
+  \node[box, text width=3.9cm, below=of tsal] (finup) {Section~\ref{sec:finite-upper}: Finite-menu\\upper bound};
+
+  % Bottom targets (planar, zero crossings)
+  \node[box, text width=3.9cm, below=12mm of drift] (prop2) {Proposition~\ref{prop:glm}: Generalized\\linear extension};
+  \node[box, text width=3.9cm, below=12mm of fit] (thm1) {Theorem~\ref{thm:main}: Unrestricted\\and finite-menu rates};
+  \node[box, text width=3.9cm, below=12mm of finup] (cor3) {Corollary~\ref{cor:adv}: Adversarial\\minimax transfer};
+
+  \draw[arr] (fid) -- (cov);
+  \draw[arr] (cov) -- (drift);
+  \draw[arr] (drift) -- (prop2);
+  \draw[arr] (drift.south east) -- (thm1.north west);
+
+  \draw[arr] (poly) -- (lr);
+  \draw[arr] (lr) -- (fit);
+  \draw[arr] (fit) -- (thm1);
+
+  \draw[arr] (lev) -- (tsal);
+  \draw[arr] (tsal) -- (finup);
+  \draw[arr] (finup.south west) -- (thm1.north east);
+  \draw[arr] (finup) -- (cor3);
+
+  \draw[arr] (thm1) -- (cor3);
+\end{tikzpicture}
+\caption{Lemma dependency map showing how the three analytic branches combine to establish Theorem~\ref{thm:main}, Proposition~\ref{prop:glm}, and Corollary~\ref{cor:adv}.}
+\label{fig:dep-map}
+\end{figure}
+
+\section{Root-Fidelity Lyapunov Potential and the \texorpdfstring{$d/\sqrt{t}$}{d/sqrt(t)} Bound}
+\label{sec:fidelity}
+
+In this section we prove part~1 of Theorem~\ref{thm:main} and Proposition~\ref{prop:glm}. Retain the original environment $\omega$, posterior distribution, and maximizing selectors $\As(x,\theta),\Is(x,\theta)$ without modification (in particular, any tie-breaking dependence on components of $\theta$ outside $\cS$ is preserved). Let $\beta:=P_{\cS}\theta\in\cS$ be the orthogonal projection of $\theta$ onto the linear span $\cS=\operatorname{span}(\bigcup_{x\in\cX}\cA(x))$ of dimension $D_0\le d$. Then $a^\top\beta=a^\top\theta$ for every $a\in\cS$, and $\bE[\|\beta\|_2^2]\le\bE[\|\theta\|_2^2]<\infty$. If $D_0=0$, all features vanish and regret is identically zero; assume henceforth that $D_0\ge 1$ and identify $\cS$ with $\bR^{D_0}$ via an orthonormal basis.
+
+Condition on the history $\cH_t$ just before round $t$, and write $\bE_0[\cdot]=\bE[\cdot\mid\cH_t]$ and primes for round $t+1$. Let $\mu=\bE_0[\beta]\in\bR^{D_0}$ and $C=\Cov(\beta\mid\cH_t)\in\mathbb{S}_+^{D_0}$ be the posterior mean and covariance of $\beta$, which are finite almost surely because $\bE[\|\beta\|_2^2]<\infty$. For an independent fresh context $X\sim\nu$, define
+\[
+M := \bE_0\bigl[\As(X,\theta)\As(X,\theta)^\top\bigr]\in\mathbb{S}_+^{D_0}.
+\]
+Because the feature vectors are uniformly bounded, $\Psi(\theta):=\int \As(x,\theta)\As(x,\theta)^\top\,d\nu(x)$ is a bounded measurable matrix-valued function of $\theta$, and by independence of $X$ from $(\omega,\cH_t)$, $M=\bE_0[\Psi(\theta)]$. By the tower property across $\cH_t\subset\cH_{t+1}$, $M$ is a matrix martingale:
+\begin{equation}
+\label{eq:M-martingale}
+\bE_0[M'] = \bE_0\bigl[\bE[\Psi(\theta)\mid\cH_{t+1}]\bigr] = \bE_0[\Psi(\theta)] = M.
+\end{equation}
+Moreover, since $(X_t,\tilde\theta_t)$ has the same conditional distribution given $\cH_t$ as $(X_t,\theta)$, the played feature $A_t=\As(X_t,\tilde\theta_t)$ satisfies $\bE_0[A_t A_t^\top]=M$.
+
+\begin{example}[Anisotropic $2$-dimensional instance illustrating $F(C,M)$]
+\label{ex:anisotropic}
+Take $d=2$, one context ($S=1$), four actions $\cA=\{(\pm 1,0),(0,\pm 1/2)\}$, binary rewards $Y_t\in\{-1,1\}$ with mean $a^\top\theta$, and a uniform prior on $\theta\in\{(\pm 1/2,0),(0,\pm 1)\}$. The two coordinates are oppositely scaled:
+\[
+\mu_1=(0,0),
+\qquad
+C_1=\operatorname{diag}\!\left(\tfrac{1}{8},\tfrac{1}{2}\right),
+\qquad
+M_1=\operatorname{diag}\!\left(\tfrac{1}{2},\tfrac{1}{8}\right).
+\]
+A naive trace coupling gives $\sqrt{\tr(C_1)\tr(M_1)}=5/8=0.625$ and blows up if coordinate~1 of the features is scaled by $\lambda\to\infty$ and coordinate~1 of $\theta$ by $\lambda^{-1}$. In contrast, the spectrum of $M_1^{1/2}C_1 M_1^{1/2}=\operatorname{diag}(1/16,1/16)$ is invariant under any invertible linear change of coordinates (transforming $a\mapsto Ga$ and $\theta\mapsto G^{-\top}\theta$ sends $C_1\mapsto G^{-\top}C_1 G^{-1}$ and $M_1\mapsto G M_1 G^\top$, preserving the eigenvalues of $C_1 M_1$ and hence of $M_1^{1/2}C_1 M_1^{1/2}$), so
+\[
+F(C_1,M_1)=\tr\!\left((M_1^{1/2}C_1 M_1^{1/2})^{1/2}\right)=\tfrac{1}{4}+\tfrac{1}{4}=\tfrac{1}{2},
+\]
+attained in Lemma~\ref{lem:fidelity} below at the balancing matrix $Z^\star=\operatorname{diag}(2,1/2)$ with $\tr(C_1 Z^\star)=\tr(M_1(Z^\star)^{-1})=1/2$. The exact round-$1$ regret is $r_1=1/2$, attaining $r_1=F(C_1,M_1)$ with equality, and $\tr(C_1 M_1)=1/8$ attains $F(C_1,M_1)^2=d\tr(C_1 M_1)$ with equality. After Thompson sampling plays $(1,0)$ and observes $Y_1=+1$ (conditional probability $1/2$ given the play), the posterior weights shift from $(1/4,1/4,1/4,1/4)$ to $(3/8,1/8,1/4,1/4)$, giving $\mu_2=(1/8,0)$, $C_2=\operatorname{diag}(7/64,1/2)$, and $M_2=M_1$. Every one of the eight $(A_1,Y_1)$ outcomes yields the same next potential
+\[
+F(C_2,M_2)=\sqrt{\tfrac{7}{128}}+\tfrac{1}{4}=\tfrac{\sqrt{14}}{16}+\tfrac{1}{4}\approx 0.48385,
+\]
+tightly below the one-step drift bound of Lemma~\ref{lem:drift}:
+\[
+F(C_1,M_1)-\frac{(\tr(C_1 M_1))^2}{2F(C_1,M_1)}=\frac{1}{2}-\frac{1}{64}=\frac{31}{64}=0.484375.
+\]
+\end{example}
+
+\begin{lemma}[Variational root fidelity and one-step regret bound]
+\label{lem:fidelity}
+For any positive semidefinite matrices $C,M\in\bR^{D_0\times D_0}$, define $F(C,M):=\tr((M^{1/2}C M^{1/2})^{1/2})$. Then
+\begin{equation}
+\label{eq:variational-F}
+F(C,M) = \inf_{Z\succ 0}\frac{\tr(CZ)+\tr(MZ^{-1})}{2}.
+\end{equation}
+When $C,M\succ 0$, the infimum is uniquely attained at $Z^\star=M^{1/2}(M^{1/2}CM^{1/2})^{-1/2}M^{1/2}\succ 0$, where $\tr(CZ^\star)=\tr(M(Z^\star)^{-1})=F(C,M)$. Furthermore, under the generalized linear model of Proposition~\ref{prop:glm}, the conditional one-step regret satisfies
+\begin{equation}
+\label{eq:regret-le-F}
+\bE_0\bigl[g(\As(X_t,\theta)^\top\theta) - g(A_t^\top\theta)\bigr] \le L_0 F(C,M).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First assume $C,M\succ 0$, and put $B=M^{1/2}CM^{1/2}\succ 0$. Any $Z\succ 0$ can be written bijectively as $Z=M^{1/2}W M^{1/2}$ with $W\succ 0$. By cyclicity of the trace, $\tr(CZ)=\tr(BW)$ and $\tr(MZ^{-1})=\tr(M M^{-1/2}W^{-1}M^{-1/2})=\tr(W^{-1})$. Expanding the squared Frobenius norm yields
+\[
+\tr(BW)+\tr(W^{-1})-2\tr(B^{1/2})
+= \bigl\|B^{1/2}W^{1/2}-W^{-1/2}\bigr\|_F^2 \ge 0,
+\]
+with equality if and only if $B^{1/2}W=I$, i.e., $W=B^{-1/2}$ and $Z=Z^\star=M^{1/2}B^{-1/2}M^{1/2}$. At $W=B^{-1/2}$, both $\tr(CZ^\star)=\tr(B^{1/2})$ and $\tr(M(Z^\star)^{-1})=\tr(B^{1/2})$ equal $F(C,M)$.
+
+For general $C,M\succeq 0$, let $g(C,M)$ denote the right-hand side of~\eqref{eq:variational-F}, and for $\epsilon>0$ put $C_\epsilon=C+\epsilon I\succ 0$ and $M_\epsilon=M+\epsilon I\succ 0$. Because $C\preceq C_\epsilon$ and $M\preceq M_\epsilon$, every test matrix $Z\succ 0$ satisfies $\tr(CZ)+\tr(MZ^{-1})\le \tr(C_\epsilon Z)+\tr(M_\epsilon Z^{-1})$, so taking infima gives $g(C,M)\le F(C_\epsilon,M_\epsilon)$. Conversely, for every fixed $Z\succ 0$, $F(C_\epsilon,M_\epsilon)\le (\tr(C_\epsilon Z)+\tr(M_\epsilon Z^{-1}))/2$. The positive semidefinite square root is continuous on $\mathbb{S}_+^{D_0}$ (by compactness of bounded closed balls in finite dimensions and uniqueness of the positive semidefinite square root), so $F(C_\epsilon,M_\epsilon)\to F(C,M)$ as $\epsilon\downarrow 0$. Passing to $\epsilon\downarrow 0$ in both bounds gives $g(C,M)\le F(C,M)$ and $F(C,M)\le (\tr(CZ)+\tr(MZ^{-1}))/2$ for all $Z\succ 0$, proving~\eqref{eq:variational-F}.
+
+For~\eqref{eq:regret-le-F}, because $g$ is strictly increasing ($m_0>0$), $\As(x,\theta)$ maximizes $g(a^\top\theta)$ over $a\in\cA(x)$, and in particular $\As(X_t,\theta)^\top\theta\ge A_t^\top\theta$ pointwise. Since all secant slopes of $g$ are at most $L_0$, we have the pointwise inequality
+\[
+0 \le g(\As(X_t,\theta)^\top\theta) - g(A_t^\top\theta) \le L_0\bigl(\As(X_t,\theta)^\top\theta - A_t^\top\theta\bigr).
+\]
+Because $(X_t,A_t)$ is conditionally independent of $\omega$ (hence of $\beta$) given $\cH_t$ and has the same conditional distribution as $(X_t,\As(X_t,\theta))$, and $a^\top\theta=a^\top\beta$ for every $a\in\cS$, we obtain $\bE_0[A_t^\top\theta]=\bE_0[A_t^\top\beta]=\bE_0[A_t^\top\mu]=\bE_0[\As(X_t,\theta)^\top\mu]$. Hence
+\[
+\bE_0\bigl[\As(X_t,\theta)^\top\theta - A_t^\top\theta\bigr]
+= \bE_0\bigl[(\beta-\mu)^\top\As(X_t,\theta)\bigr].
+\]
+For every $Z\succ 0$, the quadratic inequality $2u^\top v\le u^\top Z u + v^\top Z^{-1} v$ applied to $u=\beta-\mu$ and $v=\As(X_t,\theta)$ gives
+\begin{align*}
+\bE_0\bigl[(\beta-\mu)^\top\As(X_t,\theta)\bigr]
+&\le \frac{\bE_0[(\beta-\mu)^\top Z(\beta-\mu)] + \bE_0[\As(X_t,\theta)^\top Z^{-1}\As(X_t,\theta)]}{2}\\
+&= \frac{\tr(CZ)+\tr(MZ^{-1})}{2}.
+\end{align*}
+Taking the infimum over rational $Z\succ 0$ (dense in $\mathbb{S}_{++}^{D_0}$, so the almost-sure bound holds simultaneously) and invoking~\eqref{eq:variational-F} proves~\eqref{eq:regret-le-F}.
+\end{proof}
+
+\begin{lemma}[One-step posterior covariance contraction]
+\label{lem:cov-drop}
+Under the hypotheses of Proposition~\ref{prop:glm}, let $c_t:=\Cov(\beta,Y_t\mid\cH_t,X_t,I_t)\in\bR^{D_0}$. Then almost surely,
+\begin{equation}
+\label{eq:cov-drop}
+\bE_0[C'] \preceq C - V^{-1}\bE_0[c_t c_t^\top],
+\qquad
+A_t^\top c_t \ge m_0 A_t^\top C A_t,
+\qquad
+m_0^2 A_t^\top C A_t \le V.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Because $\tilde\omega_t$ and $X_t$ are drawn independently of $\omega$ given $\cH_t$, and $I_t=\Is(X_t,\tilde\theta_t)$, the pair $(X_t,I_t)$ is conditionally independent of $\omega$ given $\cH_t$. Therefore the conditional distribution of $\beta$ given $(\cH_t,X_t,I_t)$ is unchanged (mean $\mu$, covariance $C$). Also, $|g(u)|\le |g(0)|+L_0|u|$, bounded features, $\beta\in L^2$, and $\Var(Y_t\mid\cH_t,X_t,I_t)\le V$ ensure $Y_t\in L^2$, so $c_t$ is finite almost surely.
+
+Fix any $v\in\bR^{D_0}$ and condition on $(\cH_t,X_t,I_t)$. Put $W:=\bE[v^\top\beta\mid\cH_t,X_t,I_t,Y_t]$. By the law of total variance,
+\[
+v^\top C v - \bE[v^\top C' v\mid\cH_t,X_t,I_t] = \Var(W\mid\cH_t,X_t,I_t).
+\]
+Since $Y_t$ is measurable with respect to $\cH_{t+1}=(\cH_t,X_t,I_t,Y_t)$, the tower property gives $\Cov(W,Y_t\mid\cH_t,X_t,I_t)=\Cov(v^\top\beta,Y_t\mid\cH_t,X_t,I_t)=v^\top c_t$. By conditional Cauchy--Schwarz and $\Var(Y_t\mid\cH_t,X_t,I_t)\le V$,
+\[
+(v^\top c_t)^2 \le \Var(W\mid\cH_t,X_t,I_t)\,\Var(Y_t\mid\cH_t,X_t,I_t) \le V\,\Var(W\mid\cH_t,X_t,I_t).
+\]
+Dividing by $V>0$ (which holds even when $\Var(Y_t\mid\cH_t,X_t,I_t)=0$) and taking $\bE_0$ over $(X_t,I_t)$ yields $v^\top(C-\bE_0[C'])v\ge V^{-1}\bE_0[(v^\top c_t)^2]$ for all rational $v\in\mathbb{Q}^{D_0}$ simultaneously, and hence for all $v\in\bR^{D_0}$ by continuity, proving the first inequality in~\eqref{eq:cov-drop}.
+
+For the remaining two inequalities, condition inside on $(\omega,\cH_t,X_t,I_t)$ and use $A_t^\top\theta=A_t^\top\beta$ to obtain $c_t=\Cov(\beta,g(A_t^\top\beta)\mid\cH_t,X_t,I_t)$. Let $U,U'$ be two conditionally independent copies of $A_t^\top\beta$ given $(\cH_t,X_t,I_t)$. Because all secant slopes of $g$ are at least $m_0>0$, we have $(U-U')(g(U)-g(U'))\ge m_0(U-U')^2$ and $(g(U)-g(U'))^2\ge m_0^2(U-U')^2$ pointwise. Taking half the conditional expectation yields
+\begin{align*}
+A_t^\top c_t &= \Cov(U,g(U)\mid\cH_t,X_t,I_t)
+= \tfrac{1}{2}\bE\bigl[(U-U')(g(U)-g(U'))\mid\cH_t,X_t,I_t\bigr]\\
+&\ge m_0\Var(U\mid\cH_t,X_t,I_t) = m_0 A_t^\top C A_t,
+\end{align*}
+and likewise, using the law of total variance for $Y_t$ conditioned on $\omega$,
+\[
+m_0^2 A_t^\top C A_t \le \Var(g(A_t^\top\beta)\mid\cH_t,X_t,I_t) \le \Var(Y_t\mid\cH_t,X_t,I_t) \le V. \qedhere
+\]
+\end{proof}
+
+\begin{lemma}[Cubic drift of the root-fidelity potential]
+\label{lem:drift}
+Under the hypotheses of Proposition~\ref{prop:glm}, we have almost surely
+\begin{equation}
+\label{eq:F-init}
+F(C,M)^2 \le D_0\tr(CM) \le \frac{D_0 V}{m_0^2},
+\end{equation}
+and
+\begin{equation}
+\label{eq:F-drift}
+\bE_0[F(C',M')]
+\le F(C,M) - \frac{m_0^2(\tr(CM))^2}{2V F(C,M)}
+\le F(C,M) - \frac{m_0^2}{2V D_0^2}F(C,M)^3,
+\end{equation}
+where the middle term is read as $0$ when $F(C,M)=0$.
+\end{lemma}
+
+\begin{proof}
+Let $\lambda_1,\dots,\lambda_{D_0}\ge 0$ be the eigenvalues of $B=M^{1/2}CM^{1/2}$. Then $F(C,M)=\sum_{j=1}^{D_0}\sqrt{\lambda_j}$ and $\tr(CM)=\tr(B)=\sum_{j=1}^{D_0}\lambda_j$. By Cauchy--Schwarz, $F(C,M)^2\le D_0\tr(CM)$. Taking $\bE_0$ of the third inequality in~\eqref{eq:cov-drop} and using $\bE_0[A_t A_t^\top]=M$ gives $m_0^2\tr(CM)=m_0^2\bE_0[A_t^\top C A_t]\le V$, proving~\eqref{eq:F-init}.
+
+Next, taking $\bE_0$ of $A_t^\top c_t\ge m_0 A_t^\top C A_t$ from~\eqref{eq:cov-drop} gives $\bE_0[A_t^\top c_t]\ge m_0\tr(CM)\ge 0$. For any $\cH_t$-measurable $Z\succ 0$, Cauchy--Schwarz on $(Z^{-1/2}A_t)^\top(Z^{1/2}c_t)$ gives
+\begin{equation}
+\label{eq:cs-ac}
+\bigl(m_0\tr(CM)\bigr)^2 \le \bigl(\bE_0[A_t^\top c_t]\bigr)^2
+\le \bE_0[A_t^\top Z^{-1} A_t]\,\bE_0[c_t^\top Z c_t]
+= \tr(M Z^{-1})\,\bE_0[c_t^\top Z c_t].
+\end{equation}
+Fix $\epsilon>0$ and let $C_\epsilon=C+\epsilon I$, $M_\epsilon=M+\epsilon I$, and $Z_\epsilon=M_\epsilon^{1/2}(M_\epsilon^{1/2}C_\epsilon M_\epsilon^{1/2})^{-1/2}M_\epsilon^{1/2}\succ 0$. Because matrix square root and inversion are continuous on $\mathbb{S}_{++}^{D_0}$, $Z_\epsilon$ is a deterministic continuous (hence $\cH_t$-measurable) function of $(C,M)$, and Lemma~\ref{lem:fidelity} gives $\tr(C_\epsilon Z_\epsilon)=\tr(M_\epsilon Z_\epsilon^{-1})=F(C_\epsilon,M_\epsilon)>0$.
+
+Applying the variational upper bound~\eqref{eq:variational-F} to $(C',M')$ with the same test matrix $Z_\epsilon$, taking $\bE_0$, and using $\bE_0[M']=M\preceq M_\epsilon$ from~\eqref{eq:M-martingale} and $\bE_0[C']\preceq C-V^{-1}\bE_0[c_t c_t^\top]\preceq C_\epsilon-V^{-1}\bE_0[c_t c_t^\top]$ from~\eqref{eq:cov-drop}, we obtain
+\[
+\bE_0[F(C',M')]
+\le \frac{\tr(\bE_0[C']Z_\epsilon)+\tr(\bE_0[M']Z_\epsilon^{-1})}{2}
+\le F(C_\epsilon,M_\epsilon) - \frac{\bE_0[c_t^\top Z_\epsilon c_t]}{2V}.
+\]
+Since $\tr(M Z_\epsilon^{-1})\le \tr(M_\epsilon Z_\epsilon^{-1})=F(C_\epsilon,M_\epsilon)$, inequality~\eqref{eq:cs-ac} gives
+\[
+\bE_0[c_t^\top Z_\epsilon c_t] \ge \frac{m_0^2(\tr(CM))^2}{F(C_\epsilon,M_\epsilon)}.
+\]
+Substituting this bound into the previous display yields
+\[
+\bE_0[F(C',M')] \le F(C_\epsilon,M_\epsilon) - \frac{m_0^2(\tr(CM))^2}{2V F(C_\epsilon,M_\epsilon)}.
+\]
+If $F(C,M)>0$, letting $\epsilon=1/k\downarrow 0$ gives the first inequality in~\eqref{eq:F-drift}, and applying $\tr(CM)\ge F(C,M)^2/D_0$ from~\eqref{eq:F-init} gives the second. If $F(C,M)=0$, dropping the nonpositive decrement before letting $\epsilon=1/k\downarrow 0$ yields $0\le\bE_0[F(C',M')]\le F(C,M)=0$, so~\eqref{eq:F-drift} holds in all cases.
+\end{proof}
+
+\begin{lemma}[Scalar cubic recurrence]
+\label{lem:recursion}
+Let $b>0$ and let $(f_t)_{t\ge 1}$ be a sequence in $[0,\infty)$ satisfying $f_1\le b/\sqrt{D_0}$ (for some $D_0\ge 1$) and $f_{t+1}\le f_t(1-f_t^2/(2b^2))$ for every $t\ge 1$. Then for every $t\ge 1$ and $T\ge 1$,
+\[
+f_t \le \frac{b}{\sqrt{t + D_0 - 1}} \le \frac{b}{\sqrt{t}},
+\qquad
+\sum_{t=1}^T f_t \le 2b\sqrt{T}.
+\]
+\end{lemma}
+
+\begin{proof}
+By induction, $0\le f_t\le f_1\le b$, so $u_t:=f_t^2/(2b^2)\in[0,1/2]\subset[0,1)$. For every $u\in[0,1)$, expanding $(1-u)^2(1+2u)=1-u^2(3-2u)\le 1$ gives $(1-u)^{-2}\ge 1+2u$. If $f_{t+1}=0$, then $f_s=0$ for all $s\ge t+1$ and the bound holds trivially. Otherwise $f_t>0$ and
+\[
+f_{t+1}^{-2} \ge f_t^{-2}(1-u_t)^{-2} \ge f_t^{-2}(1+2u_t) = f_t^{-2} + b^{-2}.
+\]
+Since $f_1^{-2}\ge D_0 b^{-2}$, induction yields $f_t^{-2}\ge (t+D_0-1)b^{-2}$, giving $f_t\le b/\sqrt{t+D_0-1}\le b/\sqrt{t}$. Finally, for every $t\ge 1$, $\frac{1}{\sqrt{t}}\le\frac{2}{\sqrt{t}+\sqrt{t-1}}=2(\sqrt{t}-\sqrt{t-1})$, so summing from $1$ to $T$ telescopes to $\sum_{t=1}^T t^{-1/2}\le 2\sqrt{T}$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:glm} and Theorem~\ref{thm:main}, part~1]
+Put $f_t:=\bE[F(C_t,M_t)]$ and $b:=D_0\sqrt{V}/m_0$. By~\eqref{eq:F-init}, $f_1\le\sqrt{D_0 V}/m_0=b/\sqrt{D_0}$. Taking total expectation in~\eqref{eq:F-drift} and applying Jensen's inequality to the convex function $x\mapsto x^3$ on $[0,\infty)$ yields
+\[
+f_{t+1} \le f_t - \frac{1}{2b^2}\bE[F(C_t,M_t)^3] \le f_t\left(1-\frac{f_t^2}{2b^2}\right).
+\]
+By Lemma~\ref{lem:fidelity} (taking total expectation in~\eqref{eq:regret-le-F}) and Lemma~\ref{lem:recursion},
+\[
+r_t^{(g)} \le L_0 f_t \le \frac{L_0}{m_0} D_0\sqrt{\frac{V}{t+D_0-1}} \le \frac{L_0}{m_0} d\sqrt{\frac{V}{t}},
+\qquad
+\cR_T^{(g)} \le \frac{2L_0}{m_0} d\sqrt{VT},
+\]
+proving Proposition~\ref{prop:glm}. Setting $m_0=L_0=V=1$ (since $\bE[Y_t^2\mid\omega,\cH_t,X_t,I_t]\le 1$ implies $\Var(Y_t\mid\cH_t,X_t,I_t)\le 1$ by the tower property) proves part~1 of Theorem~\ref{thm:main}.
+\end{proof}
+
+\section{Finite-Menu Upper Bound via a Reference Context}
+\label{sec:finite-upper}
+
+We now prove the upper bound~\eqref{eq:main-finite-upper} of Theorem~\ref{thm:main} for finite menus of at most $K\ge 2$ labeled actions per context and at most $S\ge 1$ contexts (or $S=\infty$). As in Section~\ref{sec:fidelity}, retain the original environment $\omega$ and selector $\Is(x,\theta)$, and let $\beta=P_{\cS}\theta\in\bR^{D_0}$ be the orthogonal projection of $\theta$ onto the feature span $\cS$ of dimension $D_0\le D=\min(d,KS)$ (if $D_0=0$, regret is zero).
+
+Condition on the history $\cH_t$, and let $\kappa_t(\cH_t,d\theta)$ be a regular conditional probability kernel for $\theta$ given $\cH_t$. For any fixed \emph{reference} context $x\in\cX$, let $J_x:=\Is(x,\theta)\in\{1,\dots,K\}$ be its optimal label under the true parameter. Define
+\[
+p_i(x) := \bP_0(J_x=i) = \int \mathbf{1}\{\Is(x,\theta)=i\}\,\kappa_t(\cH_t,d\theta),
+\]
+and, for $p_i(x)>0$, define the conditional projected-parameter shift
+\[
+u_i(x) := \bE_0[\beta\mid J_x=i] - \mu_t
+= \frac{1}{p_i(x)}\int (P_{\cS}\theta-\mu_t)\mathbf{1}\{\Is(x,\theta)=i\}\,\kappa_t(\cH_t,d\theta),
+\]
+setting $u_i(x):=0$ when $p_i(x)=0$, where $\mu_t=\bE_0[\beta]$. Since $\Is(x,\theta)$ is jointly measurable in $(x,\theta)$, Fubini's theorem guarantees that $(x,\cH_t)\mapsto (p_i(x),u_i(x))$ is jointly measurable. Write $a_i=a_i(x)\in\bR^{D_0}$ for the feature vector of label $i$ at context $x$. By probability matching and $a_i^\top\theta=a_i^\top\beta$, the conditional one-step regret $\rho_t:=\bE_0[\As(X_t,\theta)^\top\theta - A_t^\top\theta]$ satisfies
+\begin{equation}
+\label{eq:finite-regret-repr}
+\rho_t = \bE_0\bigl[(\beta-\mu_t)^\top \As(X,\theta)\bigr]
+= \int_{\cX}\sum_{i=1}^K p_i(x)\,a_i(x)^\top u_i(x)\,d\nu(x),
+\end{equation}
+with terms where $p_i(x)=0$ omitted.
+
+\begin{lemma}[Leverage decoupling]
+\label{lem:leverage}
+Let $M=\int_{\cX}\sum_{i=1}^K p_i(x)a_i(x)a_i(x)^\top\,d\nu(x)\in\mathbb{S}_+^{D_0}$, and let $M^\dagger$ be its Moore--Penrose pseudoinverse (inverting on $\operatorname{range}(M)$ and vanishing on $\ker(M)$). Put $\ell_i(x):=a_i(x)^\top M^\dagger a_i(x)$. Then for every $q\in[1/2,1)$,
+\begin{equation}
+\label{eq:leverage-cs}
+\rho_t^2 \le \Lambda_q \cdot \int_{\cX}\sum_{i=1}^K p_i(x)^q\, u_i(x)^\top M u_i(x)\,d\nu(x),
+\qquad
+\Lambda_q := \int_{\cX}\sum_{i=1}^K p_i(x)^{2-q}\ell_i(x)\,d\nu(x),
+\end{equation}
+where $\Lambda_q \le D$ for every context space, and $\Lambda_q\le \min(D, D^q S^{1-q})$ when $|\cX|\le S<\infty$.
+\end{lemma}
+
+\begin{proof}
+Let $\Pi_0$ be the orthogonal projection onto $\ker(M)$. Because
+\[
+0 = \tr(\Pi_0 M\Pi_0) = \int_{\cX}\sum_{i=1}^K p_i(x)\|\Pi_0 a_i(x)\|_2^2\,d\nu(x),
+\]
+we have $a_i(x)\in\operatorname{range}(M)$ for $p_i\,d\nu$-almost every $(x,i)$. On this full-measure set the identity $M^{1/2}(M^\dagger)^{1/2}a_i(x)=a_i(x)$ holds, so
+\[
+p_i(x)\,a_i(x)^\top u_i(x)
+= \bigl(p_i(x)^{q/2} M^{1/2}u_i(x)\bigr)^\top \bigl(p_i(x)^{1-q/2}(M^\dagger)^{1/2}a_i(x)\bigr).
+\]
+Applying Cauchy--Schwarz over $(x,i)$ to~\eqref{eq:finite-regret-repr} yields~\eqref{eq:leverage-cs}.
+
+For any context space, $p_i\in[0,1]$ and $2-q>1$ imply $p_i^{2-q}\le p_i$, so
+\[
+\Lambda_q \le \int_{\cX}\sum_{i=1}^K p_i(x)\,a_i(x)^\top M^\dagger a_i(x)\,d\nu(x)
+= \tr(M M^\dagger) = \operatorname{rank}(M) \le D_0 \le D.
+\]
+When $|\cX|\le S<\infty$, write $v_{xi}:=\nu(x)p_i(x)\ell_i(x)$. For each $(x,i)$, $M\succeq \nu(x)p_i(x)a_i(x)a_i(x)^\top$. If $\nu(x)p_i(x)>0$, then $a_i(x)\in\operatorname{range}(M)$; setting $w=(M^\dagger)^{1/2}a_i(x)$ and conjugating by $(M^\dagger)^{1/2}$ gives $P_{\operatorname{range}(M)}\succeq \nu(x)p_i(x)w w^\top$, so evaluating on $w$ yields $\|w\|_2^2\ge \nu(x)p_i(x)\|w\|_2^4$, hence $v_{xi}=\nu(x)p_i(x)\|w\|_2^2\le 1$. Because $v_{xi}\in[0,1]$ and $q<1$, we have $v_{xi}\le v_{xi}^q$. Applying H\"older's inequality with exponents $1/q$ and $1/(1-q)$ gives
+\[
+\Lambda_q = \sum_{x,i} v_{xi}\, p_i(x)^{1-q}
+\le \sum_{x,i} v_{xi}^q\, p_i(x)^{1-q}
+\le \left(\sum_{x,i} v_{xi}\right)^q \left(\sum_{x,i} p_i(x)\right)^{1-q}
+\le D^q S^{1-q},
+\]
+because $\sum_{x,i} v_{xi}=\tr(MM^\dagger)\le D$ and $\sum_{i=1}^K p_i(x)=1$ for every $x\in\cX$.
+\end{proof}
+
+\begin{lemma}[Reference-context Tsallis potential drop]
+\label{lem:tsallis}
+For $q\in[1/2,1)$, define the Tsallis potential $P_q:=\int_{\cX}\sum_{i=1}^K p_i(x)^q\,d\nu(x)$. Then $1\le P_q\le K^{1-q}$, and after one observation $(X_t,I_t,Y_t)$ satisfying~\eqref{eq:reward-model},
+\begin{equation}
+\label{eq:tsallis-drop}
+P_q - \bE_0[P_q'] \ge \frac{1-q}{4}\int_{\cX}\sum_{i=1}^K p_i(x)^q\, u_i(x)^\top M u_i(x)\,d\nu(x).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By concavity of $p\mapsto p^q$ on $[0,1]$, $\sum_{i=1}^K p_i(x)^q\le K(1/K)^q=K^{1-q}$, and $p_i(x)^q\ge p_i(x)$ gives $\sum_i p_i(x)^q\ge 1$. Integrating over $x\sim\nu$ yields $1\le P_q\le K^{1-q}$.
+
+Fix a reference context $x$ and a label $i$ with $p_i=p_i(x)>0$. Hold $(x,i)$ fixed while the actual round draws $(X_t,I_t)$ with feature $A_t$ independently of $\omega$ given $\cH_t$. Condition on $(\cH_t,X_t,I_t)$, so that $\bP(J_x=i\mid\cH_t,X_t,I_t)=p_i$. Let $P$ be the conditional law of $Y_t$ given $(\cH_t,X_t,I_t)$, and let $P_i$ be the conditional law of $Y_t$ given $(\cH_t,X_t,I_t,J_x=i)$. Because $P(E)\ge p_i P_i(E)$ for every Borel set $E\subset\bR$ and $p_i>0$, $P_i$ is absolutely continuous with respect to $P$. Let $z:=dP_i/dP\ge 0$; by Bayes' rule, the updated posterior probability is $p_i'=p_i z$ almost surely, and $\int z\,dP=1$.
+
+For every $z\ge 0$ and $q\in[1/2,1)$, the weights $2q-1\ge 0$ and $2-2q>0$ sum to $1$, so weighted arithmetic--geometric mean gives $(2q-1)z+(2-2q)\sqrt{z}\ge z^{2q-1}(\sqrt{z})^{2-2q}=z^q$. Rearranging yields
+\begin{equation}
+\label{eq:tsallis-hellinger}
+1 - q + q z - z^q \ge (1-q)(\sqrt{z}-1)^2.
+\end{equation}
+Integrating~\eqref{eq:tsallis-hellinger} against $P$ (using $\int z\,dP=1$) and multiplying by $p_i^q$ gives
+\[
+p_i^q - \bE[(p_i')^q\mid\cH_t,X_t,I_t]
+= p_i^q\left(1-\int z^q\,dP\right)
+\ge (1-q)p_i^q\int(\sqrt{z}-1)^2\,dP.
+\]
+Next, because $J_x=\Is(x,\theta)$ is a function of $\omega$, $(X_t,I_t)$ is independent of $\omega$ given $\cH_t$, and $A_t^\top\theta=A_t^\top\beta$, the tower property and~\eqref{eq:reward-model} yield $\int Y\,dP_i = A_t^\top\bE_0[\beta\mid J_x=i]$ and $\int Y\,dP = A_t^\top\mu_t$, as well as $\int Y^2\,dP_i\le 1$ and $\int Y^2\,dP\le 1$. Therefore, by Cauchy--Schwarz and $(\sqrt{z}+1)^2\le 2(z+1)$,
+\begin{align*}
+(A_t^\top u_i(x))^2
+&= \left(\int Y(z-1)\,dP\right)^2
+= \left(\int Y(\sqrt{z}-1)(\sqrt{z}+1)\,dP\right)^2\\
+&\le \left(\int(\sqrt{z}-1)^2\,dP\right)\left(\int Y^2(\sqrt{z}+1)^2\,dP\right)
+\le 4\int(\sqrt{z}-1)^2\,dP.
+\end{align*}
+Combining the last two displays gives $p_i^q-\bE[(p_i')^q\mid\cH_t,X_t,I_t]\ge \frac{1-q}{4}p_i^q(A_t^\top u_i(x))^2$. (If $p_i(x)=0$, then $p_i'(x)=0$ almost surely and both sides vanish.) Taking $\bE_0$ over $(X_t,I_t)$ (using $\bE_0[(A_t^\top u_i)^2]=u_i^\top M u_i$), summing over $i=1,\dots,K$, and integrating over $x\sim\nu$ proves~\eqref{eq:tsallis-drop}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}, finite-menu upper bound~\eqref{eq:main-finite-upper}]
+Put $A:=\min\{K,KS/D\}$ when $S<\infty$ and $A:=K$ when $S=\infty$. Since $D=\min(d,KS)\le KS$ and $K\ge 2$, we always have $A\ge 1$. Fix $q\in[1/2,1)$. Let $\Gamma_t:=\int_{\cX}\sum_{i=1}^K p_i^{(t)}(x)^q u_i^{(t)}(x)^\top M_t u_i^{(t)}(x)\,d\nu(x)$ and $\bar\Lambda_q:=D\min(1,(S/D)^{1-q})$ (with $\bar\Lambda_q:=D$ if $S=\infty$). By Lemma~\ref{lem:leverage}, the conditional round-$t$ regret obeys $|\rho_t|\le\sqrt{\bar\Lambda_q \Gamma_t}$ almost surely, so $r_t=\bE[\rho_t]\le\bE[\sqrt{\bar\Lambda_q \Gamma_t}]$. By Cauchy--Schwarz over $t$ and $\bE$, and telescoping Lemma~\ref{lem:tsallis},
+\begin{align*}
+\cR_T^2
+&\le \left(\sum_{t=1}^T \bE\bigl[\sqrt{\bar\Lambda_q \Gamma_t}\bigr]\right)^2
+\le \bar\Lambda_q T \sum_{t=1}^T \bE[\Gamma_t]
+\le \frac{4\bar\Lambda_q T}{1-q}\bigl(\bE[P_q(1)] - \bE[P_q(T+1)]\bigr)\\
+&\le \frac{4\bar\Lambda_q K^{1-q} T}{1-q}
+= \frac{4 D T}{1-q} A^{1-q}.
+\end{align*}
+Choose $1-q:=1/(2+\log A)\in(0,1/2]$, so $q\in[1/2,1)$ and $A^{1-q}=\exp(\frac{\log A}{2+\log A})\le e$. Since $2+\log A\le 2(1+\log A)$, this gives
+\begin{equation}
+\label{eq:tsallis-final}
+\cR_T \le \sqrt{8e\, D T(1+\log A)}.
+\end{equation}
+To verify $\cR_T\le 2T$ without imposing~\eqref{eq:reward-model} on unplayed actions, observe first that~\eqref{eq:reward-model} and Jensen's inequality give $(A_t^\top\theta)^2\le \bE[Y_t^2\mid\omega,\cH_t,X_t,I_t]\le 1$ almost surely, so $|A_t^\top\theta|\le 1$ almost surely. Because $(X_t,I_t)$ is conditionally independent of $\omega$ given $\cH_t$,
+\[
+0 = \bP_0(|A_t^\top\theta|>1)
+= \int_{\cX}\sum_{i=1}^K p_i(x)\,\bP_0(|a_i(x)^\top\theta|>1)\,d\nu(x),
+\]
+so for $\nu$-almost every $x$ and every label $i$ with $p_i(x)>0$, $\bP_0(|a_i(x)^\top\theta|>1)=0$. Consequently,
+\[
+\bP_0\bigl(|\As(X_t,\theta)^\top\theta|>1\bigr)
+= \int_{\cX}\sum_{i:\,p_i(x)>0}\bP_0\bigl(J_x=i,\ |a_i(x)^\top\theta|>1\bigr)\,d\nu(x) = 0,
+\]
+so $|\As(X_t,\theta)^\top\theta|\le 1$ almost surely as well. Hence $\As(X_t,\theta)^\top\theta - A_t^\top\theta\le 2$ almost surely and $\cR_T\le 2T$. Combining~\eqref{eq:tsallis-final} with $\cR_T\le 2D\sqrt{T}$ (from part~1 of Theorem~\ref{thm:main} in dimension $D_0\le D$) and $\cR_T\le 2T$, and noting $2<\sqrt{8e}$, yields~\eqref{eq:main-finite-upper}.
+\end{proof}
+
+\section{Matching Lower Bound at Every Menu Size}
+\label{sec:lower}
+
+We prove~\eqref{eq:main-finite-lower} of Theorem~\ref{thm:main} by constructing a family of hard Bayesian linear bandit instances parameterized by integers $(n,m,h,N)$ with $1\le n\le S$, $nmh\le D$, and $N^m\le K$.
+
+\subsection{Polynomial-graph block vectors and product instance}
+\label{sec:poly-blocks}
+
+\begin{lemma}[Near-orthogonal unit vectors from degree-$\le 2$ polynomials over $\bF_q$]
+\label{lem:poly-graphs}
+For every power of two $q=2^r\ge 4$, let $h=q^2$. There exist $q^3$ unit vectors $v_1,\dots,v_{q^3}\in\bR^h$ such that
+\[
+0 \le v_i^\top v_j \le \frac{2}{q} = \frac{2}{\sqrt{h}} \le \frac{1}{2} \qquad (i\ne j).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\bF_q$ be the finite field of $q=2^r$ elements (the splitting field of $z^q-z$ over $\bF_2$, whose $q$ roots are distinct because the derivative of $z^q-z$ is $-1$). Index the $h=q^2$ coordinates of $\bR^h$ by pairs $(x,y)\in\bF_q\times\bF_q$. For each of the $q^3$ polynomials $f(x)=c_2 x^2+c_1 x+c_0\in\bF_q[x]$ of degree at most $2$, define $v_f\in\bR^h$ by $(v_f)_{(x,y)}:=q^{-1/2}\mathbf{1}\{y=f(x)\}$. Then $\|v_f\|_2^2=q\cdot(1/q)=1$. For distinct $f,g$, $f-g$ is a nonzero polynomial of degree at most $2$ over the field $\bF_q$, so by division by linear factors it has at most $2$ roots in $\bF_q$. Hence $0\le v_f^\top v_g=q^{-1}|\{x\in\bF_q:f(x)=g(x)\}|\le 2/q\le 1/2$.
+\end{proof}
+
+Given $(n,m,h,N)$ satisfying either $(h,N)=(1,2)$ (\emph{binary block}, with $v_1=1,v_2=-1\in\bR^1$) or $h=q^2$ with $q=2^r\ge 4$ and $2h\le N\le q^3$ (\emph{polynomial block}, taking any $N$ vectors from Lemma~\ref{lem:poly-graphs}), set $B:=N/h\ge 2$. Construct the bandit instance in dimension $nmh\le D\le d$ as follows:
+\begin{itemize}
+\item Use $n\le S$ equiprobable contexts $\nu(s)=1/n$ ($s=1,\dots,n$), assigning probability $0$ to any unused contexts if $S>n$.
+\item Partition $nmh$ coordinates into $n$ disjoint context groups, each partitioned into $m$ disjoint blocks of $h$ coordinates.
+\item At context $s$, an action chooses a tuple $(i_1,\dots,i_m)\in\{1,\dots,N\}^m$ (so the menu has size $N^m\le K$). Its feature vector places $v_{i_r}/\sqrt{m}$ in block $(s,r)$ and zeros outside context $s$. Every feature has Euclidean norm $\sqrt{\sum_{r=1}^m m^{-1}\|v_{i_r}\|_2^2}=1$.
+\item Independently across all $nm$ blocks $(s,r)$, draw a hidden index $J_{s,r}\sim\operatorname{Unif}(\{1,\dots,N\})$, and place $\delta v_{J_{s,r}}/\sqrt{m}$ in block $(s,r)$ of $\theta$, where
+\begin{equation}
+\label{eq:delta-def}
+\delta := \frac{1}{64}\min\!\left\{1,\ \sqrt{\frac{n m^2 h \log B}{T}}\right\},
+\qquad
+\eta := \frac{\delta}{m}.
+\end{equation}
+\item Given $\theta$ and played action $a$, draw an independent binary reward $Y_t\in\{-1,1\}$ with $\bP(Y_t=1\mid\theta,\cH_t,X_t,A_t)=(1+a^\top\theta)/2$.
+\end{itemize}
+For every action $(i_1,\dots,i_m)$ in context $s$, $a^\top\theta=\eta\sum_{r=1}^m v_{i_r}^\top v_{J_{s,r}}\in[-\delta,\delta]\subseteq[-1/64,1/64]$, so the binary reward law is valid and has conditional second moment $Y_t^2=1$. Each wrong block choice $i_r\ne J_{s,r}$ reduces $a^\top\theta$ by at least $\eta(1-1/2)=\delta/(2m)$ (and by $2\eta\ge \delta/(2m)$ in a binary block). Moreover, $\|\theta\|_2=\delta\sqrt{n}$; since $\log B\le h$ in both block types ($\log 2<1$ for $h=1$, and $\log B\le \log q\le q^2=h$ for $h=q^2$), we have $\|\theta\|_2^2\le 64^{-2}n^2 m^2 h^2/T\le d^2/(4096 T)\le 1$ whenever $T\ge d^2$.
+
+\subsection{Stopped likelihood-ratio supermartingale per block}
+\label{sec:lr-lower}
+
+Fix the entire context sequence $(X_1,\dots,X_T)$, choose one context $s\in\{1,\dots,n\}$ appearing $H\ge 1$ times with $H\le 1+2T/n$, and focus on one block $(s,r)$. Condition on all other hidden indices $J_-$ (even revealing $J_-$ to the learner, which cannot increase optimal regret). Compare the true law $P_j$ (where $J_{s,r}=j$) against the null law $Q$ that sets block $(s,r)$'s parameter to zero while keeping $J_-$ and the learner's policy unchanged.
+
+\begin{lemma}[Stopped likelihood-ratio second moment]
+\label{lem:lr-martingale}
+Let $\mathcal{G}_t$ be the $\sigma$-algebra generated by all contexts, actions, rewards, and learner randomization through the end of round $t$ (with $\mathcal{G}_0$ trivial), and let $\mathcal{G}_{t-1}^+$ be the $\sigma$-algebra generated by $\mathcal{G}_{t-1}$, $(X_t,I_t)$, and learner randomization up to choosing $I_t$ (just before observing $Y_t$). Let $\tau\in\{1,\dots,T+1\}$ be any stopping time satisfying $\{\tau=t\}\in\mathcal{G}_{t-1}^+$ for every $t\in\{1,\dots,T\}$ (with $\tau=T+1$ denoting the unstopped horizon). Let $L_\tau$ be the likelihood ratio of $P_j$ to $Q$ on the stopped transcript that omits $Y_\tau$ and all subsequent rounds. If the reward-mean shifts $w_t:=\eta v_{I_{t,r}}^\top v_j\mathbf{1}\{X_t=s\}$ satisfy $\sum_{t=1}^{T} w_t^2\mathbf{1}\{t<\tau\}\le b$ pathwise, then $\bE_Q[L_\tau^2]\le e^{2b}$.
+\end{lemma}
+
+\begin{proof}
+Under $Q$, the conditional mean of $Y_t\in\{-1,1\}$ in context $s$ is $u_t=\eta\sum_{r'\ne r}v_{I_{t,r'}}^\top v_{J_{s,r'}}$, so $|u_t|\le\delta\le 1/64$, while under $P_j$ it is $u_t+w_t$. Outside context $s$, $w_t=0$ and the conditional reward laws agree. Policy randomization and context selection share the same conditional kernels under $P_j$ and $Q$, so the likelihood ratio updates only at unstopped rewards $Y_t$ ($t<\tau$). Define the post-round processes for $t=0,1,\dots,T$ by $\widehat{L}_0:=1$, $\widehat{S}_0:=1$, and
+\[
+\widehat{L}_t := \prod_{s=1}^{t}\left(\frac{1+Y_s(u_s+w_s)}{1+Y_s u_s}\right)^{\mathbf{1}\{s<\tau\}},
+\qquad
+\widehat{S}_t := \widehat{L}_t^2\exp\!\left(-2\sum_{s=1}^{t} w_s^2\mathbf{1}\{s<\tau\}\right).
+\]
+Then $L_\tau=\widehat{L}_T$. For one binary observation with $|u|\le 1/64$,
+\[
+\bE_Q\!\left[\left(\frac{1+Y(u+w)}{1+Yu}\right)^2\right]
+= \frac{(1+u+w)^2}{2(1+u)}+\frac{(1-u-w)^2}{2(1-u)}
+= 1+\frac{w^2}{1-u^2}
+\le 1+2w^2 \le e^{2w^2},
+\]
+because $1-u^2\ge 1-64^{-2}>1/2$. Because $\{t<\tau\}=\bigcap_{k=1}^{t}\{\tau\ne k\}\in\mathcal{G}_{t-1}^+$ and $u_t,w_t$ are $\mathcal{G}_{t-1}^+$-measurable, on the event $\{t\ge\tau\}$ we have $\widehat{S}_t=\widehat{S}_{t-1}$, while on $\{t<\tau\}$ we have
+\[
+\bE_Q[\widehat{S}_t\mid\mathcal{G}_{t-1}^+]
+= \widehat{S}_{t-1}\, e^{-2w_t^2}\left(1+\frac{w_t^2}{1-u_t^2}\right)
+\le \widehat{S}_{t-1}.
+\]
+Taking conditional expectation given $\mathcal{G}_{t-1}\subseteq\mathcal{G}_{t-1}^+$ shows that $(\widehat{S}_t)_{t=0}^T$ is a nonnegative $Q$-supermartingale with $\widehat{S}_0=1$. Since $\sum_{s=1}^T w_s^2\mathbf{1}\{s<\tau\}\le b$ pathwise, $\bE_Q[L_\tau^2]=\bE_Q[\widehat{L}_T^2]\le e^{2b}\bE_Q[\widehat{S}_T]\le e^{2b}$.
+\end{proof}
+
+\begin{lemma}[Per-block error lower bound]
+\label{lem:block-lower}
+Under the fixed context sequence with $1\le H\le 1+2T/n$, for any learner policy and either block type, the expected number of rounds in context $s$ where the chosen label in block $(s,r)$ differs from $J_{s,r}$ (averaged over uniform $J_{s,r}\in\{1,\dots,N\}$) is at least $H/4$.
+\end{lemma}
+
+\begin{proof}
+From~\eqref{eq:delta-def} and $H\le 1+2T/n$, we have
+\begin{equation}
+\label{eq:eta2H}
+\frac{\eta^2 H}{h}
+\le \frac{\eta^2}{h} + \frac{2T\eta^2}{nh}
+\le \frac{1}{64^2} + \frac{2\log B}{64^2}
+= \frac{1+2\log B}{64^2}.
+\end{equation}
+
+\emph{Case 1: polynomial block ($h\ge 16$).} Put $k:=\lceil 4H/h\rceil$, and define $\tau\in\{1,\dots,T+1\}$ to be the round of the $k$-th play of label $j$ in block $(s,r)$ during context $s$, or $\tau:=T+1$ if label $j$ is played fewer than $k$ times. Then $\{\tau=t\}\in\mathcal{G}_{t-1}^+$ for $t\le T$, and the event $E_j:=\{\tau\le T\}$ is measurable with respect to the stopped transcript. Before $\tau$, label $j$ is played at most $k-1<4H/h$ times (each with $w_t=\eta$), and all other rounds in context $s$ (at most $H$ of them) have $|w_t|\le 2\eta/\sqrt{h}$ by Lemma~\ref{lem:poly-graphs}. Hence pathwise
+\[
+\sum_{t<\tau} w_t^2 \le (k-1)\eta^2 + H\frac{4\eta^2}{h} < \frac{8\eta^2 H}{h} =: b.
+\]
+Since $B\ge 2$, $\log B\ge \log 2>1/2$, so $1+2\log B\le 4\log B$. By~\eqref{eq:eta2H}, $2b\le 16(4\log B)/64^2=(\log B)/64<(\log B)/4$, so Lemma~\ref{lem:lr-martingale} gives $\bE_Q[L_\tau^2]\le B^{1/4}$. Under the common unstopped null law $Q$, at most $H/k\le h/4$ labels can be played $k$ or more times across the $H$ rounds of context $s$, so $\frac{1}{N}\sum_{j=1}^N Q(E_j)\le \frac{h}{4N}=\frac{1}{4B}$. Applying Cauchy--Schwarz first on each $E_j$ and then across $j=1,\dots,N$ yields
+\[
+\frac{1}{N}\sum_{j=1}^N P_j(E_j)
+= \frac{1}{N}\sum_{j=1}^N \bE_Q[L_\tau\mathbf{1}_{E_j}]
+\le B^{1/8}\sqrt{\frac{1}{N}\sum_{j=1}^N Q(E_j)}
+\le \tfrac{1}{2}B^{-3/8} \le \tfrac{1}{2}.
+\]
+On $E_j^c$, fewer than $4H/h\le H/4$ plays are correct (as $h\ge 16$), so at least $3H/4$ plays are wrong. Averaging over $j$ gives expected wrong plays at least $\frac{3H}{4}\cdot\frac{1}{2}=\frac{3H}{8}\ge\frac{H}{4}$.
+
+\emph{Case 2: binary block ($h=1,N=2,B=2$).} Run unstopped ($\tau=T+1$, so $L_{T+1}=\widehat{L}_T$). Then $\sum_{t=1}^T w_t^2\le H\eta^2\le (1+2\log 2)/64^2<3/64^2$. Using $e^u\le(1-u)^{-1}$ for $u\in[0,1)$, Lemma~\ref{lem:lr-martingale} gives $\bE_Q[\widehat{L}_T^2]\le (1-6/64^2)^{-1}<17/16$, so $\bE_Q[(\widehat{L}_T-1)^2]=\bE_Q[\widehat{L}_T^2]-1\le 1/16$. For the fraction $Z_j\in[0,1]$ of the $H$ rounds playing label $j$, Cauchy--Schwarz gives $|\bE_{P_j}[Z_j]-\bE_Q[Z_j]|\le\sqrt{\bE_Q[(\widehat{L}_T-1)^2]}\le 1/4$. Since $\frac{1}{2}(\bE_Q[Z_1]+\bE_Q[Z_2])=1/2$, we get $\frac{1}{2}(\bE_{P_1}[Z_1]+\bE_{P_2}[Z_2])\le 3/4$, so at least $H/4$ plays are wrong in expectation.
+\end{proof}
+
+\subsection{Fitting the parameters across all regimes}
+\label{sec:param-fit}
+
+\begin{lemma}[Four-regime integer parameter fit]
+\label{lem:param-fit}
+For every $d\ge 1$, $K\ge 2$, and $S\ge 1$ (or $S=\infty$), with $D$ and $L$ as in~\eqref{eq:DL-def}, there exist integers $(n,m,h,N)$ forming a valid binary or polynomial block construction with $1\le n\le S$, $nmh\le D$, $N^m\le K$, $B=N/h\ge 2$, and
+\begin{equation}
+\label{eq:fit-lower}
+n m^2 h \log B \ge \frac{\log 2}{384}\, D L.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Set $b:=\min(D,\lfloor\log_2 K\rfloor)\ge 1$. Note that for any $K\ge 2$, $\lfloor\log_2 K\rfloor\ge \max\{1,\frac{1}{2}\log_2 K\}$, so $1+\log K\le(1+2\log 2)\lfloor\log_2 K\rfloor<3\lfloor\log_2 K\rfloor$.
+
+\emph{Regime 1: $S=\infty$ or $S\ge\lfloor D/b\rfloor$.} Take $n=\lfloor D/b\rfloor\ge 1$, $m=b$, and binary blocks $(h,N)=(1,2)$. Then $n\le S$, $nmh\le D$, $2^b\le K$, $nm\ge D/2$, and $m=b\ge L/3$ (since either $b=D\ge L$ or $b=\lfloor\log_2 K\rfloor\ge (1+\log K)/3\ge L/3$). Thus $nm^2 h\log B\ge \frac{\log 2}{6}DL$.
+
+Assume henceforth that $S<\lfloor D/b\rfloor$, so $S$ is finite, $b=\lfloor\log_2 K\rfloor<D$ (else $\lfloor D/b\rfloor=1\le S$), and $a:=\lfloor D/S\rfloor$ satisfies $b\le a\le K$ (as $D\le KS$) and $na\ge D/2$ with $n:=S$. Note also that $KS/D\le K/a$, so $L\le 1+\log(K/a)$ as well as $L\le 1+\log K$.
+
+\emph{Regime 2: $a<64$.} Take $n=S$, $m=b$, and binary blocks $(h,N)=(1,2)$. Then $nmh=Sb\le Sa\le D$, $2^b\le K$, $mh=b\ge 1>a/64$, and $m\log B=b\log 2\ge\frac{\log 2}{3}L$. Hence $nm^2 h\log B = n(mh)(m\log B)\ge S(a/64)(\frac{\log 2}{3}L)\ge\frac{\log 2}{384}DL$.
+
+\emph{Regime 3: $a\ge 64$ and $K\le a^3$.} Take $n=S$, $m=1$, let $q$ be the largest power of two with $q\le\sqrt{a/2}$, and set $h=q^2$ and $N=\min(K,q^3)$. Since $a/2\ge 32$, we have $q\ge 4$ and $a/8<h\le a/2$. Thus $nmh\le Sa/2\le D$, $N^m=N\le K$, and $2h\le\min(a,q^3)\le N\le q^3$ (using $a\le K$ and $q\ge 4$). If $N=K$, then $B=K/h\ge 2K/a$, so $\log B\ge \log 2+\log(K/a)\ge(\log 2)(1+\log(K/a))\ge(\log 2)L$. If $N=q^3$, then $B=q>\sqrt{a/8}\ge a^{1/4}$ (as $a^{1/4}\ge 64^{1/4}=\sqrt{8}$), so $\log B>(\log a)/4$; since $K\le a^3$ and $a\ge 64$, $L\le 1+2\log a<3\log a<12\log B$. In both cases $\log B\ge\frac{1}{12}L$, giving $nm^2 h\log B\ge S(a/8)(L/12)\ge \frac{1}{192}DL$.
+
+\emph{Regime 4: $a\ge 64$ and $K>a^3$.} Let $m$ be the largest integer in $\{1,\dots,\lfloor a/16\rfloor\}$ satisfying $(a/m)^{3m/2}\le K$; note $m=1$ is feasible because $a^{3/2}<a^3<K$. Let $q$ be the largest power of two with $q\le\sqrt{a/m}$, and set $h=q^2$, $N=q^3$. Since $a/m\ge 16$, we have $q\ge 4$, $a/4<mh\le a$, $nmh\le Sa\le D$, $2h<q^3=N$, and $N^m=q^{3m}\le(a/m)^{3m/2}\le K$. Moreover, $q>\frac{1}{2}\sqrt{a/m}\ge(a/m)^{1/4}$ (as $(a/m)^{1/4}\ge 2$), so $\log B=\log q>\frac{1}{4}\log(a/m)$. If $m<\lfloor a/16\rfloor$, maximality of $m$ gives
+\[
+\log K < \frac{3}{2}(m+1)\log\!\left(\frac{a}{m+1}\right) \le 3m\log\!\left(\frac{a}{m}\right) < 12 m\log B,
+\]
+and since $K>64^3$, $L\le 1+\log K<2\log K<24 m\log B$. Otherwise $m=\lfloor a/16\rfloor\ge a/32$ (as $a\ge 64$), while $b=\lfloor\log_2 K\rfloor\le a$ implies $\log K<(a+1)\log 2$, so $L\le 1+\log K\le 3a\log 2$ and $m\log B\ge (a/32)\log 4=(a\log 2)/16\ge L/48$. In either case $nm^2 h\log B\ge S(a/4)(L/48)\ge \frac{1}{384}DL$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}, lower bound~\eqref{eq:main-finite-lower}]
+Choose $(n,m,h,N)$ from Lemma~\ref{lem:param-fit} and form the instance of Section~\ref{sec:poly-blocks}. Let $H_s:=\sum_{t=1}^T\mathbf{1}\{X_t=s\}$ be the number of visits to context $s$. For any fixed round $t$ conditioned on $X_t=s$, $H_s-1\sim\operatorname{Bin}(T-1,1/n)$ has mean $(T-1)/n<T/n$, so Markov's inequality gives $\bP(H_{X_t}>1+2T/n)<1/2$. Summing over $t=1,\dots,T$ yields
+\[
+\bE\!\left[\sum_{s=1}^n H_s\mathbf{1}\{H_s\le 1+2T/n\}\right]
+= \sum_{t=1}^T \bP(H_{X_t}\le 1+2T/n) \ge \frac{T}{2}.
+\]
+Conditioned on the context sequence, each context $s$ with $1\le H_s\le 1+2T/n$ contains $m$ blocks, each suffering expected regret at least $(H_s/4)\cdot(\delta/(2m))=\delta H_s/(8m)$ by Lemma~\ref{lem:block-lower}, for a total of at least $\delta H_s/8$ across the $m$ blocks. Taking expectation over contexts and applying~\eqref{eq:delta-def} and Lemma~\ref{lem:param-fit} gives
+\[
+\cR_T \ge \frac{\delta}{8}\cdot\frac{T}{2} = \frac{\delta T}{16}
+= \frac{1}{1024}\min\!\left\{T,\ \sqrt{n m^2 h(\log B)T}\right\}
+\ge c_0\min\!\left\{T,\ \sqrt{DLT}\right\}. \qedhere
+\]
+\end{proof}
+
+\section{Existential Transfer to Adversarial Contextual Linear Bandits}
+\label{sec:adversarial}
+
+We now prove Corollary~\ref{cor:adv} in three self-contained steps: a Bayesian bound for adaptive sign-feedback priors via Section~\ref{sec:finite-upper}, minimax duality over the finite learner strategy simplex, and exact compression of real rewards in $[-1,1]$ into unbiased signs.
+
+\begin{proof}[Proof of Corollary~\ref{cor:adv}]
+Let $B^\star:=\min\{2T,\sqrt{8e\, D L_{\mathrm{adv}} T}\}$, where $D=\min(d,KS)$ and $L_{\mathrm{adv}}=1+\log\min\{K,KS/D\}$. Project all feature vectors onto their linear span $\cS$ of dimension $D_0\le D$.
+
+\emph{Step 1: Sign feedback against any finitely supported adaptive prior.}
+Restrict first to binary sign rewards $Y_t\in\{-1,1\}$ with conditional mean $a_{I_t}(X_t)^\top\theta_t$. Because $S,K,T$ are finite, the set of all public sign histories $h_t=(x_1,i_1,y_1,\dots,x_{t-1},i_{t-1},y_{t-1})$ ($1\le t\le T$) is finite. A \emph{pure learner policy} is a deterministic table mapping every $(h_t,x_t)$ to an action $i_t\in\{1,\dots,K\}$; there are finitely many such tables, say $M<\infty$. A \emph{pure adversary-comparator pair} $e=(J,\Theta)\in\cE$ consists of a fixed comparator $J:\{1,\dots,S\}\to\{1,\dots,K\}$ and a table $\Theta$ assigning an admissible vector $\theta_t(h_t)\in\cS$ (obeying $|a_i(x)^\top\theta_t(h_t)|\le 1$ for all $x,i$) to each history $h_t$.
+
+Let $\pi$ be any finitely supported distribution over $\cE$. Against $\pi$, consider the behavioral learner policy that performs posterior sampling of the comparator $J$: at round $t$, given $\cH_t$, draw $\tilde J\sim\bP_\pi(J\in\cdot\mid\cH_t)$ independently of $(J,\Theta,X_t)$ and play $I_t=\tilde J(X_t)$. Let $p_i(x)=\bP_\pi(J(x)=i\mid\cH_t)$, $\mu_t=\bE_\pi[\theta_t\mid\cH_t]$, and $u_i(x)=\bE_\pi[\theta_t\mid\cH_t,J(x)=i]-\mu_t$ (for $p_i(x)>0$). Because $\theta_t$ is determined by $(\cH_t,\Theta)$, $\tilde J$ is conditionally independent of $\theta_t$ given $(\cH_t,X_t)$ and shares the conditional law of $J$, so the conditional one-step regret $\rho_t$ satisfies
+\[
+\rho_t = \bE_0\bigl[a_{J(X_t)}(X_t)^\top\theta_t - a_{\tilde J(X_t)}(X_t)^\top\theta_t\bigr]
+= \sum_{x=1}^S \nu(x)\sum_{i=1}^K p_i(x)\,a_i(x)^\top u_i(x),
+\]
+even though $\rho_t$ can be negative for a non-optimal comparator. Lemma~\ref{lem:leverage} uses only $M_t=\sum_{x,i}\nu(x)p_i(x)a_i(x)a_i(x)^\top$ and bounds $\rho_t^2$ (hence $|\rho_t|$). Lemma~\ref{lem:tsallis} uses only that $J(x)$ is a fixed latent variable across rounds, that $(X_t,I_t)$ is independent of $(J,\Theta)$ given $\cH_t$, and that $Y_t^2=1$ with conditional mean $a_{I_t}(X_t)^\top\theta_t$. Therefore the proof of~\eqref{eq:tsallis-final} applies verbatim (together with $\cR_T\le 2T$) and yields expected regret at most $B^\star$ against $\pi$.
+
+\emph{Step 2: Hyperplane separation, compactness, and behavioral implementation.}
+Every behavioral learner policy induces a mixed strategy $w\in\Delta_M$ over the $M$ pure learner tables by sampling its independent action choices at all finite histories in advance. For each $e\in\cE$, let $v(e)\in\bR^M$ be the vector whose $j$-th coordinate is the expected regret of pure learner table $j$ against $e$. For any finite subset $E_0\subset\cE$, the compact convex hull $K_0:=\operatorname{conv}\{v(e):e\in E_0\}$ is disjoint from the open convex orthant $U:=\{z\in\bR^M:z_j>B^\star\text{ for all }j\}$: otherwise some mixture $\pi$ on $E_0$ would have $\sum_{e\in E_0}\pi(e)v_j(e)>B^\star$ for every $j$, contradicting Step~1. By the finite-dimensional separating hyperplane theorem, there exist $w\in\bR^M\setminus\{0\}$ and $c\in\bR$ with $w^\top y\le c\le w^\top z$ for all $y\in K_0$ and $z\in U$. Since $U$ is unbounded in every positive coordinate direction, $w_j\ge 0$ for all $j$; rescaling gives $w\in\Delta_M$, and $\inf_{z\in U}w^\top z=B^\star$ gives $w^\top v(e)\le B^\star$ for all $e\in E_0$.
+
+Thus the closed sets $C_e:=\{w\in\Delta_M:w^\top v(e)\le B^\star\}$ ($e\in\cE$) have the finite intersection property inside the compact simplex $\Delta_M$, so there exists $w^\star\in\bigcap_{e\in\cE}C_e$. Convert $w^\star$ into a behavioral sign-game policy $\sigma^\star$ by setting, at every $(h_t,x_t)$ whose action prefix has positive probability under $w^\star$, the probability of playing $i$ equal to the $w^\star$-conditional probability that a pure table prescribes $i$ at $(h_t,x_t)$ given that it agrees with all actions in $h_t$ (and playing arbitrarily at zero-probability prefixes). By telescoping conditional probabilities (Kuhn's theorem), $\sigma^\star$ produces the exact same path probabilities as $w^\star$, hence expected regret at most $B^\star$ against every $e\in\cE$.
+
+\emph{Step 3: Real-to-sign compression.}
+For general real rewards $Y_t\in[-1,1]$, define the behavioral policy $\tilde\sigma^\star$ as follows: upon observing $Y_t$, draw a fresh independent sign $\tilde Y_t\in\{-1,1\}$ with $\bP(\tilde Y_t=1\mid Y_t)=(1+Y_t)/2$, and feed only the compressed sign history $\tilde\cH_t=(X_1,I_1,\tilde Y_1,\dots,X_{t-1},I_{t-1},\tilde Y_{t-1})$ and $X_t$ to $\sigma^\star$. Fix any nonanticipating real-feedback adversary and any comparator $J$. Project each adaptive vector $\theta_t$ orthogonally onto $\cS$, obtaining $\theta_t^{\cS}\in\cS$ with identical inner products $a_i(x)^\top\theta_t^{\cS}=a_i(x)^\top\theta_t\in[-1,1]$. Because $|a_i(x)^\top\theta_t^{\cS}|\le 1$ on a basis of $\cS$ drawn from $\{a_i(x)\}$, $\theta_t^{\cS}$ lies in a fixed compact polytope in $\cS$, so $\bar\theta_t(h_t):=\bE[\theta_t^{\cS}\mid\tilde\cH_t=h_t]$ exists and is admissible for every reachable compressed history $h_t$ (set $\bar\theta_t(h_t)=0$ if $\bP(\tilde\cH_t=h_t)=0$).
+
+Because $X_t$ is independent of the environment's past and $\tilde\sigma^\star$ chooses $I_t$ using only $(\tilde\cH_t,X_t)$ and fresh private randomness, $(X_t,I_t)$ is conditionally independent of $\theta_t^{\cS}$ given $\tilde\cH_t$. Therefore, on every reachable compressed history $h_t$:
+\begin{enumerate}
+\item $\bE[\tilde Y_t\mid\tilde\cH_t=h_t,X_t=x,I_t=i]=\bE[Y_t\mid\tilde\cH_t=h_t,X_t=x,I_t=i]=a_i(x)^\top\bar\theta_t(h_t)$, which uniquely determines the $\{-1,1\}$-law of $\tilde Y_t$; and
+\item $\bE[(a_{J(X_t)}(X_t)-a_{I_t}(X_t))^\top\theta_t^{\cS}\mid\tilde\cH_t=h_t]=\bE[(a_{J(X_t)}(X_t)-a_{I_t}(X_t))^\top\bar\theta_t(h_t)\mid\tilde\cH_t=h_t]$.
+\end{enumerate}
+By induction on $t$, the compressed public trajectory has the exact same distribution and expected regret against $J$ as the sign game between $\sigma^\star$ and the pure table $(J,\bar\Theta)\in\cE$, which is at most $B^\star$ by Step~2. The lower bound for $\log K\le D$ follows immediately from~\eqref{eq:main-finite-lower} because the Bayesian regret of any policy under a finite prior is a lower bound on its worst-case regret against the constituent fixed environments and their optimal mappings.
+\end{proof}
+
+\section{Computational Verification and Research-System Disclosure}
+\label{sec:verification}
+
+\paragraph{Exact finite checks.}
+We provide the Python~3 standard-library script \texttt{verify\_\allowbreak thompson\_\allowbreak linear.py}, runnable with both \texttt{python3 -I -B} and \texttt{python3 -I -B -O}, which performs exact rational and integer checks (with no floating-point tolerances) of finite examples and discrete calculations supporting the proofs: all eight outcomes and the exact rational drift inequality $224<225$ of Example~\ref{ex:anisotropic}; a $2$-dimensional tie-breaking projection check confirming that retaining $\As(x,\theta)$ while projecting $\beta=P_{\cS}\theta$ preserves~\eqref{eq:M-martingale} and Lemma~\ref{lem:cov-drop}; a $73$-node non-isotropic two-context posterior tree with ties confirming~\eqref{eq:M-martingale}, Lemma~\ref{lem:cov-drop}, and $146$ exact rational fourth-root interval checks of Lemma~\ref{lem:leverage} at $q\in\{1/2,3/4\}$; full $\bF_q$ field axioms and degree-$\le 2$ graph intersections for $q\in\{4,8,16,32\}$ (up to $32{,}768$ vectors); $4{,}266$ distinct boundary triples certifying the integer inequality $384\,nm^2h\lfloor\log_2 B\rfloor\ge DL_{\mathrm{upper}}$ (hence~\eqref{eq:fit-lower}) in Lemma~\ref{lem:param-fit}, including $S=\infty$; exact $T=2$ binary enumeration for all $\tau\in\{1,2,3\}$ plus full-tree $\bF_4$ stopped-supermartingale checks at $H=1$ and $H=6$ (exercising $3{,}951$ active steps, $17$ early stopping events, and $15$ frozen continuation steps); an exact $64$-path verification of the real-to-sign compression equivalence in Section~\ref{sec:adversarial}; and rational checks of scalar inequalities in Sections~\ref{sec:fidelity}--\ref{sec:lower}. These finite checks verify concrete instances and discrete calculations only; all universal continuous and asymptotic claims are proved analytically in Sections~\ref{sec:fidelity}--\ref{sec:adversarial}.
+
+\paragraph{Research-system disclosure.}
+This manuscript was prepared with material assistance from Beyond, an automated research system operated by Nth Research Collective, which assisted with proof discovery, verification, literature checks, and manuscript drafting. Ian D'Ambrosio accepts full authorial responsibility for the paper.
+
+{\small
+\begin{thebibliography}{10}
+
+\bibitem{DaniHayesKakade2008}
+V.~Dani, T.~P.~Hayes, and S.~M.~Kakade.
+\newblock Stochastic linear optimization under bandit feedback.
+\newblock In \emph{Proceedings of the 21st Annual Conference on Learning Theory (COLT)}, pages 355--366, 2008.
+
+\bibitem{DongVanRoy2018}
+S.~Dong and B.~Van~Roy.
+\newblock An information-theoretic analysis for Thompson sampling with many actions.
+\newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS)}, 2018.
+\newblock \href{https://arxiv.org/abs/1805.11845}{arXiv:1805.11845}.
+
+\bibitem{Gouverneur2024}
+A.~Gouverneur, B.~Rodr\'iguez-G\'alvez, T.~J.~Oechtering, and M.~Skoglund.
+\newblock Chained information-theoretic bounds and tight regret rate for linear bandit problems.
+\newblock Preprint, 2024.
+\newblock \href{https://arxiv.org/abs/2403.03361}{arXiv:2403.03361}.
+
+\bibitem{Gouverneur2025}
+A.~Gouverneur, B.~Rodr\'iguez-G\'alvez, T.~J.~Oechtering, and M.~Skoglund.
+\newblock An information-theoretic analysis of Thompson sampling with infinite action spaces.
+\newblock In \emph{IEEE ICASSP}, 2025.
+\newblock \href{https://arxiv.org/abs/2502.02140}{arXiv:2502.02140}.
+
+\bibitem{HeZhangZhang2022}
+J.~He, J.~Zhang, and R.~Q.~Zhang.
+\newblock A reduction from linear contextual bandits lower bounds to estimations lower bounds.
+\newblock In \emph{Proceedings of the 39th International Conference on Machine Learning (ICML)}, PMLR~162, pages 8660--8677, 2022.
+
+\bibitem{Ito2024}
+S.~Ito.
+\newblock On the minimax regret for contextual linear bandits and multi-armed bandits with expert advice.
+\newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS)}, 2024.
+
+\bibitem{LiWangZhou2019}
+Y.~Li, Y.~Wang, and Y.~Zhou.
+\newblock Nearly minimax-optimal regret for linearly parameterized bandits.
+\newblock In \emph{Proceedings of the 32nd Conference on Learning Theory (COLT)}, pages 2173--2174, 2019.
+\newblock \href{https://arxiv.org/abs/1904.00242}{arXiv:1904.00242}.
+
+\bibitem{RussoVanRoy2014}
+D.~Russo and B.~Van~Roy.
+\newblock An information-theoretic analysis of Thompson sampling.
+\newblock \emph{Journal of Machine Learning Research}, 17(68):1--30, 2016.
+\newblock \href{https://arxiv.org/abs/1403.5341}{arXiv:1403.5341}.
+
+\bibitem{Wang2026}
+K.~Wang.
+\newblock Arm elimination is optimal for linear bandits.
+\newblock Preprint, December 2026.
+\newblock \href{https://arxiv.org/abs/2612.23457}{arXiv:2612.23457}.
+
+\bibitem{ZhuDuchiVanRoy2026}
+Y.~Zhu, J.~C.~Duchi, and B.~Van~Roy.
+\newblock Prior diffusiveness and regret in the linear-Gaussian bandit.
+\newblock Preprint, January 2026.
+\newblock \href{https://arxiv.org/abs/2601.02022}{arXiv:2601.02022}.
+
+\end{thebibliography}
+}
+
+\end{document}
