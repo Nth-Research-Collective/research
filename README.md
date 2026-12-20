@@ -21,6 +21,8 @@ Read the papers. Run the checks. Challenge the results.
 | [Strong spatial mixing for colorings of trees at q = Δ + 1](projects/tree-ssm-sharp/) | Probability; combinatorics | Preprint | [Publication](https://doi.org/10.5281/zenodo.25458830) · [Verification](projects/tree-ssm-sharp/paper/checks/) |
 | [Every planar equal-mass relative equilibrium is spectrally unstable](projects/equal-mass-instability/) | Dynamical systems; celestial mechanics | Preprint | [Publication](https://doi.org/10.5281/zenodo.25459110) · [Verification](projects/equal-mass-instability/paper/verifier/) |
 | [No universal torus hoop bound in five spacetime dimensions](projects/torus-hoop-5d/) | General relativity; differential geometry | Preprint | [Publication](https://doi.org/10.5281/zenodo.25459112) · [Verification](projects/torus-hoop-5d/paper/checks/) |
+| [Greedy decision trees for monotone functions: exact worst-case size](projects/greedy-tree-blowup/) | Learning theory; computational complexity | Preprint | [Publication](https://doi.org/10.5281/zenodo.25464062) · [Verification](projects/greedy-tree-blowup/paper/checks/) |
+| [Exact last-iterate exponent for predetermined-step SGD](projects/sgd-last-iterate-exponent/) | Optimization; machine learning | Preprint | [Publication](https://doi.org/10.5281/zenodo.25464064) · [Verification](projects/sgd-last-iterate-exponent/paper/checks/) |
 
 ## Beyond
 

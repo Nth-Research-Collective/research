@@ -1,0 +1,1014 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,microtype,booktabs,tikz}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\|#1\|}
+
+\title{Predetermined-Step Stochastic Gradient Descent Has Exact Last-Iterate Exponent $\texorpdfstring{\min\{p,\,(p+(2p-2)\alpha)/(2p-1),\,\alpha+1/2\}}{min{p, (p+(2p-2)alpha)/(2p-1), alpha+1/2}}$}
+\author{Ian D'Ambrosio\\Nth Research Collective}
+\date{December 20, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Grimmer and Shen (October 2026) derived exact last-iterate bounds and optimal step sizes for predetermined-step stochastic gradient descent (SGD) on smooth convex objectives under short steps and large noise ($\sigma^2 = \Omega(n^{-1/2})$), leaving open the low- and intermediate-noise regimes where long steps exceeding $3/2$ can accelerate convergence toward the noiseless silver rate $n^{-p}$, $p=\log_2(1+\sqrt{2})$, established by Altschuler and Parrilo (2023). For convex objectives on finite-dimensional Euclidean spaces with $1$-Lipschitz gradient, starting distance $\|x_0-x_*\|\le 1$, and conditionally unbiased gradient noise of conditional second moment at most $\sigma^2$ (parametrized by noise scale $\sigma = n^{-\alpha}$, i.e., variance bound $\sigma^2 = n^{-2\alpha}$), we determine the exact minimax polynomial exponent of the expected last-iterate suboptimality $R_n(n^{-\alpha})$ for every $\alpha \ge 0$ and for both nonnegative and arbitrary real predetermined schedules:
+\[
+  \lim_{n\to\infty}\frac{-\log R_n(n^{-\alpha})}{\log n}
+  = \min\left\{p,\ \frac{p+(2p-2)\alpha}{2p-1},\ \alpha+\frac{1}{2}\right\}.
+\]
+Between the statistical regime ($\alpha \le 1/2$) and the noiseless silver regime ($\alpha \ge p$), a genuine third polynomial exponent $(p+(2p-2)\alpha)/(2p-1)$ governs $1/2 < \alpha < p$, showing that plain predetermined-step SGD without averaging or momentum suffers a strict polynomial-order loss relative to the larger of the noiseless and statistical terms. For the upper bound, we extend deterministic step-size composition to martingale-difference noise via a balanced binary composition tree and suffix telescoping. For the lower bound, we give a completely self-contained proof for arbitrary real schedules, independent of unrefereed preprints, combining a signed logarithmic-spiral invariant, multi-transfer objective coupling, submodular step selection, a running-maximum reduction, and fresh-coordinate Huber noise tests.
+\end{abstract}
+
+\section{Introduction and main results}
+\label{sec:intro}
+
+Let $p := \log_2(1+\sqrt{2}) \approx 1.27155$ denote the silver exponent, and write $\nu := 1/p \approx 0.78644$ and $\rho := 1+\sqrt{2} = 2^p$. Consider smooth convex optimization over a finite-dimensional Euclidean space $\R^d$ ($d \ge 1$ arbitrary): let $\mathcal{F}_d$ be the class of pairs $(f, x_0)$ where $f : \R^d \to \R$ is convex and differentiable with $1$-Lipschitz gradient ($\norm{\nabla f(x) - \nabla f(y)} \le \norm{x-y}$ for all $x,y\in\R^d$), $f$ attains a global minimum at some $x_* \in \R^d$, and $\norm{x_0 - x_*} \le 1$.
+
+Fix a query budget $n \ge 2$ and a noise level $\sigma \ge 0$. A \emph{predetermined real schedule} is a deterministic sequence $h = (h_0, \dots, h_{n-1}) \in \R^n$ chosen before the first oracle call; $h$ may depend on $n$ and $\sigma$, but not on $d$, $f$, $x_0$, or the oracle realizations. A \emph{nonnegative schedule} satisfies $h \in [0,\infty)^n$. Starting from $x_0$, vanilla predetermined-step stochastic gradient descent (SGD) performs one stochastic first-order oracle call per iteration and updates
+\begin{equation}\label{eq:sgd}
+  x_{i+1} = x_i - h_i (g_i + \xi_i), \qquad g_i := \nabla f(x_i), \qquad i = 0, 1, \dots, n-1,
+\end{equation}
+with no iterate averaging and no momentum. An oracle $\xi = (\xi_0, \dots, \xi_{n-1})$ belongs to the admissible class $\mathcal{O}_d(\sigma)$ if, with respect to the natural filtration $\mathcal{F}_i := \sigma(x_0, \xi_0, \dots, \xi_{i-1})$,
+\begin{equation}\label{eq:oracle}
+  \E[\xi_i \mid \mathcal{F}_i] = 0 \qquad\text{and}\qquad \E[\norm{\xi_i}^2 \mid \mathcal{F}_i] \le \sigma^2 \quad\text{a.s.}
+\end{equation}
+for every $i = 0, \dots, n-1$. The minimax expected last-iterate suboptimality over predetermined real and nonnegative schedules is defined respectively by
+\[
+  R_n^{\mathrm{real}}(\sigma) := \inf_{h \in \R^n}\ \sup_{d \ge 1}\ \sup_{(f,x_0)\in\mathcal{F}_d}\ \sup_{\xi \in \mathcal{O}_d(\sigma)} \E[f(x_n) - f(x_*)],
+\]
+and $R_n^{+}(\sigma)$ as the same infimum restricted to $h \in [0,\infty)^n$. Clearly $R_n^{\mathrm{real}}(\sigma) \le R_n^{+}(\sigma)$.
+
+\begin{theorem}[Exact last-iterate noise transition]\label{thm:main}
+For every integer $n \ge 2$ and every $\sigma \ge 0$, define
+\begin{equation}\label{eq:Bn}
+  B_n(\sigma) := \min\left\{ 1,\ \max\left\{ n^{-p},\ n^{-p/(2p-1)} \sigma^{(2p-2)/(2p-1)},\ \frac{\sigma}{\sqrt{n}} \right\} \right\}.
+\end{equation}
+There exist absolute positive constants $c_1, C_1, C_2$ such that for every $n \ge 2$ and every $\sigma \ge 0$,
+\begin{equation}\label{eq:two-sided}
+  c_1 \exp\!\big(-C_1\sqrt{\log n}\big)\, B_n(\sigma)
+  \;\le\; R_n^{\mathrm{real}}(\sigma)
+  \;\le\; R_n^{+}(\sigma)
+  \;\le\; C_2 (1 + \log n)^{84}\, B_n(\sigma).
+\end{equation}
+Consequently, for every $\alpha \ge 0$, both $R_n = R_n^{\mathrm{real}}$ and $R_n = R_n^{+}$ satisfy
+\begin{equation}\label{eq:exponent}
+  \lim_{n\to\infty} \frac{-\log R_n(n^{-\alpha})}{\log n}
+  = E(\alpha) := \min\left\{ p,\ \frac{p + (2p-2)\alpha}{2p-1},\ \alpha + \frac{1}{2} \right\}.
+\end{equation}
+\end{theorem}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=5.0cm,y=3.2cm]
+  % Parameters: p = 1.27155, 2p-1 = 1.54311, 2p-2 = 0.54311
+  % Shaded polynomial exponent gap for 0.5 < alpha < p
+  \fill[gray!18] (0.5,1.0) -- (0.77155,1.27155) -- (1.27155,1.27155) -- cycle;
+
+  % Axes
+  \draw[->] (0,0) -- (1.92,0) node[right] {$\alpha$};
+  \draw[->] (0,0) -- (0,1.52) node[above] {Exponent};
+
+  % Grid ticks
+  \draw (0.5,0.025) -- (0.5,-0.025) node[below=3pt] {$1/2$};
+  \draw (0.77155,0.025) -- (0.77155,-0.025) node[below=3pt] {$p-1/2$};
+  \draw (1.27155,0.025) -- (1.27155,-0.025) node[below=3pt] {$p$};
+  \draw (1.75,0.025) -- (1.75,-0.025) node[below=3pt] {$1.75$};
+
+  \draw (0.015,0.5) -- (-0.015,0.5) node[left=3pt] {$1/2$};
+  \draw (0.015,1.0) -- (-0.015,1.0) node[left=3pt] {$1$};
+  \draw (0.015,1.27155) -- (-0.015,1.27155) node[left=3pt] {$p$};
+
+  % Dotted reference lines
+  \draw[dotted,gray] (0.5,0) -- (0.5,1.0) -- (0,1.0);
+  \draw[dotted,gray] (1.27155,0) -- (1.27155,1.27155) -- (0,1.27155);
+  \draw[dotted,gray] (0.77155,0) -- (0.77155,1.27155);
+
+  % Naive max-of-two-terms exponent min(p, alpha + 1/2)
+  \draw[dashed,thick] (0.5,1.0) -- (0.77155,1.27155) -- (1.27155,1.27155);
+
+  % Exact exponent E(alpha)
+  \draw[very thick] (0,0.5) -- (0.5,1.0) -- (1.27155,1.27155) -- (1.85,1.27155);
+
+  % Junction markers
+  \fill (0.5,1.0) circle (2.0pt);
+  \fill (1.27155,1.27155) circle (2.0pt);
+
+  % Regime labels placed cleanly away from curves (separate nodes for crisp clearance)
+  \node[font=\small] at (0.24,0.36) {Statistical};
+  \node[font=\small] at (0.24,0.22) {$\alpha+1/2$};
+  \node[font=\small] at (0.98,0.74) {Intermediate};
+  \node[font=\footnotesize] at (0.98,0.60) {$(p+(2p-2)\alpha)/(2p-1)$};
+  \node[font=\small] at (1.58,1.04) {Noiseless silver};
+  \node[font=\small] at (1.58,0.90) {$p \approx 1.272$};
+  \node[font=\footnotesize] at (0.94,1.40) {Naive $\min\{p,\ \alpha+1/2\}$};
+\end{tikzpicture}
+\caption{Exact minimax polynomial exponent $E(\alpha) = \lim_{n\to\infty}(-\log R_n(n^{-\alpha})/\log n)$ (solid) versus the naive envelope $\min\{p,\alpha+1/2\}$ (dashed) for $\sigma = n^{-\alpha}$. The shaded triangle over $\alpha \in (1/2, p)$ shows the strict polynomial-order loss suffered by plain predetermined-step SGD in the intermediate noise regime.}
+\label{fig:exponent}
+\end{figure}
+
+\subsection{Why a third polynomial exponent appears: a worked scaling calculation}
+\label{sec:central-idea}
+
+Before developing the machinery, we explain the central mechanism on a concrete toy schedule. Suppose one repeats a deterministic silver-like block of length $m = n/b$ (which achieves effective step-sum mass $T \asymp m^p = (n/b)^p$ and noiseless error $\asymp T^{-1}$) a total of $b \in [1, n]$ times. After $b$ independent blocks, the deterministic suboptimality shrinks by $1/b$ to
+\[
+  \text{deterministic error} \asymp \frac{1}{bT} \asymp b^{p-1} n^{-p}.
+\]
+On the other hand, if the schedule has step sum $S \asymp b T$ and sum of squared steps $V \asymp b T^2$ (since each silver block concentrates $\ell_2$ mass on its largest step of order $T$), then the fresh-coordinate Huber noise construction of Section~\ref{sec:lower-huber} produces noise suboptimality
+\[
+  \text{noise error} \asymp \frac{\sigma^2 V}{S} \asymp T \sigma^2 \asymp n^p b^{-p} \sigma^2.
+\]
+Balancing $b^{p-1} n^{-p} = n^p b^{-p} \sigma^2$ yields the unique optimal block count $b_* \asymp (n^{2p} \sigma^2)^{1/(2p-1)}$, which lies strictly inside $(1, n)$ precisely when $n^{-p} \ll \sigma \ll n^{-1/2}$ (i.e.\ $1/2 < \alpha < p$). At $b = b_*$, both terms equal
+\[
+  n^{-p/(2p-1)} \sigma^{(2p-2)/(2p-1)} = n^{-(p + (2p-2)\alpha)/(2p-1)}.
+\]
+The key structural obstacle on both sides of the proof is to make this trade-off hold for \emph{general} schedules and \emph{nonlinear} smooth convex functions with adaptive martingale noise:
+\begin{enumerate}
+  \item \textbf{Upper bound (Sections~\ref{sec:join}--\ref{sec:upper}):} Ordinary deterministic silver recursion composes equal-mass blocks, which would compound the stochastic noise weight exponentially along deep right-leaning paths. We derive an exact \emph{stochastic composition identity} (Lemma~\ref{lem:join}) and build an asymmetric \emph{balanced noise tree} (Proposition~\ref{prop:tree}) that switches to small left splits ($r = D^{-10}$) whenever the right-turn imbalance reaches a threshold $k = \lceil\log_{8/7}(D^3)\rceil$. This keeps the block noise factor polylogarithmic ($w = O(D^{83})$) while preserving mass $T \asymp m^p / \mathrm{polylog}(m)$. Repeating one block and telescoping suffix means yields the upper bound in~\eqref{eq:two-sided}.
+  \item \textbf{Lower bound (Sections~\ref{sec:lower-huber}--\ref{sec:signed}):} Any schedule with positive step sum $S > 0$ (or positive running-maximum partial sum $M_n > 0$ for signed schedules) has an \emph{effective step count} $M := S^2/V \in [1,n]$ (or $M := M_n^2 / \sum d_i^2$, where $d_i$ are the increments of the running-maximum partial step sum; schedules with $M_n < 1$ immediately incur $R > 1/6$). Two elementary Huber constructions give $R \ge 1/(2+4S)$ and $R \ge \sigma^2 V/(2+4S)$, hence $R^2 \ge \sigma^2/(36 M)$ whenever $S \ge 1$ (Lemma~\ref{lem:huber}). To force the deterministic side to pay $M^{p-1} n^{-p}$ without citing unrefereed preprints, we construct a logarithmic-spiral invariant region $\mathcal{D}$ valid for \emph{signed} reverse steps (Lemma~\ref{lem:spiral}), couple transfers across selected steps $b_i > 2$ into a $1$-smooth convex objective (Lemma~\ref{lem:transfer}), prove a submodular selection-minimization bound $(V_\Lambda/c)^v \le a^v n + \Lambda^v$ (Proposition~\ref{prop:selection}), and deduce an explicit rank bound on the sorted increments $d_{(j)}$ that implies $R \ge c_1 e^{-C_1\sqrt{\log n}} n^{-p} M^{p-1}$ (Proposition~\ref{prop:rank-lb}). Eliminating $M$ produces the three-regime lower bound in~\eqref{eq:two-sided}.
+\end{enumerate}
+
+\subsection{Scope, prior work, and independence from unrefereed preprints}
+\label{sec:prior-work}
+
+\paragraph{Scope.} Theorem~\ref{thm:main} concerns \emph{plain} predetermined-step SGD~\eqref{eq:sgd} without iterate averaging or momentum. When averaging or momentum is permitted, Lan's accelerated stochastic gradient method~\cite{Lan2012} achieves $O(n^{-2} + \sigma/\sqrt{n})$ with no intermediate transition regime. Thus the intermediate exponent $(p+(2p-2)\alpha)/(2p-1)$ is a genuine structural feature of last-iterate scalar-step SGD.
+
+\paragraph{Prior work.} In the deterministic setting ($\sigma = 0$), Altschuler and Parrilo~\cite{AltschulerParrilo2023} introduced the silver stepsize schedule achieving $O(n^{-p})$, and Grimmer, Shu, and Wang~\cite{GrimmerShuWang2024} developed a general deterministic stepsize composition calculus that inspires our Section~\ref{sec:join}. In the deterministic lower-bound direction, Jung, Cho, and Yun~\cite{JungChoYun2026} established non-anytime lower bounds of order $\Omega(n^{-1.450\dots})$ via checkpoint selection, Ye and Liu~\cite{YeLiu2026} sharpened this to the near-silver bound $\Omega(n^{-p-o(1)})$ via checkpoint selection and gradient bending (and noted a logarithmic spiral in their discussion of refinements), and Jeong and Hong~\cite{JeongHong2026} obtained the sharp constant-factor lower bound $\Omega(n^{-p})$ for arbitrary real schedules. In the stochastic setting, Bai, Zeng, and Zhou~\cite{BaiZengZhou2025} and Bai and Zhou~\cite{BaiZhou2026} studied large and silver stepsizes for smooth \emph{strongly convex} objectives (characterizing optimal one- and two-step schedules). For smooth non-strongly convex objectives, Grimmer and Shen~\cite{GrimmerShen2026} obtained an exact last-iterate performance estimation analysis for short steps $h \in [0, 3/2]^n$ and proved unique minimax optimality of a monotonically decreasing schedule when $\sigma^2 = \Omega(n^{-1/2})$ ($\alpha \le 1/4$ under $\sigma = n^{-\alpha}$), leaving the low- and intermediate-noise regimes with long steps open; Condat and Richt\'arik~\cite{CondatRichtarik2026} extended that short-step analysis to proximal SGD.
+
+\begin{remark}[Independence from unrefereed preprints]\label{rem:self-contained}
+In December 2026, for a fixed nonnegative schedule $h \in [0,\infty)^n$ with $\sum_{i=0}^{n-1} h_i > 0$, effective step count $M(h) := (\sum_i h_i)^2 / \sum_i h_i^2$, and noiseless worst-case error $R(h, 0)$, Li~\cite{Li2026Entropy,Li2026Geometry} formulated a deterministic R\'enyi-entropy lower bound $R(h, 0) \ge c n^{-p} M(h)^{p-1}$ using the step-count bound of Jeong and Hong~\cite{JeongHong2026}. Combining Li's fixed-schedule inequality directly with our Lemma~\ref{lem:huber} and taking the infimum over $h \in [0,\infty)^n$ would sharpen the lower-bound prefactor in~\eqref{eq:two-sided} for nonnegative schedules from $c_1 \exp(-C_1\sqrt{\log n})$ to an absolute constant $c > 0$. However, because~\cite{Li2026Geometry,Li2026Entropy,JeongHong2026} are unrefereed preprints, Theorem~\ref{thm:main} does \emph{not} invoke any of them: every inequality used in our proof of~\eqref{eq:two-sided} and~\eqref{eq:exponent} is proved from first principles inside this paper, and holds simultaneously for arbitrary real (signed) schedules.
+\end{remark}
+
+\subsection{Notation, parameters, algorithm box, and proof roadmap}
+\label{sec:roadmap}
+
+Tables~\ref{tab:notation} and~\ref{tab:deps} summarize the symbols, parameter choices, and logical dependencies used throughout the paper; symbols used only locally inside one proof are marked `(local)`. Algorithm~1 (Figure~\ref{fig:alg}) states the complete upper-bound schedule construction in implementable form, citing the defining subsection on every line. All lemmas trace back solely to convex smoothness interpolation and elementary calculus.
+
+\begin{figure}[t]
+\centering
+\begin{minipage}{0.96\linewidth}
+\hrule height 0.8pt
+\vspace{4pt}
+\noindent\textbf{Algorithm 1:} Predetermined-step SGD schedule achieving $O((1+\log n)^{84} B_n(\sigma))$
+\vspace{3pt}
+\hrule height 0.4pt
+\vspace{4pt}
+\small\raggedright
+\noindent\textbf{Inputs:} Query budget $n \ge 2$, noise scale $\sigma \ge 0$ (variance bound $\sigma^2$); explicit constants $U_{\min} := e^{49}$ (Subsec.~\ref{subsec:tree}, Prop.~\ref{prop:tree}) and $C_0 := 20480^p$ (Subsec.~\ref{subsec:upper-cases}).\par
+\noindent\textbf{Output:} Nonnegative predetermined schedule $h = (h_0, \dots, h_{n-1}) \in [0,\infty)^n$.\par
+\begin{enumerate}
+  \setlength{\itemsep}{2pt}
+  \item \textbf{If $\sigma > \sqrt{n}$:} return $h := (0, \dots, 0)$ (Subsec.~\ref{subsec:upper-cases}, Case~1).
+  \item \textbf{If $n^{-1/2} \le \sigma \le \sqrt{n}$:} return $n$ identical steps $h_i := 1/(\sigma\sqrt{n})$ (Subsec.~\ref{subsec:upper-cases}, Case~3).
+  \item \textbf{If $0 \le \sigma < n^{-1/2}$:} set $U := \min\{n^p, (n\sigma^2)^{-1/(2-\nu)}\}$ (with $U := n^p$ if $\sigma = 0$) and $U_{\mathrm{red}} := U / (C_0(1+\log n)^{14})$ (Subsec.~\ref{subsec:upper-cases}, Case~2).
+  \item \textbf{If $U_{\mathrm{red}} < U_{\min}$:} return $n$ unit steps $h_i := 1$ (Subsec.~\ref{subsec:leaf}, Lemma~\ref{lem:leaf}; Subsec.~\ref{subsec:upper-cases}, Case~2).
+  \item \textbf{Otherwise ($U_{\mathrm{red}} \ge U_{\min}$):} set $D := 1 + \log U_{\mathrm{red}}$, $r := D^{-10}$, $t := D^{-60}$, $k := \lceil \log_{8/7}(D^3) \rceil$, and invoke \textsc{BuildBlock}$(U_{\mathrm{red}}, 0)$ recursively (Subsec.~\ref{subsec:tree}):
+  \begin{enumerate}
+    \setlength{\itemsep}{1pt}
+    \item \emph{Leaf ($M_u \le 4/r$):} return $\lfloor M_u - 1 \rfloor$ steps of size $1$ plus one step $M_u - 1 - \lfloor M_u - 1 \rfloor$ (if positive), with mass $T_u = M_u$ and $\gamma_u = 1$ (Subsec.~\ref{subsec:leaf}, Lemma~\ref{lem:leaf}).
+    \item \emph{Type-1 internal node ($M_u > 4/r$ and $j_u < k$):} build left child $A := \textsc{BuildBlock}(M_u/\rho, \max(-k, j_u - 3))$ and right child $B := \textsc{BuildBlock}(M_u/\rho, j_u + 2)$ (Subsec.~\ref{subsec:tree}).
+    \item \emph{Type-2 internal node ($M_u > 4/r$ and $j_u \ge k$):} with $F(L,R) := \frac{1}{2}(L+R+\sqrt{(L+R)^2+4LR})$ (Subsec.~\ref{subsec:local}), build left child $A := \textsc{BuildBlock}(r M_u/F(r,1), 0)$ and right child $B := \textsc{BuildBlock}(M_u/F(r,1), j_u)$ (Subsec.~\ref{subsec:tree}).
+    \item \emph{Stochastic join:} given child masses $(L, R) = (T_A, T_B)$ with $x := L/R$, $d := 1/R$, and $(\gamma_A, \gamma_B)$, define $K(z) := 1 + t + 2(x + xz - t(1-d))/(1 - xz)$ and compute the unique root $z \in (0, \min(1.1, 0.55/x))$ of the strictly increasing cubic $z^2 K(z) = \gamma_A$ in~\eqref{eq:implicit} (exact in real arithmetic; bracketed on $[0, \min(1.1, 0.55/x)]$), set $\Delta := L z$, $\mu := 1 + \Delta$, $T_u := L + R + \Delta$, and $\gamma_u := (K(z)\gamma_B R^2 - 2t)/T_u^2$; return the concatenated block $A \Vert (\mu) \Vert B$ (Subsec.~\ref{subsec:join}, Lemma~\ref{lem:join}; Subsec.~\ref{subsec:local}, Lemma~\ref{lem:local}).
+  \end{enumerate}
+  \item Let $I$ be the returned block of length $m := |I| \le n$; set $b := \lfloor n/m \rfloor$, repeat $I$ a total of $b$ times, and append $n - bm$ zero steps (Subsec.~\ref{subsec:upper-cases}, Case~2).
+\end{enumerate}
+\vspace{2pt}
+\hrule height 0.8pt
+\end{minipage}
+\caption{Pseudocode of the predetermined-step schedule proving Proposition~\ref{prop:upper}. Every symbol matches Table~\ref{tab:notation}, and each step cites its defining subsection.}
+\label{fig:alg}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Symbol & Role & Value or Range & Section \\
+\midrule
+$n,\ \sigma,\ \alpha$ & Horizon, noise scale, exponent & $n\ge 2$, $\sigma\ge 0$ (var.\ $\le\sigma^2$), $\sigma=n^{-\alpha}$ & \ref{sec:intro} \\
+$p,\ \nu,\ \rho$ & Silver constants & $p=\log_2(1+\sqrt{2}),\ \nu=1/p,\ \rho=1+\sqrt{2}$ & \ref{sec:intro} \\
+$Q_{ij}$ & Smooth convex gap & $2(f_i-f_j)-2\ip{g_j}{x_i-x_j}-\norm{g_i-g_j}^2\ge 0$ & \ref{sec:join} \\
+$T,\ P_I(\gamma),\ w$ & Block mass, cert., noise & $T=1+\sum_{i\in I}h_i,\ P_I(\gamma)\ge -wT^2\sigma^2$ & \ref{sec:join} \\
+$F(L,R),\ e,\ J$ & Ideal mass, defect, factor & $e=1-\gamma,\ J=KR^2/T^2$ (local in Secs.~\ref{sec:join}--\ref{sec:tree}) & \ref{sec:tree} \\
+$D,\ r,\ t,\ k$ & Tree parameters (for $U_{\mathrm{red}}$) & $D=1+\log U_{\mathrm{red}},\ r=D^{-10},\ t=D^{-60},\ k=\lceil\log_{8/7}D^3\rceil$ & \ref{sec:tree} \\
+$U_{\min},\ C_{\mathrm{tree}},\ C_0$ & Tree threshold \& constants & $U_{\min}=e^{49}$, $C_{\mathrm{tree}}=15000$, $C_0=20480^p$ & \ref{sec:tree}--\ref{sec:upper} \\
+$\beta,\ c,\ W,\ a$ & Spiral parameters (local) & $\beta\in(0,1/4),\ c=1+O(\beta),\ W=B(\theta_0)^{(2)}$ & \ref{sec:spiral} \\
+$P,\ v$ & Perturbed exponent (local) & $P=\log_2(1+\sqrt{1+c})=p+O(\beta),\ v=1/P$ & \ref{sec:selection} \\
+$P_j,\ M_j,\ d_i$ & Running-max increments & $P_j=\sum_{i<j}h_i,\ M_j=\max_{r\le j}P_r,\ d_i=M_{i+1}-M_i$ & \ref{sec:lower} \\
+\bottomrule
+\end{tabular}
+\caption{Principal symbols and parameter choices. Inputs are $(n,\sigma)$ and schedule $h$; entries marked `(local)' are scoped to the indicated sections. All constants $c_i, C_i$ are absolute positive numbers independent of $n, \sigma, d, f, h$.}
+\label{tab:notation}
+\end{table}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Result & Supplies & Used by \\
+\midrule
+Lem.~\ref{lem:leaf} (Leaf block) & Parameters $(1, 4T)$ for short-step block of mass $T\ge 1$ & Prop.~\ref{prop:tree}, Prop.~\ref{prop:upper} \\
+Lem.~\ref{lem:join} (Stochastic join) & Exact join identity and noise recurrence~\eqref{eq:noisejoin} & Lem.~\ref{lem:local}, Prop.~\ref{prop:tree} \\
+Lem.~\ref{lem:local} (Local estimates) & Implicit root $z$ and defect bound~\eqref{eq:noiseerr} ($x$ near $1$ or $0$) & Prop.~\ref{prop:tree} \\
+Prop.~\ref{prop:tree} (Noise tree) & Block: $T\in[U/2,2U]$, $|I|\le CU^\nu D^{10}$, $\gamma\ge 3/4$, $w\le CD^{83}$ & Prop.~\ref{prop:upper} \\
+Prop.~\ref{prop:upper} (Upper bound) & $R_n^{+}(\sigma) \le C_2(1+\log n)^{84} B_n(\sigma)$ & Thm.~\ref{thm:main} \\
+\midrule
+Lem.~\ref{lem:huber} (Huber tests) & $R\ge 1/(2+4M_n)$ and $R\ge \sigma^2(\sum d_i^2)/(2+4M_n)$ & Thm.~\ref{thm:main} \\
+Lem.~\ref{lem:spiral} (Spiral invariant) & Reverse-step invariance of $\mathcal{D}$ for all $\tau\in\R$ & Lem.~\ref{lem:transfer} \\
+Lem.~\ref{lem:transfer} (Multi-transfer) & Decoupled $1$-smooth objective giving~\eqref{eq:opttransfer} & Prop.~\ref{prop:rank-lb} \\
+Prop.~\ref{prop:selection} (Selection bound) & $(V_\Lambda(d)/c)^v \le a^v n + \Lambda^v$ for nonnegative lists & Prop.~\ref{prop:rank-lb} \\
+Prop.~\ref{prop:rank-lb} (Effective steps) & $R \ge c_1 e^{-C_1\sqrt{\log n}} n^{-p} M^{p-1}$ for real schedules & Thm.~\ref{thm:main} \\
+\bottomrule
+\end{tabular}
+\caption{Lemma dependency map. Upper-bound and lower-bound branches meet in Section~\ref{sec:signed} to prove Theorem~\ref{thm:main}.}
+\label{tab:deps}
+\end{table}
+
+\section{A stochastic composition identity}
+\label{sec:join}
+
+Throughout Sections~\ref{sec:join}--\ref{sec:upper}, all step sizes $h_i$ are nonnegative, $(f,x_0)\in\mathcal{F}_d$, and $\xi\in\mathcal{O}_d(\sigma)$. Write $f_i := f(x_i)$ and $g_i := \nabla f(x_i)$. For any two points $x_i, x_j \in \R^d$, define the convex smoothness interpolation quantity
+\begin{equation}\label{eq:Qij}
+  Q_{ij} := 2(f_i - f_j) - 2\ip{g_j}{x_i - x_j} - \norm{g_i - g_j}^2.
+\end{equation}
+We have $Q_{ij} \ge 0$ unconditionally: the auxiliary function $\tilde{f}(x) := f(x) - f(x_j) - \ip{g_j}{x - x_j}$ is convex with $1$-Lipschitz gradient and global minimum $\tilde{f}(x_j) = 0$, so a unit gradient step from $x_i$ satisfies $0 \le \tilde{f}(x_i - \nabla \tilde{f}(x_i)) \le \tilde{f}(x_i) - \frac{1}{2}\norm{\nabla \tilde{f}(x_i)}^2 = \frac{1}{2} Q_{ij}$.
+
+For a contiguous index block $I = \{i_0, i_0+1, \dots, q-1\}$ of steps starting at $x_{i_0}$ and ending at $x_q$, define its \emph{mass} $T := 1 + \sum_{i\in I} h_i$ and, for any scalar $\gamma \in \R$, its \emph{certificate}
+\begin{equation}\label{eq:PI}
+  P_I(\gamma) := \E\!\left[ \sum_{i\in I} h_i\big(2(f_i - f_q) + (1 - h_i)\norm{g_i}^2\big) - (\gamma T^2 - T)\norm{g_q}^2 \right].
+\end{equation}
+We say that block $I$ has \emph{parameters} $(\gamma, w)$ if
+\[
+  P_I(\gamma) \ge -w T^2 \sigma^2
+\]
+holds for every $d \ge 1$, every $1$-smooth convex $f$ attaining its minimum at some $x_* \in \R^d$, every $\mathcal{F}_{i_0}$-measurable square-integrable starting iterate $x_{i_0}$ (meaning $\E\norm{x_{i_0} - x_*}^2 < \infty$), and every admissible martingale-difference oracle $\xi \in \mathcal{O}_d(\sigma)$. Note that by $1$-Lipschitzness of $\nabla f$ and $\nabla f(x_*) = 0$, we have $\norm{g_i} \le \norm{x_i - x_*}$ and hence $\norm{x_{i+1} - x_*} \le (1 + |h_i|)\norm{x_i - x_*} + |h_i|\norm{\xi_i}$; since $\E\norm{\xi_i}^2 \le \sigma^2 < \infty$, induction shows that square-integrability of $x_{i_0}$ (and in particular $\norm{x_0 - x_*} \le 1$ in~\eqref{eq:sgd}) implies $\E\norm{x_i - x_*}^2 < \infty$, $\E\norm{g_i}^2 < \infty$, and $\E|f_i - f(x_*)| \le \frac{1}{2}\E\norm{x_i - x_*}^2 < \infty$ for every subsequent iterate $x_i$. Consequently every expectation appearing in $P_I(\gamma)$, $Q_{ij}$, and $\ip{g_i}{\xi_j}$ below is well-defined and finite, and all martingale expectations condition on the full filtration $\mathcal{F}_i$.
+
+\subsection{Short-step leaf block}
+\label{subsec:leaf}
+
+\begin{lemma}[Short-step leaf block]\label{lem:leaf}
+For any prescribed mass $T \ge 1$, the block $I$ consisting of $\lfloor T-1 \rfloor$ steps of size $1$ followed by one step of size $T - 1 - \lfloor T-1 \rfloor$ (omitted if zero) has mass $T$, at most $\lceil T-1 \rceil \le T$ steps, and parameters $(1, 4T)$.
+\end{lemma}
+
+\begin{proof}
+If $T = 1$, then $I = \emptyset$ and $P_I(1) = 0$. Assume $T > 1$ and let $m = |I| = \lceil T-1 \rceil \le T$, so every step $h = h_i$ satisfies $0 < h \le 1$.
+
+First, for any step $i \in I$ with $d_i := g_i - g_{i+1}$, adding $Q_{i,i+1} \ge 0$ and $Q_{i+1,i} \ge 0$ gives
+\[
+  2\ip{d_i}{x_i - x_{i+1}} - 2\norm{d_i}^2 \ge 0 \implies h_i\ip{d_i}{g_i + \xi_i} \ge \norm{d_i}^2.
+\]
+Expanding $\norm{g_{i+1}}^2 = \norm{g_i - d_i}^2$ and using $\frac{2}{h_i} - 1 \ge 1$ (as $0 < h_i \le 1$), we obtain
+\begin{align*}
+  \norm{g_{i+1}}^2
+  &= \norm{g_i}^2 - 2\ip{g_i}{d_i} + \norm{d_i}^2
+   \le \norm{g_i}^2 - \left(\frac{2}{h_i}-1\right)\norm{d_i}^2 + 2\ip{d_i}{\xi_i} \\
+  &\le \norm{g_i}^2 + \norm{\xi_i}^2 - \norm{d_i - \xi_i}^2
+   \le \norm{g_i}^2 + \norm{\xi_i}^2.
+\end{align*}
+Taking expectations yields $\E\norm{g_{i+1}}^2 \le \E\norm{g_i}^2 + \sigma^2$, hence $\E\norm{g_j}^2 \ge \E\norm{g_q}^2 - m\sigma^2 \ge \E\norm{g_q}^2 - T\sigma^2$ for every $j \in I \cup \{q\}$.
+
+Second, $Q_{i,i+1} \ge 0$ expands via $x_i - x_{i+1} = h_i(g_i + \xi_i)$ to
+\[
+  2(f_i - f_{i+1}) \ge h_i(\norm{g_i}^2 + \norm{g_{i+1}}^2) + (1 - h_i)\norm{d_i}^2 + 2h_i\ip{g_{i+1}}{\xi_i}.
+\]
+Drop the nonnegative term $(1-h_i)\norm{d_i}^2$. Let $\tilde{g}_{i+1} := \nabla f(x_i - h_i g_i)$, which is $\mathcal{F}_i$-measurable, so $\E[\ip{\tilde{g}_{i+1}}{\xi_i} \mid \mathcal{F}_i] = 0$. By $1$-Lipschitzness of $\nabla f$, $\norm{g_{i+1} - \tilde{g}_{i+1}} \le h_i \norm{\xi_i}$, so Cauchy--Schwarz gives $\E\ip{g_{i+1}}{\xi_i} \ge -h_i \sigma^2$, hence
+\[
+  2\E(f_i - f_{i+1}) \ge h_i \E(\norm{g_i}^2 + \norm{g_{i+1}}^2) - 2 h_i^2 \sigma^2.
+\]
+Summing from $j = i$ to $q-1$, substituting $\E\norm{g_j}^2 \ge \E\norm{g_q}^2 - T\sigma^2$ in every gradient-square term (including $(1-h_i)\norm{g_i}^2 \ge 0$), and using the identity $\sum_{i\in I} h_i (2\sum_{j \in I,\, j\ge i} h_j + 1 - h_i) = (T-1)^2 + (T-1) = T^2 - T$, we find
+\[
+  P_I(1) \ge -\sigma^2 \sum_{i\in I} h_i\left( \sum_{j \in I,\, j\ge i} (2 h_j T + 2 h_j^2) + (1-h_i)T \right).
+\]
+Since $h_j \le 1 \le T$ and $\sum_{i\in I} h_i = T-1$, the inner sum is at most $4(T-1)T + T \le 4T^2$, and the outer sum is at most $4(T-1)T^2 \le 4 T^3$. Thus $P_I(1) \ge -4T \cdot T^2 \sigma^2$.
+\end{proof}
+
+\subsection{Stochastic block join}
+\label{subsec:join}
+
+Next, we compose two blocks $A$ and $B$ separated by a single connecting step $\mu > 1$. Let $A$ be a contiguous block of mass $L$ ending at iterate $x_m$, followed by step $h_m = \mu := 1 + \Delta$ with $0 < \Delta < R$, followed immediately by block $B$ of mass $R$ starting at $x_{m+1}$ and ending at $x_q$. The joined block $I = A \cup \{m\} \cup B$ has mass
+\[
+  T = 1 + (L-1) + (1+\Delta) + (R-1) = L + R + \Delta.
+\]
+Write $u := g_m$, $v := g_q$, $s := R - 1$, $\Delta_f := f_m - f_q$, and
+\[
+  H := \sum_{i\in B} h_i g_i, \qquad Z := \mu \xi_m + \sum_{i\in B} h_i \xi_i.
+\]
+For a positive parameter $t > 0$, define
+\begin{equation}\label{eq:join-coeffs}
+  b := \frac{L + \Delta - t(R-1)}{R - \Delta}, \qquad a := b + t, \qquad K := 1 + a + b,
+\end{equation}
+and the nonnegative combination of interpolation terms (when $b \ge 0$, hence $a > 0$)
+\[
+  \mathcal{Q} := \sum_{i\in B} h_i(a Q_{mi} + b Q_{qi}) + b Q_{mq} + b\Delta Q_{qm}.
+\]
+
+\begin{lemma}[Stochastic composition identity]\label{lem:join}
+For arbitrary real scalars $\gamma_A, \gamma_B, \gamma$ and any $t > 0$,
+\begin{align}
+  P_I(\gamma)
+  &= P_A(\gamma_A) + K P_B(\gamma_B) + \E[\mathcal{Q}]
+     + \E\!\big[(\gamma_A L^2 - K\Delta^2)\norm{u}^2 + (K\gamma_B R^2 - \gamma T^2 - t)\norm{v}^2\big] \nonumber\\
+  &\quad + \E\!\big[t\norm{H + \Delta u}^2 + 2\ip{a H + b v}{Z}\big]. \label{eq:join-id}
+\end{align}
+In particular, if $A$ has parameters $(\gamma_A, w_A)$, $B$ has parameters $(\gamma_B, w_B)$, $b \ge 0$, and $(\Delta, \gamma)$ satisfy
+\begin{equation}\label{eq:join-choice}
+  K\Delta^2 = \gamma_A L^2, \qquad \gamma = \frac{K\gamma_B R^2 - 2t}{T^2},
+\end{equation}
+then the joined block $I$ has parameters $(\gamma, w)$ with
+\begin{equation}\label{eq:noisejoin}
+  w = \left(\frac{L}{T}\right)^2 w_A + \frac{K R^2}{T^2} w_B + \frac{a^2 + b^2}{t}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $\widetilde{P}_B := \sum_{i\in B} h_i(2(f_i - f_q) + (1-h_i)\norm{g_i}^2) - D_B\norm{v}^2$ for the random integrand of $P_B(\gamma_B)$, where $D_B := \gamma_B R^2 - R$. We expand the four expectations appearing in $\E[\mathcal{Q}]$.
+
+For $i \in B$, we have $x_m - x_i = \mu(g_m + \xi_m) + \sum_{j \in B,\, j < i} h_j(g_j + \xi_j)$. By martingale orthogonality~\eqref{eq:oracle}, $\E\ip{g_i}{\xi_j} = 0$ whenever $i \le j$. Therefore, in expectation,
+\[
+  \E\!\left[\sum_{i\in B} \sum_{j\in B,\, j < i} h_i h_j \ip{g_i}{\xi_j}\right]
+  = \E\!\left[\sum_{i\in B} \sum_{j\in B} h_i h_j \ip{g_i}{\xi_j}\right]
+  = \E\ip{H}{\sum_{j\in B} h_j \xi_j}.
+\]
+Using also $2\sum_{j<i} h_i h_j \ip{g_i}{g_j} = \norm{H}^2 - \sum_{i\in B} h_i^2\norm{g_i}^2$ and $2(1-\mu) = -2\Delta$, we obtain
+\begin{align*}
+  \E\!\left[\sum_{i\in B} h_i Q_{mi}\right]
+  &= \E\big[2s\Delta_f - \widetilde{P}_B - D_B\norm{v}^2 - s\norm{u}^2 - \norm{H}^2 - 2\ip{H}{\Delta u + Z}\big].
+\end{align*}
+Similarly, $x_q - x_i = -\sum_{j\in B,\, j \ge i} h_j(g_j + \xi_j)$ involves only indices $j \ge i$, so every noise term $\E\ip{g_i}{\xi_j}$ vanishes identically, and $2\sum_{j\ge i} h_i h_j \ip{g_i}{g_j} = \norm{H}^2 + \sum_{i\in B} h_i^2 \norm{g_i}^2$, yielding
+\begin{align*}
+  \E\!\left[\sum_{i\in B} h_i Q_{qi}\right]
+  &= \E\big[-\widetilde{P}_B - (D_B + s)\norm{v}^2 + \norm{H}^2 + 2\ip{H}{v}\big].
+\end{align*}
+Using $x_m - x_q = \mu u + H + Z$ and $\E\ip{u}{Z} = 0$ (since $u = g_m$ is $\mathcal{F}_m$-measurable), direct expansion of~\eqref{eq:Qij} gives
+\begin{align*}
+  \E[Q_{mq}] &= \E\big[2\Delta_f - \norm{u}^2 - \norm{v}^2 - 2\ip{v}{H + \Delta u + Z}\big], \\
+  \E[Q_{qm}] &= \E\big[-2\Delta_f + (2\mu - 1)\norm{u}^2 - \norm{v}^2 + 2\ip{u}{H + v}\big].
+\end{align*}
+On the other hand, splitting $f_i - f_q = (f_i - f_m) + \Delta_f$ for $i \in A$ gives
+\[
+  P_I(\gamma) - P_A(\gamma_A)
+  = \E\big[\widetilde{P}_B + 2(L - 1 + \mu)\Delta_f + (\gamma_A L^2 - L + \mu(1-\mu))\norm{u}^2 + (D_B - (\gamma T^2 - T))\norm{v}^2\big].
+\]
+From~\eqref{eq:join-coeffs} we have $a - b = t$, $K = 1 + a + b$, and $a s + b(1-\Delta) = (b+t)(R-1) + b(1-\Delta) = b(R-\Delta) + t(R-1) = L + \Delta = L - 1 + \mu$. Substituting the four expanded expectations into the right-hand side of~\eqref{eq:join-id} cancels the coefficients of $\Delta_f$, $\norm{H}^2$, $\ip{H}{u}$, $\ip{H}{v}$, $\ip{u}{v}$, $\norm{u}^2$, and $\norm{v}^2$ identically (verified symbolically in \texttt{verify\_sgd\_exponent.py}), establishing~\eqref{eq:join-id}.
+
+Now impose~\eqref{eq:join-choice} and $b \ge 0$. Then $a = b + t > 0$, so $\mathcal{Q} \ge 0$; the $\norm{u}^2$ coefficient vanishes; and the $\norm{v}^2$ coefficient equals $+t$. Since $\E\ip{u}{Z} = 0$, we may insert $2a\Delta\E\ip{u}{Z} = 0$ and complete two squares:
+\[
+  \E\big[t\norm{H + \Delta u}^2 + t\norm{v}^2 + 2\ip{a(H+\Delta u) + bv}{Z}\big]
+  \ge -\frac{a^2 + b^2}{t}\E\norm{Z}^2.
+\]
+Because $(\xi_j)$ is a martingale-difference sequence, its cross terms vanish in expectation, so
+\[
+  \E\norm{Z}^2 = \mu^2\E\norm{\xi_m}^2 + \sum_{i\in B} h_i^2\E\norm{\xi_i}^2
+  \le \left(\mu^2 + \sum_{i\in B} h_i^2\right)\sigma^2
+  \le \left(\mu + \sum_{i\in B} h_i\right)^2 \sigma^2
+  = (R + \Delta)^2 \sigma^2 \le T^2 \sigma^2.
+\]
+Substituting $P_A(\gamma_A) \ge -w_A L^2 \sigma^2$ and $P_B(\gamma_B) \ge -w_B R^2 \sigma^2$ into~\eqref{eq:join-id} yields $P_I(\gamma) \ge -w T^2 \sigma^2$ with $w$ given by~\eqref{eq:noisejoin}.
+\end{proof}
+
+\section{Balancing the noise across an asymmetric composition tree}
+\label{sec:tree}
+
+In~\eqref{eq:noisejoin}, the multiplier $J := KR^2/T^2$ on the right child's noise factor $w_B$ is close to $1$, whereas the left multiplier $(L/T)^2$ is strictly less than $1$. An ordinary balanced binary tree would repeatedly add a fixed fraction of the left noise to the right noise along deep right-leaning paths. To avoid exponential blow-up, we first establish sharp local perturbation estimates for the join equation~\eqref{eq:join-choice}, and then construct a composition tree that switches to small left splits whenever right turns outnumber left turns past a logarithmic threshold.
+
+\subsection{Local perturbation estimates for the join}
+\label{subsec:local}
+
+Define the ideal join mass (corresponding to $\gamma_A = \gamma_B = 1$, $t = 0$) by
+\[
+  F(L, R) := \frac{1}{2}\!\left(L + R + \sqrt{(L+R)^2 + 4LR}\right), \qquad \Delta_0 := \frac{LR}{F(L,R)}.
+\]
+Notice that $F$ is homogeneous of degree $1$ and strictly increasing in both arguments, with $F(1,1) = 1+\sqrt{2} = \rho$ and $1 + r < F(r,1) < 1 + 2r$ for every $r > 0$ (since $(1+r)^2 < (1+r)^2 + 4r < (1+3r)^2$).
+
+Write $e_A := 1 - \gamma_A$, $e_B := 1 - \gamma_B$, $e := 1 - \gamma$, $x := L/R$, $d := 1/R$, and $y := \Delta/R = xz$. In these variables,~\eqref{eq:join-coeffs} and the first equation of~\eqref{eq:join-choice} become
+\begin{equation}\label{eq:implicit}
+  z^2 K = 1 - e_A, \qquad K = 1 + t + 2\,\frac{x + xz - t(1-d)}{1 - xz},
+\end{equation}
+with $T/R = 1 + x + y$ and $J := KR^2/T^2 = K/(1+x+y)^2$.
+
+\begin{lemma}[Local perturbation estimates]\label{lem:local}
+Set $\varepsilon_0 := 10^{-3}$, $\delta_0 := 10^{-3}$, and $C_* := 600$. For every $x \in (0, 11/10]$, $d \in [0, 1]$, $|e_A| \le \varepsilon_0$, $|e_B| \le \varepsilon_0$, and $t \in [0, \min(\varepsilon_0, x)]$:
+\begin{enumerate}
+  \item Equation~\eqref{eq:implicit} has a unique solution $z = z(x, d, e_A, t)$ in $(0, 1/x)$, which lies in $[1/4, 1.1]$ with $0 < xz \le 0.55$, satisfies $b \ge 0$, and obeys
+  \begin{equation}\label{eq:T-J-bound}
+    \left|\frac{T}{F(L,R)} - 1\right| \le C_*(|e_A| + t), \qquad
+    |J - 1| \le C_*(|e_A| + t), \qquad
+    a^2 + b^2 \le 30.
+  \end{equation}
+  \item Moreover, whenever $|x - 1| \le \delta_0$ or $0 < x \le \delta_0$, the output defect $e = 1 - \gamma = 1 - J(1-e_B) + 2t/T^2$ and the left noise multiplier $(L/T)^2$ satisfy
+  \begin{equation}\label{eq:noiseerr}
+    |e| \le (1 + C_* t)|e_B| + \ell(x)|e_A| + C_* t, \qquad \left(\frac{L}{T}\right)^2 \le \ell(x),
+  \end{equation}
+  where $\ell(x) := 9/50$ for $|x - 1| \le \delta_0$ and $\ell(x) := C_* x^2$ for $0 < x \le \delta_0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Because $t \le x$ and $0 \le d \le 1$, we have $x - t(1-d) \ge 0$, so for $z \in [0, 1/x)$,
+\[
+  K(z) = 1 + t + 2\,\frac{x - t(1-d) + xz}{1 - xz} \ge 1, \qquad
+  \frac{\partial K}{\partial z} = \frac{2x(1 + x - t(1-d))}{(1 - xz)^2} > 0,
+\]
+and $b = \frac{x + xz - t(1-d)}{1 - xz} \ge 0$. Hence $\Phi(z) := z^2 K(z)$ is strictly increasing from $0$ to $+\infty$ on $[0, 1/x)$, yielding a unique root $z \in (0, 1/x)$ of $\Phi(z) = 1 - e_A \in [0.999, 1.001]$. Put $z_{\max} := \min(1.1, 0.55/x)$. If $x \le 0.5$, then $z_{\max} = 1.1$ and $\Phi(1.1) \ge 1.1^2 = 1.21 > 1.001$; if $0.5 < x \le 1.1$, then $z_{\max} = 0.55/x \ge 0.5$, $x z_{\max} = 0.55$, and $K(z_{\max}) \ge 1 + 2(0.5 + 0.55 - 0.001)/0.45 > 5.66$, so $\Phi(z_{\max}) \ge 0.25 \cdot 5.66 > 1.41 > 1.001$. Thus $z \le z_{\max}$, so $z \le 1.1$ and $y = xz \le 0.55$. Consequently $b \le (1.1 + 0.55)/0.45 = 11/3$, $a = b + t \le 11/3 + 10^{-3}$, $a^2 + b^2 < 30$, and $K(z) = 1 + a + b < 9$. Since $9(1/4)^2 = 9/16 < 0.999$, we also obtain $z \ge 1/4$.
+
+At $(e_A, t) = (0, 0)$, setting $A(x) := F(x, 1)$, $z_0(x) := 1/A(x)$, and $y_0(x) := x/A(x)$ satisfies $x = y_0 A$, hence $A^2(1-y_0) - (1+2x+y_0) = (x - y_0 A)(x + y_0) = 0$, giving $K_0 = A^2$, $z_0^2 K_0 = 1$, and $J_0 = K_0/A^2 = 1$. On the box $z \in [1/4, 1.1]$, $y \le 0.55$, $x \in (0, 1.1]$, $d \in [0, 1]$, we have the explicit partial bounds
+\[
+  \partial_z \Phi \ge 2z K \ge \frac{1}{2}, \qquad
+  |\partial_t \Phi| = z^2\left|1 - \frac{2(1-d)}{1-y}\right| \le 1.1^2 \cdot \frac{2}{0.45} < 6,
+\]
+whence $|\partial_{e_A} z| = 1/\partial_z \Phi \le 2$ and $|\partial_t z| = |\partial_t \Phi|/\partial_z \Phi < 12$. This gives $|T/F(L,R) - 1| = x|z - z_0|/A(x) \le |z - z_0| \le 2|e_A| + 12t \le C_*(|e_A| + t)$. Similarly, $|\partial_z K| \le 2(1.1)(2.1)/0.45^2 < 23$, $|\partial_t K| \le 2/0.45 < 5$, and $1 + x + y \ge 1$ imply $|\partial_z J| \le |\partial_z K| + 2x K < 23 + 2(1.1)(9) < 43$, so along the solution curve
+\[
+  \left|\frac{dJ}{de_A}\right| \le 43 \cdot 2 = 86 < C_*, \qquad
+  \left|\frac{dJ}{dt}\right| \le 5 + 43 \cdot 12 = 521 < C_* - 2.
+\]
+Integrating from $(0,0)$ establishes $|J - 1| \le C_*(|e_A| + t)$ and hence~\eqref{eq:T-J-bound}.
+
+For~\eqref{eq:noiseerr}, rewrite $e = e_B + (1-J)(1-e_B) + 2t/T^2$ and split
+\[
+  1 - J(x,d,e_A,t) = \big(1 - J(x,d,e_A,0)\big) + \big(J(x,d,e_A,0) - J(x,d,e_A,t)\big).
+\]
+By the bound $|dJ/dt| \le 521$, the second term has magnitude at most $521 t$, so its product with $|1-e_B| \le 1 + |e_B|$ plus $2t/T^2 \le 2t$ is at most $521 t |e_B| + 523 t \le C_* t |e_B| + C_* t$. For the first term ($t = 0$, where $J$ is independent of $d$), differentiating $\log J = \log(1+2x+y) - \log(1-y) - 2\log(1+x+y)$ and $2\log y + \log K = 2\log x + \log(1-e_A)$ yields
+\[
+  \frac{\partial \log J}{\partial y} = D - \frac{2}{1+x+y}, \qquad D := \frac{2(1+x)}{(1-y)(1+2x+y)}, \qquad
+  \frac{\partial y}{\partial e_A} = -\frac{1}{(1-e_A)(D + 2/y)}.
+\]
+\begin{itemize}
+  \item \emph{Case $|x - 1| \le 10^{-3}$:} The left-hand side of $(y/x)^2 (1+2x+y)/(1-y) = 1 - e_A$ increases in $y$ and decreases in $x$; at $y = 0.413$ and $x = 0.999$ it is $< 0.994 < 0.999$, while at $y = 0.416$ and $x = 1.001$ it is $> 1.010 > 1.001$, so $y \in [0.413, 0.416]$. On $x \in [0.999, 1.001]$ and $y \in [0.413, 0.416]$, direct interval bounds give $J \le 1.007$, $D \in [1.992, 2.010]$, and
+  \[
+    \left|\partial_{e_A} J(x, d, e_A, 0)\right|(1 + |e_B|)
+    \le 1.007 \cdot \frac{2.010 - 2/2.417}{0.999(1.992 + 2/0.416)} \cdot 1.001 < 0.176 < \frac{9}{50},
+  \]
+  while for all $t \in [0, 10^{-3}]$ the bound $|\partial_t z| < 12$ implies $y(x, d, e_A, t) \ge 0.413 - 12(1.001)10^{-3} > 0.400$, whence $(L/T)^2 = x^2/(1+x+y)^2 \le 1.001^2/2.399^2 < 0.1742 < 9/50$ (verified with exact rationals in \texttt{verify\_sgd\_exponent.py}).
+  \item \emph{Case $0 < x \le 10^{-3}$:} Here $y = xz \le 1.1 x \le 0.0011$, $1 - y \ge 0.99$, and $J \le (1 + 0.0031)/0.99 < 2$. Since the numerator of $D - 2/(1+x+y)$ equals $2(x^2 + 3xy + y + y^2)$, we obtain $|\partial_y \log J| \le 2(x^2 + 3.3x^2 + 1.1x + 1.21x^2)/0.99 < 3x$ and $|\partial_{e_A} y| = \frac{y}{(1-e_A)(2+yD)} \le \frac{1.1x}{0.999 \cdot 2} < 0.6 x$. Hence $|\partial_{e_A} J(x, d, e_A, 0)|(1+|e_B|) < 2 \cdot 3x \cdot 0.6x \cdot 1.001 < 4 x^2 < C_* x^2$, and $(L/T)^2 \le x^2 < C_* x^2$.
+\end{itemize}
+Combining the two terms of $1 - J$ proves~\eqref{eq:noiseerr}.
+\end{proof}
+
+\subsection{The balanced noise tree}
+\label{subsec:tree}
+
+\begin{proposition}[Balanced noise tree]\label{prop:tree}
+Set $U_{\min} := e^{49}$ and $C_{\mathrm{tree}} := 15000$. For every real $U \ge U_{\min}$, with $D := 1 + \log U \ge 50$, there exists a nonnegative step-size block $I$ of mass $T \in [U/2, 2U]$, length $|I| \le 20 U^\nu D^{10}$, and parameters $(\gamma, w)$ satisfying $\gamma \ge 3/4$ and $w \le C_{\mathrm{tree}} D^{83}$.
+\end{proposition}
+
+\begin{proof}
+Given $U \ge U_{\min} = e^{49}$ (so $D = 1 + \log U \ge 50$), set
+\[
+  r := D^{-10}, \qquad t := D^{-60}, \qquad k := \left\lceil \log_{8/7}(D^3) \right\rceil.
+\]
+We construct a rooted binary tree whose nodes $u$ carry a nominal mass $M_u > 0$ and an integer imbalance state $j_u \in \mathbb{Z}$. Assign the root nominal mass $M_{\mathrm{root}} = U$ and state $j_{\mathrm{root}} = 0$. Any node with $M_u \le 4/r$ is a \emph{leaf}. Any node with $M_u > 4/r$ is \emph{internal} with left and right children defined by two split types:
+\begin{itemize}
+  \item \textbf{Type 1 ($j_u < k$):} Both children have nominal mass $M_u/\rho$, with left state $\max(-k, j_u - 3)$ and right state $j_u + 2$.
+  \item \textbf{Type 2 ($j_u \ge k$):} The left child has nominal mass $r M_u / F(r, 1)$ and state $0$; the right child has nominal mass $M_u / F(r, 1)$ and state $j_u$.
+\end{itemize}
+In both cases, $F(M_L, M_R) = M_u$ identically. Since $D \mapsto e^{D-1}/D^{10}$ increases on $[10,\infty)$, we have $U / D^{10} = e^{D-1}/D^{10} \ge e^{49}/50^{10} > 4$, so $U > 4 D^{10} = 4/r$; together with $1+r < F(r,1) < 1+2r$, this implies every node has nominal mass $M_u > 2$ and $-k \le j_u \le k + 1$.
+
+\paragraph{Depth and Type-1 count.}
+Every split divides $M_u$ by at least $\min(\rho, F(r,1)) = F(r,1) > 1 + r$. Hence the depth of the tree is at most
+\[
+  \mathrm{depth} \le \frac{\log U}{\log(1+r)} \le \frac{2\log U}{r} \le 2 D^{11}
+\]
+(using $\log(1+r) \ge r/2$ for $r \le 1/2$). Each Type-1 split divides $M_u$ by $\rho$, so any root-to-leaf path contains at most $m_{\max} := \lfloor \log_\rho U \rfloor \le 2D$ splits of Type~1.
+
+\paragraph{Step count.}
+Define $A_j := 1 + (8/7)^j$ and assign charge $M_u^\nu A_{j_u}$ to node $u$. At a Type-1 split ($j_u < k$), using $\rho^\nu = 2$, $(8/7)^{-3} + (8/7)^2 = 49575/25088 < 2$, and $(8/7)^{\max(-k, j_u-3)} \le (8/7)^{j_u - 3} + (8/7)^{-k}$ with $(8/7)^{-k} \le D^{-3}$, the ratio of total child charge to parent charge is
+\[
+  \frac{(M_u/\rho)^\nu\big(A_{\max(-k, j_u-3)} + A_{j_u+2}\big)}{M_u^\nu A_{j_u}}
+  \le \frac{2 + (8/7)^{j_u-3} + (8/7)^{j_u+2} + D^{-3}}{2(1 + (8/7)^{j_u})}
+  \le 1 + D^{-3}.
+\]
+At a Type-2 split ($j_u \ge k$), we have $A_{j_u} \ge D^3$ and $A_0 = 2$. Since $\rho^3 = 7 + 5\sqrt{2} < 16$, we have $\nu > 3/4$, so $F(r,1)^{-\nu} < (1+r)^{-3/4} < 1 - r/2$ (since $(1-r/2)^4(1+r)^3 > 1$ for $r \in (0, 1/4]$), while $2 r^\nu / A_{j_u} < 2 D^{-10.5} \le \frac{2}{5} r$ (as $\sqrt{D} \ge \sqrt{50} > 5$). Thus
+\[
+  F(r,1)^{-\nu}\left(1 + \frac{2 r^\nu}{A_{j_u}}\right)
+  < \left(1 - \frac{r}{2}\right)\left(1 + \frac{2}{5} r\right) < 1.
+\]
+For each node $u$, let $m(u)$ be the maximum number of Type-1 splits on any path from $u$ to a leaf in its subtree. By bottom-up induction on the tree (using $m(\text{child}) \le m(u) - 1$ at Type-1 splits and $m(\text{child}) \le m(u)$ at Type-2 splits),
+\[
+  \sum_{\ell \text{ leaf under } u} M_\ell^\nu A_{j_\ell} \le (1 + D^{-3})^{m(u)} M_u^\nu A_{j_u}.
+\]
+At the root ($A_0 = 2$, $m(\mathrm{root}) \le 2D$), since $(1+D^{-3})^{2D} \le e^{2/D^2} \le e^{2/2500} < 2$, this gives $\sum_{\text{all leaves}} M_\ell^\nu \le 4 U^\nu$. Because every leaf satisfies $M_\ell \ge 2$, the number of leaves is at most $4 U^\nu$. Each leaf uses Lemma~\ref{lem:leaf} with nominal mass $M_\ell \le 4/r = 4 D^{10}$ (taking at most $4 D^{10}$ steps), and the number of internal connecting steps is one less than the number of leaves. Thus $|I| \le 4 U^\nu (4 D^{10} + 1) \le 20 U^\nu D^{10}$.
+
+\paragraph{Path-weight sums.}
+Define $v_j := (4/5)^j$. Since $-k \le j \le k+1$, $(8/7)^{k-1} < D^3 \le (8/7)^k$, and $5/4 < (8/7)^2$, we have $(5/4)^k < (8/7)^{2k} \le (8/7)^2 D^6$, so
+\[
+  \frac{1}{2} D^{-6} \le v_j \le 2 D^6 \qquad\text{at every node.}
+\]
+With $C_* = 600$ from Lemma~\ref{lem:local}, assign to every right tree edge the weight $w_R := 1 + 2 C_* D^{-30}$, and to every left tree edge the weight $w_L := 9/50$ at a Type-1 split and $w_L := 2 C_* r^2$ at a Type-2 split. At a Type-1 split, truncation at $-k$ only decreases $v_{\max(-k, j-3)} \le v_{j-3}$ (since $4/5 < 1$), and $(1 + 1200 \cdot 50^{-30})(4/5)^2 + (9/50)(5/4)^3 < 1$, so
+\[
+  w_R v_{j+2} + w_L v_{\max(-k, j-3)} \le v_j.
+\]
+At a Type-2 split, $w_L v_0 / v_j = 2 C_* r^2 / v_j \le 4 C_* D^{-14}$, so $w_R v_j + w_L v_0 \le (1 + 5 C_* D^{-14}) v_j$. Therefore, for any starting node $u$ and any depth $s \ge 0$ below $u$, letting $\Pi(u \to x)$ denote the product of edge weights along the path from $u$ to $x$, induction on $s$ gives $\sum_{x \text{ at depth } s \text{ below } u} \Pi(u \to x) v_{j_x} \le (1 + 5C_* D^{-14})^s v_{j_u}$. Because $v_{j_u}/v_{j_x} \le 4 D^{12}$, $s \le 2 D^{11}$, and $10 C_* D^{-3} \le 6000/125000 = 0.048 < \log 2$, we have $(1 + 5C_* D^{-14})^{2 D^{11}} \le e^{0.048} < 2$, hence
+\[
+  \sum_{x \text{ at depth } s \text{ below } u} \Pi(u \to x) \le 8 D^{12}.
+\]
+Summing over $s = 0, 1, \dots, \lfloor 2 D^{11} \rfloor$ yields, for every node $u$,
+\begin{equation}\label{eq:weight-sum}
+  \sum_{x \text{ in subtree of } u} \Pi(u \to x) \le 8 D^{12} (2 D^{11} + 1) \le 24 D^{23}.
+\end{equation}
+
+\paragraph{Closing the bottom-up induction.}
+Each leaf uses Lemma~\ref{lem:leaf} with actual mass $T_\ell = M_\ell$, defect $e_\ell = 0$, and noise factor $w_\ell = 4 M_\ell \le 16 D^{10}$. Each internal node composes its children's actual blocks via Lemma~\ref{lem:join} with parameter $t = D^{-60}$. We prove by bottom-up induction that every node $u$ satisfies
+\begin{equation}\label{eq:ind-hyp}
+  |e_u| \le D^{-30} \qquad\text{and}\qquad \left|\log\frac{T_u}{M_u}\right| \le D^{-16}.
+\end{equation}
+Both hold identically at every leaf. Suppose~\eqref{eq:ind-hyp} holds for all proper descendants of an internal node $u$ with children $A, B$. Then the actual child mass ratio $x = T_A/T_B$ satisfies $|\log(x/(M_A/M_B))| \le 2 D^{-16} \le 2 \cdot 50^{-16} < 10^{-4}$, so $|x - 1| \le 10^{-3} = \delta_0$ at a Type-1 split and $0 < x \le 1.001 r < 10^{-3} = \delta_0$ at a Type-2 split (with $x \ge 0.999 r > t = D^{-60}$). Also $d = 1/T_B \le 1$ and $|e_A|, |e_B| \le D^{-30} < 10^{-3} = \varepsilon_0$. Hence Lemma~\ref{lem:local} applies at $u$ and at every internal descendant $x$ of $u$, with:
+\begin{itemize}
+  \item right multiplier $\max(1 + C_* t, J_x) \le 1 + C_*(D^{-30} + D^{-60}) \le 1 + 2C_* D^{-30} = w_R$,
+  \item left multiplier $\ell(x) = 9/50 = w_L$ (Type~1) or $\ell(x) = C_* x^2 \le 2 C_* r^2 = w_L$ (Type~2).
+\end{itemize}
+Unrolling~\eqref{eq:noiseerr} over the subtree of $u$ with $e_\ell = 0$ at leaves and using~\eqref{eq:weight-sum} and $24 C_* = 14400 \le 50^7 \le D^7$ gives
+\[
+  |e_u| \le \sum_{x \text{ internal under } u} \Pi(u \to x) C_* t \le 24 C_* D^{23} D^{-60} = 24 C_* D^{-37} \le D^{-30}.
+\]
+Similarly, by homogeneity and monotonicity of $F$,
+\[
+  \left|\log\frac{F(T_A, T_B)}{M_u}\right| \le \max\!\left(\left|\log\frac{T_A}{M_A}\right|,\ \left|\log\frac{T_B}{M_B}\right|\right),
+\]
+and~\eqref{eq:T-J-bound} gives $|\log(T_u/F(T_A, T_B))| \le 2 C_*(D^{-30} + D^{-60}) \le 3 C_* D^{-30}$. Summing along a root-to-leaf path of length at most $2 D^{11}$ and using $6 C_* = 3600 \le 50^3 \le D^3$ yields
+\[
+  \left|\log\frac{T_u}{M_u}\right| \le 6 C_* D^{-19} \le D^{-16}.
+\]
+This closes the induction~\eqref{eq:ind-hyp}. At the root, $|\log(T/U)| \le D^{-16} < \log 2$ gives $T \in [U/2, 2U]$, and $|e| \le D^{-30} < 1/4$ gives $\gamma \ge 3/4$.
+
+Finally, unrolling~\eqref{eq:noisejoin} from the root using the same dominating edge weights $w_L, w_R$, the bound $a^2 + b^2 \le 30$ from~\eqref{eq:T-J-bound}, and $w_\ell \le 16 D^{10}$ at leaves yields
+\begin{align*}
+  w_{\mathrm{root}}
+  &\le \sum_{x \text{ internal}} \Pi(\mathrm{root}\to x)\frac{30}{t}
+     + \sum_{\ell \text{ leaf}} \Pi(\mathrm{root}\to \ell) w_\ell \\
+  &\le 24 D^{23}(30 D^{60} + 16 D^{10})
+   \le 1104 D^{83} \le C_{\mathrm{tree}} D^{83}. \qedhere
+\end{align*}
+\end{proof}
+
+\section{Upper bound: block repetition and suffix telescoping}
+\label{sec:upper}
+
+\subsection{Regime selection and proof of the upper bound}
+\label{subsec:upper-cases}
+
+\begin{proposition}[Upper bound]\label{prop:upper}
+There exists an absolute constant $C_2 > 0$ such that for every integer $n \ge 2$ and every $\sigma \ge 0$,
+\[
+  R_n^{+}(\sigma) \le C_2 (1 + \log n)^{84} B_n(\sigma).
+\]
+\end{proposition}
+
+\begin{proof}
+We divide into three noise ranges.
+
+\paragraph{Case 1: $\sigma > \sqrt{n}$.}
+Set $h_i = 0$ for all $i$. Then $x_n = x_0$, and $1$-smoothness gives $f(x_0) - f(x_*) \le \frac{1}{2}\norm{x_0 - x_*}^2 \le \frac{1}{2} = \frac{1}{2} B_n(\sigma)$.
+
+\paragraph{Case 2: $0 \le \sigma \le n^{-1/2}$.}
+First consider repeating any fixed block $I$ of mass $T \ge 2$, step sum $s := T - 1 \ge 1$, length $m := |I|$, and parameters $(\gamma, w)$ satisfying $\gamma T^2 - T \ge 0$, a total of $b \ge 1$ times. Denote the iterate after $j$ blocks by $X_j$ ($X_0 = x_0$), put $F_j := \E[f(X_j)]$, and set $N := (1 + w)T^2\sigma^2$.
+
+Let $z$ be any reference point measurable before block $j$ starts with $\E\norm{z - x_*}^2 < \infty$, and set $y := z - \nabla f(z)$ and $\phi := f(z) - \frac{1}{2}\norm{\nabla f(z)}^2$ (both $z = x_*$ and $z = X_i$ are square-integrable by the Section~\ref{sec:join} induction). Applying $Q(z, x_i) \ge 0$ (i.e.\ $2(f(z)-f_i) - 2\ip{g_i}{z-x_i} - \norm{\nabla f(z)-g_i}^2 \ge 0$) and adding $\norm{\nabla f(z)}^2$ to both sides yields
+\begin{equation}\label{eq:comp-shift}
+  2(f_i - \phi) \le 2\ip{g_i}{x_i - y} - \norm{g_i}^2.
+\end{equation}
+For each step $i$ inside block $j$, since $y$ is measurable before step $i$, conditional centering~\eqref{eq:oracle} gives
+\begin{align*}
+  \E\big[\norm{x_i - y}^2 - \norm{x_{i+1} - y}^2\big]
+  &= \E\big[2 h_i\ip{g_i}{x_i - y} - h_i^2\norm{g_i}^2 - h_i^2\norm{\xi_i}^2\big] \\
+  &\ge \E\big[h_i(2(f_i - \phi) + (1 - h_i)\norm{g_i}^2)\big] - h_i^2\sigma^2,
+\end{align*}
+where the inequality uses~\eqref{eq:comp-shift}. Summing over $i$ in block $j$, splitting $f_i - \phi = (f_i - f(X_j)) + (f(X_j) - \phi)$, and using $\sum_{i\in I} h_i = s$, $\sum_{i\in I} h_i^2 \le s^2 \le T^2$, $P_I(\gamma) \ge -wT^2\sigma^2$, and $\gamma T^2 - T \ge 0$, we obtain
+\begin{equation}\label{eq:block-tele}
+  2s(F_j - \E[\phi]) \le \E\big[\norm{X_{j-1} - y}^2 - \norm{X_j - y}^2\big] + N.
+\end{equation}
+For $k \in \{1, \dots, b\}$, define the suffix mean $A_k := \frac{1}{b-k+1}\sum_{j=k}^b F_j$. Taking $z = x_*$ (so $y = x_*$, $\phi = f(x_*)$, $\norm{X_0 - x_*}^2 \le 1$) and summing~\eqref{eq:block-tele} over $j = 1, \dots, b$ gives
+\[
+  A_1 - f(x_*) \le \frac{1}{2sb} + \frac{N}{2s}.
+\]
+For $i \in \{1, \dots, b-1\}$, taking $z = X_i$ (so $\norm{X_i - y}^2 = \norm{\nabla f(X_i)}^2$) and summing~\eqref{eq:block-tele} over $j = i+1, \dots, b$ gives
+\[
+  2s\sum_{j=i+1}^b (F_j - F_i) + s(b-i)\E\norm{\nabla f(X_i)}^2 \le \E\norm{\nabla f(X_i)}^2 + (b-i)N.
+\]
+Since $s(b-i) \ge 1$, the gradient-norm term cancels on the left, giving $A_{i+1} - F_i \le N/(2s)$. Using the identity $A_{i+1} - A_i = (A_{i+1} - F_i)/(b - i + 1)$ and summing $i = 1, \dots, b-1$, we obtain
+\[
+  F_b - A_1 = \sum_{i=1}^{b-1}\frac{A_{i+1} - F_i}{b - i + 1} \le \frac{N}{2s}\sum_{r=2}^b \frac{1}{r} \le \frac{N}{2s}\log b.
+\]
+Combining with $A_1 - f(x_*)$ and $s = T - 1 \ge T/2$ (as $T \ge 2$) yields
+\begin{equation}\label{eq:last-block}
+  F_b - f(x_*) \le \frac{1}{Tb} + (1 + w)T\sigma^2(1 + \log b).
+\end{equation}
+
+Now choose $U := \min\{n^p, (n\sigma^2)^{-1/(2-\nu)}\}$ (with the second term $+\infty$ if $\sigma = 0$; note $U \ge 1$ since $n\sigma^2 \le 1$). With $U_{\min} = e^{49}$ and $C_{\mathrm{tree}} = 15000$ from Proposition~\ref{prop:tree}, set $C_0 := 20480^p = (20 \cdot 2^{10})^p$ and $U_{\mathrm{red}} := U / (C_0(1+\log n)^{14})$.
+\begin{itemize}
+  \item If $U_{\mathrm{red}} \ge U_{\min}$, build block $I$ via Proposition~\ref{prop:tree} at target $U_{\mathrm{red}}$. Then $T \in [\frac{1}{2}U_{\mathrm{red}}, 2U_{\mathrm{red}}]$, $\gamma \ge 3/4$ (hence $\gamma T^2 - T > 0$ as $T \ge 5$), $w \le C_{\mathrm{tree}} (1+\log U_{\mathrm{red}})^{83} \le C_3 (1+\log n)^{83}$, and since $U^\nu \le n$, $1 + \log U_{\mathrm{red}} \le 2(1+\log n)$, and $14\nu > 10.5 > 10$,
+  \[
+    m \le 20 U_{\mathrm{red}}^\nu (2(1+\log n))^{10}
+      \le 20 \cdot 2^{10} C_0^{-\nu} n (1+\log n)^{10 - 14\nu} = n (1+\log n)^{10 - 14\nu} \le n.
+  \]
+  Repeat block $I$ exactly $b := \lfloor n/m \rfloor \ge 1$ times and pad the remaining $n - bm$ steps with zeros. Since $b \ge n/(2m)$, $m \le C_4 T^\nu (1+\log n)^{10}$, and $T \ge U / (2 C_0(1+\log n)^{14})$, we have
+  \begin{align*}
+    \frac{1}{Tb}
+    &\le \frac{2m}{Tn} \le 2 C_4 n^{-1} T^{\nu - 1}(1+\log n)^{10} \\
+    &\le C_5 (1+\log n)^{10 + 14(1-\nu)} n^{-1} U^{\nu - 1}
+     \le C_5 (1+\log n)^{14} n^{-1} U^{\nu - 1},
+  \end{align*}
+  while $(1+w)T\sigma^2(1+\log b) \le C_6 (1+\log n)^{84} U\sigma^2$.
+  \item If $U_{\mathrm{red}} < U_{\min}$, use single unit steps ($h_i = 1$) as blocks of length $m = 1$, mass $T = 2$, $\gamma = 1$, $w = 8$ (Lemma~\ref{lem:leaf}), repeated $b = n$ times. Since $1 \le U < C_0 U_{\min}(1+\log n)^{14}$, we have $\frac{1}{2n} \le C_7 (1+\log n)^{14(1-\nu)} n^{-1} U^{\nu-1}$ and $18\sigma^2(1+\log n) \le 18(1+\log n) U\sigma^2$.
+\end{itemize}
+In both subcases,~\eqref{eq:last-block} gives
+\[
+  \E[f(x_n) - f(x_*)] \le C_8 (1 + \log n)^{84}\big(n^{-1} U^{\nu - 1} + U\sigma^2\big).
+\]
+Check the two branches of $U$: if $\sigma \le n^{-p}$, then $U = n^p$ (since $p(2-\nu) = 2p-1$), so $n^{-1}U^{\nu-1} = n^{-p}$ and $U\sigma^2 \le n^{-p}$; if $n^{-p} < \sigma \le n^{-1/2}$, then $U = (n\sigma^2)^{-1/(2-\nu)}$ makes both terms equal to $n^{-p/(2p-1)}\sigma^{(2p-2)/(2p-1)} \le 1$. Thus $n^{-1} U^{\nu-1} + U\sigma^2 \le 2 B_n(\sigma)$ in all of Case~2.
+
+\paragraph{Case 3: $n^{-1/2} \le \sigma \le \sqrt{n}$.}
+Use $n$ identical steps $h := 1/(\sigma\sqrt{n}) \in [1/n, 1]$. Write $F_i := \E[f(x_i)]$. Exactly as in~\eqref{eq:block-tele} for a single step $h \le 1$ (dropping the nonnegative term $h(1-h)\norm{g_i}^2$), for any $\mathcal{F}_i$-measurable reference point $z$ with $\E\norm{z - x_*}^2 < \infty$, $y = z - \nabla f(z)$, and $\phi = f(z) - \frac{1}{2}\norm{\nabla f(z)}^2$,
+\begin{equation}\label{eq:one-step-tele}
+  2h(F_i - \E[\phi]) \le \E\big[\norm{x_i - y}^2 - \norm{x_{i+1} - y}^2\big] + h^2\sigma^2.
+\end{equation}
+Summing~\eqref{eq:one-step-tele} over $i = 0, \dots, n-1$ with $z = x_*$ gives $A_0 - f(x_*) \le \frac{1}{2nh} + \frac{h\sigma^2}{2}$, where $A_k := \frac{1}{n-k}\sum_{j=k}^{n-1} F_j$. For any $i \in \{0, \dots, n-2\}$:
+\begin{itemize}
+  \item If $h(n - i) \ge 1$, sum~\eqref{eq:one-step-tele} from $j = i$ to $n-1$ with $z = x_i$; the left-hand side contains $h(n-i)\E\norm{\nabla f(x_i)}^2 \ge \E\norm{\nabla f(x_i)}^2 = \E\norm{x_i - y}^2$, so $2h\sum_{j=i+1}^{n-1}(F_j - F_i) \le (n-i)h^2\sigma^2$. Dividing by $2h(n-1-i)$ and using $\frac{n-i}{n-1-i} \le 2$ (as $i \le n-2$) gives $A_{i+1} - F_i \le h\sigma^2$.
+  \item If $h(n - i) < 1$, $1$-smoothness gives $\E[f(x_{j+1}) \mid \mathcal{F}_j] \le f(x_j) - h(1 - \frac{h}{2})\norm{g_j}^2 + \frac{h^2}{2}\sigma^2 \le f(x_j) + \frac{h^2}{2}\sigma^2$, so $F_j - F_i \le (j - i)\frac{h^2\sigma^2}{2} \le \frac{h\sigma^2}{2}$ for all $i < j \le n-1$, hence $A_{i+1} - F_i \le h\sigma^2$.
+\end{itemize}
+Telescoping via $A_{i+1} - A_i = (A_{i+1} - F_i)/(n-i)$ yields $F_{n-1} - A_0 \le h\sigma^2\log n$. Applying one more $1$-smoothness step $F_n \le F_{n-1} + \frac{h^2\sigma^2}{2} \le F_{n-1} + \frac{h\sigma^2}{2}$ gives
+\[
+  F_n - f(x_*) \le \frac{1}{2nh} + h\sigma^2(1 + \log n) = \frac{\sigma}{\sqrt{n}}\left(\frac{3}{2} + \log n\right) \le 3(1 + \log n) B_n(\sigma). \qedhere
+\]
+\end{proof}
+
+\section{Self-contained lower bound for arbitrary real schedules}
+\label{sec:lower}
+
+Fix an arbitrary predetermined real schedule $h = (h_0, \dots, h_{n-1}) \in \R^n$ and let $R$ denote its worst-case expected last-iterate suboptimality over all $d \ge 1$, $(f,x_0) \in \mathcal{F}_d$, and $\xi \in \mathcal{O}_d(\sigma)$. Define the partial sums, running maxima, and nonnegative increments by
+\begin{equation}\label{eq:d-list}
+  P_0 := 0, \qquad P_j := \sum_{i=0}^{j-1} h_i, \qquad M_j := \max_{0 \le r \le j} P_r, \qquad d_i := M_{i+1} - M_i \ge 0
+\end{equation}
+for $j = 0, \dots, n$ and $i = 0, \dots, n-1$. Notice that $\sum_{i=0}^{n-1} d_i = M_n \ge 0$, and whenever $d_i > 0$, we have $M_{i+1} > M_i$, which forces $P_{i+1} = M_{i+1}$ and $h_i = P_{i+1} - P_i \ge M_{i+1} - M_i = d_i > 0$.
+
+\subsection{One-dimensional and fresh-coordinate Huber tests}
+\label{sec:lower-huber}
+
+The fresh-coordinate Huber noise mechanism below builds on the construction of Grimmer and Shen~\cite[Section~3.2]{GrimmerShen2026}; we express it in terms of the running-maximum increments $d_i$ in~\eqref{eq:d-list} so that it pairs directly with the signed-schedule deterministic bound of Section~\ref{sec:signed}, with a self-contained proof. For any width $\delta \ge 0$, let $H_\delta : \R \to \R$ denote the $1$-smooth convex Huber function defined by $H_\delta(x) := \frac{1}{2} x^2$ for $|x| \le \delta$ and $H_\delta(x) := \delta |x| - \frac{1}{2}\delta^2$ for $|x| > \delta$ (with $H_0 \equiv 0$).
+
+\begin{lemma}[Signed Huber lower bounds]\label{lem:huber}
+For every schedule $h \in \R^n$ and every $\sigma \ge 0$, with $M_n$ and $d_i$ as in~\eqref{eq:d-list},
+\begin{equation}\label{eq:huber-bounds}
+  R \ge \frac{1}{2 + 4 M_n}
+  \qquad\text{and}\qquad
+  R \ge \frac{\sigma^2 \sum_{i=0}^{n-1} d_i^2}{2 + 4 M_n}.
+\end{equation}
+In particular, if $M_n < 1$ then $R > 1/6$; if $M_n \ge 1$, setting $V := \sum_{i=0}^{n-1} d_i^2$ and $M := M_n^2 / V \in [1, n]$ gives
+\begin{equation}\label{eq:R2-M}
+  R \ge \frac{1}{6 M_n} \qquad\text{and}\qquad R^2 \ge \frac{\sigma^2}{36 M}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For the first bound, take $d = 1$, $f(x) = H_{\delta_0}(x)$ with $\delta_0 := 1/(1 + 2 M_n)$, $x_0 = 1$, $x_* = 0$, and noiseless oracle $\xi_i \equiv 0$. By induction, $x_j = 1 - \delta_0 P_j \ge 1 - \delta_0 M_n = \delta_0(1 + M_n) \ge \delta_0$ for all $j = 0, \dots, n$, so the gradient remains $+\delta_0$ throughout. Hence $f(x_n) = \delta_0 x_n - \frac{1}{2}\delta_0^2 \ge \delta_0^2(\frac{1}{2} + M_n) = \frac{1}{2 + 4 M_n}$.
+
+For the second bound, let $J_+ := \{i \in \{0,\dots,n-1\} : d_i > 0\}$. If $J_+ = \emptyset$ or $\sigma = 0$, the claim is trivial. Otherwise, take dimension $|J_+|$ with one coordinate per $i \in J_+$, objective $f(x) := \sum_{i\in J_+} H_{\delta_i}(x^{(i)})$ where $\delta_i := \frac{h_i \sigma}{1 + 2 M_n}$, initial point $x_0 = 0 = x_*$ ($\norm{x_0 - x_*} = 0 \le 1$). By separability across orthogonal coordinates, $f$ is convex and $1$-smooth. At step $i \in J_+$, let $\xi_i$ have entry $\pm\sigma$ (independent Rademacher) in coordinate $i$ and $0$ in all other coordinates; for $i \notin J_+$, set $\xi_i = 0$. Clearly $\xi \in \mathcal{O}_{|J_+|}(\sigma)$.
+
+Fix $i \in J_+$. Before step $i$, $x_r^{(i)} = 0$ and $\partial_i f = 0$. After step $i$, $|x_{i+1}^{(i)}| = h_i \sigma = \delta_i(1 + 2 M_n)$. By symmetry, assume $x_{i+1}^{(i)} = +h_i \sigma$. For every subsequent index $r \in \{i+1, \dots, n\}$, because $P_{i+1} = M_{i+1} \ge 0$ and $P_r \le M_n$, we have $P_r - P_{i+1} \le M_n - M_{i+1} \le M_n$. Hence by induction,
+\[
+  x_r^{(i)} = h_i \sigma - \delta_i (P_r - P_{i+1}) \ge h_i \sigma - \delta_i M_n = \delta_i(1 + M_n) \ge \delta_i,
+\]
+so $\partial_i f$ remains $+\delta_i$ throughout all steps $r > i$ (negative steps $h_r < 0$ only increase $x_r^{(i)}$). At $r = n$, $H_{\delta_i}(x_n^{(i)}) \ge \delta_i^2(\frac{1}{2} + M_n) = \frac{h_i^2 \sigma^2}{2 + 4 M_n} \ge \frac{d_i^2 \sigma^2}{2 + 4 M_n}$ because $h_i \ge d_i > 0$. Summing over $i \in J_+$ proves the second bound in~\eqref{eq:huber-bounds}.
+
+When $M_n \ge 1$, we have $2 + 4 M_n \le 6 M_n$, so $R \ge 1/(6 M_n)$ and $R \ge \sigma^2 V/(6 M_n)$; multiplying yields $R^2 \ge \sigma^2 V / (36 M_n^2) = \sigma^2/(36 M)$. Finally, $M = (\sum_{i=0}^{n-1} d_i)^2 / \sum_{i=0}^{n-1} d_i^2 \in [1, n]$ by $d_i \ge 0$ and Cauchy--Schwarz.
+\end{proof}
+
+\subsection{A logarithmic spiral invariant for signed reverse steps}
+\label{sec:spiral}
+
+To obtain a self-contained deterministic lower bound involving $M = M_n^2/V$ for arbitrary signed schedules, we construct a two-dimensional convex invariant region $\mathcal{D}$ using a logarithmic spiral, extending the gradient-bending framework of~\cite{JungChoYun2026,YeLiu2026} to arbitrary real steps.
+
+Fix $\beta \in (0, 1/4)$, and put $\theta_0 := \arctan \beta \in (0, \pi/4)$ and $\theta_1 := \pi/2$. For $\theta \in [\theta_0, \theta_1]$, let $n_\theta := (\cos\theta, \sin\theta)$ and $t_\theta := (-\sin\theta, \cos\theta)$, and define
+\[
+  h_{\mathrm{sp}}(\theta) := e^{\beta(\theta_1 - \theta)}, \qquad
+  v(\theta) := h_{\mathrm{sp}}(\theta)(n_\theta - \beta t_\theta), \qquad
+  K := \operatorname{conv}\!\big(\{0\} \cup v([\theta_0, \theta_1])\big).
+\]
+Differentiation gives $v'(\theta) = (1+\beta^2)h_{\mathrm{sp}}(\theta) t_\theta$. Because $n_\theta - \beta t_\theta = \sqrt{1+\beta^2}\,n_{\theta - \theta_0}$, the arc $v([\theta_0, \theta_1])$ sweeps radially from $v(\theta_0) = (c, 0)$, where $c := h_{\mathrm{sp}}(\theta_0)\sqrt{1+\beta^2} = e^{\beta(\pi/2 - \theta_0)}\sqrt{1+\beta^2} \in (1, 3/2)$, to $v(\theta_1) = (\beta, 1)$. Every $(u, w) \in K$ satisfies $0 \le u \le c$, $0 \le w \le 1$, $u \ge \beta w$, and $(u, 0) \in K$; moreover, every nonzero point of $K$ has $u > 0$.
+
+Define the outer curve $B(\theta)$ and normal family $m_\theta$ for $\theta \in [\theta_0, \theta_1]$ by
+\[
+  \lambda(\theta) := \frac{1+\beta^2}{1-\beta^2}\big(e^{(\theta_1-\theta)/\beta} - h_{\mathrm{sp}}(\theta)\big) \ge 0, \qquad
+  B(\theta) := v(\theta) + \lambda(\theta) n_\theta, \qquad
+  m_\theta := t_{\theta - \theta_0}.
+\]
+Direct differentiation gives $\beta\lambda'(\theta) + \lambda(\theta) + (1+\beta^2)h_{\mathrm{sp}}(\theta) = 0$, hence
+\begin{equation}\label{eq:Bprime}
+  B'(\theta) = -\frac{(1+\beta^2)h_{\mathrm{sp}}(\theta) + \lambda(\theta)}{\beta}(n_\theta - \beta t_\theta)
+             = -\frac{\sqrt{1+\beta^2}}{\beta}\big((1+\beta^2)h_{\mathrm{sp}}(\theta) + \lambda(\theta)\big) n_{\theta - \theta_0}.
+\end{equation}
+Let $\mathcal{D}$ be the closed convex intersection of halfplanes
+\[
+  \mathcal{D} := \left\{ r \in \R^2 : \ip{m_\theta}{r} \le \ip{m_\theta}{B(\theta)} \text{ for all } \theta \in [\theta_0, \theta_1] \right\}.
+\]
+At $\theta = \theta_0$, $m_{\theta_0} = (0, 1)$, so $r^{(2)} \le W := B(\theta_0)^{(2)} = \lambda(\theta_0)\frac{\beta}{\sqrt{1+\beta^2}} \le e^{\pi/(2\beta)}$ on $\mathcal{D}$. At $\theta = \theta_1$, $m_{\theta_1} = \frac{1}{\sqrt{1+\beta^2}}(-1, \beta)$ and $B(\theta_1) = (\beta, 1)$ give $\ip{m_{\theta_1}}{B(\theta_1)} = 0$, so $r^{(1)} \ge \beta r^{(2)}$ on $\mathcal{D}$. Because $m_\theta^{(1)} = -\sin(\theta - \theta_0) \le 0$ for all $\theta \in [\theta_0, \theta_1]$, $\mathcal{D}$ is closed under rightward translations $r \mapsto r + (\zeta, 0)$ ($\zeta \ge 0$). Furthermore, for any fixed $\theta$, $\frac{d}{d\psi}\ip{m_\theta}{B(\psi)}$ has the sign of $-\ip{t_{\theta-\theta_0}}{n_{\psi-\theta_0}} = \sin(\theta - \psi)$, which is positive for $\psi < \theta$ and negative for $\psi > \theta$; hence $B([\theta_0, \theta_1]) \subset \mathcal{D}$. Likewise $\frac{d}{d\psi}\ip{m_\theta}{v(\psi)} = (1+\beta^2)h_{\mathrm{sp}}(\psi)\cos(\psi - (\theta - \theta_0)) \ge 0$ (since $\psi - (\theta-\theta_0) \in [2\theta_0 - \pi/2, \pi/2]$), so $v(\psi)$ increases up to $v(\theta_1) = B(\theta_1) \in \mathcal{D}$, and $0 \in \mathcal{D}$ since $\ip{m_\theta}{v(\theta)} = 0$; hence $K \subset \mathcal{D}$.
+
+\begin{lemma}[Signed reverse-step invariance]\label{lem:spiral}
+Suppose $r = (u, w) \in \mathcal{D}$ satisfies $u > 0$ and $w \ge 0$. For any reverse step $\tau \in \R$, choose $v \in K$ maximizing $\Phi(v) := \ip{r}{v} + \frac{\tau - 1}{2}\norm{v}^2$ over $K$, and set $r' := r + \tau v$. Then $v = \Pi_K(r')$ (the Euclidean projection onto $K$), $r' \in \mathcal{D}$, $r'^{(1)} > 0$, and $r'^{(2)} \ge 0$.
+\end{lemma}
+
+\begin{proof}
+Since $K$ is compact and convex, $\Phi$ attains a maximum at some $v \in K$, and the first-order optimality condition $\ip{r + (\tau - 1)v}{q - v} \le 0$ for all $q \in K$ states precisely that $\ip{r' - v}{q - v} \le 0$ for all $q \in K$, i.e.\ $v = \Pi_K(r')$.
+
+If $\tau < 1$, then $\Phi$ is strictly concave and $v = \Pi_K(p)$ where $p := r/(1-\tau)$. If $p \in K$, then $v = p$, so $r' = r + \tau p = p \in K \subset \mathcal{D}$ with $r'^{(1)} = u/(1-\tau) > 0$ and $r'^{(2)} = w/(1-\tau) \ge 0$.
+
+Assume now that either $\tau \ge 1$, or $\tau < 1$ with $p \notin K$. We first show that $v$ lies on the arc $v([\theta_0, \theta_1])$:
+\begin{itemize}
+  \item If $\tau \ge 1$, every nonzero $q \in K$ satisfies $q^{(1)} > 0, q^{(2)} \ge 0$, hence $\ip{r}{q} > 0$, so $\zeta \mapsto \Phi(\zeta q)$ is strictly increasing on radial rays from $0$ to the arc. Thus $v$ must lie on the arc.
+  \item If $\tau < 1$ and $p \notin K$, then $v = \Pi_K(p) \in \partial K$. We cannot have $v = 0$ because $(c,0) \in K$ and $\ip{p}{(c,0)} = c p^{(1)} > 0$. If $v$ lay in the relative interior of the horizontal edge $(0,c)\times\{0\}$, then $p - v$ would lie in the normal cone $\{0\}\times(-\infty,0]$, forcing $p^{(2)} \le 0$, hence $p^{(2)} = 0$ and $p = v \in K$, contradiction. If $v$ lay in the relative interior of the upper radial edge $\{\zeta(\beta,1) : 0 < \zeta < 1\}$, then $p - v = \mu(-1, \beta)$ with $\mu \ge 0$, whence $\ip{(-1,\beta)}{p} = \mu(1+\beta^2) \ge 0$; but $r \in \mathcal{D}$ implies $u \ge \beta w$, so $\ip{(-1,\beta)}{p} = (-u+\beta w)/(1-\tau) \le 0$, forcing $\mu = 0$ and $p = v \in K$, contradiction.
+\end{itemize}
+Thus $v = v(\theta)$ for some $\theta \in [\theta_0, \theta_1]$. We examine the three locations:
+\begin{enumerate}
+  \item \emph{Interior arc point $\theta \in (\theta_0, \theta_1)$.} Since $\frac{d}{d\psi}\ip{n_\theta}{v(\psi)} = (1+\beta^2)h_{\mathrm{sp}}(\psi)\sin(\theta-\psi)$ changes sign from positive to negative at $\theta$, $n_\theta$ is the unique outward unit normal to $K$ at $v(\theta)$. Thus $v = \Pi_K(r')$ implies $r' = v(\theta) + \ell n_\theta$ for some $\ell \ge 0$. Because $\ip{m_\theta}{v(\theta)} = 0$ and $\ip{m_\theta}{n_\theta} = \sin\theta_0 > 0$, we have $\ell \sin\theta_0 = \ip{m_\theta}{r'} = \ip{m_\theta}{r} \le \ip{m_\theta}{B(\theta)} = \lambda(\theta)\sin\theta_0$, so $0 \le \ell \le \lambda(\theta)$. Hence $r'$ lies on the segment between $v(\theta) \in \mathcal{D}$ and $B(\theta) \in \mathcal{D}$, so $r' \in \mathcal{D}$ with $r'^{(1)} > 0$ and $r'^{(2)} > 0$.
+  \item \emph{Terminal endpoint $\theta = \theta_1$, $v = (\beta, 1)$.} Moving into the arc gives the inward tangent $-v'(\theta_1) = (1+\beta^2)(1, 0)$, so $\ip{r' - v}{(1, 0)} \le 0$, i.e.\ $u + (\tau - 1)\beta \le 0$. Since $u, \beta > 0$, this forces $\tau < 1$ and $p^{(1)} = u/(1-\tau) \le \beta$, hence also $p^{(2)} = w/(1-\tau) \le p^{(1)}/\beta \le 1$. Writing $p = p^{(2)}(\beta,1) + \frac{p^{(1)} - \beta p^{(2)}}{c}(c, 0)$ with nonnegative weights summing to $\frac{p^{(1)} + (c-\beta)p^{(2)}}{c} \le \frac{\beta + (c-\beta)}{c} = 1$ (since $c > 1 > \beta$) shows $p \in K$, contradicting $p \notin K$.
+  \item \emph{Horizontal endpoint $\theta = \theta_0$, $v = (c, 0)$.} Moving into the arc along $v'(\theta_0) = \text{pos}\cdot(-\beta, 1)$ gives $\ip{r' - (c, 0)}{(-\beta, 1)} \le 0$, so $r'^{(1)} = u + \tau c \ge c + w/\beta > 0$ and $r'^{(2)} = w \in [0, W]$. Because $n_{\theta_0} = (1, \beta)/\sqrt{1+\beta^2}$, the point $(c + w/\beta, w)$ lies on the segment from $v(\theta_0)$ to $B(\theta_0)$ inside $\mathcal{D}$, and $r'$ is its rightward translate, hence $r' \in \mathcal{D}$. \qedhere
+\end{enumerate}
+\end{proof}
+
+\subsection{Coupled multi-transfer objective}
+\label{sec:transfer}
+
+Set $C_{\mathrm{sp}} := c + W/\beta$ and $a := \max\{2, 2(C_{\mathrm{sp}} + W/\beta)/c\}$. Given any finite list of real steps $g = (g_0, \dots, g_{m-1}) \in \R^m$ with maximum prefix sum $s := \max_{0 \le j \le m} \sum_{i=0}^{j-1} g_i \ge 0$, apply Lemma~\ref{lem:spiral} in reverse starting from $r_m := (\beta, 1)$ with step sizes $\tau_i := g_i / 2$: for $i = m-1, \dots, 0$, choose $v_i \in K$ maximizing $\ip{r_{i+1}}{v} + \frac{g_i/2 - 1}{2}\norm{v}^2$ and set $r_i := r_{i+1} + \frac{g_i}{2} v_i$. By Lemma~\ref{lem:spiral}, $r_i \in \mathcal{D}$, $r_i^{(1)} > 0$, $r_i^{(2)} \ge 0$, and $v_i = \Pi_K(r_i)$ for every $i = 0, \dots, m-1$; also set $v_m := \Pi_K(r_m) = (\beta, 1)$.
+
+Write $(u_0, w_0) := r_0$. We claim $u_0 \le C_{\mathrm{sp}} + c s / 2$. Indeed, any point $(u, w)$ with $u \ge c + w/\beta$ and $w \ge 0$ satisfies $\Pi_K(u, w) = (c, 0)$ (since $(u-c, w) = (u - c - w/\beta)(1,0) + \frac{w\sqrt{1+\beta^2}}{\beta} n_{\theta_0}$ lies in the normal cone to $K$ at $(c,0)$). Let $j \in \{0, \dots, m\}$ be the smallest index with $v_j \ne (c, 0)$ (existing since $v_m = (\beta, 1)$). Then $v_0 = \dots = v_{j-1} = (c, 0)$, so $r_j^{(1)} \le c + r_j^{(2)}/\beta \le C_{\mathrm{sp}}$ (also true if $j = m$ as $\beta < C_{\mathrm{sp}}$), and
+\[
+  u_0 = r_j^{(1)} + \frac{c}{2}\sum_{i=0}^{j-1} g_i \le C_{\mathrm{sp}} + \frac{c}{2} s.
+\]
+Define $\eta := \frac{1}{c(a + s)}$ and $z := (1 - 2\eta u_0, 2\eta w_0)$. Because $0 \le w_0 \le W$, we have $2\eta(u_0 + w_0/\beta) \le \frac{2(C_{\mathrm{sp}} + W/\beta) + cs}{c(a+s)} \le 1$, hence $z^{(1)} \ge z^{(2)}/\beta \ge 0$. Let $K' := \{(u, -w) : (u, w) \in K\}$ be the reflection of $K$ across the horizontal axis, and define the convex nonnegative function
+\[
+  G(X) := \max_{v \in 2\eta K'} \left(\ip{X - z}{v} - \frac{1}{2}\norm{v}^2\right), \qquad X \in \R^2.
+\]
+Since $G(X) = \frac{1}{2}\norm{X - z}^2 - \frac{1}{2}\operatorname{dist}(X - z, 2\eta K')^2$, its gradient is $\nabla G(X) = \Pi_{2\eta K'}(X - z)$, which is $1$-Lipschitz; hence $G$ is $1$-smooth. Moreover:
+\begin{itemize}
+  \item For every $X = (x, y)$ with $x \le 0$ and $y \ge 0$, every $(u, -w) \in 2\eta K'$ satisfies $u \ge \beta w \ge 0$, so $\ip{X - z}{(u, -w)} \le -z^{(1)} u + z^{(2)} w \le (-z^{(1)}\beta + z^{(2)})w \le 0$. Thus $G(x, y) = 0$ and $\nabla G(x, y) = (0, 0)$.
+  \item For every $X = (x, y)$ with $y \ge z^{(2)}$ (and \emph{arbitrary} $x \in \R$), projecting $(x - z^{(1)}, y - z^{(2)})$ onto $2\eta K'$ yields second coordinate $0$ (replacing any $(u, -w) \in 2\eta K'$ with $w > 0$ by $(u, 0) \in 2\eta K'$ strictly reduces distance to $y - z^{(2)} \ge 0$). Hence $\partial_y G(x, y) = 0$ identically whenever $y \ge z^{(2)}$.
+\end{itemize}
+Starting from $X_0 = (1, 0)$ and running noiseless gradient descent $X_{i+1} = X_i - g_i \nabla(\frac{1}{2} G)(X_i)$ gives $X_i = z + 2\eta(r_i^{(1)}, -r_i^{(2)})$ for $i = 0, \dots, m$ by induction, with $X_i^{(1)} > 0$ and $X_i^{(2)} \le z^{(2)}$ throughout. At $i = m$, $X_m^{(2)} = z^{(2)} - 2\eta$ and $\nabla(\frac{1}{2} G)(X_m) = \eta(\beta, -1)$; thus a subsequent selected step $b > 2$ moves $X_{m+1}^{(2)}$ to $z^{(2)} + (b - 2)\eta$.
+
+\begin{lemma}[Multi-transfer lower bound]\label{lem:transfer}
+Fix $\beta \in (0, 1/4)$, $c, a$ as above, and a real schedule $h = (h_0, \dots, h_{n-1}) \in \R^n$. Choose any subset of selected indices $0 \le i_1 < \dots < i_l \le n-1$ with $b_r := h_{i_r} > 2$, partitioning the remaining steps into $l + 1$ gaps (possibly empty) with maximum prefix sums $s_1, \dots, s_{l+1} \ge 0$. Then
+\begin{equation}\label{eq:opttransfer}
+  R \ge \frac{1}{4(1 + s_{l+1})} \prod_{r=1}^l \left(\frac{b_r - 2}{c(a + s_r)}\right)^2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Construct the transfer pairs $(G_r, z_r)$ for the first $l$ gaps ($r = 1, \dots, l$) with $\eta_r = 1/(c(a+s_r))$. Define scales $D_1 := 1$, $a_1 := 0$, and recursively for $r = 1, \dots, l$,
+\[
+  D_{r+1} := D_r (b_r - 2)\eta_r = D_r \frac{b_r - 2}{c(a + s_r)}, \qquad a_{r+1} := D_r z_r^{(2)} \ge 0.
+\]
+Set $\delta := D_{l+1}/(1 + s_{l+1})$ and consider on $\R^{l+1}$ the convex nonnegative objective
+\[
+  f(x) := \frac{1}{2}\sum_{r=1}^l D_r^2 G_r\!\left(\frac{x_r - a_r}{D_r},\, \frac{x_{r+1}}{D_r}\right)
+          + \frac{1}{2} H_\delta\big((x_{l+1} - a_{l+1})_+\big),
+\]
+started at $x^{(0)} = e_1 = (1, 0, \dots, 0)$ with noiseless oracle $\xi_i \equiv 0$. Because each rescaled summand before the factor $1/2$ is $1$-smooth on its two (or one) coordinates and each coordinate $x_r$ appears in at most two summands, the quadratic upper bound $f(y) \le f(x) + \ip{\nabla f(x)}{y-x} + \frac{1}{2}\norm{y-x}^2$ holds everywhere, so $f$ is $1$-smooth. At the origin, $-a_r/D_r \le 0$ and $0 \ge 0$, so every $G_r(-a_r/D_r, 0) = 0$ and $f(0) = 0$; thus $x_* = 0$ minimizes $f$ and $\norm{x^{(0)} - x_*} = 1$.
+
+We verify by induction on $r = 1, \dots, l$ that immediately before gap $r$, $x_r = a_r + D_r$ and $x_{r+1} = \dots = x_{l+1} = 0$, and that throughout gap $r$, $x_r > a_r$, $x_{r+1} \le a_{r+1}$, and $x_{r+2} = \dots = x_{l+1} = 0$. Indeed:
+\begin{itemize}
+  \item For $r > 1$, during gap $r$ we have $x_r > a_r = D_{r-1} z_{r-1}^{(2)}$, so $\partial_y G_{r-1} = 0$ identically (even if $x_{r-1}$ moved below $a_{r-1}$ after step $b_{r-1}$).
+  \item For every $q > r$, we have $x_q \le a_q$ and $x_{q+1} = 0$, so $\nabla G_q = (0, 0)$ and $\partial_{l+1} H_\delta((x_{l+1} - a_{l+1})_+) = 0$.
+\end{itemize}
+Thus during gap $r$, coordinates $(x_r, x_{r+1})$ evolve purely under $\frac{1}{2} D_r^2 G_r((x_r - a_r)/D_r, x_{r+1}/D_r)$, following the scaled forward trajectory of the single transfer, and the selected step $b_r$ sends $x_{r+1}$ to $a_{r+1} + D_{r+1}$ while leaving $x_{r+2} = \dots = x_{l+1} = 0$.
+
+During the final gap $l + 1$, $x_{l+1}$ starts at $a_{l+1} + D_{l+1}$, and as long as $x_{l+1} - a_{l+1} \ge \delta$, $\partial_y G_l = 0$ and the gradient of $\frac{1}{2} H_\delta((x_{l+1} - a_{l+1})_+)$ equals $\frac{1}{2}\delta$. After any prefix of the final gap with partial sum $S_{\mathrm{el}} \le s_{l+1}$,
+\[
+  x_{l+1} - a_{l+1} = D_{l+1} - \frac{\delta}{2} S_{\mathrm{el}} \ge (1 + s_{l+1})\delta - \frac{s_{l+1}}{2}\delta = \left(1 + \frac{s_{l+1}}{2}\right)\delta \ge \delta.
+\]
+At the final iterate, the last term alone contributes at least $\frac{1}{2}\big(\delta^2(1 + \frac{s_{l+1}}{2}) - \frac{1}{2}\delta^2\big) = \frac{1}{4}\delta^2(1+s_{l+1}) = \frac{D_{l+1}^2}{4(1+s_{l+1})}$, which is~\eqref{eq:opttransfer}.
+\end{proof}
+
+\subsection{Submodular selection minimization}
+\label{sec:selection}
+
+The checkpoint-cost functional, tight-singleton perturbation, and recursive selection minimization framework in this subsection follow the method of Ye and Liu~\cite{YeLiu2026}, adapted here to our spiral constants $(c, a)$ from Section~\ref{sec:transfer} and proved in full for self-containment. Fix constants $c \in (1, 3/2)$ and $a \ge 2$ from Section~\ref{sec:transfer}, and define
+\[
+  P := \log_2\!\big(1 + \sqrt{1+c}\big) \in (p, 2), \qquad v := \frac{1}{P}.
+\]
+For any $\Lambda \ge a$ and any nonnegative list $d = (d_0, \dots, d_{n-1}) \in [0, \infty)^n$, define
+\[
+  V_\Lambda(d) := \min_{I} Q_\Lambda(I; d), \qquad
+  Q_\Lambda(I; d) := c(\Lambda + s_{l+1})\prod_{r=1}^l \frac{c(a + s_r)}{d_{i_r} - 2},
+\]
+where the minimum runs over all admissible selections $I = \{i_1 < \dots < i_l\} \subseteq \{0,\dots,n-1\}$ with $d_{i_r} > 2$ for all $r$ (including $I = \emptyset$, for which $Q_\Lambda(\emptyset; d) = c(\Lambda + \sum_{i=0}^{n-1} d_i)$), and $s_1, \dots, s_{l+1}$ are the sums of $d_i$ in the $l + 1$ gaps determined by $I$.
+
+\begin{proposition}[Selection minimization bound]\label{prop:selection}
+For every $n \ge 0$, every $\Lambda \ge a$, and every $d \in [0,\infty)^n$,
+\begin{equation}\label{eq:V-bound}
+  \left(\frac{V_\Lambda(d)}{c}\right)^v \le a^v n + \Lambda^v.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We proceed by induction on $n$. For $n = 0$, $V_\Lambda(\emptyset) = c\Lambda$ and~\eqref{eq:V-bound} holds with equality. Assume $n \ge 1$ and that~\eqref{eq:V-bound} holds for all lists of length strictly less than $n$.
+
+\paragraph{Existence of a maximizer.}
+Extending $Q_\Lambda(I; d) := +\infty$ when some $i \in I$ has $d_i \le 2$ makes each $Q_\Lambda(I; \cdot) : [0,\infty)^n \to (0, \infty]$ continuous; hence $V_\Lambda = \min_I Q_\Lambda(I; \cdot)$ is continuous on $[0,\infty)^n$. Along any sequence $d^{(m)} \in [0,\infty)^n$ with $\norm{d^{(m)}}_\infty \to \infty$, pass to a subsequence where each entry converges in $[0, \infty]$ and let $i_0$ be the smallest index with $d_{i_0}^{(m)} \to \infty$. Then the prefix sum $s_{\mathrm{pre}}^{(m)} = \sum_{j < i_0} d_j^{(m)}$ stays bounded, and selecting $i_0$ while minimizing over the suffix $d_{> i_0}^{(m)}$ (of length $n - 1 - i_0 < n$) gives, by the induction hypothesis,
+\[
+  V_\Lambda(d^{(m)}) \le \frac{c(a + s_{\mathrm{pre}}^{(m)})}{d_{i_0}^{(m)} - 2}\, V_\Lambda(d_{> i_0}^{(m)})
+  \le \frac{c(a + s_{\mathrm{pre}}^{(m)})}{d_{i_0}^{(m)} - 2}\, c\big(a^v(n - 1 - i_0) + \Lambda^v\big)^P \to 0.
+\]
+Since $V_\Lambda(0) = c\Lambda > 0$, $V_\Lambda$ attains its global maximum at some $d^* \in [0, \infty)^n$.
+
+\paragraph{Submodularity and tight singleton.}
+Call an admissible selection $I$ \emph{tight} at $d^*$ if $Q_\Lambda(I; d^*) = V_\Lambda(d^*)$. Consider inserting a step $b = d_i^* > 2$ into a gap having preceding sum $u \ge 0$ and following sum plus its applicable right constant $w$ (where $w = a + s_{\mathrm{right}}$ for an internal gap and $w = \Lambda + s_{\mathrm{right}}$ for the final gap; in both cases $w \ge a$). Before insertion, that gap contributes $c(u + b + w)$; after insertion, it contributes $\frac{c(a+u)}{b-2} \cdot c w$. The multiplicative factor
+\[
+  \frac{c(a + u)w}{(b - 2)(u + b + w)}
+  = \frac{c}{b - 2} \cdot \left(1 - \frac{b + w - a}{u + b + w}\right) w
+  = \frac{c(a+u)}{b-2} \left(1 - \frac{u + b}{u + b + w}\right)
+\]
+is strictly increasing in both $u$ and $w$ (as $b + w - a \ge b > 2 > 0$ and $u + b > 2 > 0$). Inserting the elements of $I \setminus J$ one by one into $I \cap J$ versus into $J$ shrinks each surrounding gap's $(u, w)$ in the larger set, so
+\[
+  Q_\Lambda(I; d^*) Q_\Lambda(J; d^*) \ge Q_\Lambda(I \cap J; d^*) Q_\Lambda(I \cup J; d^*),
+\]
+with strict inequality whenever $I$ and $J$ are nonempty and disjoint (at the first insertion of $b \in I$ into $J$ versus $\emptyset$, some element of $J$ lies either strictly before $b$, strictly reducing $u$, or strictly after $b$, strictly reducing $w$). Therefore:
+\begin{enumerate}
+  \item Tight selections are closed under intersections, and any two nonempty tight selections intersect nontrivially.
+  \item The empty selection $\emptyset$ must be tight: otherwise, letting $I_*$ be the nonempty intersection of all tight selections, slightly decreasing $d_i^*$ for some $i \in I_*$ (keeping $d_i^* > 2$) leaves all gap sums of every tight selection unchanged while strictly increasing $1/(d_i^* - 2)$ in every tight selection, increasing $V_\Lambda$ by continuity, contradicting maximality of $d^*$.
+  \item A nonempty tight selection must exist: otherwise slightly increasing any coordinate increases $Q_\Lambda(\emptyset; d^*)$ and hence $V_\Lambda$.
+  \item Let $I_*$ be the intersection of all nonempty tight selections (nonempty and tight by~(1) and~(3)). If $|I_*| \ge 2$, choose $i_1, i_2 \in I_*$ with excesses $0 < u := d_{i_1}^* - 2 \le w := d_{i_2}^* - 2$. Replacing $(u, w)$ by $(u - z, w + z + z^2/(2u))$ for tiny $z > 0$ increases $u + w$ by $z^2/(2u) > 0$ (strictly increasing $Q_\Lambda(\emptyset)$) while changing the denominator product in every nonempty tight selection (which contains both $i_1, i_2$, so neither appears in any gap sum) to
+  \[
+    (u - z)\!\left(w + z + \frac{z^2}{2u}\right) = uw + z(u - w) - \frac{z^2}{2} - \frac{z^3}{2u} < uw,
+  \]
+  strictly increasing every tight cost, contradiction. Thus $I_* = \{i_0\}$ is a tight singleton.
+\end{enumerate}
+
+\paragraph{Splitting at the tight singleton.}
+Set $x := a + \sum_{j < i_0} d_j^*$, $y := \Lambda + \sum_{j > i_0} d_j^*$, $B := d_{i_0}^* - 2 > 0$, and $W' := V_\Lambda(d^*)/c$. Tightness of $\emptyset$ gives $W' = \Lambda + \sum_{j} d_j^* = x + y + B - (a - 2) \le x + y + B$ (since $a \ge 2$), while tightness of $\{i_0\}$ gives $W' = cxy/B$, i.e.\ $W' B = cxy$. Eliminating $B = cxy/W'$ yields $(W')^2 - (x+y)W' - cxy \le 0$, so $W' \le z_+$, the positive root of $z^2 - (x+y)z - cxy = 0$.
+
+We claim $z_+ \le (x^v + y^v)^P$. By homogeneity, write $x = t^P$ and $y = (1-t)^P$ with $t \in (0, 1)$, so $(x^v + y^v)^P = 1$; then $z_+ \le 1$ is equivalent to
+\[
+  g(t) := t^P + (1 - t)^P + c\,[t(1-t)]^P \le 1 \qquad (0 \le t \le 1).
+\]
+By symmetry, consider $t \in (0, 1/2)$. Differentiating gives $g'(t) = P[t(1-t)]^{P-1}\psi(t)$, where $\psi(t) := (1-t)^{1-P} - t^{1-P} + c(1 - 2t)$. Since $q := P - 1 \in (0, 1)$, we have $\psi''(t) = q(q+1)\big((1-t)^{-q-2} - t^{-q-2}\big) < 0$ on $(0, 1/2)$, so $\psi$ is strictly concave with $\lim_{t\to 0^+}\psi(t) = -\infty$ and $\psi(1/2) = 0$. Therefore either $\psi \le 0$ on $(0, 1/2)$ or $\psi$ changes sign exactly once from negative to positive; in both cases $g$ has no interior maximum on $(0, 1/2)$, so $g(t) \le \max(g(0), g(1/2)) = 1$ (using $(2^P)^2 - 2(2^P) - c = 0$ at $t = 1/2$).
+
+Finally, both the prefix $d_{< i_0}^*$ (length $n_1 = i_0$, parameter $a$) and the suffix $d_{> i_0}^*$ (length $n_2 = n - 1 - i_0$, parameter $\Lambda$) have tight empty selections (any better selection on either side would improve $Q_\Lambda(\{i_0\}; d^*)$). Hence $cx = V_a(d_{< i_0}^*)$ and $cy = V_\Lambda(d_{> i_0}^*)$. Applying the induction hypothesis to both sides gives
+\[
+  (W')^v \le x^v + y^v \le (a^v n_1 + a^v) + (a^v n_2 + \Lambda^v) = a^v n + \Lambda^v. \qedhere
+\]
+\end{proof}
+
+\subsection{Effective-step lower bound and completion of Theorem~\ref{thm:main}}
+\label{sec:signed}
+
+\begin{proposition}[Effective-step lower bound for real schedules]\label{prop:rank-lb}
+There exist absolute constants $c_1, C_1 > 0$ such that for every integer $n \ge 2$, every schedule $h \in \R^n$ with $M_n \ge 1$ and $M := M_n^2 / \sum_{i=0}^{n-1} d_i^2 \in [1, n]$,
+\begin{equation}\label{eq:rank-lb}
+  R \ge c_1 \exp\!\big(-C_1\sqrt{\log n}\big)\, n^{-p} M^{p-1}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+First connect the signed schedule $h$ to its nonnegative running-maximum increment list $d = (d_0, \dots, d_{n-1})$ from~\eqref{eq:d-list}. For any selection $I = \{i_1 < \dots < i_l\}$ admissible for $d$ (so $d_{i_r} > 2$), each selected index satisfies $P_{i_r + 1} = M_{i_r + 1}$ and $h_{i_r} \ge d_{i_r} > 2$. Every gap $\{r, r+1, \dots, t-1\}$ starts either at $r = 0$ (where $P_0 = M_0 = 0$) or immediately after a selected index $r-1$ (where $P_r = M_r$). Hence its maximum prefix sum in $h$ equals
+\[
+  s_{\mathrm{gap}} = \max_{r \le q \le t} (P_q - P_r) = \left(\max_{r \le q \le t} P_q\right) - M_r = M_t - M_r = \sum_{i=r}^{t-1} d_i,
+\]
+because $M_t = \max(M_r, \max_{r < q \le t} P_q) = \max_{r \le q \le t} P_q$. Using $h_{i_r} - 2 \ge d_{i_r} - 2$ in Lemma~\ref{lem:transfer}, for every $\beta \in (0, 1/4)$, every $\Lambda \ge a$, and every selection $I$ admissible for $d$, we have
+\[
+  R \ge \frac{1}{4(1 + s_{l+1})}\prod_{r=1}^l \left(\frac{d_{i_r} - 2}{c(a + s_r)}\right)^2
+    = \frac{c^2(\Lambda + s_{l+1})^2}{4(1 + s_{l+1})} \cdot \frac{1}{Q_\Lambda(I; d)^2}
+    \ge \frac{c^2(\Lambda - 1)}{Q_\Lambda(I; d)^2},
+\]
+where the last step uses $(\Lambda + s)^2 - 4(\Lambda - 1)(1+s) = (s - \Lambda + 2)^2 \ge 0$. Minimizing $Q_\Lambda(I; d)$ over $I$ yields
+\begin{equation}\label{eq:R-V}
+  R \ge \frac{c^2(\Lambda - 1)}{V_\Lambda(d)^2} \qquad \text{for every } \Lambda \ge a.
+\end{equation}
+Taking $\Lambda = a n^P$ in~\eqref{eq:R-V} and applying Proposition~\ref{prop:selection} gives $(V_\Lambda(d)/c)^v \le 2 a^v n$, so $V_\Lambda(d) \le c\, 2^P a n^P$, and since $a n^P \ge 2$,
+\begin{equation}\label{eq:R-base}
+  R \ge \frac{a n^P - 1}{4^P a^2 n^{2P}} \ge \frac{1}{2 \cdot 4^P a n^P}.
+\end{equation}
+
+Choose $\beta := \min(1/5, 1/\sqrt{\log n}) \in (0, 1/4)$. If $n \le e^{25}$, then $\beta = 1/5$ is fixed, $M \le n \le e^{25}$, and~\eqref{eq:R-base} already gives $R \ge c_0 > 0$, proving~\eqref{eq:rank-lb}. Assume now $n > e^{25}$, so $\beta = 1/\sqrt{\log n} < 1/5$, $\log a = O(1/\beta) = O(\sqrt{\log n})$, $P = p + O(\beta) = p + O(1/\sqrt{\log n})$, and $n^P = n^p \exp(O(\sqrt{\log n}))$.
+
+If $R > 1$, then~\eqref{eq:rank-lb} is trivial since $n^{-p} M^{p-1} \le n^{-1} < 1$. Assume $R \le 1$. By~\eqref{eq:R-V} with $\Lambda = a \ge 2$ and $c > 1$, we have $1 \ge R \ge c^2(a-1)/V_a(d)^2 \ge 1/V_a(d)^2$, so $V_a(d) \ge 1$. Sort $(d_i)$ in nonincreasing order $d_{(1)} \ge d_{(2)} \ge \dots \ge d_{(n)}$. For any $j \in \{1, \dots, n\}$ with $b := d_{(j)} > 2$, selecting the top $j$ entries splits the remaining $n - j$ entries into $j + 1$ gaps of lengths $n_1, \dots, n_{j+1}$ summing to $n - j$. Minimizing inside each gap via $V_a$ and applying Proposition~\ref{prop:selection} and AM--GM on $\sum_{r=1}^{j+1}(n_r + 1) = n + 1$ gives
+\[
+  1 \le V_a(d) \le \frac{\prod_{r=1}^{j+1} c a(n_r + 1)^P}{(b - 2)^j}
+  \le \frac{(ca)^{j+1}}{(b - 2)^j} \left(\frac{n + 1}{j + 1}\right)^{P(j+1)}.
+\]
+Taking $j$-th roots, for every $j \ge \log n$ we have $(ca)^{1/j} = \exp(O(1/\sqrt{\log n})) = O(1)$ and $((n+1)/(j+1))^{P/j} \le (2n)^{P/\log n} = O(1)$, so $d_{(j)} \le 2 + C_3 a(n/j)^P \le C_4 a(n/j)^P$ (trivially true also if $d_{(j)} \le 2$).
+
+If $M < 8\log n$, then $M^{p-1} < (8\log n)^{p-1} = \exp(O(\log\log n))$ and~\eqref{eq:R-base} yields~\eqref{eq:rank-lb}. If $M \ge 8\log n$, let $m := \lfloor M/4 \rfloor$; since $\log n > 25$, $m \ge \log n$ and $m \ge M/8$. By Cauchy--Schwarz, $\sum_{j=1}^m d_{(j)} \le \sqrt{m V} \le \sqrt{(M/4)V} = M_n/2$, so
+\[
+  \frac{M_n}{2} \le \sum_{j=m+1}^n d_{(j)} \le C_4 a n^P \sum_{j=m+1}^n j^{-P}
+  \le \frac{C_4}{P - 1} a n^P m^{1 - P} \le C_5 a n^P M^{1 - P}.
+\]
+Combining this upper bound $M_n \le 2 C_5 a n^P M^{1-P}$ with $R \ge 1/(6 M_n)$ from~\eqref{eq:R2-M} and noting $M^{P-1} \ge M^{p-1}$ (because $M \ge 1$ and $P > p$) yields
+\[
+  R \ge \frac{M^{P-1}}{12 C_5 a n^P} \ge \frac{M^{p-1}}{12 C_5 a n^P} \ge c_1 \exp\!\big(-C_1\sqrt{\log n}\big)\, n^{-p} M^{p-1}. \qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The upper bound in~\eqref{eq:two-sided} is Proposition~\ref{prop:upper}. For the lower bound, fix $n \ge 2$, $\sigma \ge 0$, and an arbitrary schedule $h \in \R^n$ with worst-case error $R$. If $M_n < 1$, Lemma~\ref{lem:huber} gives $R > 1/6 \ge \frac{1}{6} B_n(\sigma)$. If $M_n \ge 1$, then $M = M_n^2 / \sum d_i^2 \in [1, n]$ satisfies both $R^2 \ge \sigma^2/(36 M)$ (Lemma~\ref{lem:huber}) and $R \ge \kappa_n n^{-p} M^{p-1}$ (Proposition~\ref{prop:rank-lb}), where $\kappa_n := c_1 \exp(-C_1\sqrt{\log n}) \le 1$. These immediately imply:
+\begin{itemize}
+  \item $R \ge \kappa_n n^{-p}$ (since $M \ge 1$),
+  \item $R \ge \sigma / (6\sqrt{n})$ (since $M \le n$), and
+  \item $R^{2p-1} = R \cdot (R^2)^{p-1} \ge (\kappa_n n^{-p} M^{p-1})\big(\frac{\sigma^2}{36 M}\big)^{p-1} = \frac{\kappa_n}{36^{p-1}} n^{-p}\sigma^{2p-2}$, whence
+  \[
+    R \ge \frac{\kappa_n}{6}\, n^{-p/(2p-1)}\sigma^{(2p-2)/(2p-1)}.
+  \]
+\end{itemize}
+Since $B_n(\sigma) \le \min\{1, \max\{n^{-p}, n^{-p/(2p-1)}\sigma^{(2p-2)/(2p-1)}, \sigma/\sqrt{n}\}\}$, taking the maximum of these three bounds gives $R \ge \frac{1}{6}\kappa_n B_n(\sigma)$. Taking the infimum over $h \in \R^n$ proves~\eqref{eq:two-sided} (after absorbing the factor $1/6$ into $c_1$).
+
+Finally, substituting $\sigma = n^{-\alpha}$ ($\alpha \ge 0$) into~\eqref{eq:two-sided} yields
+\[
+  \frac{-\log B_n(n^{-\alpha})}{\log n} - \frac{84\log(1+\log n) + \log C_2}{\log n}
+  \le \frac{-\log R_n(n^{-\alpha})}{\log n}
+  \le \frac{-\log B_n(n^{-\alpha})}{\log n} + \frac{C_1}{\sqrt{\log n}} - \frac{\log c_1}{\log n}.
+\]
+Because
+\[
+  \frac{-\log B_n(n^{-\alpha})}{\log n} = \max\!\left\{0,\, \min\!\left\{p,\, \frac{p+(2p-2)\alpha}{2p-1},\, \alpha + \frac{1}{2}\right\}\right\} = E(\alpha)
+\]
+for every $\alpha \ge 0$, letting $n \to \infty$ establishes~\eqref{eq:exponent}.
+\end{proof}
+
+\section{Reproducibility and research-system disclosure}
+\label{sec:repro}
+
+\paragraph{Verification script.} A standalone Python~3 standard-library script in the companion replay package (\texttt{verify\_sgd\_exponent.py} inside \texttt{checks/}, invoked via \texttt{replay.sh} under \texttt{python3 -I -B}) independently verifies: (i)~all exact rational polynomial identities for Lemma~\ref{lem:leaf}, Lemma~\ref{lem:join}, Lemma~\ref{lem:local}, Lemma~\ref{lem:spiral}, Lemma~\ref{lem:transfer}, Proposition~\ref{prop:selection}, and the three-regime exponent junctions; (ii)~all rational inequalities for the tree parameters in Proposition~\ref{prop:tree}; (iii)~a numerical sweep of the implicit root in Lemma~\ref{lem:local}; (iv)~an exact-expectation check of Lemma~\ref{lem:join} across all $64$ realizations on a nonlinear two-dimensional $1$-smooth convex objective with state-dependent martingale noise; (v)~forward gradient-descent simulation of Lemma~\ref{lem:transfer} on a signed schedule containing negative steps and large selected steps; and (vi)~finite verification of Proposition~\ref{prop:selection} and Lemma~\ref{lem:huber}.
+
+\paragraph{Research-system disclosure.} This research was conducted with the material assistance of Beyond, an automated research system operated by Nth Research Collective. All mathematical statements, proofs, and verification software were reviewed and accepted by the author, who bears sole responsibility for this manuscript.
+
+{\small
+\begin{thebibliography}{99}
+
+\bibitem{AltschulerParrilo2023}
+J.~M. Altschuler and P.~A. Parrilo,
+\emph{Acceleration by stepsize hedging II: Silver stepsize schedule for smooth convex optimization},
+Mathematical Programming (2025), arXiv:2309.16530 (September 2023).
+
+\bibitem{BaiZengZhou2025}
+L.~Bai, Y.~Zeng, and B.~Zhou,
+\emph{Generalization of silver stepsize schedule to stochastic optimization},
+arXiv:2511.21917 (November 2025).
+
+\bibitem{BaiZhou2026}
+L.~Bai and B.~Zhou,
+\emph{Accelerating stochastic gradient method using large stepsize for smooth strongly convex minimization},
+arXiv:2608.15035 (August 2026).
+
+\bibitem{CondatRichtarik2026}
+L.~Condat and P.~Richt\'arik,
+\emph{Exact last-iterate bounds and optimal stepsizes for proximal stochastic gradient descent},
+arXiv:2611.32428 (November 2026).
+
+\bibitem{GrimmerShen2026}
+B.~Grimmer and Q.~Shen,
+\emph{Exact theory and optimal stepsizes for stochastic gradient descent in smooth convex minimization},
+arXiv:2610.42048 (October 2026).
+
+\bibitem{GrimmerShuWang2024}
+B.~Grimmer, K.~Shu, and A.~L. Wang,
+\emph{Composing optimized stepsize schedules for gradient descent},
+arXiv:2410.16249 (October 2024).
+
+\bibitem{JeongHong2026}
+Y.~Jeong and Y.~Hong,
+\emph{Silver rate is sharp for gradient descent},
+arXiv:2611.30100v2 (November 2026).
+
+\bibitem{JungChoYun2026}
+M.~Jung, H.~Cho, and C.~Yun,
+\emph{Stronger lower bounds for (non-)anytime acceleration of gradient descent},
+arXiv:2609.04032 (September 2026).
+
+\bibitem{Lan2012}
+G.~Lan,
+\emph{An optimal method for stochastic composite optimization},
+Mathematical Programming \textbf{133} (2012), 365--397.
+
+\bibitem{Li2026Entropy}
+X.~Li,
+\emph{Entropy rigidity at the silver rate of gradient descent: A perspective from arithmetic tensor geometry},
+Hexagon 2612.03862v1 (December 2026).
+
+\bibitem{Li2026Geometry}
+X.~Li,
+\emph{The geometry of step sizes at the silver rate: R\'enyi entropy, Hausdorff limits, and arithmetic tensor costs},
+Hexagon 2612.04030v1 (December 2026).
+
+\bibitem{YeLiu2026}
+Y.~Ye and K.~Liu,
+\emph{Silver rate is (almost) optimal for gradient descent},
+arXiv:2609.09152 (September 2026).
+
+\end{thebibliography}
+}
+
+\end{document}

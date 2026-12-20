@@ -1,0 +1,676 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,microtype,booktabs,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Greedy Top-Down Decision Trees for Monotone Functions Have Worst-Case Size \texorpdfstring{$\exp(\Theta(\min\{n,(\log s)^{3/2}\}))$}{exp(Theta(min(n, (log s)^(3/2))))}}
+\author{Ian D'Ambrosio\\
+\small Nth Research Collective}
+\date{December 20, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Under the uniform distribution on $\{-1,1\}^n$ and for every fixed error $\varepsilon \in (0,1/2)$, we determine the exact order of the worst-case logarithmic size of a greedy top-down decision tree $\varepsilon$-approximating a monotone Boolean target computable by an exact decision tree with at most $s$ leaves: it is $\Theta_{\varepsilon,\kappa}(\min\{n,(\log_2 s)^{3/2}\})$. This closes the exponent gap between $\exp(\widetilde{\Omega}((\log s)^{5/4}))$ and $\exp(O((\log s)^{3/2}))$ left by Blanc, Lange, and Tan (2020), who refuted earlier conjectures of Fiat and Pechyony (2004) and Lee (2009) on the near-optimality of greedy top-down induction for monotone targets. Our lower bound holds for every $\kappa$-approximate maximum-influence splitting rule ($0<\kappa\le 1$), for locally optimal strictly concave population impurity splits (including Gini impurity and binary Shannon entropy), for arbitrary tie breaking, and for arbitrary post-hoc pruning and leaf labeling, with explicit constants and an explicit threshold $m_0(\varepsilon,\kappa)$. The matching upper bound holds for breadth-first $\kappa$-greedy growth and for greedy global-priority growth weighted by leaf probability times influence, Gini gain, or entropy gain. The lower bound uses a monotone scan-truncated selector over $h$ block classes whose exact scan finishes in $O(h^2)$ queries, while keeping every selector bit's influence at $O(h^{-2})$ so that for each fixed $\kappa$-greedy tree, with probability at least $1 - 2^{-h}$ over a uniform input, its path either queries no selector bit or first reads at least $q^2/32$ bits in at least half of the $h$ payload blocks.
+\end{abstract}
+
+\section{Introduction and Main Result}
+\label{sec:intro}
+
+Top-down decision-tree heuristics such as ID3, C4.5, and CART build a binary decision tree greedily by repeatedly choosing a coordinate that maximizes an impurity reduction score on the current subcube. Understanding when such heuristics compete with the smallest decision tree for a target Boolean function is a classical problem in learning theory.
+
+For monotone Boolean functions under the uniform distribution, Fiat and Pechyony~\cite{FP04} proved that greedy splitting constructs exact trees of optimal size for linear threshold functions and read-once DNF formulas, and conjectured that for all monotone functions it returns an exact tree of minimal depth and near-minimal size. Lee~\cite{Lee09} raised the possibility that for every monotone function computable by a size-$s$ decision tree, greedy top-down splitting produces an $\varepsilon$-approximator of polynomial size $s^{O(1)}$. Blanc, Lange, and Tan~\cite{BLT20itcs} refuted both conjectures: Theorems~6--8 of the published ITCS~2020 version (Theorems~5--7 of arXiv:1911.07375) established an upper bound of $s^{O(\sqrt{\log s}/\varepsilon)} = \exp(O((\log s)^{3/2}/\varepsilon))$ and a lower bound of $s^{\widetilde{\Omega}((\log s)^{1/4})} = \exp(\widetilde{\Omega}((\log s)^{5/4}))$ (for $s \le 2^{\widetilde{O}(n^{4/5})}$), leaving a gap between exponents $5/4$ and $3/2$ as well as polylogarithmic factors in the exponent. Subsequent work extended greedy guarantees to the agnostic setting~\cite{BLT20icml}, analyzed smoothed depth-$k$ trees~\cite{BLT21random}, studied top-$k$ generalized greedy choices~\cite{BLPSTT23neurips}, and generalized upper bounds to arbitrary product spaces~\cite{SMGBH26icml}, without closing the realizable monotone exponent gap on the uniform cube.
+
+We close this gap completely across all regimes of $(n,s)$ and establish explicit constants, explicit thresholds, and matching upper bounds for standard growth policies.
+
+\subsection{Definitions and notation}
+\label{subsec:defs}
+
+Throughout, $n \ge 1$ is an integer and inputs $X = (X_1,\dots,X_n)$ are independent and uniform in $\{-1,1\}^n$. A function $f : \{-1,1\}^n \to \{-1,1\}$ is \emph{monotone} if $f(x) \le f(y)$ whenever $x_i \le y_i$ for every $i \in \{1,\dots,n\}$.
+
+A \emph{decision tree} $T$ is a rooted binary tree whose internal nodes each query a coordinate $i \in \{1,\dots,n\}$, branch on $X_i \in \{-1,1\}$, and never query the same coordinate twice along any root-to-leaf path, and whose leaves carry labels in $\{-1,1\}$. Its \emph{size} $|T|$ is its number of leaves. The \emph{exact tree size} of $f$ is the minimum number of leaves of a decision tree computing $f(x)$ identically for all $x \in \{-1,1\}^n$.
+
+For any Boolean function $g : \{-1,1\}^n \to \{-1,1\}$ and coordinate $i \in \{1,\dots,n\}$, let $X^{\oplus i}$ denote $X$ with coordinate $i$ negated, and define
+\[
+ I_i(g) = \Pr[g(X) \ne g(X^{\oplus i})], \qquad
+ I(g) = \sum_{i=1}^n I_i(g), \qquad
+ e(g) = \min_{a \in \{-1,1\}} \Pr[g(X) \ne a].
+\]
+For a node $v$ of $T$, let $p_v = 2^{-\mathrm{depth}(v)}$ be the probability that $X$ reaches $v$, and let $g_v : \{-1,1\}^n \to \{-1,1\}$ denote the restriction of $f$ obtained by fixing the coordinates queried along the root-to-$v$ path to their answers on that path (viewing $g_v$ as a function on $\{-1,1\}^n$ independent of already queried coordinates). The classification error of $T$ is $\mathrm{err}(T,f) = \Pr[T(X) \ne f(X)]$.
+
+Fix an approximation factor $\kappa \in (0,1]$. An internal node $v$ of $T$ makes a \emph{$\kappa$-greedy split} if its queried coordinate $i$ has not been queried on the path to $v$ and satisfies
+\[
+ I_i(g_v) \ge \kappa \max_{j \in \{1,\dots,n\}} I_j(g_v).
+\]
+We call $T$ a \emph{$\kappa$-greedy tree} for $f$ if every internal node of $T$ makes a $\kappa$-greedy split; when $\kappa=1$ we call $T$ \emph{greedy}. Because this condition constrains only the internal nodes present in $T$ and leaves stopping locations and leaf labels unconstrained, any tree obtained by growing a $\kappa$-greedy tree and then performing \emph{arbitrary post-hoc pruning} (replacing arbitrary subtrees by leaves with arbitrary labels in $\{-1,1\}$) remains a $\kappa$-greedy tree.
+
+For a strictly concave impurity function $H : [0,1] \to \mathbb{R}$, the population impurity gain of splitting a function $g$ with $p = \Pr[g(X)=1]$ on coordinate $i$ is
+\[
+ \Delta_H(g,i) = H(p) - \tfrac{1}{2}\bigl(H(p_{i,+}) + H(p_{i,-})\bigr),
+ \qquad p_{i,\pm} = \Pr[g(X)=1 \mid X_i = \pm 1].
+\]
+We normalize Gini impurity to $H_{\mathrm{Gini}}(p) = 4p(1-p)$ and use binary Shannon entropy $H_{\mathrm{ent}}(p) = -p\log_2 p - (1-p)\log_2(1-p)$ (with $0\log_2 0 = 0$). Positive scalar rescalings of $H$ (such as $2p(1-p)$ or natural-logarithm entropy) do not alter argmax choices. For the upper bound, leaves are labeled by their more probable class and growth stops as soon as $\mathrm{err}(T,f) \le \varepsilon$. We consider two standard growth policies:
+\begin{itemize}
+ \item \emph{Breadth-first $\kappa$-greedy growth:} split all non-constant leaves at the current minimum depth among non-constant leaves using any qualifying $\kappa$-greedy split.
+ \item \emph{Global-priority greedy growth ($\kappa=1$):} while $\mathrm{err}(T,f) > \varepsilon$, split a leaf $\ell$ on an unread coordinate $i$ maximizing $p_\ell \Phi(g_\ell, i)$, where $\Phi(g_\ell,i)$ is $I_i(g_\ell)$, $\Delta_{H_{\mathrm{Gini}}}(g_\ell,i)$, or $\Delta_{H_{\mathrm{ent}}}(g_\ell,i)$, with arbitrary tie breaking.
+\end{itemize}
+
+\subsection{Main theorem}
+\label{subsec:main-thm}
+
+\begin{theorem}[Sharp logarithmic size of greedy trees for monotone targets]
+\label{thm:main}
+Fix $\varepsilon \in (0,1/2)$ and $\kappa \in (0,1]$. Put $\gamma = 1/2 - \varepsilon$, and define the explicit powers of two
+\begin{equation}\label{eq:explicit-constants}
+ B = 2^{\lceil \log_2(1 + 2/\sqrt{\gamma}) \rceil}, \qquad
+ c = 2^{-4B^2 - 2}, \qquad
+ A = 2^{4B^2 + 8 + \lceil \log_2(1/\kappa) \rceil}.
+\end{equation}
+Let $n \ge 1$ and $s \ge 2$ be integers, and set $d = \log_2 s \ge 1$ and $m = \min\{n, d^{3/2}\}$.
+\begin{enumerate}
+ \item \emph{Lower bound.} Whenever
+ \begin{equation}\label{eq:threshold-m0}
+  m \ge m_0(\varepsilon,\kappa) := 5\sqrt{5}\,(8AB)^3,
+ \end{equation}
+ there exists a monotone Boolean function $f : \{-1,1\}^n \to \{-1,1\}$ with exact decision tree size at most $s$ such that every $\kappa$-greedy tree $T$ (under any tie breaking, arbitrary pruning, and arbitrary leaf labeling) satisfying $\mathrm{err}(T,f) \le \varepsilon$ obeys
+ \begin{equation}\label{eq:explicit-lower}
+  \log_2 |T| \ge \frac{m}{12000\,A^2} = \Omega_{\varepsilon,\kappa}(m).
+ \end{equation}
+ In particular, every top-down tree whose internal nodes locally maximize any strictly concave population impurity gain (including Gini impurity and binary Shannon entropy) obeys~\eqref{eq:explicit-lower} with $\kappa = 1$.
+
+ \item \emph{Upper bound.} For every $n \ge 1$, every integer $s \ge 2$, and every monotone Boolean function $f : \{-1,1\}^n \to \{-1,1\}$ with exact decision tree size at most $s$:
+ \begin{itemize}
+  \item every breadth-first $\kappa$-greedy tree reaches error at most $\varepsilon$ with size at most
+  \[
+   2^{\min\{n,\ \lceil d^{3/2}/(2\kappa\varepsilon) \rceil\}};
+  \]
+  \item every global-priority greedy tree ($\kappa=1$) using influence, Gini gain, or entropy gain reaches error at most $\varepsilon$ with size at most
+  \[
+   2^{\min\{n,\ \lceil d^{3/2}/\varepsilon \rceil + \lfloor 2\log_2(d/\varepsilon) \rfloor + 1\}}.
+  \]
+ \end{itemize}
+ When $s = 1$, $f$ is constant and a single leaf achieves error $0$.
+\end{enumerate}
+Consequently, for every fixed $\varepsilon \in (0,1/2)$ and $\kappa \in (0,1]$, the worst-case (over size-$s$ monotone targets on $n$ bits) minimum value of $\log_2 |T|$ over qualifying $\kappa$-greedy $\varepsilon$-approximators is $\Theta_{\varepsilon,\kappa}(\min\{n, (\log_2 s)^{3/2}\})$, even with optimal pruning and tie breaking.
+\end{theorem}
+
+\begin{remark}[Dependence on $\varepsilon$ and $\kappa$]\label{rem:eps-dep}
+Theorem~\ref{thm:main} makes the constant $1/(12000\,A^2)$ and threshold $m_0(\varepsilon,\kappa)$ completely explicit. Because $B = \Theta(\gamma^{-1/2})$ and $A = \Theta(\kappa^{-1} 2^{4B^2})$, the lower-bound constant $1/(12000\,A^2) = \Theta(\kappa^2 2^{-8B^2}) = \kappa^2 2^{-\Theta(1/\gamma)}$ degrades exponentially in $(1/2-\varepsilon)^{-1}$ as $\varepsilon \to 1/2$ and quadratically in $\kappa$, whereas the upper-bound exponent scales linearly in $1/(\kappa\varepsilon)$. Determining the sharp joint dependence on $(s,\varepsilon)$ remains open; see Section~\ref{sec:discussion}.
+\end{remark}
+
+\subsection{Central idea, worked toy instance, and roadmap}
+\label{subsec:roadmap}
+
+\paragraph{Central idea.}
+A small exact decision tree can use a short adaptive scan to identify which of $h$ large payload blocks $Y_1,\dots,Y_h$ is relevant. For a monotone target, the selector cannot depend non-monotonically on its control bits $X$. We instead place all $h$ choices on the single-hit level of a partial order over $M = hj$ disjoint width-$w$ AND-gates (grouped equally into $h$ classes): no hit outputs $-1$, two or more hits output $+1$, and a unique hit in class $i$ outputs a monotone threshold $P_i(Y_i)$ over a $k$-bit block ($k = q^2 - 1$, $h = Aq$). Truncating the sequential gate scan at $4M$ queries (outputting $+1$ on overflow) preserves monotonicity and caps exact tree depth at $4M + k \le 5h^2$, while keeping overflow probability $\rho \le h^{-3}$. Because each gate hits with probability $p = h^{-2}$, every $X$-bit has influence at most $2p + 2\rho \le 3/h^2$ under any restriction of $Y$. In contrast, before any $X$-bit is queried, each block $Y_i$ is uniquely selected with probability at least $1/(8h)$, and while fewer than $L = q^2/32$ bits of $Y_i$ have been read with partial sum in $[-q,q]$, every remaining bit of $Y_i$ has influence at least $c/(8hq) = cA/(8h^2)$ in the target. Choosing $\kappa c A \ge 64$ ensures that for each fixed $\kappa$-greedy tree, with probability at least $1 - 2^{-h}$ over a uniform input, its root-to-leaf path either queries no selector bit or first reads at least $L$ bits from at least half of the $h$ blocks, incurring depth at least $hL/2 = \Omega(h^3/A^2)$.
+
+\paragraph{A concrete worked instance.}
+To see the structural identities without asymptotic notation, take $h=2$ classes, $j=1$ gate per class ($M=2$), gate width $w=3$ ($p=1/8$), block length $k=3$ with majority payload $P_i(Y_i) = \mathrm{sgn}(\sum_{r=1}^3 Y_{i,r})$, and scan cap $4$ ($n_0 = 2\cdot 3 + 2\cdot 3 = 12$ bits). A sequential scan stops each gate at its first $-1$ or bit $3$. The scan length $R(X)$ exceeds $4$ on $12$ of the $64$ assignments to $X$, giving $\rho = 3/16$. Whenever $R(X) \le 4$ and gate $i$ hits alone, $F(X,Y) = P_i(Y_i)$; this selection event $E_i^{\mathrm{sel}}$ has probability $1/16$ for each $i \in \{1,2\}$. Every $X$-bit has root influence in $\{3/8, 3/16, 1/16\}$, strictly below $2p + 2\rho = 5/8$, and every $Y$-bit in block $i$ has exact influence $\Pr[E_i^{\mathrm{sel}}] \cdot I_u(P_i) = \frac{1}{16}\cdot\frac{1}{2} = \frac{1}{32}$ (and the exact factorization $I_u(F_\tau) = \Pr[E_i^{\mathrm{sel}}]\,I_u((P_i)_\tau)$ holds across all $3^6 = 729$ partial restrictions $\tau$ of $Y$). At this tiny scale $h=2$, the overflow $\rho=3/16$ still lets $X$-bits beat $Y$-bits. Scaling $h = Aq$ with $p = h^{-2}$ and $M \approx h^2 \ln 2$ collapses $\rho$ below $h^{-3}$ while raising $h/q = A$, inverting the inequality so that payload bits strictly beat every $X$-bit.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=2pt, align=center, font=\footnotesize, inner sep=3.5pt, minimum height=22pt},
+  arr/.style={-{Stealth[length=4.5pt]}, thick}
+]
+% Left panel: Selector architecture
+\node[box, minimum width=36mm] (x) {Selector bits $X$\\[2.5pt]$M=hj$ width-$w$ AND-gates};
+\node[box, below=8mm of x, minimum width=36mm] (scan) {Bounded scan $R(X)\le 4M$\\[2.5pt]overflow $\rho \le h^{-3}$};
+\node[box, below=9mm of scan, minimum width=21mm] (one) {$1$ hit in class $i$\\[2.5pt]$F=P_i(Y_i)$};
+\node[box, left=3mm of one, minimum width=16mm] (zero) {$0$ hits\\[2.5pt]$F=-1$};
+\node[box, right=3mm of one, minimum width=19mm] (two) {$\ge 2$ hits / ovf.\\[2.5pt]$F=+1$};
+
+\draw[arr] (x) -- (scan);
+\draw[arr] (scan.south west) -- (zero.north);
+\draw[arr] (scan.south) -- (one.north);
+\draw[arr] (scan.south east) -- (two.north);
+
+% Right panel: Proof dependency map
+\node[box, right=18mm of x, minimum width=31mm] (ub1) {Lemmas~\ref{lem:impurity-mono}--\ref{lem:potential}\\[2.5pt]OSSS, OS, potential};
+\node[box, below=8mm of ub1, minimum width=31mm] (ub2) {Proposition~\ref{prop:upper}\\[2.5pt]BF \& global-priority UB};
+
+\node[box, right=5mm of ub1, minimum width=31mm] (lb1) {Lemmas~\ref{lem:balance}--\ref{lem:anticonc}\\[2.5pt]Selector \& block lower bd.};
+\node[box, below=8mm of lb1, minimum width=31mm] (lb2) {Lemmas~\ref{lem:dominance}--\ref{lem:force-x}\\[2.5pt]Dominance, streams, $G$};
+
+\node[box, below=9mm of $(ub2.south)!0.5!(lb2.south)$, minimum width=41mm] (thm) {Theorem~\ref{thm:main} (Section~\ref{sec:proof-main})\\[2.5pt]Dyadic scaling \& padding};
+
+\draw[arr] (ub1) -- (ub2);
+\draw[arr] (lb1) -- (lb2);
+\draw[arr] (ub2.south) -- (thm.north west);
+\draw[arr] (lb2.south) -- (thm.north east);
+\end{tikzpicture}
+\caption{Left: structure of the monotone scan-truncated selector $F(X,Y)$. Right: dependency map of the two proof branches meeting at Theorem~\ref{thm:main}.}
+\label{fig:architecture}
+\end{figure}
+
+\paragraph{Roadmap and parameter table.}
+The proof splits into two independent branches that meet in Section~\ref{sec:proof-main} (Figure~\ref{fig:architecture}, right). Section~\ref{sec:upper} establishes impurity monotonicity (Lemma~\ref{lem:impurity-mono}), self-contained proofs of the OSSS and O'Donnell--Servedio inequalities (Lemma~\ref{lem:osss-os}), total-influence potential decay (Lemma~\ref{lem:potential}), and the explicit breadth-first and global-priority upper bounds (Proposition~\ref{prop:upper}). Section~\ref{sec:selector} constructs the monotone scan-truncated selector and proves its balance, depth, overflow, and $X$-influence bounds (Lemmas~\ref{lem:balance} and~\ref{lem:selector-props}). Section~\ref{sec:lower-blocks} proves binomial anti-concentration (Lemma~\ref{lem:anticonc}), block-bit dominance (Lemma~\ref{lem:dominance}), the adaptive stream coupling (Lemma~\ref{lem:streams}), and gate-query forcing (Lemma~\ref{lem:force-x}). Section~\ref{sec:proof-main} combines both branches via dyadic scaling and dummy-bit padding to complete Theorem~\ref{thm:main}. Table~\ref{tab:params} summarizes all parameters and their dependencies.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Symbol & Role & Rule / Value & Dependencies \\
+\midrule
+$\varepsilon, \kappa$ & Inputs (error, approx.) & $0 < \varepsilon < 1/2$, $0 < \kappa \le 1$ & Fixed inputs \\
+$n, s, d, m$ & Problem scales & $n \ge 1$, $s \ge 2$, $d=\log_2 s$, $m=\min\{n,d^{3/2}\}$ & Fixed inputs \\
+$\gamma$ & Margin from $1/2$ & $\gamma = 1/2 - \varepsilon \in (0,1/2)$ & $\varepsilon$ \\
+$B, b$ & Tail threshold constants & $B = 2^{\lceil \log_2(1+2/\sqrt{\gamma})\rceil} \ge 4$, $b = B-1$ & $\gamma$ \\
+$c$ & Anti-concentration const. & $c = 2^{-4B^2 - 2}$ & $B$ \\
+$A$ & Aspect ratio $h/q$ & $A = 2^{4B^2 + 8 + \lceil \log_2(1/\kappa)\rceil} \ge 2^{72}$ & $B, \kappa$ \\
+$q, h$ & Dyadic block/class scales & Power of two $q \ge 8B$, $h = Aq \ge 2^{77}$ & $A, B, n, s$ \\
+$w, p$ & Gate width and hit prob. & $w = 2\log_2 h$, $p = 2^{-w} = h^{-2}$ & $h$ \\
+$j, M$ & Gates per class / total & $j = \max\{r \le h : (1-p)^{hr}\ge 1/2\}$, $M = hj$ & $h, p$ \\
+$k, L$ & Block length / read floor & $k = q^2 - 1$, $L = q^2/32$ & $q$ \\
+$\rho$ & Scan overflow probability & $\rho = \Pr[R(X) > 4M] \le h^{-3}$ & $M, w$ \\
+\bottomrule
+\end{tabular}
+\caption{Parameters of Theorem~\ref{thm:main} and the lower-bound construction, separated into inputs, derived constants, and construction scales.}
+\label{tab:params}
+\end{table}
+
+\section{Impurity Monotonicity and Upper Bounds}
+\label{sec:upper}
+
+We first show why every locally optimal strictly concave population impurity split is a $1$-greedy split on monotone restrictions, and then give complete, self-contained upper bounds for both breadth-first and global-priority growth.
+
+\begin{lemma}[Impurity monotonicity on monotone restrictions]
+\label{lem:impurity-mono}
+Let $g : \{-1,1\}^n \to \{-1,1\}$ be monotone with $p = \Pr[g(X)=1]$. For every coordinate $i \in \{1,\dots,n\}$:
+\begin{enumerate}
+ \item $I_i(g) = \mathbb{E}[g(X)X_i]$ and the conditional positive probabilities after splitting on $i$ are $p_{i,\pm} = p \pm I_i(g)/2$.
+ \item For any strictly concave function $H : [0,1] \to \mathbb{R}$, the gain
+ \[
+  G_H(p,u) := H(p) - \tfrac{1}{2}\bigl(H(p + u/2) + H(p - u/2)\bigr)
+ \]
+ is strictly increasing in $u$ on $[0, 2\min\{p,1-p\}]$. Consequently, $\Delta_H(g,i) = G_H(p, I_i(g))$ is maximized over $i$ precisely by the coordinates maximizing $I_i(g)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For part~1, fix $i$ and let $X^{(i,+)}$ and $X^{(i,-)}$ denote $X$ with coordinate $i$ set to $+1$ and $-1$. Monotonicity gives $g(X^{(i,+)}) \ge g(X^{(i,-)})$ pointwise, so $g(X) \ne g(X^{\oplus i})$ occurs if and only if $g(X^{(i,+)}) = 1$ and $g(X^{(i,-)}) = -1$. Taking expectations yields
+\[
+ I_i(g) = \Pr[g(X^{(i,+)})=1] - \Pr[g(X^{(i,-)})=1] = p_{i,+} - p_{i,-}.
+\]
+Equivalently, $\mathbb{E}[g(X)X_i] = \frac{1}{2}\mathbb{E}[g(X^{(i,+)}) - g(X^{(i,-)})] = p_{i,+} - p_{i,-} = I_i(g)$. Because $p = (p_{i,+} + p_{i,-})/2$, we obtain $p_{i,\pm} = p \pm I_i(g)/2$.
+
+For part~2, let $0 \le u_1 < u_2 \le 2\min\{p, 1-p\}$ and set $\lambda = \frac{u_2 + u_1}{2u_2} \in [1/2, 1) \subset (0,1)$. Then
+\[
+ p + \frac{u_1}{2} = \lambda\Bigl(p + \frac{u_2}{2}\Bigr) + (1-\lambda)\Bigl(p - \frac{u_2}{2}\Bigr),
+ \qquad
+ p - \frac{u_1}{2} = (1-\lambda)\Bigl(p + \frac{u_2}{2}\Bigr) + \lambda\Bigl(p - \frac{u_2}{2}\Bigr).
+\]
+Since $p + u_2/2 \ne p - u_2/2$ and $H$ is strictly concave, summing the two strict concavity inequalities yields $H(p + u_1/2) + H(p - u_1/2) > H(p + u_2/2) + H(p - u_2/2)$, so $G_H(p,u_2) > G_H(p,u_1)$.
+\end{proof}
+
+Next we record self-contained proofs of the classical OSSS~\cite{OSSS05} and O'Donnell--Servedio~\cite{OS07} inequalities. Both apply to every restriction $g_v$ of $f$, because fixing queried coordinates cannot break monotonicity or increase exact decision tree size.
+
+\begin{lemma}[OSSS and O'Donnell--Servedio bounds]
+\label{lem:osss-os}
+Let $g : \{-1,1\}^n \to \{-1,1\}$ be a monotone Boolean function computable by an exact decision tree with at most $s \ge 1$ leaves, and set $d = \log_2 s$. Then
+\begin{equation}\label{eq:osss-os}
+ 2e(g) \le \operatorname{Var}(g) \le d \max_{i \in \{1,\dots,n\}} I_i(g)
+ \qquad\text{and}\qquad
+ I(g) \le \sqrt{d}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $T_{\mathrm{opt}}$ be an exact decision tree computing $g$ with at most $s$ leaves and no repeated queries along any path. Let $Q \in \{0,\dots,n\}$ be the number of queries $T_{\mathrm{opt}}$ makes on a uniform input $X \in \{-1,1\}^n$. Writing $p_\ell = 2^{-\mathrm{depth}(\ell)}$ for the probability of reaching leaf $\ell$, concavity of $\log_2$ (Jensen's inequality) gives
+\[
+ \mathbb{E}[Q] = \sum_{\ell} p_\ell \log_2(1/p_\ell) \le \log_2\Bigl(\sum_{\ell} p_\ell \cdot \frac{1}{p_\ell}\Bigr) = \log_2 |T_{\mathrm{opt}}| \le d.
+\]
+
+For the first chain of inequalities in~\eqref{eq:osss-os}, sample an independent uniform copy $X' \in \{-1,1\}^n$. Run $T_{\mathrm{opt}}$ on $X$ to obtain the queried coordinates $i_1,\dots,i_Q$ and the partial transcripts $\mathcal{F}_t = (i_1,X_{i_1},\dots,i_t,X_{i_t})$ for $0 \le t \le Q$ (with $\mathcal{F}_t = \mathcal{F}_Q$ for $t > Q$). Define hybrids $Y^{(0)},\dots,Y^{(n)}$ by setting $Y^{(0)} = X$, and for $1 \le t \le n$, obtaining $Y^{(t)}$ from $Y^{(t-1)}$ by replacing coordinate $i_t$ with $X'_{i_t}$ when $Q \ge t$, and keeping $Y^{(t)} = Y^{(t-1)}$ when $Q < t$.
+
+At the end ($t = n$), every queried coordinate of $Y^{(n)}$ comes from the independent copy $X'$ and every unqueried coordinate of $Y^{(n)}$ is an unqueried coordinate of $X$. Conditioned on the complete transcript $\mathcal{F}_Q$, all unqueried coordinates of $X$ remain uniform and independent, so $Y^{(n)}$ is uniform on $\{-1,1\}^n$ and independent of $\mathcal{F}_Q$. Because $g(X)$ is determined by $\mathcal{F}_Q$, $g(Y^{(n)})$ is an independent copy of $g(X)$, hence
+\[
+ \mathbb{E}\bigl[|g(Y^{(0)}) - g(Y^{(n)})|\bigr]
+ = 2\Pr[g(X) \ne g(Y^{(n)})]
+ = 4e(g)(1-e(g)) = \operatorname{Var}(g) \ge 2e(g),
+\]
+using $e(g) \le 1/2$ in the last step.
+
+Similarly, for each $t \in \{1,\dots,n\}$, conditioned on $\mathcal{F}_{t-1}$, the event $\{Q \ge t\}$ and the next coordinate $i_t$ are determined, while $Y^{(t-1)}$ is uniform on $\{-1,1\}^n$ (its coordinates in $\{i_1,\dots,i_{t-1}\}$ come from $X'$ and all others are unqueried in $X$). When $Q \ge t$, replacing coordinate $i_t$ by the fresh fair bit $X'_{i_t}$ flips that bit with probability $1/2$, which changes $g$ by $2$ in absolute value with probability $I_{i_t}(g)/2$. Hence, setting $D_t = I_{i_t}(g)$ on $\{Q \ge t\}$ and $D_t = 0$ on $\{Q < t\}$, we have $\mathbb{E}[|g(Y^{(t-1)}) - g(Y^{(t)})| \mid \mathcal{F}_{t-1}] = D_t$. Applying the triangle inequality and summing over $t = 1,\dots,n$ yields
+\[
+ \operatorname{Var}(g) \le \sum_{t=1}^n \mathbb{E}[D_t] \le \mathbb{E}[Q] \max_i I_i(g) \le d \max_i I_i(g).
+\]
+
+For the second inequality in~\eqref{eq:osss-os}, Lemma~\ref{lem:impurity-mono} gives $I(g) = \mathbb{E}\bigl[g(X)\sum_{i=1}^n X_i\bigr]$. Conditioned on the full transcript $\mathcal{F}_Q$, $g(X)$ is fixed and every unqueried bit has conditional mean $0$. Define $\Delta_t = X_{i_t}$ when $Q \ge t$ and $\Delta_t = 0$ when $Q < t$, and set $Z = \sum_{t=1}^Q X_{i_t} = \sum_{t=1}^n \Delta_t$, so that $I(g) = \mathbb{E}[g(X)Z]$. For $1 \le r < t \le n$, $\Delta_r$, the event $\{Q \ge t\}$, and (on $\{Q \ge t\}$) the coordinate $i_t$ are $\mathcal{F}_{t-1}$-measurable while $\mathbb{E}[\Delta_t \mid \mathcal{F}_{t-1}] = 0$, so $\mathbb{E}[\Delta_r \Delta_t] = 0$. Therefore $\mathbb{E}[Z^2] = \sum_{t=1}^n \mathbb{E}[\Delta_t^2] = \sum_{t=1}^n \Pr[Q \ge t] = \mathbb{E}[Q] \le d$. By Cauchy--Schwarz, $I(g) = \mathbb{E}[g(X)Z] \le \sqrt{\mathbb{E}[g(X)^2]\,\mathbb{E}[Z^2]} \le \sqrt{d}$.
+\end{proof}
+
+\begin{lemma}[Influence potential decay and deep-leaf error]
+\label{lem:potential}
+Let $f : \{-1,1\}^n \to \{-1,1\}$ be monotone with exact decision tree size at most $s \ge 2$ ($d = \log_2 s \ge 1$), and let $T$ be any partial $\kappa$-greedy tree for $f$. Denote by $\mathrm{Int}(T)$ the set of internal nodes of $T$ and by $\mathcal{L}_{\ge D}(T)$ the set of leaves of $T$ at depth at least $D$. Then:
+\begin{enumerate}
+ \item $\sum_{v \in \mathrm{Int}(T)} p_v e(g_v) \le \dfrac{d^{3/2}}{2\kappa}$.
+ \item For every integer $D \ge 1$, $\sum_{\ell \in \mathcal{L}_{\ge D}(T)} p_\ell e(g_\ell) \le \dfrac{d^{3/2}}{2\kappa D}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Define the potential $\Psi(T) = \sum_{\ell \in \mathcal{L}(T)} p_\ell I(g_\ell) \ge 0$, where $\mathcal{L}(T)$ is the leaf set of $T$. For any Boolean function $g$, splitting on coordinate $i$ produces restrictions $g_{i,+}$ and $g_{i,-}$ satisfying $I_i(g_{i,\pm}) = 0$ and $\frac{1}{2}(I_j(g_{i,+}) + I_j(g_{i,-})) = I_j(g)$ for every $j \ne i$ (by averaging over $X_i \in \{-1,1\}$). Hence $I(g) - \frac{1}{2}(I(g_{i,+}) + I(g_{i,-})) = I_i(g)$.
+
+At each internal node $v \in \mathrm{Int}(T)$ splitting on $i(v)$, replacing $v$ by its two children decreases $\Psi$ by $p_v I_{i(v)}(g_v)$. Telescoping from the single-leaf root (where $\Psi = I(f) \le \sqrt{d}$ by Lemma~\ref{lem:osss-os}) to $T$ gives
+\[
+ \sum_{v \in \mathrm{Int}(T)} p_v I_{i(v)}(g_v) = I(f) - \Psi(T) \le \sqrt{d}.
+\]
+Because $v$ makes a $\kappa$-greedy split and Lemma~\ref{lem:osss-os} applies to $g_v$, we have $I_{i(v)}(g_v) \ge \kappa \max_j I_j(g_v) \ge \frac{2\kappa}{d} e(g_v)$. Substituting this into the sum yields part~1.
+
+For part~2, fix any level $r \in \{0,1,\dots,D-1\}$ and let $\mathrm{Int}_r(T)$ be the internal nodes of $T$ at depth $r$. Every leaf $\ell \in \mathcal{L}_{\ge D}(T)$ has a unique ancestor $v \in \mathrm{Int}_r(T)$. For each $v \in \mathrm{Int}_r(T)$, let $\mathcal{L}(v)$ be all leaves of $T$ in the subtree rooted at $v$. Choosing the optimal constant label on each subcube $\ell \in \mathcal{L}(v)$ cannot have higher error than using a single constant label on all of $v$, so
+\[
+ \sum_{\ell \in \mathcal{L}(v) \cap \mathcal{L}_{\ge D}(T)} p_\ell e(g_\ell)
+ \le \sum_{\ell \in \mathcal{L}(v)} p_\ell e(g_\ell)
+ \le p_v e(g_v).
+\]
+Summing over $v \in \mathrm{Int}_r(T)$ and then averaging over $r = 0,1,\dots,D-1$ gives
+\[
+ \sum_{\ell \in \mathcal{L}_{\ge D}(T)} p_\ell e(g_\ell)
+ \le \frac{1}{D} \sum_{r=0}^{D-1} \sum_{v \in \mathrm{Int}_r(T)} p_v e(g_v)
+ \le \frac{1}{D} \sum_{v \in \mathrm{Int}(T)} p_v e(g_v)
+ \le \frac{d^{3/2}}{2\kappa D}. \qedhere
+\]
+\end{proof}
+
+\begin{proposition}[Upper bounds for breadth-first and global-priority growth]
+\label{prop:upper}
+Let $f : \{-1,1\}^n \to \{-1,1\}$ be monotone with exact decision tree size at most $s \ge 2$ ($d = \log_2 s \ge 1$), and fix $\varepsilon \in (0,1/2)$ and $\kappa \in (0,1]$.
+\begin{enumerate}
+ \item Every breadth-first $\kappa$-greedy tree achieves error at most $\varepsilon$ with at most $2^{\min\{n,\ \lceil d^{3/2}/(2\kappa\varepsilon) \rceil\}}$ leaves.
+ \item Every global-priority greedy tree ($\kappa=1$) using influence $I_i$, Gini gain $\Delta_{H_{\mathrm{Gini}}}$, or entropy gain $\Delta_{H_{\mathrm{ent}}}$ terminates with error at most $\varepsilon$ and at most $2^{\min\{n,\ \lceil d^{3/2}/\varepsilon \rceil + \lfloor 2\log_2(d/\varepsilon) \rfloor + 1\}}$ leaves.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Because no coordinate is queried twice on a path, every decision tree on $n$ bits has depth at most $n$ and therefore at most $2^n$ leaves (and at depth $n$ every leaf has error $0$).
+
+For part~1, set $D_{\mathrm{BF}} = \lceil d^{3/2}/(2\kappa\varepsilon) \rceil$. If $D_{\mathrm{BF}} \ge n$, the tree stops with error at most $\varepsilon$ by depth $n$, giving at most $2^n$ leaves. Otherwise, grow breadth-first until every non-constant leaf has depth $D_{\mathrm{BF}}$ (stopping earlier if error drops to $\varepsilon$). Any leaf at depth below $D_{\mathrm{BF}}$ is constant and contributes error $0$. By Lemma~\ref{lem:potential}(2), the leaves at depth $D_{\mathrm{BF}}$ contribute total error at most $d^{3/2}/(2\kappa D_{\mathrm{BF}}) \le \varepsilon$. Thus the tree reaches error at most $\varepsilon$ with maximum leaf depth at most $D_{\mathrm{BF}}$, hence at most $2^{D_{\mathrm{BF}}}$ leaves.
+
+For part~2, take $\kappa = 1$ and put $D = \lceil d^{3/2}/\varepsilon \rceil$. First we verify that for all three priorities, the local factor $\Phi(g,i)$ on a monotone function $g$ with $u = I_i(g) \in [0,1]$ lies in $[u^2/2, 1]$:
+\begin{itemize}
+ \item \emph{Influence:} $u^2/2 \le u \le 1$ since $u \in [0,1]$.
+ \item \emph{Normalized Gini ($H_{\mathrm{Gini}}(p)=4p(1-p)$):} Lemma~\ref{lem:impurity-mono} gives
+ \[
+  \Delta_{H_{\mathrm{Gini}}}(g,i) = 4p(1-p) - 2(p+u/2)(1-p-u/2) - 2(p-u/2)(1-p+u/2) = u^2 \in [u^2/2, 1].
+ \]
+ \item \emph{Binary entropy ($H_{\mathrm{ent}}$):} Because $H_{\mathrm{ent}}$ is concave and maps $[0,1]$ into $[0,1]$, we have $0 \le \Delta_{H_{\mathrm{ent}}}(g,i) \le H_{\mathrm{ent}}(p) \le 1$. On $(0,1)$, the function $\psi(p) := H_{\mathrm{ent}}(p) + 2p^2$ satisfies
+ \[
+  \psi''(p) = 4 - \frac{1}{(\ln 2)\,p(1-p)} \le 4 - \frac{4}{\ln 2} < 0,
+ \]
+ using $p(1-p) \le 1/4$ and $\ln 2 < 1$. Since $\psi$ is continuous on $[0,1]$, it is concave on $[0,1]$. Hence $\psi(p) \ge \frac{1}{2}(\psi(p+u/2) + \psi(p-u/2))$, which rearranges to
+ \[
+  \Delta_{H_{\mathrm{ent}}}(g,i) \ge \bigl((p+u/2)^2 + (p-u/2)^2\bigr) - 2p^2 = \frac{u^2}{2}.
+ \]
+\end{itemize}
+
+By Lemma~\ref{lem:impurity-mono}, every split chosen by any of these three global priorities is locally $1$-greedy at its leaf, so Lemma~\ref{lem:potential} applies at every step. Suppose the current tree $T$ still has $\mathrm{err}(T,f) > \varepsilon$. By Lemma~\ref{lem:potential}(2), leaves at depth at least $D$ contribute at most $d^{3/2}/(2D) \le \varepsilon/2$ to $\mathrm{err}(T,f)$. Hence leaves of depth at most $D-1$ contribute strictly more than $\varepsilon/2$. Since their probabilities sum to at most $1$, some leaf $\ell^*$ of depth at most $D-1$ satisfies $e(g_{\ell^*}) > \varepsilon/2$. By Lemma~\ref{lem:osss-os}, its maximum influence obeys $u^* = \max_j I_j(g_{\ell^*}) \ge 2e(g_{\ell^*})/d > \varepsilon/d$. Because $p_{\ell^*} = 2^{-\mathrm{depth}(\ell^*)} \ge 2^{-(D-1)}$, the maximum global priority over all leaves is strictly greater than
+\[
+ p_{\ell^*} \cdot \frac{(u^*)^2}{2} > 2^{-(D-1)} \cdot \frac{\varepsilon^2}{2d^2} = 2^{-D}\frac{\varepsilon^2}{d^2}.
+\]
+Because every candidate split has local factor $\Phi \le 1$, the chosen leaf $\ell$ must satisfy $p_\ell > 2^{-D}\varepsilon^2/d^2$, i.e., $\mathrm{depth}(\ell) < D + 2\log_2(d/\varepsilon)$. Thus every split occurs at an integer depth at most $\lfloor D + 2\log_2(d/\varepsilon) \rfloor$ (and at most $n-1$), so the process terminates with every leaf at depth at most $\min\{n, \lfloor D + 2\log_2(d/\varepsilon) \rfloor + 1\}$. Since $\sum_{\ell \in \mathcal{L}(T)} 2^{-\mathrm{depth}(\ell)} = 1$, this bounds $|T|$ as claimed.
+\end{proof}
+
+\section{The Monotone Scan-Truncated Selector}
+\label{sec:selector}
+
+We now begin the lower-bound branch. Fix $\varepsilon \in (0,1/2)$ and $\kappa \in (0,1]$, and set $\gamma = 1/2 - \varepsilon \in (0,1/2)$. Define the constants $B, b, c, A$ as in~\eqref{eq:explicit-constants}:
+\begin{itemize}
+ \item $B = 2^{\lceil \log_2(1 + 2/\sqrt{\gamma}) \rceil}$ and $b = B - 1$. Since $\gamma < 1/2$, we have $1 + 2/\sqrt{\gamma} > 1 + 2\sqrt{2} > 2$, so $B$ is a power of two with $B \ge 4$. By construction $b \ge 2/\sqrt{\gamma}$, which ensures $b^{-2} \le \gamma/4$ and therefore also the lower bound $\gamma/4 \ge b^{-2} > B^{-2}$.
+ \item $c = 2^{-4B^2 - 2}$ and $A = 2^{4B^2 + 8 + \lceil \log_2(1/\kappa) \rceil}$. Because $64/c = 2^{4B^2 + 8}$, $A$ is a power of two satisfying $A \ge 2^{72}$ and $\kappa c A \in [64, 128)$.
+\end{itemize}
+Let $q \ge 8B$ be any power of two, and define the construction scales (Table~\ref{tab:params}):
+\[
+ h = Aq, \qquad k = q^2 - 1, \qquad w = 2\log_2 h, \qquad p = 2^{-w} = h^{-2}, \qquad L = \frac{q^2}{32}.
+\]
+Because $B \ge 4$, $A \ge 2^{72}$, and $q \ge 8B \ge 32$ are powers of two, $h \ge 2^{77}$ is a power of two, $w \ge 154$ is an even integer, $k$ is odd, $bq$ is even, and $L \ge 32$ and $q/(8B) \ge 1$ are positive integers.
+
+Define $j$ to be the largest integer in $\{0,1,\dots,h\}$ such that $(1-p)^{hj} \ge 1/2$, and set $M = hj$.
+
+\begin{lemma}[Gate-count balance and class selection probability]
+\label{lem:balance}
+With $j$ and $M = hj$ defined above:
+\begin{equation}\label{eq:balance}
+ \frac{h^2}{2} \le M < h^2, \qquad
+ \frac{1}{2} \le (1-p)^M < \frac{1}{2} + \frac{1}{h}, \qquad
+ jp(1-p)^{M-1} \ge \frac{1}{4h}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+At $r = h/2$ (an integer since $h$ is even), Bernoulli's inequality $(1-p)^N \ge 1 - Np$ gives $(1-p)^{h^2/2} \ge 1 - (h^2/2)h^{-2} = 1/2$, so $j \ge h/2$ and $M \ge h^2/2$. At $r = h$, since $(1-p)^{-1} = 1 + p/(1-p) > 1+p$ and $h^2 \ge 2$, the binomial expansion gives
+\[
+ (1-p)^{-h^2} > (1+p)^{h^2} > 1 + h^2 p = 2,
+\]
+so $(1-p)^{h^2} < 1/2$. Hence $j \le h - 1$ and $M < h^2$. By maximality of $j$, $(1-p)^{M+h} < 1/2$. Applying Bernoulli's inequality to $(1-p)^h \ge 1 - hp = 1 - 1/h$ yields
+\[
+ (1-p)^M - (1-p)^{M+h} = (1-p)^M\bigl(1 - (1-p)^h\bigr) \le \frac{1}{h},
+\]
+so $(1-p)^M < 1/2 + 1/h$. Finally, since $j \ge h/2$ and $(1-p)^{M-1} > (1-p)^M \ge 1/2$, we obtain $jp(1-p)^{M-1} \ge (h/2)(h^{-2})(1/2) = 1/(4h)$.
+\end{proof}
+
+\paragraph{Definition of the hard target $F$.}
+Partition $n_0 = Mw + hk$ input bits into two disjoint sets:
+\begin{itemize}
+ \item \emph{Selector bits $X \in \{-1,1\}^{Mw}$:} organized into $M = hj$ disjoint width-$w$ gates, partitioned equally into $h$ classes of $j$ gates each. Gate $g \in \{1,\dots,M\}$ \emph{hits} if all $w$ of its bits equal $+1$; each gate hits independently with probability $p = 2^{-w}$.
+ \item \emph{Payload blocks $Y = (Y_1,\dots,Y_h) \in (\{-1,1\}^k)^h$:} $h$ disjoint blocks of $k = q^2 - 1$ bits each. For each $i \in \{1,\dots,h\}$, define the monotone threshold payload
+ \[
+  P_i(Y_i) =
+  \begin{cases}
+   +1 & \text{if } \sum_{r=1}^k Y_{i,r} > -bq,\\
+   -1 & \text{otherwise.}
+  \end{cases}
+ \]
+\end{itemize}
+Define the provisional function $F_0 : \{-1,1\}^{n_0} \to \{-1,1\}$ by
+\[
+ F_0(X,Y) =
+ \begin{cases}
+  -1 & \text{if no gate hits},\\
+  P_i(Y_i) & \text{if exactly one gate hits, and it lies in class } i,\\
+  +1 & \text{if at least two gates hit}.
+ \end{cases}
+\]
+To ensure a small exact decision tree, consider scanning gates $g = 1,\dots,M$ in fixed order, reading the bits $x_{g,1},\dots,x_{g,w}$ of gate $g$ in order and stopping gate $g$ at its first $-1$ bit or after bit $w$. Let $R_g(X) \in \{1,\dots,w\}$ be the number of bits read in gate $g$, and let $R(X) = \sum_{g=1}^M R_g(X)$ be the total scan length. Define the scan-truncated target $F : \{-1,1\}^{n_0} \to \{-1,1\}$ by
+\[
+ F(X,Y) =
+ \begin{cases}
+  +1 & \text{if } R(X) > 4M,\\
+  F_0(X,Y) & \text{if } R(X) \le 4M,
+ \end{cases}
+\]
+and set $\rho = \Pr[R(X) > 4M]$.
+
+\begin{lemma}[Monotonicity, exact depth, overflow, and $X$-influence cap]
+\label{lem:selector-props}
+The function $F$ satisfies all of the following:
+\begin{enumerate}
+ \item $F$ is monotone in $(X,Y)$.
+ \item $F$ is computed by an exact decision tree of depth at most $4M + k \le 5h^2$ (hence size at most $2^{5h^2}$), on $n_0 = Mw + hk \le 3h^3$ variables.
+ \item The overflow probability obeys $\rho \le (81/128)^M \le h^{-3}$.
+ \item For every fixed assignment $y \in \{-1,1\}^{hk}$ to $Y$ (and hence under every partial restriction $\tau$ of $Y$ alone) and every selector coordinate $v$ in $X$,
+ \begin{equation}\label{eq:x-cap}
+  I_v(F(\cdot,y)) \le 2p + 2\rho \le \frac{3}{h^2}.
+ \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We verify monotonicity from the gate-hit ordering, bound depth by simulating the truncated scan directly, bound $\rho$ by an exponential moment of geometric waiting times, and bound $X$-influences via a union bound over overflow and gate pivotal events.
+
+\emph{Part~1.} Raising an $X$-bit from $-1$ to $+1$ cannot turn off any hitting gate and can only move the number of hits upward through $0 \to 1 \to \ge 2$, which moves $F_0$ nondecreasingly through $-1 \le P_i(Y_i) \le +1$. Raising a $Y$-bit can only raise $P_i(Y_i)$. Hence $F_0$ is monotone. Moreover, for each gate $g$,
+\[
+ R_g(X) = 1 + \sum_{r=1}^{w-1} \mathbf{1}[x_{g,1} = \dots = x_{g,r} = +1]
+\]
+is nondecreasing in $X$, so $R(X) = \sum_{g=1}^M R_g(X)$ is nondecreasing in $X$. Because $F(X,Y) = \max\bigl(F_0(X,Y),\,2\cdot\mathbf{1}[R(X) > 4M] - 1\bigr)$ is the pointwise maximum of two monotone functions, $F$ is monotone.
+
+\emph{Part~2.} An exact tree executes the sequential scan of gates $1,\dots,M$ while tracking the number of queries made, the hit count ($0$, $1$ with its class $i$, or $\ge 2$), and the current gate and bit position. If the scan reaches query $4M$, the tree knows immediately whether the scan has finished (which occurs if and only if the $4M$-th query is in gate $M$ and is either $-1$ or bit $w$); if not, then $R(X) \ge 4M+1 > 4M$, so the tree halts at depth $4M$ and outputs $+1$. If the scan finishes within $4M$ queries, the tree outputs $-1$ on $0$ hits, $+1$ on $\ge 2$ hits, or reads the $k$ bits of $Y_i$ and outputs $P_i(Y_i)$ on a unique hit in class $i$. No coordinate is queried twice, so the depth is at most $4M + k$. Using Lemma~\ref{lem:balance} ($M < h^2$) and $k = q^2 - 1 < h^2$, we have $4M + k \le 5h^2$. Using $w = 2\log_2 h \le 2h$ and $k < h^2$, we have $n_0 = Mw + hk < h^2(2h) + h^3 = 3h^3$.
+
+\emph{Part~3.} Each gate scan length $R_g(X)$ is stochastically dominated by the waiting time $W_g$ until the first $-1$ in an infinite sequence of independent fair $\pm 1$ flips ($\Pr[W_g = r] = 2^{-r}$ for $r \ge 1$). Its exponential moment is
+\[
+ \mathbb{E}\bigl[(4/3)^{W_g}\bigr] = \sum_{r=1}^\infty \left(\frac{4}{3}\right)^r 2^{-r} = \sum_{r=1}^\infty \left(\frac{2}{3}\right)^r = 2.
+\]
+Since the gates use disjoint bits, Markov's inequality yields
+\[
+ \rho = \Pr[R(X) > 4M] \le \frac{\mathbb{E}[(4/3)^R]}{(4/3)^{4M}} \le \frac{2^M}{(256/81)^M} = \left(\frac{81}{128}\right)^M.
+\]
+Since $h \ge 2^{77} \ge 8$, Lemma~\ref{lem:balance} gives $M \ge h^2/2 \ge 4h$. Direct arithmetic gives $(81/128)^4 = 43{,}046{,}721 / 268{,}435{,}456 < 1/4$. Furthermore, $4^h \ge h^3$ holds for all $h \ge 8$ by induction: at $h = 8$, $4^8 = 65{,}536 \ge 512 = 8^3$, and for $h \ge 8$, $(h+1)^3/h^3 \le (9/8)^3 = 729/512 < 4$. Thus $\rho \le (81/128)^{4h} < 4^{-h} \le h^{-3}$.
+
+\emph{Part~4.} Fix any $y \in \{-1,1\}^{hk}$ and any selector coordinate $v$ lying in gate $g$. If $F(X,y) \ne F(X^{\oplus v},y)$, then at least one of three events holds: $R(X) > 4M$, $R(X^{\oplus v}) > 4M$, or both $R(X), R(X^{\oplus v}) \le 4M$ and $F_0(X,y) \ne F_0(X^{\oplus v},y)$. The third event requires flipping $v$ to change whether gate $g$ hits, which occurs only when the other $w-1$ bits of gate $g$ are all $+1$, an event of probability $2^{-(w-1)} = 2p$. Because $X$ and $X^{\oplus v}$ are both marginally uniform, a union bound gives
+\[
+ I_v(F(\cdot,y)) \le 2p + \Pr[R(X) > 4M] + \Pr[R(X^{\oplus v}) > 4M] = 2p + 2\rho.
+\]
+Since $p = h^{-2}$ and $\rho \le h^{-3}$ with $h \ge 2$, $2p + 2\rho \le 3h^{-2}$. Averaging over $Y$ under any partial $Y$-restriction $\tau$ preserves the same upper bound.
+\end{proof}
+
+\section{Forcing Greedy Trees to Read Half the Blocks}
+\label{sec:lower-blocks}
+
+We now show that before any $X$-bit is queried, every block with fewer than $L$ revealed bits and bounded partial sum has a bit whose influence in $F_\tau$ strictly beats the $\kappa$-scaled $X$-bit influence cap, and we couple the adaptive tree with independent block streams to force depth at least $hL/2$.
+
+\begin{lemma}[Binomial anti-concentration for partially revealed blocks]
+\label{lem:anticonc}
+Suppose a partial restriction $\tau$ reveals $t < L = q^2/32$ bits of block $Y_i$, with signed sum $z$ satisfying $|z| \le q$. Then every remaining unread bit $u$ of block $Y_i$ satisfies
+\[
+ I_u\bigl((P_i)_\tau\bigr) \ge \frac{c}{q}.
+\]
+\end{lemma}
+
+\begin{proof}
+We first identify the exact pivotal value of the unread block sum, next lower-bound the central binomial mass by a second-moment tail bound, and finally walk outward in $4B^2$ grouped steps using Bernoulli's inequality.
+
+Let $N = k - t - 1 = q^2 - t - 2$ be the number of unread bits in block $Y_i$ other than $u$, and let $S_N$ be their sum. Because $k$ is odd and $bq$ is even, $z + S_N$ has the same parity as $k-1$ (even), so flipping $u$ between $-1$ and $+1$ changes the block sum $z + S_N + u$ across the threshold $-bq$ if and only if $z + S_N = -bq$, i.e., $S_N = -bq - z$. Hence $I_u((P_i)_\tau) = \Pr[S_N = -bq - z]$.
+
+Check parity and range: $z \equiv t \pmod 2$ and $N = (q^2-2) - t \equiv t \pmod 2$, while $bq$ is even, so $r^* := |-bq - z|$ satisfies $r^* \equiv N \pmod 2$. Moreover, since $b = B-1$ and $|z| \le q$, we have $r^* \le bq + q = Bq$. Using $t < q^2/32$ and $q \ge 8B \ge 32$, we have
+\[
+ \frac{q^2}{2} \le q^2 - \frac{q^2}{32} - 1 \le N \le q^2,
+ \qquad\text{and}\qquad
+ r^* \le Bq \le \frac{q^2}{8} < N.
+\]
+
+Let $r_0 = N \bmod 2 \in \{0,1\}$ be the nonnegative central lattice point. Because $\mathbb{E}[S_N^2] = N \le q^2$, Markov's inequality gives $\Pr[|S_N| > 2q] \le \Pr[|S_N| \ge 2q] \le N/(4q^2) \le 1/4$, so $\Pr[|S_N| \le 2q] \ge 3/4$. The interval $[-2q, 2q]$ contains at most $2q+1$ integers of the same parity as $N$, and $S_N$ attains its maximum point mass at $r_0$ (by unimodality and symmetry of binomial coefficients). Therefore
+\[
+ \Pr[S_N = r_0] \ge \frac{3/4}{2q + 1} \ge \frac{1}{4q},
+\]
+where the last inequality holds for all $q \ge 1$ ($3q \ge 2q + 1$).
+
+By symmetry of $S_N$, $\Pr[S_N = -bq - z] = \Pr[S_N = r^*]$. Moving from $r_0$ to $r^*$ in steps of $+2$, each step from $r$ to $r + 2 \le Bq$ has exact probability ratio
+\[
+ \frac{\Pr[S_N = r+2]}{\Pr[S_N = r]}
+ = \frac{\binom{N}{(N+r)/2 + 1}}{\binom{N}{(N+r)/2}}
+ = \frac{N - r}{N + r + 2}
+ = 1 - \frac{2r + 2}{N + r + 2}
+ > 1 - \frac{2Bq}{q^2/2}
+ = 1 - \frac{4B}{q}.
+\]
+The total number of steps is $(r^* - r_0)/2 \le Bq/2$. Since $q \ge 8B$ are powers of two, $s_0 := q/(8B)$ is a positive integer, and $(Bq/2)/s_0 = 4B^2$. Partition the steps into at most $4B^2$ groups of size at most $s_0$. Since $4B/q \le 1/2$, Bernoulli's inequality gives $(1 - 4B/q)^{s_0} \ge 1 - s_0(4B/q) = 1/2$ per group. Therefore
+\[
+ \Pr[S_N = r^*] \ge \Pr[S_N = r_0] \cdot 2^{-4B^2} \ge \frac{1}{4q}\cdot 2^{-4B^2} = \frac{c}{q}. \qedhere
+\]
+\end{proof}
+
+\begin{lemma}[Block-bit dominance before the first $X$-query]
+\label{lem:dominance}
+Let $\tau$ be any partial restriction of $Y$ alone (no $X$-bits fixed). If at least one block $Y_i$ has fewer than $L$ bits fixed by $\tau$ and their signed sum $z$ obeys $|z| \le q$, then no $\kappa$-greedy node at restriction $\tau$ can query any selector bit in $X$.
+\end{lemma}
+
+\begin{proof}
+Let $E_i^{\mathrm{sel}}$ be the event (depending only on $X$) that $R(X) \le 4M$ and exactly one gate hits, lying in class $i$. By Lemma~\ref{lem:balance} and Lemma~\ref{lem:selector-props}(3),
+\[
+ \Pr[E_i^{\mathrm{sel}}] \ge jp(1-p)^{M-1} - \rho \ge \frac{1}{4h} - \frac{1}{h^3} \ge \frac{1}{8h},
+\]
+using $h^2 \ge 8$. On $E_i^{\mathrm{sel}}$, $F(X,Y) = P_i(Y_i)$ identically; off $E_i^{\mathrm{sel}}$, $F(X,Y)$ does not depend on block $Y_i$. Because $X$ and $Y$ are independent and $\tau$ restricts only $Y$, every unread bit $u$ of block $Y_i$ satisfies
+\[
+ I_u(F_\tau) = \Pr[E_i^{\mathrm{sel}}]\,I_u\bigl((P_i)_\tau\bigr) \ge \frac{1}{8h}\cdot\frac{c}{q} = \frac{cA}{8h^2},
+\]
+where we used Lemma~\ref{lem:anticonc} and $q = h/A$. Because $\kappa c A \ge 64$ and Lemma~\ref{lem:selector-props}(4) bounds every $X$-bit $v$ by $I_v(F_\tau) \le 3/h^2$, we obtain
+\[
+ \kappa \max_j I_j(F_\tau) \ge \kappa I_u(F_\tau) \ge \frac{\kappa c A}{8h^2} \ge \frac{8}{h^2} > \frac{3}{h^2} \ge I_v(F_\tau).
+\]
+Hence no $X$-bit qualifies as a $\kappa$-greedy split at $\tau$.
+\end{proof}
+
+\begin{lemma}[Adaptive stream coupling and forced depth]
+\label{lem:streams}
+Let $T$ be any $\kappa$-greedy tree for $F$ on $n_0$ bits. Let $E_X$ be the event that the root-to-leaf path of $T$ on $(X,Y)$ queries at least one $X$-bit. There is an event $E_{\mathrm{half}}$ with $\Pr[E_{\mathrm{half}}] \le 2^{-3h/2} \le 2^{-h}$ such that on $E_X \setminus E_{\mathrm{half}}$, the leaf reached by $T$ has depth strictly greater than $hL/2 = hq^2/64 = h^3/(64A^2)$.
+\end{lemma}
+
+\begin{proof}
+Couple the uniform input $(X,Y)$ with $T$ by sampling $X \sim \mathrm{Unif}(\{-1,1\}^{Mw})$ and independently sampling $h$ independent streams $\xi^{(1)},\dots,\xi^{(h)} \sim \mathrm{Unif}(\{-1,1\}^k)$. Walk $T$ from the root: answer each $X$-query from $X$, and whenever $T$ makes the $r$-th query to block $Y_i$ along the current path, answer with $\xi^{(i)}_r$. Once a leaf is reached, assign the remaining unqueried coordinates of each block $Y_i$ in canonical order to the remaining unused entries of $\xi^{(i)}$. Because $T$ never queries the same coordinate twice on a path, conditioned on the transcript before each query, the next queried bit is fresh and uniform under both the true input distribution and the stream coupling; hence $(X,Y)$ has the exact uniform distribution on $\{-1,1\}^{n_0}$ and $T$ follows the identical path.
+
+Call stream $\xi^{(i)}$ \emph{bad} if $\max_{1 \le t \le L} \bigl|\sum_{r=1}^t \xi^{(i)}_r\bigr| > q$, and \emph{good} otherwise. For a single stream $\xi^{(i)}$, let $U_t = \sum_{r=1}^t \xi^{(i)}_r$ ($U_0 = 0$) and define the stopping time $\sigma = \min(\{t \in \{1,\dots,L\} : |U_t| > q\} \cup \{L\})$. Writing $U_\sigma = \sum_{r=1}^L \mathbf{1}[\sigma \ge r]\,\xi^{(i)}_r$, the same orthogonal-increment calculation as in Lemma~\ref{lem:osss-os} gives $\mathbb{E}[U_\sigma^2] = \sum_{r=1}^L \Pr[\sigma \ge r] = \mathbb{E}[\sigma] \le L$. Because $|U_\sigma| > q$ whenever stream $i$ is bad, Markov's inequality yields
+\[
+ \Pr[\xi^{(i)} \text{ is bad}] = \Pr[|U_\sigma| > q] \le \frac{\mathbb{E}[U_\sigma^2]}{q^2} \le \frac{L}{q^2} = \frac{1}{32}.
+\]
+
+Let $E_{\mathrm{half}}$ be the event that at least $h/2$ of the $h$ streams are bad. Because $h$ is even and the streams are independent, a union bound over all $\binom{h}{h/2} \le 2^h$ subsets of size $h/2$ gives
+\[
+ \Pr[E_{\mathrm{half}}] \le \binom{h}{h/2}\left(\frac{1}{32}\right)^{h/2} \le 2^h \cdot 2^{-5h/2} = 2^{-3h/2} \le 2^{-h}.
+\]
+
+Finally, suppose $E_X \setminus E_{\mathrm{half}}$ occurs. Then more than $h/2$ (hence at least $h/2$) streams are good. Consider the internal node $v$ along the path where $T$ queries an $X$-bit for the first time. At node $v$, no $X$-bit has been queried yet, so by Lemma~\ref{lem:dominance}, every block with fewer than $L$ queries before $v$ must have partial sum magnitude exceeding $q$. In particular, every good block (whose first $L$ partial sums all lie in $[-q,q]$) must have had at least $L$ of its bits queried strictly before $v$. Because the blocks are disjoint, $\mathrm{depth}(v) \ge (h/2)L = hq^2/64 = h^3/(64A^2)$, and the leaf below $v$ has depth at least $\mathrm{depth}(v) + 1 > h^3/(64A^2)$.
+\end{proof}
+
+\begin{lemma}[Forcing a gate query and fixed-scale leaf lower bound]
+\label{lem:force-x}
+For every admissible power of two $q \ge 8B$ (with $h = Aq$) and every $\kappa$-greedy tree $T$ on $n_0$ bits satisfying $\mathrm{err}(T,F) \le \varepsilon$, we have
+\[
+ \Pr[E_X] \ge \gamma
+ \qquad\text{and}\qquad
+ \log_2 |T| \ge \frac{h^3}{128\,A^2}.
+\]
+\end{lemma}
+
+\begin{proof}
+We compare $F(X,Y)$ with an $X$-only proxy $G(X)$ to force $\Pr[E_X] \ge \gamma$, verify the explicit margin bounds for all admissible $q \ge 8B$, and combine this with Lemma~\ref{lem:streams} to lower-bound $|T|$.
+
+Define $G : \{-1,1\}^{Mw} \to \{-1,1\}$ by $G(X) = +1$ if at least one gate hits, and $G(X) = -1$ if no gate hits. Because $G$ depends only on $X$, it is independent of $Y$, and by Lemma~\ref{lem:balance}, $\Pr[G(X) = -1] = (1-p)^M \in [1/2, 1/2 + 1/h)$, so
+\[
+ e(G) = 1 - (1-p)^M > \frac{1}{2} - \frac{1}{h}.
+\]
+Compare $F(X,Y)$ and $G(X)$: when $R(X) \le 4M$, they agree whenever $0$ or $\ge 2$ gates hit, and on a unique hit in class $i$ they disagree only if $P_i(Y_i) = -1$, i.e., $\sum_{r=1}^k Y_{i,r} \le -bq$. Because $Y_i$ is independent of $X$ and has sum variance $k < q^2$, Chebyshev's inequality gives $\Pr[P_i(Y_i) = -1] \le k/(bq)^2 < b^{-2}$ for every class $i$. Conditioning on the hitting pattern of $X$ yields
+\[
+ \Pr[F(X,Y) \ne G(X)] \le \Pr[R(X) > 4M] + b^{-2} = \rho + b^{-2}.
+\]
+
+Let $a = \Pr[E_X]$. On the complementary event $E_X^c$, the path of $T$ encounters no $X$-query; hence both the indicator of $E_X^c$ and the leaf output $T(X,Y)$ on $E_X^c$ are determined by $Y$ alone. For every fixed $y$ in $E_X^c$, the prediction $T(X,y)$ is a constant in $\{-1,1\}$, so independence of $G(X)$ from $Y$ yields $\Pr_X[T(X,y) \ne G(X)] \ge e(G) > 1/2 - 1/h$. Integrating over $y \in E_X^c$ and applying the triangle inequality gives
+\begin{align*}
+ (1-a)\left(\frac{1}{2} - \frac{1}{h}\right)
+ &\le \Pr[T(X,Y) \ne G(X)] \\
+ &\le \Pr[T(X,Y) \ne F(X,Y)] + \Pr[F(X,Y) \ne G(X)]
+ \le \varepsilon + \rho + b^{-2}.
+\end{align*}
+
+We verify explicitly that $1/h + \rho < \gamma/4$ and $2^{-h} < \gamma/2$ hold for every admissible $q \ge 8B$. Recall that $B \ge 4$ satisfies $\gamma/4 \ge b^{-2} > B^{-2}$, while $h = Aq \ge 8B\cdot 2^{4B^2+8}$. Using Lemma~\ref{lem:selector-props}(3) ($\rho \le h^{-3} < 1/h$) and $2^{4B^2 + 8} > B$, we get
+\[
+ \frac{1}{h} + \rho < \frac{2}{h} \le \frac{2}{8B\cdot 2^{4B^2+8}} < \frac{1}{B^2} < \frac{\gamma}{4},
+ \qquad\text{and}\qquad
+ 2^{-h} < \frac{1}{h} < \frac{1}{B^2} < \frac{\gamma}{2}.
+\]
+In particular, $1/2 - 1/h > 0$, and using $b^{-2} \le \gamma/4$ and $1/2 - \varepsilon = \gamma$, we obtain
+\[
+ \left(\frac{1}{2} - \frac{1}{h}\right) - (\varepsilon + \rho + b^{-2})
+ = \gamma - \left(\frac{1}{h} + \rho\right) - b^{-2}
+ > \gamma - \frac{\gamma}{4} - \frac{\gamma}{4}
+ = \frac{\gamma}{2}
+ > \gamma\left(\frac{1}{2} - \frac{1}{h}\right).
+\]
+Dividing by $1/2 - 1/h$ yields $1 - a < 1 - \gamma$, i.e., $a = \Pr[E_X] \ge \gamma$.
+
+By Lemma~\ref{lem:streams}, $\Pr[E_X \setminus E_{\mathrm{half}}] \ge \gamma - 2^{-h} > \gamma/2$, and every input in $E_X \setminus E_{\mathrm{half}}$ reaches a leaf of depth greater than $h^3/(64A^2)$. Because each such leaf has probability less than $2^{-h^3/(64A^2)}$, the total number of leaves satisfies
+\[
+ |T| \ge \frac{\gamma}{2}\,2^{h^3/(64A^2)}.
+\]
+Finally, since $\gamma > 4/B^2$, we have $\log_2(2/\gamma) < 2\log_2 B$, whereas $h = Aq \ge 8BA$ gives
+\[
+ \frac{h^3}{128A^2} = \frac{Aq^3}{128} \ge \frac{2^{4B^2+8}\,(8B)^3}{128} = 4B^3 \cdot 2^{4B^2+8} > 2\log_2 B > \log_2\left(\frac{2}{\gamma}\right).
+\]
+Therefore $\log_2 |T| \ge \frac{h^3}{64A^2} - \log_2(2/\gamma) \ge \frac{h^3}{128A^2}$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}
+\label{sec:proof-main}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Part~2 (the upper bound) is Proposition~\ref{prop:upper}, together with the trivial case $s=1$ where $f$ is constant and a $1$-leaf tree has error $0$.
+
+For part~1 (the lower bound), fix $\varepsilon \in (0,1/2)$, $\kappa \in (0,1]$, and integers $n \ge 1$, $s \ge 2$ such that $m = \min\{n, d^{3/2}\} \ge m_0(\varepsilon,\kappa) = 5\sqrt{5}\,(8AB)^3$, where $d = \log_2 s$ and $B, c, A$ are given by~\eqref{eq:explicit-constants}. Set
+\[
+ H_{\max} = \min\Bigl\{\sqrt{\frac{d}{5}},\ \Bigl(\frac{n}{3}\Bigr)^{1/3}\Bigr\}.
+\]
+Then
+\[
+ H_{\max}^3 = \min\Bigl\{\frac{d^{3/2}}{5\sqrt{5}},\ \frac{n}{3}\Bigr\} \ge \frac{m}{5\sqrt{5}} \ge (8AB)^3,
+\]
+so $H_{\max} \ge 8AB$. Choose $h$ to be the largest power of two with $h \le H_{\max}$, and set $q = h/A$. Because $8AB$ is a power of two and $8AB \le H_{\max}$, $q$ is a power of two with $q \ge 8B$, and $h > H_{\max}/2$.
+
+Let $F : \{-1,1\}^{n_0} \to \{-1,1\}$ be the monotone scan-truncated selector constructed in Section~\ref{sec:selector} for this pair $(q,h)$. By Lemma~\ref{lem:selector-props}(2), $n_0 \le 3h^3 \le 3H_{\max}^3 \le n$, and $F$ has an exact decision tree of depth at most $5h^2 \le 5H_{\max}^2 \le d = \log_2 s$, hence size at most $2^d = s$. Define $f : \{-1,1\}^n \to \{-1,1\}$ by padding $F$ with $n - n_0$ unused dummy bits. Because unused bits never affect the output, $f$ is monotone and has exact decision tree size at most $s$.
+
+Let $T$ be any $\kappa$-greedy tree for $f$ on $n$ bits with $\mathrm{err}(T,f) \le \varepsilon$. Obtain a tree $T'$ from $T$ by pruning every subtree rooted at a node $v$ where $f_v$ is constant and replacing that subtree by a single leaf labeled with that constant value. Pruning cannot increase the number of leaves ($|T'| \le |T|$), cannot increase classification error ($\mathrm{err}(T',f) \le \mathrm{err}(T,f) \le \varepsilon$, since the constant label has zero error on that subcube), and preserves the $\kappa$-greedy condition at every remaining internal node. At every internal node $v$ of $T'$, the restriction $f_v$ is non-constant, so $\max_j I_j(f_v) > 0$. Because every dummy coordinate $j > n_0$ has $I_j(f_v) = 0 < \kappa \max_r I_r(f_v)$, no internal node of $T'$ queries a dummy coordinate. Thus $T'$ is a $\kappa$-greedy tree for $F$ on the $n_0$ active coordinates with $\mathrm{err}(T',F) \le \varepsilon$.
+
+Applying Lemma~\ref{lem:force-x} to $T'$ and using $h > H_{\max}/2$ and $H_{\max}^3 \ge m/(5\sqrt{5})$ gives
+\[
+ \log_2 |T| \ge \log_2 |T'| \ge \frac{h^3}{128A^2} > \frac{H_{\max}^3}{1024A^2} \ge \frac{m}{5120\sqrt{5}\,A^2} > \frac{m}{12000\,A^2},
+\]
+since $(5120)^2 \cdot 5 = 131{,}072{,}000 < 144{,}000{,}000 = 12000^2$. Finally, by Lemma~\ref{lem:impurity-mono}, any top-down tree whose internal nodes locally maximize a strictly concave population impurity gain is a $1$-greedy tree, so the lower bound holds for it with $\kappa = 1$. For the remaining regime $1 \le m < m_0(\varepsilon,\kappa)$ in the concluding $\Theta_{\varepsilon,\kappa}(m)$ summary (where $n \ge 1$ and $s \ge 2$), the single-variable dictator $f(x) = x_1$ is monotone with exact decision tree size $2 \le s$, and any tree achieving error at most $\varepsilon < 1/2$ must have at least two leaves, giving $\log_2 |T| \ge 1 \ge m / m_0(\varepsilon,\kappa)$.
+\end{proof}
+
+\section{Discussion, Scope, and Verification}
+\label{sec:discussion}
+
+\paragraph{Open joint dependence on $(s,\varepsilon)$.}
+Theorem~\ref{thm:main} settles the exact order $\Theta_{\varepsilon,\kappa}(\min\{n,(\log_2 s)^{3/2}\})$ of the worst-case logarithmic size for every fixed error $\varepsilon \in (0,1/2)$ and approximation factor $\kappa \in (0,1]$. As noted in Remark~\ref{rem:eps-dep}, the lower-bound constant scales as $A^{-2} = \Theta(\kappa^2 2^{-8B^2})$ with $B = \Theta((1/2-\varepsilon)^{-1/2})$, whereas the upper-bound exponent scales as $O(1/(\kappa\varepsilon))$. Narrowing the dependence on $\varepsilon$ in the lower bound (especially for small $\varepsilon \to 0$ or $\varepsilon \to 1/2$) remains an interesting open question.
+
+\paragraph{Computational verification.}
+An accompanying standard-library Python~3 verification script (\texttt{verify\_all.py}, packaged in \texttt{replay.tar.gz}) independently checks finite structural invariants and parameter certificates (in exact integer and rational arithmetic for items 1 and 3--5, and via floating-point grid evaluation for item 2), both in standard mode and under \texttt{python3 -O -I -B}:
+\begin{enumerate}
+ \item Exhaustive exact verification of Lemma~\ref{lem:osss-os} (using each function's exact minimum decision tree size $s_{\min}(g)$ computed by dynamic programming as well as the uniform bound $d = 3$), the influence-potential drop identity of Lemma~\ref{lem:potential}, and the monotone Gini identity on all $256$ Boolean functions ($20$ monotone) on $\{-1,1\}^3$, together with a negative control confirming that non-monotone parity violates $I(g) \le \sqrt{d}$.
+ \item Floating-point grid verification of the Gini and entropy gain bounds $\Delta_H(g,i) \in [u^2/2, 1]$ and strict monotonicity in $u$ across $p \in \{0, 1/200, \dots, 1\}$ and $u \in [0, 2\min\{p,1-p\}]$, including the zero-gain boundary endpoints $p \in \{0,1\}$ and $u = 0$.
+ \item Exhaustive exact verification of the literal bounded-scan decision tree, exact monotonicity, $X$-influence cap $2p + 2\rho$, and exact $Y$-influence factorization across all $3^6 = 729$ partial $Y$-restrictions on the worked toy instance $(h,j,w,k)=(2,1,3,3)$ for all caps $0 \le \mathrm{cap} \le 6$, plus $(2,2,2,3)$ comparing $\mathrm{cap}=6$ (max depth $9$) against an untruncated negative control at $\mathrm{cap}=8$ (max depth $11$).
+ \item Exact rational verification of Lemma~\ref{lem:anticonc} across all $t < L$ and admissible $z$ for $(B,q) \in \{(4,32),(4,64),(8,64)\}$.
+ \item Exact integer checks of the constants $B, c, A$, the theorem witness $(n, s) = (12h^3, 2^{5h^2})$ satisfying $m = m_0(\varepsilon,\kappa)$, and the sufficient exponent/margin inequalities across five regimes from $(\varepsilon,\kappa) = (1/100, 1)$ to $(499/1000, 1/1000)$, together with a full exact rational certificate of $j$ and $M = hj$ (via $\ln 2 = 2\operatorname{arctanh}(1/3)$) and all intermediate bounds at $(\varepsilon,\kappa) = (1/4, 1)$ ($h = 2^{270}$, $q = 64$).
+\end{enumerate}
+These checks verify finite invariants and parameter certificates; the full asymptotic theorem rests on the mathematical proof above.
+
+\paragraph{Research-system disclosure.}
+This work received material assistance in problem exploration, proof auditing, manuscript drafting, and verification scripting from Beyond, the research system operated by Nth Research Collective. Ian D'Ambrosio is sole author and accepts full responsibility for the paper and its claims.
+
+\begin{thebibliography}{9}
+
+\bibitem{BLT20itcs}
+G.~Blanc, J.~Lange, and L.-Y.~Tan.
+Top-down induction of decision trees: rigorous guarantees and inherent limitations.
+In \emph{Proceedings of the 11th Innovations in Theoretical Computer Science Conference (ITCS)}, LIPIcs vol.~151, pages 44:1--44:44, 2020. arXiv:1911.07375.
+
+\bibitem{BLT20icml}
+G.~Blanc, J.~Lange, and L.-Y.~Tan.
+Provable guarantees for decision tree induction: the agnostic setting.
+In \emph{Proceedings of the 37th International Conference on Machine Learning (ICML)}, PMLR vol.~119, pages 941--949, 2020. arXiv:2006.00743.
+
+\bibitem{BLT21random}
+G.~Blanc, J.~Lange, M.~Qiao, and L.-Y.~Tan.
+Decision tree heuristics can fail, even in the smoothed setting.
+In \emph{Proceedings of APPROX/RANDOM 2021}, LIPIcs vol.~207, pages 45:1--45:16, 2021. arXiv:2107.00819.
+
+\bibitem{BLPSTT23neurips}
+G.~Blanc, J.~Lange, C.~Pabbaraju, C.~Sullivan, L.-Y.~Tan, and M.~Tiwari.
+Harnessing the power of choices in decision tree learning.
+In \emph{Advances in Neural Information Processing Systems (NeurIPS)}, vol.~36, 2023. arXiv:2310.01551.
+
+\bibitem{FP04}
+A.~Fiat and D.~Pechyony.
+Decision trees: more theoretical justification for practical algorithms.
+In \emph{Proceedings of the 15th International Conference on Algorithmic Learning Theory (ALT)}, LNCS vol.~3244, pages 156--170, 2004.
+
+\bibitem{Lee09}
+H.~K.~Lee.
+\emph{On the learnability of monotone functions}.
+PhD thesis, Columbia University, 2009.
+
+\bibitem{OSSS05}
+R.~O'Donnell, M.~Saks, O.~Schramm, and R.~A.~Servedio.
+Every decision tree has an influential variable.
+In \emph{Proceedings of the 46th Annual IEEE Symposium on Foundations of Computer Science (FOCS)}, pages 31--39, 2005.
+
+\bibitem{OS07}
+R.~O'Donnell and R.~A.~Servedio.
+Learning monotone decision trees in polynomial time.
+\emph{SIAM Journal on Computing}, 37(3):827--844, 2007.
+
+\bibitem{SMGBH26icml}
+A.~Soltani Moakhar, F.~Ghahremani, K.~Banihashem, and M.~Hajiaghayi.
+Decision tree learning on product spaces.
+In \emph{Proceedings of the 43rd International Conference on Machine Learning (ICML)}, PMLR vol.~306, 2026. arXiv:2605.12983.
+
+\end{thebibliography}
+
+\end{document}
