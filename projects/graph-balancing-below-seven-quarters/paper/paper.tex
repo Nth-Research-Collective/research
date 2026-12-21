@@ -1,0 +1,348 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}
+\newcommand{\codeurl}{\url{https://github.com/Nth-Research-Collective/research/tree/main/projects/graph-balancing-below-seven-quarters}}
+\title{Graph balancing has a polynomial-time $(7/4-10^{-8})$-approximation}
+\author{Ian D'Ambrosio\thanks{Nth Research Collective. Correspondence: \texttt{ian@nthresearch.org}.}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Jansen and Rohwedder (2019) asked whether a polynomial-time algorithm can beat the $7/4$ approximation ratio for graph balancing.
+We give a $(7/4-10^{-8})$-approximation. We change the fractions of a feasible linear program using both the job weight and its fraction.
+We match jobs to slots defined by the new fractions. Lean checks the executable rounding algorithm and its exact guarantee for every feasible rational LP input.
+\end{abstract}
+
+\section{Result}
+
+In graph balancing, a job is an edge of an undirected multigraph. Its processing time is the same at either endpoint.
+A schedule chooses one endpoint for each edge. The makespan is the largest total processing time assigned to a vertex.
+Parallel edges are allowed. A loop has only one eligible vertex.
+Ebenlendr, Kr\v{c}\'al and Sgall~\cite{eks} gave a polynomial-time $7/4$-approximation and proved hardness below $3/2$.
+Jansen and Rohwedder~\cite{jr} proved a configuration-LP integrality gap upper bound of $1.749$ without a polynomial-time construction at that ratio.
+Shavit~\cite{shavit} analyzes a different rounding rule for the older relaxation. We do not improve the nonconstructive gap bound or determine the best approximation ratio.
+
+\begin{theorem}\label{thm:main}
+There is a polynomial-time $(7/4-10^{-8})$-approximation for graph balancing with nonnegative rational processing times encoded in binary.
+\end{theorem}
+
+The algorithm changes fractions before forming slots. It preserves the total fraction of each job, so matching still assigns every job.
+It does not preserve each vertex's fractional load. The proof instead controls the largest job weight allowed in each slot.
+The main case is a heavy first job and a small positive amount of medium length past the first slot boundary.
+Two or more jobs besides the first give a saving in the summed error. A single job is constrained by the LP pair inequality.
+Section~\ref{sec:algorithm} defines the algorithm. Section~\ref{sec:proof} proves the slot bound and applies it to the schedule.
+
+\section{Algorithm}\label{sec:algorithm}
+
+Let $p$ denote a job's processing time. The LP returns a time bound $T$ and fractions $x$.
+The remap $g_w$ takes a fraction $x$ and gives a length $y$ at normalized weight $w$.
+Let $M_v(q)$ denote the length at a vertex $v$ with weight at least $q$.
+
+\noindent\fbox{\begin{minipage}{.94\linewidth}
+\textbf{Pseudocode: round graph balancing}\par\smallskip
+\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\item Find a feasible LP point with bound $T$ by threshold enumeration (Section~\ref{sec:lp}).
+\item If $T=0$, return any orientation. Otherwise set $w=p/T$ for every job of time $p$ (Section~\ref{sec:lp}).
+\item Apply $g_w$ to each endpoint fraction $x$ to form length $y$ (Section~\ref{sec:remap}).
+\item Form the slot relation from $y$ and $M_v$ as in \eqref{eq:slot} (Section~\ref{sec:slots}).
+\item Match all jobs by augmentation. Orient each job to the vertex of its matched slot (Section~\ref{sec:slots}).
+\end{enumerate}
+\end{minipage}}
+
+\begin{table}[ht]
+\centering
+\caption{Inputs, choices, and derived values for the algorithm.}\label{tab:parameters}
+\begin{tabular}{@{}llp{6.0cm}@{}}
+\toprule
+Kind & Symbol & Meaning and value \\
+\midrule
+Input & $p$ & Nonnegative rational processing time of a job \\
+Choice & $k,t,s,e$ & $3/1000$, $35/100000$, $5/10^8$, $1/10^8$ \\
+Choice & $1/2,49/100$ & Upper weight cutoffs for medium and small jobs \\
+Derived & $T,x$ & Time bound and endpoint fraction from the LP \\
+Derived & $w,y$ & $w=p/T$ for $T>0$ and $y=g_w(x)$ \\
+Derived & $M_v(q)$ & Sum of lengths at vertex $v$ with weight at least $q$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The LP point}\label{sec:lp}
+
+At a candidate bound $T\ge0$, require $p_i\le T$ for every job $i$.
+Use fractions $x_i\in[0,1]$ at each incident vertex, with fractions summing to one per job.
+At a loop the fraction is one. At every vertex require
+\begin{equation}\label{eq:lp}
+ \sum_i p_i x_i\le T,\qquad
+ \sum_{2p_i>T} x_i\le1,\qquad
+ x_i+x_j\le1\quad (i\ne j,\ p_i+p_j>T).
+\end{equation}
+These constraints are the feasibility part of $\mathrm{LP}_2$ in Schwartz and Yeheskel~\cite[Section 3.2]{sy}. Every schedule of makespan at most $T$ meets them.
+
+To find a rational point, enumerate zero, the times $p_i$, the values $2p_i$, and the sums $p_i+p_j$ of pairs at a common vertex.
+For each enumerated $r\ge\max_i p_i$, use $r$ in the last two tests of \eqref{eq:lp}.
+Minimize $T$ with $T\ge r$, the first inequality of \eqref{eq:lp}, and those fixed constraints. Discard infeasible LPs.
+Choose the least $T$ returned. If there are no jobs, return the empty schedule without solving an LP.
+Let $T^*$ be the optimal makespan. At the greatest enumerated $r\le T^*$ the strict tests agree with those at $T^*$.
+Thus the LP at that $r$ admits the optimal orientation and returns $T\le T^*$.
+Increasing $r$ to the returned $T$ only removes constraints, so its point is feasible at $T$.
+There are polynomially many rational LPs of polynomial size. Use an exact rational polynomial-time LP algorithm~\cite{khachiyan,schrijver}.
+If $T=0$, every job has weight zero in the original instance. If $T>0$, divide the times by $T$.
+
+\subsection{The remap}\label{sec:remap}
+
+Call $w>1/2$ big, $49/100<w\le1/2$ medium, and $w\le49/100$ small. All decimal constants below are exact rationals.
+Define
+\[
+ h(x)=\begin{cases}
+ 0 & x\le .25+t,\\
+ 2x-.5+s/2 & .25+t<x<.5-s,\\
+ .5 & |x-.5|\le s,\\
+ 2x-.5-s/2 & .5+s<x<.75-t,\\
+ 1 & x\ge .75-t.
+ \end{cases}
+\]
+For a big job take
+\[
+ g_w(x)=\begin{cases}
+ \min\{h(x),2wx+k(x-.5)\} & x\ge.5,\\
+ \max\{h(x),1-2w(1-x)-k(.5-x)\} & x<.5.
+ \end{cases}
+\]
+For a medium job take
+\[
+ g_w(x)=\begin{cases}
+ 0 & x\le.05,\\
+ 1 & x\ge.95,\\
+ .5 & |x-.5|\le s,\\
+ x+100k(w-.49)(x-.5) & \text{otherwise}.
+ \end{cases}
+\]
+For a small job take $g_w(x)=x$.
+The breakpoints and caps give $0\le g_w(x)\le1$, $g_w(0)=0$, and $g_w(1)=1$.
+Reflecting the formulas about $x=1/2$ gives $g_w(1-x)=1-g_w(x)$.
+Hence the endpoint lengths of a two-choice job sum to one. A loop has length one at its only endpoint.
+
+\subsection{Slots and matching}\label{sec:slots}
+
+Let $n$ be the number of jobs. At a vertex $v$ define $M_v(q)=\sum_{i:w_i\ge q} y_i$ using its local lengths.
+Use slots $(v,a)$ for $a=0,\ldots,n-1$. Connect job $i$ to $(v,a)$ exactly when
+\begin{equation}\label{eq:slot}
+ y_i>0\quad\text{at }v,\qquad a<M_v(w_i).
+\end{equation}
+For example, consider two weight-$3/4$ jobs of length $1/2$ each, then one weight-$1/4$ job of length $1/2$.
+Their first slot has peak $3/4$. The second slot has peak $1/4$, because the high-weight prefix ends exactly at one.
+
+To prove Hall's condition, place each vertex's positive lengths consecutively in nonincreasing weight order.
+Divide this list into unit slots. Every job with positive overlap in a slot is adjacent under \eqref{eq:slot}.
+For any set of jobs, each job contributes length one and each neighboring slot can receive at most one unit.
+Therefore the number of neighboring slots is at least the number of jobs. This uses the slot construction of Shmoys and Tardos~\cite{st}.
+The relation \eqref{eq:slot} can also connect a job to an earlier slot. Those extra connections do not change a slot's largest weight.
+Indeed, if a positive length job with weight $w$ is adjacent to slot $a$, the sorted prefix of weights at least $w$ extends strictly past $a$.
+One of those weights occupies a positive part of the slot. The reverse bound follows because every positive overlap is adjacent.
+
+Start with an empty matching. For each job, search from that job to adjacent slots and from occupied slots to their matched jobs.
+If a free slot is reached, reverse the assignments along the path. If none is reached, all reached slots are occupied by distinct reached jobs.
+The root is unmatched. The reached jobs would then outnumber their neighboring slots, contrary to Hall's condition.
+The schedule uses the vertex of each matched slot. There are polynomially many vertices, job-slot tests, and matching operations.
+In the verified implementation each search has at most $n$ steps. Each step scans at most $n$ reached jobs and at most $n$ slots per vertex.
+The assignment map stores at most $n^2$ updates across all searches. A lookup scans at most that many updates.
+The relation uses only sums of at most $n$ remapped rationals and comparisons. Each remap uses a fixed number of rational operations.
+A sum of rationals has a denominator dividing the product of their denominators, so its bit length is polynomial in the input lengths.
+The LP solution, normalization, remap, slot relation, and matching therefore take polynomial time in the binary input length.
+
+\section{Peak bound}\label{sec:proof}
+
+Work at one vertex with normalized weights. Let $L$ be the sum of all slot peaks, using zero for an empty slot.
+The schedule load at that vertex is at most $L$. In sums over classes, use only jobs of positive length.
+Let $z$ be the big length, $V$ the medium length, $P=\sum_{\rm big}wx$, $R=\sum_{\rm medium,small}wy$, and $T_0=\sum_{\rm small}wx$.
+
+\paragraph{Suffix bounds.}
+Cut the sorted list after a whole weight class and let $R'$ be the cost of the suffix.
+Suppose the slot containing the cut has remaining width $u\in[0,1]$. Its peak is already counted.
+Each unit block of the suffix before a later peak costs at least that peak. The first block has width $u$.
+If the next peak is at most $q$, the sum of later peaks is at most $R'+(1-u)q$.
+If $u>0$, it is also at most $R'/u$. These estimates apply at a boundary with $u=0$ for the additive bound.
+
+\paragraph{Remap estimates.}
+At most four medium fractions are at least $.5-s$, and at most two are at least $.95$, by original load.
+Below $.95$ a medium length can increase by at most $k/2$ and only when $x\ge .5-s$.
+For $x\ge.95$ the plateau at one has length gain at most $.05$.
+With $w\le .5$ this gives $P+R\le1+.053$.
+If a big job has $w>.75$ and $x>.25+t$, the pair constraint forces every medium fraction below $.75$.
+The same calculation gives $P+R\le1+k$. If that big job has $x>.5+s$, it gives $P+R\le1$.
+
+For a big active job below $.5-s$ the remap has $y\le x-k(.5-x)$. In the central band $y=.5$.
+Above $.5+s$ the upper cap gives $y\le2wx+k(x-.5)$.
+At most one big fraction exceeds $.5+s$ and at most two lie in the band.
+Thus for any subset of the big jobs the sum of $y/2-wx$ is at most $k/4+s$.
+For $w\ge .75$ the caps do not change $h$ on $[0,1]$.
+All three facts follow by testing the displayed branches. In particular the lower cap is at most $x-k(.5-x)$ for $x<.5$.
+Below $.5-s$ the other branch either vanishes or is $2x-.5+s/2\le x-k(.5-x)$. This proves the loss for positive length.
+
+If $z=0$, the additive bound at cutoff $.5$ gives $L\le .5+R\le1.553$.
+
+\subsection{Big length above one}\label{sec:two}
+
+Suppose $z>1$. A positive big length requires $x>k/4$ by the low-branch loss.
+If no fraction exceeds $.5+s$, then each big length is at most $.5$, so at least three jobs are active.
+With no central fraction, all lose length and $z\le1$.
+With a central fraction, every other active fraction is at most $.5+s-k/4<.5-k/5$ by the big fraction budget and a third active job.
+The loss of any one of these jobs exceeds the central gain of at most $s$. Again $z\le1$.
+Therefore some job $j$ has fraction $\alpha>.5+s$. Write $y=y_j$.
+
+Every other active big job $i$ has $x_i<.5-s$. If its length is $h(x_i)>0$, then $x_i>.25+t$ and $\alpha<.75-t$.
+The two sloping formulas bound $z$ by
+\[
+ (2\alpha-.5-s/2)+(2x_i-.5+s/2)+2(1-\alpha-x_i)=1,
+\]
+a contradiction. Thus $y_i=1-2w_i(1-x_i)-k(.5-x_i)$. The remaining lengths are at most their original fractions.
+Charging these lengths at $2w_i x$ gives $z\le y+1-2w_i\alpha-k(\alpha-.5)$.
+Since $y\le2w_j\alpha+k(\alpha-.5)$, job $j$ has strictly greater weight than each other active big job. Set $b=w_j$.
+
+Set $D=z-1$. We have $0<D\le y-\alpha\le.25+t$: use the upper slope below $.75-t$ and $y\le1$ above it.
+Thus the second slot has big peak $m$. Its peak job is distinct from $j$, since $y\le1$ and $j$ has uniquely greatest weight.
+Apply the exact lower cap to this job and use $wx\ge y/2$ for other big jobs besides $j$. This gives
+\[
+ P\ge b\alpha+(z-y)/2+m-.5+(k/2)(\alpha-.5).
+\]
+The scaled suffix bound gives $L\le b+m+R/(1-D)$. Subtract $1-P$ from $(1.75-b-m)(1-D)$.
+The result is at least
+\[
+ .75-b(1-\alpha)-y/2+(b+m-1.25)D+(k/2)(\alpha-.5).
+\]
+The terms other than the $D$ term sum to at least $(1-b)/4+s/4$.
+Below $.75-t$, use $y\le 2\alpha-.5-s/2$ and $1-\alpha\ge1/4$.
+At or above $.75-t$, use $y\le1$, $b\le1$, and $(k/2)(.25-t)>t+s/4$.
+For $b>.75$ the $D$ term is nonnegative and $R\le1-P$. For $b\le.75$ the lower bound is at least $1/16-t/4$.
+Indeed $m>.5$, $D\le.25+t$, and $(1-b)/4+(b-.75)(.25+t)\ge1/16-t/4$ since $b>.5$.
+Both cases leave more than $e(1-D)$ after accounting for their respective tail errors of zero and $.053$. Hence $L\le1.75-e$.
+
+\subsection{Big length at most one}\label{sec:one}
+
+Suppose $0<z\le1$. Let the first job have weight $b$, fraction $\alpha$, and length $y$. The additive suffix bound gives $L\le b+z/2+R$.
+The bound on the other big jobs yields
+\begin{equation}\label{eq:one}
+ L\le1+b(1-\alpha)+y/2+k/4+s+.053.
+\end{equation}
+For every positive big length, $b(1-\alpha)+y/2\le .5+b/4+t$.
+The lower cap gives at most $.5$. Otherwise use $y\le h(\alpha)$.
+The sloping branches give at most $.75-(1-b)(1-\alpha)+s/4$, and the central branch uses $\alpha\ge .5-s$.
+The top branch gives at most $.5+b(.25+t)$. These bounds give the stated head estimate.
+For $b\le.75$ this proves the result from \eqref{eq:one}. For $.75<b\le.9$ use $y=h(\alpha)>0$ and replace $.053$ by $k$.
+
+Now let $b>.9$. Then $y=h(\alpha)>2t$ and $\alpha>.25+t$. Define $A=.75-b(1-\alpha)-y/2$.
+The head estimate gives $A\ge-t$. Below $\alpha=.75-t$ the slope and central formulas give $A\ge-s$.
+For $.5+s<\alpha<.75-t$ they give $A\ge s/4$.
+The same branches give $y/2-b\alpha\le-.175+t$: the maximum on either sloping interval is at its upper endpoint, and the top branch starts at $.75-t$.
+Using $P+R\le1+k$ and the big error bound on the other jobs gives
+\begin{equation}\label{eq:heavy}
+ b+z/2+R\le1.75-A+2k,\qquad R\le.84-z/2.
+\end{equation}
+
+\paragraph{No medium overhang.}
+If $z+V\le1$, use the additive suffix bound at cutoff $.49$ to get $L\le b+.49(z+V)+T_0$.
+Each big job except the head pays for $.49y$ from its original cost: use the low loss, the plateau, or the upper cap in its respective branch.
+For the upper cap, $.49k\le .02w$ absorbs the added length. Each medium job outside the central band also pays from its original cost.
+Indeed $x<.75$ and any increase is at most $100k(w-.49)x$, which costs less than $(w-.49)x$ at rate $.49$.
+The central medium jobs add at most $4\cdot .49s\le2s$.
+Consequently $L\le 1.75-A-.01y+2s$. Below the top head branch use $A\ge-s$ and $y>2t$.
+On the top branch use $y=1$ and $A\ge-t$. Both imply $L\le1.75-e$.
+
+\paragraph{Positive medium overhang.}
+Let $E=z+V-1>0$ and let $m\in(.49,.5]$ be the second peak.
+Let $D_m$ be the medium length at weights strictly below $m$.
+The inclusive mass at $m$ exceeds one, so $D_m<E$. Charging the remaining medium length at rate $m$ gives
+\begin{equation}\label{eq:mediumcharge}
+ R\ge T_0+mV-(m-.49)D_m\ge T_0+m(1-z)+.49E.
+\end{equation}
+Together with \eqref{eq:heavy} this gives $T_0\le .35-.49E$, hence $E<1$.
+The scaled suffix bound gives $L\le b+m+T_0/(1-E)$. Since $T_0/(1-E)\le.35$, we have $T_0/(1-E)\le T_0+.35E$.
+Use \eqref{eq:mediumcharge} and $m\le.5$ to obtain $L\le b+z/2+R-.14E$.
+For $E\ge .048$, \eqref{eq:heavy} and $A\ge-t$ give $L\le1.75-e$.
+
+\paragraph{Critical overhang.}
+Suppose $0<E<.048$. Each positive medium length exceeds $.048$ by the remap formula. Thus $D_m<E$ forces $D_m=0$.
+Also $\alpha<.75-t$: otherwise $y=z=1$ and $V=E$, smaller than any positive medium length.
+Let $I$ be the active big and medium jobs other than the head. For big jobs put $(a_i,c_i)=(2w_ix_i,.5)$ and for medium jobs put $(a_i,c_i)=(x_i,w_i)$.
+Set $S=\sum_{i\in I}(y_i-a_i)$, $F=\sum_{i\in I}(c_i-m)a_i$, and $\beta=100k(m-.49)$.
+Here $F\ge0$ and $\sum_{i\in I}a_i=1+E-y-S$.
+The per-job error obeys
+\[
+ y_i-a_i\le100k(c_i-.49)(a_i-.5)+2s\,\mathbf{1}_{\{|x_i-.5|\le s\}}.
+\]
+For medium jobs this follows from their remap, since $x_i<.75$ excludes the top plateau. For big jobs use $a_i\ge x_i$ and coefficient $k$.
+Use the low loss below the band and the upper cap above it. The band error covers $y_i=.5$.
+Expand $100k(c_i-.49)$ as $\beta+100k(c_i-m)$ and use $(c_i-m)(a_i-.5)\le(c_i-m)a_i$.
+At most six jobs are in the central band. Summing gives
+\begin{equation}\label{eq:agg}
+ (1+\beta)S\le \beta(1+E-y-|I|/2)+100k F+12s.
+\end{equation}
+If $L>1.75-e$, the scaled suffix bound gives $T_0>(1.75-b-m-e)(1-E)$.
+Substitute this in the original-cost bound $b\alpha+m(1+E-y-S)+F+T_0\le1$ to get
+\begin{equation}\label{eq:contradiction}
+ A+(.5-m)y+F-mS+(b+2m-1.75)E<e.
+\end{equation}
+For $|I|\ge2$, multiply \eqref{eq:agg} by $\lambda=m/(1+\beta)$, which lies in $[.245,.5]$.
+With $A\ge-s$, the left side of \eqref{eq:contradiction} is at least
+\[
+ -7s+(.5-m+\lambda\beta)y+(1-100k\lambda)F+(b+2m-1.75-\lambda\beta)E.
+\]
+The coefficients of $F$ and $E$ are nonnegative because $\lambda\le.5$, $\beta\le k$, $b>.9$, and $m>.49$.
+The coefficient of $y$ is at least $.5-m+.245\beta$. This affine function of $m$ is at least $k/5$ at both endpoints of $[.49,.5]$.
+Then $y>2t$ gives a lower bound greater than $e$, a contradiction.
+
+If $|I|=1$, the only other job is medium. Write its fraction as $x$ and put $p=1-\alpha$. The pair constraint gives $x\le p$.
+The crossing requires $g_m(x)>1-y=h(p)$.
+If $.5-s\le p\le.5+s$, the medium remap at $x\le p$ is at most $.5=h(p)$.
+If $.5+s<p<.75-t$, then $g_m(x)\le p+k(p-.5)<2p-.5-s/2=h(p)$.
+Here $p<.75-t$ follows from $\alpha>.25+t$. Thus $p<.5-s$, so $S\le0$ and $A\ge s/4$.
+All other terms in \eqref{eq:contradiction} are nonnegative. Since $s/4>e$, this is another contradiction.
+The case $|I|=0$ cannot occur because $E>0$ and $y\le1$.
+
+This proves $L\le1.75-e$ in every case. Apply it at each vertex and multiply by $T\le T^*$ to obtain Theorem~\ref{thm:main}.
+
+\section{Lean verification}\label{sec:verification}
+
+The code is at \codeurl. The replay starts with \texttt{lean/Challenge.lean}, which fixes the feasible-point input and target.
+It then builds \texttt{lean/Rounding.lean}, \texttt{lean/Solution.lean}, and their dependencies.
+The definition \texttt{GraphBalancing.round} returns an orientation, with one allowed endpoint choice per job.
+The theorem \texttt{Solution.round\_correct} checks every vertex's load for all feasible rational inputs, including $T=0$.
+The theorem \texttt{Solution.answer} inhabits the frozen proposition \texttt{Challenge.frozen}.
+The file \texttt{lean/FinalCheck.lean} checks that type with a fresh import and computes a small feasible example.
+
+From the code directory, run the following commands with Git, Elan, and Python 3.11 or later installed.
+\begin{verbatim}
+(cd lean && lake update && lake exe cache get)
+python3 verify.py
+\end{verbatim}
+This uses Lean 4.34.1 and the Mathlib revision pinned in \texttt{lean/lakefile.toml}.
+The verifier checks the frozen hash and prints the axioms of the two exported theorems.
+The axiom list is \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. There is no \texttt{sorry} or \texttt{native\_decide}.
+Lean checks normalization, the rational remap, Hall's condition, the executable augmenting matcher, and the peak bound in all cases.
+Lean does not check the LP search, the existence of a polynomial-time LP solver, or the bit complexity arguments of Section~\ref{sec:algorithm}.
+
+\paragraph{Research-system disclosure.}
+Beyond, operated by Nth Research Collective, assisted in developing the proof, formalization, and manuscript.
+The author takes responsibility for the result and the text.
+
+\begin{thebibliography}{9}
+\bibitem{eks} T. Ebenlendr, M. Kr\v{c}\'al, and J. Sgall. Graph balancing: a special case of scheduling unrelated parallel machines.
+\emph{Algorithmica}, 68:62--80, 2014. Preliminary version in SODA 2008.
+\bibitem{jr} K. Jansen and L. Rohwedder. Local search breaks $1.75$ for graph balancing.
+In \emph{ICALP 2019}, LIPIcs 132, 74:1--74:14. \url{https://arxiv.org/abs/1811.00955}.
+\bibitem{shavit} A. Y. Shavit. The $11/6$ supremum of the Wang--Sitters rounding scheme for graph balancing.
+\url{https://arxiv.org/abs/2609.03890v3}, 2026.
+\bibitem{sy} R. Schwartz and R. Yeheskel. Graph balancing with orientation costs.
+In \emph{ESA 2019}, LIPIcs 144, 82:1--82:15. \url{https://arxiv.org/abs/2106.05939}.
+\bibitem{st} D. B. Shmoys and E. Tardos. An approximation algorithm for the generalized assignment problem.
+\emph{Mathematical Programming}, 62:461--474, 1993.
+\bibitem{khachiyan} L. G. Khachiyan. A polynomial algorithm in linear programming.
+\emph{Soviet Mathematics Doklady}, 20:191--194, 1979.
+\bibitem{schrijver} A. Schrijver. \emph{Theory of Linear and Integer Programming}. Wiley, 1986.
+\end{thebibliography}
+\end{document}
