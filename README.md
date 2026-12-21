@@ -32,6 +32,7 @@ Read the papers. Run the checks. Challenge the results.
 | [A convex neural code with no open polyhedral realization in any dimension](projects/convex-code-no-polyhedral-realization/) | Mathematical neuroscience; convex geometry | Preprint | [Publication](https://doi.org/10.5281/zenodo.25471660) · [Verification](projects/convex-code-no-polyhedral-realization/paper/checks/) |
 | [Small-time local controllability is not semialgebraic](projects/stlc-not-semialgebraic/) | Control theory; real algebraic geometry | Preprint | [Publication](https://doi.org/10.5281/zenodo.25471741) · [Verification](projects/stlc-not-semialgebraic/paper/checks/) |
 | [Empty-start stability of lossless priority networks is undecidable below 90% load](projects/priority-network-stability-undecidable/) | Queueing theory; computability | Preprint | [Publication](https://doi.org/10.5281/zenodo.25489238) · [Verification](projects/priority-network-stability-undecidable/paper/checks/) |
+| [Primitive permutation groups synchronize every singular map with at most two nonsingleton fibres](projects/primitive-groups-two-fibres/) | Permutation groups; transformation monoids | Preprint | [Publication](https://doi.org/10.5281/zenodo.25489443) · [Verification](projects/primitive-groups-two-fibres/paper/checks/) |
 
 ## Beyond
 
