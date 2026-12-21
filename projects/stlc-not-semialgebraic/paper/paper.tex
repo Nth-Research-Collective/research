@@ -1,0 +1,363 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\dd}{\mathrm d}
+\DeclareMathOperator{\Rea}{Re}
+
+\title{Small-time local controllability is not semialgebraic}
+\author{Ian D'Ambrosio\\Nth Research Collective\\\texttt{ian@nthresearch.org}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In dimension 12 and degree 38, the coefficient locus of small-time locally controllable polynomial systems is not semialgebraic. This holds with one fixed constant input direction and answers Open Problem 2.6 from Jean-Michel Coron's 2010 ICM lecture. A quantified formula for a three-parameter family defines the rationals in the unit interval. A pair of rotating planes supplies the rational resonances. The steering proof uses arbitrarily small controls, exact terminal times, and arbitrary nearby initial and terminal states.
+\end{abstract}
+
+\section{The coefficient locus}
+
+Let $w\in\R^n$ be the state and $u\in\R$ the input of $\dot w=f_0(w)+uf_1(w)$, with $f_0(0)=0$. Following Coron \cite[Definition 3, p.~241]{Coron}, call the system small-time locally controllable (STLC) at $(0,0)$ if the following holds. For each $T>0$ there is an $\eta>0$ such that every $w^0,w^1$ in the open ball $B_\eta(0)$ can be joined in time exactly $T$. The control is measurable and satisfies $|u|\le T$ almost everywhere. The trajectory is absolutely continuous. For several inputs the same definition uses the Euclidean control norm.
+
+Coron \cite[Open Problem 2.6, p.~245]{Coron} asks whether STLC is a semialgebraic condition on pairs of polynomial fields in fixed dimension and degree. A semialgebraic set is a finite Boolean combination of polynomial sign conditions, with real coefficients allowed.
+
+\begin{theorem}\label{thm:main}
+For polynomial vector fields on $\R^{12}$ of degree at most 38, the set of pairs $(f_0,f_1)$ with $f_0(0)=0$ and STLC is not semialgebraic. It remains nonsemialgebraic on the slice where $f_1$ is a fixed coordinate vector. The locus is also not semialgebraic if each component of both fields must have degree exactly 38.
+\end{theorem}
+
+Here is the family for the constant-input slice. The parameters are an angular frequency ratio $0<\omega<1$, a damping rate $\beta>0$, and a cost parameter $\lambda>0$. Identify $\R^4$ with $\C^2$. For $(v,w)\in\C^2$ put
+\begin{equation}\label{eq:cubic}
+\begin{aligned}
+ q&=|v|^2+|w|^2,\quad d=|v|^2-|w|^2,\quad D=q-(\Rea v)(\Rea w),\\
+ F_{\omega,\beta}(v,w)&=\big((D-\beta q-d+iD)v,\ (D-\beta q+d+i\omega D)w\big).
+\end{aligned}
+\end{equation}
+This is a real homogeneous cubic field. The state consists of scalars $r,b,x,z$ and vectors $h,y\in\R^4$. Define
+\begin{equation}\label{eq:cost}
+\begin{aligned}
+ H(r,b)&=r^{30}+b^{20},\\
+ m_j(r,b)&=r^{27-6j}b^{4j+2}\qquad(0\le j\le4),\\
+ P(x,h,y)&=\big|x|y|^2h-F_{\omega,\beta}(y)\big|^2-\lambda^2|y|^6 .
+\end{aligned}
+\end{equation}
+All norms in these formulas are Euclidean. Take the triangular system
+\begin{equation}\label{eq:system}
+\begin{aligned}
+\dot r&=u, & \dot b&=r, & \dot x&=\lambda m_0,\\
+\dot h_j&=m_j\ (1\le j\le4), & \dot y&=Hh, & \dot z&=H P(x,h,y).
+\end{aligned}
+\end{equation}
+The coefficients are polynomial in $(\omega,\beta,\lambda)$. The homogeneous part of degree 38 is $r^{30}x^2|y|^4|h|^2$ in the $z$ component. All other terms have lower degree. Denote STLC of this system by $S(\omega,\beta,\lambda)$.
+
+We prove the following formula, with a fixed real constant $c>0$ given by \eqref{eq:threshold}:
+\begin{equation}\label{eq:rat}
+ \{\omega\in(0,1):\exists\beta>c\ \forall\lambda>0\quad S(\omega,\beta,\lambda)\}
+ =\Q\cap(0,1).
+\end{equation}
+The set on the left, with $\{0,1\}$ adjoined, defines the rationals in the closed unit interval. This is a quantified formula, not a claim about rationality on a one-parameter coefficient curve.
+
+The proof has three steps. Section~\ref{sec:resonance} finds a periodic orbit at a rational frequency and proves decay at an irrational frequency. Section~\ref{sec:obstruction} turns decay into a one-sided inequality for $z$. Section~\ref{sec:steering} uses a periodic orbit to steer $z$ in both directions. It then transfers the resulting steering family to a scalar input. The last two steps work for any homogeneous cubic $F$ in place of $F_{\omega,\beta}$.
+
+\section{Decay and periodic orbits in two rotating planes}\label{sec:resonance}
+
+For a homogeneous cubic $F$, define $G(y)=F(y)/|y|^2$ for $y\ne0$ and $G(0)=0$. Its derivative off zero is homogeneous of degree zero and bounded on the unit sphere. Integration on line segments, split at zero if necessary, gives a global Lipschitz bound. Thus $G$ has a complete flow $\phi_s$, smooth away from zero. Uniqueness gives $\phi_s(ay)=a\phi_s(y)$ for $a>0$. It also prevents a nonzero orbit from reaching zero in finite time.
+
+Use $F$ from \eqref{eq:cubic}. For angles $\theta,\psi$ modulo $2\pi$, let
+\begin{equation}\label{eq:threshold}
+ D_0(\theta,\psi)=1-\tfrac12\cos\theta\cos\psi,\qquad
+ \frac1c=\frac{1}{(2\pi)^2}\int_{[0,2\pi]^2}\frac{\dd\theta\,\dd\psi}{D_0(\theta,\psi)} .
+\end{equation}
+
+\begin{lemma}\label{lem:resonance}
+If $\omega$ is irrational and $\beta>c$, every trajectory of $G$ tends to zero. For each rational $\omega\in(0,1)$ there is a $\beta>c$ for which $G$ has a periodic orbit avoiding zero.
+\end{lemma}
+\begin{proof}
+Write $\rho=\sqrt q$ and $e=d/q$ off the origin. On either invariant coordinate axis, $D/q=1$ and $(\log\rho)'=-\beta$. Off the axes let $\theta,\psi$ be the arguments of $v,w$. Primes denote the time $s$ of $G$. If $g=D/q-\beta$, the two squared-modulus equations give $q'=2q(g-e^2)$ and $d'=2gd-2eq$. Hence
+\begin{equation}\label{eq:angles}
+ \begin{aligned}
+ e'&=-2e(1-e^2),& (\log\rho)'&=D/q-\beta-e^2,\\
+ (\theta',\psi')&=(D/q)(1,\omega),& D/q&=1-\tfrac12\sqrt{1-e^2}\cos\theta\cos\psi .
+ \end{aligned}
+\end{equation}
+Each nonzero component stays nonzero because its equation is multiplication by a bounded continuous complex function along the orbit. Since $|e|<1$, the first equation gives $e\to0$.
+
+Define angle time by $\tau(0)=0$ and $\dd\tau/\dd s=D/q\in[1/2,3/2]$. The angles are then $(\theta_0+\tau,\psi_0+\omega\tau)$. The inverse time derivative $\dd s/\dd\tau$ differs from $D_0^{-1}$ at those angles by a term tending to zero. The uniform expansion
+\begin{equation}\label{eq:series}
+ D_0^{-1}=\sum_{k=0}^{\infty}2^{-k}\cos^k\theta\cos^k\psi
+\end{equation}
+computes the mean in angle time. If $\omega$ is irrational, each Fourier mode other than $(0,0)$ has nonzero frequency $m+n\omega$ on the line. Its time mean is zero. Uniform convergence in \eqref{eq:series} then gives mean $1/c$ for $\dd s/\dd\tau$. Thus $\tau(s)/s\to c$. By \eqref{eq:angles} and the vanishing time mean of $e^2$, we have $s^{-1}\log\rho(s)\to c-\beta<0$.
+
+For $\omega=p/q_0$ reduced, restrict to the invariant set $e=0$. Let $L=2\pi q_0$ and define the line average
+\[
+ J(\theta_0,\psi_0)=\frac1L\int_0^L
+ D_0(\theta_0+\tau,\psi_0+\omega\tau)^{-1}\,\dd\tau .
+\]
+Its torus mean is $1/c$ by translation invariance. It is not constant. All Fourier coefficients of the terms in \eqref{eq:series} are nonnegative. The term $k=2q_0$ has a positive coefficient at $(2p,-2q_0)$, and this mode survives line averaging. Consequently $J<1/c$ at some phases. Fix those phases and take $\beta=1/J$. During one return of the angles, $s$ increases by $LJ$. The increment of $\log\rho$ is $L-\beta LJ=0$. Both coordinates return to their initial values and neither vanishes.
+\end{proof}
+
+\paragraph{Two parameter examples.}
+For $\omega=1/2$, one can take initial phases $(0,\pi/4)$ and $|v|=|w|=1$. The line mean minus the torus mean for terms $0\le k\le12$ of \eqref{eq:series} is
+\[
+ \sum_{\substack{0\le k\le12\\k\ \mathrm{even}}}
+ \ \sum_{\substack{0<|j|\le k/2\\j\ \mathrm{even}}}
+ \frac{(-1)^{j/2}}{2^{3k}}
+ \binom{k}{(k+j)/2}\binom{k}{(k-2j)/2}
+ =-\frac{49452627}{17179869184}.
+\]
+The surviving modes have frequencies $(j,-2j)$. Their phase factors are $(-1)^{j/2}$ when $j$ is even. The tail of each mean is bounded in magnitude by $2^{-12}$, so $J<1/c$ and the choice $\beta=1/J$ applies. In contrast, for $\omega=\sqrt2/2$ and $\beta=2$, the log-radius derivative is at most $-1/2$. This choice has $\beta>c$, since $D_0\le3/2$.
+
+\section{A one-sided inequality from decay}\label{sec:obstruction}
+
+\begin{lemma}\label{lem:storage}
+Suppose that every trajectory of $G=F/|y|^2$ tends to zero. There are a positive definite $C^1$ function $V$ homogeneous of degree six and constants $K,L>0$ such that
+\begin{equation}\label{eq:V}
+ \nabla V(y)\cdot G(y)\le-|y|^6,\qquad
+ V(y)\le K|y|^6,\qquad |\nabla V(y)|\le L|y|^5.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For each unit initial state, at some positive time the norm is less than $1/2$. Continuity and compactness give a finite set of such times that works on the whole sphere. Let $B$ be their maximum and let $C\ge1$ bound the norm of the flow from any unit initial state for $0\le s\le B$. Restart the argument after each drop, using homogeneity. The restart times have gaps bounded above by $B$ and bounded below by the smallest chosen time. By time $kB$, at least $k$ drops have occurred. The norm at any later time is at most $C2^{-k}$. In particular, there is one $A>0$ with $|\phi_A(y)|\le |y|/2$ for all $y$.
+
+Set $V(y)=2\int_0^A|\phi_s(y)|^6\,\dd s$. This function is positive off zero and homogeneous of degree six. It is smooth off zero, and the gradient there is homogeneous of degree five. Boundedness on the sphere gives the last two inequalities of \eqref{eq:V} and the $C^1$ extension with $\nabla V(0)=0$. Differentiation along the flow gives $2(|\phi_A(y)|^6-|y|^6)\le-|y|^6$.
+\end{proof}
+
+\begin{lemma}\label{lem:obstruct}
+Under the hypothesis of Lemma~\ref{lem:storage}, system \eqref{eq:system} is not STLC for all sufficiently small $\lambda>0$.
+\end{lemma}
+\begin{proof}
+Set $E=x|y|^2h-F(y)$. We have $|m_0|=(r^{30})^{9/10}(b^{20})^{1/10}\le H$. For $y\ne0$, use $xh=G(y)+E/|y|^2$ to differentiate $z-\kappa xV(y)$ along a trajectory, with $\kappa>0$. The derivative of the $x$ factor costs at most $\kappa\lambda K H|y|^6$. The error term from $E$ costs at most $\kappa L H|y|^3|E|$. By Young's inequality,
+\begin{equation}\label{eq:storage}
+ \frac{\dd}{\dd t}(z-\kappa xV(y))\ge
+ H\left[\tfrac12|E|^2+(\kappa-\kappa\lambda K-\lambda^2-\tfrac12\kappa^2L^2)|y|^6\right].
+\end{equation}
+At $y=0$ both sides vanish. The inequality holds almost everywhere. First take $\kappa$ with $\kappa L^2\le1/2$. Then take $\lambda$ with $\lambda K\le1/4$ and $\lambda^2\le\kappa/4$. The bracket is nonnegative and $H\ge0$. Along every trajectory from the origin, $z-\kappa xV(y)$ is therefore nonnegative. This excludes every point on the negative $z$-axis, regardless of the control bound.
+\end{proof}
+
+\section{Steering from a periodic orbit}\label{sec:steering}
+
+\subsection{An auxiliary family of controls}\label{sec:aux}
+
+First replace the scalar input by five controls $v_0,\ldots,v_4$ and work in time $s$. Use the auxiliary system
+\begin{equation}\label{eq:aux}
+ x'=\lambda v_0,\qquad h_j'=v_j\ (1\le j\le4),\qquad y'=h,\qquad z'=P(x,h,y).
+\end{equation}
+A loop starts and ends at $(x,h,y)=0$. Its displacement in $z$ need not vanish.
+
+\begin{lemma}\label{lem:aux}
+If $G$ has a periodic orbit avoiding zero, then \eqref{eq:aux} admits a continuous family of controls that steers from zero to every target in a neighborhood of zero. This holds for any $\lambda>0$, duration $L_0>0$, and bound $\epsilon>0$ on $|v|$. The controls depend continuously on the target in $L^1([0,L_0];\R^5)$.
+\end{lemma}
+\begin{proof}
+Let $Y$ parametrize the periodic orbit in the time of $G$. Join $0$ to $Y(0)$ in one unit of time by cubic interpolation, matching the derivatives $0$ and $Y'(0)$. Follow $Y$ for $N$ periods. Then join back to $0$ with matching derivatives in one unit of time. This gives a $C^1$, piecewise smooth path $W$. In the integral
+\[
+ I(W)=\int \left(\big||W|^2W'-F(W)\big|^2-\lambda^2|W|^6\right)\,\dd s
+\]
+the two joins give a fixed cost independent of $N$. Each period contributes $-\lambda^2\int |Y|^6\,\dd s<0$ because the square vanishes. Fix $N$ with $I(W)<0$.
+
+Reserve a slot for a negative loop. Raise $x$ linearly from zero to $\xi>0$ with $y=h=0$. In local time on the middle segment hold $x=\xi$, set $y(s)=\alpha W(s/\xi)$ and let $h=y'$. Then return $x$ to zero with $y=h=0$. Its cost is $\xi\alpha^6 I(W)$. Choose $\xi$ small so that the middle segment fits and the two ramps of $x$ use $|v_0|\le\epsilon$. Then choose $\alpha>0$ small so that $|h'|\le\epsilon$. On the middle segment $v_0=0$, and on the ramps $h'=0$.
+
+In another fixed slot use the same ramps for a positive loop, with $y(s)=\alpha U(s/\sigma)$ for a nonzero smooth vector bump $U$ supported in $(0,1)$. The cost divided by $\sigma\alpha^6$ is a quadratic polynomial in $\xi/\sigma$. Its leading coefficient is $\int_0^1|U|^4|U'|^2\,\dd s>0$. In fact the derivative of $|U|^6$ must be nonzero somewhere since $U$ vanishes at the ends and not everywhere. Choose $\sigma$ small for a positive cost and then $\alpha>0$ small for the control bound. Fill any spare time in the loop slots by waiting at zero in the base variables.
+
+Reserve a terminal slot. Steer $x$ linearly and $y$ by cubic interpolation from rest to prescribed small $(x,h,y)$. The control norm tends to zero with these target coordinates. The cost on this slot is continuous in those coordinates and vanishes at zero. Subtract it from the target $z$ to get a residual. Scale the $y,h$ amplitudes in the two loops by factors in $[0,1]$. Each factor multiplies the cost of its loop by the sixth power. Choose these factors as the sixth roots of the positive and negative parts of the residual divided by the corresponding absolute loop costs. This choice works near zero, varies continuously, and keeps the control bound. All slots and their internal joins are fixed once the two loops are chosen. Thus their control functions depend continuously on the target in $L^1$.
+\end{proof}
+
+\subsection{One scalar input}\label{sec:scalar}
+
+\begin{lemma}\label{lem:scalar}
+If $G$ has a periodic orbit avoiding zero, then \eqref{eq:system} is STLC for every $\lambda>0$. In fact it can join arbitrary sufficiently small initial and terminal states in any prescribed time $T>0$ with any prescribed bound $U>0$ on $|u|$.
+\end{lemma}
+\begin{proof}
+Fix $F,\lambda,T,U$. We first build a continuous family of scalar controls from zero. Their scaled endpoints approach the identity on a fixed target ball. We then fix one scale and use Brouwer's theorem to obtain exact endpoints.
+
+\paragraph{Scaling.}
+For $\delta>0$ set
+\[
+ r=\delta R,\quad b=\delta^{3/2}B,\quad x=\delta^{30}X,\quad h=\delta^{30}J,
+ \quad y=\delta^{60}Y,\quad z=\delta^{390}Z.
+\]
+Write $A=R^{30}+B^{20}$ and $M_j=R^{27-6j}B^{4j+2}$. In physical time $t$ the scaled equations are
+\begin{equation}\label{eq:scaled}
+ \dot B=\delta^{-1/2}R,\quad \dot X=\lambda M_0,\quad \dot J_j=M_j,\quad
+ \dot Y=AJ,\quad \dot Z=A P(X,J,Y).
+\end{equation}
+Indeed $27-6j+\tfrac32(4j+2)=30$. Both terms inside the square in \eqref{eq:cost} have weight 180, so $P$ has weight 360. Prescribe a continuous piecewise smooth $R$ and take $u=\delta\dot R$.
+
+\paragraph{Signed moments.}
+Take $a_i=i$ for $1\le i\le6$. Let $Q$ be the matrix with columns
+\[
+ (a_i,a_i^{27},a_i^{21},a_i^{15},a_i^9,a_i^3)^{\mathsf T}.
+\]
+It is invertible. A nonzero polynomial with at most $d$ monomials has at most $d-1$ distinct positive roots. To see this, divide by the lowest power and apply Rolle's theorem to the derivative, which has at most $d-1$ monomials. Induct from a single monomial. A nonzero vector in the left kernel of $Q$ would give a polynomial contradicting this bound.
+
+Put $S_0=1+\tfrac16\sum_i a_i^{30}$. For a vector $v\in\R^5$ near zero, solve
+\[
+ Q d=(0,S_0v_0,S_0v_1,S_0v_2,S_0v_3,S_0v_4)^{\mathsf T}.
+\]
+Use weights $w_i^\pm=1/12\pm d_i/2$ at $R=\pm a_i$. The weights sum to one and give mean zero for $R$. At $B=1$, they give means $S_0v_j$ for $M_j$ and $S_0$ for $A$. Fix a closed ball $\mathcal V$ about zero in which all weights are strictly positive. It exists because the weights are affine in $v$.
+
+\paragraph{Reference family and endpoints of the clock.}
+Use Lemma~\ref{lem:aux} with duration $S_0T$ and bound small enough that $v(s)\in\mathcal V$ almost everywhere. Take a closed ball $\mathcal D$ of positive radius $a$ in the twelve target coordinates
+\[
+ p=(B_*,R_*,X_*,J_*,Y_*,Z_*).
+\]
+Choose $a$ so that the projection to the last ten coordinates lies in the auxiliary target neighborhood. For each $p$, denote by $(\bar X,\bar J,\bar Y,\bar Z)$ the auxiliary trajectory at time $s=S_0t$ for $0\le t\le T$. It reaches those ten target coordinates at $T$. Write $\widehat v(t)=v(S_0t)$. The reference equations in $t$ have coefficients $(S_0,S_0\widehat v_j)$ in place of $(A,M_j)$ in \eqref{eq:scaled}. All reference paths are uniformly bounded and uniformly Lipschitz on $\mathcal D$ by successive integration.
+
+Set $\gamma=\delta^{1/4}$. On $[0,\gamma]$ prescribe $b$ by a cubic joining data $(b,\dot b)=(0,0)$ to $(\delta^{3/2},0)$. On $[T-\gamma,T]$ join $(\delta^{3/2},0)$ to $(\delta^{3/2}B_*,\delta^{3/2}R_*)$ in the same way. On these bridges $r=\dot b$ and $u=\ddot b$. In local time divided by $\gamma$, the cubics for $b/\delta^{3/2}$ have bounded coefficients. This follows from bounded data for the values and derivatives $0$ or $\gamma R_*$. Thus $B=O(1)$, $R=O(\delta^{1/2}/\gamma)$, and $u=O(\delta^{3/2}/\gamma^2)=O(\delta)$. All bounds are uniform on $\mathcal D$.
+
+\paragraph{Cells on the middle interval.}
+Divide $[\gamma,T-\gamma]$ into $N_\delta=\lceil(T-2\gamma)/\delta^{3/4}\rceil$ equal cells of length $\ell$. Then $\ell/\delta^{3/4}\to1$. Use the mean of $\widehat v$ over each cell to select its weights. The mean lies in $\mathcal V$ by convexity. In a fixed order, make an excursion of $R$ from zero to each of the twelve signed amplitudes and back to zero. Each excursion uses two linear ramps of length $\sigma=\delta^{7/8}$ and a plateau. Divide the time $\ell-24\sigma>0$ among the plateaus in the selected proportions.
+
+The ramp integrals of $R$ cancel in signed pairs. The plateau integrals of $R$ sum to zero by the mean-zero condition. Therefore $B=1$ at each cell boundary. Inside a cell, $|B-1|\le 6\delta^{-1/2}\ell=O(\delta^{1/4})$. The scalar input on ramps has maximum magnitude $6\delta/\sigma=6\delta^{1/8}$. It vanishes on plateaus. These controls and the two bridges together give a continuous $R$ with the required final $b,r$.
+
+At $B=1$ the weighted plateau averages are exact. Replacing $B=1$ by its actual value costs $O(\delta^{1/4})$ in each average, since the functions $A,M_j$ have bounded first derivatives on the compact range of $(R,B)$. Replacing the full time by plateau time and accounting for the ramps costs $O(\sigma/\ell)$. Thus on each full cell the integral discrepancy from $(S_0,S_0\widehat v_j)$ is at most $C\ell(\delta^{1/4}+\sigma/\ell)$. This estimate uses the cell mean and does not require uniform continuity of $\widehat v$ in time.
+
+\paragraph{Uniform primitive and trajectory estimates.}
+Let $\varepsilon_\delta$ bound the sup norms of the primitives from time zero of $A-S_0$ and $M_j-S_0\widehat v_j$, uniformly over $\mathcal D$. The full cells contribute at most $CT(\delta^{1/4}+\sigma/\ell)$. If a primitive stops inside a cell, the part of that cell contributes at most $C\ell$ since all coefficients are bounded. The entry and exit bridges account for the mismatch between the reference duration $S_0T$ and the middle duration $S_0(T-2\gamma)$ in auxiliary time. On these bridges both the reference and the actual coefficients are uniformly bounded. Their total contribution is at most $2C\gamma$ in physical time, even if a reference control switches on a bridge. In particular,
+\begin{equation}\label{eq:error}
+ \varepsilon_\delta\le C_T(\delta^{1/4}+\sigma/\ell+\ell+\gamma)\longrightarrow0 .
+\end{equation}
+All scaled paths from zero are bounded on $[0,T]$ uniformly over $\mathcal D$ and small $\delta$: integrate $X,J$ first, then $Y$, then the polynomial cost for $Z$.
+
+Integration of the $X,J$ equations bounds each difference from the reference by $O(\varepsilon_\delta)$. Let $D_A(t)=\int_0^t(A-S_0)\,\dd t'$. In the integral for $Y-\bar Y$, the contribution of $A(J-\bar J)$ is $O(\varepsilon_\delta)$. The other contribution is
+\[
+ \int_0^t (A-S_0)\bar J\,\dd t'
+ =D_A(t)\bar J(t)-\int_0^t D_A(t')\dot{\bar J}(t')\,\dd t' .
+\]
+The right side is $O(\varepsilon_\delta)$ by the common Lipschitz bound on $\bar J$. For $Z$, let $p_0(t)=P(\bar X(t),\bar J(t),\bar Y(t))$. Subtract the reference equation and integrate:
+\begin{align*}
+ Z(t)-\bar Z(t)
+ &=\int_0^t A\big(P(X,J,Y)-p_0\big)\,\dd t'\\
+ &\quad +D_A(t)p_0(t)-\int_0^t D_A(t')\dot p_0(t')\,\dd t' .
+\end{align*}
+The first integral is $O(\varepsilon_\delta)$ by the bound on $A$ and a Lipschitz bound for $P$ on a common bounded ball. In the last integral $p_0$ is absolutely continuous. Its derivative is bounded almost everywhere by the chain rule and the uniform reference bounds. Thus all three terms are $O(\varepsilon_\delta)$. The constants do not depend on a target or the positions of its switches.
+
+\paragraph{Continuity at fixed scale.}
+For each fixed $\delta$, the reference controls are continuous in $L^1$ as functions of $p$. Every cell mean is therefore continuous in $p$, as are the weights and the finitely many switching times. On middle cells the scalar control is a sum of signed constant ramp slopes times interval indicators. The $L^1$ distance between two interval indicators is at most the sum of the displacements of their two endpoints. The slopes do not change with $p$. This proves $L^1$ continuity of the middle controls, including where an imbalance changes sign. The bridge controls are continuous in $L^1$ by the cubic formulas.
+
+Read the endpoints in coordinates $(b/\delta^{3/2},r/\delta^{3/2},X,J,Y,Z)$. The units for terminal $r$ differ from its units in the cell calculation. This makes the last bridge terminate at the prescribed bounded $R_*$ in endpoint coordinates. The first two endpoint coordinates are exactly $(B_*,R_*)$. The other ten differ from the target by $O(\varepsilon_\delta)$, uniformly on $\mathcal D$.
+
+\paragraph{Exact steering.}
+For each fixed $\delta$, the endpoint map $E_{w^0}(p)$ in those coordinates is continuous in the initial state $w^0$ and in $p$. Indeed $L^1$ convergence of the controls gives uniform convergence of the $r$ paths by integration. The other paths converge uniformly by integrating each polynomial equation in triangular order. This argument also gives existence on $[0,T]$ for every initial state and bounded control. Choose one $\delta$ with $\sup_{p\in\mathcal D}|E_0(p)-p|<a/4$ and $|u|\le U$ on the entire family. By continuity and compactness of $\mathcal D$, for every sufficiently small $w^0$ we have $\sup_{p\in\mathcal D}|E_{w^0}(p)-p|<a/2$.
+
+For a desired endpoint $p$ of norm at most $a/2$, the map $q\mapsto p+q-E_{w^0}(q)$ takes $\mathcal D$ into itself. A Brouwer fixed point satisfies $E_{w^0}(q)=p$. The endpoint coordinate change is invertible at the chosen $\delta$. The admissible initial and terminal neighborhoods therefore contain a common ordinary ball about zero. This proves the assertion at the prescribed $T,U$, and $U=T$ gives STLC.
+\end{proof}
+
+\section{Nonsemialgebraicity and exact degree}\label{sec:conclusion}
+
+For rational $\omega$, Lemma~\ref{lem:resonance} gives one $\beta>c$ independent of $\lambda$. Lemma~\ref{lem:scalar} then gives $S(\omega,\beta,\lambda)$ for every $\lambda>0$. For irrational $\omega$, every $\beta>c$ gives decay by Lemma~\ref{lem:resonance}. Lemma~\ref{lem:obstruct} excludes STLC for small $\lambda>0$ at each such $\beta$. These implications prove \eqref{eq:rat}.
+
+If the STLC locus on the constant-input slice were semialgebraic, its polynomial pullback to the parameter space would be semialgebraic. The existential quantifier in \eqref{eq:rat} is a projection, and the universal quantifier is a projection with complements. By Tarski--Seidenberg the resulting subset of $\R$ would be semialgebraic. Every semialgebraic subset of $\R$ is a finite union of intervals and points. The rationals in $(0,1)$ contain no nonempty open interval and are infinite, a contradiction. Intersecting a semialgebraic full coefficient locus with the constant-input slice would give a semialgebraic set, so the full locus also fails to be semialgebraic.
+
+For the componentwise exact-degree statement, let $\tilde z=z+r^{39}/39$. This polynomial diffeomorphism fixes zero. Since the drift has $\dot r=0$ and is independent of $z$, its degree-38 part stays unchanged. The input field gains the last component $r^{38}$. Now apply a fixed invertible linear change with every entry of its last column nonzero. In each field the degree-38 part before this change has only a last component. Therefore each component after the change has degree exactly 38. These state changes preserve STLC because they preserve the input, time, and neighborhoods of zero. They also give a polynomial coefficient map in $(\omega,\beta,\lambda)$, so the same pullback argument applies. This completes the proof of Theorem~\ref{thm:main}.
+
+The argument also rules out definability in any o-minimal expansion of the real field. It does not give an algorithmic undecidability result for a single input. The distinction between approximate steering and exact steering is essential: the approximation is used on a continuous family at one finite scale before applying the fixed-point theorem.
+
+\paragraph{Related work.}
+Scalar-input bracket and obstruction results give conditions for STLC \cite{Sussmann,Kawski,BMquadratic,BMunified}. They do not address semialgebraicity by themselves. Finite-jet determination asks whether the STLC of a system is fixed by finitely many Taylor coefficients at the equilibrium \cite{Jafarpour}. In contrast, our fields have a fixed degree from the start. The question here is definability of a subset of their finite-dimensional coefficient space.
+
+\paragraph{Verification code.}
+The companion Python scripts use exact arithmetic to check the finite identities and examples. They check the degree and scaling, the signed moments, and the strict inequality for the half-frequency example. They also test clock return and variation of switching times in one cell. The compactness and exact steering arguments are analytic proofs rather than claims about simulated trajectories.
+
+\paragraph{Research-system disclosure.}
+Beyond, the research system operated by Nth Research Collective, materially assisted in the construction, proof development, and preparation of the verification code and manuscript. The human author is responsible for the work.
+
+\appendix
+\section{A separate decision result for several inputs}\label{sec:decision}
+
+The main theorem does not use a computability result. This appendix gives a reduction from cubic stability to STLC for several inputs. Its non-enumerability consequence uses a theorem of Shevchenko, Liu and Liu \cite{SLL}. Liu and Shevchenko \cite{LS} study global controllability, which allows arbitrary travel times rather than the exact small times here.
+
+\begin{theorem}\label{thm:reduction}
+Given a rational homogeneous cubic vector field $F$ on $\R^n$, one can compute a rational drift of degree 14 on $\R^{2n+4}$ with $n+3$ fixed constant input directions. This system is STLC at zero if and only if the origin is not globally asymptotically stable for $\dot y=F(y)$.
+\end{theorem}
+\begin{proof}
+We first characterize stability by a drop in the norm of every unit trajectory. A storage inequality obstructs steering in the stable case. If stability fails, a trajectory without such a drop supplies a negative loop.
+
+Use scalar states $a,x,p,z$ and vector states $h,y\in\R^n$. Let the derivatives of $a,x,p,h$ be the independent controls. Define the other equations by
+\begin{equation}\label{eq:multi}
+ \dot y=h,\qquad E=x^4|y|^2h-x^2F(y)+p^2|y|^2y,\qquad
+ \dot z=|E|^2-a^2x^4|y|^6.
+\end{equation}
+The leading drift term is $x^8|y|^4|h|^2$ in the $z$ component. Bounded controls give forward trajectories by successive integration.
+
+\paragraph{Stability and time change.}
+If every unit trajectory of $G$ has a strict drop below one, continuity and compactness give finitely many positive drop times with a common contraction factor less than one. As in Lemma~\ref{lem:storage}, iteration yields convergence and a uniform bound on the norms of all trajectories from the unit sphere. If this condition fails, some unit trajectory of $G$ stays at norm at least one for every forward time.
+
+The trajectory of $F$ from $Y\ne0$ follows $\phi_s(Y)$ with a change of time. By the chain rule the time of $F$ is
+\[
+ t(s)=\int_0^s|\phi_\sigma(Y)|^{-2}\,\dd\sigma .
+\]
+In the contraction case $t(s)\to\infty$. The uniform bound by a constant times $|Y|$ proves Lyapunov stability, and the convergence gives global attraction. In the other case the unit orbit either stays at norm at least one for all $t\ge0$ or has a finite maximal time. Indeed if $t(s)$ has a finite limit and the orbit continued past it, $|\phi_s(Y)|$ would stay bounded and the time integral would diverge. Thus global asymptotic stability of $F$ is equivalent to the contraction case.
+
+\paragraph{Obstruction in the stable case.}
+Use $V,K,L$ of Lemma~\ref{lem:storage}. For controls with $|\dot x|\le1$ and $y\ne0$, substitute $x^4h=E/|y|^2+x^2G(y)-p^2y$ into the derivative of $x^6V(y)$. Euler's identity gives $\nabla V(y)\cdot y=6V(y)$. Hence
+\[
+ \frac{\dd}{\dd t}(x^6 V(y))\le
+ 6|x|^5 K|y|^6-x^4|y|^6-6x^2p^2V(y)+Lx^2|y|^3|E|.
+\]
+The inequality also holds at $y=0$. By Young's inequality and $V\ge0$,
+\[
+ \frac{\dd}{\dd t}(z-\kappa x^6 V(y))\ge
+ \tfrac12|E|^2+x^4|y|^6(\kappa-6\kappa K|x|-a^2-\tfrac12\kappa^2L^2).
+\]
+Take $\kappa L^2\le1/2$ and fix $0<T\le1$ with $6KT\le1/4$ and $T^2\le\kappa/4$. From zero, controls of norm at most $T$ give $|x|,|a|\le T$ up to time $T$. The last coefficient is nonnegative. Thus negative points on the $z$-axis are unreachable at time $T$, so STLC fails.
+
+\paragraph{A negative loop when stability fails.}
+Fix a slot of positive length and a prescribed control bound $U>0$. In part of the slot raise $a$ to a small fixed $a_0>0$ and $x$ to a small $\xi>0$, with $p=h=y=0$. Use fixed time for these ramps and choose $a_0$ small enough for the control bound. Keep $a,x$ constant in the active portion. In its local time $s=t/\xi^2$, use $p=\xi k(s)$ and $y=\alpha W(s)$, with $h=\dot y$. The displacement in this portion is $\xi^6\alpha^6$ times
+\begin{equation}\label{eq:multicost}
+ \int\left(\big||W|^2W'-F(W)+k^2|W|^2W\big|^2-a_0^2|W|^6\right)\,\dd s.
+\end{equation}
+
+First set $k=0$. Join position and derivative $(0,0)$ to $(Y,G(Y))$ by a cubic over one unit of $s$, where $Y$ is a unit point on an orbit that stays at norm at least one. Follow that orbit for $N$ units of $s$. The join cost does not depend on $N$, and the orbit contributes at most $-a_0^2N$. Fix $N$ so the subtotal is less than $-1$. To finish the loop, we must return from the last position and derivative without losing this negative subtotal.
+
+Let $M=\max_{|y|=1}|G(y)|$. Choose $K_0^2>M+1$ with $K_0>0$, and choose $B_0>2K_0/U$. Raise $k$ linearly from zero to $K_0$ in time $B_0/\xi$ in the variable $s$. Then hold it for time $(M+1)B_0/\xi$. On both parts use $W'=G(W)-k^2W$, so the square in \eqref{eq:multicost} vanishes. The physical duration is $(M+2)B_0\xi$ and $|\dot p|\le U/2$. On the ramp the norm can grow by at most $\exp(MB_0/\xi)$. On the hold it shrinks by a factor at most $\exp(-(M+1)B_0/\xi)$. Hence the norm at the end is at most $|W(1+N)|\exp(-B_0/\xi)$.
+
+With $k=K_0$ fixed, join back to zero position and derivative by a cubic over one unit of $s$. The incoming derivative is bounded by $(M+K_0^2)$ times the incoming norm. The cost of the join tends to zero with those data, since the integrand is homogeneous of degree six in $W,W'$. Choose $\xi$ small so the net cost is negative and the active parts fit the slot. The other ramps in the slot can return $a,x,p$ to zero with $y=h=0$, since $p=\xi K_0$ at the end of the active portion. Choose $a_0$ at the start and $\xi$ later small enough for those ramps. The path $W$ is $C^1$ with bounded second derivative on each of its finitely many pieces at fixed $\xi$. Now choose $\alpha>0$ small so that $|\dot h|=\alpha|W''|/\xi^4\le U/2$. The simultaneous controls in the active portion then satisfy the Euclidean bound $U$. All other ramps can be placed in separate slots and have zero $z$ cost.
+
+\paragraph{Exact endpoints when stability fails.}
+For a positive loop, use $a=p=0$ and hold $x=\xi>0$ while moving $y$ along a nonzero smooth bump. For a sufficiently short bump duration the leading positive square term dominates, as in Lemma~\ref{lem:aux}, now with derivative weight $\xi^2$ after factoring $x^2$ from $E$. The amplitude can then be small enough for the control bound. The two loop displacements scale by the sixth power when $y,h$ are multiplied by an amplitude factor. Their continuous range therefore contains a neighborhood of zero in the $z$ coordinate.
+
+Use fixed initial and terminal slots to join nearby base data to zero and back. Linear interpolation for $a,x,p$ and cubic interpolation for $y$ with prescribed derivatives $h$ give controls tending to zero with the data. Their $z$ displacements are continuous, tend to zero with the data, and do not depend on initial $z$. Subtract their costs from the required $z$ displacement. For sufficiently small data, realize the residual with the two loops in fixed slots. Thus arbitrary nearby endpoints can be joined at the prescribed time and control bound. This gives STLC and completes the reduction.
+\end{proof}
+
+\paragraph{Consequence using the cubic stability theorem.}
+Shevchenko, Liu and Liu \cite[Theorem 1.1]{SLL} prove that rational homogeneous cubic fields with globally asymptotically stable origin form a many-one complete recursively enumerable set at every sufficiently large fixed $n$. Its complement at such an $n$ is not recursively enumerable. By Theorem~\ref{thm:reduction}, an enumeration of rational STLC instances at dimension $2n+4$, degree 14, and the fixed input matrix would make this complement recursively enumerable. Therefore the STLC instances at those fixed parameters are not recursively enumerable, and the decision problem is undecidable. This consequence, unlike Theorem~\ref{thm:main}, relies on the cited stability theorem.
+
+\begin{thebibliography}{9}
+\bibitem{Coron}
+J.-M. Coron, On the controllability of nonlinear partial differential equations,
+in \emph{Proceedings of the International Congress of Mathematicians}, Hyderabad, 2010, vol.~I, pp.~238--264.
+
+\bibitem{Sussmann}
+H.~J. Sussmann, Lie brackets and local controllability: a sufficient condition for scalar-input systems,
+\emph{SIAM J. Control Optim.} \textbf{21} (1983), 686--713.
+
+\bibitem{Kawski}
+M.~Kawski, Control variations with an increasing number of switchings,
+\emph{Bull. Amer. Math. Soc. (N.S.)} \textbf{18} (1988), 149--152.
+
+\bibitem{BMquadratic}
+K.~Beauchard and F.~Marbach, Quadratic obstructions to small-time local controllability for scalar-input differential systems,
+\href{https://arxiv.org/abs/1705.07991}{arXiv:1705.07991}.
+
+\bibitem{BMunified}
+K.~Beauchard and F.~Marbach, A unified approach of obstructions to small-time local controllability for scalar-input systems,
+\textnormal{\href{https://arxiv.org/abs/2205.14114}{arXiv:2205.14114}}.
+
+\bibitem{Jafarpour}
+S.~Jafarpour, On small-time local controllability,
+\href{https://arxiv.org/abs/1604.02432}{arXiv:1604.02432}.
+
+\bibitem{SLL}
+I.~O. Shevchenko, J.~Liu, and X.~Liu, Global asymptotic stability of homogeneous polynomial vector fields is undecidable,
+\href{https://arxiv.org/abs/2610.12434v2}{arXiv:2610.12434v2}, 2026.
+
+\bibitem{LS}
+J.~Liu and I.~O. Shevchenko, Controllability of polynomial systems is undecidable and not recursively enumerable,
+\href{https://arxiv.org/abs/2610.26832v1}{arXiv:2610.26832v1}, 2026.
+\end{thebibliography}
+\end{document}
