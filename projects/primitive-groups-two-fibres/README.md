@@ -10,7 +10,7 @@ This paper is not peer reviewed.
 
 ## Paper and archive
 
-- Publication and permanent archive: [doi:10.5281/zenodo.25489443](https://doi.org/10.5281/zenodo.25489443)
+- Publication and permanent archive: [doi:10.5281/zenodo.25494149](https://doi.org/10.5281/zenodo.25494149)
 - All versions: [doi:10.5281/zenodo.25489442](https://doi.org/10.5281/zenodo.25489442)
 - [PDF](paper/paper.pdf) and LaTeX source ([paper.tex](paper/paper.tex))
 - [Checks](paper/checks/): what the scripts verify

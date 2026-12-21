@@ -20,6 +20,7 @@
 \author{Ian D'Ambrosio\thanks{Nth Research Collective. Email: \texttt{ian@nthresearch.org}.}}
 \date{December 2026}
 
+\usepackage{xurl}
 \begin{document}
 \maketitle
 
@@ -72,7 +73,7 @@ The proof splits into two branches that meet in the proof of Theorem~\ref{thm:ma
 When $|A| \le 2$, the two bounds $2e(L) > |L|$ and $2e(L) \le |L|$ contradict each other, proving Theorem~\ref{thm:main}. Without restricting $|A|$, the same contradiction yields Corollary~\ref{cor:three} in Section~\ref{sec:scope}: some $u \in M$ sends three outputs in $A$ into three distinct fibres of $t$.
 
 \paragraph{Worked example.}
-To see why primitivity is essential, take $X = \{0,1,2,3\}$ and $f : X \to X$ defined by $f(0)=f(2)=0$ and $f(1)=f(3)=1$, which has kernel type $(2,2)$, so $S = T = \varnothing$, $K = L = X$, $A = \{0,1\}$, and $D = \{2,3\}$. With the primitive alternating group $G = A_4$ and the $3$-cycle $g = (1\ 2\ 3) \in A_4$ (mapping $0 \mapsto 0$, $1 \mapsto 2$, $2 \mapsto 3$, $3 \mapsto 1$), the composition $f \circ g \circ f$ sends every $x \in X$ to $0$, so $\langle A_4, f \rangle$ has minimum rank $1$. By contrast, with the transitive imprimitive cyclic group $C_4 = \langle (0\ 1\ 2\ 3) \rangle$, every generator preserves the parity partition $\{\{0,2\}, \{1,3\}\}$, so $\langle C_4, f \rangle$ has minimum rank $2$ and contains no constant map. Both degree-four controls are checked in the companion script \texttt{replay/verify.py}.
+To see why primitivity is essential, take $X = \{0,1,2,3\}$ and $f : X \to X$ defined by $f(0)=f(2)=0$ and $f(1)=f(3)=1$, which has kernel type $(2,2)$, so $S = T = \varnothing$, $K = L = X$, $A = \{0,1\}$, and $D = \{2,3\}$. With the primitive alternating group $G = A_4$ and the $3$-cycle $g = (1\ 2\ 3) \in A_4$ (mapping $0 \mapsto 0$, $1 \mapsto 2$, $2 \mapsto 3$, $3 \mapsto 1$), the composition $f \circ g \circ f$ sends every $x \in X$ to $0$, so $\langle A_4, f \rangle$ has minimum rank $1$. By contrast, with the transitive imprimitive cyclic group $C_4 = \langle (0\ 1\ 2\ 3) \rangle$, every generator maps the two parity classes $\{0,2\}$ and $\{1,3\}$ onto two distinct parity classes, so every element of $\langle C_4, f \rangle$ does too; each image meets both classes, so $\langle C_4, f \rangle$ has minimum rank $2$ and contains no constant map. Both degree-four controls are checked in the companion script \texttt{replay/verify.py}.
 
 \section{The graph of non-mergeable pairs}\label{sec:graph}
 
@@ -236,7 +237,7 @@ The Lean~4 development proves Theorem~\ref{thm:main} end to end with no \texttt{
 \[
   \texttt{d13f23b723b8a846827a245b89c10fc7d3f11612}.
 \]
-The verification consists of three files compiled in order by \texttt{lean/build.sh}:
+The Lean files, the build script and the replay script are public at \url{https://github.com/Nth-Research-Collective/research/tree/main/projects/primitive-groups-two-fibres} and in the archived record \href{https://doi.org/10.5281/zenodo.25489442}{doi:10.5281/zenodo.25489442}. The verification consists of three files compiled in order by \texttt{lean/build.sh}:
 \begin{enumerate}
   \item \texttt{lean/Challenge.lean} imports Mathlib only; it defines \texttt{Primitive}, \texttt{AtMostTwo}, \texttt{Generated}, and \texttt{frozen} in namespace \texttt{Challenge}, matching Theorem~\ref{thm:main} verbatim at arbitrary universe level~\texttt{u}.
   \item \texttt{lean/Solution.lean} instantiates the graph proof in \texttt{TwoFibresCore.lean} (derived from the seed proof \texttt{Primitive.lean} with universe-polymorphic binders) on the exact submonoid \texttt{Challenge.Generated G f}, proving \texttt{Solution.answer} of type \texttt{Challenge.frozen.\{u\}}.
