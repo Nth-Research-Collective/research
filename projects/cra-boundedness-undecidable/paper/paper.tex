@@ -1,0 +1,574 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,array,booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Sig}{\Sigma^0_2}
+\newcommand{\codeurl}{https://github.com/Nth-Research-Collective/research/tree/main/projects/cra-boundedness-undecidable}
+\setlength{\emergencystretch}{2em}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+
+\title{Upper Boundedness of Copyless Linear Min-Plus Cost Register Automata Is Undecidable}
+\author{Ian D'Ambrosio\\
+Nth Research Collective\\
+\texttt{ian@nthresearch.org}}
+\date{December 21, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present an end-to-end Lean~4 kernel-verified computable many-one reduction from nonhalting of Mathlib's partial recursive programs (\texttt{Nat.Partrec.Code} on input $0$, equivalently reducing halting to unboundedness) to upper boundedness of deterministic copyless linear integer min-plus cost register automata (CRAs) with $12$ registers, a binary alphabet $\{0,1\}$, additive offsets in $\{-1,0,1\}$, and zero resets. This answers negatively the open existential upper-boundedness question of Almagor, Cadilhac, Mazowiecki, and P\'erez (2018; extended version 2020, \S 7(1)) and refutes the arbitrary-register decidability conjecture of Draghici, Pi\'orkowski, and Ryzhikov (CSL 2025, Theorem~17 and Section~7). We also verify in Lean~4 that upper boundedness lies in $\Sig$ for both fixed and unrestricted register counts; all Lean proofs use no \texttt{sorry}, no \texttt{native\_decide}, and only the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. On the mathematical side, we introduce a shared-slack formulation (explicit per-step local slack with a deferred global scale) and extend it via a $13$th mark register to an exact quantitative transfer ($\sup_w C_*(w) = h(P)$ and $\inf_w F_*(w) = 2^{-h(P)}$) for arbitrary marked two-counter programs $P$. On paper, cross-checked by a standard-library Python verifier, this establishes $\Sig$-completeness of integer min-plus upper boundedness at $13$ registers and in unrestricted dimension, together with $\Sig$-completeness of rational zero isolation (Czerwi\'nski et al., LICS 2022) and the big-O problem with constant numerator~$1$ (Chistikov et al., LMCS 2022) for linearly ambiguous nonnegative rational weighted automata and $13$-register rational CRAs with factors in $\{1/2, 1, 2\}$. Independently and concurrently, Zixuan He posted two World Research State preprints (\texttt{WRS-P011343-v1} and \texttt{WRS-P011334-v1}, dated December 20, 2026) proving $\Sig$-completeness of $12$-register binary copyless min-plus boundedness and of the two linearly ambiguous rational problems without formal machine-checked verification; we claim no priority over those preprints and present our independent formalization, shared-slack formulation, and exact quantitative transfer.
+\end{abstract}
+
+\section{Introduction, Model, and Roadmap}
+
+\subsection{The model and decision problem}
+
+We follow the copyless linear integer min-plus CRA model with resets of Draghici, Pi\'orkowski, and Ryzhikov \cite[Definitions 4--5]{dpr}, restricted to a binary input alphabet $\{0,1\}$ and finite register valuations.
+
+\begin{definition}[Admissible $r$-register binary CRA]\label{def:cra}
+Fix a register count $r \in \N$. An \emph{admissible $r$-register binary CRA} $A$ consists of a nonempty finite set of control states $Q = \{0, 1, \dots, n-1\}$ with initial state $0$, a transition function $\tau : Q \times \{0,1\} \to Q \times \mathrm{Upd}_r$, and a state-indexed output expression $\mathrm{out} : Q \to \mathrm{Out}_r$, subject to the following constraints:
+\begin{enumerate}
+\item \emph{Unit linear updates and zero resets.} Each update vector $u = (e_0, \dots, e_{r-1}) \in \mathrm{Upd}_r$ assigns to each register $j \in \{0, \dots, r-1\}$ either the constant reset $0$ or a nonempty minimum $\min_{(i,c) \in T_j} (v_i + c)$ where $T_j \subseteq \{0,\dots,r-1\} \times \{-1,0,1\}$ is finite and nonempty.
+\item \emph{Copylessness.} Across the entire update vector $u = (e_0, \dots, e_{r-1})$ of a single transition, each old register index $i \in \{0, \dots, r-1\}$ occurs at most once in the concatenated list of input registers of $e_0, \dots, e_{r-1}$.
+\item \emph{Unit linear outputs.} For each state $q \in Q$, $\mathrm{out}(q)$ is a nonempty minimum $\min_{(i,c) \in S_q} (v_i + c)$ over a finite nonempty list $S_q$ of pairs with distinct registers $i$ and offsets $c \in \{-1,0,1\}$.
+\end{enumerate}
+Starting from state $q_0 = 0$ and the all-zero valuation $v^{(0)} = (0,\dots,0) \in (\Z \cup \{+\infty\})^r$, reading a bit $b \in \{0,1\}$ from $(q, v)$ moves simultaneously to $(q', v')$ where $(q', u) = \tau(q, b)$ and $v'_j = \mathrm{eval}(v, u_j)$ in the min-plus semiring $(\Z \cup \{+\infty\}, \min, +)$. The cost of a finite word $w \in \{0,1\}^*$ is $C_A(w) = \mathrm{eval}(v^{(|w|)}, \mathrm{out}(q_{|w|}))$. By admissibility, all registers remain finite integers along every run, so $C_A(w) \in \Z$ for all $w \in \{0,1\}^*$.
+\end{definition}
+
+\begin{definition}[Upper boundedness]\label{def:bounded}
+An $r$-register binary CRA $A$ is \emph{upper bounded} if there exists a natural number $B \in \N$ such that $C_A(w) < B$ for every finite word $w \in \{0,1\}^*$.
+\end{definition}
+
+Negative costs are permitted and do not affect upper boundedness. Because every admissible $A$ produces finite outputs on all words, our class is a syntactic subclass of both the reset-enabled copyless linear CRAs of \cite[Definitions 4--5]{dpr} and the copyless integer CRAs allowing $+\infty$ in \cite{acmp}.
+
+\subsection{Main results}
+
+\begin{theorem}[12-register undecidability, Lean-verified]\label{thm:main12}
+There is a computable many-one reduction $\mathrm{compile}$ from Mathlib's partial recursive program codes \texttt{Nat.Partrec.Code} to admissible $12$-register binary CRAs with offsets in $\{-1,0,1\}$ and zero resets such that, for every code $e$,
+\[
+  \mathrm{compile}(e)\text{ is upper bounded} \iff e\text{ does not halt on input } 0.
+\]
+Consequently, there is no computable decision procedure for upper boundedness on admissible $12$-register binary CRAs.
+\end{theorem}
+
+\begin{theorem}[$\Sig$-completeness in unrestricted dimension and at 13 registers]\label{thm:sigma2}
+Upper boundedness for admissible binary copyless linear integer min-plus CRAs with resets is in $\Sig$ for every fixed register count $r$ and in unrestricted register dimension (Lean-verified in \texttt{Sigma2Upper.lean}). It is $\Sig$-hard already for $13$-register binary CRAs with offsets in $\{-1,0,1\}$ (proved on paper), hence $\Sig$-complete in unrestricted dimension.
+\end{theorem}
+
+\begin{corollary}[Zero isolation and big-O under linear ambiguity, paper-proved]\label{cor:rat}
+Over the nonnegative rationals $\Q_{\ge 0}$ with ordinary addition and multiplication, both zero isolation ($\inf_w F(w) > 0$) and the big-O problem with constant numerator $1$ ($\exists B \in \N\, \forall w,\, 1 \le B \cdot F(w)$) are $\Sig$-complete for linearly ambiguous weighted automata and for $13$-register binary copyless linear rational CRAs with multiplicative factors in $\{1/2, 1, 2\}$.
+\end{corollary}
+
+\subsection{Central idea, algorithm summary, and parameters}
+
+The central idea is \emph{one shared scale read last}. A two-counter execution of $t$ steps is encoded by writing each counter value $c_{h,j}$ at a single unknown integer scale $U > 0$, as a unary field of length $x_{h,j} \approx U c_{h,j}$, together with a per-step error budget (slack) $s_h \in \N$. The scale $U$ is appended only at the very end of the word. Until then, every local consistency margin $M_{h,j,\sigma} = s_h + \sigma(x_{h,j} - x_{h+1,j}) + \sigma \delta_{h,j} U$ is affine in $U$ with slope $g = \sigma \delta_{h,j} \in \{-1, 0, 1\}$. Grouping all local margins by their three slopes into three accumulators $A_{-1}, A_0, A_1$ lets a copyless automaton fold arbitrary-length executions into $12$ registers and apply the deferred $+g U$ shifts during the final scale suffix.
+
+\begin{figure}[ht]
+\centering
+\fbox{\parbox{0.95\textwidth}{\small\linespread{1.18}\selectfont
+\textbf{Algorithm 1: Explicit compiler $\mathrm{compileDFA}(D)$ from a two-counter DFA to a $12$-register binary CRA.}
+\medskip
+
+\textbf{Input:} A finite DFA $D = (\{0,\dots,N-1\}, 0, \delta_D, F_D)$ over $\Sigma_{\mathrm{op}}$ with $N \ge 1$ (for Theorem~\ref{thm:main12} on program code $e$, supply $D = \mathrm{prefixDFA}(D_p, 2^{\mathrm{encode}(e)})$ from Section~\ref{sec:source}).\\
+\textbf{Output:} An admissible $12$-register binary CRA table $\mathrm{compileDFA}(D) \in \mathrm{Code}\ 12$ of $15 M_{\mathrm{mac}}$ states (Definition~\ref{def:cra}).
+\begin{enumerate}\itemsep=2pt
+\item Set $M_{\mathrm{mac}} \gets 416 N + 9$ and enumerate all macro states $m \in \{0,\dots,M_{\mathrm{mac}}-1\}$ via $\mathrm{macroToNat}$ \hfill (Section~\ref{sec:macro-alphabet})
+\item Index every binary state $(m, p)$ ($0 \le m < M_{\mathrm{mac}}$, $0 \le p < 15$) by $\mathrm{idx}(m,p) = 15 m + p$, with initial state $\mathrm{idx}(\mathrm{boundary}(0,1,1,(0,0,0)), 0) = 0$ \hfill (Section~\ref{sec:macro-alphabet})
+\item For each $m$, prefix node $p < 7$, and bit $b \in \{0,1\}$, set transition to $\mathrm{idx}(m, 2p+1+b)$ with update $\mathrm{updId}$ \hfill (Section~\ref{sec:macro-alphabet})
+\item For each $m$, leaf $7 \le p < 15$, and bit $b \in \{0,1\}$, set $c \gets 2(p-7)+b$: if $c < 13$, let $(m', u) \gets \mathrm{macroStep}_D(m, s_c)$ (Table~\ref{tab:parser}) and emit transition to $\mathrm{idx}(m', 0)$ with update $u$; if $c \ge 13$, emit transition to $\mathrm{idx}(\mathrm{sink}, 0)$ with $\mathrm{updSink}$ \hfill (Sections~\ref{sec:macro-alphabet}--\ref{sec:updates})
+\item For each binary state $(m, p)$, set output to $\mathrm{outAccept}(\mathrm{act})$ if $p = 0$ and $m = \mathrm{suffix}(\mathrm{act})$, and to $\mathrm{outNonAccept} = Q_{0,-1} + 0$ otherwise \hfill (Section~\ref{sec:updates})
+\item Return the flat $15 M_{\mathrm{mac}}$-row transition and output table $\mathrm{compileDFA}(D)$ \hfill (Section~\ref{sec:compiled-table})
+\end{enumerate}
+}}
+\end{figure}
+
+The proof divides into two branches that meet at Theorem~\ref{thm:dfa-cra} and Theorem~\ref{thm:main12}:
+\begin{itemize}
+\item \emph{CRA branch (Sections~\ref{sec:margins}--\ref{sec:cra12}).} Lemma~\ref{lem:margins} relates legal two-counter traces to positive shared-scale margins. Lemmas~\ref{lem:copyless} and~\ref{lem:streaming} implement those margins in 12 copyless registers over a 13-symbol alphabet encoded in 4-bit binary, yielding Theorem~\ref{thm:dfa-cra} for any finite DFA over two-counter operations.
+\item \emph{Source branch (Section~\ref{sec:source}).} A fixed bounded interpreter for \texttt{Nat.Partrec.Code} compiles through primitive-recursive regular counter fragments and prime-exponent compression to a fixed regular language $p$ over two unit counters (Proposition~\ref{prop:two-counter}). Myhill--Nerode DFA extraction and a computable prefix-chain table builder connect the two branches to prove Theorem~\ref{thm:main12}.
+\item \emph{Marked extension (Section~\ref{sec:sigma2}).} Proposition~\ref{prop:sigma2-upper} establishes the $\Sig$ upper bound in Lean. Adding a 13th mark register yields Theorem~\ref{thm:transfer} (exact min-plus and rational transfer), Lemma~\ref{lem:wa} (linearly ambiguous weighted realization), Theorem~\ref{thm:sigma2}, and Corollary~\ref{cor:rat}.
+\end{itemize}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}lp{7.6cm}l@{}}
+\toprule
+Symbol / Parameter & Meaning / Value & First defined \\
+\midrule
+$r, Q, \tau, \mathrm{out}, C_A(w)$ & Register count ($r=12$ in Thm.~\ref{thm:main12}), states, transitions, output, word cost & Definition~\ref{def:cra} \\
+$\Sigma_{\mathrm{op}}, \delta(a,j)$ & $6$ two-counter unit ops $\{\mathrm{inc}_j,\mathrm{dec}_j,\mathrm{zero}_j\}$ and step delta & Section~\ref{sec:margins} \\
+$b_h = (\mathrm{op}_h, x_{h+1}, s_h)$ & Trace block: op, next unary fields $x_{h+1} \in \N^2$, slack $s_h \in \N$ & Section~\ref{sec:margins} \\
+$U, S_i, H, M_{h,j,\sigma}$ & Shared integer scale ($U=(2t+1)K$ in amplification), cumulative slack, global and local margins & Equations~\eqref{eq:intslope}--\eqref{eq:global} \\
+$\mathrm{value}(U,\mathbf{b})$ & Minimum of global and all local margins & Equation~\eqref{eq:value} \\
+$\Sigma_{\mathrm{mac}}, \mathrm{enc}_4$ & $13$-symbol macro alphabet ($0\dots 12$) and $4$-bit big-endian code & Section~\ref{sec:macro-alphabet} \\
+$N, M_{\mathrm{mac}}, 15M_{\mathrm{mac}}$ & DFA state count $N=|Q_D|$, macro states $M_{\mathrm{mac}}=416N+9$, binary states $15M_{\mathrm{mac}}$ & Section~\ref{sec:macro-alphabet} \\
+$P_{j,\sigma}, Q_{j,\sigma}, A_g, H$ & The $12$ registers ($j \in \{0,1\}$, $\sigma \in \{-1,1\}$, $g \in \{-1,0,1\}$) & Section~\ref{sec:cra12} \\
+$k = 2^{\mathrm{encode}(e)}$ & Unary $\mathrm{inc}_0$-prefix length encoding input program $e$ & Section~\ref{sec:source} \\
+$M, C_*, F_*, h(P)$ & $13$th mark register, marked CRAs, max legal mark count & Section~\ref{sec:sigma2} \\
+\bottomrule
+\end{tabular}
+\caption{Summary of recurring notation and construction parameters.}
+\label{tab:notation}
+\end{table}
+
+\subsection{Comparison with related and concurrent work}
+
+Almagor, Cadilhac, Mazowiecki, and P\'erez \cite{acmp} showed that testing whether a copyless integer min-plus CRA satisfies a \emph{fixed} threshold bound is undecidable, and asked as the first open question in their conclusion (extended version, \S 7(1)) whether existential upper boundedness is decidable for copyless integer CRAs allowing $+\infty$. In their matrix syntax, our admissible machines embed with all control states marked final (including sink and incomplete prefix states) so that every word receives a finite integer output rather than $+\infty$. Draghici, Pi\'orkowski, and Ryzhikov \cite[Definitions 4--5, Problem 7, Theorem 17]{dpr} solved the two-register case positively and conjectured in Section~7: ``We conjecture that it is decidable for arbitrary number of registers.'' Theorem~\ref{thm:main12} refutes that conjecture at $r = 12$.
+
+Upper boundedness differs strictly from \emph{absolute boundedness} ($\exists B\, \forall w,\, |C_A(w)| < B$), studied for weighted automata in \cite[Theorem 6.22]{abk} and shown coNP-complete for unary integer min-plus weighted automata by Almagor et al.\ \cite[Definition 26 and Theorem 27]{concur26}. As a one-register unary boundary witness, the machine with initial value $x = 0$, transition $x \gets x - 1$, and output $x$ evaluates to $-|w|$ on every word: it is upper bounded by $B = 1$ yet not absolutely bounded.
+
+For nonnegative rational weighted automata, Czerwi\'nski et al.\ \cite{clmpw} left zero isolation open under polynomial ambiguity (solving nonlinear CRAs and, conditionally on Schanuel's conjecture, three independent registers), and Chistikov et al.\ \cite[Definitions 2.1--2.3 and \S 9]{ckmp} left big-O open under polynomial ambiguity (the preliminary CONCUR 2020 version, \S 7, specifically asked about $k$-ambiguity). Corollary~\ref{cor:rat} resolves the polynomial-ambiguity questions negatively already under linear ambiguity, using interacting registers at block separators while leaving fixed $k$-ambiguity open.
+
+\emph{Independent and concurrent work.} Two preprints by Zixuan He posted on World Research State on December 20, 2026 establish closely related lower bounds independently and concurrently: \cite{he-int} proves $\Sig$-completeness of upper boundedness for $12$-register binary copyless linear integer min-plus CRAs with shifts in $\{-1,0,1\}$ and zero resets using a delayed-scale, three-slope-group construction with pulse-prefix counting (without formal verification), and \cite{he-wa} proves $\Sig$-completeness of rational zero isolation and the constant-$1$ big-O problem for linearly ambiguous nonnegative rational weighted automata. We claim no priority over \cite{he-int,he-wa}. Our contribution is distinct in three respects: (i) an end-to-end Lean~4 kernel-verified reduction from Mathlib's standard halting problem to $12$-register binary CRAs together with a Lean-verified $\Sig$ upper bound; (ii) a shared-slack formulation using explicit per-step local slacks $s_h$ and split slack ticks $(b_1, b_2)$ rather than height increments or pulse prefixes; and (iii) an exact quantitative $13$-register transfer ($\sup_w C_*(w) = h(P)$ and $\inf_w F_*(w) = 2^{-h(P)}$) valid for arbitrary marked two-counter programs $P$ with explicit finite factor set $\{1/2, 1, 2\}$.
+
+\section{Shared-Scale Margins and Worked Example}\label{sec:margins}
+
+A two-counter configuration is a function $c : \{0,1\} \to \N$, with initial configuration $\mathbf{0} = (0,0)$. The six unit counter operations form $\Sigma_{\mathrm{op}} = \{\mathrm{inc}_j, \mathrm{dec}_j, \mathrm{zero}_j : j \in \{0,1\}\}$. Their transition deltas are $\delta(\mathrm{inc}_i, j) = \mathbf{1}_{j=i}$, $\delta(\mathrm{dec}_i, j) = -\mathbf{1}_{j=i}$, and $\delta(\mathrm{zero}_i, j) = 0$. The partial step relation $\mathrm{step}(a, c)$ returns $c + \delta(a,\cdot)$ if $a = \mathrm{inc}_i$, if $a = \mathrm{dec}_i$ with $c_i > 0$, or if $a = \mathrm{zero}_i$ with $c_i = 0$; otherwise it is undefined. A finite sequence $w \in \Sigma_{\mathrm{op}}^*$ is a \emph{legal run} from $c$ if iterated composition $\mathrm{run}(w, c)$ is defined.
+
+A \emph{trace block} is a triple $b = (\mathrm{op}, y, s)$ with $\mathrm{op} \in \Sigma_{\mathrm{op}}$, $y \in \N^2$, and $s \in \N$. Given a block list $\mathbf{b} = (b_0, \dots, b_{t-1})$ with $b_h = (\mathrm{op}_h, x_{h+1}, s_h)$ and convention $x_0 = \mathbf{0}$, we say $\mathbf{b}$ is \emph{ready} if every zero test $\mathrm{op}_h = \mathrm{zero}_j$ satisfies $x_{h,j} = 0$. Put $S_i = \sum_{h < i} s_h$ (so $S_0 = 0$ and $S_t = \sum_{h=0}^{t-1} s_h$). For any integer scale $U \in \Z$, index $0 \le h < t$, counter $j \in \{0,1\}$, and sign $\sigma \in \{-1, 1\}$, define the intercept, slope, local margin, global margin, and overall margin value by
+\begin{align}
+  I_h(j,\sigma) &= s_h + \sigma x_{h,j} - \sigma x_{h+1,j}, &
+  g_h(j,\sigma) &= \sigma \delta(\mathrm{op}_h, j) \in \{-1, 0, 1\}, \label{eq:intslope}\\
+  M_{h,j,\sigma}(U) &= I_h(j,\sigma) + g_h(j,\sigma) U, &
+  H(U,\mathbf{b}) &= U - 2 S_t, \label{eq:global}
+\end{align}
+and overall margin value
+\begin{equation}\label{eq:value}
+  \mathrm{value}(U, \mathbf{b}) = \min\Bigl(\{H(U,\mathbf{b})\} \cup \{M_{h,j,\sigma}(U) : 0 \le h < t,\, j \in \{0,1\},\, \sigma \in \{-1,1\}\}\Bigr).
+\end{equation}
+When $t = 0$, the local set is empty, $S_0 = 0$, and $\mathrm{value}(U, []) = U$.
+
+\begin{lemma}[Decoding and amplification; \texttt{Margins.lean}]\label{lem:margins}
+Let $\mathbf{b} = (b_0,\dots,b_{t-1})$ be a ready list of blocks and let $w = (\mathrm{op}_0,\dots,\mathrm{op}_{t-1}) \in \Sigma_{\mathrm{op}}^*$.
+\begin{enumerate}
+\item \emph{Decoding.} If there exists $U \in \Z$ such that $\mathrm{value}(U, \mathbf{b}) > 0$, then $\mathrm{run}(w, \mathbf{0})$ is defined.
+\item \emph{Amplification.} Conversely, if $\mathrm{run}(w, \mathbf{0})$ is defined, then for every $K \ge 1$ there exist $U = (2t+1)K > 0$ and a ready block list $\mathbf{b}$ with operations $w$ such that $\mathrm{value}(U, \mathbf{b}) = K$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (1), suppose $\mathrm{value}(U,\mathbf{b}) \ge 1$. Then $U - 2 S_t \ge 1$, so $S_t < U$ since $S_t \ge 0$, and every local margin satisfies $M_{h,j,\sigma}(U) \ge 1$. Define integer counters inductively by $c_{0,j} = 0$ and $c_{h+1,j} = c_{h,j} + \delta(\mathrm{op}_h, j)$. We prove by induction on $i \le t$ that $|x_{i,j} - U c_{i,j}| \le S_i$, $c_{i,j} \ge 0$, and all steps before $i$ are legal. At $i = 0$, $x_{0,j} = 0 = c_{0,j}$ and $S_0 = 0$. Suppose the claim holds at $h < t$. Since $S_h \le S_t < U$:
+\begin{itemize}
+\item If $\mathrm{op}_h = \mathrm{zero}_j$, readiness gives $x_{h,j} = 0$, so $U c_{h,j} \le S_h < U$. Because $c_{h,j} \ge 0$, this forces $c_{h,j} = 0$, validating the zero guard.
+\item Combining $M_{h,j,1}(U) \ge 1$ and $M_{h,j,-1}(U) \ge 1$ gives $|x_{h+1,j} - x_{h,j} - U \delta(\mathrm{op}_h,j)| < s_h$. By the triangle inequality,
+\[
+  |x_{h+1,j} - U c_{h+1,j}| \le |x_{h,j} - U c_{h,j}| + |x_{h+1,j} - x_{h,j} - U \delta(\mathrm{op}_h,j)| \le S_h + s_h = S_{h+1} < U.
+\]
+\item Since $x_{h+1,j} \ge 0$ and $x_{h+1,j} - U c_{h+1,j} \le S_{h+1} < U$, we cannot have $c_{h+1,j} \le -1$ (which would yield $x_{h+1,j} - U c_{h+1,j} \ge U$). Hence $c_{h+1,j} \ge 0$; in particular, whenever $\mathrm{op}_h = \mathrm{dec}_j$, $c_{h,j} = c_{h+1,j} + 1 \ge 1$, so the decrement is enabled.
+\end{itemize}
+Thus $\mathrm{run}(w, \mathbf{0}) = c_t$ is defined.
+
+For (2), let $c_0 = \mathbf{0}, c_1, \dots, c_t$ be the legal run of $w$. Set $U = (2t+1)K$, $s_h = K$, and $x_{h,j} = U c_{h,j}$ for all $h,j$. Readiness holds because $c_{h,j} = 0$ implies $x_{h,j} = 0$. Every local margin simplifies to $M_{h,j,\sigma}(U) = K + \sigma U (c_{h,j} - c_{h+1,j} + \delta(\mathrm{op}_h,j)) = K$, and $H(U,\mathbf{b}) = (2t+1)K - 2tK = K$. Thus $\mathrm{value}(U,\mathbf{b}) = K$.
+\end{proof}
+
+\subsection{Worked example}
+
+Take the single-operation trace $w = [\mathrm{inc}_0]$ with $K = 1$, $t = 1$, $U = (2\cdot 1 + 1)\cdot 1 = 3$, field $x_1 = (3,0)$, and slack $s_0 = 1$. The intercepts are $I_0(0,+1) = 1 + 0 - 3 = -2$ (slope $+1$), $I_0(0,-1) = 1 - 0 + 3 = 4$ (slope $-1$), and $I_0(1,\pm 1) = 1$ (slope $0$). Table~\ref{tab:worked} shows how the 12 registers of Section~\ref{sec:cra12} evolve step by step to output $\min(1, 1, 1, 1) = 1$ (checked in \texttt{Margins.increment\_control} and \texttt{Streaming.single\_inc\_control}). Conversely, for the illegal one-step trace $w = [\mathrm{dec}_0]$, Lemma~\ref{lem:margins}(1) implies $\mathrm{value}(U, [(\mathrm{dec}_0, y, s)]) \le 0$ for every $U, y, s$ (checked in \texttt{Margins.decrement\_from\_zero}).
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrrrrrrr@{}}
+\toprule
+After macro symbol & $P_{0,+}$ & $P_{0,-}$ & $P_{1,+}$ & $P_{1,-}$ & $Q_{0,+}$ & $Q_{0,-}$ & $Q_{1,+}$ & $Q_{1,-}$ & $A_{-1}$ & $A_0$ & $A_1$ & $H$ \\
+\midrule
+Initial state & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0^\circ$ & $0^\circ$ & $0^\circ$ & $0$ \\
+$\mathrm{op}(\mathrm{inc}_0)$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0^\circ$ & $0^\circ$ & $0^\circ$ & $0$ \\
+$a_0^3$ (three field-$0$ ticks) & $-3$ & $3$ & $0$ & $0$ & $3$ & $-3$ & $0$ & $0$ & $0^\circ$ & $0^\circ$ & $0^\circ$ & $0$ \\
+$b_1$ (first half of slack) & $-2$ & $4$ & $1$ & $1$ & $3$ & $-3$ & $0$ & $0$ & $0^\circ$ & $0^\circ$ & $0^\circ$ & $-1$ \\
+$b_2$ (second half of slack) & $-2$ & $4$ & $1$ & $1$ & $3$ & $-3$ & $0$ & $0$ & $0^\circ$ & $0^\circ$ & $0^\circ$ & $-2$ \\
+$\mathrm{sep}$ (separator) & $3$ & $-3$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ & $4^\bullet$ & $1^\bullet$ & $-2^\bullet$ & $-2$ \\
+$\#$ followed by $u^3$ & $3$ & $-3$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ & $1^\bullet$ & $1^\bullet$ & $1^\bullet$ & $1$ \\
+\bottomrule
+\end{tabular}
+\caption{Trace of all 12 registers on $w = [\mathrm{inc}_0]$ with $x_1 = (3,0)$, $s_0 = 1$, and $U = 3$. Superscripts $\circ$ and $\bullet$ denote inactive and active slope accumulators. Final output is $\min(H, A_{-1}, A_0, A_1) = 1$.}
+\label{tab:worked}
+\end{table}
+
+\section{The 12-Register Binary Copyless CRA}\label{sec:cra12}
+
+We now realize $\mathrm{value}(U,\mathbf{b})$ using 12 registers: four current-block registers $P_{j,\sigma}$ (indices $0,\dots,3$), four next-block buffers $Q_{j,\sigma}$ (indices $4,\dots,7$), three slope accumulators $A_{-1}, A_0, A_1$ (indices $8, 9, 10$), and one global margin register $H$ (index $11$).
+
+\subsection{Macro alphabet, split slack tick, and 4-bit binary code}\label{sec:macro-alphabet}
+
+Define the 13-symbol macro alphabet
+\[
+  \Sigma_{\mathrm{mac}} = \Sigma_{\mathrm{op}} \cup \{a_0, a_1, b_1, b_2, \mathrm{sep}, \#, u\},
+\]
+indexed $0,\dots,12$ in fixed order:
+$0\colon \mathrm{inc}_0$, $1\colon \mathrm{inc}_1$, $2\colon \mathrm{dec}_0$, $3\colon \mathrm{dec}_1$, $4\colon \mathrm{zero}_0$, $5\colon \mathrm{zero}_1$, $6\colon a_0$, $7\colon a_1$, $8\colon b_1$, $9\colon b_2$, $10\colon \mathrm{sep}$, $11\colon \#$, and $12\colon u$.
+Each symbol $s \in \Sigma_{\mathrm{mac}}$ of index $c \in \{0,\dots,12\}$ is encoded by its 4-bit big-endian binary word $\mathrm{enc}_4(s) \in \{0,1\}^4$ (from \texttt{0000} for $\mathrm{inc}_0$ to \texttt{1100} for $u$); the remaining codes \texttt{1101}, \texttt{1110}, \texttt{1111} ($c \in \{13,14,15\}$) are invalid. Splitting a single slack tick into the mandatory two-symbol pair $(b_1, b_2)$ avoids any additive offset of magnitude $2$: $b_1$ adds $+1$ to all four $P_{j,\sigma}$ and $-1$ to $H$, while $b_2$ adds $-1$ to $H$ alone.
+
+Given any finite DFA $D = (Q_D, 0, \delta_D, F_D)$ over $\Sigma_{\mathrm{op}}$ with $N = |Q_D| \ge 1$ states and start state $0$, the macro parser uses finite control states of five kinds:
+\begin{enumerate}
+\item $\mathrm{boundary}(q, z_0, z_1, \mathrm{act})$: at a block boundary in DFA state $q \in Q_D$, with bits $z_0, z_1 \in \{0,1\}$ recording whether $x_{h,0} = 0$ and $x_{h,1} = 0$ ($1$ means zero), and bitmask $\mathrm{act} \in \{0,1\}^3$ recording which slope accumulators $A_{-1}, A_0, A_1$ are active. Initial state is $\mathrm{boundary}(0, 1, 1, (0,0,0))$.
+\item $\mathrm{inFields}(q, \mathrm{op}, \mathrm{nz}_0, \mathrm{nz}_1, \mathrm{act})$: inside a block for operation $\mathrm{op}$ with next DFA state $q$ and zero-flags $\mathrm{nz}_0, \mathrm{nz}_1 \in \{0,1\}$ for the field counts being read ($1$ while no tick for that counter has been seen yet).
+\item $\mathrm{waitSlack2}(q, \mathrm{op}, \mathrm{nz}_0, \mathrm{nz}_1, \mathrm{act})$: immediately after reading $b_1$, requiring $b_2$ next.
+\item $\mathrm{suffix}(\mathrm{act})$: after reading $\#$ from an accepting DFA state, reading $u$ ticks.
+\item $\mathrm{sink}$: absorbing error state.
+\end{enumerate}
+Define the zero-guard predicate $\mathrm{guard}(\mathrm{op}, z_0, z_1)$ to hold if $\mathrm{op} = \mathrm{zero}_0$ and $z_0 = 1$, if $\mathrm{op} = \mathrm{zero}_1$ and $z_1 = 1$, or for any $\mathrm{op} \in \{\mathrm{inc}_0, \mathrm{inc}_1, \mathrm{dec}_0, \mathrm{dec}_1\}$. Table~\ref{tab:parser} gives the complete macro transition function $\mathrm{macroStep}_D(m, s)$.
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Current macro state $m$ & Input $s$ & Condition & Next state & Update \\
+\midrule
+$\mathrm{boundary}(q, z_0, z_1, \mathrm{act})$ & $\mathrm{op} \in \Sigma_{\mathrm{op}}$ & $\mathrm{guard}(\mathrm{op}, z_0, z_1)$ & $\mathrm{inFields}(\delta_D(q,\mathrm{op}), \mathrm{op}, 1, 1, \mathrm{act})$ & $\mathrm{updId}$ \\
+$\mathrm{boundary}(q, z_0, z_1, \mathrm{act})$ & $\#$ & $q \in F_D$ & $\mathrm{suffix}(\mathrm{act})$ & $\mathrm{updId}$ \\
+$\mathrm{inFields}(q, \mathrm{op}, \mathrm{nz}_0, \mathrm{nz}_1, \mathrm{act})$ & $a_0$ & always & $\mathrm{inFields}(q, \mathrm{op}, 0, \mathrm{nz}_1, \mathrm{act})$ & $\mathrm{updField}(0)$ \\
+$\mathrm{inFields}(q, \mathrm{op}, \mathrm{nz}_0, \mathrm{nz}_1, \mathrm{act})$ & $a_1$ & always & $\mathrm{inFields}(q, \mathrm{op}, \mathrm{nz}_0, 0, \mathrm{act})$ & $\mathrm{updField}(1)$ \\
+$\mathrm{inFields}(q, \mathrm{op}, \mathrm{nz}_0, \mathrm{nz}_1, \mathrm{act})$ & $b_1$ & always & $\mathrm{waitSlack2}(q, \mathrm{op}, \mathrm{nz}_0, \mathrm{nz}_1, \mathrm{act})$ & $\mathrm{updSlack1}$ \\
+$\mathrm{inFields}(q, \mathrm{op}, \mathrm{nz}_0, \mathrm{nz}_1, \mathrm{act})$ & $\mathrm{sep}$ & always & $\mathrm{boundary}(q, \mathrm{nz}_0, \mathrm{nz}_1, \mathrm{act}')$ & $\mathrm{updSep}(\mathrm{op},\mathrm{act})$ \\
+$\mathrm{waitSlack2}(q, \mathrm{op}, \mathrm{nz}_0, \mathrm{nz}_1, \mathrm{act})$ & $b_2$ & always & $\mathrm{inFields}(q, \mathrm{op}, \mathrm{nz}_0, \mathrm{nz}_1, \mathrm{act})$ & $\mathrm{updSlack2}$ \\
+$\mathrm{suffix}(\mathrm{act})$ & $u$ & always & $\mathrm{suffix}(\mathrm{act})$ & $\mathrm{updScale}(\mathrm{act})$ \\
+All other pairs $(m, s)$ & any & otherwise & $\mathrm{sink}$ & $\mathrm{updSink}$ \\
+\bottomrule
+\end{tabular}
+\caption{Complete macro parser transition table $\mathrm{macroStep}_D(m, s)$ (\texttt{BinaryCRA.macroStep}), where $\mathrm{act}'_g = \mathrm{act}_g \vee (D_g \neq \emptyset)$ for $D_g = \{(j,\sigma) : \sigma\delta(\mathrm{op},j) = g\}$.}
+\label{tab:parser}
+\end{table}
+
+This gives $M_{\mathrm{mac}} = 416 N + 9$ macro states, enumerated explicitly by $\mathrm{macroToNat}$: letting $\beta(1)=0, \beta(0)=1$, $\alpha(\mathrm{act}) = 4\mathrm{act}_{-1} + 2\mathrm{act}_0 + \mathrm{act}_1 \in \{0,\dots,7\}$, and $\mathrm{opIdx} \in \{0,\dots,5\}$ be the index in $\Sigma_{\mathrm{op}}$, we assign
+$\mathrm{boundary}(q,z_0,z_1,\mathrm{act}) \mapsto 32q + 16\beta(z_0) + 8\beta(z_1) + \alpha(\mathrm{act})$ (so the initial state $m_0 = \mathrm{boundary}(0,1,1,(0,0,0))$ gets index $0$),
+$\mathrm{inFields}(q,\mathrm{op},\mathrm{nz}_0,\mathrm{nz}_1,\mathrm{act}) \mapsto 32N + 192q + 32\,\mathrm{opIdx}(\mathrm{op}) + 16\beta(\mathrm{nz}_0) + 8\beta(\mathrm{nz}_1) + \alpha(\mathrm{act})$,
+$\mathrm{waitSlack2} \mapsto 224N + 192q + 32\,\mathrm{opIdx}(\mathrm{op}) + 16\beta(\mathrm{nz}_0) + 8\beta(\mathrm{nz}_1) + \alpha(\mathrm{act})$,
+$\mathrm{suffix}(\mathrm{act}) \mapsto 416N + \alpha(\mathrm{act})$, and $\mathrm{sink} \mapsto 416N + 8$.
+To decode 4-bit binary words deterministically, each macro state $m$ is expanded into a 15-node binary prefix tree $(m, p)$ for $p \in \{0,\dots,14\}$ (prefixes of lengths $0,1,2,3$) at flat index $\mathrm{idx}(m, p) = 15\,\mathrm{macroToNat}(m) + p$, giving $15 M_{\mathrm{mac}}$ binary states with $(m_0, 0)$ at index $0$. Bits at $p < 7$ perform the identity update $\mathrm{updId}$ and descend the tree ($p \mapsto 2p + 1 + b$); the fourth bit $b$ at $7 \le p < 15$ decodes the 4-bit code $c = 2(p - 7) + b \in \{0,\dots,15\}$. If $c < 13$, it executes $\mathrm{macroStep}_D(m, s_c)$ and lands at $(m', 0)$; if $c \in \{13, 14, 15\}$, it resets all registers to $0$ ($\mathrm{updSink}$) and moves to $(\mathrm{sink}, 0)$.
+
+\subsection{Update families, copylessness, and the nonpositive guard}\label{sec:updates}
+
+The macro transitions use seven simultaneous update families (all unmentioned registers keep their values via $+0$):
+\begin{itemize}
+\item $\mathrm{updId}$ (on $\mathrm{op}$, $\#$, and non-final prefix bits): $r \gets r + 0$ for all $12$ registers.
+\item $\mathrm{updSink}$ (on any syntax violation, failed zero guard, non-accepting $\#$, or invalid 4-bit code): $r \gets 0$ for all $12$ registers.
+\item $\mathrm{updField}(c)$ (on $a_c$ in $\mathrm{inFields}$): $P_{c,\sigma} \gets P_{c,\sigma} - \sigma$ and $Q_{c,\sigma} \gets Q_{c,\sigma} + \sigma$ for $\sigma \in \{-1, 1\}$; clear $\mathrm{nz}_c$ to $0$.
+\item $\mathrm{updSlack1}$ (on $b_1$ in $\mathrm{inFields}$): $P_{j,\sigma} \gets P_{j,\sigma} + 1$ for all $j,\sigma$, and $H \gets H - 1$; move to $\mathrm{waitSlack2}$.
+\item $\mathrm{updSlack2}$ (on $b_2$ in $\mathrm{waitSlack2}$): $H \gets H - 1$; return to $\mathrm{inFields}$.
+\item $\mathrm{updSep}(\mathrm{op}, \mathrm{act})$ (on $\mathrm{sep}$ in $\mathrm{inFields}$): let $D_g = \{(j,\sigma) : \sigma \delta(\mathrm{op}, j) = g\}$. For each $g \in \{-1, 0, 1\}$, set $A_g$ to the minimum of $\{P_{j,\sigma} : (j,\sigma) \in D_g\}$ together with $A_g$ if $\mathrm{act}_g = 1$ (or reset $A_g \gets 0$ if that union is empty, keeping $\mathrm{act}'_g = 0$; otherwise set $\mathrm{act}'_g = 1$). Simultaneously set $P_{j,\sigma} \gets Q_{j,\sigma}$ and $Q_{j,\sigma} \gets 0$ for all $j,\sigma$, and keep $H \gets H + 0$.
+\item $\mathrm{updScale}(\mathrm{act})$ (on $u$ in $\mathrm{suffix}(\mathrm{act})$): $H \gets H + 1$, and for each active $g \in \{-1, 0, 1\}$, $A_g \gets A_g + g$.
+\end{itemize}
+At $(\mathrm{suffix}(\mathrm{act}), 0)$, define the accepting output expression
+\[
+  \mathrm{outAccept}(\mathrm{act}) = \min\bigl(\{H\} \cup \{A_g : \mathrm{act}_g = 1\}\bigr).
+\]
+At every other binary state (including all mid-block states, non-accepting boundary states, sink states, and all incomplete 4-bit prefix states $p \neq 0$), define the fallback output expression $\mathrm{outNonAccept} = Q_{0,-1} + 0$.
+
+\begin{lemma}[Admissibility and nonpositive fallback; \texttt{Streaming.lean}, \texttt{BinaryCRA.lean}]\label{lem:copyless}
+For every finite DFA $D$ over $\Sigma_{\mathrm{op}}$, the compiled $12$-register binary CRA $\mathrm{compileDFA}(D)$ satisfies Definition~\ref{def:cra}. Moreover, along every binary word $w \in \{0,1\}^*$, the valuation $v$ reached by $\mathrm{compileDFA}(D)$ satisfies $v(Q_{0,-1}) \le 0$.
+\end{lemma}
+
+\begin{proof}
+Every update family except $\mathrm{updSink}$ and $\mathrm{updSep}$ is purely diagonal with offsets in $\{-1,0,1\}$. In $\mathrm{updSink}$, every register resets to $0$ and reads no old register. In $\mathrm{updSep}(\mathrm{op}, \mathrm{act})$, the sets $D_{-1}, D_0, D_1$ partition the four pairs $(j,\sigma)$ because $\sigma \delta(\mathrm{op}, j) \in \{-1,0,1\}$; each old $P_{j,\sigma}$ feeds at most one $A_g$, each old $A_g$ feeds at most itself, each old $Q_{j,\sigma}$ feeds only $P_{j,\sigma}$, and $H$ feeds only $H$. Both output expressions are nonempty minima of distinct registers with offset $0$. Finally, $Q_{0,-1}$ starts at $0$, changes by $-1$ on $\mathrm{updField}(0)$, resets to $0$ on $\mathrm{updSep}$ and $\mathrm{updSink}$, and changes by $0$ on all other transitions; hence $v(Q_{0,-1}) \le 0$ is invariant across all words.
+\end{proof}
+
+\subsection{Compiled table, streaming invariant, and boundedness equivalence}\label{sec:compiled-table}
+
+Assembling the $15 M_{\mathrm{mac}}$ rows defined in Sections~\ref{sec:macro-alphabet}--\ref{sec:updates} by flat state index $\mathrm{idx}(m, p) = 15\,\mathrm{macroToNat}(m) + p$ produces the compiled table $\mathrm{compileDFA}(D) \in \mathrm{Code}\ 12$. For any block list $\mathbf{b} = (b_0,\dots,b_{t-1})$ with $b_h = (\mathrm{op}_h, x_{h+1}, s_h)$ and scale $U \in \N$, define the \emph{canonical binary encoding} $w(\mathbf{b}, U) \in \{0,1\}^*$ as the concatenation under $\mathrm{enc}_4$ of the macro symbols $\mathrm{op}_h,\, a_0^{x_{h+1,0}},\, a_1^{x_{h+1,1}},\, (b_1 b_2)^{s_h},\, \mathrm{sep}$ for $h = 0, \dots, t-1$, followed by $\#$ and $u^U$. (Any in-block interleaving of $a_0$, $a_1$, and complete $(b_1, b_2)$ pairs produces the same register valuation.)
+
+\begin{lemma}[Streaming invariant; \texttt{Streaming.lean}, \texttt{BinaryCRA.lean}]\label{lem:streaming}
+Along any binary word $w \in \{0,1\}^*$ fed to $\mathrm{compileDFA}(D)$:
+\begin{enumerate}
+\item Whenever $\mathrm{compileDFA}(D)$ reaches a binary state $(m, p)$ with valuation $v$:
+  \begin{itemize}
+  \item If $m = \mathrm{boundary}(q, z_0, z_1, \mathrm{act})$, there exists a ready block list $\mathbf{b}$ with $\delta_D^*(0, \mathrm{ops}(\mathbf{b})) = q$, $z_j = \mathbf{1}_{x_{t,j}=0}$, $v(P_{j,\sigma}) = \sigma x_{t,j}$, $v(Q_{j,\sigma}) = 0$, $v(H) = -2 S_t$, and each active $A_g$ holding the minimum intercept $I_h(j,\sigma)$ over all prior blocks and keys with $g_h(j,\sigma) = g$ (being active iff that set is nonempty).
+  \item If $m = \mathrm{suffix}(\mathrm{act})$, there exist a ready block list $\mathbf{b}$ with $\mathrm{ops}(\mathbf{b})$ accepted by $D$ and a scale $U \in \N$ such that $v(H) = U - 2 S_t$ and each active $A_g$ holds $\min (I_h(j,\sigma) + g U)$, so the latent accepting expression satisfies $\mathrm{eval}(v, \mathrm{outAccept}(\mathrm{act})) = \mathrm{value}(U, \mathbf{b})$. The binary CRA outputs this value when $p = 0$; at any incomplete prefix $p \neq 0$ inside $\mathrm{suffix}(\mathrm{act})$, it outputs $\mathrm{outNonAccept} = Q_{0,-1} + 0 \le 0$.
+  \end{itemize}
+\item If $w$ ends in any state $(m, p)$ with $p \neq 0$ or $m \neq \mathrm{suffix}(\mathrm{act})$, then $C_{\mathrm{compileDFA}(D)}(w) \le 0$.
+\item Conversely, for every ready block list $\mathbf{b}$ accepted by $D$ and every $U \in \N$, the canonical 4-bit encoding $w(\mathbf{b}, U) \in \{0,1\}^*$ reaches $(\mathrm{suffix}(\mathrm{act}), 0)$ and satisfies $C_{\mathrm{compileDFA}(D)}(w(\mathbf{b}, U)) = \mathrm{value}(U, \mathbf{b})$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part (1) follows by induction on $|w|$. Bits with $p < 7$ apply $\mathrm{updId}$, preserving $v$ and the macro state. Inside a block, $\mathrm{updField}(c)$ and complete pairs $(\mathrm{updSlack1}, \mathrm{updSlack2})$ commute and maintain $v(P_{j,\sigma}) = s_h + \sigma x_{h,j} - \sigma y_j$, $v(Q_{j,\sigma}) = \sigma y_j$, and $v(H) = -2(S_h + s_h)$ in $\mathrm{inFields}$, while tracking $\mathrm{nz}_j = \mathbf{1}_{y_j = 0}$; in the mid-pair state $\mathrm{waitSlack2}$, relative to completed pairs, all four $P_{j,\sigma}$ carry an extra $+1$ and $H$ carries an extra $-1$ until $b_2$ completes the pair. At $\mathrm{sep}$, $\mathrm{updSep}$ merges each slope class into $A_g$, shifts $Q$ into $P$, and resets $Q$ to $0$, restoring the boundary invariant. Entering $\mathrm{suffix}$ on $\#$ requires $q \in F_D$. Each $u$ adds $+1$ to $H$ and $+g$ to each active $A_g$; because addition distributes over $\min$, $\mathrm{eval}(v, \mathrm{outAccept}(\mathrm{act})) = \mathrm{value}(U, \mathbf{b})$ holds at every prefix node $p$ of $\mathrm{suffix}(\mathrm{act})$, and is emitted as the CRA output at $(\mathrm{suffix}(\mathrm{act}), 0)$. Part (2) follows directly from Lemma~\ref{lem:copyless} (for example, appending one bit to a completed suffix word moves to $p = 1$ or $p = 2$, dropping the output to $v(Q_{0,-1}) \le 0$). Part (3) follows by induction on the blocks of $\mathbf{b}$ and $U$ using $\mathrm{enc}_4$.
+\end{proof}
+
+\begin{theorem}[DFA-to-CRA boundedness equivalence; \texttt{BinaryCRA.lean}]\label{thm:dfa-cra}
+For every finite DFA $D$ over $\Sigma_{\mathrm{op}}$, $\mathrm{compileDFA}(D)$ is an admissible $12$-register binary CRA (\texttt{BinaryCRA.\allowbreak admissible\_compileDFA}), and (\texttt{BinaryCRA.\allowbreak bounded\_compileDFA\_iff})
+\[
+  \mathrm{compileDFA}(D)\text{ is upper bounded} \iff \neg\,\exists w \in L(D),\ \mathrm{run}(w, \mathbf{0})\text{ is defined.}
+\]
+\end{theorem}
+
+\begin{proof}
+If some $w \in L(D)$ has $\mathrm{run}(w, \mathbf{0})$ defined, then for every $B \in \N$, Lemma~\ref{lem:margins}(2) yields $U > 0$ and a ready block list $\mathbf{b}$ with $\mathrm{ops}(\mathbf{b}) = w$ and $\mathrm{value}(U, \mathbf{b}) = B + 1$. By Lemma~\ref{lem:streaming}(3), $C_{\mathrm{compileDFA}(D)}(w(\mathbf{b}, U)) = B + 1 \ge B$, so $\mathrm{compileDFA}(D)$ is not upper bounded. Conversely, if no $w \in L(D)$ has a legal run from $\mathbf{0}$, suppose for contradiction that some binary word $w$ had cost $\ge 1 > 0$. By Lemma~\ref{lem:streaming}(2), $w$ must end at $(\mathrm{suffix}(\mathrm{act}), 0)$, and Lemma~\ref{lem:streaming}(1) yields a ready block list $\mathbf{b}$ with $\mathrm{ops}(\mathbf{b}) \in L(D)$ and $\mathrm{value}(U, \mathbf{b}) > 0$. Lemma~\ref{lem:margins}(1) then gives a legal run of $\mathrm{ops}(\mathbf{b})$ from $\mathbf{0}$, a contradiction. Thus every word has cost $< 1$, witnessing upper boundedness with $B = 1$.
+\end{proof}
+
+\section{Standard Halting Reduction and Computable Table Map}\label{sec:source}
+
+To prove Theorem~\ref{thm:main12} from a standard undecidable problem in Lean's Mathlib library, we compile halting of \texttt{Nat.Partrec.Code} on input $0$ into a fixed regular language over two unit counters preceded by an input-dependent unary loading prefix.
+
+\begin{proposition}[Two-counter halting reduction; \texttt{Source.lean}--\texttt{Compression.lean}]\label{prop:two-counter}
+There exists a fixed regular expression $p$ over $\Sigma_{\mathrm{op}}$ such that for every $e \in \mathtt{Nat.Partrec.Code}$,
+\[
+  (e.\mathrm{eval}\ 0).\mathrm{Dom} \iff \exists w \in L\bigl(\mathrm{inc}_0^{\,2^{\mathrm{encode}(e)}} \cdot p\bigr),\ \mathrm{run}(w, \mathbf{0})\text{ is defined.}
+\]
+\end{proposition}
+
+\begin{proof}[Proof structure (verified in Lean)]
+We compose four verified stages. Every deterministic compiled sub-fragment satisfies exact existence and uniqueness of its legal post-state for each fixed input; the outer time-guess loop preserves existence of a legal accepting run.
+\begin{enumerate}
+\item \emph{Fixed primitive-recursive bounded interpreter (\texttt{Source.lean}).} Define $\mathrm{checkTime}(e, t) = 0$ if \texttt{Code.evaln} $t$ $(\mathrm{ofNat}\ e)$ $0$ returns \texttt{some}, and $1$ otherwise. By Mathlib's \texttt{Code.primrec\_evaln}, the function $\mathrm{checkTime}$ is primitive recursive (\texttt{Nat.Primrec'}), and $(e.\mathrm{eval}\ 0).\mathrm{Dom}$ holds if and only if $\exists t,\, \mathrm{checkTime}(\mathrm{encode}(e), t) = 0$.
+\item \emph{Exact regular counter compiler (\texttt{Counter.lean}--\texttt{PrimCompiler.lean}).} For pairwise distinct counter indices $i, j, h$ and weight $k \in \N$, define the regular fragments
+\begin{align*}
+  \mathrm{transfer}(i, j, k) &= (\mathrm{dec}_i \cdot \mathrm{inc}_j^k)^* \cdot \mathrm{zero}_i, \\
+  \mathrm{copyAdd}(i, j, h) &= \mathrm{zero}_h \cdot (\mathrm{dec}_i \cdot \mathrm{inc}_j \cdot \mathrm{inc}_h)^* \cdot \mathrm{zero}_i \cdot \mathrm{transfer}(h, i, 1).
+\end{align*}
+The leading $\mathrm{zero}_h$ guard rejects a nonzero scratch counter $h$ (otherwise its contents would be added back to $i$). Clearing a counter $i$ uses $\mathrm{clear}(i) = \mathrm{transfer}(i, j, 0) = \mathrm{dec}_i^* \cdot \mathrm{zero}_i$. By structural induction on \texttt{Nat.Primrec'}, for every $n$-ary primitive recursive function $f$ and indices satisfying $x_0, \dots, x_{n-1}, o < b$ and $x_r \neq o$ for all $r$, $f$ compiles to a regular fragment that, from any store with all scratch counters $\ge b$ initially $0$, reaches a unique legal post-state adding $f(s_{x_0},\dots,s_{x_{n-1}})$ into $o$ while leaving inputs and all scratch counters $\ge b$ unchanged:
+\begin{itemize}
+\item \emph{Zero}: empty word $\varepsilon$ (adds $0$ to $o$).
+\item \emph{Successor}: $\mathrm{copyAdd}(x_0, o, b) \cdot \mathrm{inc}_o$ (adds $s_{x_0} + 1$ to $o$, \texttt{PrimCompiler.lean}, lines 151--158).
+\item \emph{Projection} (\texttt{get}~$j$): $\mathrm{copyAdd}(x_j, o, b)$ using clean scratch $b$.
+\item \emph{Composition} (\texttt{comp}~$f$~$g$): reserve clean scratch block $b, \dots, b+m-1$ (with deeper workspace starting at $b+m$), sequentially evaluate each $g_r$ into $b+r$, evaluate $f$ from $(b, \dots, b+m-1)$ into $o$, then clear each $b+r$ back to $0$.
+\item \emph{Primitive recursion} (\texttt{prec}~$f$~$g$, \texttt{PrecLoop.lean}): copy the loop bound $x_0$ into scratch $b$, compute the base value $f$ into accumulator $b+2$ (using workspace $\ge b+4$), iterate $(\mathrm{dec}_b \cdot q_g \cdot \mathrm{clear}(b+2) \cdot \mathrm{transfer}(b+3, b+2, 1) \cdot \mathrm{inc}_{b+1})^* \cdot \mathrm{zero}_b$ (evaluating step function $g$ from $(b+1, b+2, \text{tail})$ into $b+3$ and shifting it into $b+2$), transfer $b+2$ into $o$, and clear $b+1$.
+\end{itemize}
+Instantiating this compiler on $\mathrm{checkTime}$ (inputs $0, 1$, output $2$, workspace $\ge 3$) yields a deterministic evaluator fragment $\mathrm{eval}$. Forming the outer fragment $\mathrm{inc}_1^* \cdot \mathrm{eval} \cdot \mathrm{zero}_2$ (\texttt{PrimCompiler.fixed\_halting\_fragment}) nondeterministically loads a time guess $t$ in counter $1$ (leaving $t$ in place), runs $\mathrm{eval}$ deterministically, and checks $\mathrm{zero}_2$; from the initial encoded store $(\mathrm{encode}(e), 0, 0, \dots)$, some legal run exists if and only if $(e.\mathrm{eval}\ 0).\mathrm{Dom}$.
+\item \emph{Finite address restriction (\texttt{FiniteCounters.lean}).} Every regular expression touches finitely many counter indices, so restricting the store to a fixed positive dimension $n$ reflects exact existence of legal runs.
+\item \emph{Prime-exponent compression (\texttt{Division.lean}, \texttt{Compression.lean}).} Encode an $n$-counter store $s$ into two physical counters $(0, 1)$ as $(\prod_{i < n} p_i^{s_i}, 0)$ using the first $n$ primes $p_0 = 2, p_1, \dots, p_{n-1}$. Using $\mathrm{divPrefix}(p, r) = (\mathrm{dec}_0^p \cdot \mathrm{inc}_1)^* \cdot \mathrm{dec}_0^r \cdot \mathrm{zero}_0$, each virtual counter operation on index $i$ with prime $p = p_i$ is replaced by an exact two-counter regular fragment:
+\begin{align*}
+  \mathrm{multiply}(p) &= \mathrm{transfer}(0, 1, p) \cdot \mathrm{transfer}(1, 0, 1) && (\text{simulates }\mathrm{inc}_i), \\
+  \mathrm{exactDivision}(p) &= \mathrm{divPrefix}(p, 0) \cdot \mathrm{transfer}(1, 0, 1) && (\text{simulates }\mathrm{dec}_i), \\
+  \mathrm{notDivisible}(p) &= \sum_{r=1}^{p-1} \mathrm{divPrefix}(p, r) \cdot \mathrm{transfer}(1, 0, p) \cdot \mathrm{inc}_0^r && (\text{simulates }\mathrm{zero}_i).
+\end{align*}
+Homomorphic substitution throughout the fixed $n$-counter regular expression yields the fixed two-counter regular expression $p$. Starting from $(0,0)$, the prefix $\mathrm{inc}_0^{\,2^{\mathrm{encode}(e)}}$ loads the exact encoded input store $(2^{\mathrm{encode}(e)}, 0)$.
+\end{enumerate}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main12}; \texttt{RegexDFA.lean}, \texttt{Solution.lean}, \texttt{Verify.lean}]
+Let $p$ be the fixed regular expression from Proposition~\ref{prop:two-counter}. By Myhill--Nerode left-quotient finiteness (\texttt{RegexDFA.\allowbreak matches'\_isRegular}), $L(p)$ is recognized by a fixed finite DFA $D_p$ over $\Sigma_{\mathrm{op}}$ with $N_p \ge 1$ states and start state $0$. For every $k \ge 1$, define $\mathrm{prefixDFA}(D_p, k)$ on $N = k + N_p + 1$ states $\{0,\dots,k+N_p\}$ explicitly: on $q < k$, transition on $\mathrm{inc}_0$ to $q+1$ and on all other symbols to the dead sink $k + N_p$; on $k \le q < k + N_p$, transition on $a$ to $k + \delta_{D_p}(q - k, a)$ and accept iff $(q - k) \in F_{D_p}$; on the dead sink $k + N_p$, self-loop on all symbols and reject. Then $L(\mathrm{prefixDFA}(D_p, k)) = L(\mathrm{inc}_0^k \cdot p)$ (\texttt{RegexDFA.\allowbreak prefixDFA\_accepts\_iff}).
+
+Because $D_p$ is fixed independently of $e$, its transition table, accept table, the $62$ constant update vectors, the $9$ constant output expressions, and the $48$-entry active-mask transition table are fixed constants. Expressing the flat table $\mathrm{compileDFA}(\mathrm{prefixDFA}(D_p, k))$ via integer arithmetic and constant list lookups (\texttt{Solution.\allowbreak rawCompile}) shows that $k \mapsto \mathrm{compileDFA}(\mathrm{prefixDFA}(D_p, k))$ is primitive recursive (\texttt{Solution.\allowbreak primrec\_rawCompile}). Composing with $e \mapsto 2^{\mathrm{encode}(e)} \ge 1$ yields a computable map $\mathrm{compile} : \mathtt{Nat.Partrec.Code} \to \mathrm{Code}\ 12$. By Theorem~\ref{thm:dfa-cra} and Proposition~\ref{prop:two-counter}, $\mathrm{compile}(e)$ is admissible and upper bounded iff $\neg (e.\mathrm{eval}\ 0).\mathrm{Dom}$. If a computable decider existed for admissible $12$-register binary CRAs, composing it with $\mathrm{compile}$ would decide halting on $0$, contradicting Mathlib's \texttt{ComputablePred.\allowbreak halting\_problem} (\texttt{HaltingSource.\allowbreak close\_frozen}).
+\end{proof}
+
+\section{\texorpdfstring{$\Sig$}{Sigma02}-Completeness, Zero Isolation, and Big-O}\label{sec:sigma2}
+
+\subsection{The \texorpdfstring{$\Sig$}{Sigma02} upper bound (Lean-verified)}
+
+\begin{proposition}[$\Sig$ upper bound; \texttt{Sigma2Upper.lean}]\label{prop:sigma2-upper}
+Represent an arbitrary-dimension binary CRA by a pair $E = (r, \mathcal{T})$ where $r \in \N$ is the register count and $\mathcal{T}$ is a finite row table with register indices in $\N$. There exists a Mathlib-\texttt{Computable} Boolean predicate $R(E, B, n)$ such that $E$ is upper bounded if and only if $\exists B \in \N\, \forall n \in \N,\, R(E, B, n) = \mathtt{true}$. The same $\Sig$ characterization holds for \texttt{Challenge.Bounded} at every fixed register count $r \in \N$.
+\end{proposition}
+
+\begin{proof}
+Represent register valuations in $(\Z \cup \{+\infty\})^r$ as lists of length $r$ over \texttt{Option}~$\Z$ (with \texttt{none} standing for $+\infty$). Integer addition, integer comparison, tropical $\min$, single-step evaluation, and fold over a finite bitstring $w \in \{0,1\}^*$ are primitive recursive in $(E, w)$. Define $R(E, B, n)$ by decoding $n$ to an optional bitstring $w = \mathrm{decode}(n)$: return \texttt{true} if decoding yields \texttt{none}, and return $\mathrm{decide}(\mathrm{cost}_E(w) < B)$ if decoding yields \texttt{some}~$w$. Surjectivity of $\mathrm{decode}$ (via \texttt{Encodable.encodek}) yields the exact equivalence with $\exists B\, \forall w,\, \mathrm{cost}_E(w) < B$. Restricting through the primitive-recursive embedding of \texttt{Challenge.Code}~$r$ into unrestricted tables preserves exact cost (\texttt{Sigma2Upper.costU\_embed}) and proves the fixed-$r$ bound on raw tables directly; conjoining the decidable syntactic admissibility test preserves membership in $\Sig$ for the language of admissible bounded codes.
+\end{proof}
+
+\subsection{Exact 13-register transfer (paper-proved)}
+
+Give each transition of a finite two-counter program $P$ (represented as a DFA $D$ over $\Sigma_{\mathrm{op}}$) an extra mark bit. For a path $p$ in $D$, write $m(p) \in \N$ for its number of marked transitions, counting repetitions, and define
+\[
+  h(P) = \sup\bigl(\{0\} \cup \{m(p) : p \in L(D)\text{ is a legal run from }\mathbf{0}\}\bigr) \in \N \cup \{\infty\},
+\]
+with $2^{-\infty} = 0$. A \emph{copyless linear nonnegative rational CRA} uses ordinary addition and multiplication over $\Q_{\ge 0}$: registers start at $1$, each update is either a reset to $1$ or a nonempty linear combination $\sum_{(i,f) \in T_j} f \cdot v_i$ with $f \in \Q_{>0}$ where each old register appears at most once across the update, and outputs are nonempty linear combinations of distinct registers.
+
+\begin{theorem}[Exact transfer with 13 registers]\label{thm:transfer}
+From a marked finite two-counter program $P$ starting at $\mathbf{0}$, one can effectively construct a $13$-register binary copyless linear integer min-plus CRA $C_*$ with offsets in $\{-1,0,1\}$ and zero resets, and a $13$-register binary copyless linear rational CRA $F_*$ with factors in $\{1/2, 1, 2\}$ and unit resets, such that
+\[
+  \sup_{w \in \{0,1\}^*} C_*(w) = h(P), \qquad \inf_{w \in \{0,1\}^*} F_*(w) = 2^{-h(P)}.
+\]
+\end{theorem}
+
+\begin{proof}
+Extend the $12$-register binary CRA of Section~\ref{sec:cra12} by adding a 13th register $M$ (initially $0$). On any marked operation transition from $\mathrm{boundary}$ to $\mathrm{inFields}$, update $M \gets M + 1$; on $\mathrm{updSink}$, reset $M \gets 0$; on all other transitions, keep $M \gets M + 0$. At every accepting suffix state $(\mathrm{suffix}(\mathrm{act}), 0)$, include $M$ in the output minimum, yielding $C_*$. All updates remain copyless with offsets in $\{-1,0,1\}$. On any malformed, incomplete, or non-accepted binary word (including words whose block sequence is rejected by $D$), the machine does not end at $(\mathrm{suffix}(\mathrm{act}), 0)$, so the fallback register $Q_{0,-1}$ gives $C_*(w) \le 0$. On any completed, DFA-accepted well-formed encoding reaching $(\mathrm{suffix}(\mathrm{act}), 0)$ with ready block list $\mathbf{b}$, accepted path $p = \mathrm{ops}(\mathbf{b}) \in L(D)$, and scale $U \in \N$, Lemma~\ref{lem:streaming} gives $C_*(w) = \min(m(p), \mathrm{value}(U, \mathbf{b}))$. If $p$ is illegal, Lemma~\ref{lem:margins}(1) gives $\mathrm{value}(U, \mathbf{b}) \le 0$, so $C_*(w) \le 0$. If $p$ is legal and accepting, $C_*(w) \le m(p)$, while Lemma~\ref{lem:margins}(2) with $K = \max(m(p), 1)$ yields a canonical encoding with $\mathrm{value}(U,\mathbf{b}) = K \ge m(p)$ and hence $C_*(w) = m(p)$. If $P$ has no legal accepting run, every word has $C_*(w) \le 0$ and the empty word achieves $C_*(\varepsilon) = 0 = h(P)$. Taking the supremum over all words gives $\sup_w C_*(w) = h(P)$.
+
+To build $F_*$, apply the syntactic translation that replaces initial value $0$ and every reset $0$ by $1$, replaces each additive offset $a \in \{-1,0,1\}$ by multiplication by $2^{-a} \in \{2, 1, 1/2\}$, and replaces every $\min$ by $+$ (keeping inactive accumulators omitted). Track a finite nonempty multiset of integer exponents in each register: initialization and reset insert the singleton $\{0\}$, a shift by $a$ adds $a$ to every element, and a merge takes disjoint multiset union (without deduplication). Because $z \mapsto 2^{-z}$ satisfies $2^{-(a+b)} = 2^{-a} \cdot 2^{-b}$ and multiplication distributes over addition in $(\Q_{\ge 0}, +, \cdot)$, structural induction on $|w|$ shows that at every binary state (including incomplete prefixes), $C_*$ evaluates to the minimum of the output multiset while $F_*$ evaluates to the sum of $2^{-\mu}$ over the exact same multiset; hence $F_*(w) \ge 2^{-C_*(w)}$ holds on every word $w \in \{0,1\}^*$. In particular, on every malformed, incomplete, or non-accepted word (not ending at $(\mathrm{suffix}(\mathrm{act}), 0)$), the singleton fallback register gives $F_*(w) = 2^{-v(Q_{0,-1})} \ge 1$ because $v(Q_{0,-1}) \le 0$. On a completed, DFA-accepted well-formed word of $t$ blocks reaching $(\mathrm{suffix}(\mathrm{act}), 0)$, $F_*(w)$ equals the sum of $2^{-\mu}$ over $M$, $H$, and all $4t$ local margins (counting multiplicities). On an illegal accepted path, some margin is $\le 0$, contributing a summand $\ge 1$ so $F_*(w) \ge 1$. On a legal accepting path $p$ of length $t$, the $M$ term alone gives $F_*(w) \ge 2^{-m(p)}$, while the canonical amplified encoding of Lemma~\ref{lem:margins}(2) with integer $K \ge 1$ gives
+\[
+  F_*(w) = 2^{-m(p)} + (1 + 4t) 2^{-K}.
+\]
+If $P$ has no legal accepting run, then $F_*(w) \ge 1$ for all $w$ and $F_*(\varepsilon) = 1 = 2^{-0}$. If $0 \le h(P) < \infty$, fixing a legal accepting path $p$ with $m(p) = h(P)$ and letting $K \to \infty$ drives $(1 + 4t) 2^{-K} \to 0$. If $h(P) = \infty$, for every $L \ge 1$ first choose a legal accepting path $p$ of length $t$ with $m(p) \ge L$, then choose $K \ge L + \lceil \log_2(1 + 4t) \rceil$; this gives $F_*(w) \le 2^{-L} + 2^{-L} = 2^{1-L} \to 0$. Thus $\inf_w F_*(w) = 2^{-h(P)}$ in every case.
+\end{proof}
+
+\subsection{Linearly ambiguous weighted automata and \texorpdfstring{$\Sig$}{Sigma02}-hardness}
+
+\begin{lemma}[Linearly ambiguous weighted realization; cf.\ {\cite[\S 3, Corollary 3]{acmp}}]\label{lem:wa}
+Every admissible $r$-register binary copyless linear CRA (over integer min-plus or nonnegative rationals) can be effectively converted into an equivalent finite weighted automaton over the same semiring whose total number of paths (accepting or not) on any word $w$ of length $n$ is at most $1 + r + rn$.
+\end{lemma}
+
+\begin{proof}
+Let $Q$ be the CRA's control state set and $R = \{0, \dots, r-1\}$ its register set. Form a weighted automaton with state set $Q \times (\{*\} \cup R)$, initial weight $\mathbf{1}$ (semiring multiplicative identity: $0$ in min-plus, $1$ in $\Q_{\ge 0}$) at $(0, *)$ and each $(0, j)$ for $j \in R$. On bit $b$ from state $q$ with CRA transition $(q', u)$:
+\begin{itemize}
+\item From $(q, *)$, add an edge of weight $\mathbf{1}$ to $(q', *)$, and for every $j \in R$ whose update $u_j$ is a constant reset, add an edge of weight $\mathbf{1}$ to $(q', j)$.
+\item From $(q, i)$ with $i \in R$, if register $i$ appears in the update $u_j$ with additive offset $a$ (respectively rational factor $f \in \Q_{>0}$; for $F_*$, $f = 2^{-a} \in \{1/2, 1, 2\}$), add an edge of that weight to $(q', j)$. By copylessness, each $(q, i)$ has at most one outgoing edge on $b$.
+\end{itemize}
+Set final weight at $(q, i)$ to the offset/factor of $i$ in $\mathrm{out}(q)$ if $i$ appears there (and semiring zero, i.e., $+\infty$ in min-plus or $0$/absent in $\Q_{\ge 0}$, otherwise), and final weight absent at $(q, *)$. Distributivity proves by induction on $|w|$ that the sum (or minimum) of weights of all paths ending at $(q, j)$ equals the register value $v_j$ after reading $w$, while the unique path to $(q, *)$ has weight $\mathbf{1}$. Since $(q, *)$ spawns at most $r$ new register paths per letter and every register path has out-degree at most $1$, the total number of paths after $n$ letters is at most $(1 + r) + r n$.
+
+For the single-automaton two-start big-O comparison convention of \cite[Definitions 2.1--2.3]{ckmp}, convert $F_*$'s realization into a single-start automaton by adding a fresh accepting denominator start state $s_{\mathrm{den}}$ whose outgoing transition weights on bit $b$ equal the initial-support composition $\alpha T_b$ (since state $0$ of $F_*$ executes $\mathrm{updId}$ on both bits, all terminal coefficients equal $1$, and $F_*(\varepsilon) = 1$, this preserves all values on $\{0,1\}^*$ and the path bound $1 + r + rn$), and add a disjoint accepting numerator start state $s_{\mathrm{num}}$ with weight-$1$ self-loops on both bits ($G(w) = 1$).
+\end{proof}
+
+\begin{lemma}[Marked two-counter realization of c.e.\ sets]\label{lem:ce-marks}
+For every computably enumerable set $D \subseteq \N$ given by a Turing machine index, one can effectively construct a marked two-counter program $P$ starting at $\mathbf{0}$ whose legal accepting executions have mark counts precisely $D$.
+\end{lemma}
+
+\begin{proof}
+First build a deterministic multi-counter program with a dedicated input counter $X_{\mathrm{in}}$ and auxiliary counters simulating a deterministic Turing machine recognizing $D$ (encoding each side of the tape as a base-$B$ stack with digits in $\{1,\dots,B-1\}$, pushing $d$ via $S \gets B S + d$ and popping via quotient-and-remainder modulo $B$ using one clean temporary counter). Each deterministic program instruction is either an unconditional virtual increment $\mathrm{INC}(i) \to \mathrm{next}$ or a combined zero-test and decrement $\mathrm{TESTDEC}(i) \to (\mathrm{zero\_target}, \mathrm{dec\_target})$, accepting exclusively at recognizing halting states (and routing rejecting halts to the rejecting dead sink).
+
+Compress all virtual counters $(v_0, \dots, v_{m-1})$ into two physical counters $(c_0, c_1) = (\prod_{i=0}^{m-1} p_i^{v_i}, 0)$ using distinct primes $p_0, \dots, p_{m-1}$ (with input prime $p_{\mathrm{in}}$), constructing $P$ explicitly as a \emph{deterministic} marked DFA $\mathcal{D}$ over $\Sigma_{\mathrm{op}}$ (with all unspecified transitions routed to the rejecting dead sink):
+\begin{enumerate}
+\item \emph{Initialization and Phase 1 (marked input loading).} From initial state $q_{\mathrm{init}}$ with $(c_0, c_1) = (0,0)$, an unmarked $\mathrm{inc}_0$ transition moves to the loop state $q_{\mathrm{loop}}$ with $(1, 0)$. At $q_{\mathrm{loop}}$ (invariant $c_0 = p_{\mathrm{in}}^n \ge 1$ and $c_1 = 0$), branch deterministically on two distinct letters of $\Sigma_{\mathrm{op}}$:
+  \begin{itemize}
+  \item On $\mathrm{zero}_1$ (the \emph{unique marked transition} in $P$), leave $(c_0, 0)$ unchanged and enter the deterministic macro $\mathrm{multiply}(p_{\mathrm{in}})$ returning to $q_{\mathrm{loop}}$. Here $\mathrm{multiply}(p)$ loops on $\mathrm{dec}_0$ followed by $p$ consecutive $\mathrm{inc}_1$ transitions (each via a fresh intermediate state), exits on $\mathrm{zero}_0$ to the transfer-back loop ($\mathrm{dec}_1$ followed by $\mathrm{inc}_0$), and finishes on $\mathrm{zero}_1$ at $(p c_0, 0)$.
+  \item On $\mathrm{inc}_1$ (unmarked), move to a fresh intermediate state that reads $\mathrm{dec}_1$ (unmarked), restoring $(c_0, 0)$ and entering the start state of Phase 2.
+  \end{itemize}
+\item \emph{Phase 2 (deterministic compressed simulation, all transitions unmarked).} Implement each $\mathrm{INC}(i) \to \mathrm{next}$ by $\mathrm{multiply}(p_i)$ above. Implement each $\mathrm{TESTDEC}(i) \to (\mathrm{zero\_target},\allowbreak \mathrm{dec\_target})$ from macro-entry counter value $(N, 0)$ (where $N = \prod_k p_k^{v_k} \ge 1$) by a single deterministic mod-$p_i$ residue loop on residue states $r \in \{0, 1, \dots, p_i - 1\}$ maintaining the loop invariant $N = c_0 + p_i c_1 + r$ with $0 \le r < p_i$:
+  \begin{itemize}
+  \item From residue state $r < p_i - 1$, on $\mathrm{dec}_0$ move to state $r + 1$. From residue state $r = p_i - 1$, on $\mathrm{dec}_0$ move to a fresh wrap state that reads a forced $\mathrm{inc}_1$ and returns to state $0$ (preserving $N = c_0 + p_i c_1 + r$).
+  \item At any residue state $r$, the transition $\mathrm{zero}_0$ is legal if and only if $c_0 = 0$, at which point $N = p_i c_1 + r$ so $r = N \bmod p_i$ and $c_1 = \lfloor N / p_i \rfloor$.
+  \item From $r = 0$, on $\mathrm{zero}_0$ (which fires iff $p_i \mid N$, i.e., $v_i > 0$), run the deterministic transfer-back loop $(\mathrm{dec}_1 \cdot \mathrm{inc}_0)^* \cdot \mathrm{zero}_1$ to reach $(N / p_i, 0)$ and enter $\mathrm{dec\_target}$.
+  \item From $r \in \{1, \dots, p_i - 1\}$, on $\mathrm{zero}_0$ (which fires iff $N \equiv r \pmod{p_i}$, i.e., $v_i = 0$), run the deterministic restore loop $(\mathrm{dec}_1 \cdot \mathrm{inc}_0^{p_i})^* \cdot \mathrm{zero}_1$ followed by $r$ consecutive $\mathrm{inc}_0$ transitions to restore $(p_i \lfloor N / p_i \rfloor + r, 0) = (N, 0)$ unchanged and enter $\mathrm{zero\_target}$.
+  \end{itemize}
+\end{enumerate}
+Every control state in Phases 1 and 2 branches on pairwise distinct letters of $\Sigma_{\mathrm{op}}$ (at $q_{\mathrm{loop}}$: $\mathrm{zero}_1$ vs.\ $\mathrm{inc}_1$; inside loops: $\mathrm{dec}_0$ vs.\ $\mathrm{zero}_0$, or $\mathrm{dec}_1$ vs.\ $\mathrm{zero}_1$), so $P$ is a valid marked DFA $\mathcal{D}$ over $\Sigma_{\mathrm{op}}$. Although counter legality permits unspecified operations to enter the rejecting dead sink, every non-sink step in Phase 2 is uniquely determined by the current state and counter values. Marking only the $\mathrm{zero}_1$ edge out of $q_{\mathrm{loop}}$ and accepting exclusively at recognizing halting states of Phase 2 ensures that for each $n \in \N$, there is a unique prescribed non-sink legal run exiting Phase 1 with mark count $n$ (loading $X_{\mathrm{in}} = n$ and all auxiliary counters $0$), and its unique non-sink legal continuation in Phase 2 accepts if and only if $n \in D$. Hence the mark counts of legal accepting executions equal $D$ exactly.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sigma2} and Corollary~\ref{cor:rat}]
+Membership in $\Sig$ for integer min-plus upper boundedness is Proposition~\ref{prop:sigma2-upper}. For rational zero isolation ($\exists k \in \N\, \forall w,\, (k+1) F(w) \ge 1$) and big-O ($\exists B \in \N\, \forall w,\, G(w) \le B F(w)$), exact rational evaluation of finite words places both problems in $\Sig$ (and if linear ambiguity is included in the decision language, the condition $\exists a \in \N\, \forall w,\, \mathrm{paths}(w) \le a(1 + |w|)$ uses the same $\Sig$ quantifier pattern).
+
+For $\Sig$-hardness, let $S(z) \iff \exists a \in \N\, \forall b \in \N,\, T(z, a, b)$ be an arbitrary $\Sig$ predicate with computable $T$. Define
+\[
+  D_z = \{n \in \N : \forall a < n,\, \exists b \in \N,\, \neg T(z, a, b)\}.
+\]
+The set $D_z$ is uniformly c.e.\ in $z$ by dovetailing searches for witnesses $b_0, \dots, b_{n-1}$. Moreover, $S(z)$ holds iff $D_z$ is finite: if $a_0$ satisfies $\forall b,\, T(z, a_0, b)$, then no $n > a_0$ belongs to $D_z$ so $D_z \subseteq \{0,\dots,a_0\}$; if $\neg S(z)$, every $a \in \N$ has a counterexample $b$, so $D_z = \N$. Applying Lemma~\ref{lem:ce-marks} effectively from $z$ yields a marked two-counter program $P_z$ with mark-count set $D_z$, so $h(P_z) < \infty \iff D_z\text{ is finite} \iff S(z)$.
+
+Applying Theorem~\ref{thm:transfer} to $P_z$ yields the $13$-register binary CRAs $C_*$ and $F_*$. Then:
+\begin{itemize}
+\item $C_*$ is upper bounded $\iff \sup_w C_*(w) < \infty \iff h(P_z) < \infty \iff S(z)$, proving Theorem~\ref{thm:sigma2}.
+\item $\inf_w F_*(w) > 0 \iff 2^{-h(P_z)} > 0 \iff h(P_z) < \infty \iff S(z)$, proving $\Sig$-completeness of rational zero isolation.
+\item Taking the constant-$1$ numerator automaton $G(w) = 1$, $\exists B\, \forall w,\, 1 \le B F_*(w) \iff \inf_w F_*(w) > 0 \iff S(z)$, proving $\Sig$-completeness of big-O with constant numerator $1$.
+\end{itemize}
+Lemma~\ref{lem:wa} converts both $C_*$ and $F_*$ effectively into linearly ambiguous weighted automata over their respective semirings, completing Corollary~\ref{cor:rat}.
+\end{proof}
+
+\section{Verification Scope and Reproduction}\label{sec:verify}
+
+The Lean 4 formalization and Python companion verifier are available at \url{\codeurl}. Table~\ref{tab:scope} states the exact boundary between kernel-checked Lean theorems and paper-only arguments.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}p{6.8cm}l>{\raggedright\arraybackslash}p{4.9cm}@{}}
+\toprule
+Claim & Status & Exact artifact \\
+\midrule
+Admissible 12-register binary CRA semantics & Lean-verified & \texttt{Challenge.lean}, \texttt{ModelCheck.lean} \\
+Mathlib halting $\to$ two-counter regular fragment & Lean-verified & \texttt{Source.lean}--\texttt{Compression.lean} \\
+Shared-scale decoding and amplification & Lean-verified & \texttt{Margins.lean} \\
+12-register streaming invariant \& 4-bit binary CRA & Lean-verified & \texttt{Streaming.lean}, \texttt{BinaryCRA.lean} \\
+Myhill--Nerode DFA, \texttt{Computable} map, Thm.~\ref{thm:main12} & Lean-verified & \texttt{RegexDFA.lean}, \texttt{Solution.lean}, \texttt{Verify.lean} \\
+$\Sig$ upper bound (fixed $r$ and unrestricted) & Lean-verified & \texttt{Sigma2Upper.lean} \\
+13-register $\Sig$-hardness, zero isolation, \mbox{big-O} & Paper + Python & Section~\ref{sec:sigma2}, \texttt{verify\_cra.py} \\
+\bottomrule
+\end{tabular}
+\caption{Exact boundary between Lean 4 kernel verification and paper proofs.}
+\label{tab:scope}
+\end{table}
+
+\subsection{Lean 4 replay instructions}
+
+The formalization uses Lean \texttt{v4.34.1} (\texttt{leanprover/lean4:v4.34.1}) and Mathlib revision \texttt{d13f23b7\allowbreak 23b8a846\allowbreak 827a245b\allowbreak 89c10fc7\allowbreak d3f11612}. The frozen statement \texttt{Challenge.frozen} resides in \texttt{lean/Challenge.lean} with SHA-256 \texttt{50625aab\allowbreak 22e892f2\allowbreak 90f2e5d5\allowbreak 8101831e\allowbreak d6452a10\allowbreak d5231394\allowbreak 4c1b2159\allowbreak 704bb956}. All 17 files in \texttt{lean/} compile in dependency order:
+\begin{quote}\raggedright\footnotesize\ttfamily
+Challenge.lean, ModelCheck.lean, Source.lean, Counter.lean, CounterCopy.lean,
+PrecLoop.lean, PrimCompiler.lean, FiniteCounters.lean, Division.lean,
+Compression.lean, Margins.lean, Streaming.lean, BinaryCRA.lean, RegexDFA.lean,
+Solution.lean, Verify.lean, Sigma2Upper.lean.
+\end{quote}
+From \texttt{lean/} (with \texttt{lean-toolchain}, \texttt{lakefile.toml}, and \texttt{lake-manifest.json} pinning project \texttt{CraBoundedness} and Mathlib \texttt{d13f23b7}), run:
+{\footnotesize
+\begin{verbatim}
+lake exe cache get && lake build
+lake env lean Verify.lean
+lake env lean Sigma2Upper.lean
+\end{verbatim}
+}
+Equivalently, to compile every module directly into a fresh directory with \texttt{LEAN\_PATH} pointing to the output directory and the pinned Mathlib build:
+{\footnotesize
+\begin{verbatim}
+OUT=$(mktemp -d)
+for m in Challenge ModelCheck Source Counter CounterCopy PrecLoop \
+  PrimCompiler FiniteCounters Division Compression Margins Streaming \
+  BinaryCRA RegexDFA Solution Verify Sigma2Upper; do
+  lake env lean -o "$OUT/$m.olean" "$m.lean" || exit $?
+done
+\end{verbatim}
+}
+Complete SHA-256 digests for all $17$ Lean modules, the Lake manifest files, and the Python verifier ship in the project repository's \texttt{SHA256SUMS}. The fresh check file \texttt{Verify.lean} imports \texttt{Challenge} and \texttt{Solution} and typechecks \texttt{example : Challenge.frozen := @Solution.answer}. Together, \texttt{Verify.lean} and \texttt{Sigma2Upper.lean} print the exact axioms:
+{\footnotesize
+\begin{verbatim}
+'Solution.answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sigma2Upper.boundedU_sigma2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sigma2Upper.bounded_sigma2' depends on axioms: [propext, Classical.choice, Quot.sound]
+\end{verbatim}
+}
+All 17 modules compile with exit code $0$ and contain zero occurrences of \texttt{sorry}, \texttt{admit}, \texttt{native\_decide}, \texttt{axiom}, \texttt{unsafe}, \texttt{implemented\_by}, \texttt{extern}, \texttt{csimp}, or custom syntax or instance overrides.
+
+\subsection{Standard-library Python verifier}
+
+The companion script \texttt{verify\_cra.py} uses only the Python 3 standard library. Run \texttt{python3 -I -B verify\_cra.py}. It independently checks copyless admissibility and exact costs of the 12-register binary CRA on positive, negative, truncated, invalid-code, 500 random binary words, and 120 structured randomized interleaved accepting traces with prefix/mutation checks; verifies exact \texttt{Fraction} transfer formulas for the 13-register marked min-plus CRA $C_*$ and rational CRA $F_*$ (including an end-to-end compressed deterministic marked-DFA instance of Lemma~\ref{lem:ce-marks}); and confirms the Lemma~\ref{lem:wa} linear path-count bound $1 + r + rn$, exact weighted-automaton agreement, and the LMCS~2022 two-start comparison form.
+
+\subsection*{Research-system disclosure}
+
+This work was produced with material assistance from Beyond, a research system operated by Nth Research Collective. The author accepts full responsibility for all mathematical claims, proofs, and verification artifacts.
+
+\begin{thebibliography}{9}
+\bibitem{acmp}
+S. Almagor, M. Cadilhac, F. Mazowiecki, and G. A. P\'erez,
+\emph{Weak cost register automata are still powerful},
+DLT 2018; extended version in Int.\ J.\ Found.\ Comput.\ Sci.\ 31 (2020), 689--709,
+\url{https://doi.org/10.1142/S0129054120410026}.
+
+\bibitem{abk}
+S. Almagor, U. Boker, and O. Kupferman,
+\emph{What's decidable about weighted automata?},
+Information and Computation 282 (2022), 104651,
+\url{https://doi.org/10.1016/j.ic.2020.104651}.
+
+\bibitem{concur26}
+S. Almagor, I. Jecker, F. Mazowiecki, \L. Orlikowski, D. Purser, and H. Sinclair-Banks,
+\emph{Representing one letter weighted automata over the tropical semiring},
+CONCUR 2026, LIPIcs vol.\ 391, 10,
+\url{https://doi.org/10.4230/LIPIcs.CONCUR.2026.10}.
+
+\bibitem{ckmp}
+D. Chistikov, S. Kiefer, A. S. Murawski, and D. Purser,
+\emph{The big-O problem},
+Logical Methods in Computer Science 18(1) (2022), 40 (preliminary version in CONCUR 2020),
+\url{https://lmcs.episciences.org/9217}.
+
+\bibitem{clmpw}
+W. Czerwi\'nski, E. Lefaucheux, F. Mazowiecki, D. Purser, and M. A. Whiteland,
+\emph{The boundedness and zero isolation problems for weighted automata over nonnegative rationals},
+LICS 2022, 15,
+\url{https://arxiv.org/abs/2205.13516}.
+
+\bibitem{dpr}
+A. Draghici, R. Pi\'orkowski, and A. Ryzhikov,
+\emph{Boundedness of cost register automata over the integer min-plus semiring},
+CSL 2025, LIPIcs vol.\ 326, 20,
+\url{https://doi.org/10.4230/LIPIcs.CSL.2025.20}.
+
+\bibitem{he-int}
+Z. He,
+\emph{Boundedness of copyless integer min-plus registers with resets},
+World Research State preprint \texttt{WRS-P011343-v1}, first published December 20, 2026,
+\url{https://worldresearchstate.com/research/papers/WRS-P011343/v/1/}.
+
+\bibitem{he-wa}
+Z. He,
+\emph{Upper bounds and zero isolation for polynomially ambiguous weighted automata},
+World Research State preprint \texttt{WRS-P011334-v1}, first published December 20, 2026,
+\url{https://worldresearchstate.com/research/papers/WRS-P011334/v/1/}.
+\end{thebibliography}
+
+\end{document}

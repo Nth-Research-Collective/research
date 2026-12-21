@@ -36,6 +36,7 @@ Read the papers. Run the checks. Challenge the results.
 | [A 22-color automatic coloring avoids double triples, and a binary automatic coloring avoids double quadruples](projects/double-progressions-automatic-coloring/) | Combinatorics on words; automata theory | Preprint | [Publication](https://doi.org/10.5281/zenodo.25494279) · [Verification](projects/double-progressions-automatic-coloring/paper/checks/) |
 | [One-way NFAs require exponentially many states in two-way unambiguous simulation](projects/two-way-unambiguous-simulation/) | Automata theory; computational complexity | Preprint | [Publication](https://doi.org/10.5281/zenodo.25494751) · [Verification](projects/two-way-unambiguous-simulation/paper/checks/) |
 | [Graph balancing has a polynomial-time (7/4 − 10^-8)-approximation](projects/graph-balancing-below-seven-quarters/) | Scheduling; approximation algorithms | Preprint | [Publication](https://doi.org/10.5281/zenodo.25498874) · [Verification](projects/graph-balancing-below-seven-quarters/paper/checks/) |
+| [Upper boundedness of copyless linear min-plus cost register automata is undecidable](projects/cra-boundedness-undecidable/) | Automata theory; computability | Preprint | [Publication](https://doi.org/10.5281/zenodo.25499677) · [Verification](projects/cra-boundedness-undecidable/) |
 
 ## Beyond
 
