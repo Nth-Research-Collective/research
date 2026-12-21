@@ -1,0 +1,570 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=1.2in,vmargin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\spanof}{\operatorname{span}}
+
+\title{A convex neural code with no open polyhedral realization in any dimension}
+\author{Ian D'Ambrosio\\Nth Research Collective\\\texttt{ian@nthresearch.org}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We construct a finite neural code that has a bounded open convex realization in $\R^3$ but no open polyhedral realization in any finite dimension.
+This answers a question of Kunin, Lienkaemper and Rosen (2023) and refutes their conjecture on codes below representable oriented matroids.
+Six pairs of disjoint convex sets force linear dependencies among their separators.
+We use these dependencies to force six central projections whose composition acts as an infinite-order rotation on a bounded planar section.
+The section must be an open ellipse, which rules out polyhedrality.
+An exact predicate generator specifies the code, and a separate checker verifies the finite data.
+\end{abstract}
+
+\section{Introduction}
+
+For sets $U_1,\ldots,U_n$ in a real affine space $X$, their \emph{code} consists of the words
+\[
+   \{j:p\in U_j\}\qquad(p\in X).
+\]
+The code records exact membership, not just which intersections are nonempty.
+In particular, the word $\varnothing$ records a point outside every set.
+An \emph{open convex realization} uses open convex sets.
+An \emph{open polyhedral realization} uses intersections of finitely many strict affine half-spaces.
+
+\begin{theorem}\label{thm:main}
+There is a finite family of bounded open convex sets in $\R^3$ whose code has no open polyhedral realization in any finite dimension.
+\end{theorem}
+
+Kunin, Lienkaemper and Rosen ask whether every open convex code can be realized with polytope interiors \cite[Question~6.3 in the arXiv version]{klr}.
+Theorem~\ref{thm:main} answers this question negatively, even if the dimension of the polyhedral realization can increase.
+This is the first possible dimension for the open convex realization: Bukh and Jeffs prove that bounded open convex planar realizations can be replaced by polygon interiors \cite[Theorem~1]{bj}.
+A bounded realization on a line can also be thickened to one in the plane without changing its code.
+Earlier examples distinguish open convexity from closed convexity \cite{lsw,cgik}.
+Here the separation is between two classes of \emph{open} sets.
+
+The construction replaces curved geometry by a condition on exact membership words.
+Section~\ref{sec:pencil} shows how six pairs of labels force a pencil of separators, even when they do not cover both strict sides.
+Section~\ref{sec:frame} uses pencils to force coordinates in a four-dimensional linear image of any homogenized realization.
+In those coordinates, Section~\ref{sec:source} constructs six pairs of open convex sets that transfer a planar section through consecutive central projections.
+Section~\ref{sec:obstruction} proves that the transferred section is an ellipse in every realization.
+Section~\ref{sec:consequences} treats the oriented matroid conjecture and the bounded-domain convention.
+Section~\ref{sec:replay} gives the exact replay for the finite construction data.
+
+\section{Six pairs force a pencil}\label{sec:pencil}
+
+Consider a pair of disjoint nonempty open convex sets, with labels $+$ and $-$.
+A separating affine function is strictly positive on the first set and strictly negative on the second.
+Strictness follows from openness and nonconstancy of the separating function.
+The converse membership implications need not hold.
+We use only that a point on the separator has neither label, a state denoted by $0$.
+
+Six distinct lines through the origin in a plane give twelve strict sign words, called \emph{chambers}.
+They also give twelve words with one zero, called \emph{rays}, and the all-zero word.
+The signs flip in a fixed order around the circle, then repeat that order.
+For example, use the forms $r,s,s-r,\ldots,s-4r$.
+At $(s,r)=(1,0)$ the word is $(0,+,+,+,+,+)$.
+The adjacent chambers differ only in the first sign.
+We call this sign list the \emph{pencil sign list} for the six lines.
+
+\begin{lemma}[Planar pencil]\label{lem:plane}
+Suppose six pairs of disjoint open convex sets in an open convex planar domain have only words from a pencil sign list.
+Suppose they realize all its chambers.
+Then any six separators concur in the domain.
+On each separator, the two short open segments starting from the common point carry the two prescribed ray words.
+\end{lemma}
+
+\begin{proof}
+First we find the interval of all-zero words on each separator.
+Then we show that the convex hull of these intervals is a point.
+Write $L_i$ for the separator of pair $i$.
+Join two chamber witnesses adjacent across a wall for pair $i$.
+Their five common labels persist along the segment.
+Its crossing with $L_i$ thus gives the corresponding ray word.
+The opposite wall gives the opposite ray word.
+Call the two points $Q_i^-$ and $Q_i^+$, in either order.
+
+The two points lie on strictly opposite sides of each $L_j$ with $j\ne i$.
+Thus each intersection $L_i\cap L_j$ exists and is strictly between both pairs of points.
+It has at least two zeros, so its word is all zero.
+On $[Q_i^-,Q_i^+]$, each ray word occurs on a relatively open interval at its own end.
+This interval is convex because its five positive labels specify an intersection of convex sets.
+The rest of the segment is a closed interval $I_i$ of all-zero words, which contains every crossing with another line.
+
+Let $T$ be the convex hull of the endpoints of all $I_i$.
+Suppose $T$ is not a point, and choose a vertex $v$ of $T$.
+Let $J$ be the set of lines through $v$.
+For each $i\in J$, the point $v$ is an endpoint of $I_i$.
+For the lines other than the one that supplied $v$, this follows since their crossing with that line lies in $I_i$.
+Extremality then rules out the relative interior of a nontrivial $I_i$.
+If such an $I_i$ is a point, all six lines pass through $v$.
+
+Assume instead that $|J|\le 3$.
+On the source circle, mark the rays that approach the endpoint $v$ on the lines of $J$.
+The signs outside $J$ agree on all the marked rays, since the corresponding separators are nonzero at $v$.
+Those fixed strict signs cut out one angular interval of width less than $\pi$.
+Only rays from $J$ lie inside it, and each has at most one ray there.
+Hence the marked rays form a consecutive block bounded by rays from two distinct outside lines, say $L_j,L_k$.
+
+Fix $i\in J$.
+The two bounding rays have opposite signs for pair $i$.
+They share a signed label from an outside index other than $j,k$ with the marked ray of $i$.
+Let $U$ be the corresponding open convex set.
+Then $v\in\cl U$.
+Choose points of the bounding ray words arbitrarily close to their respective interval endpoints.
+These endpoints are different from $v$, so a linear functional exposing $v$ on $T$ is strictly smaller at both chosen points.
+Their segment crosses $L_i$ inside $U$ at a point $p$ with smaller functional value.
+On $L_i$ this is the direction from $v$ into $I_i$.
+Since $(v,p]\subseteq U$ by openness and convexity, nearby points of $I_i$ cannot have the all-zero word.
+This contradiction shows that each vertex lies on at least four lines.
+Two distinct vertices would share at least two of the six lines, which is impossible.
+Thus $T$ is a point, and the intervals on either side give the two ray words of each line.
+\end{proof}
+
+\begin{lemma}[Ambient pencil]\label{lem:ambient}
+Under the same conditions in an open convex domain of any finite affine dimension, the six affine separators span a two-dimensional space.
+A two-plane meeting the domain witnesses the conclusion of Lemma~\ref{lem:plane}.
+\end{lemma}
+
+\begin{proof}
+Number the chambers in cyclic order and take witnesses of chambers $0,4,8$.
+The endpoints on each triangle edge share two labels, which persist along the edge.
+The source sign list with those two labels consists of five consecutive chambers and the four rays between them.
+This follows from the flip order: the other four lines flip once along that arc.
+On the edge, each flipping label pair has a closed nonempty absence interval between the two strict signs.
+The intervals cannot meet since that would give two zeros while the two fixed labels are present.
+The strict words along the edge therefore trace all five chambers on the arc.
+
+The triangle witnesses all twelve chambers.
+Its vertices cannot be collinear: two affine functions on a line have at most three strict sign combinations, but two distinct pencil lines have four.
+Apply Lemma~\ref{lem:plane} in the affine plane of the triangle.
+The first two separating functions have independent linear parts on this plane.
+Their common affine zero set $F_0$ has a direction space complementary to the plane's direction space.
+Translate the three witnesses along any sufficiently small vector in the direction space of $F_0$.
+Their labels persist by openness.
+The same triangle argument puts the translated crossing on all six separators.
+Thus the last four separators vanish on a relatively open subset of $F_0$.
+An affine function vanishing there vanishes on $F_0$ and belongs to the span of the first two separators.
+\end{proof}
+
+\section{Forcing rational coordinates}\label{sec:frame}
+
+Write $P=(x,y,z,w)^t$ for homogeneous coordinates.
+A nonzero row $h$ defines two labels, given by $hP>0$ and $hP<0$, within an open convex domain in an affine chart.
+We use the same two labels for proportional rows, with their order reversed for negative multiples.
+
+\begin{lemma}[Calibrated coordinates]\label{lem:frame}
+Given a finite list of nonzero rational rows in four coordinates, one can adjoin finitely many sign pairs with the following property.
+In any open convex realization of the resulting sign conditions, the affine separators for the listed rows have the form
+\[
+              p\longmapsto \gamma_h hF(p,1),\qquad \gamma_h>0,
+\]
+where $F$ is a surjective linear map from the homogenized ambient space to $\R^4$.
+One can use a chart $gP=1$ with $g$ positive on any prescribed compact set in $w=1$.
+The source domain can be a bounded open cube containing the chart image of that compact set.
+\end{lemma}
+
+\begin{proof}
+We use pencil signs to calibrate a basis, then force the listed rows by rational projective constructions.
+View the rows as projective points, with their signs recorded separately.
+For every required collinearity of three distinct points, complete the projective line to six distinct rational points.
+These six rows evaluate on a common two-dimensional quotient.
+Their only sign words are those of a pencil.
+When all chambers occur, Lemma~\ref{lem:ambient} forces the corresponding separators to span a two-dimensional space.
+Every pair is independent since its four strict sign combinations occur.
+For any three of the rows, the rank-two relation excludes two opposite strict triples: the signs of its coefficients and their negatives.
+All six other strict triples occur, so the separator relation excludes the same two.
+This preserves the signs of the coefficients up to a common reversal.
+
+Start with the four coordinate rows $e_i$, the six pair sums $e_i+e_j$, and the total sum $e_1+e_2+e_3+e_4$.
+Require every pair sum on its defining line.
+Require the total sum on the line of the two pair sums for each partition into pairs.
+Fifteen of the sixteen strict basis orthants imply that the four basis separators are independent: a nonzero relation excludes at least two opposite orthants.
+The relation signs for one partition express the total separator as a positive combination of the four basis separators.
+Rescale the basis to make it their sum.
+By the other partition relations, every pair-sum separator is a positive multiple of the sum of its two rescaled basis separators.
+
+Use intersections of two distinct lines through earlier points to construct new projective points.
+Both incidences force the new separator up to scale, since the two fixed lines have a unique intersection even in a larger projective space.
+The relation signs fix its orientation.
+Here is a construction of all rational projective points using these operations.
+In the chart with $e_k$ as the origin, the other three basis points give the coordinate directions at infinity.
+The pair sums with $e_k$ give axis unit points.
+In a coordinate plane the line joining two unit points cuts the line at infinity in direction $(1,-1)$.
+The corresponding pair sum at infinity gives direction $(1,1)$.
+From $(a,0)$, move vertically to $(a,1)$ and project along either diagonal direction to the first axis.
+This constructs $a-1$ and $a+1$.
+Parallels construct $(n,m)$ from the two integer axis points.
+For $m\ne0$, the line from the origin to $(n,m)$ meets the horizontal line at height $1$ at $(n/m,1)$.
+Project vertically to obtain $n/m$ on the axis.
+Combine two axis points by intersecting parallels.
+To add a nonzero third coordinate $c$ to a nonzero planar point, use its line from the origin to find its direction at infinity.
+Lift the planar point vertically to the parallel in that direction through the third axis point at $c$.
+A zero planar point or a zero third coordinate needs no such step.
+Changing $k$ covers all projective charts.
+At each step, reuse a point if it has already been constructed.
+Only finitely many steps are needed for the requested list.
+
+After these steps, choose a rational row $g$ near $w$ outside the finitely many pencil spans and with nonzero basis coefficients.
+Such choices exist because finitely many proper linear subspaces have empty interior.
+Each pencil axis meets $gP=1$, and all its chambers occur near that axis.
+The chart meets all strict basis orthants except the one in which every term of $gP$ is negative.
+Take a bounded open cube large enough to contain these witnesses and the chart image of the prescribed compact set.
+The rescaled basis separators, evaluated together, give $F$.
+It is surjective by their independence.
+\end{proof}
+
+\section{The code in dimension three}\label{sec:source}
+
+\subsection{A cycle of central projections}\label{sec:cycle}
+
+In the chart $w=1$, use six planes $H_i=\{h_i=0\}$ with centers $b_i$ and projection points $a_i$.
+Indices are cyclic modulo six.
+Table~\ref{tab:projections} gives the data, with the last coordinate $1$ suppressed in the points.
+Use the same $h_i$ for the linear form obtained by homogenizing the displayed equation.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{clll}
+\toprule
+$i$ & $h_i$ at $w=1$ & $b_i$ & $a_i$ \\
+\midrule
+0 & $z$ & $(0,0,0)$ & $(0,0,2)$ \\
+1 & $64x+y+z-1$ & $(0,0,1)$ & $(2,0,1)$ \\
+2 & $x-1$ & $(1,0,1)$ & $(-1,0,-1)$ \\
+3 & $z$ & $(0,0,0)$ & $(0,0,2)$ \\
+4 & $-32x+64y+z-1$ & $(0,0,1)$ & $(0,2,1)$ \\
+5 & $y-1$ & $(0,1,1)$ & $(0,-1,-1)$ \\
+\bottomrule
+\end{tabular}
+\caption{The map from $H_i$ to $H_{i+1}$ takes $b_i$ to the midpoint of $[b_i,a_i]$.}
+\label{tab:projections}
+\end{table}
+
+Let $B_i$ be the open coordinate box of radius $\delta=2^{-10}$ about $b_i$ in $w=1$.
+In homogeneous coordinates define
+\begin{equation}\label{eq:projection}
+    T_iP=\frac12\left(P-a_i\frac{h_{i+1}(P)}{h_{i+1}(a_i)}\right).
+\end{equation}
+Its kernel is the line through $a_i$, which is off $H_i$ and $H_{i+1}$.
+Thus $T_i$ is an isomorphism from $\ker h_i$ to $\ker h_{i+1}$.
+The midpoint identity gives $T_i b_i=b_{i+1}$.
+Throughout $B_i$, the value of $h_{i+1}$ has the sign opposite to its value at $a_i$.
+Indeed the center values are opposite nonzero integers and the variation is at most $97\delta<1$.
+Consequently the map sends a point of $B_i\cap H_i$ to the strict interior of its segment to $a_i$ after normalization to $w=1$.
+
+On $\ker h_0$ use coordinates $(u,w)$, where $u=(x,y)^t$.
+For clarity, the two three-step maps from $\ker h_0$ back to itself are
+\begin{align*}
+ (x,y,w)&\xrightarrow{T_2T_1T_0}(8x+y/8,\ y/8,\ w-161x/4-5y/8),\\
+ (x,y,w)&\xrightarrow{T_5T_4T_3}(x/8,\ -4x+8y,\ w+20x-161y/4).
+\end{align*}
+These follow by substitution in \eqref{eq:projection}.
+Their composition is
+\begin{equation}\label{eq:return}
+ (u,w)\longmapsto (Mu,w+cu),\qquad
+ M=\begin{pmatrix}1&1/64\\-32&1/2\end{pmatrix},\qquad
+ c=\begin{pmatrix}479/4&-101/32\end{pmatrix}.
+\end{equation}
+The coordinate $t=w+\ell u$, where $\ell=(1287/4,479/128)$, is invariant because $c+\ell M=\ell$.
+In the section $t=1$, the return acts as $M$.
+Direct multiplication gives
+\begin{equation}\label{eq:metric}
+ \det M=1,\quad \operatorname{tr}M=3/2,\quad M^tGM=G,
+ \qquad G=\begin{pmatrix}64&1/2\\1/2&1/32\end{pmatrix}>I/64.
+\end{equation}
+The inequality follows from the leading minors of $G-I/64$.
+
+\subsection{Open convex sets and membership implications}\label{sec:predicates}
+
+Set $R=2^{-24}$ and write
+\[
+ J_0=\begin{pmatrix}1&0\\0&1\\0&0\\-\ell_1&-\ell_2\end{pmatrix},\qquad
+ J_{i+1}=T_iJ_i,\qquad
+ L_i=\{t b_i+J_i u:t>0,\ u^tGu<R^2t^2\}.
+\]
+The cone $L_i$ is relatively open and convex in $\ker h_i$.
+The identities above give $T_iL_i=L_{i+1}$ and $L_6=L_0$.
+The inequality $G>I/64$ gives $\|u\|_\infty<8Rt$ for its parameters.
+Write $J_i[k]$ for row $k$ of $J_i$.
+The recurrence gives the following bounds for $0\le i<6$:
+\begin{align}
+ 8R\|J_i[4]\|_1 &\le 46895/268435456<1/2,\notag\\
+ 8R\|J_i[k]-b_i[k]J_i[4]\|_1 &\le 65/1048576<\delta/4\quad(1\le k\le3).
+ \label{eq:small}
+\end{align}
+For $k_i\in L_i$ the first bound gives $w(k_i)>t/2$.
+The second gives $\|k_i/w(k_i)-b_i\|_\infty<\delta/2$.
+
+Choose $d_i$ as the first coordinate direction transverse to $H_i$, in the order $x,y,z$, with fourth coordinate zero.
+Use two open convex sets defined by the following homogeneous predicates, restricted to the chart:
+\begin{align}
+ U_i &: P=k_i+\tau d_i,\quad k_i\in L_i,\quad |\tau|<\delta w(k_i)/4,\notag\\
+ V_i &: P=k_i+\tau a_i,\quad k_i\in L_i,\quad 0<w(k_i)<2w(P).
+ \label{eq:source-uv}
+\end{align}
+In each expression the decomposition is unique and linear in $P$: $L_i$ spans $\ker h_i$, and the fourth vector is transverse.
+The predicates are thus strict linear tests and one strict quadratic test.
+The parameter cones are convex, so these chart sets are open and convex.
+In $w=1$, the set $U_i$ lies in $B_i$.
+The set $V_i$ lies on rays from $a_i$ through $L_i\cap\{w=1\}$ with radial parameter $0<\lambda=w(k_i)<2$.
+This bounds $V_i$ in $w=1$.
+
+The source sets satisfy both implications
+\begin{equation}\label{eq:relay}
+ U_i\cap H_i\subseteq V_i,\qquad V_i\cap H_{i+1}\subseteq U_{i+1}.
+\end{equation}
+For the first, $P\in U_i\cap H_i$ has $\tau=0$ and $P=k_i$ with positive $w$.
+For the second, $P\in V_i\cap H_{i+1}$ has $\tau=-h_{i+1}(k_i)/h_{i+1}(a_i)$.
+Thus $P=2T_i k_i\in L_{i+1}$ and the transverse coordinate of $U_{i+1}$ is zero.
+
+We add labels that force access to the projection points. At $a_i$ in $w=1$, use local affine coordinates $(s_i,r_i,q_i)$.
+Take $b_i-a_i$ as the first basis vector and complete it with the two coordinate directions outside its first nonzero coordinate.
+Use the homogeneous forms of these coordinates and put
+\[
+ W_i=\{P:w(P)>0,\quad |s_i(P)|,|r_i(P)|,|q_i(P)|<w(P)/4\}.
+\]
+In $W_i$ we have the implication
+\begin{equation}\label{eq:trigger}
+              q_i(P)=r_i(P)=0,\quad s_i(P)>0\quad\Longrightarrow\quad P\in V_i.
+\end{equation}
+In fact $P=s_i(P)b_i+(w(P)-s_i(P))a_i$.
+The first summand belongs to $L_i$ and has $w$ coordinate $s_i(P)<w(P)/4$.
+This gives the two strict tests for $V_i$.
+
+Figure~\ref{fig:relay} indicates how these implications will transfer a section in an arbitrary realization.
+
+\begin{figure}[ht]
+\centering
+\setlength{\unitlength}{1mm}
+\begin{picture}(100,43)
+\put(15,8){\rule{70mm}{0.4pt}}
+\put(31,20){\rule{54mm}{0.4pt}}
+\put(25,8){\rotatebox{45}{\rule{45.25mm}{0.4pt}}}
+\put(25,8){\makebox(0,0){$\bullet$}}
+\put(37,20){\makebox(0,0){$\bullet$}}
+\put(57,40){\makebox(0,0){$\bullet$}}
+\put(20,1){\makebox(10,5){$P$}}
+\put(46,22){\makebox(16,5){$T_iP$}}
+\put(60,37){\makebox(12,5){$a_i$}}
+\put(86,6){\makebox(10,5)[l]{$H_i$}}
+\put(86,18){\makebox(10,5)[l]{$H_{i+1}$}}
+\end{picture}
+\caption{A schematic in $w=1$. The point labeled $T_iP$ is normalized to $w=1$.
+The first implication in \eqref{eq:relay} places $P$ in $V_i$.
+The second sends the crossing with the target plane into $U_{i+1}$.}
+\label{fig:relay}
+\end{figure}
+
+\subsection{The sign labels and the exact code}\label{sec:code}
+
+Use Lemma~\ref{lem:frame} for the rows $w,h_i$, the six strict box bounds of each $B_i$, and the local rows
+\begin{equation}\label{eq:localpencils}
+           q_i,\qquad r_i,\ s_i,
+           \ s_i-r_i,\ s_i-2r_i,\ s_i-3r_i,\ s_i-4r_i.
+\end{equation}
+Include every additional sign pair supplied by the lemma.
+The last six rows in \eqref{eq:localpencils} are a pencil.
+All its chambers occur in $W_i$ on both strict sides of $q_i=0$: choose the first two local coordinates in a chamber near their origin and choose either sign for the third.
+Also $U_0$ has points on both strict sides of $h_0=0$, from small transverse displacements of $b_0$.
+
+Take the compact set in Lemma~\ref{lem:frame} to contain the closures of $U_i,V_i,W_i$ and $B_i$ in $w=1$.
+For example, the closed coordinate cube of radius $10$ contains them by the bounds above.
+The chart map $P\mapsto P/g(P)$ preserves segments as sets where $g$ is positive.
+Its inverse is normalization to $w=1$.
+The images of the bounded open convex sets are thus bounded, open, and convex.
+The code is realized by these 18 sets, the open chart cube $D$, and every sign pair restricted to $D$.
+There is no label outside $D$, so the code contains $\varnothing$.
+Within $D$, absence of both labels of a source pair is exactly the vanishing of its form.
+
+For a fixed example, the generator in Section~\ref{sec:replay} gives 1,611 forms and thus 3,241 labels.
+Its ordered predicates specify every codeword without enumerating the words.
+If $\phi_j(P)$ is the predicate of label $j$, then the code is precisely
+\begin{equation}\label{eq:word}
+ \left\{\sigma\subseteq[3241]:\exists P\in\R^4,\quad
+   g(P)=1,\quad \bigwedge_{j\in\sigma}\phi_j(P),\quad
+   \bigwedge_{j\notin\sigma}\neg\phi_j(P)\right\}.
+\end{equation}
+The conditions in \eqref{eq:word} are rational polynomial tests over the reals, including tests on boundaries.
+
+\section{Every realization has an elliptic section}\label{sec:obstruction}
+
+In an arbitrary open convex realization, put primes on the sets and work inside $D'$.
+All other labels imply the domain label.
+Choose the calibrated coordinates from Lemma~\ref{lem:frame} and write $P(p)=F(p,1)$.
+Every point of $U_i'$ has $w(P(p))>0$ and normalizes into $B_i$, since it carries all seven positive box and chart labels.
+Every point of $W_i'$ also has $w(P(p))>0$.
+For both implications in \eqref{eq:relay}, vanishing of the form implies absence of both labels of its pair.
+Therefore they transfer as
+\begin{align}
+ p\in U_i',\ h_i(P(p))=0&\quad\Longrightarrow\quad p\in V_i',\notag\\
+ p\in V_i',\ h_{i+1}(P(p))=0&\quad\Longrightarrow\quad p\in U_{i+1}'.
+ \label{eq:transfer}
+\end{align}
+
+\begin{lemma}[Access to the projection point]\label{lem:apex}
+For each $i$ there is a point $p_i\in W_i'\cap\cl V_i'$ such that $P(p_i)$ is a positive multiple of $a_i$.
+\end{lemma}
+
+\begin{proof}
+Join the two witnesses in $W_i'$ for one chamber of the local pencil on opposite strict sides of $q_i=0$.
+The segment crosses the separator $q_i(P(p))=0$ while preserving the chamber labels and $W_i'$.
+Thus this relatively open slice of $W_i'$ witnesses all twelve chambers.
+Lemmas~\ref{lem:ambient} and \ref{lem:plane} give a two-plane in the slice, with a crossing and a ray segment carrying $r_i=0,s_i>0$ as a sign word.
+Along that segment the $q_i$ pair is absent, so the source implication \eqref{eq:trigger} puts the segment in $V_i'$.
+Its endpoint $p_i$ is therefore in $\cl V_i'$ and has $s_i=r_i=q_i=0$ as separator equalities.
+The endpoint also belongs to $W_i'$, so its $w$ coordinate is positive.
+These conditions give the claimed positive multiple of $a_i$.
+\end{proof}
+
+For a set $A$ in the ambient affine coordinates, define the homogenized cone
+\[
+ C(A)=\{\lambda(p,1):p\in A,\ \lambda>0\},\qquad
+ K_i=F(C(U_i'))\cap\ker h_i.
+\]
+The cone is open and convex when $A$ is open and convex.
+We show that $T_i K_i\subseteq K_{i+1}$.
+Take $P=F(X)\in K_i$ with $X\in C(U_i')$.
+The first implication in \eqref{eq:transfer} puts $X$ in $C(V_i')$.
+By Lemma~\ref{lem:apex}, there is $Y\in\cl C(V_i')$ with $F(Y)=a_i$, obtained by positive rescaling.
+The box bound gives $\alpha=-h_{i+1}(P)/h_{i+1}(a_i)>0$.
+The point $(X+\alpha Y)/2$ belongs to $C(V_i')$.
+Indeed an open convex cone plus its closure lies in the cone: approximate the second summand by an interior point and absorb the small error into the first.
+Its image is $T_iP$ and lies on $h_{i+1}=0$.
+Apply the second implication in \eqref{eq:transfer} after normalizing in the lifted affine chart.
+The point then belongs to $C(U_{i+1}')$, as required.
+
+In $\ker h_0$, take the section of $K_0$ at $t=w+\ell u=1$ and write it as
+\[
+ S=\{u\in\R^2:(u,0,1-\ell u)^t\in K_0\}.
+\]
+The two witnesses on opposite strict sides of $h_0$ in $U_0'$ give a crossing by convexity.
+At any such point, $w>0$ and $\|u/w\|_\infty<\delta$.
+Hence $t/w\ge 1-\delta\|\ell\|_1>0$ and the section is nonempty.
+The same bound gives $\|u\|_\infty\le\delta/(1-\delta\|\ell\|_1)$ throughout $S$.
+The image under $F$ of the open cone $C(U_0')$ is open by surjectivity.
+Thus $S$ is a bounded nonempty open convex planar set.
+The six inclusions and \eqref{eq:return} give $MS\subseteq S$.
+
+In coordinates making the form $G$ Euclidean, the matrix $M$ is a rotation by \eqref{eq:metric}.
+It has infinite order: if $s_n=\operatorname{tr}(M^n)$, then $s_0=2$, $s_1=3/2$ and $s_{n+1}=(3/2)s_n-s_{n-1}$ by Cayley--Hamilton.
+The integers $2^ns_n$ are odd for all $n\ge1$, by induction.
+This excludes $M^n=I$.
+
+The forward powers of an infinite-order planar rotation are dense among rotations.
+Indeed among the first $N+1$ multiples of its angle, two lie within $2\pi/N$ modulo $2\pi$.
+Their positive index difference gives a nonzero step of magnitude at most $2\pi/N$ in one direction.
+Forward multiples of that step approximate every angle to that accuracy.
+It follows that the closure of the transformed $S$ contains the full circle through a point of maximum norm.
+This norm is positive since $S$ is nonempty and open.
+By convexity and the choice of maximum, the closure is exactly the corresponding disk.
+An open convex set is the interior of its closure by separation.
+Consequently $S$ is an open ellipse.
+
+If $U_0'$ were an open polyhedron, then $C(U_0')$ would be given by finitely many strict linear inequalities, including positivity of the last coordinate.
+Its linear image is also an open polyhedron.
+To see this, use coordinates for a projection and eliminate variables one at a time.
+Keep constraints independent of the eliminated variable and compare each strict lower bound with each strict upper bound.
+If either class of bounds is empty, no comparison is needed.
+The section $S$ would then have its boundary in finitely many lines, incompatible with an ellipse of positive radius.
+This proves Theorem~\ref{thm:main}.
+
+\section{The two consequences}\label{sec:consequences}
+
+\paragraph{Bounding domain.}
+If a realization uses a bounding open polyhedron, intersect all neurons with that domain.
+The empty word already occurs in our code, so evaluating outside the domain adds no word.
+If a closed bounding polytope is used, restrict to its relative interior in its affine hull.
+This restriction can lose exact words, but it preserves the hypotheses of the obstruction proof.
+Indeed every universal membership condition survives restriction.
+Every required witness asks only for the presence of specific labels: the pencil chambers, basis orthants, local chambers on either side of $q_i=0$, and the two sides of $h_0$ in $U_0$.
+Each specified intersection of open neurons meets the relative interior by density.
+The restricted sets are still open polyhedra in the affine hull if the neurons are polytope interiors.
+This proves the negative answer to \cite[Question~6.3]{klr} in either convention.
+
+\paragraph{Representable oriented matroids.}
+The positive parts of covectors of a real vector configuration are exactly the words of its strict linear half-spaces.
+The zero vector supplies the empty word.
+Taking a trunk restricts the domain to the intersection of a specified collection of neurons.
+For a code morphism, the inverse image of a single-label trunk is a trunk, possibly empty.
+Thus an output neuron is an intersection of input neurons, or is empty, in the current domain.
+Both operations preserve open polyhedrality in the domain.
+This remains true for trunks that are empty or equal to the entire code, and does not depend on surjectivity of a morphism.
+Any code below a representable positive covector code that contains $\varnothing$ therefore has an ambient open polyhedral realization.
+Intersect each neuron with the final domain and use $\varnothing$ outside it.
+Our code cannot lie below any such code.
+This refutes the conjecture following Question~6.3 of \cite{klr}, and the minor formulation of Trang and Jeffs \cite[Conjecture~3]{jt}.
+
+\section{Exact specification and replay}\label{sec:replay}
+
+The companion Python files use only the standard library.
+Run the generator in the replay directory to export the predicates and incidence certificate:
+\begin{verbatim}
+python3 generate_code.py
+\end{verbatim}
+The verifier reads this export on standard input.
+It does not import the generator.
+The export orders primitive integer forms with positive first nonzero coefficient lexicographically.
+Each record of a new intersection gives its four earlier defining points and is checked against two distinct incident lines.
+The two lines each have a six-form pencil that contains the required triple.
+The replay checks 393 ordered intersections and 795 pencil records, counted with repetitions.
+
+For these forms, the largest absolute coefficient is $L=3075$.
+With $N=100+6L^3$, the chart row is $g=w+x/N+y/N^2+z/N^3$.
+Use the open cube $|x|,|y|,|z|<10(L+1)^2N^3$ on $g=1$.
+To see that $g$ avoids the pencil spans, extend two independent pencil rows by a coordinate row to three independent rows.
+The vector of signed maximal minors is nonzero with integer entries of magnitude at most $6L^3$.
+If $g$ annihilated this vector, reduction modulo $N$ in the equation for $N^3g$ would force each entry to vanish.
+For any pencil axis, solve its two row equations and $g(P)=1$ using a nonsingular three-column minor.
+Cramer's rule bounds the coordinates by $2L^2N^3$ after one coordinate is set to zero.
+This puts the axis inside the cube, with all chambers nearby.
+For a feasible strict basis orthant, set the terms of $g$ to its prescribed signs at magnitude $1/8$.
+Increase one of its positive terms until the sum is $1$.
+This puts every coordinate in magnitude at most $2N^3$.
+The compact cube of radius $10$ in $w=1$ has $g>1/2$ and maps inside the chosen domain.
+
+The checker constructs rational witnesses for the strict chamber and orthant conditions.
+It verifies the cyclic sign conditions of Section~\ref{sec:pencil} and the rank-two conditions that exclude other pencil words.
+It verifies the six smallness bounds \eqref{eq:small} and the projection identities in Sections~\ref{sec:cycle} and \ref{sec:predicates}.
+It pulls the exported linear and quadratic predicates back to the coordinates in \eqref{eq:source-uv} and the local coordinates of the boxes.
+These are polynomial identities, so the checks of the box, relay and apex implications apply at every real point.
+The checker also verifies the local chamber witnesses and the two sides of the initial cut.
+It rejects changes to a box, relay, disk or incidence-order record.
+This replay does not enumerate the words of \eqref{eq:word} or use rational sampling to infer their absence.
+
+\section*{Research system disclosure}
+Nth Research Collective operates the research system Beyond.
+Beyond provided material assistance with the construction, proof, replay code, and manuscript.
+The author takes responsibility for the work.
+
+\begin{thebibliography}{9}
+\bibitem{bj} B. Bukh and R. A. Jeffs.
+\newblock Planar convex codes are decidable.
+\newblock \emph{SIAM J. Discrete Math.}, 37(2):951--963, 2023.
+\newblock \href{https://arxiv.org/abs/2207.06290}{arXiv:2207.06290}, \href{https://doi.org/10.1137/22M1511187}{doi:10.1137/22M1511187}.
+
+\bibitem{cgik} J. Cruz, C. Giusti, V. Itskov, and B. Kronholm.
+\newblock On open and closed convex codes.
+\newblock \emph{Discrete Comput. Geom.}, 61:247--270, 2019.
+\newblock \href{https://arxiv.org/abs/1609.03502}{arXiv:1609.03502}.
+
+\bibitem{jt} T.-T. Trang and R. A. Jeffs.
+\newblock Covering relations in the poset of combinatorial neural codes.
+\newblock In \emph{Proceedings of the 4th (2025) and 3rd (2024) NeurIPS Workshops on Symmetry and Geometry in Neural Representations}, PMLR 282:225--242, 2026.
+\newblock \href{https://proceedings.mlr.press/v282/trang26a.html}{Proceedings}, \href{https://arxiv.org/abs/2512.04241}{arXiv:2512.04241}.
+
+\bibitem{klr} A. B. Kunin, C. Lienkaemper, and Z. Rosen.
+\newblock Oriented matroids and combinatorial neural codes.
+\newblock \emph{Combinatorial Theory}, 3(1):14, 2023.
+\newblock \href{https://arxiv.org/abs/2002.03542v2}{arXiv:2002.03542v2}, \href{https://doi.org/10.5070/C63160427}{doi:10.5070/C63160427}.
+
+\bibitem{lsw} C. Lienkaemper, A. Shiu, and Z. Woodstock.
+\newblock Obstructions to convexity in neural codes.
+\newblock \emph{Adv. in Appl. Math.}, 85:31--59, 2017.
+\newblock \href{https://arxiv.org/abs/1509.03328}{arXiv:1509.03328}.
+\end{thebibliography}
+\end{document}

@@ -29,6 +29,7 @@ Read the papers. Run the checks. Challenge the results.
 | [The sharp separator constant in Simon's inequality for the Potts and random-cluster models](projects/potts-separator-sharp/) | Probability; statistical mechanics | Preprint | [Publication](https://doi.org/10.5281/zenodo.25466801) · [Verification](projects/potts-separator-sharp/paper/checks/) |
 | [Finite Littlestone dimension does not imply private learnability for partial concept classes](projects/partial-class-private-learning/) | Learning theory; differential privacy | Preprint | [Publication](https://doi.org/10.5281/zenodo.25467019) · [Verification](projects/partial-class-private-learning/paper/checks/) |
 | [Hyperhoop bounds fail in dimensions D ≥ 7 and shortest-geodesic horizon bounds fail in high dimensions](projects/hyperhoop-high-dimensions/) | Differential geometry; general relativity | Preprint | [Publication](https://doi.org/10.5281/zenodo.25468285) · [Verification](projects/hyperhoop-high-dimensions/paper/checks/) |
+| [A convex neural code with no open polyhedral realization in any dimension](projects/convex-code-no-polyhedral-realization/) | Mathematical neuroscience; convex geometry | Preprint | [Publication](https://doi.org/10.5281/zenodo.25471660) · [Verification](projects/convex-code-no-polyhedral-realization/paper/checks/) |
 
 ## Beyond
 
