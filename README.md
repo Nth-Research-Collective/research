@@ -28,6 +28,7 @@ Read the papers. Run the checks. Challenge the results.
 | [Worst-case realizable list replicability is 2^Θ(d) for Littlestone dimension d](projects/list-replicability-exponent/) | Learning theory; online learning | Preprint | [Publication](https://doi.org/10.5281/zenodo.25466792) · [Verification](projects/list-replicability-exponent/paper/checks/) |
 | [The sharp separator constant in Simon's inequality for the Potts and random-cluster models](projects/potts-separator-sharp/) | Probability; statistical mechanics | Preprint | [Publication](https://doi.org/10.5281/zenodo.25466801) · [Verification](projects/potts-separator-sharp/paper/checks/) |
 | [Finite Littlestone dimension does not imply private learnability for partial concept classes](projects/partial-class-private-learning/) | Learning theory; differential privacy | Preprint | [Publication](https://doi.org/10.5281/zenodo.25467019) · [Verification](projects/partial-class-private-learning/paper/checks/) |
+| [Hyperhoop bounds fail in dimensions D ≥ 7 and shortest-geodesic horizon bounds fail in high dimensions](projects/hyperhoop-high-dimensions/) | Differential geometry; general relativity | Preprint | [Publication](https://doi.org/10.5281/zenodo.25468285) · [Verification](projects/hyperhoop-high-dimensions/paper/checks/) |
 
 ## Beyond
 

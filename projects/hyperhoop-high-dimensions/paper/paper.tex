@@ -1,0 +1,758 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[hidelinks,pdftitle={Hyperhoop bounds fail in dimensions D >= 7 and shortest-geodesic horizon bounds fail in high dimensions},pdfauthor={Ian D'Ambrosio}]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\A}{\mathcal{A}}
+\newcommand{\rd}{\sigma}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\barg}{\bar{g}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+
+\title{Hyperhoop bounds fail in dimensions $D \ge 7$ and shortest-geodesic horizon bounds fail in high dimensions}
+\author{Ian D'Ambrosio\\[3pt]\small Nth Research Collective}
+\date{December 20, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We disprove three higher-dimensional horizon inequalities proposed by Cveti\v c, Gibbons, and Pope (2011): their shortest-geodesic energy bound (Conjecture~4) in all sufficiently large spacetime dimensions $D$, their shortest-geodesic volume bound (Conjecture~5) in all sufficiently large even dimensions $D$, and their hyperhoop conjecture (Conjecture~6) in every fixed odd dimension $D \ge 7$. As an extension, our constructions also violate the same volume and hyperhoop inequalities in the opposite parities: in all sufficiently large odd $D$ for the volume inequality and in every fixed even $D \ge 8$ for the hyperhoop and balanced-cut inequality. We construct two independent families of smooth, complete, two-ended asymptotically flat time-symmetric initial data on $(M^{n+1},q)$ ($n=D-2$) with positive scalar curvature, realized as the $T=0$ Cauchy slice of a smooth $D$-dimensional spacetime strip satisfying the strict dominant, weak, null, and strong energy conditions, and containing a connected, strictly stable outermost spherical apparent horizon $(S^n,g)$. First, for every $1 < q < 2\sqrt{3}/\pi$ and every sufficiently large integer $n$, a smoothed spherical join $S^2 * S^{n-3}$ transfers a two-dimensional Calabi--Croke area saving while holding every nonconstant closed geodesic to length at least $2\pi(1-O(n^{-2}))$, yielding both $(\ell(g)/(2\pi))^n / (\vol_g(S^n)/\A_n) > q$ and $(\ell(g)/(2\pi))^{n-1}/M > q$, where $M = 16\pi E/(n\A_n)$ and $E$ is the ADM energy. Second, for every fixed $n \ge 5$ ($D \ge 7$) and every $L > 0$, embedding a de~Bruijn handlebody network inside $B^3$ with a variable round $S^{n-3}$ fiber produces a horizon $(S^n,g)$ on which every measurable region of volume between one third and two thirds of $\vol_g(S^n)$ has perimeter greater than $LE$, while $E$ stays arbitrarily close to the equal-volume Schwarzschild--Tangherlini energy. This rules out every universal hyperhoop bound in $D \ge 7$, even for non-nested sweepouts by boundaries of arbitrary topology. Both constructions are non-vacuum and non-stationary, using a smooth divergence-free geometric stress tensor on a thin time strip; low fixed dimensions for the Schwarzschild-normalized energy bound of Conjecture~4, low dimensions for Conjecture~5, and non-nested balanced cuts in $D=5,6$ remain open.
+\end{abstract}
+
+\section{Statement, scope, and comparison with prior work}
+\label{sec:intro}
+
+We work in spacetime dimension $D = n + 2$ with units $G_D = c = 1$, signature $(-+ \cdots +)$, and Einstein equation $G_{\mu\nu} = 8\pi T_{\mu\nu}$. Let $\rd_j$ denote the unit round metric on $S^j$ and let $\A_j = \vol_{\rd_j}(S^j)$ be its volume. For a smooth Riemannian horizon $(S^n, g)$, write $\ell(g)$ for the length of the shortest nonconstant closed geodesic of $(S^n, g)$. Given an asymptotically flat end of ADM energy $E$, define the Schwarzschild--Tangherlini mass parameter $M$ and the two dimensionless geodesic ratios
+\begin{equation}\label{eq:ratios-def}
+  M = \frac{16\pi E}{n\A_n},
+  \qquad
+  Q_A = \frac{(\ell(g)/(2\pi))^n}{\vol_g(S^n)/\A_n},
+  \qquad
+  Q_E = \frac{(\ell(g)/(2\pi))^{n-1}}{M}.
+\end{equation}
+On the round Schwarzschild--Tangherlini horizon of radius $r$, one has $\vol_g(S^n) = \A_n r^n$, $\ell(g) = 2\pi r$, $M = r^{n-1}$, and $Q_A = Q_E = 1$.
+
+\subsection{Exact statements of the Cveti\v c--Gibbons--Pope conjectures}
+
+Following Gibbons \cite{Gibbons,Gibbons2012}, Cveti\v c, Gibbons, and Pope \cite[Sec.~1, footnote~2]{CGP} consider an asymptotically flat Cauchy hypersurface $\Sigma$ in a $D$-dimensional spacetime satisfying the dominant energy condition (DEC), containing an outermost marginally outer trapped surface (apparent horizon) $(S^n,g)$ with total ADM energy $E$. For higher dimensions, they formulate three conjectures:
+\begin{itemize}
+  \item \emph{Conjecture~4} \cite[eqs.~(1.9), (4.20), and~(4.28)]{CGP}: an energy bound on $\ell(g)$ in every $D$. In Section~4 (\cite[eq.~(4.20)]{CGP} for even $D$ and \cite[eq.~(4.28)]{CGP} for odd $D$), the bound is normalized to Schwarzschild--Tangherlini as $Q_E \le 1$, that is, $\ell(g)^{n-1} \le 16\pi(2\pi)^{n-1} E/(n\A_n) = 2^{n+3}\pi^n E/(n\A_n)$. In the arXiv text of \cite[eq.~(1.9)]{CGP}, the numerator is printed as $32\pi^n E$ rather than $2^{n+3}\pi^n E$; the two coincide at $n=2$ ($D=4$), whereas for every $n > 2$ the printed eq.~(1.9) is strictly stronger by a factor $2^{n-2}$ and already fails for a round Schwarzschild--Tangherlini horizon. We refute the Schwarzschild-normalized inequality $Q_E \le 1$, which refutes both versions.
+  \item \emph{Conjecture~5} \cite[eq.~(1.11)]{CGP}: a volume bound $Q_A \le 1$, proposed at least in even spacetime dimensions $D$ (and verified in \cite[Sec.~4.1.1]{CGP} for even-dimensional Kerr--AdS black holes; in the odd-dimensional case of \cite[Sec.~4.1.2]{CGP} their geodesic upper bound is noted as too weak to test Conjecture~5).
+  \item \emph{Conjecture~6} \cite[eq.~(1.13) and Sec.~5]{CGP}: for odd spacetime dimensions $D = 2N + 1$ ($N \ge 2$) and sweepouts of $S^{D-2}$ by codimension-one $S^1 \times S^{D-4}$ ``hyperhoops'' (with singular extreme leaves $S^1$ and $S^{D-4}$), the least maximal leaf $(D-3)$-volume $\beta(g)$ satisfies
+  \begin{equation}\label{eq:cgp-conj6}
+    \beta(g) \le \frac{32\pi}{2N-1}(N-1)^{\frac{1}{2}(N+1)} N^{-\frac{1}{2}N} E.
+  \end{equation}
+  In \cite[Sec.~5.1]{CGP}, this bound is verified for equal-rotation odd-dimensional Kerr--AdS black holes, while \cite[Sec.~5.2]{CGP} discusses analogous $S^1 \times S^{D-4}$ bounds for magnetically immersed Tangherlini and singly rotating higher-dimensional Kerr--AdS horizons (we note in passing that maximizing the angular factor $2\sin\theta\cos^{D-4}\theta$ of \cite[eq.~(5.15)]{CGP} gives $\cos^2\theta = (D-4)/(D-3)$, one index higher than printed there; no proof here uses that maximization).
+\end{itemize}
+
+\subsection{Main theorems}
+
+Our first theorem disproves Conjecture~4 in all sufficiently large dimensions $D$ and Conjecture~5 in all sufficiently large even dimensions $D$; as an extension, the same volume inequality $Q_A \le 1$ also fails in all sufficiently large odd dimensions $D$.
+
+\begin{theorem}\label{thm:main}
+Fix $1 < q < 2\sqrt{3}/\pi$. For every sufficiently large integer $n = D-2$, there exist smooth, complete, two-ended asymptotically flat time-symmetric initial data $(M^{n+1}, q)$ with positive scalar curvature and a connected, strictly stable outermost minimal $n$-sphere $(S^n, g) \subset (M^{n+1}, q)$ satisfying
+\[
+  Q_A > q, \qquad Q_E > q.
+\]
+The slice $(M^{n+1}, q)$ embeds as the $T=0$ Cauchy hypersurface of a smooth globally hyperbolic spacetime $((-T_0, T_0) \times M^{n+1}, \barg)$ satisfying the strict dominant, weak, null, and strong energy conditions everywhere, on which $(S^n, g)$ is an outermost apparent horizon for either asymptotically flat end.
+\end{theorem}
+
+Our second theorem is independent of Theorem~\ref{thm:main}; it disproves Conjecture~6 in every fixed odd dimension $D = 2N+1 \ge 7$ and extends the same obstruction to every fixed even dimension $D \ge 8$, even when the sweepout leaves are non-nested and have arbitrary topology. On a closed Riemannian $n$-manifold $(M, g)$, define the Caccioppoli perimeter of a measurable subset $U \subset M$ by
+\begin{equation}\label{eq:perim-def}
+  P(U) = \inf_{f_j \to 1_U\text{ in }L^1} \liminf_{j\to\infty} \int_M |\nabla f_j|\,\dd\vol_g,
+  \qquad f_j \in C^\infty(M),
+\end{equation}
+and define the unrestricted sweepout width
+\begin{equation}\label{eq:width-def}
+  W(M, g) = \inf_{\{U_t\}} \sup_{t \in [0,1]} P(U_t),
+\end{equation}
+where the infimum runs over paths $t \mapsto U_t$ of measurable sets continuous in $L^1(M)$ (meaning $\vol_g(U_t \triangle U_s) \to 0$ as $t \to s$) with $\vol_g(U_0) = 0$ and $\vol_g(U_1) = \vol_g(M)$. Any smooth real-valued foliation with null-volume extreme leaves gives such a path by sublevel sets $\{f < t\}$ (whose smooth boundaries satisfy $P(U_t) \le |\partial U_t|$), so $W(S^n, g) \le \beta(g)$ for every $S^1 \times S^{D-4}$ or $S^p \times S^q$ sweepout considered in \cite{CGP}.
+
+\begin{theorem}\label{thm:width}
+For every fixed integer $n = D-2 \ge 5$ (that is, every fixed spacetime dimension $D \ge 7$) and every $L > 0$, there exist smooth initial data $(M^{n+1}, q)$ and a smooth spacetime $((-T_0, T_0) \times M^{n+1}, \barg)$ with the same completeness, asymptotic flatness, strict energy conditions (DEC, WEC, NEC, and SEC), and strictly stable outermost horizon $(S^n, g)$ as in Theorem~\ref{thm:main}, such that \emph{every} measurable region $U \subset S^n$ with
+\[
+  \frac{1}{3}\vol_g(S^n) \le \vol_g(U) \le \frac{2}{3}\vol_g(S^n)
+\]
+satisfies $P(U) > L E$. In particular, $W(S^n, g)/E > L$, and the $S^1 \times S^{D-4}$ hyperhoop class of \cite[Conjecture~6]{CGP} is nonempty with $\beta(g)/E > L$. Moreover, the ratio $E / E_{\mathrm{ST}}$ of $E$ to the ADM energy $E_{\mathrm{ST}} = \frac{n\A_n}{16\pi}(\vol_g(S^n)/\A_n)^{(n-1)/n}$ of the equal-volume Schwarzschild--Tangherlini horizon can simultaneously be made arbitrarily close to $1$ from above.
+\end{theorem}
+
+\subsection{Energy conditions, horizon convention, and honest scope}
+
+We check every hypothesis of \cite[Conjectures~4, 5, and~6]{CGP} explicitly:
+\begin{enumerate}
+  \item \emph{Energy conditions.} On the spacetime strip $((-T_0, T_0)\times M^{n+1}, \barg)$ of Lemma~\ref{lem:collar}, the stress-energy tensor is defined geometrically by $\mathcal{T} = G(\barg)/(8\pi)$ and is automatically divergence-free by the contracted Bianchi identity. At $T=0$, $G_{00} = R_q/2 > 0$, $G_{0i} = 0$, $G_{ij} = 0$, $\Ric_{00} = \frac{n-1}{2n}R_q > 0$, and $\Ric_{ij} = \frac{1}{2n}R_q q_{ij} > 0$, which is instantaneous pressureless positive-density dust. Shrinking $T_0 > 0$ yields strict DEC ($-T^\mu{}_\nu u^\nu$ strictly future timelike for every future causal $u$), hence automatically strict WEC and strict NEC, and simultaneously strict SEC ($\Ric_{\barg}(u,u) > 0$ for every nonzero causal $u$) uniformly on $(-T_0, T_0)\times M^{n+1}$.
+  \item \emph{Non-vacuum, non-stationary caveat.} Neither theorem claims vacuum Einstein data, stationarity, a specific physical matter Lagrangian, or dynamical gravitational collapse. Both constructions use non-vacuum time-symmetric initial data realized on a thin smooth time strip $(-T_0, T_0)\times M^{n+1}$.
+  \item \emph{Horizon convention.} On a time-symmetric slice, both null expansions vanish on the outermost minimal sphere $(S^n,g)$. If one imposes the stricter apparent-horizon convention $\theta_+ = 0$ with strictly negative inward expansion $\theta_- < 0$, Remark~\ref{rem:strict-theta} adds a compactly supported linear-in-$T$ perturbation on $(-T_0/2, T_0/2)\times M^{n+1}$ that preserves all strict energy conditions and the ADM energy $E$ while producing an outermost marginally outer trapped sphere with $\theta_+ = 0$, $\theta_- = -2n\kappa < 0$, unchanged $Q_A$, and strictly larger $Q_E$ and $W/E$.
+  \item \emph{What remains open, including $D=6$.} Theorem~\ref{thm:main} is asymptotic in $n$ and does not give an explicit threshold $n_0$, leaving the Schwarzschild-normalized energy bound of Conjecture~4 (\cite[eqs.~(4.20) and~(4.28)]{CGP}) and the volume bound of Conjecture~5 open in low fixed dimensions $D \ge 5$ (whereas the stronger printed eq.~(1.9) already fails on the round Schwarzschild--Tangherlini horizon for every $D \ge 5$). In Theorem~\ref{thm:width}, the dimension condition $n \ge 5$ ($D \ge 7$) arises because $n = m + 3$ requires $m \ge 2$ so that the round $S^m$ fiber carries positive scalar curvature $m(m-1)/f^2$ to dominate the negative curvature of the three-dimensional handlebody, the transition collar, and the base deformation on $B^3$. At $D = 6$ ($n = 4$, $m = 1$), the circle fiber $S^1$ is flat ($m(m-1)=0$), so shrinking the fiber cannot generate positive scalar curvature. Note that CGP \cite[Conjecture~6]{CGP} is stated only for odd dimensions $D = 2N+1$, so $D=6$ is not part of Conjecture~6; nevertheless, the scale-invariant PSC balanced-cut width problem on $S^3$ ($D=5$) and $S^4$ ($D=6$) for unrestricted non-nested sweepouts remains open and would require an intrinsic three- or four-dimensional PSC hard-to-cut construction rather than a round-fiber product.
+\end{enumerate}
+
+\subsection{Comparison with prior literature}
+
+\begin{itemize}
+  \item \emph{Four-dimensional horizon disproof (Mantoulidis--Schoen \cite{MS}).} In $D=4$ ($n=2$), Mantoulidis and Schoen used the singular Calabi--Croke doubled equilateral triangle \cite{Croke,Sabourau} together with a collar extension of near-optimal Bartnik mass to disprove Gibbons' four-dimensional Birkhoff and geodesic bounds (\cite[Conjectures~1 and~2]{CGP}). Theorem~\ref{thm:main} lifts the two-dimensional Calabi--Croke obstruction into high dimensions $S^n = S^2 * S^{n-3}$ while controlling all closed geodesics across the smoothing region and producing an explicit smooth strict-DEC/SEC spacetime.
+  \item \emph{Higher-dimensional collar extensions (Cabrera Pacheco--Miao \cite{CPM}, Li--Mantoulidis \cite{LM}).} Cabrera Pacheco and Miao \cite{CPM} extended the Mantoulidis--Schoen collar to arbitrary PSC metrics on $S^3$ and to star-shaped PSC hypersurfaces in $\R^{n+1}$ for $n \ge 4$, attaching an exact scalar-flat Schwarzschild--Tangherlini exterior. Lemma~\ref{lem:collar} avoids any star-shapedness requirement (needing only a smooth PSC path to $\rd_n$, which we construct directly for both families) and replaces the scalar-flat exterior by an explicit positive-curvature tail $R_q = nk/r^{n+2}$. Positive scalar curvature on the initial slice is needed for strict DEC already at $T = 0$ because $G_{00}|_{T=0} = R_q/2$ (an exact scalar-flat exterior has $G_{00}|_{T=0} = 0$ and $G_{00} = O(T^2 r^{-n-3})$, failing to dominate spatial stresses).
+  \item \emph{Unbounded width without curvature or volume normalization (Guth \cite{Guth}, Papasoglu--Swenson \cite{PS}, Montezuma \cite{Montezuma}, Ambrozio--Montezuma \cite{AM}).} Using examples of Burago and Ivanov \cite{BI}, Guth \cite{Guth} showed that unit-volume metrics on $S^3$ can have arbitrarily large Almgren--Pitts width, and Papasoglu and Swenson \cite{PS} used expander manifolds to build unit-volume $S^3$ metrics whose balanced cuts have arbitrarily large area. Neither construction has positive scalar curvature, a PSC isotopy to the round sphere, or a DEC spacetime realization (where $R_q > 0$ is already required for strict DEC at $T = 0$ because $G_{00} = R_q/2$). Conversely, Montezuma \cite{Montezuma} built PSC metrics on $S^3$ with $R \ge 6$ and unbounded unnormalized Simon--Smith width by connected sums along a full binary tree of height $h$, where the volume is of order $2^h$. For our Caccioppoli width $W$ in \eqref{eq:width-def} (which is distinct from the Simon--Smith width by embedded $2$-spheres), filling the tree's fixed pieces in depth-first order (sweeping each piece by finitely many coordinate boxes filled one at a time by parallel slices) leaves at most the active piece and $O(h)$ bounded interfaces to pending subtrees at depth $h$; thus $W = O(h)$ while $\vol = \Theta(2^h)$, so $W/\vol^{2/3} = O(h\,2^{-2h/3}) \to 0$. Theorem~\ref{thm:width} achieves scale-invariant divergence $W/\vol^{(n-1)/n} \to \infty$ (and $W/E \to \infty$) simultaneously with $R_g > 0$, an explicit PSC path to $\rd_n$, and a strict-DEC/SEC spacetime in every fixed $D \ge 7$.
+  \item \emph{Five-dimensional torus-hoop companion paper (D'Ambrosio \cite{DA}).} Our earlier paper \cite{DA} disproved \cite[Conjecture~3]{CGP} and the $D=5$ case of \cite[Conjecture~6]{CGP} for nested $T^2$ foliations of $S^3$ by gluing two Berger spheres across a PSC neck and using linking homology persistence. That genus-specific mechanism does not rule out non-nested or higher-genus sweepouts and is specific to $D=5$. Theorem~\ref{thm:width} settles every remaining odd dimension $D = 2N+1 \ge 7$ of Conjecture~6 (and extends the obstruction to every even $D \ge 8$) via a completely independent de~Bruijn handlebody mechanism whose proved $N/k$ cut bound (without any uniform graph-expansion assumption) rules out arbitrary-topology non-nested cuts as well, while Lemma~\ref{lem:collar} generalizes the positive-tail spacetime collar of \cite{DA} to all $n \ge 2$.
+\end{itemize}
+
+\subsection{Central ideas, roadmap, and notation}
+
+The paper has two independent geometric branches that share one general-dimension extension engine (Lemma~\ref{lem:collar}):
+\begin{enumerate}
+  \item \emph{Geodesic branch (Sections~\ref{sec:seed}--\ref{sec:length} and Proof of Theorem~\ref{thm:main}).} On the join $S^2 * S^{n-3}$ with singular metric $\dd t^2 + \sin^2 t\,h + \cos^2 t\,\rd_{n-3}$, a positively curved Calabi--Croke smoothing $h$ on $S^2$ (Lemma~\ref{lem:seed}) saves area ($\vol_h(S^2) < 4\pi\alpha$) while keeping every closed $h$-geodesic longer than $2\pi$. In Lemma~\ref{lem:join}, we smooth the $t=0$ locus to round $\rd_2$ on $t \le \rho = n^{-5}$ and stretch the radial coefficient $b(t) \in [1, B]$ only on $t \le 2C/n$, keeping $R_g > 0$ and leaving almost all volume outside $t \le 2C/n$. In Lemma~\ref{lem:length}, a full unstretched outer oscillation has comparison length $\pi$ and advances the round $S^{n-3}$ angle by $\pi$, while a truncated excursion has comparison length $\pi - 2v_0 = \pi - O(n^{-4})$; closing in one excursion demands a further $\pi$ of angular advance, which can be repaid only where $t \le 2C/n$ and the angular speed is at most $\sec^2(2C/n) = 1 + O(n^{-2})$. Thus every closed geodesic has length at least $2\pi(1-O(n^{-2}))$, surviving the $n$-th power in $Q_A$.
+  \item \emph{Extension engine (Section~\ref{sec:collar}, Lemma~\ref{lem:collar} and Remark~\ref{rem:strict-theta}).} Given any smooth metric $g$ on $S^n$ ($n \ge 2$) connected by a smooth PSC path to $\rd_n$, Moser's trick produces a constant-volume-form PSC path, a long PSC collar $q_{\rm sp} = \dd w^2 + r(w)^2 \gamma_{w/L_0}$, an asymptotically flat end with strictly positive scalar curvature tail $R_q = nk/r^{n+2}$ and $M < (1+\xi)r_0^{n-1}$, even reflection to a strictly stable outermost horizon, and a strict-DEC/WEC/NEC/SEC Lorentzian strip $\barg = -\dd T^2 + q + T^2 P$.
+  \item \emph{Balanced-cut branch (Section~\ref{sec:width}, Proof of Theorem~\ref{thm:width}).} Fix $n = m + 3$ with $m \ge 2$. From the $N = 2^k$-vertex de~Bruijn directed graph (Section~\ref{sec:network}), we build a compact 3D handlebody $H_k \subset B^3$ from finitely many metric models; a local Poincar\'e inequality on $H_k \times (S^m, d^2\rd_m)$ bounds the graph cut below by $P(U)$ with constant $C_d$ independent of $k$. In Section~\ref{sec:closing}, we shrink the $S^m$ fiber from $d$ to a tiny $e$ across an outer collar of $\partial H_k$, cap $\partial B^3 \times S^m$ by $S^2 \times D^{m+1}$ to obtain $M_k \cong S^n$ with $|M_k| < \frac{11}{10}NV_0$ and $R_{M_k} > 0$, and deform $M_k$ through PSC metrics to $\rd_n$. Lemma~\ref{lem:collar} then yields $W(M_k)/E \ge c_n 2^{k/n}/k \to \infty$ as $k \to \infty$.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.92, every node/.style={font=\footnotesize}]
+  % Left panel: Smoothed join profile (Theorem 1)
+  \draw[->] (-0.2,0) -- (5.6,0) node[right] {$t$};
+  \draw[->] (0,-0.2) -- (0,2.7) node[above] {$b(t)$};
+  \draw[dashed] (0,0.8) -- (5.3,0.8);
+  \node[left] at (0,0.8) {$1$};
+  \draw[dashed] (0,2.2) -- (3.1,2.2);
+  \node[left] at (0,2.2) {$B$};
+  % b(t) curve
+  \draw[very thick] (0,0.8) -- (0.45,0.8) .. controls (0.62,0.8) and (0.72,2.2) .. (0.90,2.2) -- (3.05,2.2) .. controls (3.35,2.2) and (3.55,0.8) .. (3.9,0.8) -- (5.3,0.8);
+  % Tick marks
+  \draw (2.25,0.08) -- (2.25,-0.08) node[below] {$\rho$};
+  \draw (3.05,0.08) -- (3.05,-0.08) node[below] {$C/n$};
+  \draw (3.9,0.08) -- (3.9,-0.08) node[below] {$2C/n$};
+  \draw (5.3,0.08) -- (5.3,-0.08) node[below] {$\pi/2$};
+  % Annotations for u(t)
+  \draw[<->] (1.05,1.25) -- (2.25,1.25);
+  \node[above] at (1.65,1.25) {$u:0\to 1$};
+  \node at (4.6,1.45) {$b=1,\,u=1$};
+  \node[font=\small\bfseries] at (2.7,3.65) {Theorem~1: Join $S^2*S^{n-3}$};
+
+  % Right panel: Handlebody + fiber closing (Theorem 2)
+  \begin{scope}[xshift=7.4cm]
+    \draw[thick] (2.9,1.35) ellipse (2.55 and 1.45);
+    \node[below] at (2.9,-0.22) {$B^3$ (capped by $S^2\times D^{m+1}$)};
+    % Collar J region label
+    \node at (4.55,1.72) {$J\ (f=e)$};
+    % Handlebody H_k stylized
+    \draw[thick, fill=black!8] (1.65,1.82) circle (0.34);
+    \draw[thick, fill=black!8] (3.15,1.82) circle (0.34);
+    \draw[thick, fill=black!8] (2.40,0.85) circle (0.34);
+    \draw[thick] (1.99,1.89) -- (2.81,1.89);
+    \draw[thick] (1.99,1.75) -- (2.81,1.75);
+    \draw[thick] (1.84,1.53) -- (2.18,1.12);
+    \draw[thick] (1.73,1.45) -- (2.07,1.04);
+    \draw[thick] (2.96,1.53) -- (2.62,1.12);
+    \draw[thick] (3.07,1.45) -- (2.73,1.04);
+    \node at (2.40,2.42) {$H_k$ ($f=d$)};
+    \node[right, align=left] at (3.08,0.82) {collar\\($d\!\to\!e$)};
+    \draw[->, thin] (3.08,0.82) -- (2.78,0.84);
+    \node[font=\small\bfseries] at (2.8,3.65) {Theorem~2: $H_k\subset B^3$ with $S^m$ fiber};
+  \end{scope}
+
+  % Bottom dependency diagram
+  \begin{scope}[yshift=-2.65cm]
+    \node[draw, rounded corners=2pt, inner sep=3.5pt] (L1) at (1.1,0.95) {Lem.~\ref{lem:seed} (2D seed)};
+    \node[draw, rounded corners=2pt, inner sep=3.5pt] (L2) at (4.1,0.95) {Lem.~\ref{lem:join} (Join)};
+    \node[draw, rounded corners=2pt, inner sep=3.5pt] (L3) at (7.3,0.95) {Lem.~\ref{lem:length} (Geodesics)};
+    \node[draw, rounded corners=2pt, inner sep=3.5pt] (T1) at (11.1,0.95) {\textbf{Thm.~\ref{thm:main}}};
+    \node[draw, rounded corners=2pt, inner sep=3.5pt] (L4) at (7.3,-0.25) {Lem.~\ref{lem:collar} (Collar+DEC/SEC)};
+    \node[draw, rounded corners=2pt, inner sep=3.5pt] (S6) at (2.6,-0.25) {Sec.~\ref{sec:width} ($H_k \times S^m \subset S^n$)};
+    \node[draw, rounded corners=2pt, inner sep=3.5pt] (T2) at (11.1,-0.25) {\textbf{Thm.~\ref{thm:width}}};
+    \draw[-{Stealth}] (L1) -- (L2);
+    \draw[-{Stealth}] (L2) -- (L3);
+    \draw[-{Stealth}] (L3) -- (T1);
+    \draw[-{Stealth}] (L2) -- (L4);
+    \draw[-{Stealth}] (L4) -- (T1);
+    \draw[-{Stealth}] (S6) -- (L4);
+    \draw[-{Stealth}] (L4) -- (T2);
+  \end{scope}
+\end{tikzpicture}
+\vspace{8pt}
+\caption{Geometric constructions and lemma dependency map. Top left: radial stretch $b(t)$ and metric transition $u(t)$ on the smoothed join of Theorem~\ref{thm:main}. Top right: de~Bruijn handlebody $H_k$ inside the ball $B^3$ with variable fiber radius $f$ for Theorem~\ref{thm:width}. Bottom: dependency flow linking both constructions through the shared Moser-collar and spacetime realization of Lemma~\ref{lem:collar}.}
+\label{fig:overview}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}l >{\raggedright\arraybackslash}p{2.7cm} >{\raggedright\arraybackslash}p{5.7cm} >{\raggedright\arraybackslash}p{3.2cm}@{}}
+\toprule
+Symbol & Role & Choice / range & Dependencies \\
+\midrule
+$D, n, m$ & Dimensions & $D=n+2$, $m=n-3$ ($m\ge 2$ in Thm.~\ref{thm:width}) & Input \\
+$\rd_j, \A_j$ & Unit round $S^j$ & Standard metric and volume on $S^j$ & $j$ \\
+$M, Q_A, Q_E$ & Mass, ratios & $M=16\pi E/(n\A_n)$, eq.~\eqref{eq:ratios-def} & Derived \\
+$q, \alpha$ & Geodesic targets & $1<q<2\sqrt{3}/\pi$, $\pi/(2\sqrt{3})<\alpha<1/q$ & Input / $q$ \\
+$\kappa, B, L, C$ & Join scales & $B^{-2}<\kappa/2$; $L$ large; $C^2>2B^2(8+4JB)$ & $h_v, \eta$ (indep.\ of $n$) \\
+$\rho$ & Join cutoff & $\rho = n^{-5}$ & $n$ \\
+$r_0, \xi, \delta, L_0, k$ & Collar and tail & $r_0^n=\vol_g/\A_n$; $\delta\le\frac{1}{2}$, $(1+2\delta)^{n-1}<1+\xi$ & $g, \xi$ ($L_0$ large, $k$ small) \\
+$N, T, d, e$ & Network scales & $N=2^{k}$; $T$ large, $d$ small (indep.\ of $k$), $e$ small & $m, H, \eta$; $e$ after $k, J$ \\
+\bottomrule
+\end{tabular}
+\caption{Core notation and parameter choice order. In Section~\ref{sec:width}, the word length is written $k \ge 2$ ($N = 2^k$), distinct from the tail constant $k > 0$ in Lemma~\ref{lem:collar}; earlier constants never depend on later ones.}
+\label{tab:params}
+\end{table}
+
+\section{A two-dimensional input}
+\label{sec:seed}
+
+\begin{lemma}\label{lem:seed}
+For every $\alpha$ with $\pi/(2\sqrt{3}) < \alpha < 1$, there exists a smooth path $h_v$ ($0 \le v \le 1$) of positively curved metrics on $S^2$ with $h_0 = \rd_2$ and $h = h_1$ satisfying
+\[
+  \vol_h(S^2) < 4\pi\alpha,
+  \qquad
+  \text{every nonconstant closed $h$-geodesic has length } > 2\pi.
+\]
+\end{lemma}
+
+\begin{proof}
+We first realize a doubled flat equilateral triangle in a conformal chart on $S^2$, smooth its three cone points with nonnegative Gauss curvature without increasing area, verify by planar unfolding that every closed geodesic remains longer than $2\pi$, and finally interpolate conformally from $\rd_2$ to obtain strictly positive curvature along the whole path.
+
+Choose $d > 2\pi/\sqrt{3}$ close enough to $2\pi/\sqrt{3}$ that $\sqrt{3}\,d^2/2 < 4\pi\alpha$. Double a flat equilateral triangle of side length $d$ along its three edges. The resulting metric sphere is flat away from three cone points of cone angle $2\pi/3$ and has total area $\sqrt{3}\,d^2/2$.
+
+To realize this orbifold in a smooth conformal chart on $S^2 = \mathbb{C}\cup\{\infty\}$, consider
+\[
+  a^2 |z(z-1)|^{-4/3} |\dd z|^2
+\]
+for a suitable constant $a > 0$. On the upper half-plane, a primitive of $a z^{-2/3}(1-z)^{-2/3}\,\dd z$ maps the three real intervals $(-\infty,0)$, $(0,1)$, $(1,\infty)$ onto straight segments with finite limits at $0,1,\infty$ and interior corner angles $\pi/3$, hence maps the boundary homeomorphically onto the boundary of an equilateral triangle of side $d$ (choosing $a$ to match side length $d$). Applying the argument principle on interior curves approaching the boundary shows that each interior triangle point has a unique preimage and no exterior point has a preimage; Schwarz reflection across the real axis gives the second face. At each vertex, the primitive measured from the vertex equals a local holomorphic parameter to the power $1/3$ times a nonvanishing holomorphic function, so its cube defines a local holomorphic coordinate $w$ in which the metric takes the form $C^2|w|^{-4/3}|\dd w|^2$ for a constant $C > 0$ (using $1/z$ at $\infty$).
+
+Excise disjoint open cone disks of intrinsic radius $\varepsilon > 0$ around the three vertices, with $\varepsilon$ sufficiently small. In each coordinate disk, set $u = |w|$ and replace $V(u) = \log C - \frac{2}{3}\log u$ in $e^{2V}|\dd w|^2$ by a smooth radial function agreeing with $V$ near the outer circle and satisfying
+\[
+  u V'(u) = -\frac{2}{3}\chi(u),
+\]
+where $\chi$ is smooth, nondecreasing, $0 \le \chi \le 1$, $\chi = 0$ near $u=0$, and $\chi = 1$ near the outer circle. Since $V'(u)$ is increased relative to $-\frac{2}{3}/u$ while the outer boundary value is fixed, the new conformal factor is no larger than the old one, so total area does not increase. Near $u=0$ the factor $e^{2V}$ is constant, giving a smooth flat disk. Everywhere on the cap, the Gauss curvature is $K = -e^{-2V}(uV')'/u = \frac{2}{3}e^{-2V}\chi'(u)/u \ge 0$. Parameterizing the cap by intrinsic radial distance $r(u)$ from the center ($\dd r = e^V \dd u$), the circle of coordinate radius $u$ has circumference $2\pi\rho_{\mathrm{par}}(r)$ with $\rho_{\mathrm{par}} = u e^V$, whose radial derivative satisfies
+\[
+  \frac{\dd\rho_{\mathrm{par}}}{\dd r} = e^{-V}\frac{\dd}{\dd u}(u e^V) = 1 + uV'(u) = 1 - \frac{2}{3}\chi(u) \ge \frac{1}{3} > 0.
+\]
+Therefore no nonconstant closed geodesic lies entirely inside a cap: on a unit-speed geodesic $\gamma$, the polar angular momentum $L_0 = \rho_{\mathrm{par}}^2 \dot\phi$ is constant, and the radial equation reads $\ddot r = \rho_{\mathrm{par}} \rho_{\mathrm{par}}'(r) \dot\phi^2 \ge 0$, with strict inequality whenever $\dot\phi \ne 0$. If $\dot\phi \equiv 0$, $\gamma$ moves radially at unit speed and exits the cap in time at most $2\varepsilon$; if $\dot\phi \ne 0$, then at any positive maximum of $r$ one has $\ddot r > 0$, a contradiction.
+
+Now unfold the flat exterior region by successive reflections across triangle edges. The developed vertices form a triangular lattice of mesh $d$, colored by the three original vertex labels. In a lattice basis of length $d$ meeting at angle $\pi/3$, after permuting labels the color of lattice point $(i,j)$ is $i - j \bmod 3$. Reflection across any tiling edge exchanges the two vertices opposite the edge, and for each fundamental triangle edge those two opposite vertices have equal color modulo $3$; hence reflections preserve the coloring. Distinct lattice vertices have distance at least $d$, and distinct same-color vertices have distance at least $\sqrt{3}\,d$, because $4(i^2 + ij + j^2) = (2i+j)^2 + 3j^2$ and $i^2 + ij + j^2 \equiv (i-j)^2 \pmod{3}$, so $i-j \equiv 0 \pmod{3}$ forces $i^2 + ij + j^2 \ge 3$ for $(i,j) \ne (0,0)$.
+
+Consider any nonconstant closed unit-speed geodesic $\gamma$ of the smoothed metric. Each positive-length excursion of $\gamma$ outside the three closed caps develops to a straight segment joining two circles of radius $\varepsilon$ centered at distinct lattice vertices (a straight segment joining two points of the same circle lies inside its convex disk). Hence:
+\begin{itemize}
+  \item If $\gamma$ has two or more exterior excursions, its length is at least $2(d - 2\varepsilon)$.
+  \item If $\gamma$ has exactly one exterior excursion, both endpoints lie on the same cap (including the case of tangential contact, cut at the contact point), so the developed endpoints lie on circles of radius $\varepsilon$ around distinct same-color vertices, giving length at least $\sqrt{3}\,d - 2\varepsilon$.
+  \item If $\gamma$ misses all three closed caps, it cannot run along a triangle edge (whose continuation hits a vertex cap), so it begins inside an open face and develops to a straight segment whose terminal face copy is related to its initial face copy by a color-preserving, orientation-preserving isometry of the tiling taking the initial unit velocity to the terminal unit velocity. Any orientation-preserving planar isometry fixing a nonzero vector is a translation; since the geodesic is nonconstant and preserves vertex colors, the translation vector connects distinct same-color vertices and has length at least $\sqrt{3}\,d$.
+\end{itemize}
+Because $d > 2\pi/\sqrt{3}$ implies both $\sqrt{3}\,d > 2\pi$ and $2d > 4\pi/\sqrt{3} > 2\pi$, choosing $\varepsilon$ sufficiently small yields a uniform strict lower bound $\ell > 2\pi$ on all closed geodesics of the smoothed metric.
+
+Write the resulting smooth metric in the conformal class of the round sphere as $e^{2W}\rd_2$. For $0 \le v \le 1$, consider $e^{2vW}\rd_2$. In any Euclidean isothermal chart, substituting $\Gamma^k_{ij} = \delta^k_i V_j + \delta^k_j V_i - \delta_{ij}V_k$ gives $\Ric_{ij} = -\delta_{ij}\Delta V$, so the Gauss curvature of $e^{2vW}\rd_2$ is
+\[
+  K_v = e^{-2vW}\bigl(1 - v\Delta_{\rd_2} W\bigr) = e^{-2vW}\bigl((1-v) + v e^{2W} K_1\bigr).
+\]
+Since $K_1 \ge 0$, we have $K_v > 0$ for every $0 \le v < 1$. Moreover, the strict closed-geodesic length gap $> 2\pi$ persists for $v$ sufficiently close to $1$: if a sequence $v_j \to 1^-$ admitted unit-speed closed geodesics of periods $T_j \le 2\pi$, compactness of the unit tangent bundle would yield convergent initial data and a limiting period $T_\infty \in [0, 2\pi]$. The limit cannot have $T_\infty = 0$, because in a coordinate chart around the limit point the initial velocity is bounded away from zero and the geodesic acceleration is uniformly bounded, preventing small loops. Smooth dependence on parameters in the geodesic ODE would then produce a nonconstant closed geodesic of period $T_\infty \le 2\pi$ at $v = 1$, a contradiction. Since total area depends continuously on $v$ and equals $\le \sqrt{3}\,d^2/2 < 4\pi\alpha$ at $v = 1$, stopping at $v_* < 1$ sufficiently close to $1$ and rescaling $[0, v_*]$ to $[0, 1]$ yields the required path $h_v$.
+\end{proof}
+
+\section{Smoothing a join while keeping positive scalar curvature}
+\label{sec:join}
+
+Set $m = n - 3$ and parametrize the unit $n$-sphere in $\R^3 \oplus \R^{m+1}$ by $(\sin t\,x, \cos t\,y)$ with $x \in S^2$, $y \in S^m$, and $0 \le t \le \pi/2$. Write $s = \sin t$, $c = \cos t$, and set $\rho = n^{-5}$. All constants in this section depend only on the fixed path $h_v$ from Lemma~\ref{lem:seed} and a fixed cutoff function, independently of $n$.
+
+\begin{lemma}\label{lem:join}
+There exist constants $B > 1$ and $C > 1$, independent of $n$, such that for all sufficiently large $n$ there are smooth functions $1 \le b(t) \le B$ and $0 \le u(t) \le 1$ on $[0, \pi/2]$ satisfying
+\[
+  b = 1 \text{ near } 0 \text{ and for } t \ge 2C/n,
+  \qquad
+  u = 0 \text{ near } 0,
+  \qquad
+  u = 1 \text{ in a neighborhood of } [\rho, \pi/2],
+\]
+for which the smooth metric on $S^n$ given by
+\begin{equation}\label{eq:join}
+  g = b(t)^2 \dd t^2 + s^2 h_{u(t)} + c^2 \rd_m
+\end{equation}
+has strictly positive scalar curvature and is connected through smooth positive-scalar-curvature metrics to the unit round metric $\rd_n$. Moreover,
+\begin{align}
+  \tfrac{1}{2}\partial_t\bigl(s^2 h_{u(t)}\bigr) &\ge \tfrac{1}{2}\cot t\, s^2 h_{u(t)}
+    && (0 < t \le \rho), \label{eq:shape}\\
+  \frac{\vol_g(S^n)}{\A_n} &= \frac{\vol_h(S^2)}{4\pi} + O(n^{-3/2}). \label{eq:area}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+We define $u(t)$ and $b(t)$ on five consecutive intervals of $[0, \pi/2]$, record the general slice curvature identities \eqref{eq:slice}, verify $R > 0$ simultaneously along a deformation to $\rd_n$, and estimate the volume ratio via the join integral $I_n$.
+
+Fix a smooth nondecreasing cutoff $\eta \colon \R \to [0,1]$ equal to $0$ on $(-\infty, \delta_\eta]$ and $1$ on $[1-\delta_\eta, \infty)$ for some fixed $\delta_\eta \in (0, 1/4)$, and set $J = \|\eta'\|_\infty$. Let $\kappa = \min_{v \in [0,1],\, x \in S^2} K_{h_v}(x) > 0$, and fix $B > 1$ so that $B^{-2} < \kappa/2$. Choose a large constant $L \ge 1$ (fixed below) and set
+\[
+  u(t) = \eta\bigl(1 + L^{-1}\log(t/\rho)\bigr) \qquad (t > 0),
+\]
+with $u(0) = 0$. Since $\eta \equiv 0$ on $(-\infty, \delta_\eta]$ and $\eta \equiv 1$ on $[1-\delta_\eta, \infty)$, we have $u \equiv 0$ for $t \le \rho e^{-L}$ and $u \equiv 1$ on a neighborhood of $[\rho, \pi/2]$. For $n$ large enough that $\rho < C/n$, define $b(t)$ to increase smoothly from $1$ to $B$ on $[\rho e^{-L}/4, \rho e^{-L}/2]$, stay equal to $B$ on $[\rho e^{-L}/2, C/n]$, and decrease smoothly back to $1$ on $[C/n, 2C/n]$ by setting $b(t) = B - (B-1)\eta(nt/C - 1)$ for $t \ge C/n$. Near $t = 0$, $b \equiv 1$ and $h_{u(t)} \equiv \rd_2$, so $g$ coincides with the unit round metric $\rd_n$. Near $t = \pi/2$, $b \equiv 1$ and $u \equiv 1$; in the normal Cartesian coordinates $z = c y \in \R^{m+1}$ near $z = 0$, $g = |\dd z|^2 + (z\cdot\dd z)^2/(1-|z|^2) + (1-|z|^2)h$, which is smooth across $z = 0$.
+
+Throughout the paper we use the slice curvature identities for a metric $\epsilon\,\dd w^2 + k(w)$ with $\epsilon \in \{+1, -1\}$, second fundamental form $A = \frac{1}{2}k'$, and mean curvature $H = \tr_k A$ (primes denoting $\partial_w$):
+\begin{align}
+  \Ric_{ww} &= -H' - |A|^2,
+  \qquad
+  \Ric_{wi} = \nabla^j A_{ij} - \partial_i H, \nonumber\\
+  \Ric_{ij} &= \Ric(k)_{ij} - \epsilon\bigl(A'_{ij} + H A_{ij} - 2A_{i\ell}A^\ell_j\bigr), \nonumber\\
+  R &= R_k - \epsilon\bigl(2H' + H^2 + |A|^2\bigr). \label{eq:slice}
+\end{align}
+Indeed, relative to $k$, the only additional Christoffel symbols are $\Gamma^w_{ij} = -\epsilon A_{ij}$ and $\Gamma^i_{wj} = \Gamma^i_{jw} = A^i_j$. Substituting into $\Ric_{ab} = \partial_d\Gamma^d_{ab} - \partial_b\Gamma^d_{ad} + \Gamma^d_{df}\Gamma^f_{ab} - \Gamma^d_{bf}\Gamma^f_{ad}$ gives the first two lines, and tracing with $\tr_k A' = H' + 2|A|^2$ yields the scalar curvature identity \eqref{eq:slice}.
+
+Wherever $h_v$ is independent of $t$, set $H_0 = 2\cot t - m\tan t$. In proper radial distance $\dd w = b\,\dd t$, the principal curvatures of the $t$-slices are $\cot t/b$ (multiplicity $2$) and $-\tan t/b$ (multiplicity $m$). Substituting into \eqref{eq:slice} with $\epsilon = +1$ gives
+\begin{equation}\label{eq:scalar}
+  R = \frac{n(n-1)}{b^2}
+    + \frac{2(K_{h_v} - b^{-2})}{s^2}
+    + \frac{(1 - b^{-2})m(m-1)}{c^2}
+    + \frac{2H_0 b_t}{b^3}.
+\end{equation}
+We verify $R > 0$ on every subinterval of $[0, \pi/2]$ (and simultaneously along the deformation $v = \lambda u(t)$, $\lambda \in [0,1]$, to $v \equiv 0$):
+\begin{itemize}
+  \item \emph{Initial ramp $t \in [0, \rho e^{-L}/2]$.} Here $h_v = \rd_2$ ($K_{h_v} = 1$), $b \ge 1$, $b_t \ge 0$, and for large $n$ we have $H_0 = 2\cot t - m\tan t > 0$ on $(0, \rho]$. Every term in \eqref{eq:scalar} is nonnegative and the first term is strictly positive.
+  \item \emph{Transition plateau $t \in [\rho e^{-L}/2, \rho]$.} Here $b \equiv B$ is constant, so $b_t = 0$. The first and third terms of \eqref{eq:scalar} are nonnegative and the second is at least $2(\kappa - B^{-2})/s^2 > \kappa/s^2 \ge \kappa/t^2$. Allowing $v(t) = \lambda u(t)$ ($\lambda \in [0,1]$) introduces $F = \frac{1}{2}h_v^{-1}\partial_t h_v$ and $f = \tr F$. The shape operator on the $S^2$ block becomes $(\cot t\,I + F)/B$, adding to \eqref{eq:scalar} the exact perturbation
+  \[
+    -B^{-2}\bigl(2f_t + 2H_0 f + f^2 + 2\cot t\,f + \tr F^2\bigr).
+  \]
+  Because $|v_t| \le J/(Lt)$ and $|v_{tt}| \le (J + \|\eta''\|_\infty)/(Lt^2)$ uniformly for $\lambda \in [0,1]$ and $L \ge 1$, compactness of the smooth path $h_v$ yields $|F| = O(1/(Lt))$ and $|\partial_t F| = O(1/(Lt^2))$ with constants independent of $n$ and $\lambda$. On $(0, \rho]$, $|H_0| \le 3/t$ for large $n$. Choosing $L$ sufficiently large (independently of $n$) keeps the perturbation strictly smaller in magnitude than $\kappa/(2t^2)$ (hence $R > 0$) and enforces $\|F\|_{\mathrm{op}} \le \frac{1}{2}\cot t$, which gives $\frac{1}{2}\partial_t(s^2 h_u) = s^2(\cot t\,h_u + \frac{1}{2}\partial_t h_u) \ge \frac{1}{2}\cot t\,s^2 h_u$, proving \eqref{eq:shape}.
+  \item \emph{Constant plateau $t \in [\rho, C/n]$.} Here $b \equiv B$ and $v \equiv \lambda$ are constant, so $b_t = 0$, $K_{h_\lambda} \ge \kappa > B^{-2}$, and every term in \eqref{eq:scalar} is positive or nonnegative.
+  \item \emph{Outer ramp $t \in [C/n, 2C/n]$.} Here $v \equiv \lambda$ is constant ($K_{h_\lambda} \ge \kappa > 0$), $1 \le b \le B$, $-JBn/C \le b_t \le 0$, and for large $n$ we have $s \ge t/2 \ge C/(2n)$. Since $K_{h_\lambda} > 0$ and $b \ge 1$, the second term satisfies $2(K_{h_\lambda} - b^{-2})/s^2 \ge -2/s^2 \ge -8n^2/C^2$. For the fourth term, if $H_0 \le 0$ then $2H_0 b_t/b^3 \ge 0$; if $H_0 > 0$, then $H_0 \le 2\cot t \le 2/t \le 2n/C$, so $2H_0 b_t/b^3 \ge -4JBn^2/C^2$. The third term is nonnegative. Hence
+  \[
+    R \ge \frac{n(n-1)}{B^2} - \frac{(8 + 4JB)n^2}{C^2} > 0
+  \]
+  as soon as we fix $C$ with $C^2 > 2B^2(8 + 4JB)$ and take $n$ large (using $n(n-1) \ge n^2/2$ for $n \ge 2$).
+  \item \emph{Outer region $t \in [2C/n, \pi/2]$.} Here $b \equiv 1$ and $v \equiv \lambda$ are constant, so $R = n(n-1) + 2(K_{h_\lambda} - 1)/s^2 \ge n(n-1) - 2/\sin^2(2C/n) \ge n(n-1) - 2n^2/C^2 > 0$ since $C^2 > 16$.
+\end{itemize}
+Decreasing $\lambda$ from $1$ to $0$ deforms $g$ through PSC metrics to $b^2 \dd t^2 + s^2 \rd_2 + c^2 \rd_m$. Then deforming $b$ to $1$ via $b_\mu = 1 + \mu(b-1)$ ($\mu \in [0,1]$) preserves $K_{h_0} = 1 \ge b_\mu^{-2}$, $1 \le b_\mu \le B$, $b_{\mu,t} \ge 0$ on the inner ramp, and $-JBn/C \le b_{\mu,t} \le 0$ on $[C/n, 2C/n]$, so $R > 0$ holds throughout. Concatenating and reparametrizing with smooth flat-endpoint cutoffs yields a smooth PSC path from $g$ to $\rd_n$.
+
+Finally, $\A_n = 4\pi \A_m I_n$ where $I_n = \int_0^{\pi/2} s^2 c^m\,\dd t$. On $0 \le t \le n^{-1/2}$, we have $s \ge t/2$ and $c^m \ge (1 - t^2/2)^m \ge (1 - 1/(2n))^n \ge 1/2$ for large $n$, so $I_n \ge \frac{1}{8}\int_0^{n^{-1/2}} t^2\,\dd t = \frac{1}{24}n^{-3/2}$. The unmodified join ($b\equiv 1$, $u\equiv 1$) has volume $\vol_h(S^2)\A_m I_n$. On $[0, 2C/n]$, the volume density difference is bounded by a constant multiple of $\A_m t^2$, so the total volume difference is $O(\A_m n^{-3})$. Dividing by $\A_n = 4\pi\A_m I_n \ge \frac{\pi}{6}\A_m n^{-3/2}$ gives \eqref{eq:area}.
+\end{proof}
+
+\section{The closed-geodesic length estimate}
+\label{sec:length}
+
+\begin{lemma}\label{lem:length}
+For the metrics $g$ of Lemma~\ref{lem:join}, every nonconstant closed geodesic has length at least $2\pi(1 - O(n^{-2}))$, with an implicit constant independent of the geodesic and of $n$.
+\end{lemma}
+
+\begin{proof}
+Let $\gamma(\tau)$ be a unit-speed closed geodesic of $(S^n, g)$, with dots denoting $\dd/\dd\tau$. On the open set where $c = \cos t > 0$, the Lagrangian depends on $y \in S^m$ only through $c^2|\dot y|_{\rd_m}^2$, so the Euler--Lagrange equation gives $D_\tau(c^2\dot y) = 0$ in $(S^m, \rd_m)$. Thus the angular momentum norm $a = c^2|\dot y|_{\rd_m} \in [0, 1]$ is constant along $\gamma$, extending smoothly across $t = 0$ (where $c = 1$) as the norm of the conserved skew tensor $z \wedge \dot z$ for $z = c y \in \R^{m+1}$ (and extending across $t = \pi/2$ where $z = 0$ with $a = 0$).
+
+\emph{Case 1: $a^2 \ge 1 - n^{-2}$.} Since $a > 0$, unit speed gives $c \ge a > 0$, so $\gamma$ never meets $t = \pi/2$, and $y(\tau)$ moves monotonically along a fixed oriented great circle of $(S^m, \rd_m)$ with angular speed
+\begin{equation}\label{eq:speed}
+  \dot\theta = \frac{a}{c^2} \le \frac{1}{a}.
+\end{equation}
+Because $\gamma$ closes, the total angular advance $\int \dot\theta\,\dd\tau$ is a positive integer multiple of $2\pi$, so the length of $\gamma$ is at least $2\pi a \ge 2\pi\sqrt{1 - n^{-2}} = 2\pi(1 - O(n^{-2}))$.
+
+\emph{Case 2: $a = 0$ and $\gamma$ lies in $t = \pi/2$.} Near $t = \pi/2$, the reflection $z \mapsto -z$ is an isometry whose fixed-point set $\{z = 0\} = \{t = \pi/2\}$ is therefore totally geodesic and isometric to $(S^2, h)$. By Lemma~\ref{lem:seed}, every nonconstant closed geodesic in $\{t = \pi/2\}$ has length strictly greater than $2\pi$.
+
+\emph{Case 3: $a^2 < 1 - n^{-2}$ and $\gamma$ is not contained in $\{t = \pi/2\}$.} First, $\gamma$ cannot remain inside $\{t \le \rho\}$. Indeed, at any point with $0 < t \le \rho$ and $\dot t = 0$, unit speed gives $s^2 h_u(\dot x, \dot x) = 1 - a^2/c^2$, so the radial Euler--Lagrange equation and \eqref{eq:shape} yield
+\begin{equation}\label{eq:small}
+  b^2 \ddot t
+  = \tfrac{1}{2}\partial_t\bigl(s^2 h_u\bigr)(\dot x, \dot x) - s c |\dot y|_{\rd_m}^2
+  \ge \tfrac{1}{2}\cot t\left(1 - \frac{a^2}{c^2}\right) - \tan t\,\frac{a^2}{c^2} > 0
+\end{equation}
+for large $n$, because $1 - a^2/c^2 \ge n^{-2} - \sin^2\rho \ge n^{-2} - \rho^2$, $\cot t \ge 1/(2t)$, $\tan t \le 2t$, and $\rho = n^{-5}$ gives $\frac{1}{4t}(n^{-2}-\rho^2) - 2t > 0$. This excludes both any constant-$t$ curve in $(0, \rho]$ and any positive local maximum of $t$ in $(0, \rho]$. A geodesic remaining at $t \equiv 0$ moves at unit speed in $(S^m, \rd_m)$ and has $a = 1$, excluded here. (A geodesic passing through $t = 0$ has a V-shaped minimum there, not a positive maximum.)
+
+Thus $\gamma$ must enter $\{t > \rho\}$. On every connected component of $\gamma$ in $\{t \ge \rho\}$, we have $u \equiv 1$, so the $S^2$ angular momentum $p = s^2|\dot x|_h \in [0, 1]$ is also conserved (and extends smoothly across any crossing of $t = \pi/2$). Setting $X = \sin^2 t$, unit speed $b^2\dot t^2 + p^2/X + a^2/(1-X) = 1$ becomes
+\begin{equation}\label{eq:motion}
+  b^2 \dot X^2 = 4\bigl(X(1-X) - p^2(1-X) - a^2 X\bigr) = 4(X - X_-)(X_+ - X),
+\end{equation}
+where the roots $0 \le X_- \le X_+ \le 1$ satisfy
+\[
+  X_- + X_+ = 1 + p^2 - a^2,
+  \qquad
+  X_- X_+ = p^2,
+  \qquad
+  (1 - X_-)(1 - X_+) = a^2.
+\]
+If $X_- = X_+$, then $t \in (\rho, \pi/2)$ is constant along $\gamma$; vanishing of the radial acceleration gives $p^2/X^2 = a^2/(1-X)^2$, and unit speed then forces $a/(1-X) = 1$, hence $\dot\theta = 1$ and length at least $2\pi$. (When $a = 0$, $X_- = p^2$ and $X_+ = 1$, so $X_- = X_+$ would mean $t \equiv \pi/2$, already covered in Case~2.)
+
+Hence $X_- < X_+$. Every interior turning point $X = X_\pm \in (0, 1)$ is simple and reverses $\dot X$ by the radial geodesic equation; when $a = 0$, $X_+ = 1$ corresponds to a transverse crossing of $\{z = 0\}$ with $\dot z \ne 0$, which reverses $y \mapsto -y$ and reverses $\dot X$. Moreover, because $u \equiv 1$ in a neighborhood of $t = \rho$, any point with $t = \rho$ and $\dot t = 0$ satisfies \eqref{eq:small} and is therefore a strict local minimum of $t$, with $X_- = \sin^2\rho$; by ODE uniqueness and conservation of $(a, p)$, such a geodesic remains in $\{t \ge \rho\}$ forever.
+
+Define an \emph{outer excursion} of $\gamma$ as a maximal radial half-cycle-and-return in $\{t \ge \rho\}$: either a full oscillation from $X_-$ to $X_+$ and back (if $\gamma$ stays in $\{t \ge \rho\}$, cut at its radial minima), or a connected component of $\gamma \cap \{t \ge \rho\}$ rising from $X = \sin^2\rho$ to $X_+$ and returning to $\sin^2\rho$ (if $\gamma$ enters $\{t < \rho\}$). Introduce the comparison parameter $v$ along an outer excursion by $\dd\tau = b\,\dd v$. In $v$, equation \eqref{eq:motion} integrates to the exact unstretched trajectory
+\[
+  X(v) = X_- + (X_+ - X_-)\sin^2 v,
+\]
+running over $v \in [0, \pi]$ for a full excursion, or over $[v_0, \pi - v_0]$ for a truncated excursion where $\sin^2 v_0 = (\sin^2\rho - X_-)/(X_+ - X_-)$. For $a > 0$, the full comparison angular advance is
+\begin{equation}\label{eq:advance}
+  \int_0^\pi \frac{a\,\dd v}{1 - X(v)}
+  = 2a \int_0^\infty \frac{\dd w}{(1 - X_-) + (1 - X_+)w^2}
+  = \frac{\pi a}{\sqrt{(1 - X_-)(1 - X_+)}} = \pi,
+\end{equation}
+via $w = \tan v$ on $[0, \pi/2]$ and symmetry (valid also when $p = 0$, where $X_- = 0$ and $X_+ = 1 - a^2$).
+
+For any truncated excursion, $X_- \le \sin^2\rho \le \rho^2$, while $2X_+ \ge X_- + X_+ = 1 + p^2 - a^2 \ge 1 - a^2 > n^{-2}$, giving $X_+ - X_- \ge \frac{1}{2n^2} - \rho^2 \ge \frac{1}{4n^2}$ for $n \ge 2$. Therefore $\sin v_0 \le \rho / (1/(2n)) = 2n\rho = 2n^{-4} \le 1/2$, and hence $2v_0 = 2\arcsin(\sin v_0) \le 8n\rho$. The $v$-length of every outer excursion is thus at least $\pi - 8n\rho$, and its actual $\tau$-length satisfies
+\begin{equation}\label{eq:cost}
+  \int_{\mathrm{excursion}} b\,\dd v
+  \ge \pi - 8n\rho + \int_{\mathrm{excursion}} (b - 1)\,\dd v.
+\end{equation}
+Because $\gamma$ is periodic and enters $\{t > \rho\}$, it decomposes into a finite positive number of outer excursions (plus any inner pieces in $\{t < \rho\}$). If there are two or more outer excursions, \eqref{eq:cost} immediately yields length $\ge 2(\pi - 8n\rho) = 2\pi(1 - O(n^{-4}))$. When $a = 0$, $y$ is constant away from $\{z=0\}$ and reverses sign $y \mapsto -y$ at each crossing of $\{z = 0\}$ ($X_+ = 1$); since each outer excursion contains exactly one crossing and $\gamma$ closes, there must be an even number of excursions (at least two).
+
+In the sole remaining subcase, $a > 0$ and $\gamma$ has exactly one outer excursion. Let $T_{\mathrm{in}} \ge 0$ be the total $\tau$-time spent in $\{t < \rho\}$, and define
+\[
+  U = T_{\mathrm{in}} + \int_{\mathrm{excursion}} (b - 1)\,\dd v.
+\]
+The total angular advance of $y$ along $\gamma$ is
+\[
+  \int_{\{t<\rho\}} \frac{a}{c^2}\,\dd\tau
+  + \int_{\mathrm{excursion}} \frac{a}{c^2}\,\dd v
+  + \int_{\mathrm{excursion}} \frac{a}{c^2}(b - 1)\,\dd v.
+\]
+The middle integral is at most $\pi$ by \eqref{eq:advance}. Since $b - 1 = 0$ for $t \ge 2C/n$ and $\rho < 2C/n$, both remaining integrands are supported on $\{t \le 2C/n\}$, where $a/c^2 \le \sec^2(2C/n)$. Closure requires total angular advance at least $2\pi$, so
+\[
+  2\pi \le \pi + U\sec^2(2C/n)
+  \implies
+  U \ge \pi\cos^2(2C/n).
+\]
+Combining this with \eqref{eq:cost} gives
+\begin{align*}
+  \operatorname{length}(\gamma)
+  &= T_{\mathrm{in}} + \int_{\mathrm{excursion}} b\,\dd v
+  \ge (\pi - 8n\rho) + U \\
+  &\ge \pi - 8n\rho + \pi\cos^2(2C/n)
+  = 2\pi - 8n^{-4} - \pi\sin^2(2C/n),
+\end{align*}
+which is $2\pi(1 - O(n^{-2}))$ uniformly over all geodesics.
+\end{proof}
+
+Great circles at $t = 0$ have length $2\pi$ because $g$ is round near $t = 0$, and the infimum $\ell(g)$ of nonconstant closed-geodesic lengths is attained by compactness of unit initial data (as in Lemma~\ref{lem:seed}). Equations \eqref{eq:area} and Lemma~\ref{lem:length} therefore yield
+\begin{equation}\label{eq:ratio}
+  \lim_{n\to\infty} Q_A(g)
+  = \lim_{n\to\infty} \frac{(\ell(g)/(2\pi))^n}{\vol_g(S^n)/\A_n}
+  = \frac{4\pi}{\vol_h(S^2)} > \frac{1}{\alpha}.
+\end{equation}
+Notice that the $O(n^{-2})$ length loss survives the $n$-th power even when the radial stretch $B$ required by Lemma~\ref{lem:seed} is large.
+
+\section{Attaching an exterior of small ADM energy and strict energy conditions}
+\label{sec:collar}
+
+The following extension lemma adapts the long-collar method of \cite{MS,CPM} and the positive-tail spacetime realization of \cite{DA} to arbitrary horizon dimension $n \ge 2$.
+
+\begin{lemma}\label{lem:collar}
+Let $g$ be a smooth metric on $S^n$ ($n \ge 2$) connected to the unit round metric $\rd_n$ by a smooth path of positive-scalar-curvature metrics. Set $r_0 = (\vol_g(S^n)/\A_n)^{1/n}$. For every $\xi > 0$, there exist smooth, complete, two-ended asymptotically flat time-symmetric initial data $(M^{n+1}, q)$ with strictly positive scalar curvature and a connected, strictly stable outermost minimal $n$-sphere $(S^n, g) \subset (M^{n+1}, q)$ whose ADM mass parameter $M = 16\pi E/(n\A_n)$ on each end satisfies
+\[
+  r_0^{n-1} < M < (1 + \xi)r_0^{n-1}.
+\]
+Moreover, $(M^{n+1}, q)$ embeds as the $T = 0$ Cauchy hypersurface of a smooth globally hyperbolic spacetime $((-T_0, T_0)\times M^{n+1}, \barg)$ satisfying the strict dominant, weak, null, and strong energy conditions everywhere, on which $(S^n, g)$ is an outermost apparent horizon for either end.
+\end{lemma}
+
+\begin{proof}
+Rescale each metric along the given PSC path to have total volume $\A_n$, and reparametrize the path parameter $v \in [0, 1]$ so the path is constant near $v = 0$ and $v = 1$. We first apply Moser's trick to obtain a smooth PSC path $\gamma_v$ with \emph{constant volume form}, $\gamma_0 = r_0^{-2} g$, and $\gamma_1$ isometric to $\rd_n$. Let $\omega_v$ be the volume forms of the rescaled path; then $\int_{S^n} \partial_v\omega_v = 0$ and $\partial_v\omega_v = 0$ near $v = 0, 1$. Cover $S^n$ by two punctured-sphere Euclidean charts $U_+, U_-$ omitting opposite poles, and split $\partial_v\omega_v = \tau_v^+ + \tau_v^-$ with a subordinate partition of unity. Fix a compactly supported $n$-form $\sigma_0$ of integral $1$ in $U_+ \cap U_-$, and replace $(\tau_v^+, \tau_v^-)$ by $(\tau_v^+ - c_v\sigma_0, \tau_v^- + c_v\sigma_0)$ where $c_v = \int \tau_v^+$. Each summand now has compact support in a Euclidean chart and integral zero. On $\R^n$, any smooth compactly supported $F$ with $\int F = 0$ is the divergence of a smooth compactly supported vector field depending linearly and smoothly on $F$: define $F_1(x') = \int_{-\infty}^\infty F(t, x')\,\dd t$, fix $\psi \in C_c^\infty(\R)$ with $\int \psi = 1$, take first component $\int_{-\infty}^{x_1}(F(t,x') - \psi(t)F_1(x'))\,\dd t$, and take the remaining components to be $\psi(x_1)$ times an $(n-1)$-dimensional solution for $F_1$ (with the indefinite integral from $-\infty$ in dimension $1$). Contracting these vector fields with the coordinate volume forms and summing yields smooth $(n-1)$-forms $\beta_v$ with $\dd\beta_v = \partial_v\omega_v$, vanishing near $v = 0, 1$. The flow $\Phi_v$ ($\Phi_0 = \mathrm{id}$) of the time-dependent vector field $Y_v$ defined by $\iota_{Y_v}\omega_v = -\beta_v$ exists on $[0, 1]$ by compactness, is constant near $v = 0, 1$, and satisfies $\partial_v(\Phi_v^*\omega_v) = \Phi_v^*(\partial_v\omega_v + \dd\iota_{Y_v}\omega_v) = 0$. Setting $\gamma_v = \Phi_v^*(\text{rescaled metric})$ gives $\gamma_0 = r_0^{-2} g$, $\gamma_1 = \Phi_1^*\rd_n$ (isometric to $\rd_n$ via $\Phi_1$), and $\tr_{\gamma_v}\partial_v\gamma_v = 0$ pointwise everywhere.
+
+Choose $\delta \in (0, 1/2]$ small enough that $(1 + 2\delta)^{n-1} < 1 + \xi$. On the collar $[0, L_0] \times S^n$, set
+\[
+  q_{\mathrm{sp}} = \dd w^2 + r(w)^2 \gamma_{w/L_0},
+  \qquad
+  r(w) = r_0\bigl(1 + \delta w^2 / L_0^2\bigr).
+\]
+Because $\tr_{\gamma}\partial_v\gamma = 0$, the mean curvature toward increasing $w$ is $H = n r'/r$ and the squared norm of the second fundamental form is $|A|^2 = n(r'/r)^2 + |\partial_v\gamma|_\gamma^2/(4L_0^2)$. By \eqref{eq:slice} with $\epsilon = +1$,
+\[
+  R_{\mathrm{sp}} = \frac{R_\gamma}{r^2} - 2n\frac{r''}{r} - n(n-1)\left(\frac{r'}{r}\right)^2 - \frac{|\partial_v\gamma|_\gamma^2}{4L_0^2} > 0
+\]
+for sufficiently large $L_0$, since $\min R_\gamma/r^2 > 0$ while the remaining terms are uniformly $O(L_0^{-2})$.
+
+Because $\gamma_v \equiv \gamma_1 = \Phi_1^*\rd_n$ near $v = 1$, near $w = L_0$ we may change coordinate to $r = r(w)$, using $(r')^2 = 4\delta r_0(r - r_0)/L_0^2$, to write
+\begin{equation}\label{eq:tail}
+  q_{\mathrm{sp}} = \frac{\dd r^2}{1 - \mu(r)/r^{n-1}} + r^2\gamma_1,
+  \qquad
+  \mu_0(r) = r^{n-1}\left(1 - \frac{4\delta r_0(r - r_0)}{L_0^2}\right).
+\end{equation}
+On any metric of the form \eqref{eq:tail}, \eqref{eq:slice} yields $R_{\mathrm{sp}} = n\mu'(r)/r^n$ (primes now denoting $\partial_r$). Set $r_i = (1 + i\delta)r_0$ for $i = 1, 2$ (so $r(L_0) = r_1$). Increasing $L_0$ if needed ensures $0 < \mu_0'(r) < (n-1)r^{n-2}$ on $[r_1, r_2]$ and $\mu_0(r_1) > r_0^{n-1}$. Choose $k > 0$ small enough that
+\[
+  k < (n-1)r_1^n,
+  \qquad
+  r_2^{n-1} + k/r_2 < (1 + \xi)r_0^{n-1}.
+\]
+Extend $\mu$ smoothly past $r_1$ by integrating a convex combination of $\mu_0'(r)$ and $k/r^2$ on $[r_1, r_2]$ whose weights are constant ($1$ near $r_1$ and $0$ near $r_2$), and setting $\mu'(r) = k/r^2$ for $r \ge r_2$. Then $\mu = \mu_0$ near $r_1$ (making the gluing $C^\infty$), $0 < \mu'(r) < (n-1)r^{n-2}$ everywhere on $[r_1, \infty)$, and $0 < \mu(r) < r^{n-1}$ persists everywhere. For $r \ge r_2$,
+\[
+  \mu(r) = \mu_\infty - \frac{k}{r},
+  \qquad
+  r_0^{n-1} < \mu_\infty = \mu(r_2) + \frac{k}{r_2} < (1 + \xi)r_0^{n-1},
+\]
+with infinite proper length and strictly positive scalar curvature $R_{\mathrm{sp}} = nk/r^{n+2}$. In Euclidean coordinates $x \in \R^{n+1}$ associated to the round metric $\gamma_1$ (via $\Phi_1$), \eqref{eq:tail} reads $q_{ij} = \delta_{ij} + F(r)\nu_i\nu_j$ with $\nu = x/r$ and $F = \mu/(r^{n-1}-\mu) = \mu_\infty r^{1-n} + O(r^{-n})$. Using $\partial_i\nu_j = (\delta_{ij}-\nu_i\nu_j)/r$ and $\partial_j\nu_j = n/r$, we compute $(\partial_j q_{ij} - \partial_i q_{jj})\nu_i = nF/r$. Integrating over $S^n_r$, dividing by $16\pi$, and letting $r \to \infty$ gives $E = n\A_n\mu_\infty/(16\pi)$, hence $M = \mu_\infty \in (r_0^{n-1}, (1+\xi)r_0^{n-1})$.
+
+\paragraph{Horizon stability and outermostness.}
+Reflect evenly across $w = 0$ (smooth because $\gamma_{w/L_0} \equiv \gamma_0$ near $w = 0$ and $r(w)$ is even) to obtain a complete smooth two-ended manifold $(M^{n+1}, q)$ with $R_q > 0$. The central sphere $S = \{w = 0\}$ is totally geodesic with induced metric $g$. On any normal graph $w = \lambda f$ ($f \in C^\infty(S)$), the induced volume element relative to $\dd\vol_g$ is $(r(\lambda f)/r_0)^n\sqrt{1 + \lambda^2(r_0/r(\lambda f))^2|\nabla f|_g^2}$, whose second variation at $\lambda = 0$ is
+\[
+  \int_S \left(|\nabla f|_g^2 + \frac{2n\delta}{L_0^2}f^2\right)\dd\vol_g > 0
+\]
+for every nonzero $f$, proving strict stability. Continuing $w$ as proper distance into the end, every slice $\Sigma_w$ ($w > 0$) has strictly positive mean curvature $H(\Sigma_w) > 0$ toward the positive end. If a compact hypersurface $\Sigma$ reaches a positive maximum $w_{\max} > 0$, then at a maximizing point $\Sigma$ is tangent to $\Sigma_{w_{\max}}$ from the inside and satisfies $\Delta_\Sigma w = H(\Sigma_{w_{\max}}) - H_\Sigma$ (with normal pointing toward increasing $w$). Thus $H_\Sigma \le 0$ would force $\Delta_\Sigma w > 0$, contradicting the maximum principle. Hence no minimal surface or weakly outer trapped surface enters $\{w > 0\}$; by reflection, the same holds for the other end, and slices at small $w < 0$ have negative outgoing expansion.
+
+\paragraph{Spacetime realization and strict energy conditions.}
+On $(-T_0, T_0) \times M^{n+1}$, define the Lorentzian metric and divergence-free stress-energy tensor
+\begin{equation}\label{eq:spacetime}
+  \barg = -\dd T^2 + h(T),
+  \qquad
+  h(T) = q + T^2 P,
+  \qquad
+  P = -\Ric(q) + \frac{R_q}{2n}q,
+  \qquad
+  \mathcal{T} = \frac{G(\barg)}{8\pi}.
+\end{equation}
+Because $P$ is smooth and bounded on $M^{n+1}$, taking $T_0 > 0$ small ensures $\frac{1}{2}q \le h(T) \le 2q$ everywhere. The slice $T = 0$ is time-symmetric ($A|_{T=0} = 0$, $A'|_{T=0} = P$). At $T = 0$, $\tr_q P = -\frac{n-1}{2n}R_q$, and \eqref{eq:slice} with $\epsilon = -1$ gives
+\[
+  \Ric_{00} = -\tr_q P = \frac{n-1}{2n}R_q,
+  \qquad
+  \Ric_{0i} = 0,
+  \qquad
+  \Ric_{ij} = \Ric(q)_{ij} + P_{ij} = \frac{R_q}{2n}q_{ij},
+\]
+whence $R_{\barg}|_{T=0} = R_q/n$, $G_{00}|_{T=0} = R_q/2 > 0$, $G_{0i}|_{T=0} = 0$, and $G_{ij}|_{T=0} = 0$.
+
+On both asymptotically flat ends ($r \ge r_2$), Cartesian differentiation of \eqref{eq:tail} yields $\partial^j P = O(r^{-n-1-j})$ for $j = 0, 1, 2$. Therefore $\Ric(h(T)) - \Ric(q) = O(T^2 r^{-n-3})$, $A = TP$, $A' = P$, $H' = \tr_q P + O(T^2 r^{-2n-2})$, and $|A|^2, HA = O(T^2 r^{-2n-2}) \subset O(T^2 r^{-n-3})$ (since $2n+2 \ge n+3$ for $n \ge 2$). Moreover, by the contracted Bianchi identity $\nabla^j \Ric(q)_{ij} = \frac{1}{2}\partial_i R_q$, the linear-in-$T$ term of $\Ric_{0i}$ cancels identically:
+\[
+  \nabla^j P_{ij} - \partial_i(\tr_q P) = \left(-\frac{1}{2} + \frac{1}{2n} + \frac{n-1}{2n}\right)\partial_i R_q = 0,
+\]
+so $\Ric_{0i} = G_{0i} = O(|T|^3 r^{-2n-3})$ (and in particular $O(|T|r^{-n-2})$). Substituting into \eqref{eq:slice} gives on both ends
+\begin{align*}
+  G_{00} &= \frac{nk}{2r^{n+2}} + O(T^2 r^{-n-3}),
+  & |G_{0\cdot}|_{h(T)} &= O(|T|^3 r^{-2n-3}), \\
+  \|G_{\mathrm{spatial}}\|_{h(T)} &= O(T^2 r^{-n-3}),
+  & \Ric_{00} &= \frac{(n-1)k}{2r^{n+2}} + O(T^2 r^{-2n-2}), \\
+  |\Ric_{0\cdot}|_{h(T)} &= O(|T|^3 r^{-2n-3}),
+  & \bigl\|\Ric_{\mathrm{spatial}} - \tfrac{k}{2r^{n+2}}h(T)\bigr\|_{h(T)} &= O(T^2 r^{-n-3}).
+\end{align*}
+Since $k > 0$ and every error decays strictly faster than $r^{-n-2}$ (with positive powers of $|T|$), shrinking $T_0 > 0$ ensures uniformly on both ends, and by continuity on the compact core, that
+\begin{align*}
+  G_{00} &> 2|G_{0\cdot}|_{h(T)} + \|G_{\mathrm{spatial}}\|_{h(T)}, \\
+  \Ric_{00} &> 2|\Ric_{0\cdot}|_{h(T)} + \left\|\Ric_{\mathrm{spatial}} - \frac{R_q}{2n}h(T)\right\|_{h(T)}
+\end{align*}
+in the $h(T)$-operator norm. For any future causal vector normalized to $u = (1, V)$ with $|V|_{h(T)} \le 1$, the energy-momentum current $-G^\mu{}_\nu u^\nu$ has time component $\ge G_{00} - |G_{0\cdot}|$ and spatial $h(T)$-norm $\le |G_{0\cdot}| + \|G_{\mathrm{spatial}}\|$, so it is strictly future timelike (strict DEC, which implies strict WEC and strict NEC). Simultaneously, $\Ric_{\barg}(u, u) = \Ric_{00} + 2\Ric_{0i}V^i + \Ric_{ij}V^iV^j > 0$ for every nonzero causal $u$, proving the strict strong energy condition (SEC).
+
+Finally, every future causal curve parametrized by $T$ has $q$-speed at most $\sqrt{2}$. Completeness of $(M^{n+1}, q)$ forces a limiting spatial point at any interior limiting time, allowing continuation across the strip; hence every inextendible causal curve crosses $\{T = 0\}$ exactly once, so $\{T = 0\}$ is a Cauchy hypersurface.
+\end{proof}
+
+\begin{remark}[Stricter horizon convention with $\theta_- < 0$]\label{rem:strict-theta}
+On the time-symmetric slice of Lemma~\ref{lem:collar}, both null expansions vanish at $S = \{w = 0\}$. If one requires an outermost apparent horizon with $\theta_+ = 0$ and strictly negative inward expansion $\theta_- < 0$, pick $0 < w_0 < w_1 < L_0$ inside the region where $\gamma_{|w|/L_0} \equiv \gamma_0$, choose an even cutoff $\chi \in C_c^\infty((-w_1, w_1), [0, 1])$ equal to $1$ on $[-w_0, w_0]$, and perturb \eqref{eq:spacetime} on the smaller strip $(-T_0/2, T_0/2) \times M^{n+1}$ by
+\[
+  \barg_\kappa = -\dd T^2 + q - 2\kappa T\chi(w)\,q + T^2 P.
+\]
+Because $[-T_0/2, T_0/2] \times \operatorname{supp}\chi$ is compact and $\barg$ satisfies strict DEC, WEC, NEC, and SEC there, continuity guarantees that $\barg_\kappa$ satisfies all four strict energy conditions on $(-T_0/2, T_0/2) \times M^{n+1}$ for all sufficiently small $\kappa > 0$, while the asymptotically flat ends and ADM energy $E$ are unchanged. At $T = 0$, the extrinsic curvature is $K = -\kappa\chi(w)q$, so on each slice $\Sigma_w = \{w\}\times S^n$ ($w \ge 0$) the null expansions toward the positive end are $\theta_\pm(\Sigma_w) = -n\kappa\chi(w) \pm n r'(w)/r(w)$. Since $\delta \le 1/2$, the derivative $\frac{\dd}{\dd w}(r'/r) = 2\delta(L_0^2 - \delta w^2)/(L_0^2 + \delta w^2)^2$ is strictly positive on $[0, L_0]$, with $r'(0)/r(0) = 0$. Choosing $w_* \in (0, w_0)$ small enough that $\kappa = r'(w_*)/r(w_*)$ lies below the strict-energy-condition threshold gives $\theta_+(\Sigma_{w_*}) = 0$, $\theta_-(\Sigma_{w_*}) = -2n\kappa < 0$, and $\theta_+(\Sigma_w) > 0$ for all $w > w_*$ (since $\chi \equiv 0$ for $w \ge w_1$). At a positive maximum $w_{\max} > w_*$ of any closed weakly outer trapped hypersurface $\Sigma$, $\tr_\Sigma K = -n\kappa\chi(w_{\max}) = \tr_{\Sigma_{w_{\max}}} K$, giving $\Delta_\Sigma w = \theta_+(\Sigma_{w_{\max}}) - \theta_+(\Sigma) > 0$, a contradiction. The induced metric on $\Sigma_{w_*}$ is the homothety $(r(w_*)/r_0)^2 g$ with factor $> 1$, which leaves $Q_A$ and $E$ unchanged and strictly increases $Q_E$ and $W/E$.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Fix $1 < q < 2\sqrt{3}/\pi$ and choose $\alpha$ with $\pi/(2\sqrt{3}) < \alpha < 1/q$. Construct the path $h_v$ by Lemma~\ref{lem:seed} and the smooth PSC metrics $g$ on $S^n$ by Lemma~\ref{lem:join}. By \eqref{eq:ratio}, both $Q_A(g) > q$ and $Q_A(g)^{(n-1)/n} > q$ hold for every sufficiently large $n$. For each such $n$, apply Lemma~\ref{lem:collar} with $\xi > 0$ small enough that
+\[
+  Q_E = \frac{(\ell(g)/(2\pi))^{n-1}}{M}
+  > \frac{(\ell(g)/(2\pi))^{n-1}}{(1+\xi)r_0^{n-1}}
+  = \frac{Q_A(g)^{(n-1)/n}}{1+\xi} > q.
+\]
+All parameters of $g$ are chosen before constructing the exterior.
+\end{proof}
+
+\section{A lower bound for every balanced cut in dimensions \texorpdfstring{$D \ge 7$}{D >= 7}}
+\label{sec:width}
+
+We now prove Theorem~\ref{thm:width}. Throughout this section, $n = m + 3$ with $m \ge 2$ is \emph{fixed}. As noted in Section~\ref{sec:intro}, for any smoothly bounded open set $U \subset M$, smoothing $1_U$ across a shrinking signed-distance collar with a monotone profile shows $P(U) \le |\partial U|$. Moreover, any smooth real-valued foliation of $(S^n, g)$ whose extreme leaves have zero $n$-volume defines an $L^1$-continuous path of sublevels $U_t$, so $W(S^n, g)$ is bounded above by the Birkhoff invariant $\beta(g)$ of every smooth foliation considered in \cite{CGP}.
+
+\subsection{A de~Bruijn handlebody network and local Poincar\'e bound}
+\label{sec:network}
+
+For an integer $k \ge 2$, let $G_k$ be the binary de~Bruijn directed graph on the $N = 2^k$ binary words of length $k$: each word $v$ has two outgoing directed edges $(v, w)$ formed by dropping its first bit and appending $0$ or $1$, and two incoming directed edges. We retain all four incident ports at each vertex, including self-loops (at $0^k$ and $1^k$) and pairs of opposite edges. For any numbers $x_v \in [0, 1]$ with mean $p = N^{-1}\sum_v x_v$,
+\begin{equation}\label{eq:network}
+  N p(1 - p) \le \sum_v x_v(1 - x_v) + \frac{k}{2}\sum_{e=(v,w)} |x_v - x_w|.
+\end{equation}
+Indeed, let $V_0$ be uniform in $\{0,1\}^k$ and append $k$ independent fair bits to form the walk $V_0 \to V_1 \to \dots \to V_k$. Then $V_0$ and $V_k$ are independent uniform words, so $\mathbb{E}[x_{V_0}(1 - x_{V_k})] = p(1 - p)$. On the other hand, since $0 \le x_{V_0} \le 1$,
+\[
+  x_{V_0}(1 - x_{V_k}) = x_{V_0}(1 - x_{V_0}) + x_{V_0}(x_{V_0} - x_{V_k})
+  \le x_{V_0}(1 - x_{V_0}) + \sum_{s=0}^{k-1} |x_{V_s} - x_{V_{s+1}}|.
+\]
+At each step $s$, the directed edge $(V_s, V_{s+1})$ is uniformly distributed over all $2N$ directed edges of $G_k$, so $\mathbb{E}[|x_{V_s} - x_{V_{s+1}}|] = (2N)^{-1}\sum_{e=(v,w)} |x_v - x_w|$. Taking expectations and multiplying by $N$ proves \eqref{eq:network}.
+
+Build a compact orientable three-dimensional handlebody $H_k$ by assigning to each word $v$ one copy of a fixed model 3-ball carrying four disjoint disk ports (two out-ports and two in-ports) on its boundary, and joining each directed edge's out-port to its target in-port by a fixed cylinder $[0, 2] \times D^2$ using orientation-compatible gluings. We construct the model ball by extending four disjoint disk patches outward by short cylinders, smoothing their outer junctions, and cutting flat cross-sections so that every port rim is a right-angle corner in product coordinates; give every port the same metric (product near its rim circle), give every cylinder the product metric, and extend smoothly over the model ball with a product normal collar on the remaining boundary faces (matching in the product corner charts and interpolating convexly in the interior). The assembled handlebody $H_k$ is smooth across all glued ports, its boundary $\partial H_k$ carries a product normal collar, and only fixed model pieces occur. Hence there exist positive constants $v, a_0, K_0$ independent of $k$ such that
+\[
+  |H_k| = v N,
+  \qquad
+  |\partial H_k| = a_0 N,
+  \qquad
+  R_{H_k} \ge -K_0,
+  \qquad
+  R_{\partial H_k} \ge -K_0.
+\]
+Partition $H_k$ into $N$ disjoint \emph{blocks} $B_v$ (meeting only along mid-disks $\{1\}\times D^2$ of measure zero), each consisting of one vertex ball together with its four half-cylinders $[0, 1] \times D^2$ of volume $v$. Furthermore, $H_k$ embeds smoothly into the interior of a 3-ball $B^3$: place $N$ disjoint balls inside $\operatorname{int}(B^3)$ and join the marked boundary disks by disjoint tubes along disjoint smooth arcs chosen one at a time (a finite union of smooth arcs cannot disconnect a connected open subset of $\R^3$), matching the port framings at the ends. The embedding need not preserve Euclidean distances.
+
+For any fixed fiber radius $d > 0$, consider $H_k \times (S^m, d^2\rd_m)$. Write $V_0 = v \A_m d^m$ for the volume of each enlarged block $B_v \times S^m$. For any measurable set $U$ in a closed Riemannian $n$-manifold $M$ containing $H_k \times (S^m, d^2\rd_m)$ isometrically, let $x_v \in [0, 1]$ be the volume fraction of $U$ inside $B_v \times S^m$. We claim that
+\begin{equation}\label{eq:local}
+  \sum_v x_v(1 - x_v) + \sum_{e=(v,w)} |x_v - x_w| \le C_d P(U),
+\end{equation}
+with a constant $C_d$ independent of $k$.
+
+To prove \eqref{eq:local}, observe that on any fixed connected model equal to either a single block $B_v \times S^m$ or a pair of distinct blocks $(B_v \cup B_w) \times S^m$ glued along a single port mid-disk (for pairs sharing two opposite edges, slit the second mid-disk; self-loops contribute $|x_v - x_v| = 0$ and are omitted), there are only finitely many isometric models (independent of $k$), and each model obeys a $W^{1,1}$ Poincar\'e inequality $\int |f - f_{\mathrm{av}}| \le C\int |\nabla f|$ for smooth $f$. Indeed, on a Euclidean coordinate box $Q$, averaging $|f(x) - f(y)|$ over $Q \times Q$, changing one coordinate at a time, and applying Fubini yields $\int_Q |f - f_Q| \le C_Q \int_Q |\nabla f|$; covering the compact model by finitely many coordinate boxes (including one-sided boxes at faces and right-angle corners) where the metric is uniformly comparable to Euclidean, noting $\int_Q |f - f_Q| \le 2\int_Q |f - c|$ for any constant $c$, and chaining across overlaps of positive volume (where $|f_{Q_1} - f_{Q_2}|\cdot |Q_1 \cap Q_2| \le \int_{Q_1}|f - f_{Q_1}| + \int_{Q_2}|f - f_{Q_2}|$) gives the uniform constant $C$. Apply this inequality to any sequence $f_j \in C^\infty(M)$ converging in $L^1$ to $1_U$, and pass to the limit:
+\begin{itemize}
+  \item On one block $B_v \times S^m$, $\int |1_U - x_v| = 2 V_0 x_v(1 - x_v)$.
+  \item On a pair $(B_v \cup B_w) \times S^m$ with average $\bar{x} = (x_v + x_w)/2$, integrating separately on the two halves gives
+  \[
+    \int_{(B_v \cup B_w)\times S^m} |1_U - \bar{x}|
+    \ge \left|\int_{B_v\times S^m} (1_U - \bar{x})\right| + \left|\int_{B_w\times S^m} (1_U - \bar{x})\right|
+    = V_0 |x_v - x_w|.
+  \]
+\end{itemize}
+Each block appears once alone and at most four times in pairs (since every vertex has total degree $4$), so summing over all blocks and all non-loop edges counts $\int_{B_v \times S^m} |\nabla f_j|$ at most five times per block. Taking the infimum over approximating sequences $f_j$ proves \eqref{eq:local}.
+
+\subsection{Closing \texorpdfstring{$H_k \times S^m$}{Hk x Sm} to a PSC sphere isotopic to \texorpdfstring{$\rd_n$}{sigma\_n}}
+\label{sec:closing}
+
+Embed $H_k$ smoothly in the interior of $B^3$ as above. Give the exterior side of $\partial H_k$ inside $B^3$ a product collar $[0, Td] \times \partial H_k$ with metric $\dd z^2 + h$, where $h$ is the induced metric on $\partial H_k$ ($R_h \ge -K_0$). Equip the remaining region $J = B^3 \setminus (H_k \cup ([0, Td]\times \partial H_k))$ with any smooth metric $g_J$ that is a product near both boundaries, matching $\dd z^2 + h$ at the inner boundary and matching a product collar $\dd x^2 + \rd_2$ near $\partial B^3$ (obtained by interpolating smoothly between positive definite forms; no uniform curvature or volume bound on $J$ is needed). Call the resulting smooth metric on $B^3$ by $g_B$.
+
+On $B^3 \times S^m$, consider the warped metric $g_B + f^2 \rd_m$, where $f = d$ on $H_k$, $f = e$ on $J$ (with $0 < e < d$ chosen below), and on the collar $[0, Td] \times \partial H_k$,
+\[
+  f(z) = d - (d - e)\eta\bigl(z/(Td)\bigr),
+\]
+using the smooth cutoff $\eta$ of Lemma~\ref{lem:join}, with $J_i = \|\eta^{(i)}\|_\infty$. On $H_k$ and $J$, the scalar curvature is $R_{g_B} + m(m-1)/f^2$. On the collar $[0, Td] \times \partial H_k \times S^m$, the metric is $\dd z^2 + h + f(z)^2\rd_m$, so \eqref{eq:slice} gives
+\begin{equation}\label{eq:collar-cut-R}
+  R = R_h + \frac{m(m-1)(1 - f'^2) - 2m f f''}{f^2}.
+\end{equation}
+Because $0 < e < d$, we have $|f'| \le J_1/T$ and $|f f''| \le J_2/T^2$, independently of $d$, $e$, and $k$. Since $m \ge 2$ implies $m(m-1) \ge 2 > 0$, we fix the parameters in the following order:
+\begin{enumerate}
+  \item Choose $T$ sufficiently large (depending only on $m$ and $\eta$) so that $m(m-1)(1 - J_1^2/T^2) - 2m J_2/T^2 \ge \frac{1}{2}m(m-1)$.
+  \item Choose $d > 0$ sufficiently small (independently of $k$ and $e$) so that $\frac{m(m-1)}{2d^2} > K_0$ (ensuring $R > 0$ on $H_k$ and the collar) and $T a_0 d / v < 1/40$. Since $f \le d$ on the collar, the collar volume is at most $T a_0 d N \A_m d^m = (T a_0 d/v) N V_0 < N V_0 / 40$.
+  \item For any fixed $k \ge 2$, fix the embedding $H_k \subset B^3$, the metric $g_B$ (with outer collar $\dd x^2 + \rd_2$ on $[l_1 - \delta_0, l_1] \times S^2$ near $\partial B^3$), and a smooth concave radial profile $a \colon [0, l_1] \to [0, 1]$ with $a(0) = 0$, $a'(x) = 1$ near $0$, $0 \le a' \le 1$, $a'' \le 0$, and $a \equiv 1$ on $[l_1 - \delta_0, l_1]$. Along the compact linear interpolation $g_B^{(s)} = (1-s)g_B + s(\dd x^2 + a(x)^2\rd_2)$ ($s \in [0, 1]$) on $B^3$, the metric is identically $\dd x^2 + \rd_2$ on the outer collar $[l_1 - \delta_0, l_1] \times S^2$, and its scalar curvature is bounded below by some constant $-K_J$ independent of $e$.
+  \item Now choose $e \in (0, d)$ small enough that $m(m-1)/e^2 > K_J$ (ensuring $R > 0$ on $J \times S^m$ and along the entire interpolation $g_B^{(s)} + e^2\rd_m$) and $\vol_{g_J}(J)\A_m e^m < N V_0 / 40$.
+\end{enumerate}
+
+Cap the boundary $\partial(B^3 \times S^m) = S^2 \times S^m$ by $S^2 \times D^{m+1}$ with metric
+\[
+  \rd_2 + \dd z^2 + e^2 b_0(z/e)^2 \rd_m,
+  \qquad 0 \le z \le e Z_0,
+\]
+where $b_0 \colon [0, Z_0] \to [0, 1]$ is obtained by integrating a smooth nonincreasing cutoff from $1$ to $0$ and scaling so that $b_0(0) = 0$, $b_0'(s) = 1$ near $0$, $0 \le b_0' \le 1$, $b_0'' \le 0$, and $b_0 \equiv 1$ near $Z_0$. The cap is smooth across $z = 0$ (flat $\R^{m+1}$ near the disk center), matches $\dd x^2 + \rd_2 + e^2 \rd_m$ smoothly at $z = e Z_0$, and has scalar curvature
+\[
+  R_{\mathrm{cap}} = 2 + \frac{m(m-1)(1 - b_0'^2) - 2m b_0 b_0''}{e^2 b_0^2} \ge 2 > 0.
+\]
+Its volume is $O(e^{m+1})$, so shrinking $e$ further ensures $\vol(S^2 \times D^{m+1}) < N V_0 / 40$. The glued closed manifold $M_k = (B^3 \times S^m) \cup_{S^2\times S^m} (S^2 \times D^{m+1})$ is diffeomorphic to $S^{m+3} = S^n$ (as seen explicitly from the spherical join coordinates below), has strictly positive scalar curvature everywhere, and satisfies
+\begin{equation}\label{eq:total}
+  N V_0 \le |M_k| < \left(1 + \frac{3}{40}\right) N V_0 < \frac{11}{10} N V_0.
+\end{equation}
+
+We verify that $M_k$ is connected to $\rd_n$ by a smooth path of PSC metrics in three steps:
+\begin{enumerate}
+  \item \emph{Flatten the fiber radius to $e$.} Deform $d$ linearly down to $e$ in the definition of $f$ only ($f_\tau(z) = d_\tau - (d_\tau - e)\eta(z/(Td))$ with $d_\tau = e + (1-\tau)(d-e) \in [e, d]$), keeping the collar length $Td$ and cutoff argument fixed. Since $0 \le d_\tau - e \le d - e$ and $e \le f_\tau \le d$, the derivative bounds $|f_\tau'| \le J_1/T$ and $|f_\tau f_\tau''| \le J_2/T^2$ and the lower bound $m(m-1)/(2f_\tau^2) \ge m(m-1)/(2d^2) > K_0$ persist throughout, keeping $R > 0$ everywhere. At $\tau = 1$, the metric on $B^3 \times S^m$ is $g_B + e^2 \rd_m$.
+  \item \emph{Deform the base $B^3$ to a warped ball.} Deform $g_B + e^2\rd_m$ via $g_B^{(s)} + e^2\rd_m$ ($s \in [0, 1]$), keeping the cap $S^2 \times D^{m+1}$ fixed. By Step~4 above, $R > 0$ holds throughout, and at $s = 1$ the metric on $M_k$ is globally doubly warped:
+  \[
+    \dd x^2 + A_0(x)^2 \rd_2 + B_0(x)^2 \rd_m,
+    \qquad 0 \le x \le l := l_1 + e Z_0,
+  \]
+  where $A_0(x) = a(x)$ on $[0, l_1]$ and $A_0(x) = 1$ on $[l_1, l]$, while $B_0(x) = e$ on $[0, l_1]$ and $B_0(x) = e b_0((l - x)/e)$ on $[l_1, l]$. Both $A_0, B_0$ are smooth and concave, with $0 \le A_0' \le 1$ and $-1 \le B_0' \le 0$.
+  \item \emph{Interpolate to the round sphere.} Set $r = 2l/\pi$ and linearly interpolate $(A_0, B_0)$ to $(A_1, B_1) = (r\sin(x/r), r\cos(x/r))$ via $A_s = (1-s)A_0 + s A_1$, $B_s = (1-s)B_0 + s B_1$ ($s \in [0, 1]$). Near $x = 0$, $A_s$ is odd with $A_s'(0) = 1$ and $B_s$ is even and positive; near $x = l$, $B_s(l - y)$ is odd in $y$ with unit derivative at $y = 0$ and $A_s(l - y)$ is even and positive. Thus every metric along the path is smooth on $S^n$ in Cartesian polar coordinates at both ends. On $(0, l)$, \eqref{eq:slice} gives
+  \[
+    R_s = -4\frac{A_s''}{A_s} - 2m\frac{B_s''}{B_s}
+        + 2\frac{1 - A_s'^2}{A_s^2}
+        + m(m-1)\frac{1 - B_s'^2}{B_s^2}
+        - 4m\frac{A_s' B_s'}{A_s B_s}.
+  \]
+  Every term is nonnegative because $A_s'', B_s'' \le 0$, $0 \le A_s' \le 1$, and $-1 \le B_s' \le 0$. At $s = 0$ we already have $R_0 > 0$ everywhere; for every $s > 0$, $-4A_s''/A_s \ge 4s A_1/(r^2 A_s) > 0$ on $(0, l]$ with positive limit $4s/r^2$ as $x \to 0^+$ (and similarly $-2mB_s''/B_s \to 2ms/r^2 > 0$ as $x \to l^-$). At $s = 1$, the metric is $r^2\rd_n$; rescaling to radius $1$ and smoothing the parameter transitions yields the required PSC path to $\rd_n$.
+\end{enumerate}
+
+\subsection{Conversion to an energy obstruction}
+\label{sec:energy-cut}
+
+\begin{proof}[Proof of Theorem~\ref{thm:width}]
+Let $U \subset M_k$ be any measurable set with $\frac{1}{3}|M_k| \le |U| \le \frac{2}{3}|M_k|$. Writing $p = |U \cap (H_k \times S^m)|/(N V_0)$ for the mean of the block fractions $x_v$, inequality \eqref{eq:total} implies $|M_k \setminus (H_k \times S^m)| < \frac{1}{10} N V_0 \le \frac{1}{10}|M_k|$. Counting both $U$ and $M_k \setminus U$ inside $H_k \times S^m$ gives
+\[
+  \frac{1}{5} < \frac{1}{3} - \frac{1}{10} \le p \le \frac{2}{3} + \frac{1}{10} < \frac{4}{5},
+\]
+so $p(1 - p) \ge \frac{4}{25}$. Combining \eqref{eq:network} and \eqref{eq:local} yields
+\[
+  \frac{4}{25} N \le N p(1 - p) \le \sum_v x_v(1 - x_v) + \frac{k}{2}\sum_{e=(v,w)} |x_v - x_w|
+  \le \frac{k}{2} C_d P(U)
+\]
+(using $k \ge 2$ so $1 \le k/2$), hence
+\[
+  P(U) \ge \frac{8 N}{25 C_d k}.
+\]
+In particular, every $L^1$-continuous path $t \mapsto U_t$ in \eqref{eq:width-def} contains a half-volume member by the intermediate value theorem, so $W(M_k) \ge 8N/(25 C_d k)$.
+
+Apply Lemma~\ref{lem:collar} to $M_k$ with $\xi = 1/k$. Then the ADM energy $E$ satisfies $1 < E / E_{\mathrm{ST}} < 1 + 1/k$, and by \eqref{eq:total}, $E \le C_n N^{(n-1)/n}$ for a constant $C_n > 0$ depending only on $n$, $v$, and $d$ (independent of $k$). Consequently,
+\[
+  \frac{P(U)}{E} \ge c_n \frac{N^{1/n}}{k} = c_n \frac{2^{k/n}}{k} \longrightarrow \infty
+  \qquad (k \to \infty)
+\]
+for a positive constant $c_n$ independent of $k$. Choosing $k$ sufficiently large yields $P(U) > LE$ for every balanced region $U$ (hence $W(M_k)/E > L$) while making $E/E_{\mathrm{ST}} < 1 + 1/k$ arbitrarily close to $1$. Finally, since $M_k$ is diffeomorphic to $S^n$, pulling back the standard coordinate sweepout $f_0(x) = x_1^2 + x_2^2$ on $S^n \subset \R^{n+1}$ gives a smooth $S^1 \times S^{D-4}$ foliation of finite maximal leaf volume, so the admissible class of \cite[Conjecture~6]{CGP} is nonempty and satisfies $\beta(g)/E \ge W(M_k)/E > L$.
+\end{proof}
+
+\paragraph{Verification and research-system disclosure.}
+The accompanying standard-library Python script \texttt{check\_horizon\_bounds.py} verifies exact rational and symbolic polynomial identities used in the proofs (triangular lattice coloring, 2D conformal curvature, slice Ricci and scalar curvature identities in dimensions $2$ and $3$ for both signatures, join curvature and volume bounds, radial oscillation and angular integral primitives, collar/tail mass derivatives, ADM Cartesian flux, contracted Bianchi cancellation $\nabla^j P_{ij} - \partial_i(\tr_q P) = 0$, strict SEC positivity at $T=0$, Remark~\ref{rem:strict-theta} monotonicity, CGP eq.~(1.9) versus eqs.~(4.20) and~(4.28) normalization, warped fiber scalar curvature, and de~Bruijn edge-visit counts for $k = 2, \dots, 8$). The analytic, compactness, topological, and uniform time-strip arguments are proved in the text and are not checked by the script; the proofs use no floating-point estimates or finite sampling of geodesics or sweepouts.
+
+This research was carried out with material assistance from Beyond, the research system operated by Nth Research Collective, in proof verification, symbolic checking, and manuscript preparation. The author accepts full responsibility for all claims and proofs in this paper.
+
+\begin{thebibliography}{12}
+\raggedright
+
+\bibitem{AM}
+L.~Ambrozio and R.~Montezuma,
+On the min-max width of unit volume three-spheres,
+\emph{J.~Differential Geom.} 126 (2024), no.~3, 875--907. \arx{1809.03638}.
+
+\bibitem{BI}
+D.~Burago and S.~Ivanov,
+On asymptotic isoperimetric constant of tori,
+\emph{Geom. Funct. Anal.} 8 (1998), no.~5, 783--787.
+
+\bibitem{CPM}
+A.~J.~Cabrera Pacheco and P.~Miao,
+Higher dimensional black hole initial data with prescribed boundary metric,
+\emph{Math. Res. Lett.} 25 (2018), no.~3, 937--956. \arx{1505.01800}.
+
+\bibitem{Croke}
+C.~B.~Croke,
+Area and the length of the shortest closed geodesic,
+\emph{J.~Differential Geom.} 27 (1988), no.~1, 1--21.
+
+\bibitem{CGP}
+M.~Cveti\v c, G.~W.~Gibbons, and C.~N.~Pope,
+More about Birkhoff's invariant and Thorne's hoop conjecture for horizons,
+\emph{Class. Quantum Grav.} 28 (2011), 195001. \arx{1104.4504}.
+
+\bibitem{DA}
+I.~D'Ambrosio,
+No universal torus hoop bound holds in five spacetime dimensions,
+Nth Research Collective (2026), Zenodo \href{https://doi.org/10.5281/zenodo.25459112}{doi:10.5281/zenodo.25459112}, \href{https://hexagonmath.org/abs/2612.04974v1}{Hexagon:2612.04974v1}.
+
+\bibitem{Gibbons}
+G.~W.~Gibbons,
+Birkhoff's invariant and Thorne's hoop conjecture,
+preprint (2009). \arx{0903.1580}.
+
+\bibitem{Gibbons2012}
+G.~W.~Gibbons,
+What is the shape of a black hole?,
+preprint (2012). \arx{1201.2340}.
+
+\bibitem{Guth}
+L.~Guth,
+The width-volume inequality,
+\emph{Geom. Funct. Anal.} 17 (2007), no.~4, 1139--1179.
+
+\bibitem{LM}
+C.~Li and C.~Mantoulidis,
+Metrics with $\lambda_1(-\Delta+kR)\ge 0$ and flexibility in the Riemannian Penrose inequality,
+\emph{Commun. Math. Phys.} 401 (2023), no.~2, 1831--1877. \arx{2106.15709}.
+
+\bibitem{MS}
+C.~Mantoulidis and R.~Schoen,
+On the Bartnik mass of apparent horizons,
+\emph{Class. Quantum Grav.} 32 (2015), 205002. \arx{1412.0382}.
+
+\bibitem{Montezuma}
+R.~Montezuma,
+Metrics of positive scalar curvature and unbounded min-max widths,
+\emph{Calc. Var. Partial Differential Equations} 55 (2016), no.~6, Art.~139. \arx{1503.02249}.
+
+\bibitem{PS}
+P.~Papasoglu and E.~Swenson,
+A surface with discontinuous isoperimetric profile and expander manifolds,
+\emph{Geom. Dedicata} 206 (2020), 43--54. \arx{1509.02307}.
+
+\bibitem{Sabourau}
+S.~Sabourau,
+Local extremality of the Calabi--Croke sphere for the length of the shortest closed geodesic,
+\emph{J.~Lond. Math. Soc.} 82 (2010), no.~3, 549--562. \arx{0907.2223}.
+
+\end{thebibliography}
+\end{document}
