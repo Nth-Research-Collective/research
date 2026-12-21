@@ -1,0 +1,999 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tikz}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\title{Empty-start stability of lossless priority networks is undecidable below 90\% load}
+\author{Ian D'Ambrosio\\Nth Research Collective\\\texttt{ian@nthresearch.org}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Gamarnik and Katz (2009) conjectured that stability remains undecidable
+for buffer-priority queueing networks with infinite buffers and positive
+service times. We prove this conjecture for the trajectory starting from
+the empty state. The decision problem is recursively enumerable complete,
+even with strictly positive rational service times, fixed finite routes,
+static nonpreemptive priorities, period-18 arrivals, and nominal load at
+most $89/100$ at every station. One computable reduction works under both
+simultaneous-event rules: whether a simultaneous arrival competes with
+jobs already waiting at a service completion or waits behind the first
+dispatch decision. Each counter is encoded in the frame duration of a
+run between two stations, and a fixed-route queue circuit controls the
+runs. The separate problem of stability from every initial state remains
+open. Appendix~\ref{sec:fifo} adds a separate extension showing
+recursively enumerable completeness for mixed-capacity FIFO networks
+with zero-place loss at selected classes.
+\end{abstract}
+
+\section{Model and result}\label{sec:model}
+
+Gamarnik and Katz~\cite{GK2009} proved that stability is undecidable for
+deterministic multiclass queueing networks under static nonpreemptive
+buffer priorities from a specified initial state. Their construction
+relies on zero service times and finite-capacity buffers at which excess
+jobs are lost. Section~6 of~\cite{GK2009} conjectures that undecidability
+still holds when all buffers are infinite and all service times are
+strictly positive. Earlier work of Gamarnik~\cite{G2002} established
+undecidability for a generalized policy that depends on which buffers
+are empty and may idle a server with waiting jobs, and later work of
+Gamarnik and Katz~\cite{GK2015} proved undecidability for deterministic
+Skorokhod problems. Here the scheduling rule is a fixed static priority
+order and every server is work conserving.
+
+\paragraph{Network model.}
+A \emph{network} consists of finitely many single-server stations and
+finitely many job classes. Each class $c$ is assigned a station $s(c)$
+and a strictly positive rational service time $\tau_c > 0$. Each
+exogenous stream $i$ specifies a rational arrival phase $\phi_i \in [0,18)$
+and a nonempty finite route $r_i = (c_{i,1},\dots,c_{i,k_i})$ of classes.
+Stream $i$ releases one job at every time $\phi_i + 18k$ for integers
+$k \ge 0$. A job follows its route $r_i$ in order, joins an infinite
+buffer at each visit, is forwarded immediately upon service completion,
+and exits the network after completing its final class. Every server is
+work conserving, chooses a waiting job of highest static priority when
+free, serves jobs within the same class in arrival order, and never
+preempts a job in service.
+
+The \emph{nominal load} at a station $s$ is the total service time
+demanded at $s$ per unit time across all exogenous streams:
+\[
+  \rho_s = \frac{1}{18} \sum_i \sum_{\substack{c \in r_i \\ s(c)=s}} \tau_c,
+\]
+where the inner sum counts repeated visits along $r_i$ with multiplicity.
+The trajectory starts at time $t=0$ from the \emph{empty state} (no jobs
+waiting or in service before the arrivals at $t=0$). The network is
+\emph{stable from the empty state} if there exists a finite bound $B$
+such that the total number of waiting and active jobs at every time
+$t \ge 0$ is at most $B$.
+
+\paragraph{Nondegenerate witness.}
+To illustrate the model assumptions together, let station $0$ serve
+class $0$ (priority $0$, $\tau_0 = 16$) and class $1$ (priority $1$,
+$\tau_1 = 1/50$), and let station $1$ serve class $2$ (priority $2$,
+$\tau_2 = 1/50$). Take two period-18 streams at phase $0$: stream $0$
+with route $(1,2)$ and stream $1$ with route $(0)$. All service times
+are positive rationals, buffers are infinite, station $0$ has exact load
+$\rho_0 = (16 + 1/50)/18 = 89/100$, station $1$ has load
+$\rho_1 = 1/900 \le 89/100$, and at $t=0$ class $0$ beats class $1$ at
+station $0$, giving a bounded periodic trajectory from the empty state.
+
+\paragraph{Simultaneous events.}
+At any event time $t$, first mark every service completing at $t$ as
+finished. Under the \emph{arrivals-first} rule, enqueue all routed and
+exogenous arrivals at $t$ and then dispatch at every free server. Under
+the \emph{old-waiters-first} rule, first dispatch at every free server
+using only jobs already waiting before $t$, then enqueue all routed and
+exogenous arrivals at $t$, and finally dispatch at any server still
+free. Order simultaneous arrivals within a class by placing routed
+arrivals (in a fixed station order) before exogenous arrivals (in a
+fixed stream order). Every dispatch uses the same static priorities.
+Because all service times are strictly positive, no new completion occurs
+at the same timestamp $t$.
+
+Both rules match the static priorities, immediate forwarding, and
+work-conserving nonpreemptive service in Section~2.1 of~\cite{GK2009},
+where external arrivals on $[0,t]$ include those at $t$. Section~2.1
+of~\cite{GK2009} does not fix a general tie order between completions
+and simultaneous arrivals. Our reduction works under both rules.
+Moreover, every constructed route is realized by deterministic
+class-to-class routing as in~\cite{GK2009}.
+
+\begin{theorem}\label{thm:main}
+Fix either simultaneous-event rule (arrivals-first or old-waiters-first).
+For deterministic multiclass queueing networks with infinite buffers,
+strictly positive rational service times, fixed finite routes, static
+nonpreemptive priorities, period-18 arrivals, and nominal load
+$\rho_s \le 89/100$ at every station, stability from the empty state is
+recursively enumerable complete under computable many-one reductions.
+One reduction works simultaneously for both rules.
+\end{theorem}
+
+\paragraph{Central idea and proof map.}
+Each counter is stored in the frame duration $m$ of an alternating run
+between a pair of main stations. While one station sends buffered data
+jobs across a detector, the receiving station accumulates its own data
+stock and completes an exact count of high-priority jobs; a control job
+left partially served at the run boundary shifts the next run length by
+$-1$, $0$, or $+1$.
+The proof proceeds in three linked stages:
+(1)~Section~\ref{sec:pair} proves Lemma~\ref{lem:run}, showing that an
+isolated counter pair executes exact run-length updates and emits a
+unique first-frame report under both simultaneous-event rules.
+(2)~Section~\ref{sec:controller} proves Proposition~\ref{prop:control},
+implementing the finite-state frame controller as an acyclic fixed-route
+priority queue circuit with bounded auxiliary queues and load at most
+$89/100$.
+(3)~Section~\ref{sec:reduction} combines Lemma~\ref{lem:run} and
+Proposition~\ref{prop:control} via empty-state setup and a three-start
+register protocol to reduce Turing-machine halting to empty-start
+boundedness, and then establishes recursive enumerability by a finite
+repeat-state criterion, completing Theorem~\ref{thm:main}.
+Separately, Appendix~\ref{sec:fifo} proves Theorem~\ref{thm:fifo} for
+FIFO networks with zero-place loss at selected classes; that extension
+is independent of the lossless proof of Theorem~\ref{thm:main}.
+
+\begin{figure}[p!]
+\centering
+\fbox{\begin{minipage}{.96\linewidth}
+\small\linespread{1.26}\selectfont
+\textbf{Algorithm 1 (Reduction pseudocode).}
+Input: Turing machine $M_{\mathrm{TM}}$ with start state $s_0$, tape
+alphabet $\Gamma$ (including blank $\sqcup$), and input word
+$w = w_0 \cdots w_{k-1}$. Output: an admissible priority network with
+$\rho_s \le 89/100$ (Table~\ref{tab:params}).
+\begin{enumerate}
+  \item \emph{Register program} (Subsection~\ref{subsec:tm}):
+        Set base $b = |\Gamma|+1$ and bijection
+        $\mathrm{dig}\colon \Gamma \to \{1,\dots,|\Gamma|\}$. Allocate
+        four registers $(S_L, S_R, T, C)$ ($S_L$: tape strictly left of
+        head, nearest cell in units digit; $S_R$: tape strictly right of
+        head, nearest cell in units digit; $T$: scratch; $C$: monotone
+        clock). Encode each machine pair $(s,\sigma)$ by a distinct
+        $\texttt{pc}$ entry block $\texttt{pc}(s,\sigma)$. Emit
+        initialization pushing $w_{k-1},\dots,w_1$ onto $S_R$ (with
+        $S_L=0$) and jumping to $\texttt{pc}(s_0, w_0)$ (or
+        $\texttt{pc}(s_0, \sqcup)$ if $k=0$). For each transition
+        $(s,\sigma)\mapsto(s',\sigma',\mathrm{dir})$:
+        (a)~run $\mathrm{PUSH}(S_{\mathrm{opp}}, \mathrm{dig}(\sigma'))$
+        (push onto $S_L$ if $\mathrm{dir}=\mathrm{Right}$, onto $S_R$ if
+        $\mathrm{dir}=\mathrm{Left}$);
+        (b)~run $\mathrm{POP}(S_{\mathrm{dir}})$ by a modulo-$b$
+        $\mathrm{DEC}$ loop whose $b$ remainder states $r\in\{0,\dots,b-1\}$
+        increment $T$ on wraparound and branch on zero directly to
+        transfer block $\texttt{xfer}(s',\sigma_{\mathrm{new}})$, where
+        $\sigma_{\mathrm{new}}=\sqcup$ if $r=0$ and
+        $\mathrm{dig}^{-1}(r)$ if $r\ge 1$;
+        (c)~in $\texttt{xfer}(s',\sigma_{\mathrm{new}})$, transfer
+        $T\to S_{\mathrm{dir}}$, run $\mathrm{INC}(C)$, and jump to
+        $\texttt{pc}(s',\sigma_{\mathrm{new}})$ (or $\mathrm{HALT}$).
+  \item \emph{Counter pairs} (Subsection~\ref{subsec:pair-def}):
+        Fix $e = 1/100$ and keep rational bit spacing
+        $\epsilon \in (0, e/10)$ symbolic until Step~4.
+        For each register $r \in \{1,\dots,R\}$, create main stations
+        $A_r, B_r$ with classes $P > Q > H > L$ (services $5, 2, 1, e$),
+        detectors $D_{A,r}, D_{B,r}$ (transit $2\epsilon >$ per-parity
+        probes $\epsilon/10$ at $e+\epsilon$, Subsection~\ref{subsec:det}),
+        and period-18 $L$ streams at phases $0$ and $9$.
+  \item \emph{Controller transition table} (Subsections~\ref{subsec:setup}
+        and~\ref{subsec:protocol}):
+        Store finite state
+        $(\texttt{ready},\, \texttt{mode}[1..R],\, q[1..R],\,
+        \texttt{pc},\, \texttt{phase},\, \texttt{just\_started},\,
+        \texttt{took\_zero})$
+        as Boolean bits (one-hot \texttt{pc} and $\texttt{phase}\in\{0,1,2\}$,
+        two bits for $q[r]\in\{1,2,3\}$; all $0$ in frame~$0$).
+        On each frame:
+        \begin{itemize}
+          \item If $\texttt{ready}=0$ (frame $0$, Subsection~\ref{subsec:setup}):
+                ignore reports; set $\texttt{ready}'=1$,
+                $\texttt{mode}'[r]=0$, $q'[r]=1$ for all $r$.
+          \item If $\texttt{ready}=1$: read reports
+                $(\texttt{rep}[r,0], \texttt{rep}[r,1])$ in parallel for
+                all $r$; set $\texttt{sw}[r] \leftarrow \texttt{rep}[r, 1{-}\texttt{mode}[r]]$
+                and $\texttt{mode}'[r] \leftarrow \texttt{mode}[r] \oplus \texttt{sw}[r]$.
+          \item For each $r$: if $\texttt{sw}[r]=0$, keep $q'[r] \leftarrow q[r]$;
+                if $\texttt{sw}[r]=1$ and ($r \neq \mathrm{addr}(\texttt{pc})$
+                or $\texttt{pc}=\mathrm{HALT}$), set $q'[r] \leftarrow 2$.
+          \item For $r^* = \mathrm{addr}(\texttt{pc})$ when $\texttt{sw}[r^*]=1$
+                (Subsection~\ref{subsec:protocol}):
+                at $\texttt{phase}=0$, set $q'[r^*]\leftarrow 2$,
+                $\texttt{phase}'\leftarrow 1$, $\texttt{just\_started}'\leftarrow 1$
+                (and clear $\texttt{just\_started}'\leftarrow 0$ on every
+                other frame);
+                at $\texttt{phase}=1$, set $\texttt{took\_zero}'\leftarrow \texttt{just\_started}$,
+                $\texttt{phase}'\leftarrow 2$, and $q'[r^*]\leftarrow 1$
+                ($\mathrm{INC}$), $3$ ($\mathrm{DEC}$ with $\texttt{just\_started}=0$),
+                or $2$ ($\mathrm{DEC}$ with $\texttt{just\_started}=1$);
+                at $\texttt{phase}=2$, set $q'[r^*]\leftarrow 2$,
+                $\texttt{phase}'\leftarrow 0$, and update $\texttt{pc}'$:
+                set $\texttt{pc}'\leftarrow \texttt{pc}+1$ for $\mathrm{INC}$
+                or for $\mathrm{DEC}$ with $\texttt{took\_zero}=0$, and set
+                $\texttt{pc}'\leftarrow \text{zero\_target}$ for $\mathrm{DEC}$
+                with $\texttt{took\_zero}=1$.
+          \item For each $(r,\text{side})$, emit $P$ and $Q$ release
+                indicators for \eqref{eq:releases} from
+                $(\texttt{mode}'[r], q'[r])$.
+        \end{itemize}
+  \item \emph{Queue-circuit compilation} (Subsections~\ref{subsec:gates}--\ref{subsec:selectors}):
+        Duplicate the Boolean circuit for even and odd frames. Realize
+        all gates by NOR/NOT stations and serial unary copy stations
+        (Subsection~\ref{subsec:gates}); index gates $i = 1,\dots,G$ per
+        parity topologically at early offset $a_i = .02 + 5i\epsilon$
+        (Subsection~\ref{subsec:sched}). Fix any rational
+        $0 < \epsilon < .01/(5G+10)$. Route cross-frame memory bits via
+        private delays $< 10$ and attach $P$ and $Q$ offset selectors
+        for \eqref{eq:releases} to each main station
+        (Subsection~\ref{subsec:selectors}).
+\end{enumerate}
+\end{minipage}}
+\end{figure}
+
+\section{A counter pair}\label{sec:pair}
+
+\subsection{Station classes, mode schedule, and boundary state}\label{subsec:pair-def}
+
+Divide time into \emph{frames} of length $9$ starting at $t=0$. Any
+arrival at a fixed offset within every frame is realized by two
+period-18 exogenous streams, one in even frames (phase in $[0,9)$) and
+one in odd frames (phase in $[9,18)$). A counter pair consists of two
+main stations, each serving four classes in strictly decreasing
+priority order ($P > Q > H > L$):
+\begin{center}
+\begin{tabular}{ccl}
+\toprule
+Class & Service time & Destination after service\\
+\midrule
+$P$ & $5$ & Exit\\
+$Q$ & $2$ & Exit\\
+$H$ & $1$ & Exit\\
+$L$ & $e=1/100$ & Detector, then $H$ at the other station\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each of the two main stations receives one exogenous $L$ job at every
+frame start (offset $0$). Let $e = 1/100$ denote the $L$ service time
+and let $\epsilon$ be a rational time unit satisfying $0 < \epsilon < e/10$.
+Each station's detector forwards every completed $L$ job with exact
+transit duration $2\epsilon$ to class $H$ at the opposite station, and
+reports a positive signal in a frame if and only if an $L$ job completes
+at offset $e$ of that frame. Section~\ref{sec:controller} constructs
+this detector from static-priority queues and confirms both properties.
+
+During a \emph{run}, one station is the \emph{receiver} and the other is
+the \emph{sender}. In each frame $j \ge 0$ of the run, the controller
+releases one control job $P_j$ and one control job $Q_j$ to each
+station according to its role, where offsets are measured relative to
+the start of frame $j$ (so offset $9 + 1/2$ arrives at offset $1/2$ of
+frame $j+1$). The sender's control parameter $q \in \{1,2,3\}$ stays
+fixed for the entire run:
+\begin{equation}\label{eq:releases}
+\begin{array}{c|cc}
+\text{Mode in frame }j & P_j & Q_j\\ \hline
+\text{Receiving} & 9+1/2 & 1/2\\
+\text{Sending with }q\in\{1,2,3\} & 9-q & 9+1/2
+\end{array}
+\end{equation}
+
+At a \emph{run boundary}, denote the new receiver by $A$ and the new
+sender by $B$, and inspect the state after all completions at the
+boundary timestamp and before arrivals or dispatch. We say the pair is
+in \emph{boundary state $(n,p)$} (with integer $n \ge 0$ and
+$p \in \{1,2,3\}$) if:
+(i)~$A$ has no waiting jobs, has completed exactly $p$ units of service
+on its active $P$ job (leaving residual $5-p$), and has one previously
+released $Q$ due at offset $1/2$;
+(ii)~$B$ has $n$ waiting $L$ jobs, no active job, no other waiting jobs,
+and one previously released $P$ due at offset $1/2$; and
+(iii)~no other prior control jobs are pending and no $L$ job is in
+transit through a detector.
+
+\begin{lemma}[Run transition]\label{lem:run}
+Suppose a counter pair starts a run in boundary state $(n,p)$ with
+$m = n + 2 - p \ge 1$. Execute schedule~\eqref{eq:releases} for $m$
+frames with $A$ receiving and $B$ sending using fixed parameter
+$q \in \{1,2,3\}$. Under either simultaneous-event rule, the boundary
+state after $m$ frames is $(m,q)$ with the roles of $A$ and $B$
+interchanged. During these $m$ frames, only station $B$ in frame $0$
+completes an $L$ job at offset $e$; in the immediately following frame
+(frame $m$), station $A$ completes an $L$ job at offset $e$.
+\end{lemma}
+
+\begin{figure}[ht!]
+\centering
+\begin{tikzpicture}[x=1.22cm, y=0.76cm, font=\small]
+  % Axis labels
+  \node[anchor=east] at (-0.15, 2.85) {$A$ (frame $0$)};
+  \node[anchor=east] at (-0.15, 1.55) {$B$ (frame $0$)};
+  \node[anchor=east] at (-0.15, 0.25) {$A$ (frame $j\ge 1$)};
+  \node[anchor=east] at (-0.15, -0.80) {$B$ (frame $j\ge 1$)};
+
+  % Frame 0: A (shown for p=2: P residual 3, two Q's = 4, two H's = 2)
+  \draw[fill=gray!20] (0,2.50) rectangle (3,3.20) node[midway] {$P$ ($5{-}p$)};
+  \draw[fill=gray!8]  (3,2.50) rectangle (5,3.20) node[midway] {$Q$};
+  \draw[fill=gray!8]  (5,2.50) rectangle (7,3.20) node[midway] {$Q$};
+  \draw[fill=blue!12] (7,2.50) rectangle (9,3.20) node[midway] {$p$ slots of $H$};
+
+  % Frame 0: B (shown for q=2: L window [0,0.5], P on [0.5,5.5]+<=e, L, P at 7)
+  \draw[fill=orange!20] (0,1.20) rectangle (0.55,1.90);
+  \node[above, font=\scriptsize] at (0.28,1.94) {$50\,L$};
+  \draw[fill=gray!20] (0.55,1.20) rectangle (5.6,1.90) node[midway] {prev.\ $P$ ($\le e$ delay)};
+  \draw[fill=orange!20] (5.6,1.20) rectangle (7.05,1.90) node[midway] {$L$};
+  \draw[fill=gray!20] (7.05,1.20) rectangle (9,1.90) node[midway] {$P_0$ ($9{-}q$)};
+
+  % Frame j >= 1: A (H on [0,1], P on [1,6], Q on [6,8], H on [8,9])
+  \draw[fill=blue!12] (0,-0.10) rectangle (1,0.60) node[midway] {$H$};
+  \draw[fill=gray!20] (1,-0.10) rectangle (6,0.60) node[midway] {$P_{j-1}$};
+  \draw[fill=gray!8]  (6,-0.10) rectangle (8,0.60) node[midway] {$Q_j$};
+  \draw[fill=blue!12] (8,-0.10) rectangle (9,0.60) node[midway] {$H$};
+
+  % Frame j >= 1: B (carried P [0,5-q]+<=e, Q [5-q,7-q]+<=e, L window >=0.5, P_j at 9-q)
+  \draw[fill=gray!20] (0,-1.15) rectangle (3.08,-0.45) node[midway] {$P_{j-1}$};
+  \draw[fill=gray!8]  (3.08,-1.15) rectangle (5.08,-0.45) node[midway] {$Q_{j-1}$};
+  \draw[fill=orange!20] (5.08,-1.15) rectangle (7.05,-0.45) node[midway] {$L$ ($\ge 50$)};
+  \draw[fill=gray!20] (7.05,-1.15) rectangle (9,-0.45) node[midway] {$P_j$};
+
+  % Time axis at bottom
+  \draw[->] (0,-1.6) -- (9.2,-1.6);
+  \foreach \x/\lbl in {0/0, 1/1, 3/3, 5/5, 7/7, 8/8, 9/9} {
+    \draw (\x,-1.52) -- (\x,-1.68) node[below, font=\scriptsize] {\lbl};
+  }
+  \node[right, font=\scriptsize] at (9.2,-1.6) {offset};
+\end{tikzpicture}
+\caption{Counter-pair frame schedule illustrated for $p=q=2$. In frame
+$0$ and every later frame $j \ge 1$, sender $B$ serves up to $50$ jobs
+of class $L$ before $0.5$ or $6.5+e$, so each required $H$ reaches
+receiver $A$ strictly before dispatch. In the final frame $m-1$, all
+sender $L$ stock clears before $9-q$, so $P_{m-1}$ starts at $9-q$
+exactly under both event rules.}
+\label{fig:frames}
+\end{figure}
+
+For example, take $n=2$ and $p=3$, so $m = 2 + 2 - 3 = 1$. In frame $0$,
+sender $B$ completes all three $L$ jobs (two old plus one new) by
+$3e = 0.03 < 1/2$, delivering three $H$ jobs to $A$ by $0.03 + 2\epsilon$.
+Receiver $A$ finishes its $5-3=2$ residual units of $P$, serves both $Q$
+jobs ($4$ units), and then serves all three $H$ jobs during $[6,9)$.
+Meanwhile $A$'s single $L$ arrival waits until time $9$. Taking $q=1$
+places $B$'s terminal $P_0$ at offset $8$, leaving residual $4$ at time
+$9$, so the next boundary state is $(1,1)$ and the next run length is
+$1 + 2 - 1 = 2$.
+
+\begin{proof}[Proof of Lemma~\ref{lem:run}]
+We bound the sender's delay and cumulative $L$ deliveries, deduce that
+receiver $A$ follows a fixed $H$-supply schedule with no $L$ service,
+and verify that the final sender control $P_{m-1}$ starts at exact
+offset $9-q$.
+
+Number the frames of the run $j = 0,1,\dots,m-1$. Consider the following
+prescribed schedule at receiver $A$ (Figure~\ref{fig:frames}):
+in frame $0$, finish the $5-p$ remaining units of $P$ on $[0, 5-p)$,
+serve the two $Q$ jobs (both arriving at $1/2 < 5-p$) on $[5-p, 9-p)$,
+and serve $p$ jobs of class $H$ on the last $p$ unit intervals
+$[9-p, 9)$. In each later frame $j \in \{1,\dots,m-1\}$, serve one $H$
+on $[0,1)$, then the carried $P_{j-1}$ on $[1,6)$ and $Q_j$ on $[6,8)$
+(both arriving at offset $1/2 < 1$), and finally one $H$ on $[8,9)$.
+If the required $H$ job is already waiting strictly before each of these
+$H$ dispatch times, then $A$ is continuously busy with classes $P, Q, H$
+throughout $[0, 9m)$, never starts an $L$ job during the run, and sends
+no $H$ work to $B$.
+
+Compute $B$'s trajectory under the hypothesis that no $H$ arrives at $B$
+during $[0, 9m)$. Every $P$ arrival at $B$ occurs either at offset $1/2$
+in frame $0$ or at offset $9-q \in \{6,7,8\}$ in frame $j$. At any such
+release timestamp $t$, the only work that can block $P$ is a single
+active $L$ job (duration $e$). Under arrivals-first, $P$ starts as soon
+as that $L$ job finishes, so its delay is at most $e$ (and $0$ if $t$
+coincides with an $L$ completion). Under old-waiters-first, if $t$
+coincides with an $L$ completion while another $L$ is already waiting,
+at most one extra $L$ starts at $t$; because $P$ is then enqueued as an
+old waiter before that $L$ finishes at $t+e$, $P$ starts immediately at
+$t+e$. Thus in both rules, every $P$ release at $B$ starts with delay
+at most $e$: the previous $P$ in frame $0$ starts in $[1/2, 1/2+e]$
+and finishes by $5.5+e < 6 \le 9-q$, and each $P_j$ starts in
+$[9-q, 9-q+e]$.
+
+In each later frame $j \ge 1$, the carried $P_{j-1}$ completes in
+$[5-q, 5-q+e]$. Because $5-q \ge 2 > 1/2$, the previous $Q_{j-1}$ due at
+offset $1/2$ is already waiting and immediately runs for $2$ units,
+finishing in $[7-q, 7-q+e]$. The remaining interval before $9-q$ has
+length at least $2 - e > 1/2 = 50e$.
+Consequently, $B$ has an uninterrupted $L$-service window of length at
+least $1/2 = 50e$ on $[0, 1/2]$ in frame $0$, and of length at least
+$1/2 = 50e$ ending by $7-q+e+1/2 \le 6.5+e$ in every frame $j \ge 1$.
+Since every $L$ job takes time $e$ and detector transit takes $2\epsilon$,
+in frame $0$ the first $\min\{n+1, 50\}$ available $L$ jobs reach $A$ as
+$H$ jobs by offset $1/2 + 2\epsilon$, and in each frame $j \ge 1$ up to
+$50$ further available $L$ jobs reach $A$ by offset
+$6.5 + e + 2\epsilon < 8$.
+
+Let $D_j = \min\{n + j + 1,\, 50(j+1)\}$ for $0 \le j \le m-1$. We claim
+by induction on $j$ that at least $D_j$ jobs of class $H$ arrive at $A$
+by offset $1/2 + 2\epsilon$ (for $j=0$) or offset $6.5 + e + 2\epsilon$
+(for $j \ge 1$) of frame $j$. For $j=0$, station $B$ starts with $n+1$
+available $L$ jobs at time $0$ and serves at least $\min\{n+1, 50\} = D_0$
+of them by offset $1/2$, so all $D_0$ reach $A$ by $1/2 + 2\epsilon$.
+For $j \ge 1$, suppose $d \ge D_{j-1}$ data jobs have reached $A$ by the
+deadline of frame $j-1$ (hence left $B$ before that deadline). Let $d' \ge d$
+be the number of $L$ jobs completed at $B$ before the $L$-window of frame
+$j$. All $n+j+1$ data jobs through frame $j$ have arrived at $B$ by
+offset $0$ of frame $j$, so at least $\min\{n+j+1 - d',\, 50\}$ additional
+$L$ jobs finish during the $50e$ window of frame $j$. Hence the
+cumulative arrivals of $H$ at $A$ by offset $6.5 + e + 2\epsilon$ of
+frame $j$ are at least
+\[
+  \min\{n+j+1,\, d' + 50\} \ge \min\{n+j+1,\, D_{j-1} + 50\} = D_j.
+\]
+
+Now check that $A$ has every required $H$ job waiting strictly before
+dispatch. In frame $0$, $n+1 \ge p$ (since $m = n+2-p \ge 1$) and
+$50 \ge p$ (since $p \le 3$), so $D_0 \ge p$ jobs arrive at $A$ by
+$1/2 + 2\epsilon < 6 \le 9-p$, strictly before the first $H$ slot.
+For any later frame $j \in \{1,\dots,m-1\}$, before frame $j$ starts
+station $A$ has served $u_j = p + 2(j-1)$ jobs of class $H$.
+The slot on $[0,1)$ of frame $j$ requires $u_j + 1$ arrivals strictly
+before offset $0$ of frame $j$, which is guaranteed by $D_{j-1} \ge u_j + 1$
+(since $D_{j-1}$ jobs arrived by offset $6.5 + e + 2\epsilon < 9$ of
+frame $j-1$). Indeed:
+\[
+  n + j = (m + p - 2) + j \ge (j + 1) + p - 2 + j = u_j + 1,
+  \qquad
+  50j \ge 3 + 2(j-1) + 1 \ge u_j + 1.
+\]
+The slot on $[8,9)$ of frame $j$ requires $u_j + 2$ arrivals strictly
+before offset $8$ of frame $j$, guaranteed by $D_j \ge u_j + 2$ (since
+$6.5 + e + 2\epsilon < 8$). Indeed:
+\[
+  n + j + 1 \ge u_j + 2,
+  \qquad
+  50(j+1) \ge 3 + 2(j-1) + 2 \ge u_j + 2.
+\]
+Because every required $H$ job is already in $A$'s queue strictly before
+its dispatch timestamp, both simultaneous-event rules produce the exact
+prescribed schedule at $A$. In particular, $A$ never starts an $L$ job
+during $[0,9m)$, confirming that no $H$ arrives at $B$. Equivalently,
+induct on the discrete event timestamps in $[0,9m)$: at any earliest
+timestamp where the actual pair trajectory could depart from the coupled
+schedule of $A$ and $B$, no $H$ has yet arrived at $B$ (since $A$ has
+started no $L$ strictly earlier), so $B$'s deliveries match the bound
+$D_j$ and every required $H$ is already waiting at $A$ strictly before
+dispatch, ruling out any first departure.
+
+Next verify the exact boundary reset at time $9m$.
+If $m \ge 2$, then $n + m - 1 = 2m + p - 3 \le 2m \le 50(m-1)$ (since
+$p \le 3$ and $m \ge 2$), so $D_{m-2} = n + m - 1$. Thus all $n+m-1$
+data jobs from frames $0,\dots,m-2$ complete at $B$ before frame $m-1$,
+leaving only the single fresh $L$ arriving at offset $0$ of frame $m-1$.
+After $P_{m-2}$ and $Q_{m-2}$ finish by $7-q+e$, that single $L$ finishes
+by $7-q+2e < 9-q$. If $m = 1$, then $n = p - 1 \le 2$, so all $n+1 \le 3$
+data jobs at $B$ finish by $3e = 0.03 < 1/2$, after which the previous
+$P$ runs on $[1/2, 5.5)$ and clears before $9-q \ge 6$. In both cases,
+$B$ is completely empty strictly before offset $9-q$ of frame $m-1$, so
+$P_{m-1}$ starts at exact offset $9-q$ under both event rules and has
+completed exactly $q$ units of service at time $9m$.
+
+Over the $m$ frames, $A$ completes $p + 2(m-1) = n + m$ jobs of class $H$,
+matching the total $L$ stock $n+m$ at $B$, with zero $L$ jobs remaining
+at $B$ or in transit. Station $A$ has its own $m$ waiting $L$ jobs, no
+active job, and its last $P_{m-1}$ due at offset $1/2$ of frame $m$;
+station $B$ has no waiting jobs, residual $5-q$ on $P_{m-1}$, and its
+last $Q_{m-1}$ due at offset $1/2$ of frame $m$. This is boundary state
+$(m,q)$ with $A$ and $B$ interchanged.
+
+Finally, check the detector reports and the $e$-grid property. In frame
+$0$, station $B$ has $n+1 \ge 1$ waiting $L$ jobs and no higher-priority
+work at offset $0$, so it starts an $L$ at $0$ and completes it at $e$.
+In every frame $j \in \{1,\dots,m-1\}$, station $B$ begins the frame
+serving $P_{j-1}$ (for $5-q \ge 2$ units), so it cannot complete an $L$
+at offset $e$. Station $A$ serves no $L$ during frames $0,\dots,m-1$;
+at the boundary $9m$, $A$ holds $m \ge 1$ old waiting $L$ jobs and is
+free, so under either event rule it starts an $L$ at offset $0$ of frame
+$m$ and completes it at offset $e$. Every $L$ completion at $B$ lies on
+the $e$-grid: $P$ and $Q$ release offsets and durations are integer
+multiples of $e$, and $L$ has duration $e$.
+\end{proof}
+
+\section{A controller made of queues}\label{sec:controller}
+
+We now construct the detectors, Boolean logic, cross-frame memory, and
+offset selectors using only lossless static-priority queues with
+positive rational service times, period-18 exogenous streams, and
+nominal load at most $89/100$.
+
+\subsection{Detecting the first frame}\label{subsec:det}
+Each detector station serves two roles in decreasing priority order:
+routed $L$ transit jobs (service time $2\epsilon$, highest priority) and
+periodic detector probes (service time $d = \epsilon/10$, lower
+priority). Two period-18 streams supply one probe per frame at offset
+$e + \epsilon$, using a distinct probe class for even frames and a
+distinct probe class for odd frames so that each class forwards
+deterministically to the circuit of its own parity.
+
+On any trace of Lemma~\ref{lem:run}, transit arrivals at a detector lie
+on the $e$-grid and are spaced by at least $e > 10\epsilon$. If a
+transit arrives at offset $e$, it starts immediately and finishes at
+$e + 2\epsilon$, delaying the probe arriving at $e + \epsilon$ until
+$e + 2\epsilon$; the probe departs at $e + 2.1\epsilon$. Otherwise no
+transit arrives in $[e, 2e)$, so the probe starts on arrival and departs
+at $e + 1.1\epsilon$. Conversely, the probe finishes by $e + 2.1\epsilon < 2e$,
+so it never delays any transit job. Neither event rule can alter these
+times because no transit and probe ever arrive at the same timestamp on
+a valid trace (and even on a tie, transit has higher priority). This
+confirms the exact $2\epsilon$ transit delay and report behavior assumed
+in Lemma~\ref{lem:run}.
+
+\subsection{Logic gates and unary copying}\label{subsec:gates}
+Within each parity circuit, represent a Boolean bit at a reference early
+offset $a$ by a job arriving at $a$ for $1$ and at $a + \epsilon$ for
+$0$; an absent job also encodes $0$. Passing a job through a private
+delay station of fixed duration $\Delta > 0$ shifts both arrival times
+by $\Delta$ and preserves the encoded bit. Thus the detector probe
+already encodes the negated report at early offset $e + 1.1\epsilon$.
+
+To build a NOR gate at early offset $a$, route two input wires to a
+dedicated gate station so that each input arrives at $a$ (bit $1$) or
+$a + \epsilon$ (bit $0$), or is absent. Give both input classes service
+time $1.5\epsilon$ (with any fixed strict tie-breaking order between
+them) and add a periodic probe of highest priority, service time
+$d = 0.1\epsilon$, arriving at $a + 0.5\epsilon$.
+If at least one input arrives at $a$, that input occupies the server on
+$[a, a + 1.5\epsilon)$, delaying the probe to $[a + 1.5\epsilon, a + 1.6\epsilon)$
+(which beats any second input waiting at $a + 1.5\epsilon$ because the
+probe has higher priority). If no input arrives at $a$, the probe runs
+unimpeded on $[a + 0.5\epsilon, a + 0.6\epsilon)$. Thus the probe
+departs at $a + 0.6\epsilon$ (bit $1$) when neither input is $1$, and at
+$a + 1.6\epsilon$ (bit $0$) otherwise: it computes $\mathrm{NOR}$ under
+both event rules because the probe arrival $a + 0.5\epsilon$ never
+coincides with any input completion.
+
+With one input, the same station computes $\mathrm{NOT}$. Moreover, the
+single input always starts immediately on arrival (at $a$ if $1$, or at
+$a + \epsilon$ after the probe cleared at $a + 0.6\epsilon$ if $0$) and
+departs at $a + 1.5\epsilon$ or $a + 2.5\epsilon$, retaining its bit
+value. Sending an input through a sequence of unary NOT gates therefore
+produces arbitrarily many fresh negated probe copies without forking any
+job; passing each negated copy through one additional unary NOT gate
+restores its polarity. If the original input is absent (encoding $0$),
+every negated copy outputs $1$ and every restored copy outputs $0$.
+Terminate every input job after its last unary tap or after it enters a
+binary NOR gate. Every wire thus uses a finite deterministic route.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{clll}
+\toprule
+Symbol & Meaning & Role & Value or constraint\\
+\midrule
+$e$ & Data ($L$) service time & Constant & $1/100$\\
+$p, q$ & Initial and next $P$ parameters & Control & $p, q \in \{1,2,3\}$\\
+$n$ & Waiting $L$ stock at new sender & State & Integer $n \ge p - 1$\\
+$m$ & Run length in frames & Derived & $m = n + 2 - p \ge 1$\\
+$R$ & Number of counter pairs & Input & From compiled program\\
+$G$ & Max expanded gates per parity & Derived & After unary fan-out\\
+$\epsilon$ & Bit timing separation & Tuning & Rational $0 < \epsilon < \frac{1}{100(5G+10)}$\\
+$d$ & Probe service time & Derived & $d = \epsilon/10$\\
+$a_i$ & Early input offset of gate $i$ & Derived & $.02 + 5i\epsilon$ ($i=1,\dots,G$)\\
+\bottomrule
+\end{tabular}
+\caption{Parameters of the lossless priority-network reduction. Offsets
+are measured inside a frame of length $9$ (period $18$).}
+\label{tab:params}
+\end{table}
+
+\subsection{Scheduling the circuit and memory}\label{subsec:sched}
+Duplicate the combinational controller circuit for even and odd frames.
+Expand all fan-out copies into unary gates and order the $G$ gates of
+each parity topologically, placing every unary tap of a wire before its
+downstream uses. Index the gates of each parity by $i = 1, \dots, G$ and
+set gate $i$'s early input offset to $a_i = .02 + 5i\epsilon$. Choose a
+positive rational $\epsilon < .01 / (5G + 10)$ as in Table~\ref{tab:params}.
+At gate $i$, total service demand per period is at most
+$1.5\epsilon + 1.5\epsilon + 0.1\epsilon = 3.1\epsilon$, all arriving by
+$a_i + \epsilon$, so the gate clears by $a_i + 4.1\epsilon < a_{i+1}$.
+Detector probes exit by $e + 2.1\epsilon < .02 < a_1$, and all logic
+finishes by $a_G + 4.1\epsilon < .03$.
+
+Encode the controller's initial state in frame $0$ as the all-zero bit
+vector, represented by absent memory arrivals in frame $0$. Each
+next-state memory bit is carried by a fresh probe of the required
+polarity routed from one parity circuit to the opposite parity circuit
+at early input offset $.02$ of the next frame (offset $9.02$ relative to
+the current frame, then delayed to its first gate $a_i \ge .02 + 5\epsilon$).
+Every wire uses its own private delay server of positive rational
+duration strictly less than $10$ (since logic outputs exit after $.02$
+and target inputs lie before $9.03$ in the next frame). Each parity
+uses any wire at most once per period $18$, so successive arrivals at a
+private delay server are at least $18 - \epsilon > 10$ apart and never
+overlap.
+
+\subsection{Offset selectors and controller load}\label{subsec:selectors}
+For each main station, each parity, and each control type
+$X \in \{P, Q\}$, build one selector station that converts one-hot
+Boolean indicators into the exact release offset in~\eqref{eq:releases}:
+\[
+  R_P = \{6, 7, 8, 9.5\}, \qquad R_Q = \{0.5, 9.5\}.
+\]
+Let $r_0 = \min R_X$. Release a highest-priority periodic output probe
+of duration $d = \epsilon/10$ at offset $r_0 - d$ (relative to the
+parity's frame start; every phase $r_0 - d$ lies in $[0,18)$). For each
+offset $r \in R_X \setminus \{r_0\}$, route an indicator bit for choice
+$r$ to arrive at early offset $a_X = r_0 - d - \epsilon/2$ (or
+$a_X + \epsilon$ when $0$) with service time $r - r_0 + \epsilon/2$.
+At most one indicator is $1$ (early). If none is early, the output probe
+starts at $r_0 - d$ and exits at $r_0$, before any late indicator arrives
+at $a_X + \epsilon = r_0 + 0.4\epsilon$. If the indicator for $r > r_0$
+is early, it starts at $a_X$ and finishes at $a_X + (r - r_0 + \epsilon/2) = r - d$;
+the probe is already waiting at highest priority, starts at $r - d$, and
+exits at exact offset $r$ before any late indicator can start. All
+indicators exit after service; the output probe routes directly to class
+$P$ or $Q$ at its main station.
+
+All selector indicators arrive after logic finishes (since
+$a_Q = 0.5 - 0.6\epsilon > .03$). Per period $18$, a $P$ selector
+receives total work at most $(1 + 2 + 3.5) + 1.5\epsilon + 0.1\epsilon = 6.5 + 1.6\epsilon < 10$,
+and a $Q$ selector receives at most $9 + 0.6\epsilon < 10$; every job
+arrives by $a_X + \epsilon$ and clears well before $a_X + 18$.
+
+\begin{proposition}\label{prop:control}
+Every finite-state frame controller has an implementation as a
+deterministic multiclass static-priority network with infinite buffers,
+strictly positive rational service times, acyclic fixed finite routes,
+period-18 exogenous streams, and nominal load $\rho_s \le 89/100$ at
+every station. On any trace obeying Lemma~\ref{lem:run}, it reads the
+detector reports, maintains its finite memory, issues the exact control
+releases~\eqref{eq:releases}, and keeps all auxiliary populations
+uniformly bounded.
+\end{proposition}
+\begin{proof}
+Express the controller's finite Boolean transition function in terms of
+NOR and NOT gates, duplicate by parity, expand fan-out by serial unary
+taps, and attach private delays and offset selectors as constructed
+above. Every job follows a finite fixed route and exits: data jobs end
+after class $H$, input jobs end after their last unary tap or binary
+gate, and selector probes end after serving $P$ or $Q$ at a main
+station. Because every gate probe is a newly created periodic job whose
+route never feeds back into its own source stream, and every memory
+update uses a fresh probe rather than reusing the incoming memory job,
+the deterministic class-to-class routing graph is acyclic.
+
+Check nominal loads at every station across one period of length $18$:
+\begin{itemize}
+  \item Each main station receives two frames per period of $P$ ($5$),
+        $Q$ ($2$), $H$ ($1$), and $L$ ($e = 1/100$), so its exact
+        nominal load is
+        $\rho = 2(5 + 2 + 1 + 1/100)/18 = 8.01/9 = 89/100$.
+  \item Each detector receives two transits ($2\epsilon$) and two probes
+        ($0.1\epsilon$) per period, so $\rho = 4.2\epsilon/18 < 1/1000$.
+  \item Each gate station receives at most $3.1\epsilon$ work per
+        period, so $\rho \le 3.1\epsilon/18 < 1/1000$.
+  \item Each private delay server and each offset selector receives
+        strictly less than $10$ units of work per period, so
+        $\rho < 10/18 = 5/9 < 89/100$.
+\end{itemize}
+Every auxiliary station empties completely between successive
+invocations (or between successive transits and probes at a detector),
+so its population is uniformly bounded by the constant number of jobs
+arriving in one invocation interval.
+\end{proof}
+
+\section{Reduction from halting}\label{sec:reduction}
+
+\subsection{Empty-state setup}\label{subsec:setup}
+In frame $0$, all memory bits are absent (encoding $\texttt{ready} = 0$
+and all state bits $0$). The controller ignores the detector reports in
+frame $0$ and issues for every counter pair the sending schedule with
+$q = 1$ at station $A$ and the receiving schedule at station $B$
+(so $A$ receives $P_0$ at $8$ and $Q_0$ at $9.5$, while $B$ receives
+$Q_0$ at $0.5$ and $P_0$ at $9.5$). Both stations receive their first
+exogenous $L$ at $t=0$ (no skipped first release) and finish it at $e$.
+Each immediately serves the $H$ forwarded from the opposite station,
+finishing at $1 + e + 2\epsilon$. At $B$, $Q_0$ arrived at $0.5$, runs
+on $[1 + e + 2\epsilon,\, 3 + e + 2\epsilon)$, and leaves $B$ empty
+until time $9$. At $A$, $P_0$ arrives at $8$ and runs on $[8, 9)$,
+completing $1$ unit by time $9$. Thus at time $9$ every pair stands in
+exact boundary state $(0,1)$ with $A$ as receiver and $B$ as sender,
+giving first run length $m = 0 + 2 - 1 = 1$.
+
+In frame $1$ ($\texttt{ready} = 1$), station $B$ starts its fresh $L$
+at offset $0$ and reports at $e$, triggering the controller's first
+boundary transition. Inductively across the ordered discrete event
+timestamps for all frames $f \ge 0$, every detector transit, gate probe,
+and control release depends only on strictly earlier completions (since
+all service times are strictly positive); therefore no earliest
+timestamp can depart from the coupled trajectory determined by
+Lemma~\ref{lem:run} and Proposition~\ref{prop:control}, which is the
+unique trajectory of the combined network under either event rule.
+
+\subsection{Three-start register protocol and worked example}\label{subsec:protocol}
+Store a nonnegative integer $v$ in a counter pair as run length
+$m = 1 + v \ge 1$. By Lemma~\ref{lem:run}, setting $q = 2$ holds
+$m' = m$, setting $q = 1$ increments to $m' = m + 1$, and setting
+$q = 3$ when $v > 0$ (so $m \ge 2$) decrements to $m' = m - 1$.
+
+To execute a register instruction on an addressed register $r^*$ while
+testing whether $v = 0$, the controller stores \texttt{ready},
+per-register bits \texttt{mode}$[r]$ and $q[r] \in \{1,2,3\}$, program
+counter \texttt{pc}, a three-value protocol phase
+$\texttt{phase} \in \{0,1,2\}$, and two flags \texttt{just\_started}
+and \texttt{took\_zero}. On any frame where register $r$ does not
+switch, $q[r]$ stays unchanged. Whenever an unrelated register
+$r \neq r^*$ switches, the controller sets $q[r] = 2$ (hold). For the
+addressed register $r^*$:
+\begin{enumerate}
+  \item \emph{First start} ($\texttt{phase} = 0$, $r^*$ switches): hold
+        with $q[r^*] = 2$, advance to $\texttt{phase} = 1$, and set
+        $\texttt{just\_started} = 1$ (cleared to $0$ on the next frame).
+  \item \emph{Second start} ($\texttt{phase} = 1$, $r^*$ switches): the
+        elapsed run length was $m = 1$ ($v = 0$) if and only if
+        $\texttt{just\_started} = 1$. Record
+        $\texttt{took\_zero} = \texttt{just\_started}$, set
+        $\texttt{phase} = 2$, and choose $q[r^*] = 1$ for
+        $\mathrm{INC}(r^*)$, $q[r^*] = 3$ for $\mathrm{DEC}(r^*)$ when
+        $\texttt{just\_started} = 0$, or $q[r^*] = 2$ for
+        $\mathrm{DEC}(r^*)$ when $\texttt{just\_started} = 1$.
+  \item \emph{Third start} ($\texttt{phase} = 2$, $r^*$ switches): the
+        updated run length is now active. Set $q[r^*] = 2$, reset
+        $\texttt{phase} = 0$, and update \texttt{pc} (taking the zero
+        branch on $\mathrm{DEC}$ if $\texttt{took\_zero} = 1$).
+\end{enumerate}
+Every wait terminates in finitely many frames because each run has
+positive finite length $m \ge 1$. On $\mathrm{HALT}$, the controller
+sets $q[r] = 2$ at every switch so all run lengths remain constant.
+
+As a concrete two-register trace, consider the three-instruction program
+\[
+  \texttt{pc}=0\colon \mathrm{INC}(R_0)\to 1,\qquad
+  \texttt{pc}=1\colon \mathrm{DEC}(R_1, \text{zero}\to 2),\qquad
+  \texttt{pc}=2\colon \mathrm{HALT}.
+\]
+After setup in frame $0$, both pairs start length-$1$ runs at frame $1$.
+For $\texttt{pc}=0$, start~1 occurs at frame $1$ ($q[0]=2$,
+$\texttt{just\_started}=1$), start~2 occurs at frame $2$ ($q[0]=1$),
+and start~3 occurs at frame $3$ (so $R_0$ now runs with length $2$ and
+$\texttt{pc}$ advances to $1$).
+Meanwhile $R_1$ holds at length $1$ during frames $1,2,3$. At frame $4$,
+$R_1$ switches for start~1 of $\texttt{pc}=1$ (setting
+$\texttt{just\_started}=1$), switches again one frame later at frame $5$
+for start~2 (firing $\texttt{took\_zero}=1$ and choosing $q[1]=2$), and
+switches at frame $6$ for start~3 (branching to $\texttt{pc}=2$,
+$\mathrm{HALT}$). From frame $6$ onward, $R_0$ holds at length $2$ and
+$R_1$ holds at length $1$.
+
+\subsection{Simulating a Turing machine}\label{subsec:tm}
+Given a deterministic Turing machine $M_{\mathrm{TM}}$ with start state
+$s_0$, finite tape alphabet $\Gamma$ (including the blank symbol
+$\sqcup$), and input word $w = w_0 \cdots w_{k-1}$, represent the tape
+strictly to the left of the head by a stack register $S_L$ and the tape
+strictly to the right of the head by a stack register $S_R$, storing the
+cell immediately adjacent to the head in each stack's units place.
+Set base $b = |\Gamma| + 1$ and fix a bijection
+$\mathrm{dig}\colon \Gamma \to \{1,\dots,|\Gamma|\}$; represent an
+empty stack by $0$ and a nonempty stack by its base-$b$ integer.
+Encode each pair $(s,\sigma)$ of machine state $s$ and currently scanned
+symbol $\sigma \in \Gamma$ by a distinct program-counter entry block
+$\texttt{pc}(s,\sigma)$ in the finite register program.
+
+To initialize the tape from $(S_L, S_R, T, C) = (0,0,0,0)$, a finite
+prefix of instructions pushes $w_{k-1},\dots,w_1$ in reverse order onto
+$S_R$ (leaving $w_1$ in the units digit of $S_R$ and $S_L = 0$) and
+jumps to $\texttt{pc}(s_0, w_0)$ if $k \ge 1$ or $\texttt{pc}(s_0, \sqcup)$
+if $k = 0$.
+To push a digit $d \in \{1,\dots,b-1\}$ onto a stack register $S$, a
+finite subroutine repeatedly runs $\mathrm{DEC}(S)$ until $0$, adding
+$b$ to scratch register $T$ per decrement, then transfers $T$ back to
+$S$ (leaving $T = 0$), and executes $d$ copies of $\mathrm{INC}(S)$.
+To simulate a transition $(s,\sigma) \mapsto (s',\sigma',\mathrm{dir})$
+with $\mathrm{dir} \in \{\mathrm{Left}, \mathrm{Right}\}$ from
+$\texttt{pc}(s,\sigma)$:
+\begin{enumerate}
+  \item Push $\mathrm{dig}(\sigma')$ onto the opposite stack
+        $S_{\mathrm{opp}}$ ($S_L$ if $\mathrm{dir}=\mathrm{Right}$, or
+        $S_R$ if $\mathrm{dir}=\mathrm{Left}$).
+  \item Pop the next scanned symbol from $S_{\mathrm{dir}}$ ($S_R$ if
+        $\mathrm{dir}=\mathrm{Right}$, or $S_L$ if
+        $\mathrm{dir}=\mathrm{Left}$) using a $b$-state modulo-$b$
+        $\mathrm{DEC}(S_{\mathrm{dir}})$ loop indexed by remainder
+        $r \in \{0,\dots,b-1\}$: each nonzero decrement advances
+        $r \mapsto (r+1) \bmod b$ in finite control and executes
+        $\mathrm{INC}(T)$ whenever $r$ wraps from $b-1$ to $0$. When
+        $\mathrm{DEC}(S_{\mathrm{dir}})$ takes the zero branch from
+        remainder state $r$, the popped symbol is uniquely determined as
+        $\sigma_{\mathrm{new}} = \sqcup$ if $r = 0$ and
+        $\sigma_{\mathrm{new}} = \mathrm{dig}^{-1}(r)$ if
+        $1 \le r \le |\Gamma|$. The zero branch jumps directly to a
+        dedicated completion block $\texttt{xfer}(s',\sigma_{\mathrm{new}})$.
+  \item In $\texttt{xfer}(s',\sigma_{\mathrm{new}})$, transfer $T$ back
+        to $S_{\mathrm{dir}}$ (restoring the quotient and leaving
+        $T = 0$), execute $\mathrm{INC}(C)$ on the dedicated clock
+        register $C$, and jump to $\texttt{pc}(s',\sigma_{\mathrm{new}})$
+        (or to $\mathrm{HALT}$ if $s'$ is a halting state).
+\end{enumerate}
+Each push and pop loop terminates in finitely many steps and clears $T$.
+The clock register $C$ starts at $0$, is incremented once per simulated
+Turing-machine step, and is never decremented.
+If $M_{\mathrm{TM}}$ does not halt on $w$, the clock register grows
+without bound; at the boundary after a run of length $m$, its new sender
+holds $m$ waiting $L$ jobs, so the total network population is
+unbounded.
+If $M_{\mathrm{TM}}$ halts on $w$, the controller reaches $\mathrm{HALT}$
+after finitely many frames and holds every register forever. The finite
+prefix has finitely many events and bounded population. Thereafter every
+counter pair has a constant run length $m_r$, so at every boundary its
+population is at most $m_r + 1$, and within each frame at most
+$m_r + 6$ jobs (at most $m_r + 2$ data jobs plus at most $4$ control
+jobs) are present at its two main stations. By
+Proposition~\ref{prop:control}, all auxiliary stations remain uniformly
+bounded. Hence the total population stays bounded if and only if
+$M_{\mathrm{TM}}$ halts on $w$. Because the compiler is effective and
+independent of the simultaneous-event rule, one computable reduction
+works for both rules.
+
+\subsection{Recursive enumerability}\label{subsec:re}
+To prove the upper bound, let $N$ be any admissible input network and
+scale all rational service times and arrival phases by a common positive
+integer denominator $K$ so that every duration, phase, and period $18K$
+is an integer. Under either simultaneous-event rule, every arrival,
+completion, and dispatch occurs on the integer tick lattice. After each
+tick $t \in \mathbb{N}$ (once all completions, arrivals, and dispatches
+at $t$ are processed), record the discrete snapshot consisting of:
+(i)~the clock phase $t \bmod 18K$,
+(ii)~the ordered waiting list at each station, storing each job's
+remaining route suffix, and
+(iii)~each active job's remaining route suffix and positive integer
+residual service time.
+For a fixed network $N$, the set of route suffixes, phases, and
+allowable service residuals is finite. If the total population never
+exceeds a finite bound $B$, only finitely many distinct snapshots can
+occur, so by the pigeonhole principle two distinct ticks $t_1 < t_2$
+must share the exact same snapshot. Conversely, because the dynamics
+under either fixed rule are deterministic functions of the snapshot, an
+exact repeat at $t_1 < t_2$ implies periodicity from $t_1$ onward and
+hence a uniform population bound. Searching over ticks $t = 0,1,2,\dots$
+for a repeated snapshot therefore semidecides empty-start stability
+under either simultaneous-event rule. Combining this semidecision
+procedure with the halting reduction proves Theorem~\ref{thm:main}.
+Stability from every initial state is not decided by this construction
+and remains open.
+
+\paragraph{Exact replay.}
+The accompanying standard-library Python replay suite
+(\texttt{run\_all.py}, calling \texttt{check\_counter\_pair.py},
+\texttt{check\_compiled\_network.py}, and
+\texttt{check\_fifo\_extension.py}) checks four items:
+(i)~the affine-cone inequalities, loads, and gate and selector truth
+tables in exact \texttt{Fraction} arithmetic;
+(ii)~empty setup and $2{,}052$ Lemma~\ref{lem:run} runs up to
+$n = 1{,}000$ under both event rules, including the $n=50, p=1, q=3$
+tie-delay split;
+(iii)~pure compiled priority networks (both a single-counter program and
+a two-register three-start zero-test program, with detector-tie and
+corrupted-transit controls) simulated from the empty state with no
+external scheduling logic under both event rules;
+and (iv)~an end-to-end two-register mixed-capacity FIFO simulation for
+Appendix~\ref{sec:fifo}. These scripts check finite executions; the
+general proofs of Lemma~\ref{lem:run}, Proposition~\ref{prop:control},
+Theorem~\ref{thm:main}, and Theorem~\ref{thm:fifo} establish arbitrary
+runs.
+
+\appendix
+\section{Extension: FIFO with loss at selected classes}\label{sec:fifo}
+
+Section~6 of Gamarnik and Katz~\cite{GK2009} also asks about
+first-in-first-out (FIFO) scheduling. Here we record a separate
+extension allowing \emph{zero-place} classes: a job arriving to a
+zero-place class is admitted if and only if its station is idle and
+empty (so it starts service immediately), and otherwise is lost. All
+other buffers are infinite. Each station serves admitted jobs in FIFO
+order under one fixed tie-breaking rule for simultaneous arrivals. This
+model uses buffer loss and is distinct from the lossless model of
+Theorem~\ref{thm:main}.
+
+\begin{theorem}\label{thm:fifo}
+For every rational $\eta > 0$, stability from the empty state is
+recursively enumerable complete in deterministic FIFO networks whose
+class waiting capacities lie in $\{0, \infty\}$, with strictly positive
+rational service times, fixed finite routes, a common arrival period,
+and nominal load strictly less than $1 + \eta$ at every station (where
+nominal loads count all exogenous routes before losses).
+\end{theorem}
+
+\begin{proof}
+Choose an integer frame length $M \ge 2$ such that $2/M < \eta$, and
+fix a rational $\delta$ satisfying $0 < \delta < 1/100$ (tightened below
+according to the gate count $G$). At each register station, release
+$M-1$ interchangeable regular jobs (infinite buffer, service time $1$,
+exit after service) at every frame start (offset $0$). A finite FIFO
+circuit described below can inject $a \in \{0,1,2\}$ additional regular
+jobs at the next frame start.
+
+Write $M - 1 + x$ (with integer $x \ge 0$) for the register population
+immediately after the frame-start batch; initially $x = 0$. Release a
+zero-place test job of duration $\delta$ at offset $M - 1 + 0.1$
+(arriving via a private duration-$\delta$ pre-server sourced at phase
+$M - 1 + 0.1 - \delta$). If $x = 0$, the $M-1$ regular jobs finish at
+offset $M-1$, so the test job enters at $M - 1 + 0.1$ and clears by
+$M - 1 + 0.1 + \delta < M$. If $x > 0$, a regular job occupies the
+server throughout $[M-1, M)$, so the test job is lost. Before the next
+frame-start batch, exactly $\max(x-1, 0)$ regular jobs remain. Injecting
+$a \in \{0,1,2\}$ regular jobs therefore produces
+\[
+  x' = \max(x - 1, 0) + a.
+\]
+Choosing $a = \text{change} + \mathbf{1}_{x > 0} \in \{0,1,2\}$
+implements hold ($\text{change}=0$), increment ($+1$), and conditional
+decrement ($-1$ when $x > 0$, $0$ when $x = 0$), using the two binary
+indicators $\mathbf{1}_{a \ge 1}$ and $\mathbf{1}_{a = 2}$.
+
+In the FIFO circuit, encode bit $1$ by the presence of a job at its
+scheduled timestamp and bit $0$ by its absence. At a zero-place gate
+station starting at offset $t$, route up to two potential zero-place
+inputs to arrive at $t$ and $t + \delta$, each with service time
+$4\delta$. Route a periodic zero-place probe (via a private
+duration-$\delta$ pre-server) to arrive at $t + 2\delta$ with service
+time $\delta$. If either input is present, it occupies the server across
+$t + 2\delta$ and causes the probe to be lost; if both inputs are
+absent, the probe enters and departs at $t + 3\delta$. Thus probe
+presence at $t + 3\delta$ computes $\mathrm{NOR}$. With a single input
+at $t$, the probe computes $\mathrm{NOT}$, while the input itself enters
+unimpeded and exits at $t + 4\delta$, preserving its bit for serial
+unary fan-out exactly as in Section~\ref{sec:controller}. Every gate
+clears by $t + 5\delta$.
+
+Align all register-test and memory signals at offset $M - 1 + 0.2$.
+Topologically index the $G$ expanded gates by $i = 1, \dots, G$, place
+gate $i$ at $t_i = M - 1 + 0.2 + 6i\delta$, and choose rational
+$\delta > 0$ with $(6G + 10)\delta < 0.2$. All gates finish before
+offset $M - 0.6$. Route fresh indicator probes for $\mathbf{1}_{a \ge 1}$
+and $\mathbf{1}_{a = 2}$ via private delays to arrive at the next frame
+start (offset $M$), and route fresh next-state memory probes via private
+delays strictly less than $M$ to offset $M - 1 + 0.2$ of the next frame.
+Absent initial memory in frame $0$ encodes the all-zero starting state.
+Every route is finite and acyclic.
+
+Each register station has nominal load
+$(M - 1 + 2 + \delta)/M = 1 + (1 + \delta)/M < 1 + 2/M < 1 + \eta$.
+Each gate station has nominal load at most $9\delta/M < 1$, and each
+private delay or pre-server has nominal load strictly less than $1$.
+Only regular jobs at register stations can accumulate. Running the
+register-machine simulation with a monotone clock register from
+Section~\ref{sec:reduction} (now executing one instruction per frame)
+makes total population bounded if and only if the Turing machine halts.
+Finally, scaling all rational times to an integer tick lattice and
+recording the phase modulo scaled period together with the ordered FIFO
+waiting queues and active residuals yields the same repeat-state
+semidecision test as in Section~\ref{sec:reduction}.
+\end{proof}
+
+Because both the zero test and the NOR gate depend on dropping blocked
+jobs at zero-place classes, Theorem~\ref{thm:fifo} does not settle
+stability decidability for lossless FIFO networks or for FIFO networks
+with nominal load strictly below $1$.
+
+\paragraph{Research-system disclosure.}
+Beyond, a research system operated by Nth Research Collective, assisted
+with the construction, proof development, and replay code.
+
+\begin{thebibliography}{9}
+\bibitem{G2002} D.~Gamarnik.
+On deciding stability of constrained homogeneous random walks and queueing systems.
+\emph{Math. Oper. Res.}, 27(2):272--293, 2002.
+\href{https://doi.org/10.1287/moor.27.2.272.321}{doi:10.1287/moor.27.2.272.321}.
+
+\bibitem{GK2009} D.~Gamarnik and D.~Katz.
+On deciding stability of multiclass queueing networks under buffer priority scheduling policies.
+\emph{Ann. Appl. Probab.}, 19(5):2008--2037, 2009.
+\href{https://doi.org/10.1214/09-AAP597}{doi:10.1214/09-AAP597}.
+
+\bibitem{GK2015} D.~Gamarnik and D.~Katz.
+The stability of the deterministic Skorokhod problem is undecidable.
+\emph{Queueing Syst.}, 79(3--4):221--249, 2015.
+\href{https://doi.org/10.1007/s11134-014-9424-8}{doi:10.1007/s11134-014-9424-8}.
+\end{thebibliography}
+
+\end{document}
