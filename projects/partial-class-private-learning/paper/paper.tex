@@ -1,0 +1,700 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref,tikz}
+\usetikzlibrary{arrows.meta,positioning}
+
+\hypersetup{
+  hidelinks,
+  pdftitle={Finite Littlestone dimension does not imply private learnability for partial concept classes},
+  pdfauthor={Ian D'Ambrosio}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcounter{alg}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\F}{\mathbb{F}_2}
+\newcommand{\LD}{\mathrm{LD}}
+\newcommand{\VC}{\mathrm{VC}}
+\newcommand{\MD}{\mathrm{MD}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\bP}{\mathbb{P}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+\title{Finite Littlestone dimension does not imply private learnability for partial concept classes}
+\author{Ian D'Ambrosio\\Nth Research Collective}
+\date{December 20, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Alon, Hanneke, Holzman, and Moran (2021) asked whether finite Littlestone dimension characterizes differentially private PAC learnability for binary partial concept classes; Fioravanti, Hanneke, Moran, Schefler, and Tsubari (2024) proved necessity and asked whether it suffices for both partial binary classes and total classes with infinite label spaces; Hanneke, Moran, Schefler, and Tsubari (2025) asked whether finite $k$-Littlestone and $k$-monotone dimensions together suffice for private $k$-list learning; and Blondal, Hatami, Hatami, Lalov, and Tretiak (2025) asked whether private learnability, shared-randomness replicability, and finite Littlestone dimension coincide for partial classes. We answer all four questions negatively using elementary finite constructions. We build an explicit countable binary partial class with VC and Littlestone dimension one and a deterministic one-mistake online learner such that for every sample size $m \ge 1$, every finite privacy parameter $\varepsilon \ge 0$, and every $\delta \in [0, 1]$ with $m\delta \le 1$, the exact minimax expected error over all $(\varepsilon,\delta)$-differentially private learners (under either replacement or add/remove differential privacy, with arbitrary predictors and unbounded computation) is $1/2 - m\delta/4$. The same graph family yields a total class of Littlestone dimension two with countably many labels, and for every $k \ge 2$ a total $(k+1)$-label class with $k$-Littlestone and $k$-monotone dimensions both equal to one and no private $k$-list learner, while also ruling out shared-randomness replicability. More generally, we determine the exact worst-case private risk for every sample size and every privacy parameter over all countable $q$-label classes learnable with one mistake using $q-1$ guesses, showing that one graph class and one universal $(0,\delta)$-private algorithm attain it simultaneously. For fixed $q$, fixed $0 < \varepsilon \le 1$, and fixed $0 < \alpha, \beta < 1$ with $\alpha + \beta < 1/(2q)$, the worst-case sample complexity on $n$-vertex graphs in the partial and list families is $\Theta(\log(2n))$ under either adjacency, for pure privacy or $0 \le \delta(m) \le 1/(32qm)$. Finally, the worst-case minimum VC dimension of a total binary disambiguation of a partial class of Littlestone dimension $d$ on $n$ points is $\Theta(d\log(en/d))$. The common mechanism is a bucketed graph whose adjacency between two hidden vertices remains a signed Walsh matrix after all remaining vertices are exposed.
+\end{abstract}
+
+\section{Introduction, questions, and roadmap}\label{sec:intro}
+
+For total binary concept classes, finite Littlestone dimension characterizes approximate differentially private PAC learnability \cite{ablmm}. Four natural boundary questions ask whether this equivalence survives when undefined labels, infinite label spaces, list predictions, or shared-randomness replicability are introduced:
+
+\begin{itemize}
+\item Alon, Hanneke, Holzman, and Moran \cite{ahhm} asked whether the characterization extends to binary partial concept classes (FOCS 2021, Question~8; \arx{2107.08444}, Open Question~1). Fioravanti, Hanneke, Moran, Schefler, and Tsubari \cite{fhmst} proved necessity and explicitly asked whether finite Littlestone dimension suffices for both partial binary classes and total classes with infinite label spaces.
+\item Hanneke, Moran, Schefler, and Tsubari \cite{hmst} proved that private $k$-list learning requires finite $k$-Littlestone dimension $\LD_k$ and finite $k$-monotone dimension $\MD_k$, separated the two conditions, and asked in Section~1.1 whether they suffice together.
+\item Blondal, Hatami, Hatami, Lalov, and Tretiak \cite{blondal} separated list replicability from private learnability on partial classes and asked in Section~2.2 (Open Problem~1) whether approximate private learnability, shared-randomness replicability, and finite Littlestone dimension coincide for binary partial classes.
+\end{itemize}
+
+We answer all of these sufficiency and equivalence questions negatively, with exact minimax constants under both replacement differential privacy and add/remove differential privacy, and we resolve the worst-case VC dimension cost of disambiguating partial classes of Littlestone dimension $d$ on $n$ points.
+
+\paragraph{Scope and natural learnable classes.}
+Our counterexamples are engineered combinatorial graphs, not natural geometric partial classes. Natural partial classes such as fixed-margin halfspaces on finite-dimensional spheres (and their disjoint union across dimensions) remain pure differentially privately learnable and shared-randomness replicable with dimension-independent sample complexity \cite{blondal}. Likewise, for every fixed $\varepsilon > 0$, finite-domain instances of our graph classes are privately learnable with $O_{\alpha,\beta,\varepsilon}(\log(2n))$ samples (Proposition~\ref{prop:matching}), and every total class of Littlestone dimension at most one on a countable domain with countable labels is approximately privately learnable (Proposition~\ref{prop:matching}). Our results refute sufficiency of the existing online and monotone dimensions; finding a positive combinatorial characterization of privately learnable partial classes or privately $k$-list learnable classes remains open.
+
+\paragraph{Central idea and roadmap.}
+Every lower bound in the paper flows from a single graph family $G_{N,D}$ (Section~\ref{sec:graph}) whose vertices sit in $N$ buckets, each carrying a payload vector in $\F^D$ and pairwise one-time pads in $\F = \{0,1\}$. Planting one labeled vertex per bucket forces an edge between two vertices if and only if both carry label~$1$. Exposing any $N-2$ vertices leaves the remaining pair distributed as a uniform pair conditioned on one sign of a signed Walsh kernel $K(r,c) = (-1)^{u\cdot v + a + b}$ (Lemma~\ref{lem:two}). For differential privacy, stability of the full output law forces a learner's test loss to change by at most $L \cdot 2^{-D/2} + \eta$ when one adjacency bit is flipped (Lemma~\ref{lem:switch}); for shared-randomness replicability, Lemma~\ref{lem:switch} applies instead to the truncated sublaw that retains only predictors of conditional mass at least $1/2$. Choosing $D$ large after the learner is fixed drives the $2^{-D/2}$ term to zero while leaving only the additive $\delta$ budget.
+
+Section~\ref{sec:models} defines the learning and privacy models, states the main separation (Theorem~\ref{thm:main}) and exact minimax curve (Theorem~\ref{thm:curve}), presents the universal $(0,\delta)$-private learner in Algorithm~\ref{alg:universal} with a parameter key (Table~\ref{tab:params}) and a worked execution (Example~\ref{ex:alg}), and verifies the graph-class dimensions (Section~\ref{sec:graph-classes}). Section~\ref{sec:graph} constructs $G_{N,D}$, gives the $8$-vertex worked instance $G_{2,1}$ (Example~\ref{ex:graph}), and proves Lemmas~\ref{lem:two} and~\ref{lem:switch}. Sections~\ref{sec:dp} and~\ref{sec:rep} derive the finite-graph lower bounds for differential privacy (both replacement and add/remove) and shared-randomness replicability. Section~\ref{sec:curve} proves Theorem~\ref{thm:curve} and its uniform asymptotic form (Corollary~\ref{cor:asymp}). Section~\ref{sec:vc} adapts the same graph to prove the sharp $\Theta(d\log(en/d))$ disambiguation bound (Theorem~\ref{thm:vc}). Section~\ref{sec:matching} establishes matching $O(\log n)$ upper bounds, the exact $\LD \le 1$ threshold for total infinite-label classes (Proposition~\ref{prop:matching}), and the replicability-to-privacy conversion (Proposition~\ref{prop:conv}). Section~\ref{sec:discussion} situates the results against prior work. Figure~\ref{fig:roadmap} summarizes the dependency structure.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=2pt, font=\footnotesize, inner sep=5pt, minimum height=7.5mm},
+  arr/.style={-{Latex[length=2mm]}, thick}
+]
+  \node[box] (g) at (0, 3.0) {Graph $G_{N,D}$ (\S\ref{sec:graph})};
+  \node[box] (l2) at (5.0, 3.0) {Lemma~\ref{lem:two} (2 hidden vertices)};
+  \node[box] (l3) at (10.6, 3.0) {Lemma~\ref{lem:switch} (Walsh switching)};
+  \node[box] (t6) at (0, 1.5) {Theorem~\ref{thm:vc} (Disambiguation)};
+  \node[box] (dp) at (5.4, 1.5) {Sec.~\ref{sec:dp}--\ref{sec:rep} (Finite bounds)};
+  \node[box] (t4) at (11.0, 1.5) {Theorem~\ref{thm:curve} (Exact risk)};
+  \node[box] (p78) at (1.8, 0.0) {Props.~\ref{prop:matching}--\ref{prop:conv} (Upper bounds)};
+  \node[box] (t1) at (8.2, 0.0) {Theorem~\ref{thm:main} (Main separations)};
+
+  \draw[arr] (g) -- (l2);
+  \draw[arr] (l2) -- (l3);
+  \draw[arr] (g) -- (t6);
+  \draw[arr] (l3) -- (dp);
+  \draw[arr] (l3) -- (t4);
+  \draw[arr] (dp) -- (t1);
+  \draw[arr] (t4) -- (t1);
+\end{tikzpicture}
+\caption{Dependency map of the main constructions, lemmas, and theorems. Lemma~\ref{lem:two} and Lemma~\ref{lem:switch} drive the privacy, replicability, and exact minimax lower bounds (Sections~\ref{sec:dp}--\ref{sec:curve}); Theorem~\ref{thm:vc} uses the same graph $G_{N,D}$ directly with $s$ shifted probe vertices; Propositions~\ref{prop:matching} and~\ref{prop:conv} are independent upper-bound and reduction results.}
+\label{fig:roadmap}
+\end{figure}
+
+\section{Models, main results, and the universal learner}\label{sec:models}
+
+Let $X$ be a domain, $Y$ a set of labels, and $\F = \{0,1\}$ the two-element field. A \emph{partial concept} is a map $h: X \to Y \cup \{\star\}$, where $\star$ denotes undefined. A sample $S = ((x_1,y_1),\dots,(x_m,y_m)) \in (X \times Y)^m$ is \emph{realizable} by a class $H$ if some $h \in H$ satisfies $h(x_r) = y_r$ for every $r \in [m] = \{1,\dots,m\}$. A distribution $P$ on $X \times Y$ is \emph{realizable} if every finite i.i.d.\ sample from $P$ is realizable almost surely; all hard distributions constructed below have finite support labeled by a single concept in $H$. A \emph{$k$-list predictor} $f$ assigns to each $x \in X$ a subset $f(x) \subseteq Y$ of size at most $k$, with loss $\ell(f,x,y) = \ind\{y \notin f(x)\}$ and population loss $\ell_P(f) = \E_{(x,y)\sim P}[\ell(f,x,y)]$. A single-label predictor corresponds to $k=1$ (singleton lists). We place no computational or properness restriction on predictors beyond measurability of point evaluation $\{f : y \in f(x)\}$ needed to define $\ell_P(f)$. A learner satisfies an $(\alpha,\beta)$-PAC guarantee at sample size $m$ if $\bP(\ell_P(A(S)) \le \alpha) \ge 1-\beta$ for every realizable $P$; this implies $\E[\ell_P(A(S))] \le \alpha + \beta$.
+
+The \emph{$k$-Littlestone dimension} $\LD_k(H)$ is the maximum depth of a complete $(k+1)$-ary tree whose internal nodes carry points of $X$, whose outgoing edges from each node carry $k+1$ distinct labels in $Y$, and whose every root-to-leaf path is realizable by $H$. Put $\LD(H) = \LD_1(H)$. The \emph{$k$-monotone dimension} $\MD_k(H)$ \cite{hmst} is the largest integer $d$ such that there exist distinct points $x_1,\dots,x_d \in X$, a subset $K \subseteq Y$ of size $k+1$, and a linear order on $K$ for which every nondecreasing map $\{x_1 < \dots < x_d\} \to K$ is realized by $H$. For binary partial classes ($Y = \{1,2\}$), the \emph{VC dimension} $\VC(H)$ is the largest size of a subset of $X$ on which all binary labelings are realized with every point in the subset defined.
+
+We separate \emph{all-input privacy guarantees} from \emph{realizable distributional accuracy guarantees}. Let $m \ge 1$, finite $\varepsilon \ge 0$, and $\delta \in [0,1]$. A randomized learner $A$ is $(\varepsilon,\delta)$-\emph{differentially private} (DP) if for every measurable output event $B$ and every pair of neighboring input datasets $S, S'$ (including unrealizable datasets),
+\begin{equation}\label{eq:dp-def}
+  \bP(A(S) \in B) \le e^\varepsilon \bP(A(S') \in B) + \delta.
+\end{equation}
+We analyze both standard neighborhood conventions:
+\begin{enumerate}
+\item \emph{Replacement DP}: $A$ acts on $(X \times Y)^m$, and $S, S' \in (X \times Y)^m$ are neighbors if they differ in one coordinate.
+\item \emph{Add/remove DP}: $A$ acts on finite datasets $(X \times Y)^*$, and $S, S'$ are neighbors if one is obtained from the other by inserting or deleting one example.
+\end{enumerate}
+For the qualitative hierarchy of Section~\ref{sec:matching}, we adopt the approximate private PAC learnability convention of Blondal et al.\ \cite[Definition~A.3]{blondal}: fixed-size replacement adjacency with $\varepsilon_m \le 0.1$ and $\delta_m \le m^{-\omega(1)}$ as $m \to \infty$, together with measurable output equality. Our direct impossibility proofs (Theorems~\ref{thm:main} and~\ref{thm:curve}) are strictly stronger: they obstruct every sequence with $\delta_m = o(1/m)$ and every finite $\varepsilon_m \ge 0$ at each sample size $m$, under either replacement or add/remove adjacency. A learner $A$ is \emph{$\rho$-shared-randomness replicable} at sample size $m$ if, for every realizable distribution $P$, drawing a common random seed $\omega$ and two independent samples $S_1, S_2 \sim P^m$ satisfies $\bP(A(S_1;\omega) = A(S_2;\omega)) \ge 1 - \rho$.
+
+\begin{theorem}[Main separations and finite-domain lower bounds]\label{thm:main}
+There are explicit concept classes on countable domains with the following parameters.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Class & Dimensions & Online mistakes \\
+\midrule
+Partial binary ($H_2$) & $\VC = \LD = 1$ & $\le 1$ \\
+Total, countably many labels ($H^{\mathrm{tot}}$) & $\LD = 2$ & $\le 2$ \\
+Total, $k+1$ labels, $k$ guesses, $k \ge 2$ ($H_{k+1}$) & $\LD_k = \MD_k = 1$ & $\le 1$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Put $q = 2$ in the first two rows and $q = k+1$ in the third row. For every sample size $m \ge 1$, every finite $\varepsilon \ge 0$, and every $\delta \in [0,1]$, every $(\varepsilon,\delta)$-DP learner (under either replacement DP or add/remove DP) has supremal expected error over realizable distributions at least
+\[
+  \frac{1}{q} - \frac{m\delta}{q^2}.
+\]
+Theorem~\ref{thm:curve} shows that this bound is exact for $H_2$ and $H_{k+1}$ whenever $m\delta \le 1$. None of the three classes admits shared-randomness replicable PAC learning.
+
+Furthermore, for any integer $m \ge \max(8,q)$, the finite restriction on $n = 8m \cdot 2^{16m-1}$ points already forces expected error strictly greater than $1/(2q)$ on some realizable distribution for every learner on $1 \le m' \le m$ examples that satisfies either:
+\begin{enumerate}
+\item replacement or add/remove $(\varepsilon,\delta)$-DP with $\varepsilon \le 1$ and $\delta \le 1/(32qm')$, or
+\item shared-randomness replicability with $\rho \le 1/16$.
+\end{enumerate}
+Hence, at fixed $q$ and fixed sufficiently small PAC error and failure probability, both differential privacy and shared-randomness replicability separately require $\Omega(\log n)$ examples.
+\end{theorem}
+
+For a countable domain $X$, label set $[q] = \{1,\dots,q\}$ with $q \ge 2$, and a possibly partial class $H$ evaluated under $(q-1)$-list prediction (equivalently choosing one label to omit; this is ordinary binary classification when $q=2$), define the minimax $(\varepsilon,\delta)$-DP risk at sample size $m$ by
+\[
+  R_m(H;\varepsilon,\delta) = \inf_{A \text{ is } (\varepsilon,\delta)\text{-DP}} \ \sup_{P \text{ realizable}} \ \E_{S \sim P^m, A}[\ell_P(A(S))],
+\]
+where the infimum runs over either all replacement $(\varepsilon,\delta)$-DP learners or all add/remove $(\varepsilon,\delta)$-DP learners. Let $H_q$ denote the single countable graph class of Section~\ref{sec:graph-classes} and Section~\ref{sec:graph} (partial binary for $q=2$, total $q$-label for $q \ge 3$).
+
+\begin{theorem}[Exact worst-case private risk for one-mistake classes]\label{thm:curve}
+For every $m \ge 1$, $\delta \in [0,1]$, and finite $\varepsilon \ge 0$, define the Bernstein polynomial
+\[
+  f(p) = \E_{T \sim \mathrm{Bin}(m,p)}\big[(1-\delta T)_+\big] = \sum_{t=0}^m \binom{m}{t} p^t (1-p)^{m-t} (1-\delta t)_+.
+\]
+Over all countable domains $X$ and all partial or total $q$-label classes $H$, under either replacement DP or add/remove DP,
+\begin{equation}\label{eq:exact}
+  \sup_{H:\,\LD_{q-1}(H) \le 1} R_m(H;\varepsilon,\delta)
+  = R_m(H_q;\varepsilon,\delta)
+  = \max_{0 \le p \le 1/q} p\,f(p).
+\end{equation}
+For $q \ge 3$, the same supremum holds over total classes satisfying $\LD_{q-1}(H) = \MD_{q-1}(H) = 1$. The upper bound is achieved simultaneously for both replacement and add/remove DP at $\varepsilon = 0$ by Algorithm~\ref{alg:universal}. When $m\delta \le 1$, the exact value of \eqref{eq:exact} is $1/q - m\delta/q^2$.
+\end{theorem}
+
+The upper bound in Theorem~\ref{thm:curve} is achieved by a single explicit $(0,\delta)$-DP learner (Algorithm~\ref{alg:universal}). Every step cites its defining subsection in Section~\ref{sec:curve}, and Table~\ref{tab:params} lists all parameters and core symbols.
+
+\medskip
+\noindent\rule{\linewidth}{0.8pt}\par\vspace{2pt}
+\refstepcounter{alg}\label{alg:universal}%
+\noindent\textbf{Algorithm \thealg\ (pseudocode): Universal $(0,\delta)$-DP one-mistake learner}\par\vspace{2pt}
+\noindent\rule{\linewidth}{0.4pt}\par\vspace{4pt}
+\noindent\textbf{Fixed inputs:} Countable domain $X$, label count $q \ge 2$, target sample size $m \ge 1$, privacy parameter $\delta \in [0,1]$, and a class oracle for $H$ (with $\LD_{q-1}(H) \le 1$) providing two queries: (i) $\textsc{Default}(x) \mapsto b_x \in [q]$ with $\LD_{q-1}(H_{x=b_x}) \le 0$, and (ii) $\textsc{BranchOmit}(x,x') \mapsto o(x,x') \in [q] \setminus \{h(x') : h \in H_{x=b_x},\ h(x') \ne \star\}$. (Section~\ref{sec:curve-alg} proves both maps exist for every countable $H$ with $\LD_{q-1}(H) \le 1$; for any graph class $H_q(G)$, $\textsc{Default}(x) = 1$, and $\textsc{BranchOmit}(x,x') = 2$ if $x'=x$ or $xx' \in E$ and $1$ otherwise, using one adjacency query.)\\
+\textbf{Runtime input:} Any finite dataset $S = ((x_1,y_1),\dots,(x_{|S|},y_{|S|})) \in (X \times [q])^*$ (may be unrealizable; $|S| = m$ at evaluation).\\[3pt]
+\textbf{Parameter setup (independent of $S$; $O(m)$ arithmetic):}
+\begin{enumerate}\setlength{\itemsep}{2pt}
+\item Put $z = 1/q$ and $a_t = (1 - \delta t)_+$ for $t = 0,\dots,m$ \emph{(Section~\ref{sec:curve-tuning})}.
+\item Compute $f(z) = \sum_{t=0}^m \binom{m}{t} z^t (1-z)^{m-t} a_t$ and $f'(z) = m \sum_{t=0}^{m-1} \binom{m-1}{t} z^t (1-z)^{m-1-t} (a_{t+1} - a_t)$ \emph{(Section~\ref{sec:curve-tuning})}.
+\item Set the fixed fallback weight \emph{(Section~\ref{sec:curve-tuning})}:
+\[
+  c = \max\!\left(0,\ \frac{1}{q}\left(1 + \frac{z f'(z)}{f(z)}\right)\right) \in [0, 1/q].
+\]
+\end{enumerate}
+\textbf{Online release on input $S$:}
+\begin{enumerate}\setcounter{enumi}{3}\setlength{\itemsep}{2pt}
+\item Form the multiset of indices $I_{\mathrm{mis}} = \{r \in \{1,\dots,|S|\} : y_r = \textsc{Default}(x_r)\}$ of default mistakes and let $t = |I_{\mathrm{mis}}|$ \emph{(Section~\ref{sec:curve-alg})}.
+\item Put $u_t = \min(1, \delta t)$. With probability $u_t$, draw $r \sim \mathrm{Unif}(I_{\mathrm{mis}})$ and release the predictor $g_{x_r}(x') = [q] \setminus \{\textsc{BranchOmit}(x_r, x')\}$ \emph{(Section~\ref{sec:curve-alg})}.
+\item Otherwise (with probability $1 - u_t = (1-\delta t)_+$), draw one shared rank $R \in \{0,1,\dots,q-1\}$ with $\bP(R=0) = 1 - (q-1)c$ and $\bP(R=a) = c$ for $1 \le a \le q-1$, and release the fallback predictor $g^{\mathrm{fb}}_R(x') = [q] \setminus \{\pi_{x'}(R)\}$, where $\pi_{x'}(0) = \textsc{Default}(x')$ and $\pi_{x'}(1) < \dots < \pi_{x'}(q-1)$ list $[q] \setminus \{\textsc{Default}(x')\}$ in increasing order \emph{(Section~\ref{sec:curve-alg})}.
+\end{enumerate}
+\noindent\rule{\linewidth}{0.8pt}
+\medskip
+
+\begin{table}[t]
+\centering
+\caption{Notation and parameter key: inputs, tuning choices, and derived quantities.}
+\label{tab:params}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Symbol & Role & Domain / rule & Defined in \\
+\midrule
+$X, Y, \F$ & Domain, labels, field $\{0,1\}$ & Countable $X$; $[q]=\{1,\dots,q\}$ & \S\ref{sec:models} \\
+$q, k$ & Label count, list size & $q \ge 2$; $k = q-1$ ($q=2$ binary) & \S\ref{sec:models} \\
+$m, \varepsilon, \delta$ & Sample size, DP params & $m \ge 1$, finite $\varepsilon \ge 0$, $\delta \in [0,1]$ & \S\ref{sec:models} \\
+$\rho$ & Replicability parameter & $\rho \in [0,1]$ & \S\ref{sec:models} \\
+$b_x, g_x$ & Default label, branch rule & $\LD_{q-1}(H_{x=b_x}) \le 0$ & Alg.~\ref{alg:universal}, \S\ref{sec:curve-alg} \\
+$c, u_t$ & Fallback wt., release prob. & $c \in [0,1/q]$ fixed; $u_t = \min(1,\delta t)$ & Alg.~\ref{alg:universal}, \S\ref{sec:curve-tuning} \\
+$f(p)$ & Fallback survival poly. & $\E_{T\sim\mathrm{Bin}(m,p)}[(1-\delta T)_+]$ & Thm.~\ref{thm:curve} \\
+$N, D$ & Buckets, payload dim. & $N \ge 2, D \ge 1$; $|V(G_{N,D})|=N 2^{D+N-1}$ & \S\ref{sec:graph} \\
+$z_i, p_{ij}, b_{ij}$ & Payload, pad, edge bit & $z_i \in \F^D$, $p_{ij}, b_{ij} \in \F$ & \S\ref{sec:graph} \\
+$\mathcal{U}, K(r,c)$ & Hidden state, Walsh kernel & $\mathcal{U}=\F^D \times \F$, $K=(-1)^{u\cdot v+a+b}$ & Lem.~\ref{lem:two} \\
+$\tau, C_N$ & Avoidance prob., DP factor & $\tau=(1-1/N)^m$, $C_N=\exp(\frac{m(e^\varepsilon-1)}{N-1})$ & \S\ref{sec:dp} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{example}[Worked execution of Algorithm~\ref{alg:universal}]\label{ex:alg}
+Take $q = 2$ (binary prediction), $m = 2$, and $\delta = 1/4$, so $m\delta = 1/2 \le 1$. At $z = 1/2$, $f(p) = 1 - p/2$, $f(1/2) = 3/4$, and $f'(1/2) = -1/2$. Step~3 sets
+\[
+  c = \frac{1}{2}\!\left(1 + \frac{(1/2)(-1/2)}{3/4}\right) = \frac{1}{3},
+\]
+so the fallback predictor predicts $2$ (omits $b_x = 1$) with probability $1 - c = 2/3$ and predicts $1$ (omits $2$) with probability $c = 1/3$. On a graph class $H_2$, suppose $S = ((x_1, 1), (x_2, 2))$ has $t = 1$ default mistake $(x_1, 1)$. Step~5 releases $g_{x_1}$ (which predicts $1$ at $x_1$ and its neighbors, and $2$ at nonneighbors) with probability $u_1 = 1/4$, and Step~6 runs the fallback with probability $3/4$. On any realizable distribution with positive-label probability $p \in [0,1]$, the expected risk is $f(p)(c + (1-2c)p) = (1 - p/2)(1/3 + p/3)$, which attains its maximum $3/8 = 1/2 - m\delta/4$ at $p = 1/2$.
+\end{example}
+
+\subsection{The classes on a graph and their dimensions}\label{sec:graph-classes}
+
+Let $G = (X, E)$ be a simple graph. We impose two constraints on every pair of distinct defined vertices $x, y \in X$:
+\begin{equation}\label{eq:graph}
+\begin{split}
+  h(x) = h(y) = 1 &\quad\Longrightarrow\quad xy \in E,\\
+  \{h(x), h(y)\} = \{1,2\} &\quad\Longrightarrow\quad xy \notin E.
+\end{split}
+\end{equation}
+Define three concept classes from $G$:
+\begin{itemize}
+\item \emph{Partial binary class $H_2(G)$}: all partial maps $h: X \to \{1,2,\star\}$ defined at finitely many points and obeying \eqref{eq:graph}.
+\item \emph{Total $k$-list class $H_q(G)$} ($q = k+1 \ge 3$): all total maps $h: X \to [q]$ obeying \eqref{eq:graph} that equal $3$ off a finite set.
+\item \emph{Lifted total class $H^{\mathrm{tot}}(G)$}: for each $h \in H_2(G)$, introduce a fresh label $a_h \notin \{1,2\}$ unique to $h$ and replace every $\star$ in $h$ by $a_h$, as in the completion device of Pabbaraju \cite{pab}.
+\end{itemize}
+On a finite graph, the finiteness restrictions are vacuous. On a countable graph $G$, the set of finitely supported partial binary concepts $H_2(G)$ is countable, so the label set $\{1,2\} \cup \{a_h : h \in H_2(G)\}$ of $H^{\mathrm{tot}}(G)$ is countable.
+
+\begin{lemma}[Dimensions and online mistake bounds]\label{lem:dims}
+For every nonempty simple graph $G = (X,E)$, the classes above satisfy $\VC(H_2(G)) = \LD(H_2(G)) = 1$ and, for every $k \ge 2$ with $q = k+1$, $\LD_k(H_q(G)) = \MD_k(H_q(G)) = 1$; each has a deterministic one-mistake online learner. If $|X| \ge 2$, then $\LD(H^{\mathrm{tot}}(G)) = 2$ and $H^{\mathrm{tot}}(G)$ has a deterministic two-mistake online learner.
+\end{lemma}
+\begin{proof}
+For $H_2(G)$ and $H_q(G)$, run the deterministic rule that predicts $[q] \setminus \{1\}$ (omits~$1$) until a label~$1$ is observed at some $x \in X$. Thereafter predict $1$ at $x$ (or $[q]\setminus\{2\}$), omit $2$ at every neighbor of $x$, and omit $1$ at every nonneighbor of $x$. By \eqref{eq:graph}, no concept realizing $(x,1)$ can assign $2$ to a neighbor or $1$ to a nonneighbor, so no further mistake occurs. Since a shattered $(k+1)$-ary Littlestone tree of depth $d$ forces $d$ mistakes against any deterministic $k$-list online learner, this gives $\LD(H_2(G)) \le 1$ and $\LD_k(H_q(G)) \le 1$. Conversely, at any single vertex $x$, every label $y \in [q]$ is realized by assigning $y$ to $x$ and $\star$ (for $q=2$) or $3$ (for $q \ge 3$) to all other vertices; condition \eqref{eq:graph} holds vacuously because $3 \notin \{1,2\}$. Hence $\VC(H_2(G)) = \LD(H_2(G)) = 1$ and $\LD_k(H_q(G)) = 1$.
+
+For $\MD_k(H_q(G))$, every single point realizes all $q$ labels, so $\MD_k(H_q(G)) \ge 1$. On any ordered pair of distinct points $(x_1, x_2)$ and any linear order $\prec$ on $[q]$, the constant labeling $(1,1)$ is nondecreasing, and either $(1,2)$ (if $1 \prec 2$) or $(2,1)$ (if $2 \prec 1$) is also nondecreasing. By \eqref{eq:graph}, realizing $(1,1)$ requires $x_1 x_2 \in E$ whereas realizing $(1,2)$ or $(2,1)$ requires $x_1 x_2 \notin E$. Thus no pair realizes all monotone labelings under any order on $[q]$, proving $\MD_k(H_q(G)) = 1$.
+
+For $H^{\mathrm{tot}}(G)$, run the partial binary learner until a label $a_h \notin \{1,2\}$ appears, which uniquely identifies the target concept $h$ and yields zero further mistakes; this makes at most two mistakes, so $\LD(H^{\mathrm{tot}}(G)) \le 2$. When $|X| \ge 2$, fix distinct $x, y \in X$. Branch at $x$ on $1$ and $2$. In the $h(x)=1$ branch, the partial concept defined only at $x$ gives $a_h \notin \{1,2\}$ at $y$, while extending $h$ to $y$ by $1$ (if $xy \in E$) or $2$ (if $xy \notin E$) gives a label in $\{1,2\}$ at $y$. In the $h(x)=2$ branch, the concept defined only at $x$ and the concept with $h(x)=h(y)=2$ similarly give two distinct labels at $y$. Hence $\LD(H^{\mathrm{tot}}(G)) = 2$.
+\end{proof}
+
+Finally, any learner $A$ for $H^{\mathrm{tot}}(G)$ evaluated on a distribution supported on $X \times \{1,2\}$ can be deterministically post-processed by mapping every predicted label outside $\{1,2\}$ to $2$. This post-processing never increases loss on $\{1,2\}$-valued labels, preserves both replacement and add/remove $(\varepsilon,\delta)$-DP by data processing, and never decreases replicability agreement. Consequently, every lower bound proved for $H_2(G)$ transfers verbatim to $H^{\mathrm{tot}}(G)$.
+
+\section{A graph with a conditional Walsh matrix}\label{sec:graph}
+
+Fix integers $N \ge 2$ and $D \ge 1$. Define the finite graph $G_{N,D}$ on $N$ disjoint buckets as follows. Bucket $i \in [N]$ consists of all tuples
+\[
+  x_i = \big(i,\, z_i,\, (p_{ij})_{j \in [N]\setminus\{i\}}\big), \qquad z_i \in \F^D,\quad p_{ij} \in \F.
+\]
+The vertex count is $|V(G_{N,D})| = N \cdot 2^{D + N - 1}$. There are no edges within any bucket. Between distinct buckets $i \ne j$, vertices $x_i$ and $x_j$ are adjacent if and only if the edge indicator bit
+\begin{equation}\label{eq:bit}
+  B(x_i, x_j) = z_i \cdot z_j + p_{ij} + p_{ji} \pmod 2
+\end{equation}
+equals $1$, where $z_i \cdot z_j = \sum_{s=1}^D (z_i)_s (z_j)_s \pmod 2$. The countable graph $G_\infty$ is the disjoint union of $G_{N,D}$ over all $N \ge 2$ and $D \ge 1$, and we write $H_q = H_q(G_\infty)$ and $H^{\mathrm{tot}} = H^{\mathrm{tot}}(G_\infty)$.
+
+To construct a random realizable distribution on $G_{N,D}$, draw labels $Y_1,\dots,Y_N \in [q]$ independently (uniformly in Sections~\ref{sec:dp}--\ref{sec:rep}, or with $\bP(Y_i=1)=p$ in Section~\ref{sec:curve}) and prescribe the symmetric adjacency bits
+\[
+  b_{ij} = \ind\{Y_i = Y_j = 1\} \qquad (i \ne j).
+\]
+For any symmetric array of prescribed bits $(b_{ij})_{i \ne j}$, draw $z_1,\dots,z_N \in \F^D$ independently and uniformly, and independently for each unordered pair $\{i,j\}$ draw $(p_{ij}, p_{ji}) \in \F^2$ uniformly from the two solutions to $z_i \cdot z_j + p_{ij} + p_{ji} = b_{ij} \pmod 2$. Because every payload tuple $(z_1,\dots,z_N)$ has exactly $2^{\binom{N}{2}}$ valid pad completions, this draws a uniform tuple $(x_1,\dots,x_N)$ in $G_{N,D}$ satisfying $B(x_i,x_j) = b_{ij}$ for all $i \ne j$. For the original bits $b_{ij} = \ind\{Y_i = Y_j = 1\}$, the uniform distribution on $\{(x_1,Y_1),\dots,(x_N,Y_N)\}$ obeys \eqref{eq:graph} and extends by $\star$ (when $q=2$) or $3$ (when $q \ge 3$) to a concept in $H_q(G_{N,D})$, hence is realizable. During hybrid proofs we flip prescribed bits incident to a held-out bucket; intermediate distributions need not be realizable as a whole, and no accuracy or replicability promise is applied to them (the privacy inequality \eqref{eq:dp-def} holds on all inputs, and in Theorem~\ref{thm:curve} every intermediate training sample even remains realizable).
+
+\begin{example}[Smallest nontrivial component $G_{2,1}$]\label{ex:graph}
+When $N=2$ and $D=1$, the graph $G_{2,1}$ has $2 \cdot 2^{1+2-1} = 8$ vertices: four in bucket~$1$ indexed by $r = (z_1, p_{12}) \in \F \times \F$, and four in bucket~$2$ indexed by $c = (z_2, p_{21}) \in \F \times \F$. The signed adjacency matrix $K(r,c) = (-1)^{z_1 z_2 + p_{12} + p_{21}}$ between bucket~$1$ and bucket~$2$ is the $4 \times 4$ signed matrix
+\[
+  \begin{array}{ccccc}
+    \toprule
+    r \backslash c & (0,0) & (0,1) & (1,0) & (1,1) \\
+    \midrule
+    (0,0) & +1 & -1 & +1 & -1 \\
+    (0,1) & -1 & +1 & -1 & +1 \\
+    (1,0) & +1 & -1 & -1 & +1 \\
+    (1,1) & -1 & +1 & +1 & -1 \\
+    \bottomrule
+  \end{array}
+\]
+Every row and column has two $+1$ entries and two $-1$ entries. Here $K$ is the Kronecker product of the $2 \times 2$ orthogonal Walsh matrix $[(-1)^{z_1 z_2}]$ with the rank-$1$ sign matrix $[(-1)^{p_{12} + p_{21}}]$: flipping $p_{12}$ negates a row (enforcing zero row averages), while the orthogonal Walsh factor yields the $2^{-D}$ second-moment decay in Lemma~\ref{lem:switch}.
+\end{example}
+
+\begin{lemma}[Two unexposed vertices]\label{lem:two}
+Fix labels $Y_1,\dots,Y_N$, distinct buckets $i \ne j$, and all prescribed bits except $b_{ij}$. The joint distribution of the other $N-2$ vertices $(x_l)_{l \notin \{i,j\}}$ is independent of $b_{ij}$. Conditional on $(x_l)_{l \notin \{i,j\}}$, the remaining two vertices are deterministic functions $x_i(r)$ and $x_j(c)$ of
+\[
+  r = (u,a) = (z_i, p_{ij}) \in \mathcal{U}, \qquad c = (v,b) = (z_j, p_{ji}) \in \mathcal{U}, \qquad \mathcal{U} = \F^D \times \F,
+\]
+with the same functions $x_i(\cdot), x_j(\cdot)$ for both values of $b_{ij}$, and the conditional law of $(r,c)$ is uniform on $\mathcal{U}^2$ conditioned on
+\[
+  K(r,c) := (-1)^{u \cdot v + a + b} = (-1)^{b_{ij}}.
+\]
+\end{lemma}
+\begin{proof}
+Generate the pads in stages. For pairs inside $[N] \setminus \{i,j\}$, draw $(p_{ll'}, p_{l'l})$ using $z_l, z_{l'}$ and $b_{ll'}$. For each $l \notin \{i,j\}$, draw the exposed pads $p_{li}, p_{lj} \in \F$ uniformly and independently first; then set $p_{il} = b_{il} + u \cdot z_l + p_{li}$ and $p_{jl} = b_{jl} + v \cdot z_l + p_{lj}$. This produces the exact same uniform distribution on pad completions for each pair $\{l,i\}$ and $\{l,j\}$. Thus $(x_l)_{l \notin \{i,j\}}$ is generated without using $u, v, a, b$, or $b_{ij}$. Conditioning on $(x_l)_{l \notin \{i,j\}}$ fixes $x_i$ as a function of $r=(u,a)$ and $x_j$ as a function of $c=(v,b)$ independently of $b_{ij}$, leaving only the single constraint $u \cdot v + a + b = b_{ij} \pmod 2$ on $(r,c) \in \mathcal{U}^2$. For each $(u,v,a)$ there is a unique $b \in \F$ achieving each sign, so each sign has probability $1/2$ under the uniform distribution on $\mathcal{U}^2$.
+\end{proof}
+
+\begin{lemma}[Switching bound with sharp additive term]\label{lem:switch}
+For each $r \in \mathcal{U}$, let $P_r$ be a subprobability measure on a finite set $\mathcal{F}$ of predictors, with no dependence on $c$. Suppose there exist a probability measure $Q$ on $\mathcal{F}$ (independent of $r, c$) and constants $L \ge 0$, $\eta \ge 0$ such that
+\[
+  P_r(B) \le L\,Q(B) + \eta \qquad \text{for every } B \subseteq \mathcal{F} \text{ and every } r \in \mathcal{U}.
+\]
+Then for any family of functions $g_f: \mathcal{U} \to [0,1]$ ($f \in \mathcal{F}$),
+\[
+  \left|\E_{r,c}\!\left[\sum_{f \in \mathcal{F}} P_r(f)\,g_f(c) \;\middle|\; K(r,c)=+1\right]
+  - \E_{r,c}\!\left[\sum_{f \in \mathcal{F}} P_r(f)\,g_f(c) \;\middle|\; K(r,c)=-1\right]\right|
+  \le L \cdot 2^{-D/2} + \eta.
+\]
+\end{lemma}
+\begin{proof}
+For any $g: \mathcal{U} \to [0,1]$, define $Tg(r) = \E_c[K(r,c)\,g(c)]$ for uniform $c = (v,b) \in \mathcal{U}$, and put $w(v) = (g(v,0) - g(v,1))/2 \in [-1/2, 1/2]$. Then
+\[
+  Tg(u,a) = (-1)^a\,\E_{v \in \F^D}\big[(-1)^{u \cdot v} w(v)\big].
+\]
+Pointwise, $|Tg(u,a)| \le \E_v |w(v)| \le 1/2$. Squaring and averaging over uniform $r=(u,a) \in \mathcal{U}$, the cross terms for distinct $v \ne v'$ vanish because flipping one coordinate of $u$ where $v,v'$ differ negates $(-1)^{u\cdot(v+v')}$. Therefore
+\[
+  \E_r |Tg(r)|^2 = 2^{-D}\,\E_v[w(v)^2] \le \frac{1}{4}\,2^{-D}.
+\]
+Since $\bP(K(r,c)=+1) = \bP(K(r,c)=-1) = 1/2$, the difference $\Delta$ between the two conditional expectations equals
+\[
+  \Delta = 2\,\E_r\!\left[\sum_{f \in \mathcal{F}} P_r(f)\,Tg_f(r)\right].
+\]
+Taking absolute values gives $|\Delta| \le 2\,\E_r\big[\sum_f P_r(f)|Tg_f(r)|\big]$. For each fixed $r$, since $|Tg_f(r)| \in [0, 1/2]$, integrating the event inequality over level sets $\{f : |Tg_f(r)| > s\}$ for $s \in [0, 1/2]$ yields
+\[
+  \sum_{f \in \mathcal{F}} P_r(f)|Tg_f(r)|
+  = \int_0^{1/2} P_r(\{f : |Tg_f(r)| > s\})\,ds
+  \le L \sum_{f \in \mathcal{F}} Q(f)|Tg_f(r)| + \frac{\eta}{2}.
+\]
+Multiplying by $2$, averaging over $r$, and applying Cauchy--Schwarz gives
+\[
+  |\Delta| \le 2L \sum_{f \in \mathcal{F}} Q(f)\,\E_r|Tg_f(r)| + \eta
+  \le 2L \sum_{f \in \mathcal{F}} Q(f)\,\sqrt{\E_r|Tg_f(r)|^2} + \eta
+  \le L \cdot 2^{-D/2} + \eta.
+\]
+(Retaining only the positive part $(\sigma Tg_f(r))_+$ for the sign $\sigma \in \{\pm 1\}$ with $\sigma\Delta = |\Delta|$ before integrating halves the multiplicative coefficient to $(L/2)\cdot 2^{-D/2} + \eta$, which is sharp in both terms: at $D=2$, $L=1$, $\eta=0$, taking $g(v,b) = (1 + (-1)^{v_1 v_2 + b})/2$ with submass $1$ on rows where $Tg > 0$ attains $|\Delta| = 1/4 = (1/2)\cdot 2^{-1}$, while at $L=0$, putting mass $\eta \le 1$ on row-specific predictors with $g_{f_r}(c) = \ind\{K(r,c)=1\}$ attains $|\Delta| = \eta$. The exact risk in Theorem~\ref{thm:curve} depends only on the sharp unit coefficient of $\eta$.)
+\end{proof}
+
+\begin{remark}[Finite output restriction and measurability]\label{rem:meas}
+When applying Lemma~\ref{lem:switch} to a learner $A$ on $G_{N,D}$, we restrict every released predictor $f$ to the finite vertex set $V(G_{N,D})$ (and project non-$\{1,2\}$ predictions to $2$ for $H^{\mathrm{tot}}$). There are only finitely many restricted predictors, and each singleton event $\{f|_{V(G_{N,D})} = f_0\}$ is a finite Boolean combination of point-evaluation events $\{f : y \in f(x)\}$, hence measurable. By data processing, this restriction preserves \eqref{eq:dp-def} and cannot decrease replicability agreement.
+\end{remark}
+
+\section{Private learning lower bound}\label{sec:dp}
+
+Fix $N \ge 2$, $D \ge 1$, $q \ge 2$, sample size $m \ge 1$, finite $\varepsilon \ge 0$, and $\delta \in [0,1]$, and let $A$ be any $(\varepsilon,\delta)$-DP learner (under either replacement DP or add/remove DP). Plant uniform independent labels $Y_1,\dots,Y_N \in [q]$ on $G_{N,D}$ with $b_{ij} = \ind\{Y_i=Y_j=1\}$, draw $m$ i.i.d.\ uniform training indices $I = (i_1,\dots,i_m) \in [N]^m$, and test on an independent uniform index $j \in [N]$. Because each realized tuple defines a realizable distribution, the resulting expected test loss $\E\ell$ is bounded above by the supremum over realizable distributions of $\E[\ell_P(A(S))]$.
+
+Put
+\[
+  \tau = (1 - 1/N)^m, \qquad p_N = \frac{1}{N-1}, \qquad C_N = \exp\!\left(\frac{m(e^\varepsilon - 1)}{N-1}\right).
+\]
+Condition on the index $j$ and the event $\mathcal{E}_j = \{j \notin \{i_1,\dots,i_m\}\}$, which has probability $\tau$. Under $\mathcal{E}_j$, the training indices $I$ are i.i.d.\ uniform on $[N] \setminus \{j\}$. Fix $j$, the training indices $I$, and all labels $Y_1,\dots,Y_N$. We now switch all $N-1$ prescribed bits $b_{ij}$ ($i \ne j$) to zero, one bucket $i$ at a time.
+
+For the switch on pair $\{i,j\}$, condition on the other $N-2$ vertices as in Lemma~\ref{lem:two}. Let $t_i$ be the multiplicity of $i$ in $I$. The training sample $S(r)$ depends on $r$ in exactly $t_i$ coordinates and does not depend on $c$, while the test loss $g_f(c) = \ell(f, x_j(c), Y_j) \in \{0,1\}$ depends only on $f$ and $c$. Let $P_r$ be the law of $A(S(r))$ restricted to $G_{N,D}$.
+\begin{itemize}
+\item \emph{Under replacement DP}: fix any reference state $r_0 \in \mathcal{U}$ and set $Q = P_{r_0}$. Replacing the $t_i$ occurrences of $(x_i(r), Y_i)$ by $(x_i(r_0), Y_i)$ one coordinate at a time via \eqref{eq:dp-def} yields $P_r(B) \le L Q(B) + \eta$.
+\item \emph{Under add/remove DP}: let $S^{\setminus i}$ be the length-$(m - t_i)$ dataset obtained by deleting all $t_i$ occurrences of $(x_i(r), Y_i)$ from $S(r)$, and set $Q = \mathrm{Law}(A(S^{\setminus i}))$ restricted to $G_{N,D}$. Since $S^{\setminus i}$ depends on neither $r$ nor $c$, adding the $t_i$ copies of $(x_i(r), Y_i)$ one at a time via \eqref{eq:dp-def} yields the exact same inequality $P_r(B) \le L Q(B) + \eta$.
+\end{itemize}
+In both conventions,
+\[
+  L = e^{\varepsilon t_i}, \qquad \eta = \delta \sum_{a=0}^{t_i - 1} e^{\varepsilon a}.
+\]
+Crucially, privacy compares two datasets on the same public graph $G_{N,D}$; the learner never sees the hidden test vertex $x_j$ or the bit $b_{ij}$ being flipped. Applying Lemma~\ref{lem:switch} bounds the change in conditional expected loss at step $i$ by $L \cdot 2^{-D/2} + \eta$.
+
+Let $s_0 = e^\varepsilon$. For $T \sim \mathrm{Bin}(m, p_N)$, expanding $(1 - p_N + p_N s_0)^m$ gives
+\[
+  \E[s_0^T] = (1 + p_N(s_0 - 1))^m \le C_N,
+\]
+and factoring $b^m - 1 = (b - 1)\sum_{a=0}^{m-1} b^a$ with $b = 1 - p_N + p_N s_0$ (valid also at $s_0 = 1$ by continuity) gives
+\[
+  \E\!\left[\sum_{a=0}^{T-1} s_0^a\right]
+  = p_N \sum_{a=0}^{m-1} (1 - p_N + p_N s_0)^a
+  \le m p_N C_N.
+\]
+Each multiplicity $t_i$ ($i \ne j$) has distribution $\mathrm{Bin}(m, p_N)$. Summing over all $N-1$ buckets $i \ne j$ and averaging over $I$ bounds the total change in conditional expected loss by
+\[
+  (N-1) C_N 2^{-D/2} + (N-1) m p_N C_N \delta = C_N\big((N-1)2^{-D/2} + m\delta\big).
+\]
+In the final experiment (all $b_{ij} = 0$ for $i \ne j$), $Y_j$ is uniform on $[q]$ and independent of all vertices, the training data, and the output predictor. Every $(q-1)$-list predictor omits at least one label at $x_j$, so its expected loss over $Y_j$ is at least $1/q$. Returning to the original experiment and dropping the nonnegative contribution of $\mathcal{E}_j^c$ yields
+\begin{equation}\label{eq:dp}
+  \E\ell \ge \frac{\tau}{q} - C_N\big((N-1)2^{-D/2} + m\delta\big)
+\end{equation}
+under both replacement DP and add/remove DP. (Taking $N = D \to \infty$ already yields $1/q - m\delta$; Section~\ref{sec:curve} sharpens the coefficient of $m\delta$ to the exact $1/q^2$.)
+
+\section{Direct bound for shared-randomness replicability and finite constants}\label{sec:rep}
+
+Let $A$ be $\rho$-shared-randomness replicable at sample size $m$, and assume $m/(N-1) \le 1/4$. Plant uniform labels $Y_1,\dots,Y_N \in [q]$ on $G_{N,D}$, condition on $j$ and $\mathcal{E}_j = \{j \notin I\}$ (probability $\tau = (1-1/N)^m$), and fix a random seed $\omega$ together with the labeled tuple $((x_1,Y_1),\dots,(x_N,Y_N))$. Write $P(f)$ for the probability over $I \sim \mathrm{Unif}(([N]\setminus\{j\})^m)$ that $A(S_I;\omega)$ restricted to $G_{N,D}$ equals $f$. Define the retained subprobability measure and retained mass
+\[
+  P^\circ(f) = P(f)\,\ind\{P(f) \ge 1/2\}, \qquad W = \sum_f P^\circ(f).
+\]
+Because $I$ ranges over finitely many tuples, $P(f)$ is measurable in $\omega$ (Remark~\ref{rem:meas}). Both $P^\circ$ and $W$ depend only on $\omega$ and the $N-1$ labeled vertices outside $j$. Under the original realizable distribution, two independent training tuples both avoid $j$ with probability $\tau^2$, so conditional on both avoiding $j$ their disagreement averaged over $\omega$ is at most $\rho/\tau^2$. Since $P(f) < 1/2$ implies $P(f) \le 2P(f)(1-P(f))$,
+\[
+  1 - W \le 2 \sum_f P(f)(1 - P(f)), \qquad \E[W] \ge 1 - \frac{2\rho}{\tau^2}.
+\]
+
+Now switch the $N-1$ bits $b_{ij}$ ($i \ne j$) to zero one bucket $i$ at a time, keeping $\omega$, all labels, and the $N-2$ vertices outside $\{i,j\}$ fixed as in Lemma~\ref{lem:two}. Write $P_r$ and $P^\circ_r$ for the resulting laws (independent of $c$), and let $Q$ be the output law when $I$ is drawn uniformly from $([N]\setminus\{i,j\})^m$ (independent of both $r$ and $c$). Under $I \sim \mathrm{Unif}(([N]\setminus\{j\})^m)$, bucket $i$ occurs with probability at most $m/(N-1) \le 1/4$, so $P_r(f) \le Q(f) + 1/4$ for every $f$. Whenever $P_r(f) \ge 1/2$, this implies $Q(f) \ge P_r(f) - 1/4 \ge P_r(f)/2$, so
+\[
+  P^\circ_r(f) \le 2 Q(f) \qquad \text{for every } f \text{ and every } r \in \mathcal{U},
+\]
+holding without any realizability assumption on the intermediate tuple. Lemma~\ref{lem:switch} with $L=2$ and $\eta=0$ bounds the change in conditional retained expected loss per pair by $2 \cdot 2^{-D/2}$.
+
+For fixed labels, the joint law of all vertices outside $j$ is unchanged by altering $(b_{ij})_{i \ne j}$, because their pads $p_{ij}$ pointing toward $j$ are independent uniform bits regardless of $(b_{ij})_{i \ne j}$. Hence $\E[W]$ in the final experiment equals $\E[W]$ in the original experiment. In the final experiment, $Y_j$ is uniform and independent of $\omega$, the retained predictor, and $x_j$, so conditional retained loss is at least $\E[W]/q$. Since ordinary loss dominates retained loss, multiplying by $\tau$ gives
+\begin{equation}\label{eq:rep}
+  \E\ell \ge \frac{\tau - 2\rho/\tau}{q} - 2(N-1)\,2^{-D/2}.
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} (finite constants and reductions)]
+Lemma~\ref{lem:dims} establishes the dimensions and online mistake bounds, and post-processing reduces $H^{\mathrm{tot}}$ to $H_2$. For the finite-domain lower bound, fix $m \ge \max(8,q)$ and set $N = D = 8m$, giving $n = N \cdot 2^{D+N-1} = 8m \cdot 2^{16m-1}$ vertices. For every training size $1 \le m' \le m$ on $G_{N,D}$, the union bound gives $\tau = (1 - 1/N)^{m'} \ge 1 - m/N = 7/8$, and $m'/(N-1) \le m/(8m-1) \le 1/7 \le 1/4$. For $\varepsilon \le 1$, using $e - 1 < 2$, we have $C_N \le e^{2/7} < 2$. Moreover, $8 N^2 \le 2^{N/2}$ holds at $N = 64$ ($8 \cdot 64^2 = 2^{15} \le 2^{32}$) and persists inductively because increasing $N$ by $2$ doubles the right side while multiplying the left by at most $(66/64)^2 < 2$; since $q \le m = N/8$, this yields $8 N 2^{-N/2} \le 1/(8q)$ and hence $(N-1)2^{-D/2} < 1/(64q)$.
+
+At $\varepsilon \le 1$ and $\delta \le 1/(32qm')$, \eqref{eq:dp} gives
+\[
+  \E\ell > \frac{7/8}{q} - 2\left(\frac{1}{64q} + \frac{1}{32q}\right) = \frac{25}{32q} > \frac{1}{2q}.
+\]
+At $\rho \le 1/16$, \eqref{eq:rep} gives
+\[
+  \E\ell > \frac{7/8 - (1/8)/(7/8)}{q} - \frac{2}{64q} = \frac{157}{224q} > \frac{1}{2q}.
+\]
+For any intermediate domain size $n$ between consecutive values of $8m \cdot 2^{16m-1}$, taking the largest fitting component $G_{8m,8m}$ and padding with isolated vertices extends the worst-case $\Omega(\log n)$ sample lower bound to every sufficiently large $n$. The remaining exact lower bound $1/q - m\delta/q^2$ for all $m \ge 1$ and finite $\varepsilon \ge 0$ follows from Theorem~\ref{thm:curve}, proved in Section~\ref{sec:curve}.
+\end{proof}
+
+\section{Exact minimax risk for one mistake}\label{sec:curve}
+
+We prove Theorem~\ref{thm:curve} in three self-contained steps: the conditional lower bound (Section~\ref{sec:curve-lb}), the universal $(0,\delta)$-DP algorithm and its privacy analysis under both DP conventions (Section~\ref{sec:curve-alg}), and the Bernstein log-concavity tuning argument (Section~\ref{sec:curve-tuning}).
+
+\subsection{Conditional lower bound}\label{sec:curve-lb}
+
+Fix $m \ge 1$, $\delta \in [0,1]$, finite $\varepsilon \ge 0$, and $p \in [0, 1/q]$. Let $A$ be any $(\varepsilon,\delta)$-DP learner (under either replacement DP or add/remove DP). On $G_{N,D}$, draw independent labels $Y_1,\dots,Y_N \in [q]$ with $\bP(Y_i = 1) = p$ and $\bP(Y_i = y) = (1-p)/(q-1)$ for each $y \in \{2,\dots,q\}$. Since $p \le 1/q$, we have $p \le (1-p)/(q-1)$, so $p$ is the minimum label probability.
+
+Draw $m$ independent uniform training indices $I = (i_1,\dots,i_m)$ and an independent uniform test index $j$. Condition on the event $E_{\mathrm{dist}}$ that all $m+1$ indices $(i_1,\dots,i_m, j)$ are pairwise distinct; for fixed $m$, $\bP(E_{\mathrm{dist}}) = \prod_{a=0}^m (1 - a/N) \to 1$ as $N \to \infty$. Fix the distinct indices $(i_1,\dots,i_m, j)$ and all labels $(Y_l)_{l \ne j}$, leaving $Y_j$ random, and let $t = |\{r \in [m] : Y_{i_r} = 1\}|$ be the number of training labels equal to~$1$.
+
+Compare the original experiment to the final experiment with all $b_{ij} = 0$ ($i \ne j$). In the final experiment, $Y_j$ is independent of all vertices, the training sample $S$, and the output predictor, so the conditional expected loss is at least $\min_{y \in [q]} \bP(Y_j = y) = p$. Now decompose the difference between the original and final conditional expectations according to whether $Y_j = 1$ or $Y_j \ne 1$:
+\begin{itemize}
+\item When $Y_j \ne 1$, every prescribed bit $b_{ij} = \ind\{Y_i = Y_j = 1\}$ is already $0$, so zero bits change and the conditional expected loss given $Y_j \ne 1$ is identical in both experiments.
+\item When $Y_j = 1$, only the bits $b_{ij}$ with $Y_i = 1$ change from $1$ to $0$. Split those buckets $i \ne j$ into two groups:
+  \begin{enumerate}
+  \item If $i \notin \{i_1,\dots,i_m\}$, conditioning on the other $N-2$ vertices (Lemma~\ref{lem:two}) leaves the training sample $S$ completely independent of $r$ and $c$. Thus $P_r = P$ does not depend on $r$, and because $\E_r[K(r,c)] = 0$ for every $c$, switching $b_{ij}$ changes the expectation by exactly~$0$.
+  \item If $i \in \{i_1,\dots,i_m\}$, there are exactly $t$ such buckets, and each appears with multiplicity $1$ in $I$. Comparing $S(r)$ to $S(r_0)$ (replacement DP) or to the single-deletion dataset $S^{\setminus i}$ of length $m-1$ (add/remove DP) yields $P_r(B) \le e^\varepsilon Q(B) + \delta$ for every $B$ and $r$. (Notice that because no bit between non-test vertices is altered, $S(r)$, $S(r_0)$, and $S^{\setminus i}$ are all realizable in $H_q$.) Lemma~\ref{lem:switch} with $L = e^\varepsilon$ and $\eta = \delta$ bounds the change at each of these $t$ steps by $e^\varepsilon 2^{-D/2} + \delta$.
+  \end{enumerate}
+\end{itemize}
+Weighting by $\bP(Y_j = 1) = p$ and using nonnegativity of loss, the conditional expected loss in the original experiment is at least
+\[
+  \max\Big(0,\ p - p\,t\big(\delta + e^\varepsilon 2^{-D/2}\big)\Big)
+  = p\,\big(1 - t(\delta + e^\varepsilon 2^{-D/2})\big)_+.
+\]
+Before fixing $(Y_l)_{l \ne j}$, the distinctness of $I$ implies $t \sim \mathrm{Bin}(m,p)$. Averaging over $(Y_l)_{l \ne j}$ and multiplying by $\bP(E_{\mathrm{dist}})$ yields
+\[
+  R_m(H_q; \varepsilon, \delta)
+  \ge \bP(E_{\mathrm{dist}}) \cdot p\,\E_{T \sim \mathrm{Bin}(m,p)}\!\left[\big(1 - T(\delta + e^\varepsilon 2^{-D/2})\big)_+\right].
+\]
+Letting $N = D \to \infty$ for fixed $m, \varepsilon, \delta, p$ gives $R_m(H_q;\varepsilon,\delta) \ge p\,f(p)$ for every $p \in [0, 1/q]$. At $p = 1/q$, $(1 - \delta T)_+ \ge 1 - \delta T$ gives $p f(p) \ge 1/q - m\delta/q^2$, completing the proof of Theorem~\ref{thm:main}.
+
+\subsection{Universal algorithm and dual-convention privacy}\label{sec:curve-alg}
+
+Let $X$ be countable and let $H$ be any partial or total $q$-label class with $\LD_{q-1}(H) \le 1$. We verify the well-posedness, privacy, and risk of Algorithm~\ref{alg:universal}.
+
+\paragraph{Existence of defaults and branch predictors.}
+For every $x \in X$, at least one label $b_x \in [q]$ satisfies $\LD_{q-1}(H_{x=b_x}) \le 0$. Otherwise, each of the $q$ restrictions $H_{x=y}$ ($y \in [q]$) would contain a point realizing all $q$ labels, and combining those $q$ depth-$1$ trees beneath root $x$ would form a depth-$2$ shattered $q$-ary tree in $H$, contradicting $\LD_{q-1}(H) \le 1$. Because $\LD_{q-1}(H_{x=b_x}) \le 0$, for every $x' \in X$ at least one label $o(x,x') \in [q]$ is absent from $\{h(x') : h \in H_{x=b_x},\ h(x') \ne \star\}$. (If $H_{x=b_x}$ is empty, pick any $o(x,x') \in [q]$.) Define $g_x(x') = [q] \setminus \{o(x,x')\}$.
+
+\paragraph{Zero loss on positive-mass default mistakes.}
+Because $X$ is countable and $[q]$ is finite, any realizable distribution $P$ on $X \times [q]$ is purely atomic: $P = \sum_{(x',y') \in \mathrm{supp}(P)} P(x',y')\,\delta_{(x',y')}$, where $\mathrm{supp}(P) = \{(x',y') : P(x',y') > 0\}$. If $(x, b_x) \in \mathrm{supp}(P)$ and $(x',y') \in \mathrm{supp}(P)$, then the size-$2$ i.i.d.\ sample $((x,b_x),(x',y'))$ occurs with positive probability $P(x,b_x)P(x',y') > 0$, hence must be realized by some $h \in H$. Then $h \in H_{x=b_x}$ and $h(x') = y'$, so $y' \ne o(x,x')$ and $y' \in g_x(x')$. Thus $\ell_P(g_x) = 0$ for every $(x,b_x) \in \mathrm{supp}(P)$.
+
+\paragraph{$(0,\delta)$-DP under both replacement and add/remove neighborhoods.}
+Crucially, the fallback parameter $c \in [0, 1/q]$ in Step~3 of Algorithm~\ref{alg:universal} depends only on the fixed parameters $(m,\delta,q)$, not on the runtime length $|S|$ of the input dataset. Consider first two \emph{add/remove} neighbors $S$ and $S'$, where $S'$ adds one example $(x^*, y^*)$ to $S$:
+\begin{itemize}
+\item If $y^* \ne b_{x^*}$, the multiset of default mistakes is unchanged, so $A(S)$ and $A(S')$ have identical distributions (total variation distance $0$).
+\item If $y^* = b_{x^*}$, the mistake count increases from $t$ to $t+1$. Consider the unmerged distribution over the fallback event and the individual mistake occurrences. The fallback probability drops from $(1-\delta t)_+$ to $(1-\delta(t+1))_+$. For $t \ge 1$, each of the $t$ existing mistake occurrences has weight $u_t / t = \min(1/t, \delta)$, which is nonincreasing in $t$, so none of those weights increases. Only the newly added occurrence gains probability mass, rising from $0$ to $u_{t+1}/(t+1) = \min(1/(t+1), \delta) \le \delta$. Hence the total variation distance between the unmerged laws is at most $\delta$. Merging identical predictors cannot increase total variation distance, so $\mathrm{TV}(A(S), A(S')) \le \delta$.
+\end{itemize}
+Now consider two \emph{replacement} neighbors $S, S' \in (X \times [q])^m$ differing in one coordinate:
+\begin{itemize}
+\item Replacing a non-mistake by a non-mistake leaves the law unchanged ($\mathrm{TV} = 0$).
+\item Replacing a non-mistake by a mistake (or vice versa) changes the mistake multiset identically to inserting (or deleting) one mistake, so $\mathrm{TV}(A(S), A(S')) \le \delta$ by the preceding calculation.
+\item Replacing one mistake by another keeps $t \ge 1$ fixed and shifts mass $u_t/t = \min(1/t, \delta) \le \delta$ from the removed occurrence to the new one, so $\mathrm{TV}(A(S), A(S')) \le \delta$.
+\end{itemize}
+Thus Algorithm~\ref{alg:universal} is $(0,\delta)$-DP on all inputs (realizable and unrealizable) under both replacement DP and add/remove DP.
+
+\paragraph{Expected risk formula.}
+Let $P$ be any realizable distribution on $X \times [q]$ and let $p = \bP_{(x,y)\sim P}(y = b_x) \in [0,1]$ be its default mistake probability. For the fallback predictor $g^{\mathrm{fb}}_R$ in Step~6, an example $(x,b_x)$ suffers loss iff $R = 0$ (probability $1 - (q-1)c$), while an example $(x,y)$ with $y \ne b_x$ suffers loss iff $R$ hits the unique nonzero rank of $y$ in $\pi_x$ (probability $c$). Hence
+\[
+  \E_R[\ell_P(g^{\mathrm{fb}}_R)] = p(1 - (q-1)c) + (1-p)c = c + (1 - qc)p.
+\]
+For $S \sim P^m$, the mistake count $T$ follows $\mathrm{Bin}(m,p)$. Whenever Step~5 selects a sampled default mistake, its predictor has population loss $0$ almost surely. Hence the expected risk of Algorithm~\ref{alg:universal} is
+\begin{equation}\label{eq:fallback}
+  \E_{S, A}[\ell_P(A(S))] = f(p)\big(c + (1 - qc)p\big).
+\end{equation}
+
+\subsection{Bernstein log-concavity and optimal fallback tuning}\label{sec:curve-tuning}
+
+\begin{proof}[Proof of Theorem~\ref{thm:curve}]
+Section~\ref{sec:curve-lb} proves $R_m(H_q;\varepsilon,\delta) \ge \max_{0 \le p \le 1/q} p f(p)$. It remains to show that Step~3 of Algorithm~\ref{alg:universal} makes the risk \eqref{eq:fallback} at most $\max_{0 \le p \le 1/q} p f(p)$ for every $p \in [0,1]$.
+
+We first verify that $f$ is positive on $[0,1)$, nonincreasing, and log-concave on $[0,1)$. Positivity follows from the $t=0$ term $(1-p)^m > 0$. Monotonicity follows because $a_t = (1-\delta t)_+$ is nonincreasing in $t$ and $\mathrm{Bin}(m,p)$ is stochastically nondecreasing in $p$. For log-concavity, observe that the nonnegative sequence $(a_t)_{t=0}^m$ is nonincreasing and log-concave ($a_t^2 \ge a_{t-1}a_{t+1}$ for $1 \le t \le m-1$, since on its positive prefix $a_t^2 - (a_t+\delta)(a_t-\delta) = \delta^2 \ge 0$, and beyond it $a_{t+1} = 0$). Averaging consecutive entries via $a'_t = (1-p)a_t + p a_{t+1}$ preserves nonnegativity, monotonicity (hence no internal zeros), and log-concavity: for any four consecutive entries $a, b, c', d$,
+\[
+  ((1-p)b + pc')^2 - ((1-p)a + pb)((1-p)c' + pd)
+  = (1-p)^2(b^2 - ac') + p(1-p)(bc' - ad) + p^2((c')^2 - bd) \ge 0,
+\]
+because $bc' \ge ad$ holds trivially if $d=0$ and follows from $b/a \ge c'/b \ge d/c'$ when $d > 0$ (all four entries positive).
+
+For $m = 1$, $f(p) = 1 - p + p(1-\delta)$ is affine and positive on $[0,1)$, hence log-concave. For $m \ge 2$, apply $m-2$ consecutive averaging steps to $(a_0,\dots,a_m)$ to obtain three nonnegative numbers $A, B, C$ (depending on $p$) with $AC \le B^2$. Writing $f(p)$ as an expectation over $m$ independent $\mathrm{Bernoulli}(p)$ trials, expanding the last two coordinates and differentiating once and twice gives
+\begin{align*}
+  f(p) &= (1-p)^2 A + 2p(1-p)B + p^2 C,\\
+  \frac{f'(p)}{m} &= (1-p)(B - A) + p(C - B),\\
+  \frac{f''(p)}{m(m-1)} &= A - 2B + C.
+\end{align*}
+A direct expansion shows
+\[
+  \frac{f(p)\,f''(p)}{m(m-1)} - \left(\frac{f'(p)}{m}\right)^2 = \big((1-p)^2 + 2p(1-p) + p^2\big)(AC - B^2) = AC - B^2 \le 0,
+\]
+whence $f(p)f''(p) \le \frac{m-1}{m} f'(p)^2 \le f'(p)^2$. Thus $(\log f)'' \le 0$ on $[0,1)$.
+
+Now put $z = 1/q \in (0,1)$, so $f(z) > 0$. Consider two cases:
+\begin{itemize}
+\item If $(p f(p))'|_{p=z} = f(z) + z f'(z) \le 0$, Step~3 chooses $c = 0$, so \eqref{eq:fallback} equals $p f(p)$. Since $p \mapsto p f(p)$ is log-concave on $(0,1)$ with nonpositive derivative at $z$, it is nonincreasing on $[z, 1]$. Hence its global maximum on $[0,1]$ lies in $[0, z]$.
+\item If $f(z) + z f'(z) > 0$, then because $f'(z) \le 0$ we have
+\[
+  1 - qc = -\frac{z f'(z)}{f(z)} \in [0, 1),
+\]
+so $c \in (0, 1/q]$. Let $G(p) = f(p)(c + (1-qc)p)$. On $[0,1)$, $G$ is positive and log-concave (being the product of two positive log-concave functions), satisfies $G(z) = z f(z)$, and has derivative
+\[
+  G'(z) = f'(z)\big(c + (1-qc)z\big) + f(z)(1-qc) = z f'(z) - z f'(z) = 0.
+\]
+Hence $G(p) \le G(z) = z f(z) \le \max_{0 \le p \le z} p f(p)$ on $[0,1)$, and by continuity at $p=1$.
+\end{itemize}
+In both cases Algorithm~\ref{alg:universal} attains $\max_{0 \le p \le 1/q} p f(p)$. Finally, when $m\delta \le 1$, $(1-\delta T)_+ = 1 - \delta T$ identically, so $f(p) = 1 - m\delta p$; since $(p(1-m\delta p))' = 1 - 2m\delta p \ge 1 - 2/q \ge 0$ on $[0, 1/q]$, the maximum is attained at $p = 1/q$ with value $1/q - m\delta/q^2$.
+\end{proof}
+
+\begin{corollary}[Uniform asymptotic risk]\label{cor:asymp}
+For fixed $q \ge 2$, as $m \to \infty$ and $\delta \to 0$, uniformly in finite $\varepsilon \ge 0$ and in the product $\lambda = m\delta \ge 0$, the exact minimax value \eqref{eq:exact} equals $(1 + o(1))\,V_q(m\delta)$, where
+\[
+  V_q(\lambda) =
+  \begin{cases}
+    1/q - \lambda/q^2, & 0 \le \lambda \le q/2,\\
+    1/(4\lambda), & \lambda \ge q/2.
+  \end{cases}
+\]
+\end{corollary}
+\begin{proof}
+Put $\lambda = m\delta$. Convexity of $u \mapsto (1-u)_+$ gives $f(p) \ge (1 - \lambda p)_+$, so $\max_{0 \le p \le 1/q} p f(p) \ge \max_{0 \le p \le 1/q} p(1 - \lambda p)_+ = V_q(\lambda)$. Conversely, since $u \mapsto (1-u)_+$ is $1$-Lipschitz,
+\[
+  p\big(f(p) - (1-\lambda p)_+\big)
+  \le p\,\delta\,\E|T - mp|
+  \le p\,\delta\sqrt{mp(1-p)}.
+\]
+If $\lambda \le q/2$, then $p\delta\sqrt{mp(1-p)} \le \lambda/(2\sqrt{m})$ while $V_q(\lambda) \ge 1/(2q)$, giving relative error at most $q\lambda/\sqrt{m} \le q^2/(2\sqrt{m}) = o(1)$. If $\lambda > q/2$ and $p \le 2/\lambda$, then $p\delta\sqrt{mp(1-p)} \le p^{3/2}\sqrt{\lambda\delta} \le 2\sqrt{2\delta}/\lambda = 8\sqrt{2\delta}\,V_q(\lambda)$. If $\lambda > q/2$ and $p > 2/\lambda$, then $T \ge mp/2$ implies $\delta T > 1$ and $(1-\delta T)_+ = 0$, so Chebyshev's inequality gives
+\[
+  p\,f(p) \le p\,\bP(T < mp/2) \le p\,\frac{mp(1-p)}{(mp/2)^2} \le \frac{4}{m} = \frac{4\delta}{\lambda} = 16\delta\,V_q(\lambda).
+\]
+Combining all regimes gives $\max_{0 \le p \le 1/q} p f(p) \le (1 + \max(q^2/(2\sqrt{m}), 8\sqrt{2\delta}))\,V_q(\lambda)$ whenever $\delta \le 1/16$.
+\end{proof}
+
+\begin{remark}[Privacy endpoints and comparison with total binary classes]\label{rem:endpoints}
+At $\delta = 0$ (pure DP), Theorem~\ref{thm:curve} gives exact minimax risk $1/q$ for every finite $m$ and every finite $\varepsilon$. At $\delta = 1$ (no privacy constraint), $f(p) = (1-p)^m$ and the maximizer on $[0,1/q]$ is $p_* = \min(1/q, 1/(m+1))$, giving exact non-private minimax risk $p_*(1-p_*)^m$. The single countable graph $H_q$ attains both extremes and every intermediate $(\varepsilon,\delta)$ because its components $G_{N,D}$ have arbitrarily large $D$ chosen after the learner is fixed. By contrast, for total binary classes, finite Littlestone dimension implies private learnability \cite{ablmm}, though recent work shows the finite-class privacy overhead can be superlinear in $\LD$ at constant $\VC$ \cite{nst,st}. Section~\ref{sec:vc} quantifies the VC cost of removing the undefined labels in our partial class.
+\end{remark}
+
+\section{Optimal VC cost of disambiguation}\label{sec:vc}
+
+A \emph{disambiguation} of a finite partial binary class $H \subseteq \{1,2,\star\}^{[n]}$ is a family $F \subseteq \{1,2\}^{[n]}$ of total binary predictors such that every $h \in H$ agrees with at least one $f \in F$ on all points where $h$ is defined. Cheung, Hatami, Hatami, and Hosseini \cite[Theorem~1.6]{cheung} proved an $\Omega(\log\log n)$ VC lower bound at Littlestone dimension at most two; Bourneuf, Kiladjian, and Thomass\'e \cite{bkt,bkth} proved unboundedness at $\LD = 1$ via Ramsey theory and then an $\Omega((\log\log n)^2)$ bound for the Gap Hamming class. Using $G_{N,D}$ without Ramsey theory, we determine the exact worst-case order over all partial classes of Littlestone dimension~$d$. (We do not improve the bound for the specific Gap Hamming class.)
+
+\begin{theorem}[Worst-case disambiguation VC dimension]\label{thm:vc}
+For every pair of integers $1 \le d \le n$,
+\[
+  \max_{\substack{H \subseteq \{1,2,\star\}^{[n]}\\ \LD(H)=d}}
+  \ \min_{F \text{ disambiguates } H} \VC(F)
+  = \Theta\!\big(d\log(en/d)\big)
+\]
+with absolute constants.
+\end{theorem}
+\begin{proof}
+\emph{Upper bound.} For any partial binary class $V$ with $\LD(V) = r \ge 0$ (putting $\LD(\emptyset) = -1$) and any point $x \in [n]$, at least one restriction $V_{x=b} = \{h \in V : h(x) = b\}$ ($b \in \{1,2\}$) has $\LD(V_{x=b}) \le r-1$; otherwise two depth-$r$ trees would join under $x$. Choose a default label maximizing $\LD(V_{x=b})$, breaking ties deterministically. To disambiguate any $h \in H$, initialize $V = H$ and traverse $x = 1,\dots,n$ in order: if $h(x)$ is defined and differs from the current default, output $h(x)$ and replace $V$ by $V_{x=h(x)}$; otherwise output the current default and leave $V$ unchanged. Because $h$ remains in $V$, at most $d$ updates occur, and the set of update positions completely determines the resulting total function by replay. Thus $H$ admits a disambiguation $F$ of cardinality
+\[
+  |F| \le \sum_{l=0}^d \binom{n}{l} \le \left(\frac{n}{d}\right)^d \sum_{l=0}^d \binom{n}{l}\left(\frac{d}{n}\right)^l \le \left(\frac{n}{d}\right)^d \left(1 + \frac{d}{n}\right)^n \le \left(\frac{en}{d}\right)^d,
+\]
+and hence $\VC(F) \le \log_2 |F| \le d\log_2(en/d)$.
+
+\emph{Pattern-counting inequality.} By Sauer--Shelah induction on coordinates (deleting the last coordinate splits patterns into all prefixes of VC dimension at most $v$ and doubled prefixes of VC dimension at most $v-1$), a total binary class of VC dimension at most $v$ induces at most $\sum_{l=0}^v \binom{t}{l}$ patterns on $t$ points. For $t \le 2M$ and $v \le M/1024$, weighting by $(1/256)^l$ and using $(257/256)^{128} < 2$ gives
+\begin{equation}\label{eq:count}
+  \sum_{l=0}^v \binom{t}{l} \le 256^v \left(1 + \frac{1}{256}\right)^{2M} \le 2^{M/128} \cdot 2^{M/64} \le 2^{M/32}.
+\end{equation}
+
+\emph{Lower bound.} Fix an integer $s \ge 128$ and take $d$ disjoint copies of $H_2(G_{N,D})$ with $N = D = 8s$, letting each partial concept in $H$ choose independently in each copy. Picking one vertex per copy shatters $d$ points, while running the one-mistake online learner independently per copy makes at most $d$ mistakes, so $\VC(H) = \LD(H) = d$. Set $M = ds \ge 128$, and suppose for contradiction that a disambiguation $F$ of $H$ satisfies $\VC(F) \le M/1024$. We derive contradictory upper and lower bounds on the same expected test error.
+
+\emph{Step 1: Ghost-sample upper bound.} Independently in each copy $c \in [d]$, plant a uniform labeled tuple $(x_i^{(c)}, Y_i^{(c)})_{i \in [N]}$ as in Section~\ref{sec:graph} with $q = 2$; across all $d$ copies these points are jointly realizable in $H$. In each copy draw $2s$ distinct ordered bucket indices uniformly from $[N]$ and group them into $s$ pairs. Independently flip a fair coin for each of the $M = ds$ pairs to place one point in the training set $S$ (size $M$) and the other in the test set $T$ (size $M$). Let $\hat{f} = \mathcal{A}(S) \in F$ be a fixed deterministic rule selecting a member of $F$ consistent with $S$ (guaranteed to exist by disambiguation). Condition on all vertices, labels, and unordered pairs before the $M$ coin flips. By \eqref{eq:count}, $F$ induces at most $2^{M/32}$ patterns on the $2M$ paired points. Any pattern making at least $M/16$ errors across the $2M$ points is consistent with $S$ with probability $0$ if two errors share a pair, and otherwise with probability at most $2^{-M/16}$ (all errors must land in $T$). By a union bound, $\hat{f}$ has error fraction at least $1/16$ on $T$ with probability at most $2^{M/32} \cdot 2^{-M/16} = 2^{-M/32}$. Thus
+\begin{equation}\label{eq:upper}
+  \E[\mathrm{err}(\hat{f}, T)] \le \frac{1}{16} + 2^{-M/32}.
+\end{equation}
+
+\emph{Step 2: Shifted probe alternatives.} Given the $s$ ordered training indices $I_c$ in copy $c$, each individual test index in $T$ from copy $c$ is uniform on $[N] \setminus I_c$. By linearity of expectation, $\E[\mathrm{err}(\hat{f}, T)]$ equals the average over $c \in [d]$ of $\bP(\hat{f}(x_{j_c}^{(c)}) \ne Y_{j_c}^{(c)})$, where $j_c$ is one uniformly chosen unused bucket in copy $c$. Fix all indices $(I_c, j_c)_{c=1}^d$ and generate all outside vertices and labels $(x_i^{(c)}, Y_i^{(c)})_{i \ne j_c}$ first; by the pairwise generation rule, the outside pads $p_{i j_c}^{(c)}$ pointing toward $j_c$ are independent fair bits independent of all outside payloads $z_i^{(c)}$ and labels $Y_i^{(c)}$. This fixes $\hat{f} = \mathcal{A}(S)$.
+
+For each copy $c \in [d]$, draw one fresh uniform vector $z^{(c)} \in \F^D$ and define $s$ shifted payloads $v_a^{(c)} = z^{(c)} + e_a$ for $a = 1,\dots,s$ (using the first $s < D$ standard basis vectors $e_1,\dots,e_s \in \F^D$), fresh independent uniform binary labels $L_{c,1},\dots,L_{c,s} \in \{1,2\}$, and $s$ alternative test vertices $w_{c,a}$ in bucket $j_c$ with payload $v_a^{(c)}$ and pads
+\[
+  p_{j_c i}^{(c,a)} = \ind\{Y_i^{(c)} = L_{c,a} = 1\} + z_i^{(c)} \cdot v_a^{(c)} + p_{i j_c}^{(c)} \qquad (i \in [N] \setminus \{j_c\}).
+\]
+Each individual $v_a^{(c)}$ is uniform on $\F^D$, so each single triple $(S, w_{c,a}, L_{c,a})$ has the exact same joint law as $(S, x_{j_c}^{(c)}, Y_{j_c}^{(c)})$. No simultaneous realizability of the alternatives is needed; by linearity of expectation,
+\[
+  \E\!\left[\frac{1}{M}\sum_{c=1}^d \sum_{a=1}^s \ind\{\hat{f}(w_{c,a}) \ne L_{c,a}\}\right]
+  = \E[\mathrm{err}(\hat{f}, T)].
+\]
+
+\emph{Step 3: Exact joint independence and lower bound.} Now condition on the indices $(I_c, j_c)$, the shifts $(z^{(c)})$, all outside labels $(Y_i^{(c)})_{i \ne j_c}$, and all alternative labels $L = (L_{c,a})$, and average over the outside pairs $(z_i^{(c)}, p_{i j_c}^{(c)})$. As $(c,i)$ varies, the vectors $(z_i^{(c)}, p_{i j_c}^{(c)})$ are independent and uniform on $\F^{D+1}$. In each copy $c$, the $s$ linear forms $(z_i, p) \mapsto z_i \cdot v_a^{(c)} + p$ correspond to the rows $(z^{(c)} + e_a, 1) \in \F^{D+1}$ ($a = 1,\dots,s$), which have full row rank $s$ over $\F$: any vanishing linear combination $\sum_{a=1}^s \alpha_a (z^{(c)} + e_a, 1) = 0$ forces $\sum_{a=1}^s \alpha_a = 0 \pmod 2$ in the last coordinate, cancelling $z^{(c)}$ and leaving $\sum_{a=1}^s \alpha_a e_a = 0$, whence every $\alpha_a = 0$. Therefore the $s$-bit pad vectors $(p_{j_c i}^{(c,1)}, \dots, p_{j_c i}^{(c,s)})$ are independent and uniform on $\F^s$ across all $(c,i)$, with a distribution completely independent of $L$. Since the payloads $v_a^{(c)}$ also do not depend on $L$, the $M$ distinct alternative vertices $W = (w_{c,a})$ are jointly independent of the $M$ i.i.d.\ fair labels $L$.
+
+Condition on $W$. Although $\hat{f}$ may depend on $W$ and $L$ indirectly through $S$, it always belongs to the fixed family $F$. By \eqref{eq:count}, $F$ induces at most $2^{M/32}$ patterns on $W$. For each pattern, weighting by $(1/3)^l$ and using $3^2(4/3)^8 < 2^7$ bounds the number of label strings in $\{1,2\}^M$ within Hamming distance $M/4$ by
+\[
+  \sum_{l=0}^{\lfloor M/4 \rfloor} \binom{M}{l} \le 3^{M/4}\left(\frac{4}{3}\right)^M \le 2^{7M/8}.
+\]
+Because $L$ is uniform and independent of $W$, a union bound shows that $\min_{f \in F} \frac{1}{M}\sum_{c,a} \ind\{f(w_{c,a}) \ne L_{c,a}\} \le 1/4$ holds with probability at most $2^{M/32} \cdot 2^{7M/8} \cdot 2^{-M} = 2^{-3M/32}$. Thus
+\[
+  \E[\mathrm{err}(\hat{f}, T)] \ge \frac{1 - 2^{-3M/32}}{4}.
+\]
+For $M \ge 128$, this is at least $(1 - 2^{-12})/4 > 1/8 = 1/16 + 2^{-4} \ge 1/16 + 2^{-M/32}$, contradicting \eqref{eq:upper}. Therefore $\VC(F) > ds/1024$.
+
+\emph{Parameter conversion.} If $n/d \ge 8 \cdot 128 \cdot 2^{16 \cdot 128 - 1}$, choose the largest integer $s \ge 128$ with $8s \cdot 2^{16s-1} \le n/d$, embed the $d$ disjoint copies into $[n]$, and pad the remaining points with $\star$ (preserving $\LD = d$ and not decreasing minimum disambiguation VC dimension). Maximality of $s$ gives $\log_2(n/d) < \log_2(8(s+1)) + 16(s+1) \le 20(s+1)$ (since $8 \cdot 129 \le 2^{4 \cdot 129}$), so $\VC(F) > ds/1024 = \Omega(d\log(en/d))$. If $1 \le n/d < 8 \cdot 128 \cdot 2^{16 \cdot 128 - 1}$, take the full binary class $\{1,2\}^d$ on $d$ points padded with $\star$ elsewhere; then $\LD = d$ and every disambiguation has $\VC(F) \ge d = \Omega(d\log(en/d))$.
+\end{proof}
+
+\section{Matching bounds, the \texorpdfstring{$\LD \le 1$}{LD <= 1} threshold, and replicability}\label{sec:matching}
+
+\begin{proposition}[Finite-domain upper bounds and the $\LD \le 1$ threshold]\label{prop:matching}
+Fix $\varepsilon > 0$. On any $n$-vertex simple graph $G$, both $H_2(G)$ and $H_q(G)$ ($q = k+1 \ge 3$) admit pure $(\varepsilon,0)$-DP learners (under both replacement DP and add/remove DP) with sample complexity $O_{\alpha,\beta,\varepsilon}(\log(2n))$. The lifted total class $H^{\mathrm{tot}}(G)$ admits an approximate $(\varepsilon,\delta)$-DP learner of the same sample complexity order at $\delta = \exp(-\sqrt{m})$ under both conventions (where $m$ denotes the fixed target sample size in the add/remove vote threshold). Finally, on every countable domain with a countable label set, every total concept class $H$ with $\LD(H) \le 1$ is approximately $(\varepsilon,\delta)$-DP PAC learnable (under both conventions) at $\delta = \exp(-\sqrt{m})$.
+\end{proposition}
+\begin{proof}
+\emph{Exponential mechanism on $n+1$ predictors.} For $H_2(G)$ and $H_q(G)$, let $\mathcal{C}$ consist of the default predictor (omitting $1$ everywhere) together with the $n$ branch predictors $g_x$ ($x \in V(G)$) of Section~\ref{sec:graph-classes}. On every realizable distribution $P$, at least one $f^* \in \mathcal{C}$ has $\ell_P(f^*) = 0$. Given $S$, let $L_f$ count the empirical errors of $f$ on $S$, and sample $f \in \mathcal{C}$ with probability proportional to $\exp(-\varepsilon L_f / 2)$. Under replacement, each $L_f$ changes by at most $1$, so both numerator and normalizing constant change by at most $e^{\varepsilon/2}$, giving $(\varepsilon,0)$-DP. Under add/remove, every $L_f$ shifts by $0$ or $1$ in the same direction, giving $(\varepsilon/2,0)$-DP and hence $(\varepsilon,0)$-DP. For any $f \in \mathcal{C}$ with true loss $p_f$, $\E[\exp(-\varepsilon L_f / 2)] = (1 - p_f(1 - e^{-\varepsilon/2}))^m \le \exp(-m p_f (1 - e^{-\varepsilon/2}))$, while the normalizer is at least $\exp(-\varepsilon L_{f^*}/2) = 1$ almost surely. Because $\varepsilon > 0$, $1 - e^{-\varepsilon/2} > 0$, and summing over $f$ with $p_f > \alpha$ bounds failure probability by $(n+1)\exp(-m\alpha(1 - e^{-\varepsilon/2}))$, which is at most $\beta$ for $m = \lceil \log((n+1)/\beta)/[\alpha(1 - e^{-\varepsilon/2})] \rceil = O_{\alpha,\beta,\varepsilon}(\log(2n))$.
+
+\emph{Private vote rule.} Fix $\lambda > 0$, a target sample size $m \ge 1$, and $\delta \in (0,1]$ (depending on the fixed target $m$ rather than the runtime input length $|S|$ so that the threshold is invariant under insertions and deletions). Given a dataset where each record votes for one object in a fixed set or abstains, let $c_{(1)} \ge c_{(2)} \ge 0$ be the top two vote counts (putting $c_{(2)} = 0$ if fewer than two objects receive votes), break ties deterministically (using a fixed ordering on countable sets, or earliest-appearance order on general sets), and put $g = c_{(1)} - c_{(2)}$. Draw $Z$ from the Laplace density $(\lambda/4)e^{-\lambda|z|/2}$ and release the winning object (if $c_{(1)} > 0$) whenever $g + Z > 2 + (2/\lambda)\log(1/\delta)$; otherwise release a fixed failure symbol $\bot$. Under replacement, one edit alters each of $c_{(1)}, c_{(2)}$ by at most $1$, so $|g - g'| \le 2$; under add/remove, $|g - g'| \le 1 \le 2$. Moreover, if the winning object changes between neighbors (say $w \ne w'$), then $c_w - 1 \le c'_w \le c'_{w'} \le c_{(2)} + 1$, so $g \le 2$ and symmetrically $g' \le 2$. When $w = w'$, shifting $Z$ by at most $2$ changes every event probability by a factor at most $e^\lambda$. When $w \ne w'$, both nonfailure probabilities are at most $\bP(Z > (2/\lambda)\log(1/\delta)) = \delta/2$, so for every event $B$, $\bP(A(S) \in B) \le e^\lambda \bP(A(S') \in B) + \delta$ (checking $\bot \notin B$ and $\bot \in B$ separately). Thus the vote rule is $(\lambda,\delta)$-DP under both replacement and add/remove DP. If all nonempty votes on realizable data name a single object $w^*$ and occur with probability at least $a > 0$, then at $|S| = m$ the vote count $C$ has mean at least $ma$ and variance at most $m$, so $\bP(C < ma/2) \le 4/(ma^2)$ by Chebyshev's inequality. At $\delta = e^{-\sqrt{m}}$, the threshold $2 + (2/\lambda)\sqrt{m}$ is $o(m)$, so $w^*$ is released with probability tending to $1$ at a rate depending only on $(a,\lambda)$.
+
+\emph{Lifted total class $H^{\mathrm{tot}}(G)$.} Each record with a nonbinary label $a_h$ votes for the unique concept $h \in H_2(G)$ (a finite set on $n$-vertex $G$); binary records abstain. Run the vote rule with budget $\lambda = \varepsilon/2$ and $\delta = e^{-\sqrt{m}}$, and independently run the binary exponential mechanism with budget $\varepsilon/2$ counting errors only on binary-labeled records; output the binary predictor if the vote rule returns $\bot$. For any joint event $E$, applying $(\varepsilon/2,\delta)$-DP to the vote outcome for each fixed binary output, averaging over the binary output, and then applying $(\varepsilon/2,0)$-DP to the binary output yields $(\varepsilon,\delta)$-DP without inflating $\delta$. If nonbinary probability mass exceeds $\alpha/2$, the vote rule identifies $h$ with high probability at sample size depending only on $(\alpha,\beta,\varepsilon)$; otherwise the exponential mechanism bounds binary-label error by $\alpha/2$ with high probability at $m = O_{\alpha,\beta,\varepsilon}(\log(2n))$.
+
+\emph{Total classes with $\LD(H) \le 1$.} Let $H$ be a total class on countable $X$ with countable label set $Y$ and $\LD(H) \le 1$. At any $x \in X$, at most one label $b_x \in Y$ can occur for two or more distinct concepts in $H$; otherwise two distinct concepts agreeing on $y_1$ at $x$ would split at some $x_1$, and two distinct concepts agreeing on $y_2 \ne y_1$ at $x$ would split at some $x_2$, forming a depth-$2$ Littlestone tree. Define $b_x$ to be that repeated label (or an arbitrary label in $Y$ if none repeats). Every pair $(x,y)$ with $y \ne b_x$ then matches at most one concept $h \in H$; hence the set of concepts identifiable by a non-default example is countable, permitting a fixed deterministic tie-break order. Have each example $(x,y)$ with $y \ne b_x$ vote for its unique consistent concept in $H$ (abstaining if none exists). On any realizable distribution $P$ over countable $X \times Y$, every pair of positive-mass examples is jointly realizable, so all positive-mass votes name the same concept $h^* \in H$ and $\ell_P(h^*) = 0$. Release via the private vote rule with $\lambda = \varepsilon$, $\delta = e^{-\sqrt{m}}$, outputting the default predictor $x \mapsto b_x$ on $\bot$. Either the default predictor already has loss at most $\alpha$, or the vote probability exceeds $\alpha$ and $h^*$ is released with probability at least $1 - \beta$ for sufficiently large $m$ (depending only on $\alpha,\beta,\varepsilon$).
+\end{proof}
+
+Combining Theorem~\ref{thm:main} and Proposition~\ref{prop:matching} yields the sharp finite-domain rate: for fixed $q \ge 2$, fixed $0 < \varepsilon \le 1$, and fixed $0 < \alpha, \beta < 1$ with $\alpha + \beta < 1/(2q)$, the worst-case sample complexity on $n$-vertex graphs in the partial binary ($q=2$) and total $k$-list ($q=k+1$) families is $\Theta(\log(2n))$ under either adjacency, for pure privacy or $0 \le \delta(m) \le 1/(32qm)$. (At $\varepsilon = 0$, pure privacy forces an input-independent output law and fails already on one vertex.)
+
+\paragraph{Shared randomness and privacy.}
+While \eqref{eq:rep} proves the replicability lower bound directly with no sample overhead, the following reduction completes the qualitative picture for fixed-size replacement DP (as in the general stability reductions of \cite{bun}).
+
+\begin{proposition}[Replicability implies approximate replacement DP]\label{prop:conv}
+Fix $\varepsilon > 0$. Suppose a class admits a shared-randomness replicable PAC learner achieving arbitrarily small error $\alpha$, failure probability $\beta$, and disagreement $\rho$ on realizable distributions, and assume output equality is measurable. Then the class is approximately $(\varepsilon,\delta)$-DP PAC learnable under fixed-size replacement DP at $\delta = \exp(-\sqrt{m})$.
+\end{proposition}
+\begin{proof}
+Fix target $(\alpha,\beta)$ and $\varepsilon > 0$. Take a base replicable learner $B$ on $b$ examples with error $\alpha$, failure at most $\beta/4$, and disagreement at most $\beta/32$. Given $m \ge b$ examples, partition the first $tb$ examples into $t = \lfloor m/b \rfloor$ disjoint blocks $S_1,\dots,S_t$ of size $b$, draw one common random seed $\omega$, run $f_r = B(S_r;\omega)$ on each block, and apply the private vote rule of Proposition~\ref{prop:matching} with $\lambda = \varepsilon$, $\delta = e^{-\sqrt{m}}$, and earliest-block tie-breaking (outputting a fixed predictor on $\bot$). Notice that earliest-block tie-breaking, vote counts, and gap $g$ depend only on pairwise equality indicators $\ind\{f_r = f_{r'}\}$, hence are measurable. Conditional on $\omega$, replacing one record in $S$ alters at most one block output $f_r$, so the vote rule is $(\varepsilon,\delta)$-DP conditional on $\omega$ and therefore unconditionally after averaging over $\omega$. For utility, $\ell_P(f_1) \le \alpha$ fails with probability at most $\beta/4$. The expected fraction $D = \frac{1}{t}\sum_{r=1}^t \ind\{f_r \ne f_1\}$ is at most $\beta/32$, so $\bP(D \ge 1/4) \le \beta/8$ by Markov's inequality. When $D < 1/4$, strictly more than $3t/4$ blocks output $f_1$, so $f_1$ is the unique winner with gap $g > t/2$. Since $t/2 = \Omega(m)$ while $2 + (2/\varepsilon)\sqrt{m} = o(m)$, Laplace noise causes failure with probability at most $\beta/4$ for all sufficiently large $m$, giving total failure at most $5\beta/8 < \beta$. Sequencing $(\alpha,\beta) = (1/l, 1/l)$ for $l = 2,3,\dots$ along strictly increasing sample thresholds yields a single learner for all $m$.
+\end{proof}
+
+Under the approximate private PAC learnability definition of Blondal et al.\ \cite[Definition~A.3]{blondal} (fixed-size replacement adjacency, $\varepsilon_m \le 0.1$, $\delta_m \le m^{-\omega(1)}$) with measurable output equality, combining \cite[Theorem~2.10]{blondal} (private $\Rightarrow$ shared-randomness replicable and private $\Rightarrow$ finite $\LD$), Proposition~\ref{prop:conv} at $\varepsilon = 0.1$ with $\delta_m = \exp(-\sqrt{m}) = m^{-\omega(1)}$ (taking the smaller of the target failure and disagreement tolerances to match the single tolerance in \cite{blondal}), and Theorem~\ref{thm:main} (which makes the implication to finite $\LD$ strict) gives the exact qualitative hierarchy for binary partial concept classes: approximate private PAC learnability and shared-randomness replicability are equivalent, and both strictly imply finite Littlestone dimension.
+
+\section{Relation to prior bounds, verification, and open questions}\label{sec:discussion}
+
+\paragraph{Relation to prior bounds.}
+For partial binary classes and for total multiclass classes with unbounded labels, Fioravanti et al.\ \cite[Theorem~D]{fhmst} proved a lower bound growing as $\Omega(\log^*\LD)$ on private sample complexity at error and failure $10^{-4}$, $\varepsilon = 10^{-3}$, and $\delta \le 1/(10^3 m^2)$. When the label set is finite and total, finite Littlestone dimension suffices for private learnability (in the binary case \cite{ablmm}, and for arbitrary finite alphabets \cite[Corollary~B(ii)]{hmst} at $k=1$). Theorem~\ref{thm:main} shows that no uniform bound in $\LD$ survives once the alphabet is unbounded: on each fixed finite component $G_{N,D}$, the lifted class $H^{\mathrm{tot}}(G_{N,D})$ has a finite alphabet, but its size grows with $N$ and $D$, reconciling Theorem~\ref{thm:main} with the finite-alphabet characterization.
+
+For private $k$-list learning, the two separating classes in \cite{hmst} have $(\LD_k, \MD_k) = (1, \infty)$ (monotone functions over $\mathbb{N}$) and $(\LD_k, \MD_k) = (\infty, 1)$ (tree-based class). Both lower bounds exploit unboundedness of one of the two parameters. Our class $H_{k+1}$ confines both parameters to $1$: even a single pair of points cannot support all required monotone labelings under any ordering of $[k+1]$.
+
+For replicability, Blondal et al.\ \cite[Theorem~2.1 and Corollary~2.2]{blondal} showed that fixed-margin halfspaces on finite-dimensional spheres have finite Littlestone dimension and admit pure private and shared-randomness replicable learners with dimension-independent sample complexity, whereas their disjoint union across finite dimensions fails list replicability (while each fixed dimension has finite list replicability). Our partial class $H_2$ already obstructs two-sample shared-randomness replicability at $\VC = \LD = 1$. (Note that $k$-list prediction of labels at a point and list replicability of a learning algorithm are distinct notions.)
+
+\paragraph{Natural classes and open problems.}
+As emphasized in Section~\ref{sec:intro}, $H_2$ and $H_{k+1}$ are combinatorial worst-case constructions. Fixed-margin halfspaces on spheres (and their disjoint union across finite dimensions) remain pure privately learnable and shared-randomness replicable, finite-domain instances of our graph class require only $O_{\alpha,\beta,\varepsilon}(\log(2n))$ private samples for fixed $\varepsilon > 0$, and every countable total class with $\LD \le 1$ is privately learnable for fixed $\varepsilon > 0$. Three questions remain open: (1) What combinatorial dimension characterizes approximate private PAC learnability (equivalently shared-randomness replicability) of binary partial concept classes? (2) What characterizes private $k$-list learnability for $k \ge 2$? (3) Does the specific Gap Hamming class of \cite{bkth} admit disambiguations of VC dimension $o(\log n)$, or does it also reach $\Theta(\log n)$?
+
+\paragraph{Verification.}
+The companion dependency-free Python script \texttt{verify\_partial\_private.py} verifies all finite components of our arguments using exact integer and rational arithmetic (no floating point, with checks active even under \texttt{-O}): Lemma~\ref{lem:dims} dimensions and $\MD_k = 1$ across all $64$ four-vertex graphs, Example~\ref{ex:graph} ($G_{2,1}$) and Lemma~\ref{lem:two} conditioning at $N=3, D=2$, Walsh orthogonality and Lemma~\ref{lem:switch} (including the sharpness witnesses at $D=2$ and $L=0$), Theorem~\ref{thm:vc} probe shift uniformity, rank-$s$ surjectivity, and full joint independence at $N=3, D=2, s=2$, Theorem~\ref{thm:main} finite-graph bounds across all $1 \le m' \le m$, Proposition~\ref{prop:matching}--\ref{prop:conv} vote-rule sensitivity under both replacement and add/remove neighborhoods with fixed and earliest-block tie-breaking, Theorem~\ref{thm:curve} Bernstein log-concavity and fallback tuning, Corollary~\ref{cor:asymp} error bounds, and exhaustive dataset-level $(0,\delta)$-DP of Algorithm~\ref{alg:universal} under both replacement and add/remove neighborhoods. All universal statements rely on the proofs above.
+
+\paragraph{Research-system disclosure.}
+This manuscript was prepared with material research, proof-auditing, and verification assistance from Beyond, a research system operated by Nth Research Collective. The author takes sole responsibility for all claims, proofs, and errors.
+
+\begin{thebibliography}{12}\small
+\bibitem{ablmm} N.~Alon, M.~Bun, R.~Livni, M.~Malliaris, and S.~Moran.
+Private and online learnability are equivalent.
+\emph{J.\ ACM} 69(4), article~28, 2022.
+
+\bibitem{ahhm} N.~Alon, S.~Hanneke, R.~Holzman, and S.~Moran.
+A theory of PAC learnability of partial concept classes.
+In \emph{Proc.\ 62nd IEEE Symp.\ Foundations of Computer Science (FOCS 2021)}, Question~8; \arx{2107.08444} (Open Question~1).
+
+\bibitem{blondal} A.~Blondal, H.~Hatami, P.~Hatami, C.~Lalov, and S.~Tretiak.
+Borsuk--Ulam and replicable learning of large-margin halfspaces.
+\arx{2503.15294}, 2025 (Section~2.2, Open Problem~1).
+
+\bibitem{bkt} R.~Bourneuf, A.~Kiladjian, and S.~Thomass\'e.
+Ramsey obstructions to disambiguation.
+\arx{2609.16359}, 2026.
+
+\bibitem{bkth} R.~Bourneuf, A.~Kiladjian, and S.~Thomass\'e.
+Disambiguations of Gap Hamming have large VC-dimension.
+\href{https://hexagonmath.org/2612.03478v1}{Hexagon 2612.03478v1}, 17 December 2026.
+
+\bibitem{bun} M.~Bun, M.~Gaboardi, M.~Hopkins, R.~Impagliazzo, R.~Lei, T.~Pitassi, S.~Sivakumar, and J.~Sorrell.
+Stability is stable: connections between replicability, privacy, and adaptive generalization.
+In \emph{Proc.\ 55th ACM Symp.\ Theory of Computing (STOC 2023)}, 520--527; \arx{2303.12921}.
+
+\bibitem{cheung} T.-M.~Cheung, H.~Hatami, P.~Hatami, and K.~Hosseini.
+Online learning and disambiguations of partial concept classes.
+In \emph{Proc.\ 50th Int.\ Colloq.\ Automata, Languages, and Programming (ICALP 2023)}; \arx{2303.17578}.
+
+\bibitem{fhmst} S.~Fioravanti, S.~Hanneke, S.~Moran, H.~Schefler, and I.~Tsubari.
+Ramsey theorems for trees and a general ``private learning implies online learning'' theorem.
+In \emph{Proc.\ 65th IEEE Symp.\ Foundations of Computer Science (FOCS 2024)}, \S I.A.2; \arx{2407.07765} (\S 1.1.2).
+
+\bibitem{hmst} S.~Hanneke, S.~Moran, H.~Schefler, and I.~Tsubari.
+Private list learnability vs.\ online list learnability.
+\emph{Proc.\ Machine Learning Research} 291 (COLT 2025), 5173--5213 (Section~1.1); \arx{2506.12856}.
+
+\bibitem{nst} K.~Nissim, U.~Stemmer, and E.~Tsfadia.
+Invited open problem: Does differential privacy make PAC learning much harder?
+\emph{Proc.\ Machine Learning Research} 336 (COLT 2026), 7129--7135.
+
+\bibitem{pab} C.~Pabbaraju.
+Multiclass learnability does not imply sample compression.
+\arx{2308.06424}, 2023.
+
+\bibitem{st} U.~Stemmer and E.~Tsfadia.
+Refuting the log-star conjecture for private learning.
+\arx{2611.39890}, 2026.
+\end{thebibliography}
+
+\end{document}
