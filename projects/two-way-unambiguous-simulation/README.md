@@ -10,7 +10,7 @@ This paper is not peer reviewed.
 
 ## Paper and archive
 
-- Publication and permanent archive: [doi:10.5281/zenodo.25489775](https://doi.org/10.5281/zenodo.25489775)
+- Publication and permanent archive: [doi:10.5281/zenodo.25494751](https://doi.org/10.5281/zenodo.25494751)
 - All versions: [doi:10.5281/zenodo.25489774](https://doi.org/10.5281/zenodo.25489774)
 - [PDF](paper/paper.pdf) and LaTeX source ([paper.tex](paper/paper.tex))
 - [Checks](paper/checks/): what the replay verifies
