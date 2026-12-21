@@ -52,7 +52,7 @@ Gouverneur, Rodr\'iguez-G\'alvez, Oechtering, and Skoglund (2024, Section~6) ask
 
 In a $d$-dimensional stochastic linear bandit, a learner interacts over $T$ rounds with an unknown linear reward model and balances exploration against exploitation. Exact (ordinary) Thompson sampling draws an environment from the current posterior distribution at each round, selects the optimal action for that draw, observes the scalar reward, and updates the posterior after every single observation.
 
-For Bayesian regret under a known prior, Russo and Van Roy~\cite{RussoVanRoy2014} introduced the information-ratio framework and bounded regret via the entropy of the optimal action, which can diverge on large or continuous menus. Dong and Van Roy~\cite{DongVanRoy2018} obtained a dimension-dependent bound $O(d\sqrt{T\log T})$ for finite action sets via rate-distortion theory, and Gouverneur, Rodr\'iguez-G\'alvez, Oechtering, and Skoglund~\cite{Gouverneur2025} extended that $O(d\sqrt{T\log T})$ analysis to infinite and continuous action spaces. To remove the $\sqrt{\log T}$ factor, Gouverneur, Rodr\'iguez-G\'alvez, Oechtering, and Skoglund~\cite{Gouverneur2024} analyzed a modified algorithm, Two Steps Thompson Sampling (which updates the posterior every two rounds), via a chaining argument under a smooth-reward increment condition, and explicitly asked in Section~6 whether the original Thompson sampling algorithm itself achieves $O(d\sqrt{T})$ regret. (As noted in Remark~\ref{rem:prior-work}, Definitions~5 and~7 of~\cite{Gouverneur2024} taken literally impose a subgaussian bound on uncentered increments, which forces equal conditional means; our proof uses a direct second-moment assumption and requires no increment condition.)
+For Bayesian regret under a known prior, Russo and Van Roy~\cite{RussoVanRoy2014} introduced the information-ratio framework and bounded regret via the entropy of the optimal action, which can diverge on large or continuous menus. Dong and Van Roy~\cite{DongVanRoy2018} obtained a dimension-dependent bound $O(d\sqrt{T\log T})$ for fixed finite action sets via rate-distortion theory, and Gouverneur, Rodr\'iguez-G\'alvez, Oechtering, and Skoglund~\cite{Gouverneur2025} extended that $O(d\sqrt{T\log T})$ analysis to infinite and continuous action spaces. Along a complementary elliptical-potential line for changing action sets, Kalkanl\i{} and \"Ozg\"ur~\cite{KalkanliOzgur2020} proved an $O(d\sqrt{T\log T})$ Bayesian regret bound for Gaussian linear Thompson sampling, and Hamidi and Bayati~\cite{HamidiBayati2023} generalized that elliptical-potential analysis to arbitrary changing action sets, general bounded-norm priors, and noise with only a bounded second moment $\sigma^2$. Although the abstract of~\cite{HamidiBayati2023} describes its bound as minimax optimal up to constants (matching the $O(d\sqrt{T\log T})$ rate for changing action sets), its Theorem~3.1 gives $\sqrt{2\max(\sigma^2,1)\,dT\log\det(I+T\Gamma_1)}$ and Remark~3.1 gives $d\sqrt{2\max(\sigma^2,1)\,T\log(1+T)}$ (that is, $d\sqrt{2T\log(1+T)}$ for $\sigma^2\le 1$), so the $\sqrt{\log T}$ factor remains. The scopes are distinct and incomparable: our stochastic Theorem~\ref{thm:main} assumes independent identically distributed contexts from a fixed law $\nu$ (and does not contain the arbitrary changing-action-set guarantee of~\cite{HamidiBayati2023}), while our only non-stationary extension is the finite-menu adversarial transfer in Corollary~\ref{cor:adv} (which varies $\theta_t$ adaptively under fixed-law i.i.d.\ contexts). To remove the $\sqrt{\log T}$ factor in fixed-set linear bandits, Gouverneur, Rodr\'iguez-G\'alvez, Oechtering, and Skoglund~\cite{Gouverneur2024} analyzed a modified algorithm, Two Steps Thompson Sampling (which updates the posterior every two rounds), via a chaining argument under a smooth-reward increment condition, and explicitly asked in Section~6 whether the original Thompson sampling algorithm itself achieves $O(d\sqrt{T})$ regret. (As noted in Remark~\ref{rem:prior-work}, Definitions~5 and~7 of~\cite{Gouverneur2024} taken literally impose a subgaussian bound on uncentered increments, which forces equal conditional means; our proof uses a direct second-moment assumption and requires no increment condition.)
 
 Separately, for contextual linear bandits with finite menus of $K$ actions across $S$ independent identically distributed contexts, Ito~\cite{Ito2024} proved an adversarial upper bound of $O(\sqrt{dT\log^+(K\min\{1,S/d\})})$ plus lower-order terms depending on $1/\min_x \nu(x)$ via Follow-the-Regularized-Leader with Tsallis entropy, together with a matching lower bound when $K\le 2^d\le K^S$. Section~4 of~\cite{Ito2024} left open both the exact minimax rate across arbitrary $(d,K,S)$ and the removal of the minimum-context-mass assumption.
 
@@ -788,7 +788,9 @@ We provide the Python~3 standard-library script \texttt{verify\_\allowbreak thom
 This manuscript was prepared with material assistance from Beyond, an automated research system operated by Nth Research Collective, which assisted with proof discovery, verification, literature checks, and manuscript drafting. Ian D'Ambrosio accepts full authorial responsibility for the paper.
 
 {\small
-\begin{thebibliography}{10}
+\begin{thebibliography}{12}
+\setlength{\itemsep}{1pt}
+\setlength{\parsep}{0pt}
 
 \bibitem{DaniHayesKakade2008}
 V.~Dani, T.~P.~Hayes, and S.~M.~Kakade.
@@ -813,6 +815,12 @@ A.~Gouverneur, B.~Rodr\'iguez-G\'alvez, T.~J.~Oechtering, and M.~Skoglund.
 \newblock In \emph{IEEE ICASSP}, 2025.
 \newblock \href{https://arxiv.org/abs/2502.02140}{arXiv:2502.02140}.
 
+\bibitem{HamidiBayati2023}
+N.~Hamidi and M.~Bayati.
+\newblock The elliptical potential lemma for general distributions with an application to linear Thompson sampling.
+\newblock \emph{Operations Research}, 71(4):1434--1439, 2023.
+\newblock \href{https://arxiv.org/abs/2102.07987}{arXiv:2102.07987} (v3, January 2022).
+
 \bibitem{HeZhangZhang2022}
 J.~He, J.~Zhang, and R.~Q.~Zhang.
 \newblock A reduction from linear contextual bandits lower bounds to estimations lower bounds.
@@ -822,6 +830,11 @@ J.~He, J.~Zhang, and R.~Q.~Zhang.
 S.~Ito.
 \newblock On the minimax regret for contextual linear bandits and multi-armed bandits with expert advice.
 \newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS)}, 2024.
+
+\bibitem{KalkanliOzgur2020}
+C.~Kalkanl\i{} and A.~\"Ozg\"ur.
+\newblock An improved regret bound for Thompson sampling in the Gaussian linear bandit setting.
+\newblock In \emph{Proceedings of the 2020 IEEE International Symposium on Information Theory (ISIT)}, pages 2783--2788, 2020.
 
 \bibitem{LiWangZhou2019}
 Y.~Li, Y.~Wang, and Y.~Zhou.

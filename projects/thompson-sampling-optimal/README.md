@@ -12,10 +12,12 @@ This paper is not peer reviewed.
 
 ## Paper and archive
 
-- Publication and permanent archive: [doi:10.5281/zenodo.25465119](https://doi.org/10.5281/zenodo.25465119)
+- Publication and permanent archive (version 2): [doi:10.5281/zenodo.25469180](https://doi.org/10.5281/zenodo.25469180)
 - All versions: [doi:10.5281/zenodo.25465118](https://doi.org/10.5281/zenodo.25465118)
 - [PDF](paper/paper.pdf) and LaTeX source ([paper.tex](paper/paper.tex))
 - [Checks](paper/checks/): what the script verifies
+
+Version 2 adds a comparison with Hamidi and Bayati (2021) and Kalkanlı and Özgür (2020). The theorems are unchanged.
 
 The `paper/` folder matches the Zenodo archive.
 
