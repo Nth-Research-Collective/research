@@ -1,0 +1,448 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\wt}{w^{*}}
+\title{A 22-color automatic coloring avoids double triples, and a binary automatic coloring avoids double quadruples}
+\author{Ian D'Ambrosio\\Nth Research Collective\\\texttt{ian@nthresearch.org}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Brown, Jungi\'c and Poelstra asked in 2013 whether every finite coloring of
+the positive integers contains a monochromatic double three-term arithmetic
+progression. We give a $68$-automatic coloring with $22$ colors that avoids
+these progressions. A partition lemma turns one additive-square-free word
+into a coloring that controls the occurrence ranks in every color class.
+The input is an auxiliary word of Chunqing Liu and Chuyu Liu. We also give
+a two-state $9$-automatic binary word that avoids monochromatic double
+four-term arithmetic progressions. This proves the binary clause of Brown,
+Jungi\'c and Poelstra's Conjecture~2. Lean checks both infinite constructions,
+including their automaticity.
+\end{abstract}
+
+\section{Definitions and main result}\label{sec:main}
+
+Let $\N=\{0,1,2,\ldots\}$. For a coloring $c$ of $\N$ and a color $b$, set
+$R_b(x)=\#\{j<x:c(j)=b\}$. If $c(x)=b$, this is the index of $x$ in the
+increasing list of positions of color $b$, starting at index zero.
+The points $x,x+d,\ldots,x+(k-1)d$ with $d>0$ form a \emph{monochromatic
+double $k$-term arithmetic progression} if they have one color $b$ and
+their $R_b$ values form an arithmetic progression. These ranks are strictly
+increasing because each selected position of color $b$ counts at the next.
+Adding one to the positions and ranks gives the convention of
+Brown, Jungi\'c and Poelstra~\cite{BJP}. On a finite interval the ranks count
+from its left endpoint. Let $\wt(r,k)$ be the least length that forces
+such a progression in every coloring with $r$ available colors, or $\infty$
+if there is no such length.
+
+For example, if the even positions are red, the red positions $2,4,6,8$
+have ranks $1,2,3,4$. They form a double quadruple. But in the red
+class $\{0,1,2,4\}$, the points $0,2,4$ have ranks $0,2,3$. They form
+an arithmetic progression of positions but not a double triple.
+
+A coloring is $b$-automatic if a deterministic finite automaton with output
+computes it from the base-$b$ digits of an index, most significant first.
+Our automata start at a state fixed by digit zero, so either the empty
+representation or a digit zero represents index zero.
+
+\begin{theorem}\label{thm:main}
+There is an explicit $68$-automatic $22$-coloring of $\N$ with no
+monochromatic double triple. Each color occurs in every aligned block of
+$352$ positions. There is an explicit two-state $9$-automatic binary coloring
+of $\N$ with no monochromatic double quadruple.
+\end{theorem}
+
+The Lean statement is \texttt{Solution.answer : Challenge.frozen}.
+The reference \texttt{Challenge.frozen} specifies the rank predicate, digit
+order, state types, and block support without importing the solution.
+Section~\ref{sec:verification} gives the correspondence with the proof.
+
+Each finite prefix keeps the same ranks. Thus $\wt(22,3)=\infty$ and
+$\wt(2,4)=\infty$. The first equality answers Problem~2 of~\cite{BJP}.
+The second proves the binary clause of Conjecture~2. We make no claim
+about $\wt(3,3)$ or $\wt(4,3)$, the other clauses in the journal version.
+The authors proved $\wt(2,3)=17$ and gave a binary quadruple-free example
+of length $30829$.
+Theorem~4 in the journal prints the arguments of $w^*$ in reverse order.
+Its example and Conjecture~2 specify the binary quadruple question.
+
+Both proofs use the same reduction. Prefix counts taken modulo a small
+integer force a common offset within the blocks. The full count identity
+then gives a forbidden progression at a smaller scale. For triples,
+Lemma~\ref{lem:partition} first reduces the problem to an additive-square-free
+word. Section~\ref{sec:seed} gives that word and the address groups for 22 colors.
+Section~\ref{sec:binary} gives the separate binary construction.
+
+\paragraph{Pseudocode for evaluating the colorings.}
+Use the digits of the input index $x$ from most significant to least
+significant. Use the empty digit list at $x=0$.
+\begin{center}
+\fbox{\begin{minipage}{0.91\linewidth}\small
+\textbf{22 colors, base 68}\\
+Set $(a,r)\gets(30,0)$. \hfill \S\ref{sec:address}\\
+For each digit $e$, set $(q,r')\gets\operatorname{divmod}(68r+e,352)$.
+\hfill \S\ref{sec:address}\\
+\hspace*{1em}Set $(a,r)\gets(\sigma(a)_q,r')$. \hfill \S\ref{sec:seedword}\\
+Find the unique group $B_p$ containing $r$. \hfill \S\ref{sec:address}\\
+Count the members $\ell$ of $B_p$ less than $r$. \hfill \S\ref{sec:partition}\\
+Return $(p,1)$ if $\ell\le a$, else $(p,0)$. \hfill \S\ref{sec:partition}\\[2pt]
+\textbf{Two colors, base 9}\\
+Set $a\gets0$. \hfill \S\ref{sec:binmachine}\\
+For each digit $e$, set $a\gets\mu(a)_e$. \hfill \S\ref{sec:binmachine}\\
+Return $a$. \hfill \S\ref{sec:binmachine}
+\end{minipage}}
+\end{center}
+Here $\operatorname{divmod}$ returns the quotient and the remainder, in that order.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Parameter & Meaning and value & Definition\\
+\midrule
+$x,e$ & input index and current digit & \S\ref{sec:main}\\
+$a$ & seed letter $0$ through $30$, or binary state & \S\ref{sec:seedword}, \S\ref{sec:binmachine}\\
+$M,r$ & block length $352$, address $0$ through $351$ & \S\ref{sec:address}\\
+$q,r'$ & quotient digit and new address & \S\ref{sec:address}\\
+$\sigma,\mu$ & substitutions of lengths $68$ and $9$ & \S\ref{sec:seedword}, \S\ref{sec:binmachine}\\
+$p,\ell$ & group number $0$ to $10$, index $0$ to $31$ & \S\ref{sec:partition}, \S\ref{sec:address}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{From one word to a partition}\label{sec:partition}
+
+An \emph{additive $s$-power} consists of $s$ consecutive blocks of the same
+positive length and the same sum. For an integer word $(a_i)_{i\ge0}$, write
+$P(n)=\sum_{i<n}a_i$. The sums of consecutive blocks are differences of
+successive values of $P$. Thus an additive $s$-power occurs exactly when
+$P$ takes arithmetic-progression values on an $(s+1)$-term progression
+of indices with positive step. Repeated values of $P$ are allowed.
+
+\begin{lemma}[Partition lemma]\label{lem:partition}
+Let $k\ge3$. Suppose a word $(a_i)_{i\ge0}$ with $0\le a_i\le D$
+avoids additive $(k-1)$-powers. Partition the addresses $0,\ldots,M-1$
+into $s$ sets $B_p$ of sizes $L_p\ge D+2$. Suppose that for each $p$,
+\begin{equation}\label{eq:address}
+ r,u,t\in B_p,\quad r+t\equiv 2u\pmod M\quad\Longrightarrow\quad r=u=t .
+\end{equation}
+Then a $2s$-coloring of $\N$ avoids monochromatic double $k$-term progressions,
+with every color present in each aligned block of length $M$.
+\end{lemma}
+
+\begin{proof}
+Write a position as $Mi+r$ with $0\le r<M$. Let $r$ have index $\ell$ in
+the increasing list of $B_p$, starting at zero. Use color $(p,1)$ when
+$\ell\le a_i$ and $(p,0)$ otherwise. Block $i$ contains $1+a_i$ points
+of the first color and $L_p-1-a_i$ of the second. Both counts are positive.
+At a position of the specified color the ranks are
+\begin{align}
+ R_{(p,1)}(Mi+r)&=i+P(i)+\ell,\label{eq:left}\\
+ R_{(p,0)}(Mi+r)&=(L_p-1)i+\ell-1-P(i+1).\label{eq:right}
+\end{align}
+For color $(p,1)$, the count from the first $i$ blocks is $i+P(i)$
+and the local count is $\ell$. For color $(p,0)$, the two counts are
+$(L_p-1)i-P(i)$ and $\ell-1-a_i$. Their sum gives~\eqref{eq:right}.
+
+In a monochromatic progression, every address lies in the same $B_p$.
+Equation~\eqref{eq:address} applied to consecutive triples forces one
+common address, and therefore one common $\ell$. If the position step
+is $d$, the block indices then have positive step $d/M$. If the ranks
+also formed a progression, subtracting the affine terms of~\eqref{eq:left}
+would give equal steps of $P$ at the block indices. For~\eqref{eq:right},
+the same argument gives equal steps of $P$ at the block indices plus one.
+Either case gives a forbidden additive $(k-1)$-power.
+\end{proof}
+
+Address groups as in Lemma~\ref{lem:partition} always exist. Choose $M=4^q$
+with $2^q\ge D+2$. Write each base-four digit as $2v+w$ with $v,w\in\{0,1\}$.
+Group the addresses by their vector of $v$ values. In one group, the
+low-digit congruence in~\eqref{eq:address} gives $w_0-2w_1+w_2\equiv0\pmod4$.
+The left side is between $-2$ and $2$, so it equals zero. The three bits
+then agree. Remove that digit, divide the congruence by four, and repeat.
+Each of the $2^q$ groups contains $2^q$ addresses.
+
+\subsection{Relation to covers}\label{sec:covers}
+
+The partition lemma gives the reverse of the implication in
+\cite[Proposition~1]{BJP} for triples, by contraposition. Their Theorem~5
+and Remark~1 distinguish covers from partitions. The proof with covers
+uses overlapping translates. Deleting overlaps does not preserve ranks.
+For instance, $\{0,1,3,6\}$ avoids double triples. Deleting 1 makes
+$0,3,6$ a double triple, as their ranks change from $(0,2,3)$ to $(0,1,2)$.
+
+\begin{theorem}\label{thm:equivalence}
+For each $k\ge3$, the following existence statements are equivalent:
+\begin{enumerate}
+\item An infinite bounded integer word avoids additive $(k-1)$-powers.
+\item An increasing infinite sequence with bounded successive gaps avoids
+double $k$-term progressions in its own enumeration.
+\item A finite cover of $\N$ has every member free of double $k$-term
+progressions in its own enumeration.
+\item A finite partition of $\N$ has the same property, with every class
+infinite and with bounded successive gaps.
+\item A finite coloring of $\N$ avoids monochromatic double $k$-term progressions.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Adding a constant to every letter preserves equality of sums of equal-length
+blocks. To obtain (2) from (1), shift the letters to be positive and take
+prefix sums. The converse takes the successive gaps. For (1) to (4),
+shift the least letter to zero, then use Lemma~\ref{lem:partition} with the
+base-four groups. Every class meets each aligned block, so its successive
+gaps are bounded. Statement (4) gives (3) and (5), and (5) gives (3).
+
+For (3) to (2), let $s$ be the smallest number of members in an avoiding
+cover. Some length $L$ admits no interval cover by $s-1$ avoiding sets.
+If $s=1$, take $L=1$. Otherwise, if no such $L$ exists, translate arbitrarily
+long witnesses to start at zero. A cover of an interval gives a word over
+the finite alphabet of nonempty membership sets. Restricting one member to
+an interval subtracts a constant from all its ranks and preserves avoidance.
+Thus the prefixes of the witnesses form a finitely branching tree of unbounded
+depth. An infinite branch gives an avoiding cover with at most $s-1$ members.
+Any violating progression on the branch would already occur in a prefix.
+This contradicts the choice of $s$.
+
+In a cover with $s$ members, every interval of length $L$ meets each member.
+Otherwise, the other $s-1$ members restrict to an avoiding cover of that
+interval. Each member is therefore infinite with bounded successive gaps.
+\end{proof}
+
+\section{The explicit 22-coloring}\label{sec:seed}
+\subsection{The seed word}\label{sec:seedword}
+
+Recent constructions give infinite additive-square-free words~\cite{Shallit,Liu}.
+We use the base-68 auxiliary construction of Chunqing Liu and Chuyu Liu,
+not the final coding to four integers. The arrays $G,T$ and the prefix
+construction below come from Section~2.1 and Appendices~A.1 and D.1
+of~\cite{Liu}. We use all inputs $0$ through $30$ and verify the required
+properties over that full range. Read the table across rows from index zero.
+
+\begin{center}
+\footnotesize\ttfamily
+\begin{tabular}{@{}rl@{}}
+\toprule
+$G$ & 0 0 11 11 12 12 20 20 21 21 26 26 27 27 29 29 30 30\\
+& 38 38 39 39 41 41 42 42 53 53 54 54 62 62 63 63 77 77\\
+& 78 78 89 89 90 90 104 104 105 105 107 107 108 108 122 122 123 123\\
+& 128 128 129 129 131 131 132 132 143 143 144 144 149 149 150\\ \midrule
+$T$ & 0 2 2 4 5 7 8 10 11 13 14 16 17 19 20 22 23 25\\
+& 26 28 29 31 32 34 35 37 38 40 41 43 44 46 47 49 50 52\\
+& 53 55 56 58 59 61 62 64 65 67 68 70 71 73 74 76 77 79\\
+& 80 82 83 85 86 88 89 90 90 90 90 90 90 90 90\\ \bottomrule
+\end{tabular}
+\end{center}
+
+For a letter $a\in\{0,\ldots,30\}$ and $0\le r\le68$, set
+$H_a(r)=G_r+15\min(T_r,3a)$. The substitution $\sigma$ has the child
+$\sigma(a)_r=H_a(r+1)-H_a(r)$ for $0\le r<68$. The finite check in
+Section~\ref{sec:verification} verifies that every child lies in $[0,30]$.
+It also verifies that $\sigma(30)_0=30$, $H_a(0)=0$, and $H_a(68)=150+45a$.
+The words $\sigma^j(30)$ are nested prefixes. Their limit is a fixed point
+$(a_i)_{i\ge0}$ with $a_0=30$. The $n$ full images and the following
+$r$-letter prefix give the identity
+\begin{equation}\label{eq:seed}
+ P(68n+r)=150n+45P(n)+H_{a_n}(r),\qquad 0\le r<68.
+\end{equation}
+In particular $a_{68n+r}=\sigma(a_n)_r$. The letter itself is the state
+of the seed automaton.
+
+\begin{lemma}\label{lem:seed}
+The word $(a_i)_{i\ge0}$ avoids additive squares.
+\end{lemma}
+
+\begin{proof}
+Write $\Delta F=F_0-2F_1+F_2$ for a triple of values. Suppose there is a
+triple of equally spaced indices with $\Delta P=0$. Choose one of least
+positive step $d$. Reducing~\eqref{eq:seed} modulo 15 leaves just $G_r$.
+The finite test in Section~\ref{sec:verification} shows that for
+$0\le i,j<68$ with $i\ne j$,
+\[
+ G_i+G_{(2j-i)\bmod68}-2G_j\not\equiv0\pmod{15}.
+\]
+The three indices must therefore share one residue $r$ modulo 68. The
+parent indices $n$ have step $d/68$, a smaller positive integer. Cancel
+constant and affine terms in~\eqref{eq:seed} and divide by 15. This gives
+\[
+ 3\Delta P(n)+\Delta\min(T_r,3a_n)=0.
+\]
+The cutoff is $0$, $90$, or not divisible by three. At $0$ every term
+uses the constant branch. At $90$ every term can use the linear branch,
+since $a_n\le30$. Otherwise, any nonempty proper subset of constant
+branches contributes a coefficient in $\{-2,-1,1,2\}$ on $T_r$.
+That term cannot vanish modulo three. Thus the branches are all constant
+or all linear. The first case gives $\Delta P(n)=0$. The second gives
+$\Delta(P(n)+a_n)=\Delta P(n+1)=0$. Each case contradicts the least step.
+\end{proof}
+
+\subsection{Address groups and the automaton}\label{sec:address}
+
+Take $M=352$. The set $S$ below contains one representative of each
+residue modulo 32.
+\[
+\begin{array}{rrrrrrrr}
+ 9&11&20&23&25&51&54&59\\
+ 63&65&112&124&126&131&133&160\\
+ 162&166&174&175&177&178&202&205\\
+ 216&245&260&263&264&314&317&332
+\end{array}
+\]
+Use the eleven groups $B_p=S+32p\bmod352$ for $0\le p<11$. Adding $32p$
+to one representative gives every address in its residue class modulo 32.
+Thus the groups partition the addresses. For $r,u\in S$ with $r\ne u$,
+the finite test gives $(2u-r)\bmod352\notin S$. It includes the case
+of two equal endpoints modulo 352. Translation preserves this condition,
+so~\eqref{eq:address} follows for each $B_p$. With $D=30$ and $L_p=32$,
+Lemma~\ref{lem:partition} gives the avoiding coloring with all 22 colors
+in every block.
+
+To compute it, start at state $(30,0)$ in $\{0,\ldots,30\}\times\{0,\ldots,351\}$.
+At state $(a,r)$ on digit $e$, set
+\[
+ q=\left\lfloor(68r+e)/352\right\rfloor,\qquad
+ (a,r)\longmapsto\bigl(\sigma(a)_q,(68r+e)\bmod352\bigr).
+\]
+After reading the digits, find $p$ and $\ell$ for the final address $r$ as in
+Lemma~\ref{lem:partition}. Output $(p,1)$ for $\ell\le a$, and $(p,0)$ otherwise.
+The state after a prefix with value $352n+r$ is $(a_n,r)$. Appending one
+digit gives quotient $68n+q$ and the displayed remainder. Since $68r+e<68\cdot352$,
+$q$ is a base-68 digit. Thus the transition yields the asserted state
+by $a_{68n+q}=\sigma(a_n)_q$. This proves automaticity for the same coloring.
+
+\section{The two-state binary coloring}\label{sec:binary}
+\subsection{The substitution and its automaton}\label{sec:binmachine}
+
+Use the length-nine substitution $\mu$ with these two images:
+\[
+ \mu(0)=\texttt{010001100},\qquad \mu(1)=\texttt{110011101}.
+\]
+Let $U_a(r)$ count the ones in the first $r$ symbols of $\mu(a)$. Let
+$W_z(x)$ count the ones strictly before position $x$ in a binary word $z$.
+Since $U_a(9)=3+3a$, the count after $n$ full images and the next prefix is
+\begin{equation}\label{eq:bin}
+ W_{\mu(z)}(9n+r)=3n+3W_z(n)+U_{z_n}(r),\qquad 0\le r<9.
+\end{equation}
+At equally spaced positions of one color, the ranks of that color form
+a progression exactly when their one-counts form a progression. For color
+one they are the same counts. For color zero the ranks are $x-W_z(x)$,
+and the positions already form a progression.
+
+\begin{lemma}[Binary signature]\label{lem:signature}
+Let $r_j=(i+jt)\bmod9$ for $0\le j<4$, with $0\le i,t<9$.
+Choose any four parent bits $x_0,x_1,x_2,x_3$. If all four child bits
+$\mu(x_j)_{r_j}$ agree and the four values $U_{x_j}(r_j)$ form an arithmetic
+progression modulo three, then $t=0$ and all four parent bits agree.
+\end{lemma}
+
+\begin{proof}
+For each $i,t$, test all $16$ parent tuples. Keep the tuples with four
+equal child bits and three equal successive differences of local counts
+modulo three. The numbers kept, summed over $i$, are
+\[
+\begin{array}{c|rrrrrrrrr}
+t&0&1&2&3&4&5&6&7&8\\ \hline
+\text{tuples kept}&18&0&0&0&0&0&0&0&0.
+\end{array}
+\]
+The $18$ constant parent tuples at $t=0$ account for all tuples kept.
+Section~\ref{sec:verification} gives the finite test.
+\end{proof}
+
+\begin{proof}[Proof of the binary assertion of Theorem~\ref{thm:main}]
+Consider a double quadruple in $\mu(z)$ with start $x$ and step $d>0$.
+Equation~\eqref{eq:bin} modulo three makes the four local counts a
+progression modulo three. The child bits are equal. Apply
+Lemma~\ref{lem:signature} with $i=x\bmod9$ and $t=d\bmod9$. It gives
+$9\mid d$ and equal parent bits. The four parent indices have step $d/9$
+and the offset $r$ is common, so the $U$ terms in~\eqref{eq:bin} are equal.
+Subtract the common count and the affine term $3n$ and divide by three.
+The four parent one-counts then form a progression. The parent bits agree,
+so this is a double quadruple in $z$.
+
+Since $\mu(0)$ starts with 0, the iterates $\mu^j(0)$ give nested prefixes
+of a fixed point $z=\mu(z)$. A double quadruple of least positive step
+would give one at the smaller positive step $d/9$. Thus none exists.
+The two-state machine starts at 0, takes $a\mapsto\mu(a)_r$ on digit $r$,
+and outputs its state. The identity $z_{9n+r}=\mu(z_n)_r$ proves it computes
+this fixed point. Both states occur, for instance at positions 1 and 2.
+\end{proof}
+
+Every four consecutive bits contain both colors, since four equal
+consecutive bits would be a double quadruple. Both gap sequences thus
+take values in $\{1,2,3,4\}$ and avoid additive cubes. Earlier examples
+show additive-cube avoidance for a single gap sequence~\cite{CCSS,JR}.
+Here the sequences are the gaps of complementary sets.
+
+\section{Verification and scope}\label{sec:verification}
+
+The companion standard-library replay, \texttt{replay/verify.py}, uses the
+displayed tables. The seed test evaluates every pair $(a,r)$ for
+$0\le a\le30$ and $0\le r<68$, and checks the endpoints and the start state.
+It checks the cutoff type at each $r$ and the modular inequality at every
+starting residue and nonzero step modulo 68. The address test checks the
+transversal and each ordered pair of distinct addresses in every translate.
+The binary test checks both full image counts. Its signature loop tests
+all $9^2\cdot16$ choices by computing the four child bits and the three
+successive differences of their counts modulo three. No finite prefix
+test enters either infinite proof.
+
+The Lean 4.34.1 proof uses \texttt{Std}. The file \texttt{DoubleAP.lean}
+checks the two explicit avoidance proofs, including their finite tests by
+\texttt{decide +kernel}. It uses the representative and translation tests
+in place of testing each translated group separately.
+The reference \texttt{Challenge.lean} defines occurrence ranks by counting
+in the list of all smaller indices. The proof in \texttt{Solution.lean}
+matches these ranks to those in \texttt{DoubleAP.lean}. It proves that both
+explicit digit machines compute the very colorings in the avoidance proofs.
+It also checks that every one of the 22 colors occurs in each aligned block.
+The axiom audit for \texttt{Solution.answer} reports only \texttt{propext},
+\texttt{Classical.choice}, and \texttt{Quot.sound}. The formal statement is
+zero-based. The shift to positive indices, the claims about $w^*$, and
+the general partition and cover results are proved in the text.
+
+\paragraph{Research-system disclosure.}
+Beyond, a research system operated by Nth Research Collective, helped develop
+the constructions, proofs, formalization, and manuscript. The author takes
+responsibility for the work. The partition lemma and the binary construction
+are the contributions here. The additive-square-free seed construction and
+the arrays $G,T$ are due to Chunqing Liu and Chuyu Liu.
+
+\begin{thebibliography}{9}
+\bibitem{BJP}
+T. Brown, V. Jungi\'c and A. Poelstra.
+\href{https://math.colgate.edu/~integers/o43/o43.pdf}{On double 3-term arithmetic progressions}.
+\emph{Integers} \textbf{14} (2014), A43.
+Preprint \href{https://arxiv.org/abs/1304.1829}{arXiv:1304.1829} (2013).
+
+\bibitem{CCSS}
+J. Cassaigne, J. D. Currie, L. Schaeffer and J. Shallit.
+Avoiding three consecutive blocks of the same size and same sum.
+\emph{Journal of the ACM} \textbf{61} (2014), Article 10.
+\href{https://arxiv.org/abs/1106.5204}{arXiv:1106.5204}.
+
+\bibitem{JR}
+D. Jamet and M. Rosenfeld.
+Additive cubes are avoidable over $\{0,1,2,3\}$, $\{0,1,4\}$ and $\{0,2,5\}$.
+\href{https://arxiv.org/abs/2611.17999}{arXiv:2611.17999} (2026).
+
+\bibitem{Liu}
+C. Liu and C. Liu. Four integers suffice for an infinite additive-square-free word.
+\href{https://hexagonmath.org/abs/2612.04047v1}{Hexagon 2612.04047v1}
+(18 December 2026). The values of $G,T$ are unchanged and are reproduced
+under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+
+\bibitem{Shallit}
+J. Shallit. An additive-square-free word over an alphabet of size 6.
+\href{https://arxiv.org/abs/2611.24441v1}{arXiv:2611.24441v1} (2026).
+See also D. Gabri\'c and J. Shallit, An additive-square-free word on five integers,
+\href{https://arxiv.org/abs/2611.24441v2}{version 2}.
+\end{thebibliography}
+
+\end{document}
