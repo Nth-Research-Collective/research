@@ -34,6 +34,7 @@ Read the papers. Run the checks. Challenge the results.
 | [Empty-start stability of lossless priority networks is undecidable below 90% load](projects/priority-network-stability-undecidable/) | Queueing theory; computability | Preprint | [Publication](https://doi.org/10.5281/zenodo.25489238) · [Verification](projects/priority-network-stability-undecidable/paper/checks/) |
 | [Primitive permutation groups synchronize every singular map with at most two nonsingleton fibres](projects/primitive-groups-two-fibres/) | Permutation groups; transformation monoids | Preprint | [Publication](https://doi.org/10.5281/zenodo.25489443) · [Verification](projects/primitive-groups-two-fibres/paper/checks/) |
 | [A 22-color automatic coloring avoids double triples, and a binary automatic coloring avoids double quadruples](projects/double-progressions-automatic-coloring/) | Combinatorics on words; automata theory | Preprint | [Publication](https://doi.org/10.5281/zenodo.25489500) · [Verification](projects/double-progressions-automatic-coloring/paper/checks/) |
+| [One-way NFAs require exponentially many states in two-way unambiguous simulation](projects/two-way-unambiguous-simulation/) | Automata theory; computational complexity | Preprint | [Publication](https://doi.org/10.5281/zenodo.25489775) · [Verification](projects/two-way-unambiguous-simulation/paper/checks/) |
 
 ## Beyond
 
