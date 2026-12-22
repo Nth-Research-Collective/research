@@ -255,7 +255,7 @@ def rawCompile (stepTbl : List ℕ) (accTbl : List Bool) (dSize k : ℕ) : Code 
 
 /-! ### Exact equality between `rawCompile` and `compileDFA (prefixDFA D k hk)` -/
 
-private theorem prefixStepNat_eq (D : OpDFA) (k : ℕ) (hk : 0 < k)
+theorem prefixStepNat_eq (D : OpDFA) (k : ℕ) (hk : 0 < k)
     {q c : ℕ} (hq : q < k + D.size + 1) (hc : c < 6) :
     prefixStepNat (stepTable D) D.size k q c =
       ((prefixDFA D k hk).step ⟨q, hq⟩ (natToOp c)).val := by
@@ -276,7 +276,7 @@ private theorem prefixStepNat_eq (D : OpDFA) (k : ℕ) (hk : 0 < k)
       rw [stepTable_getD D (by omega) hc]
     · rw [ite_eq_right_iff.mpr (fun h => absurd h h2), dite_eq_right_of_eq_false (eq_false h2)]
 
-private theorem prefixAcceptNat_eq (D : OpDFA) (k : ℕ) (hk : 0 < k)
+theorem prefixAcceptNat_eq (D : OpDFA) (k : ℕ) (hk : 0 < k)
     {q : ℕ} (hq : q < k + D.size + 1) :
     prefixAcceptNat (accTable D) D.size k q = (prefixDFA D k hk).accept ⟨q, hq⟩ := by
   dsimp only [prefixAcceptNat, prefixDFA]
@@ -604,7 +604,7 @@ private theorem primrec_ifBool {α β} [Primcodable α] [Primcodable β]
     Primrec fun a => if c a then f a else g a :=
   (Primrec.cond hc hf hg).of_eq fun a => by cases c a <;> rfl
 
-private theorem primrec_prefixStepNat (stepTbl : List ℕ) (dSize : ℕ)
+theorem primrec_prefixStepNat (stepTbl : List ℕ) (dSize : ℕ)
     {α} [Primcodable α] {fk fq fc : α → ℕ}
     (hk : Primrec fk) (hq : Primrec fq) (hc : Primrec fc) :
     Primrec fun a => prefixStepNat stepTbl dSize (fk a) (fq a) (fc a) := by
@@ -618,7 +618,7 @@ private theorem primrec_prefixStepNat (stepTbl : List ℕ) (dSize : ℕ)
     exact primrec_add hk (primrec_getD stepTbl 0
       (primrec_add (primrec_mul (Primrec.const 6) (primrec_sub hq hk)) hc))
 
-private theorem primrec_prefixAcceptNat (accTbl : List Bool) (dSize : ℕ)
+theorem primrec_prefixAcceptNat (accTbl : List Bool) (dSize : ℕ)
     {α} [Primcodable α] {fk fq : α → ℕ} (hk : Primrec fk) (hq : Primrec fq) :
     Primrec fun a => prefixAcceptNat accTbl dSize (fk a) (fq a) := by
   unfold prefixAcceptNat
@@ -799,7 +799,7 @@ theorem primrec_rawCompile (stepTbl : List ℕ) (accTbl : List Bool) (dSize : �
     exact Primrec.pair heF (Primrec.pair heT ho)
   exact Primrec.list_map (Primrec.list_range.comp hlen) hrow
 
-private theorem primrec_two_pow : Primrec fun n : ℕ => 2 ^ n := by
+theorem primrec_two_pow : Primrec fun n : ℕ => 2 ^ n := by
   have hpow : Primrec₂ ((· ^ ·) : ℕ → ℕ → ℕ) :=
     Primrec.nat_iff.mpr Nat.Primrec.pow
   exact hpow.comp (Primrec.const 2) Primrec.id

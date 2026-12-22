@@ -1,5 +1,7 @@
 # Empty-start stability of lossless priority networks is undecidable below 90% load
 
+This folder holds version 1. Version 2 adds a Lean 4 proof and is in [gamarnik-katz-undecidability](../gamarnik-katz-undecidability/).
+
 ## Result
 
 Gamarnik and Katz (2009) proved that stability is undecidable for deterministic queueing networks with static buffer priorities, but their construction uses zero service times and finite buffers that lose jobs. They conjectured that undecidability persists when all buffers are infinite and all service times are positive. The conjecture holds for the trajectory that starts from the empty state.

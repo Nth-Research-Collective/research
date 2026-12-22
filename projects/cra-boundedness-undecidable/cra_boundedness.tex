@@ -1,0 +1,432 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcounter{algorithm}
+\newenvironment{algorithm}{\begin{figure}[!ht]\refstepcounter{algorithm}}{\end{figure}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\codeurl}{https://github.com/Nth-Research-Collective/research/tree/main/projects/cra-boundedness-undecidable}
+\setlength{\emergencystretch}{3em}
+
+\title{Upper Boundedness of Copyless Linear Min-Plus Cost Register Automata Is $\Sigma^0_2$-Complete with Six Registers}
+\author{Ian D'Ambrosio\\Nth Research Collective\\\texttt{ian@nthresearch.org}}
+\date{December 21, 2026 (version 2)}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Almagor, Cadilhac, Mazowiecki, and P\'erez (2018) asked whether existential upper boundedness is decidable for copyless linear integer min-plus cost register automata.
+We prove $\Sigma^0_2$-completeness for deterministic automata with six registers, binary input, zero initialization and resets, and shifts in $\{-1,0,1\}$.
+For the nonnegative rational model, we obtain $\Sigma^0_2$-completeness of zero isolation and its equivalent numerator-one comparison.
+This result uses six registers, unit initialization and resets, and factors in $\{1/2,1,2\}$.
+The reduction checks repeated two-counter trials with one-sided inequalities.
+A spurious trial that passes the inequalities has positive net imbalance and cannot increase the score.
+Lean 4 verifies both completeness statements against separate frozen specifications.
+\end{abstract}
+
+\section{Results and model}\label{sec:model}
+An input table has finitely many states, numbered from $0$, with initial state $0$.
+Each state has one transition per bit and one output expression.
+A transition specifies a target state and six simultaneous register updates.
+An update is a reset or a nonempty list of pairs $(i,c)$, where $i$ names an old register and $c\in\{-1,0,1\}$.
+Copylessness means that each old register occurs at most once across all six update lists on a transition.
+The output is a nonempty list of the same form, with no repeated register and no constant alternative.
+
+In the integer model, a list denotes $\min_{(i,c)} (x_i+c)$.
+Initialization and resets use $0$.
+In the rational model, a list denotes $\sum_{(i,c)}2^{-c}x_i$.
+Initialization and resets use $1$.
+We write $C_A(w)$ and $F_A(w)$ for the costs on a finite binary word $w$, including the empty word.
+Neither model reads register values when it chooses its next transition.
+
+A property is in $\Sigma^0_2$ if it has the form $\exists a\in\N\ \forall b\in\N,\ T(z,a,b)=1$ for a computable Boolean test $T$.
+It is complete if every property of this form reduces to it by a computable map on instance codes.
+
+\begin{theorem}[Integer upper boundedness]\label{thm:int}
+For the integer tables above, the property $\exists b\in\N\ \forall w,\ C_A(w)<b$ is $\Sigma^0_2$-complete under computable many-one reductions.
+\end{theorem}
+
+\begin{theorem}[Rational zero isolation]\label{thm:rat}
+For the rational tables above, the property $\exists\varepsilon\in\Q_{>0}\ \forall w,\ \varepsilon\le F_A(w)$ is $\Sigma^0_2$-complete.
+The same holds for numerator-one comparison, $\exists d\in\N_{>0}\ \forall w,\ 1\le dF_A(w)$.
+These are equivalent forms of one property.
+\end{theorem}
+
+In both theorems, invalid codes are outside the property.
+For each fixed computable Boolean matrix $T(z,a,b)$, the reduction maps $z$ computably to an admissible table.
+The table has the target property exactly when $\exists a\in\N\ \forall b\in\N,\ T(z,a,b)=1$.
+We do not assert a uniform transformation on indices of matrices or a lower bound on the number of registers needed.
+
+The source automaton accepts the syntax of two-counter trials, not their legality.
+Section~\ref{sec:source} gives unbounded legal drain lengths exactly when the source formula fails.
+It uses the exact simulation from version 1~\cite[Section~4]{v1} to compile a bounded search into two counters.
+Section~\ref{sec:trial} checks these trials with six registers and supplies the transitions used in Algorithm~\ref{alg:compile}.
+Section~\ref{sec:bounds} proves that a single upper bound exists exactly when the legal drain lengths are bounded.
+Section~\ref{sec:rat} counts merges on witnesses to transfer the result to rational costs.
+
+\section{The table compiler}\label{sec:compiler}
+The main construction is Algorithm~\ref{alg:compile}, which builds the six-register table.
+The algorithm takes a deterministic finite automaton (DFA) $D$ on counter operations and an instance $z$.
+Its output is a table of the form in Section~\ref{sec:model}.
+Only $D$ and $z$ are compiler inputs. The remaining quantities in Table~\ref{tab:parameters} describe rows or witness words.
+
+\begin{algorithm}\label{alg:compile}
+\centering
+\fbox{\begin{minipage}{0.91\linewidth}
+\textbf{Algorithm \thealgorithm. Build the six-register binary table.}
+\smallskip
+
+\begin{tabular}{@{}r@{\quad}p{0.84\linewidth}@{}}
+1. & Prepend $2^z$ increments of counter $0$ to $D$ (Section~\ref{sec:loader}). \\
+2. & List parser shapes with the initial shape first (Section~\ref{sec:parser}). \\
+3. & For each DFA row $q$ and shape tag $j$, create row $qW+j$ (Section~\ref{sec:parser}). \\
+4. & For each bit $b$, set $u\gets 2p+1+b$ for cursor $p$ (Section~\ref{sec:parser}). \\
+4a. & If $u<15$, keep the parser and registers. Set the cursor to $u$ (Section~\ref{sec:parser}). \\
+4b. & Otherwise set the cursor to $0$. Decode $u-15$ and apply the parser rule (Section~\ref{sec:parser}). \\
+4c. & If the code or rule is invalid, enter the sink and reset all registers (Section~\ref{sec:parser}). \\
+4d. & Otherwise attach the rule's update. Resolve its DFA request as reset, keep, or step (Section~\ref{sec:parser}). \\
+5. & Output $Z$ in the sink or incomplete scaling, $A_+$ before seal, and the final expression otherwise (Section~\ref{sec:parser}).
+\end{tabular}
+\end{minipage}}
+\end{algorithm}
+
+\begin{table}[!ht]
+\centering
+\caption{Compiler parameters and witness quantities.}\label{tab:parameters}
+\begin{tabular}{@{}lp{0.73\linewidth}@{}}
+\toprule
+Symbol & Meaning and rule \\
+\midrule
+$D,z$ & Body DFA before loading, and instance $z\in\N$. \\
+$q,j,W$ & DFA row, parser shape tag, and number of shapes. The initial shape has tag $0$. \\
+$p,b,u$ & Decoder cursor, next bit, and node index $2p+1+b$. \\
+$m,n$ & Drain length and number of trials in a witness. \\
+$y,s$ & Nonnegative field and slack lengths in one block. Both are written in unary. \\
+$\delta,\Delta$ & Sign of one move, and sum of those signs over a trial, including the drain. \\
+$U,K$ & Number of final scale symbols and integer threshold. In the upper-bound argument, $K\ge0$. \\
+$c,N$ & Positive margin and upper bound on the block count of a witness. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Legal drain lengths}\label{sec:source}
+A counter operation increments or decrements one of two nonnegative counters, or tests it for zero.
+A run is legal if it never decrements zero and all its zero tests succeed.
+A trial starts at $(0,0)$, follows a body word accepted by a DFA, and ends with a drain.
+A drain is $m$ decrements of counter $0$ followed by a zero test of counter $0$.
+We call $m$ a \emph{legal drain length} if such a trial legally returns to $(0,0)$.
+
+\begin{lemma}[Source spectrum]\label{lem:spectrum}
+For each computable Boolean $T$, there is a fixed body DFA $D$ with the following property.
+After prepending a loader of $2^z$ increments of counter $0$, the legal drain lengths are exactly
+\[
+ \{2^h : h\in\N,\ \forall a<h\ \exists b\quad T(z,a,b)=0\}.
+\]
+Thus the legal drain lengths are bounded exactly when $\exists a\ \forall b,\ T(z,a,b)=1$.
+\end{lemma}
+
+\begin{proof}
+Call $h$ eligible when every $a<h$ has a counterexample $b$.
+Fix a partial recursive code that computes $T$.
+A primitive recursive evaluator takes $z$ and a guess of a pair $(h,t)$.
+It returns $h$ if for each $a<h$ some $b<t$ yields a false result in the code's evaluation at bound $t$.
+Otherwise it returns $0$, which is eligible.
+Every eligible $h$ has finitely many required counterexamples, so one $t$ suffices for their arguments and evaluation bounds.
+
+An increment loop guesses the pair code in virtual counter $1$. Virtual counter $0$ starts at $z$.
+The compiler from version 1~\cite{v1} turns a primitive recursive function into a counter fragment.
+Given its inputs and blank work counters, the fragment adds the result to a designated counter, restores the inputs, and leaves the work counters blank.
+Apply \texttt{compile} in \texttt{PrimCompiler.lean} to the bounded evaluator. The declaration \texttt{SixSource.prim\_emit} supplies primitive recursiveness.
+The fragment writes the result to virtual counter $2$. Clear counters $0,1$ and transfer the result to counter $0$.
+The exact endpoints of this program are \texttt{SixTrialSource.virtual\_emit}.
+
+Use the two-counter compression of version 1~\cite[Section~4]{v1}.
+It encodes virtual counters $(u_i)_i$ as $(\prod_i p_i^{u_i},0)$ for distinct primes $p_i$, starting at $p_0=2$.
+Use as many primes as the finite address set requires. The second counter is workspace.
+For each virtual operation, \texttt{macro\_sim} in \texttt{Compression.lean} gives the packed successor if the operation is legal, and none otherwise.
+For example, decrementing virtual counter $0$ divides the packed product by $2$ with remainder zero.
+It takes $(2,0)$ to $(1,0)$ but has no legal run from $(1,0)$.
+Substitute these fragments for operations. The theorem \texttt{substitute\_sim} in the same file preserves the relation through concatenation, choice, and iteration.
+Thus the initial encoding is $(2^z,0)$, and the legal endpoints are precisely $(2^h,0)$ for eligible $h$.
+
+The resulting operation fragment is a regular expression. Determinize its finite automaton and prepend the loader.
+The resulting DFA accepts exactly the body strings in that expression after loading, regardless of legality.
+The bridge from the DFA's accepted strings to legal drains is \texttt{SixSpectrum.dfa\_spectrum}.
+A legal drain from $(2^h,0)$ must have length $2^h$.
+If some $a$ has no counterexample, no $h>a$ is eligible. If every $a$ has a counterexample, all $h$ are eligible.
+\end{proof}
+
+\subsection{Loading prefix}\label{sec:loader}
+The loader uses rows $0,\dots,2^z-1$. Each loader row advances on increment $0$ and sends every other operation to the DFA sink.
+The rows of $D$ follow the loader, with the initial row of $D$ at index $2^z$.
+Only accepting rows from $D$ can accept the body. The sink is last.
+
+\section{Checking a trial with six registers}\label{sec:trial}
+The registers are $X_0,X_1$ for the field values, $Z$ for scratch, $A_+,A_-$ for checks, and $B$ for the score.
+At a drain entry, $X_1$ becomes the drain meter. It then stops representing counter $1$.
+The parser stores two flags for whether the last field of each counter was zero.
+It also stores a flag for whether $A_-$ has received its first term.
+
+\subsection{Parser and updates}\label{sec:parser}
+The macro alphabet uses the following four-bit codes, written in decimal.
+The counter operation on a move or test depends on the port: body or drain.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Codes & Macro symbols in order \\
+\midrule
+$0,1,2,3$ & Decrement $0$, increment $0$, decrement $1$, increment $1$ \\
+$4,5$ & Test $0$, test $1$ \\
+$6,7,8,9$ & Field, slack first, slack second, commit \\
+$10,11,12,13$ & Enter drain, close trial, seal, scale \\
+$14,15$ & Unused, go to the sink \\
+\bottomrule
+\end{tabular}
+\end{center}
+Each block is one move, $y$ field symbols, $s$ pairs of slack symbols, and a commit.
+Use the transition rules below. All unlisted inputs go to the sink. The sink stays in the sink.
+
+\begin{enumerate}
+\item \textbf{Ready in body.} A move or test advances the DFA. A move opens a block with a nonfresh body return port.
+A test requires its counter's zero flag and leaves the body nonfresh. Enter requires DFA acceptance and changes the port to ready in drain.
+Seal requires a fresh body and enters scaling.
+\item \textbf{Ready in drain.} A decrement of counter $0$ opens a block with a drain return port. A test of counter $0$ requires its zero flag and enters close-only.
+\item \textbf{Block.} At entry set the stage to fields and clear the field-seen flag. In the fields stage, field sets the flag and keeps the stage.
+From fields or between-pairs, slack first enters half-pair. From half-pair, slack second enters between-pairs. Neither changes the flag.
+From fields or between-pairs, commit returns to the block's ready port. Set that counter's zero flag exactly when the field-seen flag is false. Activate minus on a minus commit.
+\item \textbf{Close-only.} Close returns to fresh body at DFA row $0$ and sets both zero flags. Keep the minus-active flag.
+\item \textbf{Scaling.} Scale keeps the parser state. It changes only the register values listed below.
+\end{enumerate}
+The flags start at true for both zeros and false for minus. Tests read flags, not register values.
+
+Here are the integer updates. An assignment not listed keeps its register. All assignments on a symbol use old values.
+\begin{center}
+\begin{tabular}{@{}lp{0.69\linewidth}@{}}
+\toprule
+Symbol or case & Update \\
+\midrule
+Open body block & $B\gets B-\delta$, with move sign $\delta\in\{-1,1\}$. \\
+Open drain block & $B\gets B+1$, $X_1\gets X_1+1$. Drain uses only decrement $0$. \\
+Field for counter $i$ & $X_i\gets X_i-1$, $Z\gets Z+1$. \\
+First slack symbol & $X_i\gets X_i+1$. Subtract $1$ from each active check register. \\
+Second slack symbol & Subtract $1$ from each active check register. \\
+Commit of sign $\delta$ & Merge old $X_i$ into $A_\delta$ by a minimum. On the first minus commit, replace $A_-$ instead. Set $X_i\gets Z$ and reset $Z$. \\
+Enter drain & Reset $X_1$. \\
+Close trial & $B\gets\min(B+1,X_1)$. Reset $X_0,X_1,Z$. \\
+Scale & $A_+\gets A_++1$. If minus is active, $A_-\gets A_--1$. \\
+Sink & Reset every register. \\
+\bottomrule
+\end{tabular}
+\end{center}
+The plus check is always active. Minus becomes active at its first commit and remains active across trials.
+Each commit uses old $X_i$ once in the check update and old $Z$ once in the field update.
+The close uses old $X_1$ once in the score update. The other updates use only disjoint self terms or resets.
+
+The binary decoder reads each code most significant bit first and acts on the fourth bit.
+Its cursor is a node of the depth-four decoding tree, numbered from root $0$.
+On bit $b$ from node $p$, the next node is $2p+1+b$. Nodes below $15$ perform no action.
+A node at least $15$ delivers the code given by its index minus $15$ and returns the cursor to $0$.
+
+To enumerate shapes, replace the body DFA row by a placeholder.
+Start with the initial shape. Then enumerate each phase with both zero flags, the minus flag, and each of the $15$ cursor values.
+The phases are close-only, scaling, sink, ready at each port, and blocks at each port.
+The ports are fresh body, nonfresh body, and drain.
+A block shape records its change (one of four body moves or a drain move), its phase within the block, and its field-seen flag.
+Use the first occurrence when two shape entries agree. A body move or test requests a DFA step.
+Close and sink request row $0$. Steps that leave the body row unchanged keep it. For phases without a body row, use row $0$.
+
+Before seal the output is $A_+$. In the sink or at an incomplete code after seal, the output is $Z$.
+In the complete scaling phase, the output is the minimum of $B$ and the active check registers.
+The rational table uses the same expressions with the interpretation in Section~\ref{sec:model}.
+
+\subsection{The check extracted from each block}\label{sec:check}
+Suppose a block changes the field for counter $i$ from $x$ to $y$ and uses slack $s$.
+The check term inserted at commit is $x-y+s$.
+Every later block subtracts twice its slack from this term through the group update.
+After $U$ scale symbols, its final contribution to the check of sign $\delta$ is
+\[
+ x-y+s-2S_{\rm later}+\delta U,
+\]
+where $S_{\rm later}$ sums the slack after this block across all trials.
+The initial plus term has final contribution $U-2S$, where $S$ is the total slack.
+There is no initial minus term because the first minus commit replaces it.
+
+If the final cost exceeds $K\ge0$, every such term exceeds $K$.
+Consequently $K+2S<U$, and each change satisfies the weaker inequality
+\begin{equation}\label{eq:weak}
+ y\le x+\delta U+s.
+\end{equation}
+Zero tests enforce a zero field. The scratch register starts each block at zero, so the new physical field is exactly $y$.
+During the drain only $X_0$ changes as a field. We retain the last logical field for counter $1$ in the proof, not in a register.
+
+\subsection{Why net imbalance detects spurious trials}\label{sec:sound}
+\begin{lemma}[Trial soundness]\label{lem:sound}
+Suppose the fields start at zero, satisfy \eqref{eq:weak}, and are zero at their tests.
+If the trial's total slack is less than $U$, its net imbalance $\Delta$ is nonnegative.
+If $\Delta=0$, the trial is a legal run from $(0,0)$ to $(0,0)$.
+Here $\Delta$ counts increments minus decrements across both counters, including the drain.
+\end{lemma}
+
+\begin{proof}
+Let $v_i$ count the signed changes of counter $i$ at a position, and let $f_i$ be its current logical field.
+Define the excess $E_i=f_i-Uv_i$. On a change with slack $s$, inequality~\eqref{eq:weak} gives $E_i'\le E_i+s$.
+Thus the excess can increase on any interval by at most that interval's slack.
+At the start $E_i=0$. At every position, $E_i<U$ by the prefix slack bound.
+If $v_i$ were negative, the nonnegative field would give $E_i\ge U$. Thus neither formal counter ever goes negative.
+In particular, $\Delta$ is the sum of two nonnegative terminal counters.
+
+If $\Delta=0$, both terminal counters are zero, so their terminal excesses are nonnegative.
+At a zero test of a positive formal counter, the zero field gives $E_i\le -U$.
+The suffix slack bound then makes the terminal excess strictly negative, a contradiction.
+Thus every zero test is legal. The prefix bound already excludes an illegal decrement.
+\end{proof}
+
+\paragraph{Small trial.}
+Take a body consisting of one increment of counter $0$ and a drain of length $1$.
+Use $U=9$. The body block has field $9$ and slack $3$. The drain block has field $0$ and slack $1$.
+After the body block, $X_0=9$, $A_+=-6$, and $B=-1$.
+The drain sets the meter to $1$ and inserts $10$ into $A_-$. It leaves $A_+=-8$.
+Close sets $B=1$. After seal and nine scale symbols, both check registers are $1$, so the cost is $1$.
+
+\section{Bounds and amplification}\label{sec:bounds}
+For any completed trial of drain length $m$, the score update over the full trial is
+\begin{equation}\label{eq:score}
+ B' = \min(B+1-\Delta,m).
+\end{equation}
+The move symbols subtract the signed changes from $B$, and the drain meter counts the drain blocks.
+Close merges that meter into the score and resets the fields and scratch for the next trial.
+
+Suppose every legal drain length is at most $K\ge0$.
+Before seal, $A_+\le0$ because it starts at zero and only decreases under slack and minima.
+The sink and incomplete scale codes give cost zero. In the latter case, scratch remains zero from the last trial close or initialization.
+Every other word with cost above $K$ parses as completed trials followed by seal and $U$ scale symbols.
+Section~\ref{sec:check} gives the inequalities of Lemma~\ref{lem:sound} for each trial.
+If $\Delta>0$, equation~\eqref{eq:score} cannot increase the score. If $\Delta=0$, the legal drain gives $B'\le m\le K$.
+Induction from $B=0$ rules out cost above $K$ in either case.
+
+Conversely, suppose there is a legal trial of drain length $m>K$.
+Repeat it $n=K+1$ times and take each field to be $U$ times the actual counter after its move.
+Use a positive integer margin $c=K+1$.
+If the body word has length $\ell$, set $N=n(m+\ell)$, an upper bound on the number of change blocks.
+Set $P_0=0$ and $P_{j+1}=3P_j+c$.
+For a block with $j$ remaining operation positions after it, use slack $s=c+2P_j$.
+Count tests in the body positions but give them no slack. Count only decrements as drain positions.
+Backward induction gives $S_{\rm later}\le P_j$ and $S\le P_N$.
+Set $U=c+2P_N$. Although fields depend on $U$, the slack lengths do not.
+
+With exact fields, $x-y+\delta U=0$ at each move. Each final check term is therefore at least $c$.
+The initial plus term is also at least $c$. Every test is accepted because its legal field is zero.
+Each trial has $\Delta=0$, so $n$ repeats give $B=\min(n,m)>K$.
+This produces a binary word of cost above $K$.
+The finite row enumeration in Algorithm~\ref{alg:compile} is computable, including the variable-length loader.
+Lemma~\ref{lem:spectrum} now gives hardness for Theorem~\ref{thm:int}.
+For membership, decode the universally quantified word and evaluate the finite table with exact integer comparison.
+The matrix includes the decidable admissibility check and places no constraint on an invalid word code.
+
+\section{Rational transfer and exact comparison}\label{sec:rat}
+Write $\rho(x)=2^{-x}$ for the weight of an integer value $x$.
+Each integer shift adds an offset $u$, and its rational counterpart multiplies by $\rho(u)$.
+An integer minimum corresponds to a maximum of weights, whereas the rational expression adds those weights.
+Induction on the updates and output therefore gives $\rho(C_A(w))\le F_A(w)$ for the shared table.
+An integer bound $b$ gives the positive rational lower bound $2^{-b}$ for every word.
+
+The other direction uses the particular witnesses in Section~\ref{sec:bounds}, not arbitrary words.
+In these witnesses, the fields, drain meter, and scratch hold one term each, of weight $\rho(x)$ for their integer value $x$.
+Assign a multiplicity bound to each group and to the score.
+A shift does not change this bound. A merge of an accumulator with a one-term register adds at most one to its bound.
+This follows from $M\rho(x)+\rho(y)\le (M+1)\rho(\min(x,y))$.
+The first minus commit uses only one term. There are at most $N$ commits and exactly $n$ closes.
+The check registers thus have multiplicity at most $N+1$ each, and the score has multiplicity at most $n+1$.
+
+Use a legal drain of length $m\ge n$, and choose $c=N+n$ in the witness.
+Both active integer checks are at least $c$, and the integer score is $n$.
+The rational output is at most
+\[
+ 2(N+1)2^{-(N+n)}+(n+1)2^{-n}\le(n+3)2^{-n},
+\]
+since $N+1\le2^N$. For any $r\in\N$, take $n=2r+4$. Then $(n+3)2^{-n}<2^{-r}$.
+Unbounded legal drain lengths provide a witness for every $r$. Thus the costs approach zero in the nonbounded case of the reduction.
+This proves hardness of rational zero isolation. The two rational predicates are equivalent because a positive lower bound $\varepsilon$ admits an integer $d\ge1/\varepsilon$.
+
+For membership, maintain a common positive denominator, initially $1$, and double it on each bit.
+A reset uses the new denominator as its numerator. A factor $2,1,1/2$ contributes the old numerator multiplied by $4,2,1$, respectively.
+Double the denominator once more for the final output list and sum its scaled numerators. All calculations use natural numbers.
+If $p/q$ is the resulting cost, compare $dp$ with $q$ exactly.
+The admissibility check, positive $d$, and decoded-word comparison form the computable matrix for the rational properties.
+
+\section{Scope and related work}
+Almagor et al.~\cite[Section~7(1)]{acmp} asked the integer upper-boundedness question.
+Draghici et al.~\cite{dpr} proved decidability for up to two registers in the integer min-plus setting with resets.
+They conjectured decidability for arbitrary register counts. Version 1~\cite{v1} refuted that conjecture with Lean-verified undecidability at $12$ registers.
+Its paper proof gave $\Sigma^0_2$-completeness at $13$ registers.
+Its Corollary~5 also gave a paper proof of $\Sigma^0_2$-completeness for rational zero isolation and numerator-one comparison at $13$ registers.
+He~\cite{he-int} reported $\Sigma^0_2$-completeness at $12$ registers in independent concurrent work.
+Theorem~\ref{thm:int} lowers the register count to six without increasing the alphabet or shift set.
+
+Czerwi\'nski et al.~\cite{clmpw} studied zero isolation of weighted automata over nonnegative rationals.
+Their results include undecidability for nonlinear copyless CRAs, with the linear copyless case left open.
+He~\cite{he-wa} independently reported $\Sigma^0_2$-completeness for numerator-one comparison and zero isolation with a linearly ambiguous weighted-automaton denominator.
+That result uses a different model and does not give a six-register CRA bound.
+We do not claim a new weighted-automata theorem, an exact rational infimum formula, or priority over concurrent work.
+
+\section{Lean verification and replay}\label{sec:verify}
+The table lists the exact Lean declarations that verify the main statements and selected proof steps.
+\texttt{SixChallenge.lean} fixes the statements and imports no solution.
+The integer evaluator uses $\Z\cup\{+\infty\}$ for codes that can be invalid. Admissibility and finite initial values ensure finite costs.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Statement & Lean declaration \\
+\midrule
+Integer theorem & \texttt{SixInteger.answer} \\
+Rational theorem & \texttt{SixRatUpper.answer} \\
+Source spectrum & \texttt{SixSpectrum.dfa\_spectrum} \\
+Trial soundness & \texttt{SixTrialSound.trial\_sound} \\
+Score recurrence & \texttt{SixTrials.score\_trial} \\
+All binary inputs & \texttt{SixParse.bit\_bound} \\
+Raw row compiler & \texttt{SixCompile.compile\_eq} \\
+Integer witnesses & \texttt{SixAmplify.above} \\
+Rational witnesses & \texttt{SixRatWitness.below} \\
+Exact dyadic evaluation & \texttt{SixDyadic.cost\_sound} \\
+\bottomrule
+\end{tabular}
+\end{center}
+The code location is \url{\codeurl}. In the Lean project directory, run:
+\begin{verbatim}
+lake build SixChallenge
+lake build SixVerify
+\end{verbatim}
+The project pins Lean and Mathlib. The first command builds the frozen specification separately.
+The second checks both original propositions with the answer declarations and reports their transitive axioms.
+The only axioms are \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+
+\subsection*{Research-system disclosure}
+This work received material assistance from Beyond, a research system operated by Nth Research Collective.
+The author accepts responsibility for the claims, proofs, and verification artifacts.
+
+\begin{thebibliography}{9}
+\bibitem{acmp} S. Almagor, M. Cadilhac, F. Mazowiecki, and G. A. P\'erez.
+\emph{Weak cost register automata are still powerful}.
+DLT 2018. Extended version, Int. J. Found. Comput. Sci. 31 (2020), 689--709.
+\url{https://doi.org/10.1142/S0129054120410026}.
+\bibitem{clmpw} W. Czerwi\'nski, E. Lefaucheux, F. Mazowiecki, D. Purser, and M. A. Whiteland.
+\emph{The boundedness and zero isolation problems for weighted automata over nonnegative rationals}.
+LICS 2022. \url{https://arxiv.org/abs/2205.13516}.
+\bibitem{v1} I. D'Ambrosio.
+\emph{Upper boundedness of copyless linear min-plus cost register automata is undecidable}.
+Version 1, 2026. \url{https://doi.org/10.5281/zenodo.25499677}.
+\bibitem{dpr} A. Draghici, R. Pi\'orkowski, and A. Ryzhikov.
+\emph{Boundedness of cost register automata over the integer min-plus semiring}.
+CSL 2025, LIPIcs 326, 20. \url{https://doi.org/10.4230/LIPIcs.CSL.2025.20}.
+\bibitem{he-int} Z. He. \emph{Boundedness of copyless integer min-plus registers with resets}.
+World Research State, WRS-P011343-v1, December 20, 2026.
+\url{https://worldresearchstate.com/research/papers/WRS-P011343/v/1/}.
+\bibitem{he-wa} Z. He. \emph{Upper bounds and zero isolation for polynomially ambiguous weighted automata}.
+World Research State, WRS-P011334-v1, December 20, 2026.
+\url{https://worldresearchstate.com/research/papers/WRS-P011334/v/1/}.
+\end{thebibliography}
+\end{document}
