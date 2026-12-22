@@ -1,0 +1,932 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\hh}{\hat h}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cT}{\mathcal{G}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\Sb}{\overline S}
+\newcommand{\codeurl}{\url{https://github.com/Nth-Research-Collective/research/tree/main/projects/eternal-time-machines}}
+\DeclareMathOperator{\Ric}{Ric}
+\DeclareMathOperator{\curl}{curl}
+\DeclareMathOperator{\diver}{div}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Span}{span}
+
+\title{Isolated stationary spacetimes satisfying the null energy condition are globally hyperbolic or totally vicious}
+\author{Ian D'Ambrosio\thanks{Nth Research Collective. Correspondence: \texttt{ian@nthresearch.org}.}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+In 1974 Tipler suggested that a finite rotating cylinder would act as a time machine. We study the question for eternal bodies: stationary, asymptotically flat spacetimes without horizons or singularities. (1)~Under the null energy condition such a spacetime is either globally hyperbolic, with space diffeomorphic to $\R^3$, or totally vicious, which means that a future-directed timelike curve leads from every event to every other event. No path of such spacetimes that is continuous in the supremum norm leads from one class to the other. Under the dominant energy condition, every nonflat example with nonpositive mass or with space not diffeomorphic to $\R^3$ is totally vicious. (2)~On $\R^4$ the second class contains no metric that is axisymmetric and circular in global coordinates in which it tends to the Minkowski metric. Circularity is the geometric form of the statement that the matter only rotates. (3)~Without circularity the second class is not empty. We give an explicit smooth metric on $\R^4$ and an explicit wormhole with two ends. Both are geodesically complete and satisfy the dominant and strong energy conditions strictly at every point. (4)~A totally vicious example can agree near infinity with any prescribed stationary vacuum exterior of suitable falloff, for instance a Kerr metric of any real mass. Finster and Nardmann (2011) asked for a metric that equals the Minkowski metric outside a cylinder and admits no asymptotically flat spacelike slice. Without energy conditions the answer is elementary; the flat case of (4) is such a metric and satisfies the dominant and strong energy conditions. The stress tensor in (3) and (4) is an effective one: Einstein's equation defines it from the metric. We show no material that has it and no way to build such a body, and we do not claim that these spacetimes are stable.
+\end{abstract}
+
+\section{Introduction and results}
+
+\subsection{The question}
+
+In 1974 Tipler~\cite{T74} studied van Stockum's metric of an infinitely long cylinder of rotating dust. He showed that, if the cylinder rotates fast enough, a closed timelike curve can be found that connects any two events. The abstract concludes: ``This suggests that a finite rotating cylinder would also act as a time machine.'' For the claim that any two events could then be connected a footnote adds: ``Assuming, of course, that the cylinder has existed for all time.'' In 2002 Bonnor~\cite{B02} gave an exact, asymptotically flat vacuum solution with closed timelike curves that represents a massless rotating rod of finite length. He gave reasons why the addition of mass would not remove these curves. The rod is a singular source, and the question whether a regular body with positive energy can have closed timelike curves in its field remains.
+
+The well-known theorems treat another question, the \emph{creation} of a time machine. Under the null or the weak energy condition and further assumptions, closed timelike curves cannot develop from regular initial data in an asymptotically flat spacetime without singularities (Tipler~\cite{T76,T77}), and they cannot develop from a noncompact initial surface behind a compactly generated Cauchy horizon (Hawking~\cite{Haw}). These proofs start from a spacelike surface that lies before the time machine. A body that has existed forever need not have one.
+
+We answer the question for stationary isolated bodies without horizons and singularities. Assume the null energy condition. Then an axisymmetric body in $\R^4$ that only rotates, in the sense and in the coordinates of Theorem~\ref{thm:rot}, is never a time machine, and no body becomes one through a continuous sequence of such stationary states. Yet there are smooth, complete examples with positive energy, in which the energy rotates and also circulates along the axis.
+
+\paragraph{Scope.} All theorems concern stationary, that is, eternal spacetimes. None of them describes the formation of a time machine. The energy--momentum tensor of a metric $g$ is \emph{defined} here by Einstein's equation, $T=G/8\pi$, where $G$ is the Einstein tensor. (We use units with $G=c=1$ and signature $(-,+,+,+)$.) In the examples this effective tensor satisfies the energy conditions. We do not derive it from a material, and we do not claim that a body of this kind can exist or be built. Section~\ref{sec:not} lists what is not covered, including stability.
+
+\paragraph{Energy conditions.} These are
+\begin{itemize}[leftmargin=2em,itemsep=1pt,topsep=3pt]
+\item NEC (null): $T(k,k)\ge0$ for all null vectors $k$;
+\item DEC (dominant): $T(v,w)\ge0$ for all future-directed causal vectors $v,w$;
+\item SEC (strong): $\Ric(v,v)\ge0$ for all causal vectors $v$.
+\end{itemize}
+The DEC says that every observer measures a nonnegative energy density and an energy flux not faster than light. It implies the weak energy condition, and both DEC and SEC imply the NEC. They hold \emph{strictly} at a point if the inequalities there are strict for all nonzero vectors in question.
+
+\subsection{The dichotomy}
+
+\begin{definition}\label{def:iso}
+Let $S$ be a connected $3$-manifold with $k\ge1$ disjoint open subsets, its \emph{ends}, each identified with $\{x\in\R^3:|x|>R_0\}$, such that for every $R>R_0$ the parts $\{|x|\ge R\}$ of the ends are closed in $S$ and the rest of $S$ has compact closure. An \emph{isolated system} is a time-oriented spacetime $M=\R\times S$ with a smooth Lorentzian metric $g$ that does not depend on $t\in\R$ and has the following properties.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em,itemsep=2pt]
+\item \emph{Asymptotic flatness.} In each end
+\begin{equation}\label{eq:g}
+g=-N^2(\dd t+\omega)^2+h
+\end{equation}
+with a function $N>0$, a $1$-form $\omega$ and a Riemannian metric $h$ on the end, and $\partial_t$ is future-directed. There are constants $c>0$ and $0<\alpha\le1$ such that, with $r=|x|$,
+\begin{equation}\label{eq:af}
+h-\delta=O_2(r^{-1}),\qquad N-c=O_2(r^{-1}),\qquad \omega=O_2(r^{-1-\alpha}),\qquad G=O(r^{-3-\alpha}).
+\end{equation}
+Here $f=O_2(r^{-a})$ means that the partial derivatives of order $j=0,1,2$ of the components of $f$ are $O(r^{-a-j})$ as $r\to\infty$.
+\item \emph{No horizon.} There is an end $E$ such that every event can be reached from $\R\times E$ and can reach $\R\times E$ along future-directed timelike curves.
+\item \emph{No singularity.} $(M,g)$ is geodesically complete.
+\end{enumerate}
+\end{definition}
+
+No symmetry in space is assumed. In a bounded region $\partial_t$ may be null or spacelike, so ergoregions are allowed. If $\partial_t$ is timelike everywhere, that is, if \eqref{eq:g} holds on all of $M$ with $N>0$, then (b) and (c) follow from (a) (Lemma~\ref{lem:caus}). The \emph{mass} of an end is the ADM mass of $h$, or, what is the same by \eqref{eq:af}, of the surfaces $t=\mathrm{const}$. It is well defined, because $h$ has integrable scalar curvature near infinity by \eqref{eq:af} and Lemma~\ref{lem:curv}.
+
+\begin{theorem}[Dichotomy]\label{thm:dich}
+Let $(M,g)$ be an isolated system that satisfies the NEC. Then exactly one of the following holds.
+\begin{enumerate}[leftmargin=2.6em,itemsep=2pt]
+\item[\textup{(C)}] There is a smooth function $f$ with compact support on $S$ such that the level sets of $t-f$ are complete spacelike Cauchy surfaces. So $(M,g)$ is globally hyperbolic. Moreover $S$ is diffeomorphic to $\R^3$. If the DEC holds, then the mass is nonnegative, and it vanishes only if $(M,g)$ is Minkowski space.
+\item[\textup{(V)}] For any two events $p$ and $q$ there is a future-directed timelike curve from $p$ to $q$.
+\end{enumerate}
+Let $g_s$, $s\in[0,1]$, be isolated systems on the same manifold $\R\times S$, with the same coordinates in the ends, that satisfy the NEC. If $g_s$ depends continuously on $s$ in the supremum norm (with respect to a fixed Riemannian metric that does not depend on $t$ and is Euclidean in the ends), then all $g_s$ are of the same type.
+\end{theorem}
+
+Spacetimes with the property (V) are called totally vicious. In such a spacetime a closed timelike curve passes through every event, including events far away from the body. The last statement of the theorem says that no path through stationary states with the NEC leads from an ordinary body to a time machine, as long as no horizon and no singularity forms. Uniform closeness on all of $S$ is needed here. If the exactly flat-exterior example of Theorem~\ref{thm:ext} is translated by $e_1/s$ for $s\in(0,1]$ and $g_0$ is the Minkowski metric, the family is smooth on every compact set and changes type at $s=0$. Read in the other direction, the statements in (C) say:
+
+\begin{corollary}\label{cor:exotic}
+Let $(M,g)$ be an isolated system that satisfies the DEC and is not Minkowski space. If $S$ is not diffeomorphic to $\R^3$, for example if $S$ has more than one end, or if one of the ends has mass $\le0$, then a future-directed timelike curve leads from every event to every other event.
+\end{corollary}
+
+\subsection{Rotation alone}
+
+Let $\varphi$ be the angle about the $z$-axis of $\R^3$ and $\partial_\varphi=x\partial_y-y\partial_x$. A metric on $\R^4$ with coordinates $(t,x,y,z)$ is \emph{stationary and axisymmetric} if it is invariant under translations in $t$ and rotations about the $z$-axis. It is \emph{circular} if, in addition, off the axis the planes orthogonal to $\partial_t$ and $\partial_\varphi$ are tangent to the surfaces of constant $t$ and $\varphi$.
+
+\begin{theorem}[Circular metrics have no closed causal curves]\label{thm:rot}
+Let $g$ be a stationary, axisymmetric and circular Lorentzian metric of class $C^{1,1}$ on $\R^4$. Suppose that $g_{ab}\to\mathrm{diag}(-1,1,1,1)$ uniformly as $x^2+y^2+z^2\to\infty$, and that $T(k,k)\ge0$ almost everywhere for all null vectors $k$ in the span of $\partial_t$ and $\partial_\varphi$. Then $g(\partial_\varphi,\partial_\varphi)>0$ off the axis, and every surface $t=\mathrm{const}$ is a spacelike Cauchy surface. In particular, the spacetime is globally hyperbolic and contains no closed causal curve.
+\end{theorem}
+
+The theorem allows ergoregions and jumps of the density, and it restricts neither the size and shape of the body nor its mass or rotation law. Circularity is an essential hypothesis, and it is what ``only rotates'' means here. The topology $\R^4$ is also a hypothesis: the theorem says nothing about circular metrics on other manifolds, for example wormholes. Let the matter be a perfect fluid whose velocity is a combination $u^t(\partial_t+\Omega\,\partial_\varphi)$ with an arbitrary function $\Omega$. By Papapetrou's theorem~\cite[Theorem~7.1.1]{Wa} the planes orthogonal to $\partial_t$ and $\partial_\varphi$ are then integrable off the axis. The metric is circular in suitable coordinates $t+a(\varrho,z)$, $\varphi+b(\varrho,z)$ with $\varrho^2=x^2+y^2$, provided that these coordinates exist globally and that the planes spanned by $\partial_t$ and $\partial_\varphi$ are nondegenerate off the axis. This change of coordinates does not affect the set where $g_{\varphi\varphi}\le0$, and the proof needs only that this set is bounded and stays away from the axis (Proposition~\ref{prop:cone}). So such a body has no closed timelike circles, contrary to what the infinite cylinder suggests. The infinite cylinder escapes the theorem because the set where $g_{\varphi\varphi}\le0$ is not bounded.
+
+\subsection{Totally vicious examples that satisfy the energy conditions}
+
+The second alternative does occur.
+
+\begin{theorem}[Two explicit examples]\label{thm:expl}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em,itemsep=2pt]
+\item On $\R^4$ with $r^2=x^2+y^2+z^2$ let
+\begin{equation}\label{eq:tm}
+\dd s^2=-\Bigl(\dd t+80\Bigl[\frac{x\,\dd y-y\,\dd x}{(1+r^2)^{3/2}}+\frac{\dd z}{(1+r^2)^2}\Bigr]\Bigr)^2+\dd x^2+\dd y^2+\dd z^2 .
+\end{equation}
+This is an isolated system with $S=\R^3$ and mass $0$. It satisfies the DEC and the SEC strictly at every point, and it is of type \textup{(V)}. The circle $t=z=0$, $x^2+y^2=1$ is a closed timelike curve.
+\item On $\R\times(\R\times S^2)$ let $R(l)=(1+l^4)^{1/4}$ and
+\begin{equation}\label{eq:wh}
+\dd s^2=-\Bigl(\dd t+16\Bigl[\frac{\sin^2\!\theta\,\dd\varphi}{R}+\frac{\cos\theta\,\dd l}{R^4}\Bigr]\Bigr)^2+\dd l^2+R^2\bigl(\dd\theta^2+\sin^2\!\theta\,\dd\varphi^2\bigr).
+\end{equation}
+This is an isolated system with two ends, $l\to\infty$ and $l\to-\infty$, both of mass $0$. It satisfies the DEC and the SEC strictly at every point, and it is of type \textup{(V)}. In particular there are future-directed timelike curves from each end to the other.
+\end{enumerate}
+\end{theorem}
+
+These metrics are not vacuum outside a bounded region; their energy density falls off like $r^{-6}$. This can be removed, and the field outside can be prescribed.
+
+\begin{theorem}[Prescribed vacuum exteriors]\label{thm:ext}
+Let $\Sb$ be a closed connected orientable $3$-manifold and let $p_1,\dots,p_k\in\Sb$ be distinct points, $k\ge1$. For $i=1,\dots,k$ let
+\begin{equation}\label{eq:ext}
+\cE_i=-N_i^2(\dd t+\omega_i)^2+h_i\quad\text{on }\R\times\{x\in\R^3:|x|>\varrho_i\}
+\end{equation}
+be a smooth solution of Einstein's vacuum equations whose data $N_i,\omega_i,h_i$ do not depend on $t$, with
+\begin{equation}\label{eq:extaf}
+N_i=1-\frac{M_i}{r}+O_2(r^{-2}),\qquad h_i=\Bigl(1+\frac{2M_i}{r}\Bigr)\delta+O_2(r^{-2}),\qquad \omega_i=O_2(r^{-2}),
+\end{equation}
+where $M_i$ is any real number. Then there is an isolated system on $\R\times(\Sb\setminus\{p_1,\dots,p_k\})$ that satisfies the DEC and the SEC, is of type \textup{(V)}, and coincides with $\cE_i$ near infinity in the $i$-th end. In this system $\partial_t$ is timelike everywhere.
+\end{theorem}
+
+The functions $N_i$ and the components of $\omega_i$ and $h_i$ depend only on $x$, not on $t$. Minkowski space and the Kerr metrics with arbitrary real mass $M$ and rotation parameter $a$ satisfy \eqref{eq:extaf}; for Kerr, $|x|$ is the Boyer--Lindquist radius minus $M$. So Theorem~\ref{thm:ext} gives, for example, a totally vicious spacetime with positive energy density in a bounded region of otherwise exactly flat space ($\Sb=S^3$, $k=1$, $\cE_1$ flat), one with the exact exterior field of a Schwarzschild metric of negative mass, and wormholes with two or more ends with exact Kerr exteriors of any masses and spins. By Corollary~\ref{cor:exotic} total viciousness is unavoidable in each of these cases. The masses may also be positive with $S=\R^3$, so the exterior field of an ordinary star does not exclude type (V).
+
+Finster and Nardmann~\cite[Section~3.4]{FN} ask whether there is a Lorentzian metric on $\R^4$ that equals the Minkowski metric outside an infinitely long cylinder with timelike axis and that admits no asymptotically flat spacelike hypersurface diffeomorphic to $\R^3$. The question as posed asks for no energy condition, and then the answer is elementary: by Lemma~\ref{lem:caus}(iv) the metric $-(\dd t+\lambda\alpha)^2+\delta$ with a compactly supported $1$-form $\alpha$, $\dd\alpha\ne0$, and large $\lambda$ is of type (V). For axisymmetric $\alpha=C(\varrho,z)\,\dd\varphi$ Bachelot~\cite{Bac1,Bac} studied these metrics before the question was posed, and he stated that they are totally vicious as soon as some circle about the axis is timelike~\cite[Proposition~1.1]{Bac}. The flat case of Theorem~\ref{thm:ext} adds the energy conditions. An asymptotically flat hypersurface is the union of a compact set and of ends that go to spatial infinity, so it is a closed subset, and the following statement covers it.
+
+\begin{corollary}\label{cor:FN}
+On $\R^4$ there is a smooth, geodesically complete, stationary metric that equals the Minkowski metric for $x^2+y^2+z^2\ge1$, satisfies the DEC and the SEC, and admits no embedded spacelike hypersurface that is a closed subset of $\R^4$.
+\end{corollary}
+
+\begin{proof}
+Take the metric of Theorem~\ref{thm:ext} for $\Sb=S^3$, $k=1$ and $\cE_1$ flat. It is flat for $|x|\ge\varrho$ with some $\varrho$, and we rescale coordinates and metric so that $\varrho=1$. Let $\Sigma$ be a connected component of an embedded spacelike hypersurface that is a closed subset. Since $\R^4$ is simply connected, $\Sigma$ separates it into two sides. A future-directed timelike curve crosses $\Sigma$ always from the same side to the other, so it meets $\Sigma$ at most once. This contradicts (V), by which there is a future-directed timelike curve from a point of $\Sigma$ to itself.
+\end{proof}
+
+\subsection{Why circulation helps}\label{sec:mech}
+
+Take $N=1$ and $h=\delta$ on $\R^3$ and replace $\omega$ by $\lambda\omega$. Put $B=\lambda\curl\omega$. Lemma~\ref{lem:curv} gives
+\begin{equation}\label{eq:mech}
+T(\partial_t,\partial_t)=\frac{3|B|^2}{32\pi},\qquad \text{energy current}=\frac{\curl B}{16\pi},\qquad T_{ij}=\frac1{32\pi}\bigl(|B|^2\delta_{ij}-2B_iB_j\bigr).
+\end{equation}
+The energy density is quadratic in $\lambda$ and the current is linear in $\lambda$. For large $\lambda$ the energy conditions therefore hold wherever $\curl\omega\ne0$; precisely, DEC and SEC hold if $|\curl B|\le\frac12|B|^2$ (Lemma~\ref{lem:cones}). This way of producing positive energy on compact sets is due to Nardmann~\cite[Theorem~8.4]{Na}. The condition that $\curl\omega$ has no zero is what separates Theorem~\ref{thm:rot} from Theorem~\ref{thm:expl}. If the matter only rotates, then $\omega=\omega_\varphi\,\dd\varphi$, and $\curl\omega$ vanishes on the circles where $\omega_\varphi$ has an extremum. Such a circle always exists, because $\omega_\varphi$ vanishes on the axis and tends to zero at infinity. There the energy density vanishes, and the NEC fails unless the current vanishes too. This is the simplest instance of Theorem~\ref{thm:rot}. The term $\dd z/(1+r^2)^2$ in \eqref{eq:tm} adds a circulation of energy up the axis and back outside (Figure~\ref{fig:tm}), and the zero disappears. On a general $3$-manifold the $1$-forms with nowhere vanishing derivative that we need are supplied by contact forms.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.72cm,y=0.56cm]
+\def\crvctc{(0.013,0.000) (0.098,1.710) (0.349,2.843) (0.758,3.723) (1.308,4.415) (1.978,4.934) (2.743,5.278) (3.573,5.443) (4.436,5.426) (5.299,5.230) (6.129,4.860) (6.894,4.327) (7.564,3.651) (8.114,2.851) (8.523,1.956) (8.775,0.995) (8.860,0.000) (8.775,-0.995) (8.523,-1.956) (8.114,-2.851) (7.564,-3.651) (6.894,-4.327) (6.129,-4.860) (5.299,-5.230) (4.436,-5.426) (3.573,-5.443) (2.743,-5.278) (1.978,-4.934) (1.308,-4.415) (0.758,-3.723) (0.349,-2.843) (0.098,-1.710)}
+\def\crva{(0.026,0.000) (0.084,1.092) (0.257,1.887) (0.538,2.506) (0.916,2.992) (1.376,3.357) (1.901,3.599) (2.471,3.717) (3.063,3.710) (3.656,3.578) (4.226,3.326) (4.751,2.963) (5.211,2.500) (5.589,1.953) (5.870,1.340) (6.042,0.682) (6.101,0.000) (6.042,-0.682) (5.870,-1.340) (5.589,-1.953) (5.211,-2.500) (4.751,-2.963) (4.226,-3.326) (3.656,-3.578) (3.063,-3.710) (2.471,-3.717) (1.901,-3.599) (1.376,-3.357) (0.916,-2.992) (0.538,-2.506) (0.257,-1.887) (0.084,-1.092)}
+\def\crvb{(0.064,0.000) (0.099,0.584) (0.205,1.072) (0.377,1.464) (0.608,1.775) (0.889,2.009) (1.211,2.166) (1.559,2.245) (1.922,2.246) (2.284,2.170) (2.633,2.020) (2.954,1.801) (3.235,1.521) (3.466,1.189) (3.638,0.816) (3.744,0.415) (3.780,0.000) (3.744,-0.415) (3.638,-0.816) (3.466,-1.189) (3.235,-1.521) (2.954,-1.801) (2.633,-2.020) (2.284,-2.170) (1.922,-2.246) (1.559,-2.245) (1.211,-2.166) (0.889,-2.009) (0.608,-1.775) (0.377,-1.464) (0.205,-1.072) (0.099,-0.584)}
+\def\crvc{(0.165,0.000) (0.184,0.269) (0.241,0.517) (0.334,0.732) (0.460,0.909) (0.612,1.045) (0.786,1.138) (0.975,1.188) (1.172,1.195) (1.368,1.159) (1.557,1.082) (1.731,0.966) (1.884,0.817) (2.009,0.639) (2.102,0.439) (2.160,0.223) (2.179,0.000) (2.160,-0.223) (2.102,-0.439) (2.009,-0.639) (1.884,-0.817) (1.731,-0.966) (1.557,-1.082) (1.368,-1.159) (1.172,-1.195) (0.975,-1.188) (0.786,-1.138) (0.612,-1.045) (0.460,-0.909) (0.334,-0.732) (0.241,-0.517) (0.184,-0.269)}
+\def\crvd{(0.430,0.000) (0.436,0.079) (0.456,0.155) (0.487,0.224) (0.529,0.284) (0.580,0.332) (0.639,0.367) (0.703,0.388) (0.769,0.393) (0.835,0.384) (0.898,0.360) (0.957,0.323) (1.008,0.274) (1.050,0.215) (1.082,0.148) (1.101,0.075) (1.108,0.000) (1.101,-0.075) (1.082,-0.148) (1.050,-0.215) (1.008,-0.274) (0.957,-0.323) (0.898,-0.360) (0.835,-0.384) (0.769,-0.393) (0.703,-0.388) (0.639,-0.367) (0.580,-0.332) (0.529,-0.284) (0.487,-0.224) (0.456,-0.155) (0.436,-0.079)}
+\fill[blue!14] plot[smooth cycle,tension=0.6] coordinates {\crvctc};
+\draw[gray!55,line width=0.4pt] (0,0) -- (10.2,0);
+\foreach \r in {0,2,4,6,8,10} {\draw[gray,line width=0.4pt] (\r,-6.2) -- (\r,-6.38); \node[below,font=\footnotesize,text=gray] at (\r,-6.38) {\r};}
+\foreach \zz in {-6,-3,0,3,6} {\draw[gray,line width=0.4pt] (0,\zz) -- (-0.14,\zz); \node[left,font=\footnotesize,text=gray] at (-0.16,\zz) {$\zz$};}
+\draw[gray,line width=0.4pt] (0,-6.2) -- (10.2,-6.2);
+\draw[black,line width=0.6pt] (0,-6.2) -- (0,6.4);
+\begin{scope}[gray,line width=0.7pt]
+\draw plot[smooth cycle,tension=0.6] coordinates {\crva};
+\draw plot[smooth cycle,tension=0.6] coordinates {\crvb};
+\draw plot[smooth cycle,tension=0.6] coordinates {\crvc};
+\draw plot[smooth cycle,tension=0.6] coordinates {\crvd};
+\foreach \r/\zz in {2.80/3.728,1.76/2.255,1.08/1.197} {
+\draw[-{Stealth[length=5.5pt,width=4.5pt]}] (\r-0.05,\zz) -- (\r+0.2,\zz);
+\draw[-{Stealth[length=5.5pt,width=4.5pt]}] (\r+0.05,-\zz) -- (\r-0.2,-\zz);}
+\end{scope}
+\draw[blue!70!black,line width=1.1pt] plot[smooth cycle,tension=0.6] coordinates {\crvctc};
+\fill[white] (1,0) circle[radius=3.6pt];
+\fill[black] (1,0) circle[radius=2.3pt];
+\draw[black,line width=0.4pt] (1.13,0.17) -- (6.0,5.05) -- (6.7,5.05);
+\node[right,font=\footnotesize,align=left,text=black] at (6.7,5.05) {circle $x^2+y^2=1$, $z=0$:\\ one lap shifts $t$ by $-171.4$};
+\draw[black,line width=0.4pt] (7.75,-1.6) -- (9.6,-3.0);
+\node[right,font=\footnotesize,align=left,text=black] at (9.6,-3.4) {shaded: the circles about\\ the axis are timelike};
+\draw[black,line width=0.4pt] (5.98,1.0) -- (9.6,2.2);
+\node[right,font=\footnotesize,align=left,text=black] at (9.6,2.2) {lines: flow of energy\\ along the axis and back};
+\node[below,font=\footnotesize,text=black] at (5.1,-7.1) {distance $\varrho$ from the axis};
+\node[font=\footnotesize,text=black] at (-1.45,0) {$z$};
+\end{tikzpicture}
+\caption{The metric \eqref{eq:tm} in a half-plane through the axis. In the shaded region the circles about the axis are closed timelike curves. The grey curves are the projections of the lines of the energy current $\curl B/16\pi$ measured by observers at rest; they are the level curves of $\varrho^2/(1+r^2)^3$, and the boundary of the shaded region is one of them. In addition the energy rotates about the axis.}
+\label{fig:tm}
+\end{figure}
+
+\subsection{Relation to earlier work}
+
+\emph{Positive energy and closed timelike curves.} Making the twist large in order to satisfy energy conditions is due to Nardmann. He proved~\cite[Theorem~8.4]{Na} that on suitable manifolds of dimension at least four there are metrics that satisfy the DEC and the timelike convergence condition strictly on a given compact set and admit no spacelike foliation. His homogeneous examples on $\R^n$~\cite[Remark~0.3]{Na} are complete, satisfy the DEC and the timelike convergence condition everywhere, and have closed timelike curves through every point. So completeness and energy conditions alone are not new; asymptotic flatness and the prescribed ends are. Finster and Nardmann~\cite[Section~3.4]{FN} expect that the DEC can be arranged on a whole noncompact manifold by essentially the same method, and they ask for metrics with the DEC everywhere that are prescribed on a closed set. We carry this out for asymptotically flat ends, with prescribed stationary vacuum exteriors. In an asymptotically flat spacetime the twist $\dd\omega$ tends to zero at infinity, so one has to control the energy conditions where the mechanism of Section~\ref{sec:mech} becomes weak. In Theorem~\ref{thm:expl} this works because $|\curl B|$ and $|B|^2$ both decay like $r^{-6}$. In Theorem~\ref{thm:ext} we end the twist with a dipole on a Schwarzschild background, whose momentum density vanishes exactly, and with a thin layer of dust.
+
+Bonnor's rotating rod~\cite{B02} and the pairs of charged, rotating, magnetic objects of Bonnor and Steadman~\cite{BS} are asymptotically flat or localised exact solutions with closed timelike curves and singular sources. Schein and Aichelburg~\cite{SA} joined two charged shells, held in equilibrium by their charges, through the interior of a Reissner--Nordstr\"om black hole. Their wormhole respects the energy conditions and has a closed timelike curve through every point of the exterior region. The matter sits on thin shells, the spacetime contains the interior of a black hole, and the exterior is a specific electrovacuum field. Sato and Tsuyuki~\cite{ST} gave explicit complete Ricci-flat metrics on $\R^n$, $n\ge4$, with closed timelike curves through every point; they are homogeneous and are not presented as asymptotically flat. In five dimensions, over-rotating supersymmetric black holes~\cite{GH} are asymptotically flat and have closed timelike curves that no horizon hides; they have an infinite throat instead of a compact interior. Wormholes in charged Taylor--NUT metrics~\cite{CGG} satisfy the energy conditions, have closed timelike curves and are not asymptotically flat. The rotating cylindrical wormholes of Bronnikov and Krechet~\cite{BK} satisfy the weak energy condition and have no closed timelike curves. This does not contradict Corollary~\ref{cor:exotic}, because they are infinitely long. The time machine of Fermi and Pizzocchero~\cite{FP} is flat outside a torus, stationary, axisymmetric and circular, and it violates the energy conditions. By Theorem~\ref{thm:rot} this is unavoidable for circular metrics on $\R^4$ with closed causal curves. Models for the \emph{creation} of a time machine with positive energy or in vacuum, in which closed timelike curves appear at some moment, were given by Krasnikov~\cite{Kr}, Ori~\cite{O1,O2} and Xavier~\cite{X}. We found no earlier example of a smooth, stationary, asymptotically flat, geodesically complete four-dimensional spacetime with closed timelike curves that satisfies the NEC everywhere, and none with prescribed vacuum ends. This is the result of a literature search, not a proof of priority.
+
+\emph{No-go theorems.} In $2+1$ dimensions, Menotti and Seminara~\cite{MS} and Raeymaekers~\cite{Ra} showed that closed timelike curves in stationary, rotationally symmetric spacetimes require a violation of an energy condition or bad asymptotics. In his outlook Raeymaekers proposes to extend his argument to less symmetric and higher-dimensional spacetimes. The local mechanism behind Theorem~\ref{thm:rot} is known at special points. For circular metrics with $g_{\varphi\varphi}>0$ Cunha, Berti and Herdeiro~\cite{CBH} study the potentials $H_\pm$, which are the slopes $\tan\theta_\pm$ of the light-cone edges in Section~\ref{sec:rot}. At a critical point of $H_\pm$, a light ring, they show that the NEC determines the sign of its Laplacian. Lemma~\ref{lem:edge} holds at every point, also where $g_{\varphi\varphi}\le0$, and its gradient term is what the global maximum principle needs. Theorems~\ref{thm:dich} and~\ref{thm:rot} are of this type; Theorem~\ref{thm:expl} shows that on $\R^4$ the no-go statement fails without circularity.
+
+\emph{Causality of stationary spacetimes.} For spacetimes with an Abelian group of isometries that acts orthogonally transitively, Carter~\cite{C68} gave a criterion for causality violation that needs no energy condition. As stated in~\cite[footnote~5]{T74}, it asks for a form $a\,\dd t+b\,\dd\varphi$ with constant coefficients that is everywhere well behaved and everywhere timelike. Theorem~\ref{thm:rot} says that asymptotic flatness and the NEC exclude the violation. Without circularity, if $\partial_t$ is timelike everywhere, the causal structure is governed by the arrival-time functional $L$ in \eqref{eq:L}~\cite{CJS,HJ,Har}. In particular, Herrera and Javaloyes~\cite[Proposition~3.8]{HJ} proved that total viciousness is equivalent to the existence of a closed curve with $L<0$. Harris~\cite[Theorem~2.18 and Corollary~2.20]{Har} classified the causal behaviour of spacetimes with a complete timelike Killing field by the weight of a cocycle on loops: above one the spacetime is chronologically vicious, below one it is stably causal, and at one there are several borderline cases. For the axisymmetric metrics $-(\dd t-C\,\dd\varphi)^2+\delta$ on $\R^4$, with $C\ge0$ of compact support, Bachelot~\cite[Proposition~1.1]{Bac} distinguished three cases: globally hyperbolic, chronological but not causal, and totally vicious. Caponio, Javaloyes and S\'anchez~\cite{WF} treat Killing fields that may be null or spacelike. Between $L<0$ on some loop and a positive linear lower bound for $L$ there is a borderline. For compact $S$ Minguzzi~\cite{Mi2} describes it with the critical value of Ma\~n\'e, and his Example~12.10 on $\R\times S^3$, with $\omega$ along the Hopf fibres, is chronological and not causal at the critical value. Minguzzi~\cite{Mi1} also proved that every spacetime without closed timelike curves and without null lines is stably causal. By his Theorem~12 a spacetime with closed timelike curves and without null lines is totally vicious, or the components of the boundary of its chronology violating set are disjoint and noncompact. In our stationary setting access to one end already forces total viciousness (Lemma~\ref{lem:caus}). In an isolated system we find in the borderline case a null line that stays in a bounded region of space (Proposition~\ref{prop:three}). The new point is that the NEC excludes this as soon as there is one asymptotically flat end: by Galloway's null splitting theorem~\cite{Ga} the null line would lie on a compact null hypersurface, and the end leaves no room for one (Lemma~\ref{lem:noB}).
+
+Atindogbe, Guti\'errez and Hounnonkpe~\cite{AGH} proved a related statement for a complete causal Killing field: a chronological, noncompact spacetime with such a field that satisfies the null generic condition and contains a partial Cauchy hypersurface is stably causal. Theorem~\ref{thm:dich} assumes neither chronology nor the generic condition nor a hypersurface, and uses an asymptotically flat end instead.
+
+\emph{Topology and mass.} In type (C) the statement on $S$ is a case of topological censorship~\cite{FSW,CW,CGS} and the statement on the mass is the positive mass theorem~\cite{BC}. Both theorems assume a suitable spacelike surface. Theorem~\ref{thm:dich} says that, if such a surface does not exist, all events are connected with each other.
+
+\subsection{What is not covered}\label{sec:not}
+
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Matter models.} In Theorems~\ref{thm:expl} and~\ref{thm:ext} the energy--momentum tensor is read off from the metric. It is not derived from field equations for a known kind of matter. In Section~\ref{sec:matter} we split the tensor of \eqref{eq:tm} into a Maxwell field and a remainder; this is an identity, not a matter model. It is open whether, for example, a charged fluid can produce type (V).
+\item \emph{Horizons.} Theorems~\ref{thm:dich} and~\ref{thm:rot} allow ergoregions but no horizons. In particular, Theorem~\ref{thm:dich} does not exclude a path from type (C) to type (V) that passes through stationary states with a black hole.
+\item \emph{Creation.} Spacetimes of type (V) contain no nonempty achronal set, hence no initial surface. They do not contradict the theorems of Tipler and Hawking on creation, and they give no way to make a time machine.
+\item \emph{Stability and quantum effects.} We make no claim of stability, and there is evidence against it. An unpublished manuscript of the author~\cite{DA}, which no referee has examined, claims that a scalar test field is unstable on every isolated stationary spacetime with a timelike Killing field and closed timelike curves. The examples in Theorems~\ref{thm:expl} and~\ref{thm:ext} belong to this class. We do not rely on that manuscript. Appendix~\ref{app:scalar} contains a separate, short argument for the part that concerns our examples: on each of them the scalar wave equation has a smooth solution that is square integrable in space together with its gradient and that grows exponentially in $t$. For flat space with a compactly supported axisymmetric twist, growing modes were found earlier by Bachelot~\cite[Theorem~1.7]{Bac}, who took them as a sign of instability. No theorem of this paper uses Appendix~\ref{app:scalar}. The behaviour of other fields, of the metric itself, and of quantum fields is open.
+\end{enumerate}
+
+\subsection{Plan of the paper}
+
+The proofs depend on each other as follows. Lemma~\ref{lem:curv} (curvature) and Lemma~\ref{lem:cones} (algebra of the energy conditions) are used for both constructions. Lemma~\ref{lem:caus} (access to the end) turns one loop with $L<0$ into total viciousness. These three lemmas prove Theorem~\ref{thm:expl} in Section~\ref{sec:expl}, without the dichotomy. Theorem~\ref{thm:rot} is proved in Section~\ref{sec:rot} and uses none of them. Section~\ref{sec:dich} proves Theorem~\ref{thm:dich} from Lemma~\ref{lem:caus} and four cited theorems: null splitting, topological censorship, the positive mass theorem and the Poincar\'e conjecture. Section~\ref{sec:ext} proves Theorem~\ref{thm:ext} from the three lemmas and the existence of contact forms.
+
+\section{Curvature and the energy conditions}\label{sec:curv}
+
+Let $g=-N^2(\dd t+\omega)^2+h$ on $\R\times S$ with smooth $N>0$, $\omega$ and $h$. Put
+\[
+e_0=N^{-1}\partial_t,\qquad \widehat X=X-\omega(X)\,\partial_t\quad(X\in TS),\qquad F=\dd\omega .
+\]
+The vectors $\widehat X$ are orthogonal to $e_0$, and $g(\widehat X,\widehat Y)=h(X,Y)$. Let $\nabla$, $\Ric^h$, $R_h$ and $G^h$ be the connection and the Ricci, scalar and Einstein curvatures of $h$. For a local orientation let $B$ be the vector field with $F_{ij}=\epsilon_{ijk}B^k$; the formulas below do not depend on the orientation. If $N=1$ and $h=\delta$, then $B=\curl\omega$.
+
+\begin{lemma}\label{lem:curv}
+For $X,Y\in TS$, with $b=NB$,
+\begin{align}
+G(e_0,e_0)&=\tfrac12R_h+\tfrac34|b|^2, \qquad \Ric(e_0,e_0)=N^{-1}\Delta N+\tfrac12|b|^2,\label{eq:G00}\\
+G(e_0,\widehat X)&=\Ric(e_0,\widehat X)=-\tfrac12N^{-2}X^i\nabla^j(N^3F_{ij}),\label{eq:G0i}\\
+G(\widehat X,\widehat Y)&=G^h(X,Y)+N^{-1}(\Delta N\,h-\nabla^2N)(X,Y)+\tfrac14|b|^2h(X,Y)-\tfrac12h(b,X)h(b,Y),\label{eq:Gij}\\
+\Ric(\widehat X,\widehat Y)&=\Ric^h(X,Y)-N^{-1}\nabla^2N(X,Y)+\tfrac12|b|^2h(X,Y)-\tfrac12h(b,X)h(b,Y).\label{eq:Rij}
+\end{align}
+If $N=1$, then $G(e_0,\widehat X)=-\frac12h(\curl B,X)$.
+\end{lemma}
+
+\begin{proof}
+Let $\theta^i$ be a local orthonormal coframe of $h$ with connection forms $\vartheta^i{}_j$, that is $\dd\theta^i=-\vartheta^i{}_j\wedge\theta^j$, and let $\theta^0=N(\dd t+\omega)$, $f_{ij}=NF_{ij}$, $a_i=N^{-1}\nabla_iN$. Then $\dd\theta^0=a_i\,\theta^i\wedge\theta^0+\frac12f_{ij}\,\theta^i\wedge\theta^j$, and one checks that the connection forms of $g$ are
+\[
+\Omega^0{}_i=\Omega^i{}_0=a_i\theta^0+\tfrac12f_{ij}\theta^j,\qquad \Omega^i{}_j=\vartheta^i{}_j+\tfrac12f_{ij}\theta^0 .
+\]
+The curvature forms $\dd\Omega+\Omega\wedge\Omega$ are
+\begin{align*}
+&\bigl(N^{-1}\nabla_k\nabla_iN+\tfrac14f_{jk}f_{ji}\bigr)\theta^k\wedge\theta^0+\tfrac12(a_if_{kl}+\nabla_kf_{il})\,\theta^k\wedge\theta^l &&\text{for the pair }(0,i),\\
+&\Theta^i{}_j+\tfrac14(f_{ij}f_{kl}+f_{ik}f_{jl})\,\theta^k\wedge\theta^l+(\,\cdot\,)\,\theta^k\wedge\theta^0 &&\text{for the pair }(i,j),
+\end{align*}
+where $\Theta$ is the curvature of $h$. Contraction gives $\Ric_{00}=N^{-1}\Delta N+\frac14f_{ij}f_{ij}$, $\Ric_{0i}=a_jf_{ji}+\frac12\nabla_jf_{ji}=-\frac12N^{-2}\nabla_j(N^3F_{ij})$ and $\Ric_{ij}=\Ric^h_{ij}-N^{-1}\nabla_i\nabla_jN+(\frac34-\frac14)f_{ki}f_{kj}$. With $f_{ij}=\epsilon_{ijk}b_k$ we have $f_{ij}f_{ij}=2|b|^2$ and $f_{ki}f_{kj}=|b|^2\delta_{ij}-b_ib_j$. This proves the formulas for $\Ric$. Those for $G$ follow, since the scalar curvature is $R_h-2N^{-1}\Delta N+\frac12|b|^2$. Finally $\nabla_jF_{ij}=\epsilon_{ijk}\nabla_jB_k=(\curl B)_i$.
+\end{proof}
+
+We now collect the algebra of the energy conditions at one point. Let $\cT$ be a symmetric bilinear form on Minkowski space with orthonormal basis $e_0,\dots,e_3$, and let $\cR=\cT-\frac12(\tr\cT)\,g$; if $\cT$ is the Einstein tensor, then $\cR$ is the Ricci tensor. Put $q=(\cT_{0i})_i$ and $P=(\cT_{ij})_{ij}$. We say that $\cT$ satisfies the DEC if $\cT(v,w)\ge0$ for all future-directed causal $v,w$, and the SEC if $\cR(v,v)\ge0$ for all causal $v$. For $b\in\R^3$ let $\cQ_b$ be the form with
+\begin{equation}\label{eq:Qb}
+(\cQ_b)_{00}=\tfrac34|b|^2,\qquad (\cQ_b)_{0i}=0,\qquad (\cQ_b)_{ij}=\tfrac14|b|^2\delta_{ij}-\tfrac12b_ib_j .
+\end{equation}
+By Lemma~\ref{lem:curv} this is the part of $G$ that is quadratic in $\omega$.
+
+\begin{lemma}\label{lem:cones}
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em,itemsep=1pt]
+\item $\cT$ satisfies the DEC if $\cT_{00}\ge2|q|+\|P\|$ (operator norm), and the SEC if $\cR_{00}\ge2|q|+\max(0,-\lambda_{\min}(\cR_{ij}))$. If these inequalities are strict, the conditions hold strictly.
+\item The forms that satisfy the DEC, and those that satisfy the SEC, form closed convex cones.
+\item If all components of $E$ are at most $|b|^2/25$ in absolute value, then $\cQ_b+E$ satisfies the DEC and the SEC. The same holds for $s\,e^0\otimes e^0+E$ if $s\ge0$ and the components of $E$ are at most $s/25$.
+\item Let $N=1$ and $h=\delta$. At a point with $|\curl B|\le\frac12|B|^2$ the DEC and the SEC hold. If $|\curl B|<\frac12|B|^2$, they hold strictly.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) It suffices to take $v=e_0+n$ with $n\in\R^3$, $|n|\le1$. The vector $W=-\cT(v,\cdot)^\sharp$ has the components $W^0=\cT_{00}+q\cdot n\ge\cT_{00}-|q|$ and $W^i=-q_i-P_{ij}n_j$, so $|(W^i)|\le|q|+\|P\|\le W^0$. Hence $W$ is future causal or zero, and $\cT(v,w)=-g(W,w)\ge0$ for future causal $w$. Moreover $\cR(v,v)=\cR_{00}+2q\cdot n+\cR_{ij}n_in_j\ge\cR_{00}-2|q|-\max(0,-\lambda_{\min})$. If the inequalities are strict, then $W$ is timelike and the last expression is positive.
+
+(ii) Both conditions are families of linear inequalities.
+
+(iii) For $\cQ_b$ we have $\|P\|=\frac14|b|^2$, $\cR_{00}=\frac12|b|^2$ and $\cR_{ij}=\frac12|b|^2\delta_{ij}-\frac12b_ib_j\ge0$. If $|E_{ab}|\le\eta$, then adding $E$ changes $\cT_{00}$, $|q|$, $\|P\|$, $\cR_{00}$ and $\lambda_{\min}(\cR_{ij})$ by at most $\eta$, $\sqrt3\,\eta$, $3\eta$, $2\eta$ and $5\eta$. For $\eta=|b|^2/25$ the criteria in (i) read $\frac34-\frac1{25}\ge\frac{2\sqrt3}{25}+\frac14+\frac3{25}$ and $\frac12-\frac2{25}\ge\frac{2\sqrt3}{25}+\frac5{25}$, and both are true. For $\cT=s\,e^0\otimes e^0$ we have $\cR_{00}=\frac s2$ and $\cR_{ij}=\frac s2\delta_{ij}$, and the criteria follow in the same way.
+
+(iv) By Lemma~\ref{lem:curv} $G=\cQ_B$ up to the components $G_{0i}=-\frac12(\curl B)_i$. So the criteria in (i) are $\frac34|B|^2\ge|\curl B|+\frac14|B|^2$ and $\frac12|B|^2\ge|\curl B|$.
+\end{proof}
+
+\section{Causality in an isolated system}\label{sec:caus}
+
+Let $(M,g)$ be an isolated system. The translations $\phi_s(t,x)=(t+s,x)$ are isometries. We write $p\ll q$ if there is a future-directed timelike curve from $p$ to $q$, and $p\le q$ if $p=q$ or there is a future-directed causal curve from $p$ to $q$. The relation $\ll$ is open in $M\times M$, and $p\le q\ll r$ or $p\ll q\le r$ implies $p\ll r$.
+
+Let $\cC$ be the field of cones of future-directed causal vectors, including zero; it does not depend on $t$. We fix a Riemannian metric $\dd t^2+\hh$ on $M$, where $\hh$ is a metric on $S$ that is Euclidean for large $r$ in the ends; it is complete. Norms $|\cdot|$, lengths $\ell$ and distances $d$ refer to it. All curves are Lipschitz; a curve is causal if, parametrised by arc length, its velocity lies in $\cC$ almost everywhere. This gives the same relation $\le$ as piecewise smooth curves. For $\varrho>R_0$ let $K_\varrho\subset S$ be the complement of the parts $\{r>\varrho\}$ of the ends. It is compact by Definition~\ref{def:iso}, and it is connected because $S$ is. We say that a curve in $\R\times K$ is a curve \emph{over} $K$. By \eqref{eq:af} there are $R_1>R_0$ and $c_1\in(0,1]$ such that $\hh$ is Euclidean for $r\ge R_1$ and
+\begin{equation}\label{eq:c1}
+\dd t(k)\ge c_1|k|\qquad\text{for }k\in\cC\text{ over }S\setminus K_{R_1}.
+\end{equation}
+
+\begin{lemma}\label{lem:caus}
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em,itemsep=1pt]
+\item For every compact $K\subset S$ there is a number $s_K$ with $(0,x)\ll(s,y)$ for all $x,y\in K$ and $s\ge s_K$.
+\item If $(0,x)\ll(s,x)$ for some $x\in S$ and some $s\le0$, for example if there is a closed timelike curve, then \textup{(V)} holds.
+\item If \textup{(V)} fails and $(0,x)\le(s,y)$ with $x,y$ in a compact set $K$, then $s>-s_K$.
+\item Suppose that \eqref{eq:g} holds on all of $M$ with $N>0$, that $\partial_t$ is future-directed, and that \textup{(a)} of Definition~\ref{def:iso} holds. Then \textup{(b)} and \textup{(c)} hold as well, and $(M,g)$ is an isolated system. If there is a closed curve $\gamma$ in $S$ with
+\begin{equation}\label{eq:L}
+L(\gamma):=\int_\gamma\bigl(N^{-1}|\gamma'|_h-\omega(\gamma')\bigr)<0 ,
+\end{equation}
+then \textup{(V)} holds.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Let $E$ be the end in (b), and let $x,y\in S$. There are $p,q\in\R\times E$ with $(0,x)\ll p$ and $q\ll(0,y)$. In $\R\times E$ the field $\partial_t$ is timelike, so by moving slowly enough we get $p\ll\phi_s(q)$ for all $s\ge s_1$ with some $s_1$. Hence $(0,x)\ll(s,y)$ for $s\ge s_1$. Since $\ll$ is open, the same $p$, $q$ and $s_1$ serve for all pairs near $(x,y)$, and finitely many such neighbourhoods cover $K\times K$.
+
+(ii) As $\ll$ is open, we may assume $s<0$. Let $p=(t_1,y)$, $q=(t_2,z)$ and $K=\{x,y,z\}$. Then $p\ll(t_1+s_K,x)\ll(t_1+s_K+ns,x)$ for $n\ge1$, and by (i) the last event is $\ll q$ as soon as $t_1+2s_K+ns\le t_2$.
+
+(iii) By (i) $(0,x)\le(s,y)\ll(s+s_K,x)$, so $s+s_K>0$ by (ii).
+
+(iv) A vector $\tau\partial_t+v$ with $v\in TS$ is future-directed timelike if and only if $\tau+\omega(v)>N^{-1}|v|_h$. Let $\gamma:[0,1]\to S$ be a curve from $x$ to $y$ and $s>L(\gamma)$. Then $t'=N^{-1}|\gamma'|_h-\omega(\gamma')+s-L(\gamma)$ defines a future-directed timelike curve $(t,\gamma)$ from $(0,x)$ to $(s,y)$. This gives (b), and by (ii) the last statement. Along a geodesic $(t(\nu),x(\nu))$ the quantities $e=N^2(t'+\omega(x'))$ and $|x'|_h^2-e^2/N^2$ are constant. As $N$ lies between two positive constants, $|x'|_h$ is bounded. As $h$ is complete, $x(\nu)$ stays in a compact set for bounded $\nu$, and then $t'=e/N^2-\omega(x')$ is bounded too. So the geodesic can be extended to all parameter values.
+\end{proof}
+
+\section{Two explicit examples: proof of Theorem~\ref{thm:expl}}\label{sec:expl}
+
+In both examples $N=1$. By Lemmas~\ref{lem:curv} and~\ref{lem:cones} the energy conditions reduce to inequalities between $|B|^2$ and $|\curl B|$, and after a normalisation these become inequalities for explicit functions of two real variables. The two scalar inequalities \eqref{eq:Lflat} and \eqref{eq:Lwarp} are the statements that are also checked in Lean (Section~\ref{sec:ver}).
+
+\subsection{The metric (\ref{eq:tm})}
+
+The components of $\omega$ in \eqref{eq:tm} are smooth and $O_2(r^{-2})$, $N=1$ and $h=\delta$. Let $\lambda=80$, $s=1+r^2$, $\mathbf x=(x,y,z)$ and $e_z=(0,0,1)$. With $\curl(-y,x,0)=2e_z$ and $\mathbf x\times(-y,x,0)=r^2e_z-z\mathbf x$ one finds
+\begin{align*}
+B&=\lambda\bigl[s^{-5/2}\bigl((2-r^2)e_z+3z\,\mathbf x\bigr)+4s^{-3}(-y,x,0)\bigr],\\
+\curl B&=\lambda\bigl[15\,s^{-7/2}(-y,x,0)+8s^{-4}\bigl((1-2r^2)e_z+3z\,\mathbf x\bigr)\bigr].
+\end{align*}
+In particular $G=O(r^{-6})$ by Lemma~\ref{lem:curv}, so \eqref{eq:tm} is an isolated system by Lemma~\ref{lem:caus}(iv), and its mass is zero because $h$ is flat. Let $\mathsf q=r^2=s-1$, and let $w=z^2/r^2\in[0,1]$ be the squared cosine of the polar angle (at $r=0$ every value of $w$ gives the same result). In both formulas the two terms are orthogonal, and we obtain
+\begin{align}
+|B|^2&=\lambda^2s^{-6}D, & D&=s\bigl[(2-\mathsf q)^2+12\mathsf qw+3\mathsf q^2w\bigr]+16\mathsf q(1-w),\label{eq:D}\\
+|\curl B|^2&=\lambda^2s^{-12}C, & C&=225\,\mathsf q(1-w)s^5+16s^4\bigl[(2-4\mathsf q)^2+24\mathsf qw-12\mathsf q^2w\bigr].\label{eq:C}
+\end{align}
+By Lemma~\ref{lem:cones}(iv) the DEC and the SEC hold strictly if $|\curl B|<\frac12|B|^2$ and $B\ne0$, which for $\lambda=80$ is the statement
+\begin{equation}\label{eq:Lflat}
+D>0\quad\text{and}\quad 4C<6400\,D^2\qquad\text{for all }s\ge1,\ 0\le w\le1 .
+\end{equation}
+To prove it, note that $D$ and $C$ are affine functions of $w$ for fixed $s$. For $w=1$ we have $D=4s^3$ and $C=64s^6$. For $w=0$
+\[
+5D-3s^3=2(s-1)(s-7)^2+18-s,\qquad C=s^4\,(481s^2-993s+576).
+\]
+The first expression is positive: for $1\le s<18$ this is clear, and for $s\ge18$ it is at least $2(s-1)+18-s=s+16$. In the second one $993s>576$. Hence $D\ge\frac35s^3>0$ and $C\le481s^6$ for all $w\in[0,1]$, and $4C\le1924\,s^6<2304\,s^6\le6400\,D^2$.
+
+On the circle $x^2+y^2=1$, $z=0$ we have $\omega(\partial_\varphi)=80\cdot2^{-3/2}$. So $g(\partial_\varphi,\partial_\varphi)=1-800=-799$, and the circle with constant $t$ is a closed timelike curve. In the direction of $\partial_\varphi$ it has $L=2\pi(1-80\cdot2^{-3/2})=-171.4\ldots<0$. By Lemma~\ref{lem:caus}(iv) the metric is of type (V).
+
+\subsection{The metric (\ref{eq:wh})}
+
+Let $\lambda=16$. The functions $R$, $\cos\theta$ and the $1$-form $\sin^2\!\theta\,\dd\varphi$ are smooth on $\R\times S^2$. In the orthonormal frame $(\partial_l,R^{-1}\partial_\theta,(R\sin\theta)^{-1}\partial_\varphi)$
+\begin{align*}
+B&=\lambda\bigl(2\cos\theta\,R^{-3},\ R'\sin\theta\,R^{-3},\ \sin\theta\,R^{-5}\bigr),\\
+\curl B&=\lambda\bigl(2\cos\theta\,R^{-6},\ 4R'\sin\theta\,R^{-6},\ \sin\theta\,R^{-4}(RR''+2(1-R'^2))\bigr).
+\end{align*}
+The Ricci tensor of $h=\dd l^2+R^2\dd\Omega^2$ is diagonal in this frame, with entries $-2R''/R$ and, twice, $-R''/R+(1-R'^2)/R^2$. Put
+\[
+\xi=\frac{l^2}{R^2}\in[0,1),\qquad A=\frac{1+\xi+\xi^2}{1+\xi},\qquad w=\cos^2\theta .
+\]
+From $R^4=1+l^4$ we get $R^{-4}=1-\xi^2$, $R'^2=\xi^3$, $RR''=3\xi R^{-4}$ and $1-R'^2=AR^{-4}$. Hence
+\[
+\Ric^h=R^{-6}\,\mathrm{diag}(-6\xi,A-3\xi,A-3\xi),\quad G^h=R^{-6}\,\mathrm{diag}(-A,3\xi,3\xi),\quad \tfrac12R_h=R^{-6}(A-6\xi),
+\]
+and $R^6|B|^2=U$, $R^{12}|\curl B|^2=V$ with
+\begin{align}
+U&=256\bigl[4w+(1-w)(1-\xi^2+\xi^3)\bigr],\label{eq:U}\\
+V&=256\bigl[4w+(1-w)\bigl(16\xi^3+(1-\xi^2)(2A+3\xi)^2\bigr)\bigr].\label{eq:V}
+\end{align}
+We claim that the DEC and the SEC hold strictly if
+\begin{equation}\label{eq:Lwarp}
+\max(6\xi,\,9\xi-A)<\tfrac12U-\sqrt V\qquad\text{for all }0\le\xi,w\le1 .
+\end{equation}
+By Lemma~\ref{lem:cones}(i) the DEC follows from $\frac12R_h+\frac34|B|^2>|\curl B|+\|G^h\|+\frac14|B|^2$, where $\|G^h\|=R^{-6}\max(A,3\xi)$. After multiplication by $R^6$ this is $\frac12U-\sqrt V>\max(A,3\xi)-A+6\xi$, which is \eqref{eq:Lwarp}. The SEC follows from $\frac12|B|^2>|\curl B|+6\xi R^{-6}$, since $\Ric^h\ge-6\xi R^{-6}$ and the part of the spatial Ricci tensor that is quadratic in $B$ is nonnegative.
+
+To prove \eqref{eq:Lwarp}, we use $27(1-\xi^2+\xi^3)-23=(3\xi-2)^2(3\xi+1)\ge0$, which gives $U\ge256\cdot\frac{23}{27}$. Next, $A=\xi+\frac1{1+\xi}\le\frac32$ on $[0,1]$, so $0\le2A+3\xi\le6$. Since $\xi^3\le\xi^2$, the coefficient of $1-w$ in \eqref{eq:V} is at most $16\xi^2+36(1-\xi^2)\le36$, so $V\le256\cdot36$ and $\sqrt V\le96$. Therefore
+\[
+\tfrac12U-\sqrt V\ \ge\ \frac{256\cdot23}{54}-96=\frac{352}{27}>13>8\ \ge\ \max(6\xi,9\xi-A),
+\]
+because $9\xi-A=8\xi-\frac1{1+\xi}\le\frac{15}2$. Condition \eqref{eq:Lwarp} is sufficient, not necessary.
+
+For $l\to\pm\infty$ we have $R=|l|\,(1+O(l^{-4}))$. In the coordinates $x=|l|\,\vartheta$, $\vartheta\in S^2$, we have $h-\delta=O_2(r^{-4})$, $\omega=O_2(r^{-2})$ and $G=O(r^{-6})$. So the data satisfy \eqref{eq:af} with $\alpha=1$, \eqref{eq:wh} is an isolated system by Lemma~\ref{lem:caus}(iv), and both masses vanish. On the equator $\theta=\frac\pi2$ of the throat $l=0$ we have $L=2\pi(1-16)<0$ in the direction of $\partial_\varphi$, and $g_{\varphi\varphi}=1-256$. By Lemma~\ref{lem:caus}(iv) the metric is of type (V). \hfill$\square$
+
+\section{Rotation alone: proof of Theorem~\ref{thm:rot}}\label{sec:rot}
+
+\subsection{An equation for the edges of the light cones}
+
+Let $Q$ be a surface with a Riemannian metric $q$, and let $G=(G_{ab})_{a,b\in\{1,2\}}$ be a symmetric matrix function on $Q$ with $\det G=-\rho^2$, $\rho>0$. (In this section $G$ is not the Einstein tensor.) Let $G$ and $q$ be of class $C^{1,1}$ and consider the Lorentzian metric
+\begin{equation}\label{eq:circ}
+g=G_{ab}\,\dd x^a\dd x^b+q
+\end{equation}
+on the product of the $(x^1,x^2)$-plane, or a quotient of it, with $Q$. Write $K(\theta)=\cos\theta\,\partial_1+\sin\theta\,\partial_2$. At each point of $Q$ the timelike vectors in $\Span(\partial_1,\partial_2)$ form two opposite open sectors. Choose one of them, continuously near a given point. It consists of the positive multiples of $K(\theta)$, $\theta_-<\theta<\theta_+$, where $\theta_\pm$ are functions of class $C^{1,1}$ and
+\[
+\delta:=\theta_+-\theta_-\in(0,\pi).
+\]
+The vectors $K_\pm:=K(\theta_\pm)$ are null. All gradients, products and divergences below refer to $q$.
+
+\begin{lemma}\label{lem:edge}
+Almost everywhere
+\begin{align}
+\diver(\rho\nabla\theta_+)&=\Ric(K_+,K_+)+2\rho\cot\delta\,|\nabla\theta_+|^2,\label{eq:edge}\\
+\diver(\rho\nabla\theta_-)&=-\Ric(K_-,K_-)-2\rho\cot\delta\,|\nabla\theta_-|^2.\label{eq:edge2}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Functions of class $C^{1,1}$ are twice differentiable almost everywhere. Fix a point of $Q$ where $G$ and $q$ are. All terms of \eqref{eq:edge} and \eqref{eq:edge2} at this point are determined by the second-order Taylor polynomials of $G$ and $q$, so we may compute as if the metric were smooth.
+
+\emph{Step 1.} The Killing fields $\xi_a=\partial_a$ satisfy $\Box\xi_a=-\Ric(\xi_a)$ and $\nabla\xi_a^\flat=\frac12\dd\xi_a^\flat$, and $\xi_a^\flat=G_{ac}\dd x^c$. Hence
+\[
+\Box G_{ab}=-2\Ric(\partial_a,\partial_b)+2\langle\nabla\xi_a,\nabla\xi_b\rangle=-2\Ric(\partial_a,\partial_b)+G^{cd}\langle\nabla G_{ac},\nabla G_{bd}\rangle .
+\]
+For a function $u$ on $Q$ we have $\Box u=\rho^{-1}\diver(\rho\nabla u)$, so
+\begin{equation}\label{eq:RicG}
+2\rho\Ric(\partial_a,\partial_b)=-\diver(\rho\nabla G_{ab})+\rho\,G^{cd}\langle\nabla G_{ac},\nabla G_{bd}\rangle .
+\end{equation}
+
+\emph{Step 2.} A rotation of the basis $(\partial_1,\partial_2)$ with constant coefficients changes $\theta_\pm$ by a constant and leaves $\rho$, $\delta$ and $K_\pm$ unchanged. Since $\delta<\pi$, we may assume that $-\frac\pi2<\theta_-<\theta_+<\frac\pi2$ near the point under consideration. Put $a=\tan\theta_+$, $b=\tan\theta_-$, $X=G_{22}$. The polynomial $G_{11}+2G_{12}s+G_{22}s^2$ is negative exactly for $b<s<a$. Therefore $X>0$ and
+\[
+G_{11}=Xab,\qquad G_{12}=-\tfrac12X(a+b),\qquad \rho=\tfrac12X(a-b).
+\]
+Let $v=(1,a)^T$ and $v'=(1,b)^T$. Then
+\[
+Gv=\rho\,(-a,1)^T,\qquad Gv'=\rho\,(b,-1)^T,\qquad v^TGv=v'^TGv'=0,\qquad v'^TGv=-\rho(a-b).
+\]
+We differentiate these identities. Here $\nabla G$ is a matrix of vector fields.
+\begin{equation}\label{eq:dG}
+v^T(\nabla G)v=-2\rho\nabla a,\qquad v'^T(\nabla G)v=-(a-b)\nabla\rho,\qquad \bigl[(\nabla G)v\bigr]_2=\nabla\rho-X\nabla a .
+\end{equation}
+Since $G^{-1}=(vv'^T+v'v^T)/(v'^TGv)$, the last term of \eqref{eq:RicG}, contracted with $v$ twice, is
+\[
+\rho\cdot\frac{2\,\langle v^T(\nabla G)v,\;v'^T(\nabla G)v\rangle}{v'^TGv}=-4\rho\,\langle\nabla a,\nabla\rho\rangle .
+\]
+Moreover, by the product rule and \eqref{eq:dG},
+\begin{align*}
+v^T\diver(\rho\nabla G)\,v&=\diver\bigl(\rho\,v^T(\nabla G)v\bigr)-2\rho\,\bigl\langle\nabla a,[(\nabla G)v]_2\bigr\rangle\\
+&=-2\diver(\rho^2\nabla a)-2\rho\langle\nabla a,\nabla\rho\rangle+2\rho X|\nabla a|^2 .
+\end{align*}
+Inserting both in \eqref{eq:RicG} and using $\diver(\rho^2\nabla a)=\rho\diver(\rho\nabla a)+\rho\langle\nabla\rho,\nabla a\rangle$ we get $2\rho\Ric(v,v)=2\rho\diver(\rho\nabla a)-2\rho X|\nabla a|^2$, that is
+\begin{equation}\label{eq:slope}
+\diver(\rho\nabla a)=\Ric(v,v)+\frac{2\rho}{a-b}\,|\nabla a|^2 .
+\end{equation}
+
+\emph{Step 3.} With $a=\tan\theta_+$ and $v=K_+/\cos\theta_+$, equation \eqref{eq:slope} becomes
+\[
+\diver(\rho\nabla\theta_+)=\Ric(K_+,K_+)+2\rho\,|\nabla\theta_+|^2\Bigl[\frac{\cos\theta_-}{\cos\theta_+\sin\delta}-\tan\theta_+\Bigr],
+\]
+because $a-b=\sin\delta/(\cos\theta_+\cos\theta_-)$. Since $\cos\theta_-=\cos\theta_+\cos\delta+\sin\theta_+\sin\delta$, the bracket is $\cot\delta$. This is \eqref{eq:edge}. The reflection $x^2\mapsto-x^2$ replaces $(\theta_+,\theta_-)$ by $(-\theta_-,-\theta_+)$, so \eqref{eq:edge} for the reflected metric is \eqref{eq:edge2}.
+\end{proof}
+
+\subsection{The maximum principle}
+
+\begin{proposition}\label{prop:cone}
+Let $Q$ be a surface diffeomorphic to $\R^2$, and let $g=G_{ab}\dd x^a\dd x^b+q$ be a metric as in \eqref{eq:circ}, with $x^1=t\in\R$ and $x^2=\varphi\in\R/2\pi\mathbb Z$. Suppose that $\Ric(k,k)\ge0$ almost everywhere for null vectors $k\in\Span(\partial_t,\partial_\varphi)$, and that the set $\{g_{\varphi\varphi}\le0\}$ is contained in a compact subset of $Q$. Then $g_{\varphi\varphi}>0$ on $Q$. For a suitable time orientation, $t$ increases strictly along every future-directed causal curve.
+\end{proposition}
+
+\begin{proof}
+Let $D\subset Q$ be a closed disc with smooth boundary that contains $\{g_{\varphi\varphi}\le0\}$ in its interior and for which $Q\setminus\operatorname{int}D$ is connected. On $Q\setminus\operatorname{int}D$ the vectors $\pm\partial_\varphi$ are spacelike. So $\dd t\ne0$ on the causal vectors in $\Span(\partial_t,\partial_\varphi)$, and we can choose the time orientation such that $\dd t>0$ on the future-directed ones.
+
+Since $Q$ is simply connected, the future sector has continuous angle functions $\theta_\pm:Q\to\R$ with $\delta=\theta_+-\theta_-\in(0,\pi)$. We normalise them so that $-\frac\pi2<\theta_-<\theta_+<\frac\pi2$ at one point of $Q\setminus\operatorname{int}D$. These inequalities then hold on all of $Q\setminus\operatorname{int}D$, because this set is connected and the closed sectors there never contain $\pm\partial_\varphi$.
+
+Let $\Lambda=1+2\max_D|\cot\delta|$ and $u=e^{\Lambda\theta_+}$. By \eqref{eq:edge} and the hypothesis on $\Ric$, almost everywhere in $D$
+\[
+\diver(\rho\nabla u)=\Lambda u\bigl[\diver(\rho\nabla\theta_+)+\Lambda\rho|\nabla\theta_+|^2\bigr]\ge\Lambda u\,\rho\,|\nabla\theta_+|^2\,(\Lambda+2\cot\delta)\ge0 .
+\]
+Let $m=\max_{\partial D}u$. The function $(u-m)_+$ is Lipschitz and vanishes on $\partial D$, and $\rho\nabla u$ is Lipschitz, so the divergence theorem gives
+\[
+\int_D\rho\,|\nabla(u-m)_+|^2=-\int_D(u-m)_+\diver(\rho\nabla u)\le0 ,
+\]
+and $(u-m)_+=0$. Hence $\theta_+\le\max_{\partial D}\theta_+<\frac\pi2$ on $D$. In the same way \eqref{eq:edge2} and the function $e^{-\Lambda\theta_-}$ give $\theta_->-\frac\pi2$ on $D$.
+
+So $-\frac\pi2<\theta_-<\theta_+<\frac\pi2$ on all of $Q$. This means that $\pm\partial_\varphi$ is nowhere causal, i.e.\ $g_{\varphi\varphi}>0$, and that $\dd t(k)>0$ for every future-directed causal $k\in\Span(\partial_t,\partial_\varphi)$. Let $v=k+w$ be any future-directed causal vector, with $k\in\Span(\partial_t,\partial_\varphi)$ and $w\in TQ$. Then $g(k,k)\le-q(w,w)\le0$ and $k\ne0$. The vectors $k+sw$, $0\le s\le1$, are causal, so $k$ is future-directed, and $\dd t(v)=\dd t(k)>0$.
+\end{proof}
+
+\subsection{Conclusion}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rot}]
+Let $Q=\{(\varrho,z):\varrho>0\}$, where $\varrho^2=x^2+y^2$. By circularity, off the axis $g=G_{ab}\dd x^a\dd x^b+q$ with $(x^1,x^2)=(t,\varphi)$, where $q$ is a symmetric form on $Q$. As $g$ is nondegenerate, $\det G$ and $\det q$ have no zeros. Far out, $\det G<0$ and $q$ is positive definite. Since $Q$ is connected, this holds on all of $Q$, and $\rho=\sqrt{-\det G}$ is positive.
+
+Consider a point on the axis. The metric there is invariant under rotations about the axis, so $\Span(\partial_t,\partial_z)$ and $\Span(\partial_x,\partial_y)$ are orthogonal and $g$ equals $c_0(\dd x^2+\dd y^2)$ on the latter. By circularity and continuity $g(\partial_t,\partial_z)=0$ on the axis. So the functions $g_{tt}$, $g_{zz}$ and $c_0$ have no zeros on the axis, and they keep the signs that they have at infinity: $g_{tt}<0$, $g_{zz}>0$ and $c_0>0$.
+
+Let $e_\varphi=\varrho^{-1}\partial_\varphi$. By asymptotic flatness $g(e_\varphi,e_\varphi)\to1$ at infinity, and $g(e_\varphi,e_\varphi)\to c_0(z)$ as $\varrho\to0$, uniformly for bounded $z$. Hence $\{g_{\varphi\varphi}\le0\}$ is a compact subset of $Q$. Proposition~\ref{prop:cone} gives $g_{\varphi\varphi}>0$ on $Q$.
+
+It follows that $g^{tt}=-g_{\varphi\varphi}/\rho^2<0$ off the axis, and $g^{tt}=1/g_{tt}<0$ on the axis. So $\dd t$ is timelike everywhere, and the surfaces $t=\mathrm{const}$ are spacelike. The components $g^{ab}$ and $g_{ab}$ are continuous on $\R^3$ and converge at infinity. Hence $-g^{tt}$ is bounded below by a positive constant, all components are bounded, and the metrics induced on the surfaces $t=\mathrm{const}$ are uniformly equivalent to $\delta$. Decompose a future causal vector as $v=an+w$ with the future unit normal $n$ of these surfaces and a tangential $w$. Then $|w|_g\le a$ and $\dd t(v)=a\sqrt{-g^{tt}}$, so there is a constant $C$ with
+\[
+|(\dd x,\dd y,\dd z)(v)|\le C\,\dd t(v).
+\]
+Thus along a causal curve the point $(x,y,z)$ is a Lipschitz function of $t$. If $t$ were bounded above or below on an inextendible causal curve, the curve would have an endpoint, a contradiction. So $t$ runs through all of $\R$, strictly monotonically, and the curve meets every surface $t=\mathrm{const}$ exactly once.
+\end{proof}
+
+\section{The dichotomy: proof of Theorem~\ref{thm:dich}}\label{sec:dich}
+
+\subsection{Three cases}
+
+A \emph{null line} is an inextendible null geodesic of which no two points can be joined by a timelike curve. The next proposition uses no energy condition.
+
+\begin{proposition}\label{prop:three}
+Let $(M,g)$ be an isolated system. Then at least one of the following holds.
+\begin{enumerate}[leftmargin=2.9em,itemsep=1pt]
+\item[\textup{(C$_0$)}] There are a smooth function $f$ with compact support on $S$ and an $\varepsilon>0$ with $(\dd t-\dd f)(k)\ge\varepsilon|k|$ for all $k\in\cC$.
+\item[\textup{(V)}] For any two events $p$ and $q$ there is a future-directed timelike curve from $p$ to $q$.
+\item[\textup{(B)}] There is no closed timelike curve, and some compact subset of $M$ contains a null line.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Suppose that (V) and (B) fail. By Lemma~\ref{lem:caus}(ii) there is no closed timelike curve, so no compact subset of $M$ contains a null line. We have to prove (C$_0$).
+
+For a curve $\sigma$ let $J(\sigma)=\int\mathrm{dist}(\sigma',\cC)$; this number measures how far $\sigma$ is from being causal. Let $K\subset S$ be compact. Choose a $1$-form $\theta$ over $K$, independent of $t$, with $\theta(k)\ge|k|$ for $k\in\cC$; a large multiple of $-g(X,\cdot)$ will do, where $X$ is a future-directed timelike field that does not depend on $t$ (choose one on the slice $t=0$ and move it by the isometries $\phi_s$). Let $C\ge1$ be a bound for $|\theta|$. Then
+\begin{equation}\label{eq:theta}
+\theta(k)\ge|k|-2C\,\mathrm{dist}(k,\cC)\qquad\text{for all vectors }k\text{ over }K .
+\end{equation}
+
+\emph{Limits.} Let $\sigma_n$ be curves over $K$, parametrised by arc length, with $J(\sigma_n)\to0$, which converge to a curve $c$ uniformly on compact intervals. Since the cones are closed and convex and depend continuously on the point, $c'\in\cC$ almost everywhere. Moreover $\int_a^b\theta(\sigma_n')\to\int_a^b\theta(c')$, so \eqref{eq:theta} gives $C\,\ell(c|_{[a,b]})\ge b-a$. Hence $c$ is a causal curve up to parametrisation. If its parameter interval is $\R$, it has infinite length in both directions. A causal curve that converges to a point has finite length near this point, because there is a function $\tau$ near the point with $\dd\tau(k)\ge|k|$ for $k\in\cC$. So $c$ is inextendible.
+
+\emph{Step 1: long causal curves gain time. There are $\Lambda_0,\kappa>0$ such that $p\ll\phi_{-s}(q)$ for some $s\ge\kappa$, whenever a causal curve of length at least $\Lambda_0$ over $K$ leads from $p$ to $q$.} Otherwise there are, for $n=1,2,\dots$, causal curves $\sigma_n$ over $K$ of length at least $n$ from $p_n$ to $q_n$ such that $p_n\ll\phi_{-s}(q_n)$ holds for no $s\ge\frac1n$. Parametrise $\sigma_n$ by arc length on an interval that contains $[-\frac n2,\frac n2]$, and translate it so that $\sigma_n(0)\in\{0\}\times K$. By the theorem of Arzel\`a and Ascoli a subsequence converges, uniformly on compact intervals, to an inextendible causal curve $c:\R\to\R\times K$. Let $a<b$. If $c(a)\ll c(b)$, then, since $\ll$ is open, there is a $\delta>0$ with $\sigma_n(a)\ll\phi_{-\delta}(\sigma_n(b))$ for all large $n$ of the subsequence. This gives $p_n\le\sigma_n(a)\ll\phi_{-\delta}(\sigma_n(b))\le\phi_{-\delta}(q_n)$, which is excluded for $n>1/\delta$. And $c(b)\ll c(a)$ would give a closed timelike curve. So no two points of $c$ can be joined by a timelike curve. Then $c$ is a null geodesic up to parametrisation~\cite[Proposition~2.1]{GaL}, hence a null line. By Lemma~\ref{lem:caus}(i) and~(iii) the difference of $t$ at $c(a)$ and $c(b)$ is at most $s_K$ in absolute value. So $c$ lies in a compact set, a contradiction.
+
+\emph{Step 2: almost causal curves. Let $\Lambda=C\Lambda_0$. There is a $j_0>0$ such that $p\ll\phi_{-s}(q)$ for some $s\ge\kappa$, whenever a curve $\sigma$ over $K$ with $\Lambda\le\ell(\sigma)\le2\Lambda$ and $J(\sigma)\le j_0$ leads from $p$ to $q$.} Otherwise there are such curves $\sigma_n$ with $J(\sigma_n)\to0$ for which this fails. After translations a subsequence converges to a causal curve $c$ from $p$ to $q$ with $\ell(c)\ge\Lambda/C=\Lambda_0$. By Step~1 $p\ll\phi_{-s}(q)$ with some $s\ge\kappa$. As $\ll$ is open, this holds for the endpoints of $\sigma_n$ too if $n$ is large, a contradiction.
+
+\emph{Step 3: a linear bound. There are $\varepsilon,A>0$ such that every curve $\sigma$ over $K$ from $(0,x)$ to $(s,x)$, $x\in K$, satisfies}
+\begin{equation}\label{eq:loops}
+s\ge\varepsilon\,\ell(\sigma)-A\,J(\sigma).
+\end{equation}
+All three terms are multiplied by $n$ if we run $n$ times along $\sigma$ (translated in $t$ each time). So we may assume $\ell(\sigma)\ge\Lambda$. Cut $\sigma$ into $m=\lfloor\ell(\sigma)/\Lambda\rfloor$ arcs of equal length, which lies in $[\Lambda,2\Lambda)$. Let $m'$ be the number of arcs with $J>j_0$; then $m'\le J(\sigma)/j_0$. For every other arc, from $p$ to $q$ say, Step~2 gives $p\ll\phi_{-s'}(q)$ with $s'\ge\kappa$. For the $m'$ exceptional arcs $t$ changes by at most $2\Lambda$, so $p\ll\phi_{C_0}(q)$ with $C_0=s_K+2\Lambda$ by Lemma~\ref{lem:caus}(i). Together we get $(0,x)\ll(s'',x)$ with $s''\le s-\kappa(m-m')+C_0m'$. By Lemma~\ref{lem:caus}(ii) $s''>0$, that is, $s>\kappa m-(\kappa+C_0)m'$. As $m\ge\ell(\sigma)/2\Lambda$, this is \eqref{eq:loops} with $\varepsilon=\kappa/2\Lambda$ and $A=(\kappa+C_0)/j_0$.
+
+\emph{Step 4: a time function near a large compact set.} Let $K=K_\varrho$ with $\varrho>R_1$. For a curve $\sigma$ over $K$ along which $t$ grows by $s$ put $I(\sigma)=s-\varepsilon\,\ell(\sigma)+A\,J(\sigma)$. Fix $x_0\in K_{R_1}$ and let
+\[
+u(y)=\inf\{I(\sigma):\sigma\text{ a curve over }K\text{ from }(0,x_0)\text{ to }\R\times\{y\}\},\qquad y\in K .
+\]
+If $\sigma$ is such a curve and $\bar\sigma$ leads from $\R\times\{y\}$ to $\R\times\{x_0\}$, then $I(\sigma)+I(\bar\sigma)\ge0$ by \eqref{eq:loops}. Hence
+\begin{equation}\label{eq:ulow}
+u(y)\ge-I(\bar\sigma),
+\end{equation}
+and $u$ is finite. If $\sigma$ leads from $\R\times\{y\}$ to $\R\times\{z\}$, then $u(z)-u(y)\le I(\sigma)$. For curves with constant $t$ we have $I(\sigma)\le A\,\ell(\sigma)$, so $u$ is Lipschitz. Let $u$ be differentiable at $y$ and let $k=\tau\partial_t+v\in\cC$. For short curves with the initial velocity $k$ we get $\dd u(v)\le\tau-\varepsilon|k|$. So almost everywhere on $K$
+\begin{equation}\label{eq:du}
+(\dd t-\dd u)(k)\ge\varepsilon|k|\qquad\text{for all }k\in\cC .
+\end{equation}
+
+On $K_{R_1}$ there is a bound for $u$ that does not depend on $\varrho$. Indeed, by Lemma~\ref{lem:caus}(i) and compactness there are $\varrho_0$ and $s_1$ such that for all $x,y\in K_{R_1}$ a timelike curve over $K_{\varrho_0}$ leads from $(0,x)$ to $(s,y)$ with some $s\le s_1$. If $\varrho\ge\varrho_0$, such curves give $u\le s_1$ on $K_{R_1}$, and $u\ge-s_1$ by \eqref{eq:ulow}.
+
+\emph{Step 5: cutting off.} Let $\psi=\frac12c_1\bigl(h_1-d(\cdot,K_{R_1})\bigr)_+$ with $h_1$ so large that $\psi>s_1$ on $K_{R_1}$. Now choose $\varrho\ge\varrho_0$ so large that $\psi$ vanishes outside a compact subset of the interior of $K_\varrho$, and take the function $u$ of Step~4. Let $f_0=\max(-\psi,\min(u,\psi))$ on $K_\varrho$ and $f_0=0$ elsewhere. This is a Lipschitz function with compact support, and $f_0=u$ near $K_{R_1}$. Outside $K_{R_1}$ the differential $\dd f_0$ equals $\dd u$, $0$ or $\pm\dd\psi$ almost everywhere, and $|\dd\psi|\le\frac12c_1$. By \eqref{eq:du} and \eqref{eq:c1}, almost everywhere on $S$
+\[
+(\dd t-\dd f_0)(k)\ge\varepsilon'|k|\qquad\text{for all }k\in\cC,\quad \varepsilon'=\min(\varepsilon,\tfrac12c_1).
+\]
+Mollify $f_0$ in finitely many charts with a partition of unity. The mollified differential at $x$ is, up to an error that tends to zero uniformly, an average of the values of $\dd f_0$ at points near $x$. Since $f_0$ is Lipschitz, and since every unit vector of $\cC$ over $x$ is uniformly close to a vector of $\cC$ over each of these points, a sufficiently fine mollification gives a smooth function $f$ with compact support and $(\dd t-\dd f)(k)\ge\frac12\varepsilon'|k|$ for all $k\in\cC$. This is (C$_0$).
+\end{proof}
+
+\subsection{The null energy condition excludes the borderline}
+
+\begin{lemma}\label{lem:noB}
+If an isolated system satisfies the NEC, then case \textup{(B)} of Proposition~\ref{prop:three} does not occur.
+\end{lemma}
+
+\begin{proof}
+Suppose that (B) holds, and let $\eta$ be a null line in a compact subset of $M$. Since $M$ is geodesically complete and satisfies the NEC, Galloway's null splitting theorem~\cite[Theorem~4.1 and Remark~4.2]{Ga} applies; it needs no assumption on causality. It says that the component $\cH$ of $\partial I^+(\eta)$ that contains $\eta$ is also a component of $\partial I^-(\eta)$, and that $\cH$ is a smooth, closed, achronal null hypersurface.
+
+\emph{$\cH$ is compact.} Choose $\varrho\ge R_1$ and $C$ such that $\eta$ lies over $K_\varrho$ and $|t|\le C$ on $\eta$. Let $p=(t,x)\in\cH$ be over a point $x$ with $r(x)>\varrho$ in an end, and let $\delta>0$. Then $(t+\delta,x)\in I^+(p)\subset I^+(\eta)$ and $(t-\delta,x)\in I^-(p)\subset I^-(\eta)$. A timelike curve from a point of $\eta$ to $(t+\delta,x)$ leaves $\R\times K_\varrho$ for the last time at an event where $t>-C-s_{K_\varrho}$, by Lemma~\ref{lem:caus}(iii). After that $t$ grows by at least $c_1(r(x)-\varrho)$, by \eqref{eq:c1}. So $t+\delta>c_1(r(x)-\varrho)-C-s_{K_\varrho}$. In the same way $t-\delta<-c_1(r(x)-\varrho)+C+s_{K_\varrho}$. Hence $c_1(r(x)-\varrho)\le C+s_{K_\varrho}$, and $\cH$ lies over some $K_{\varrho'}$. Let $p_0\in\eta$. For $p\in\cH$ neither $p_0\ll p$ nor $p\ll p_0$ holds, since $\cH$ is disjoint from the open sets $I^\pm(\eta)$. So $t$ is bounded on $\cH$ by Lemma~\ref{lem:caus}(i). As $\cH$ is closed, it is compact.
+
+\emph{Contradiction.} By Lemma~\ref{lem:caus}(i) there are events $q'\ll p_0\ll q$ over points with $r>\varrho'$ in one and the same end. Join $q'$ to $q$ by a timelike curve through $p_0$ that is smooth near $p_0$. It meets $\cH$ only in $p_0$, because $\cH$ is achronal, and it crosses $\cH$ there, because a timelike vector is not tangent to a null hypersurface. Close it by a curve from $q$ to $q'$ over the part $\{r>\varrho'\}$ of the end, which does not meet $\cH$. The result is a closed curve $\zeta$ that meets $\cH$ in exactly one point, transversally. For large $s$ the closed curve $\phi_s\circ\zeta$ does not meet the compact set $\cH$, and it is homotopic to $\zeta$. But a homotopy of closed curves does not change the parity of the number of transversal intersections with a compact hypersurface without boundary. This is a contradiction.
+\end{proof}
+
+The end of $S$ is essential here. On $\R\times S^3$ with $N=1$, $S^3$ round of radius one and $\omega$ dual to a unit field along the Hopf fibres, there are closed null curves along the Hopf circles but no closed timelike curve~\cite[Example~12.10]{Mi2}. Here $|b|=2$ and $\curl B=2B$, and Lemma~\ref{lem:curv} shows that the NEC holds.
+
+\subsection{Type (C)}
+
+\begin{lemma}\label{lem:cauchy}
+In case \textup{(C$_0$)} the level sets of $t-f$ are complete spacelike Cauchy surfaces.
+\end{lemma}
+
+\begin{proof}
+Let $t'=t-f$. As $\dd t'>0$ on $\cC\setminus\{0\}$, the covector $\dd t'$ is timelike and the level sets are spacelike. They are graphs over $S$, and by \eqref{eq:af} and compactness of $K_{R_1}$ the metrics induced on them are bounded below by a positive multiple of $\hh$. So they are complete. An inextendible causal curve has infinite length in both directions, since $\dd t^2+\hh$ is complete, and $t'$ grows along it at least by $\varepsilon$ times the length. So $t'$ takes every real value exactly once.
+\end{proof}
+
+\begin{lemma}\label{lem:topo}
+In case \textup{(C$_0$)}, if the NEC holds, then $S$ is diffeomorphic to $\R^3$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:cauchy} $t-f$ is a Cauchy time function, and it equals $t$ far out. The data induced on its level sets do not depend on time. So by \eqref{eq:af} the ends are asymptotically flat, uniformly to order one with respect to this Cauchy time function, in the sense of~\cite[Section~4]{CGS}. That definition restricts only the data induced on the level sets, and these do not change if $t$ is multiplied by the constant $c$ of an end. By~\cite[Theorem~5.2]{CGS} no causal curve leads from one end to a different one. So Lemma~\ref{lem:caus}(i) implies that $S$ has only one end $E$. By (b) of Definition~\ref{def:iso} $M=I^+(\R\times E)\cap I^-(\R\times E)$, and by~\cite[Theorem~5.3]{CGS} the map $\pi_1(\R\times E)\to\pi_1(M)$ is surjective. As $E\cong\R\times S^2$ is simply connected, so is $S$. Adding a point at infinity gives a closed simply connected $3$-manifold. By the Poincar\'e conjecture, proved by Perelman~\cite{Pe}, it is homeomorphic to $S^3$. In dimension three homeomorphic smooth manifolds are diffeomorphic~\cite{Moi}, and the complement of a point in $S^3$ is $\R^3$.
+\end{proof}
+
+\begin{lemma}\label{lem:mass}
+In case \textup{(C$_0$)}, if the DEC holds, then the mass is nonnegative. If it is zero, $(M,g)$ is Minkowski space.
+\end{lemma}
+
+\begin{proof}
+Let $\Sigma_0$ be the level set $t-f=0$. By \eqref{eq:af} its induced metric is $\delta+O_2(r^{-1})$ near infinity, with the same mass as $h$. Its second fundamental form is $O(r^{-2-\alpha})$, because the shift $-N^2\omega$ is $O_2(r^{-1-\alpha})$ and nothing depends on $t$. So its ADM momentum vanishes. The energy and momentum densities are $O(r^{-3-\alpha})$. Hence the positive mass theorem in the form of~\cite[Theorem~4.1]{BC} applies to $\Sigma_0$. It says that the mass is nonnegative. It also says that, if the mass is zero, the energy and momentum densities on $\Sigma_0$ vanish and $\Sigma_0$ with its first and second fundamental forms is isometric to a spacelike hypersurface of Minkowski space.
+
+Let the mass be zero. If $T(n,n)=0$ for the unit normal $n$, the DEC implies $T=0$ at this point. So $\Ric=0$ on $\Sigma_0$. By the equations of Gauss and Codazzi the components of the curvature tensor with at most one normal argument vanish on $\Sigma_0$, and then the remaining components vanish because $\Ric=0$. By stationarity $(M,g)$ is flat. It is also simply connected by Lemma~\ref{lem:topo} and geodesically complete, so it is Minkowski space~\cite[Chapter~8, Proposition~23]{ON}.
+\end{proof}
+
+\subsection{End of the proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dich} and Corollary~\ref{cor:exotic}]
+By Proposition~\ref{prop:three} and Lemma~\ref{lem:noB}, (C$_0$) or (V) holds. In case (C$_0$) Lemmas~\ref{lem:cauchy}, \ref{lem:topo} and~\ref{lem:mass} give all statements in (C); note that the DEC implies the NEC. In case (C) $t-f$ grows along all future-directed causal curves, so there is no closed timelike curve. In case (V) there are closed timelike curves. So exactly one of the two cases occurs.
+
+Let $g_s$ be a family as in the theorem. If $g_{s_0}$ is of type (V), it has a closed timelike curve. This curve is timelike for $g_s$ too if $s$ is close to $s_0$, and then $g_s$ is of type (V) by Lemma~\ref{lem:caus}(ii). Let $g_{s_0}$ be of type (C), with $f$ and $\varepsilon$ as in (C$_0$). The metric $g_{s_0}$ and its inverse are bounded over $S$. So for $s$ close to $s_0$ every causal vector of $g_s$ of length $1$ is as close as we like to a causal vector of $g_{s_0}$, uniformly over $S$, and $\dd t-\dd f$ does not vanish on it. Hence $t-f$ is strictly monotone along the causal curves of $g_s$, and $g_s$ is of type (C). So both types are open conditions on $s$. Since $[0,1]$ is connected, only one of them occurs.
+
+The corollary is the contrapositive of the statements in (C).
+\end{proof}
+
+\section{Prescribed exteriors: proof of Theorem~\ref{thm:ext}}\label{sec:ext}
+
+We first build an isolated system of type (V) in which each end has a Schwarzschild metric with a dipole twist. Then we surround it, in each end and at a very large distance, with a thin layer of dust and pass to the prescribed exterior.
+
+\subsection{A dipole on the Schwarzschild metric}
+
+\begin{lemma}\label{lem:dip}
+Let $m,\beta\in\R$, $c>0$ and $f=1-2m/R$ on $\{R>\max(0,2m)\}\times S^2$. For
+\[
+N=c\sqrt f,\qquad h=\frac{\dd R^2}f+R^2(\dd\theta^2+\sin^2\!\theta\,\dd\varphi^2),\qquad \omega=\frac{\beta\sin^2\!\theta\,\dd\varphi}{R-2m}
+\]
+the Einstein tensor of $-N^2(\dd t+\omega)^2+h$ is $\cQ_{NB}$. In particular $G(e_0,\widehat X)=0$.
+\end{lemma}
+
+\begin{proof}
+For $\omega=0$ this is the Schwarzschild metric. So $R_h=0$ and $G^h+N^{-1}(\Delta N\,h-\nabla^2N)=0$, and by Lemma~\ref{lem:curv} only \eqref{eq:G0i} remains to be checked. Let $\omega=P(R)\sin^2\!\theta\,\dd\varphi$. Then $F_{R\varphi}=P'\sin^2\!\theta$ and $F_{\theta\varphi}=2P\sin\theta\cos\theta$. With the volume density $f^{-1/2}R^2\sin\theta$ of $h$, the only component of $\nabla_j(N^3F^{ij})$ that does not vanish identically is $i=\varphi$, and it is a multiple of
+\[
+\partial_R(f^2P')\,\sin\theta+\partial_\theta\Bigl(\frac{2fP\cos\theta}{R^2}\Bigr)=\sin\theta\,\Bigl[(f^2P')'-\frac{2fP}{R^2}\Bigr].
+\]
+For $P=\beta/(R-2m)=\beta/(Rf)$ we have $f^2P'=-\beta/R^2$, and both terms in the bracket are $2\beta/R^3$.
+\end{proof}
+
+\subsection{The core}\label{sec:core}
+
+Let $S=\Sb\setminus\{p_1,\dots,p_k\}$ and put $m_i=M_i-1$.
+
+\emph{The twist.} By a theorem of Martinet~\cite[Theorem~3.6]{Ge}, $\Sb$ carries a contact form $\alpha_0$, that is, $\alpha_0\wedge\dd\alpha_0$ has no zeros. In particular $\dd\alpha_0$ has no zeros. By Darboux's theorem~\cite[Theorem~2.24]{Ge} there are coordinates $(x,y,z)$ near $p_i$ with $\alpha_0=\dd z+x\,\dd y=\dd\bigl(z+\frac12xy\bigr)+\frac12(x\,\dd y-y\,\dd x)$. Subtract from $\alpha_0$ the differential of a function that equals $z+\frac12xy$ near $p_i$ for each $i$. This gives a $1$-form $\alpha$ on $\Sb$ with $\dd\alpha=\dd\alpha_0$ and
+\[
+\alpha=\tfrac12(x\,\dd y-y\,\dd x)=\tfrac12\varsigma^2\sin^2\!\theta\,\dd\varphi\qquad\text{for }\varsigma=|(x,y,z)|\le2b
+\]
+with some $b>0$. We use $R=b^2/\varsigma$ as a coordinate in the $i$-th end of $S$. Then $\alpha=P(R)\sin^2\!\theta\,\dd\varphi$ with $P=\frac12b^4R^{-2}$ for $R\ge\frac b2$. For any positive function $P$ with $P'<0$ the form $P(R)\sin^2\!\theta\,\dd\varphi$ has nowhere vanishing derivative $P'\sin^2\!\theta\,\dd R\wedge\dd\varphi+2P\cos\theta\,(\sin\theta\,\dd\theta\wedge\dd\varphi)$: at points with $\cos\theta\ne0$ the second term is not zero, and at points with $\cos\theta=0$ the first one is not zero. So we may change $P$ on $\{R>b\}$ and arrange that
+\begin{equation}\label{eq:Pend}
+P=\frac{\beta_i}{R-2m_i}\qquad\text{for }R\ge R_1,
+\end{equation}
+where $R_1>b+2|m_i|$ and $\beta_i>0$ is so small that a strictly decreasing interpolation exists. We keep the name $\alpha$ for the new form on $S$. Its derivative has no zeros.
+
+\emph{The metric.} Let $h_0$ be a Riemannian metric on $S$ that equals $\dd R^2/f_i+R^2\dd\Omega^2$ with $f_i=1-2m_i/R$ for $R\ge R_1$ in the $i$-th end. For $c\in[\frac12,1]$ let $N_c$ be a positive function on $S$, depending smoothly on $c$, with $N_c=c\sqrt{f_i}$ for $R\ge R_1$ in the $i$-th end. Consider
+\begin{equation}\label{eq:core}
+g_{c}=-N_c^2(\dd t+\lambda\alpha)^2+h_0 .
+\end{equation}
+Let $S_1$ be the compact complement of the regions $R>R_1$ in the ends. In an orthonormal frame on $S_1$ the Einstein tensor of $g_c$ is $\lambda^2\cQ_b+E$, where $b=N_cB_\alpha$ is bounded away from zero and $|E|\le C(1+\lambda)$, uniformly in $c$. By Lemma~\ref{lem:cones}(iii) there is a $\lambda_0$ such that the DEC and the SEC hold on $S_1$ for all $\lambda\ge\lambda_0$ and all $c$. In the ends, for $R\ge R_1$, they hold by Lemmas~\ref{lem:dip} and~\ref{lem:cones}(iii). Finally, since $\dd\alpha\ne0$, there is a closed curve $\gamma_0$ in $S_1$ with $\int_{\gamma_0}\alpha>0$. We fix $\lambda\ge\lambda_0$ so large that
+\begin{equation}\label{eq:g0}
+\ell(\gamma_0)-\lambda\int_{\gamma_0}\alpha<0\qquad\text{for all }c\in[\tfrac12,1] ,
+\end{equation}
+where $\ell$ is the length with respect to $N_c^{-2}h_0$. From now on $\lambda$, $\alpha$, $h_0$ and $R_1$ are fixed. All constants below may depend on them, but not on $\varepsilon$.
+
+\subsection{The dust layer}
+
+We work in one end and drop the index $i$, so $m=M-1$ and $f=1-2m/R$. Let $\sigma\ge0$ be a smooth function on $\R^3$ that depends only on $s=|y|$, is positive exactly for $\frac14<s<1$, is nondecreasing for $s\le\frac12$ and nonincreasing for $s\ge\frac34$, and has $\int\sigma=1$. Put
+\[
+\Phi(y)=\frac m{|y|}+\int_{\R^3}\frac{\sigma(y')}{|y-y'|}\,\dd^3y',\qquad \kappa=\int_{\R^3}\frac{\sigma(y')}{|y'|}\,\dd^3y' .
+\]
+Then $\Delta\Phi=-4\pi\sigma$ for $y\ne0$, and
+\begin{equation}\label{eq:Phi}
+\Phi=\frac M{|y|}\ \text{ for }|y|\ge1,\qquad \Phi=\frac m{|y|}+\kappa\ \text{ for }|y|\le\tfrac14 .
+\end{equation}
+Let $\psi_E=\Phi-M/|y|$ and $\psi_I=\Phi-m/|y|-\kappa$. For a function $\psi$ we write $\|\psi\|_2(y)$ for the sum of the absolute values of its partial derivatives of order at most two at $y$.
+
+\begin{lemma}\label{lem:psi}
+There is a constant $C$ with $\|\psi_E\|_2\le C\sigma$ for $|y|\ge\frac34$ and $\|\psi_I\|_2\le C\sigma$ for $0<|y|\le\frac12$.
+\end{lemma}
+
+\begin{proof}
+$\psi_E$ is radial, $\Delta\psi_E=-4\pi\sigma$ and $\psi_E=0$ for $s\ge1$. So $s^2\psi_E'(s)=4\pi\int_s^1\sigma(u)u^2\,\dd u$. For $s\ge\frac34$ we have $\sigma(u)\le\sigma(s)$ in the integral, hence $|\psi_E'(s)|\le C\sigma(s)$ and $|\psi_E(s)|\le\int_s^1|\psi_E'|\le C\sigma(s)$. The second derivatives are bounded by $C(|\psi_E''|+|\psi_E'|)$, and $\psi_E''=-\frac2s\psi_E'-4\pi\sigma$. The proof for $\psi_I$ is the same with $-s^2\psi_I'(s)=4\pi\int_0^s\sigma(u)u^2\,\dd u$.
+\end{proof}
+
+For small $\varepsilon>0$ we place the layer at the radius $1/\varepsilon$. We describe the metric in the rescaled coordinates $y=\varepsilon x$ and $\hat t=\varepsilon t$ and multiply it by $\varepsilon^2$. This does not affect the energy conditions.
+
+\emph{The exterior.} In these coordinates the exterior metric is $\varepsilon^2\cE=-N_E^2(\dd\hat t+\omega_E)^2+h_E$, where $N_E$ and the components of $h_E$ and $\omega_E$ at $y$ are those of $N$, $h$ and $\omega$ in \eqref{eq:ext} at $x=y/\varepsilon$. By \eqref{eq:extaf}, in $C^2$ on compact subsets of $\{y\ne0\}$,
+\begin{equation}\label{eq:outer}
+N_E=1-\frac{\varepsilon M}{|y|}+O(\varepsilon^2),\qquad h_E=\Bigl(1+\frac{2\varepsilon M}{|y|}\Bigr)\delta+O(\varepsilon^2),\qquad \omega_E=O(\varepsilon^2).
+\end{equation}
+
+\emph{The core.} Let $\bar x$ be the isotropic coordinate of the Schwarzschild metric in the end of the core, so that $R=|\bar x|\bigl(1+\frac m{2|\bar x|}\bigr)^2$. We put
+\[
+\bar x=\frac{z\,y}\varepsilon,\qquad z=1+\varepsilon\kappa,\qquad c=1-\varepsilon\kappa,\qquad u=\frac{\varepsilon m}{2z|y|}=\frac m{2|\bar x|}.
+\]
+Since $\sqrt f=\frac{1-u}{1+u}$ and $R-2m=|\bar x|(1-u)^2$, the metric $\varepsilon^2g_c$ is $-N_I^2(\dd\hat t+\omega_I)^2+h_I$ with
+\begin{equation}\label{eq:inner}
+N_I=(1-\varepsilon\kappa)\frac{1-u}{1+u},\qquad h_I=z^2(1+u)^4\,\delta,\qquad \omega_I=\frac{\varepsilon^2\lambda\beta\,\sin^2\!\theta\,\dd\varphi}{z|y|(1-u)^2}
+\end{equation}
+in the region $R\ge R_1$, which contains $\{|y|\ge\frac18\}$ if $\varepsilon$ is small. Hence, in $C^2$ on compact subsets of $\{|y|\ge\frac18\}$,
+\begin{equation}\label{eq:innerexp}
+N_I=1-\varepsilon\Bigl(\frac m{|y|}+\kappa\Bigr)+O(\varepsilon^2),\quad h_I=\Bigl(1+2\varepsilon\Bigl(\frac m{|y|}+\kappa\Bigr)\Bigr)\delta+O(\varepsilon^2),\quad \omega_I=O(\varepsilon^2).
+\end{equation}
+
+\emph{The glued metric.} Let $\chi$ be a smooth function of $|y|$ with $\chi=0$ for $|y|\le\frac12$ and $\chi=1$ for $|y|\ge\frac34$. For $|y|\ge\frac18$ define $\bar g=-N^2(\dd\hat t+\omega)^2+h$ by
+\begin{align*}
+N&=(1-\chi)(N_I-\varepsilon\psi_I)+\chi(N_E-\varepsilon\psi_E),\\
+h&=(1-\chi)(h_I+2\varepsilon\psi_I\delta)+\chi(h_E+2\varepsilon\psi_E\delta),\qquad \omega=(1-\chi)\omega_I+\chi\omega_E .
+\end{align*}
+By \eqref{eq:Phi}, $\bar g$ equals $\varepsilon^2g_c$ for $|y|\le\frac14$ and $\varepsilon^2\cE$ for $|y|\ge1$. By \eqref{eq:outer} and \eqref{eq:innerexp}, for $\frac18\le|y|\le2$,
+\begin{equation}\label{eq:glued}
+N=1-\varepsilon\Phi+O(\varepsilon^2),\qquad h=(1+2\varepsilon\Phi)\delta+O(\varepsilon^2),\qquad \omega=O(\varepsilon^2)\qquad\text{in }C^2 .
+\end{equation}
+
+\begin{lemma}\label{lem:layer}
+If $\varepsilon$ is small enough, then $\bar g$ satisfies the DEC and the SEC for $\frac14\le|y|\le1$.
+\end{lemma}
+
+\begin{proof}
+We use the coordinates $y$ and the frame $e_0,\widehat X_i$ of $\bar g$, where $X_i$ is obtained from $\partial_{y_i}$ by the Gram--Schmidt process. For data $(N,h,\omega)$ let $j$ be the vector of the values at $y$ of the components of $N,h,\omega$ and of their partial derivatives up to order two. The frame components of $G$ are $G_{ab}=\Gamma_{ab}(j)$ with a function $\Gamma$ that is smooth (in fact algebraic) where $N>0$ and $h>0$, and that does not depend on $y$ otherwise. Let $j_0$ be the vector for flat space, $N=1$, $h=\delta$, $\omega=0$. For a function $\psi$ let $p(\psi)$ be the vector for the triple $(-\psi,2\psi\delta,0)$; it is linear in $\psi$ and $|p(\psi)|\le C\|\psi\|_2$. Lemma~\ref{lem:curv} gives the linearisation at flat space,
+\begin{equation}\label{eq:lin}
+D\Gamma(j_0)\,p(\psi)=-2\,\Delta\psi\;e^0\otimes e^0 ,
+\end{equation}
+because to first order in $\psi$ we have $R_h=-4\Delta\psi$, $G^h=\Delta\psi\,\delta-\nabla^2\psi$ and $\Delta N\,\delta-\nabla^2N=-(\Delta\psi\,\delta-\nabla^2\psi)$. All constants $C$ and all $O$-terms below are uniform on the region considered, which is compact in $y$, and are independent of $\varepsilon$.
+
+\emph{The middle, $\frac12\le|y|\le\frac34$.} By \eqref{eq:glued} the vector of $\bar g$ is $j_0+\varepsilon p(\Phi)+O(\varepsilon^2)$. As $\Gamma(j_0)=0$, \eqref{eq:lin} gives $G=8\pi\varepsilon\sigma\,e^0\otimes e^0+O(\varepsilon^2)$. Here $\sigma$ is bounded below by a positive constant. So Lemma~\ref{lem:cones}(iii) applies if $\varepsilon$ is small.
+
+\emph{The outer part, $\frac34\le|y|\le1$.} Here $\sigma$ tends to zero, so an error of order $\varepsilon^2$ would not be good enough. We have to bound the error by $\varepsilon^2\sigma$. Let $j_E$ be the vector of the exterior data $(N_E,h_E,\omega_E)$. By \eqref{eq:outer} $j_E=j_0+O(\varepsilon)$. The vector of $\bar g$ is $j_E+\varepsilon p$ with $p=p(\psi_E)$, and $|p|\le C\sigma$ by Lemma~\ref{lem:psi}. Since $\cE$ is a vacuum solution, $\Gamma(j_E)=0$ exactly. Hence
+\[
+G=\varepsilon\int_0^1D\Gamma(j_E+\tau\varepsilon p)\,p\,\dd\tau=\varepsilon D\Gamma(j_0)\,p+O(\varepsilon^2)\,|p|=8\pi\varepsilon\sigma\;e^0\otimes e^0+E,\qquad |E_{ab}|\le C\varepsilon^2\sigma ,
+\]
+because $|j_E+\tau\varepsilon p-j_0|\le C\varepsilon$ and $D\Gamma$ is Lipschitz near $j_0$. If $C\varepsilon\le8\pi/25$, Lemma~\ref{lem:cones}(iii) applies with $s=8\pi\varepsilon\sigma$. This includes the points with $\sigma=0$, where $E=0$.
+
+\emph{The inner part, $\frac14\le|y|\le\frac12$.} Here $(N,h,\omega)=(N_I,h_I,\omega_I)+\varepsilon(-\psi_I,2\psi_I\delta,0)$, and $|p(\psi_I)|\le C\sigma$. By Lemma~\ref{lem:curv} $G$ is the sum of three parts. The static part depends only on $N$ and $h$ and is the Einstein tensor for $\omega=0$. Since $-N_I^2\dd\hat t^2+h_I$ is a vacuum solution, the computation for the outer part shows that it is $8\pi\varepsilon\sigma\,e^0\otimes e^0+E'$ with $|E'_{ab}|\le C\varepsilon^2\sigma$. The momentum part \eqref{eq:G0i} is linear in the derivatives of $\omega_I$ of order one and two, which are $O(\varepsilon^2)$, with coefficients that are smooth functions of the values and first derivatives of $N$ and $h$. It vanishes for $\psi_I=0$ by Lemma~\ref{lem:dip}. So it is $O(\varepsilon^2)\cdot\varepsilon|p(\psi_I)|=O(\varepsilon^3\sigma)$. The third part is $\cQ_{NB}$, and we keep it as it is. Hence $G=(8\pi\varepsilon\sigma\,e^0\otimes e^0+E'')+\cQ_{NB}$ with $|E''_{ab}|\le C\varepsilon^2\sigma$. By Lemma~\ref{lem:cones}(iii) both summands satisfy the DEC and the SEC if $\varepsilon$ is small, and by Lemma~\ref{lem:cones}(ii) so does their sum.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ext}]
+Use the same $\sigma$ and the same $\varepsilon$ in all ends. Then $\kappa$ and $c=1-\varepsilon\kappa$ are the same in all ends, and $c\in[\frac12,1]$ if $\varepsilon$ is small. So the core \eqref{eq:core} satisfies the DEC and the SEC and contains a closed curve with $L<0$ by \eqref{eq:g0}. The metric $g=\varepsilon^{-2}\bar g$ equals $g_c$ inside the layers and $\cE_i$ outside, where $|x|\ge1/\varepsilon$. It is smooth, $\partial_t$ is timelike everywhere, and by Lemma~\ref{lem:layer} the metric satisfies the DEC and the SEC in the layers. By \eqref{eq:extaf} and Lemma~\ref{lem:caus}(iv) it is an isolated system of type (V).
+\end{proof}
+
+\section{Remarks}\label{sec:rem}
+
+\subsection{A decomposition of the tensor of (\ref{eq:tm})}\label{sec:matter}
+
+Let $A=\frac12(\dd t+\omega)$ and $F=\dd A=\frac12\dd\omega$ for the metric \eqref{eq:tm}. For the observers at rest $F$ is a magnetic field $\frac12B$ without an electric field. In Gaussian units its energy density is $|B|^2/32\pi$ and its stresses are exactly the $T_{ij}$ in \eqref{eq:mech}. What remains of $T$ has no stresses in the rest frame, the energy density $|B|^2/16\pi$ and the energy current $\curl B/16\pi$. Let $P=(|B|^2,\curl B)/16\pi$ be its energy--momentum vector with respect to $\partial_t$. Then
+\begin{equation}\label{eq:maxwell}
+\nabla_\nu F^{\mu\nu}=4\pi J^\mu\qquad\text{with}\qquad J=2P .
+\end{equation}
+Indeed, $\xi=\partial_t$ is a Killing field with $\xi_\mu\dd x^\mu=-(\dd t+\omega)$, so $F_{\mu\nu}=-\nabla_\mu\xi_\nu$ and $\nabla^\nu F_{\mu\nu}=\nabla^\nu\nabla_\nu\xi_\mu=-\Ric_{\mu\nu}\xi^\nu$, and \eqref{eq:maxwell} follows from Lemma~\ref{lem:curv}. So $T$ is the sum of the tensor of a Maxwell field and a remainder whose current with respect to $\partial_t$ is proportional to the electric current. This is an identity for the metric \eqref{eq:tm}. It supplies no equation of motion for the remainder and no microscopic model of charged matter.
+
+\emph{Numbers.} If lengths are measured in units of some length $a$, the energy density at the centre is $764\,a^{-2}$. For $a=1$ light year this corresponds to a mass density of $0.011\,\mathrm{kg/m^3}$, one hundredth of the density of air. One lap on the circle $x^2+y^2=a^2$, $z=0$ close to the speed of light leads up to $171$ years into the past. The circles about the axis are timelike in the region $6400\,\varrho^2>(1+r^2)^3$, with lengths in units of $a$, which reaches out to $\varrho=8.9\,a$. These numbers describe the metric. They are not a design.
+
+\subsection{A family that shows the gap}
+
+Replace $80$ in \eqref{eq:tm} by $\lambda\ge0$. All these metrics are isolated systems, $\lambda=0$ is Minkowski space, and $\lambda=80$ is of type (V). By Theorem~\ref{thm:dich} the NEC must fail for some $\lambda$ in between. At $r=0$ we have $B=2\lambda e_z$ and $\curl B=8\lambda e_z$, so $\Ric(k,k)=2\lambda^2-8\lambda$ for the null vector $k=e_0+\hat e_z$, and the NEC fails for $0<\lambda<4$. The circles about the axis are timelike for some radius if and only if $\lambda>\frac32\sqrt3$. By Corollary~\ref{cor:exotic} every member of the family that satisfies the DEC, except $\lambda=0$, is of type (V), as all masses are zero.
+
+\subsection{The role of the assumptions in Theorem~\ref{thm:rot}}
+
+Proposition~\ref{prop:cone} does not use asymptotic flatness directly. It needs only that the set where the circles are causal is compact in $Q$. This set is unbounded for van Stockum's cylinder and for G\"odel's universe. In Bonnor's cloud of rotating dust~\cite{CK}, which is asymptotically flat, and in the inner region of the Kerr metric it reaches a singularity. All these spacetimes satisfy the NEC.
+
+\subsection{Open questions}
+
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item Is there a solution of type (V) for a standard matter model, for example a charged fluid with its electromagnetic field, or collisionless particles?
+\item Does Theorem~\ref{thm:dich} extend to the regions outside the horizons of stationary black holes?
+\item Which conditions beyond the DEC and the SEC, if any, exclude type (V)? A bound on the ratio of the energy current to the energy density does not suffice: in the family above this ratio tends to $0$ uniformly as $\lambda\to\infty$.
+\item Is there a field, or a coupling to the metric, for which an isolated system of type (V) is stable in a useful sense? Appendix~\ref{app:scalar} speaks against it for scalar test fields. How do quantum fields behave on such a spacetime, which has no Cauchy horizon where their energy could diverge?
+\end{enumerate}
+
+\section{Verification and research-system disclosure}\label{sec:ver}
+
+\emph{What is machine checked.} Two scalar inequalities are proved in Lean~4 with mathlib: \eqref{eq:Lflat} for all real $s\ge1$, $0\le w\le1$, with $D$ and $C$ defined by \eqref{eq:D} and \eqref{eq:C}, and \eqref{eq:Lwarp} for all real $\xi,w\in[0,1]$, with $U$ and $V$ defined by \eqref{eq:U} and \eqref{eq:V}. The proofs use only the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}, and no \texttt{sorry}. These are the inequalities that give the strict DEC and SEC in Theorem~\ref{thm:expl} at every point.
+
+\emph{What is not machine checked.} Everything else. In particular, Lean does not check that $D,C,U,V$ come from the curvature of the metrics, the algebra of Lemma~\ref{lem:cones}, completeness, asymptotic flatness, causality, or Theorems~\ref{thm:dich}, \ref{thm:rot} and~\ref{thm:ext}. For these the proofs in the text are the evidence.
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Statement & Lean declarations \\
+\midrule
+\eqref{eq:Lflat} & \texttt{Challenge.flat}, proved by \texttt{Solution.flatMargin} \\
+\eqref{eq:Lwarp} & \texttt{Challenge.warped}, proved by \texttt{Solution.warpedMargin} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\emph{Code.} The files are released with this paper at
+\begin{center}\small\codeurl.\end{center}
+The command \texttt{LEAN\_PROJECT=<dir> bash lean/replay.sh}, where \texttt{<dir>} is a Lake project with the toolchain and mathlib commit named in \path{lean/STATEMENTS.md}, checks the Lean files \texttt{Challenge.lean}, \texttt{Solution.lean} and \texttt{Verify.lean}. The script \path{paper/verify_time_machines.py} uses only the Python standard library. In exact rational arithmetic it compares the Ricci components of Lemma~\ref{lem:curv} and equation \eqref{eq:slope} with a direct computation of the curvature at random rational $2$-jets. It does the same at rational points for the Einstein tensors of \eqref{eq:tm} and \eqref{eq:wh}, for the energy and momentum density of the dipole in Lemma~\ref{lem:dip}, and for \eqref{eq:maxwell}. For general $N$ it does not test the Einstein components of Lemma~\ref{lem:curv} separately, and it does not test the stresses of the dipole. It includes controls that must fail and a floating-point illustration of the dust layer with Kerr exteriors. Such tests at sample points are not proofs. The script \path{paper/scalar_mode_illustration.py} produces the number quoted in Appendix~\ref{app:scalar}.
+
+\emph{Disclosure.} Beyond, an AI research system operated by Nth Research Collective, produced the proofs, the code and the text of this paper with the author, who takes responsibility for them. The checks above and the reviews made during the work were automated. No human referee has checked the proofs. The literature was used as follows. The texts of~\cite{C68,Ev,Moi,ON,T76,T77,Wa} were not consulted. Of~\cite{AGH,Bac1,B02,BS,Haw} only the abstracts were read. The other works, except the author's own~\cite{DA}, were consulted only in part. The standard results for which we cite~\cite{Ev,Moi,ON,Pe,Wa} are taken from general knowledge.
+
+\appendix
+
+\section{A growing scalar mode}\label{app:scalar}
+
+This appendix supports item 4 of Section~\ref{sec:not}. No theorem depends on it. Growing modes on such spacetimes are not new. Bachelot~\cite[Theorem~1.7]{Bac} considered the metrics $-(\dd t-C\,\dd\varphi)^2+\delta$ on $\R^4$ with an axisymmetric function $C\ge0$ of compact support that vanishes near the axis, and the wave equation with a compactly supported axisymmetric potential. He proved that there are infinitely many growing modes $e^{\lambda t}v$, $\lambda>0$, if some circle about the axis is a closed timelike curve. The proposition below gives only one mode, but it needs no symmetry and allows a lapse, a curved metric $h$, a mass $\mu$ and several ends.
+
+\begin{proposition}\label{prop:mode}
+Let $(M,g)$ be an isolated system of type \textup{(V)} for which \eqref{eq:g} holds on all of $M$ with $N>0$, and let $\mu\ge0$. Then there are $\varepsilon>0$ and a smooth function $\psi>0$ on $S$ with $\int_S(|\nabla\psi|_h^2+\psi^2)<\infty$ such that $\Phi=e^{\varepsilon t}\psi$ solves $\Box_g\Phi=\mu^2\Phi$ on $M$.
+\end{proposition}
+
+By Theorems~\ref{thm:expl} and~\ref{thm:ext} the hypotheses hold for all examples in this paper. Since a spacetime of type (V) has no initial surface, the proposition does not say that some initial data evolve badly. It says that there is a solution with finite $H^1$ norm on $S$ at each $t$ that tends to zero as $t\to-\infty$ and grows without bound as $t\to\infty$. Its conserved Killing energy is zero, as it must be for a mode that grows exponentially.
+
+\begin{proof}
+All integrals, gradients and norms refer to $h$. A direct computation with $\sqrt{|g|}=N\sqrt h$ gives $\Box_g(e^{\varepsilon t}\psi)-\mu^2e^{\varepsilon t}\psi=-N^{-1}e^{\varepsilon t}P_\varepsilon\psi$ with
+\[
+P_\varepsilon\psi=-(\diver-\varepsilon\,\omega\cdot)\bigl[N(\nabla\psi-\varepsilon\psi\,\omega)\bigr]+(\varepsilon^2N^{-1}+\mu^2N)\psi .
+\]
+Its quadratic form on real functions with compact support is
+\begin{equation}\label{eq:Beps}
+\int\psi P_\varepsilon\psi=\int N|\nabla\psi|^2+\varepsilon^2(N^{-1}-N|\omega|^2)\psi^2+\mu^2N\psi^2 .
+\end{equation}
+
+\emph{Step 1: large $\varepsilon$. There are a compact set $U\subset S$ and an $\varepsilon^*>0$ such that no $v>0$ defined near $U$ satisfies $P_{\varepsilon^*}v\ge0$ on $U$.} The projection of a closed timelike curve to $S$ is a closed curve with $L<0$. We can make it smooth, run through it twice if it reverses the orientation of $S$, and perturb it to an embedded curve $\gamma$, all with $L(\gamma)<0$. It has a tubular neighbourhood $\gamma\times\{|p|\le\rho\}$, $p\in\R^2$, with a coordinate $\tau\in\R/\mathbb Z$ along $\gamma$. Let $J\,\dd\tau\,\dd p$ be the volume measure. Rescaling $p$ by a function of $\tau$ we arrange that $J=|\partial_\tau|$ at $p=0$. Let $U$ be this neighbourhood and suppose that $v>0$ and $P_\varepsilon v\ge0$ on $U$. For $X=\nabla\log v-\varepsilon\omega$ this says
+\[
+\diver(NX)+N|X|^2\le\varepsilon^2N^{-1}+\mu^2N .
+\]
+Let $\eta=\eta(p)$ be a smooth function with support in $\{|p|<\rho\}$. We multiply by $\eta^2$, integrate by parts, and get for $Z=\eta X-\nabla\eta$
+\[
+\int N|Z|^2\le\int\eta^2(\varepsilon^2N^{-1}+\mu^2N)+\int N|\nabla\eta|^2 .
+\]
+Let $Y=-\varepsilon(NJ)^{-1}\partial_\tau$. Since $\eta$ does not depend on $\tau$ and $\log v$ has no circulation along the closed curves $\gamma_p$, $p=\mathrm{const}$,
+\[
+\int N\langle Z,\eta Y\rangle=-\varepsilon\int\eta^2\Bigl(\int_{\gamma_p}\langle X,\partial_\tau\rangle\,\dd\tau\Bigr)\dd p=\varepsilon^2\int\eta^2\Bigl(\int_{\gamma_p}\omega\Bigr)\dd p .
+\]
+With $2\langle Z,\eta Y\rangle\le|Z|^2+\eta^2|Y|^2$ we obtain, after division by $\varepsilon^2$,
+\[
+0\le\int\eta(p)^2\,\Lambda(p)\,\dd p+O(\varepsilon^{-2}),\qquad \Lambda(p)=\int_0^1\Bigl(\frac{|\partial_\tau|^2}{NJ}+\frac JN-2\omega(\partial_\tau)\Bigr)\dd\tau .
+\]
+The function $\Lambda$ is continuous and $\Lambda(0)=2L(\gamma)<0$. If $\eta\ne0$ has its support so close to $p=0$ that $\Lambda<L(\gamma)$ there, this is false for large $\varepsilon$.
+
+\emph{Step 2: small $\varepsilon$.} By \eqref{eq:af} there is a compact set $K\subset S$ with nonempty interior such that $N|\omega|\le\frac12$ off $K$. We use the inequality
+\begin{equation}\label{eq:hardy}
+\int_K\psi^2\le C\int_SN|\nabla\psi|^2\qquad\text{for all Lipschitz functions $\psi$ with compact support.}
+\end{equation}
+To prove it, let $\varrho$ be large and $x=\varrho\vartheta$ a point of an end. Then $\psi(\varrho\vartheta)=-\int_\varrho^\infty\partial_r\psi\,\dd r$, so $\psi(\varrho\vartheta)^2\le\varrho^{-1}\int_\varrho^\infty(\partial_r\psi)^2r^2\,\dd r$. This bounds $\int\psi^2$ over a shell in the end by the right side of \eqref{eq:hardy}. The Poincar\'e--Friedrichs inequality on a compact connected set that contains $K$ and the shell gives \eqref{eq:hardy}. Let $C_1$ be an upper bound for $N|\omega|^2$ on $K$. Then the form \eqref{eq:Beps} is at least $(1-\varepsilon^2CC_1)\int N|\nabla\psi|^2$. So there is an $\varepsilon_1\in(0,\varepsilon^*)$ such that it is positive for $0\le\varepsilon\le\varepsilon_1$ and $\psi\ne0$.
+
+\emph{Step 3: modes with mirrors.} Let $D\subset S$ be a bounded connected domain with smooth boundary that contains $K\cup U$. The operator $P_\varepsilon$ with Dirichlet condition on $\partial D$ has a real principal eigenvalue $\nu(\varepsilon)$, which is simple, depends continuously on $\varepsilon$ and has an eigenfunction that is positive in $D$. This is~\cite[Section~6.5]{Ev} applied to $P_\varepsilon$ plus a large constant, which makes the coefficient of order zero positive and only shifts the eigenvalues; continuity follows from simplicity. By Step~2 $\nu(\varepsilon_1)>0$. By Step~1 $\nu(\varepsilon^*)<0$, since otherwise the eigenfunction $v$ would satisfy $P_{\varepsilon^*}v=\nu v\ge0$. So $\nu(\varepsilon_D)=0$ for some $\varepsilon_D\in(\varepsilon_1,\varepsilon^*)$. The bounds $\varepsilon_1,\varepsilon^*$ do not depend on $D$.
+
+\emph{Step 4: no mirrors.} Let $D_1\subset D_2\subset\dots$ be such domains with union $S$, and let $\varepsilon_j=\varepsilon_{D_j}$ and $\psi_j>0$ be the values and eigenfunctions from Step~3, extended by zero and normalised by $\int_K\psi_j^2=1$. Since \eqref{eq:Beps} vanishes for $\psi_j$ and $N^{-1}-N|\omega|^2\ge\frac34N^{-1}$ off $K$,
+\[
+\int_SN|\nabla\psi_j|^2+\tfrac34\varepsilon_1^2\int_{S\setminus K}N^{-1}\psi_j^2\le(\varepsilon^*)^2C_1 .
+\]
+So $(\psi_j)$ is bounded in $H^1(S)$. A subsequence converges weakly in $H^1(S)$ and strongly in $L^2$ on compact sets to a function $\psi\ge0$ with $\int_K\psi^2=1$, and $\varepsilon_j\to\varepsilon\in[\varepsilon_1,\varepsilon^*]$. The limit solves $P_\varepsilon\psi=0$ on $S$. By elliptic regularity it is smooth, and by the strong maximum principle it is positive.
+\end{proof}
+
+For the metric \eqref{eq:tm} and $\mu=0$ a finite-volume computation on two grids, with mirrors at distance $200$ and $400$, gives $\varepsilon\approx0.033$, that is, growth by a factor $e$ in about $31$ units of time. For comparison, one lap on the unit circle leads back by up to $171$ units. This number is a numerical illustration and has no error bound. On the same two grids, with $80$ replaced by $0.9$, where there are no closed timelike curves, the lowest eigenvalue is positive at the five values of $\varepsilon$ between $0.01$ and $40$ that we tried.
+
+\begin{thebibliography}{99}\small
+\setlength{\itemsep}{3pt plus 1pt}\setlength{\parsep}{0pt}\setlength{\parskip}{0pt}
+
+\bibitem{AGH} C.~Atindogbe, M.~Guti\'errez and R.~Hounnonkpe, Lorentzian manifolds with causal Killing vector field: causality and geodesic connectedness, \emph{Ann. Mat. Pura Appl.} (2020), doi:10.1007/s10231-020-00948-9.
+
+\bibitem{Bac1} A.~Bachelot, Global properties of the wave equation on non-globally hyperbolic manifolds, \emph{J. Math. Pures Appl.} \textbf{81} (2002) 35--65.
+
+\bibitem{Bac} A.~Bachelot, Global waves with non-positive energy in general relativity, \emph{Serdica Math. J.} \textbf{34} (2008) 127--154.
+
+\bibitem{BC} R.~Beig and P.~T.~Chru\'sciel, Killing vectors in asymptotically flat space-times. I. Asymptotically translational Killing vectors and the rigid positive energy theorem, \emph{J. Math. Phys.} \textbf{37} (1996) 1939--1961, arXiv:gr-qc/9510015.
+
+\bibitem{B02} W.~B.~Bonnor, An exact, asymptotically flat, vacuum solution of Einstein's equations with closed timelike curves, \emph{Class. Quantum Grav.} \textbf{19} (2002) 5951--5957.
+
+\bibitem{BS} W.~B.~Bonnor and B.~R.~Steadman, Exact solutions of the Einstein--Maxwell equations with closed timelike curves, \emph{Gen. Relativ. Gravit.} \textbf{37} (2005) 1833--1844.
+
+\bibitem{BK} K.~A.~Bronnikov and V.~G.~Krechet, Potentially observable cylindrical wormholes without exotic matter in general relativity, \emph{Phys. Rev. D} \textbf{99} (2019) 084051, arXiv:1807.03641.
+
+\bibitem{CJS} E.~Caponio, M.~A.~Javaloyes and M.~S\'anchez, On the interplay between Lorentzian causality and Finsler metrics of Randers type, \emph{Rev. Mat. Iberoam.} \textbf{27} (2011) 919--952, arXiv:0903.3501.
+
+\bibitem{WF} E.~Caponio, M.~A.~Javaloyes and M.~S\'anchez, Wind Finslerian structures: from Zermelo's navigation to the causality of spacetimes, \emph{Mem. Amer. Math. Soc.} \textbf{300} (2024), no.~1501, arXiv:1407.5494.
+
+\bibitem{C68} B.~Carter, Global structure of the Kerr family of gravitational fields, \emph{Phys. Rev.} \textbf{174} (1968) 1559--1571.
+
+\bibitem{CGS} P.~T.~Chru\'sciel, G.~J.~Galloway and D.~Solis, Topological censorship for Kaluza--Klein space-times, \emph{Ann. Henri Poincar\'e} \textbf{10} (2009) 893--912, arXiv:0808.3233.
+
+\bibitem{CW} P.~T.~Chru\'sciel and R.~M.~Wald, On the topology of stationary black holes, \emph{Class. Quantum Grav.} \textbf{11} (1994) L147--L152, arXiv:gr-qc/9410004.
+
+\bibitem{CGG} G.~Cl\'ement, D.~Gal'tsov and M.~Guenouche, NUT wormholes, \emph{Phys. Rev. D} \textbf{93} (2016) 024048, arXiv:1509.07854.
+
+\bibitem{CK} P.~Collas and D.~Klein, Causality violating geodesics in Bonnor's rotating dust metric, \emph{Gen. Relativ. Gravit.} \textbf{36} (2004) 2549--2557, arXiv:0811.2468.
+
+\bibitem{CBH} P.~V.~P.~Cunha, E.~Berti and C.~A.~R.~Herdeiro, Light-ring stability for ultracompact objects, \emph{Phys. Rev. Lett.} \textbf{119} (2017) 251102, arXiv:1708.04211.
+
+\bibitem{DA} I.~D'Ambrosio, Causality is stability: stationary time machines explode and have neither a vacuum nor a temperature, unpublished manuscript, not refereed, December 2026.
+
+\bibitem{Ev} L.~C.~Evans, \emph{Partial Differential Equations}, 2nd ed., Amer. Math. Soc., 2010.
+
+\bibitem{FP} D.~Fermi and L.~Pizzocchero, A time machine for free fall into the past, \emph{Class. Quantum Grav.} \textbf{35} (2018) 165003, arXiv:1803.08214.
+
+\bibitem{FN} F.~Finster and M.~Nardmann, Some curvature problems in semi-Riemannian geometry, in: \emph{Global Differential Geometry}, Springer, 2011, 201--230, arXiv:1010.2311.
+
+\bibitem{FSW} J.~L.~Friedman, K.~Schleich and D.~M.~Witt, Topological censorship, \emph{Phys. Rev. Lett.} \textbf{71} (1993) 1486--1489; Erratum \textbf{75} (1995) 1872, arXiv:gr-qc/9305017.
+
+\bibitem{Ga} G.~J.~Galloway, Maximum principles for null hypersurfaces and null splitting theorems, \emph{Ann. Henri Poincar\'e} \textbf{1} (2000) 543--567, arXiv:math/9909158.
+
+\bibitem{GaL} G.~J.~Galloway, Null geometry and the Einstein equations, lecture notes, Carg\`ese, \url{https://www.math.miami.edu/~galloway/papers/cargproc.pdf}.
+
+\bibitem{Ge} H.~Geiges, Contact geometry, in: \emph{Handbook of Differential Geometry}, vol.~2, Elsevier, 2006, 315--382, arXiv:math/0307242.
+
+\bibitem{GH} G.~W.~Gibbons and C.~A.~R.~Herdeiro, Supersymmetric rotating black holes and causality violation, \emph{Class. Quantum Grav.} \textbf{16} (1999) 3619--3652, arXiv:hep-th/9906098.
+
+\bibitem{Har} S.~G.~Harris, Static- and stationary-complete spacetimes: algebraic and causal structures, \emph{Class. Quantum Grav.} \textbf{32} (2015) 135026, arXiv:1412.7742.
+
+\bibitem{Haw} S.~W.~Hawking, Chronology protection conjecture, \emph{Phys. Rev. D} \textbf{46} (1992) 603--611.
+
+\bibitem{HJ} J.~Herrera and M.~A.~Javaloyes, Stationary-complete spacetimes with non-standard splittings and pre-Randers metrics, \emph{J. Geom. Phys.} \textbf{163} (2021) 104120, arXiv:1804.08592.
+
+\bibitem{Kr} S.~V.~Krasnikov, A singularity-free WEC-respecting time machine, \emph{Class. Quantum Grav.} \textbf{15} (1998) 997--1003, arXiv:gr-qc/9702031.
+
+\bibitem{MS} P.~Menotti and D.~Seminara, Closed time like curve and the energy condition in $2+1$ dimensional gravity, \emph{Phys. Lett. B} \textbf{301} (1993) 25--34; Erratum \textbf{307} (1993) 404, arXiv:hep-th/9212078.
+
+\bibitem{Mi1} E.~Minguzzi, Chronological spacetimes without lightlike lines are stably causal, \emph{Commun. Math. Phys.} \textbf{288} (2009) 801--819, arXiv:0806.0153.
+
+\bibitem{Mi2} E.~Minguzzi, Causality of spacetimes admitting a parallel null vector and weak KAM theory, arXiv:1211.2685v2 (2026).
+
+\bibitem{Moi} E.~E.~Moise, Affine structures in 3-manifolds. V. The triangulation theorem and Hauptvermutung, \emph{Ann. of Math.} \textbf{56} (1952) 96--114.
+
+\bibitem{Na} M.~Nardmann, Nonexistence of spacelike foliations and the dominant energy condition in Lorentzian geometry, arXiv:math/0702311 (2007).
+
+\bibitem{ON} B.~O'Neill, \emph{Semi-Riemannian Geometry}, Academic Press, 1983.
+
+\bibitem{O1} A.~Ori, A new time-machine model with compact vacuum core, \emph{Phys. Rev. Lett.} \textbf{95} (2005) 021101, arXiv:gr-qc/0503077.
+
+\bibitem{O2} A.~Ori, Formation of closed timelike curves in a composite vacuum/dust asymptotically flat spacetime, \emph{Phys. Rev. D} \textbf{76} (2007) 044002, arXiv:gr-qc/0701024.
+
+\bibitem{Pe} G.~Perelman, Ricci flow with surgery on three-manifolds, arXiv:math/0303109 (2003).
+
+\bibitem{Ra} J.~Raeymaekers, Chronology protection in stationary three-dimensional spacetimes, \emph{J. High Energy Phys.} \textbf{11} (2011) 024, arXiv:1106.5098.
+
+\bibitem{ST} Y.~Sato and T.~Tsuyuki, Lorentzian homogeneous Ricci-flat metrics on almost abelian Lie groups, arXiv:2504.11077 (2025).
+
+\bibitem{SA} F.~Schein and P.~C.~Aichelburg, Traversable wormholes in geometries of charged shells, \emph{Phys. Rev. Lett.} \textbf{77} (1996) 4130--4133, arXiv:gr-qc/9606069.
+
+\bibitem{T74} F.~J.~Tipler, Rotating cylinders and the possibility of global causality violation, \emph{Phys. Rev. D} \textbf{9} (1974) 2203--2206.
+
+\bibitem{T76} F.~J.~Tipler, Causality violation in asymptotically flat space-times, \emph{Phys. Rev. Lett.} \textbf{37} (1976) 879--882.
+
+\bibitem{T77} F.~J.~Tipler, Singularities and causality violation, \emph{Ann. Phys.} \textbf{108} (1977) 1--36.
+
+\bibitem{Wa} R.~M.~Wald, \emph{General Relativity}, Univ. of Chicago Press, 1984.
+
+\bibitem{X} S.~Xavier, Closed timelike curves from a vacuum traveling wave, arXiv:2607.00788 (2026).
+
+\end{thebibliography}
+
+\end{document}
+
