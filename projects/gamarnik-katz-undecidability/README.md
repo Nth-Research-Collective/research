@@ -13,6 +13,7 @@ This paper is not peer reviewed.
 ## Paper and versions
 
 - Version 3: [PDF](paper.pdf) and LaTeX source ([paper.tex](paper.tex))
+- Version 3 is archived at [doi:10.5281/zenodo.25535444](https://doi.org/10.5281/zenodo.25535444).
 - Version 2 is archived at [doi:10.5281/zenodo.25511645](https://doi.org/10.5281/zenodo.25511645). Version 1 is archived at [doi:10.5281/zenodo.25489238](https://doi.org/10.5281/zenodo.25489238) and has no Lean proof.
 - [Lean 4 source](candidate/formal/), [Python replay](candidate/paper/replay/) and [notes on the checks](checks/README.md)
 
