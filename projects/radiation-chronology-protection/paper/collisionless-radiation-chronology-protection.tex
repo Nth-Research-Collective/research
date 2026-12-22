@@ -1,0 +1,693 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{corollary}[proposition]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\ol}{\overline}
+\newcommand{\Trad}{T^{\mathrm{rad}}}
+\newcommand{\codeurl}{https://github.com/Nth-Research-Collective/research/tree/main/projects/radiation-chronology-protection}
+\DeclareMathOperator{\Ric}{Ric}
+\DeclareMathOperator{\tr}{tr}
+\emergencystretch=1.5em
+\setlist[enumerate]{topsep=3pt,itemsep=1pt}
+\setlist[itemize]{topsep=3pt,itemsep=1pt}
+
+\title{Collisionless radiation from every direction\\ excludes imprisoned Cauchy horizon generators:\\ a classical form of chronology protection}
+\author{Ian D'Ambrosio\\ \small Nth Research Collective\\ \small \texttt{ian@nthresearch.org}}
+\date{December 22, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Hawking (1992) conjectured that the laws of physics do not allow the appearance of closed timelike curves. We prove a classical form of this statement for spacetimes that contain collisionless massless radiation from every direction. Let $S$ be a partial Cauchy surface in a four-dimensional spacetime with a $C^{2,\alpha}$ metric. Assume that on each compact part of $S$ the intensity of the radiation is bounded below by a positive constant, in all directions. Assume that Einstein's equation holds in the domain of dependence $D(S)$ and that all other matter satisfies the null energy condition there. Then no generator of a Cauchy horizon of $S$ is imprisoned in a compact set. For compactly generated horizons, where all generators stay in one compact set, such results were known. The new part is that a single trapped generator is excluded. It follows that no closed causal curve meets the closure of $D(S)$. We assume no symmetry, no compact generation of the horizon and no smallness. The radiation can be arbitrarily faint.
+
+The proof is by contradiction. Radiation that crosses an imprisoned generator focuses it, and this forces an exponential blueshift along its limit rays. We then find a light ray in $D(S)$ that converges to a limit ray and has unbounded blueshift. Under the null energy condition a light beam that never meets a conjugate point spreads at most like $s^{(1+\sqrt2)/2}$ in its affine parameter $s$, and this exponent is optimal. This is slow enough for the radiation to pile up along the trapped ray, so the Ricci curvature is unbounded. Examples show that the conclusion fails without radiation, for a single stream of null dust, and without the null energy condition. Horizons whose generators come from infinity or from a singularity are not covered, and neither are electromagnetic or gravitational waves beyond the kinetic description.
+\end{abstract}
+
+\section{Introduction}
+
+\subsection{The question}
+
+Hawking's chronology protection conjecture says: ``The laws of physics do not allow the appearance of closed timelike curves'' \cite{Haw}. Without further hypotheses its classical form is false. Misner space is flat, and Ori's models with a vacuum core and a dust envelope satisfy the usual energy conditions \cite{Ori}. Both start from a spacelike surface, and both develop a closed null geodesic at the edge of the region that is determined by the initial data, with closed timelike curves behind it.
+
+Hawking argued that such a closed light ray is unstable \cite{Haw}. A wave packet that runs around near the ray gains energy in each turn. In four dimensions this instability competes with the spreading of the waves \cite[Sec.~III.B]{FH}. We make the argument rigorous for radiation in the kinetic description, as an exact statement about solutions and not about perturbations.
+
+\subsection{Setting}\label{ss:setting}
+
+A \emph{spacetime} $(M,g)$ is a connected time-oriented four-dimensional manifold with a Lorentzian metric of signature $(-,+,+,+)$ and class $C^{2,\alpha}$ for some $0<\alpha\le1$. A \emph{partial Cauchy surface} is a closed subset $S\subset M$ that is a spacelike $C^1$ hypersurface without boundary and that no inextendible causal curve meets more than once. It need not be connected or compact. A closed causal curve counts as an inextendible curve that is traversed infinitely often, so none of them meets $S$.
+
+The set $D^+(S)$ consists of the points $p$ such that every past-inextendible causal curve from $p$ meets $S$. The set $D^-(S)$ is defined with past and future exchanged, and $D(S)=D^+(S)\cup D^-(S)$. The future Cauchy horizon is $H^+(S)=\ol{D^+(S)}\setminus I^-(D^+(S))$. Every point of it is the future end of a null geodesic that lies in $H^+(S)$ and has no past end point. These geodesics are the \emph{generators}. A generator is \emph{imprisoned} if from some point on towards the past it stays in a compact set. For $H^-(S)$ past and future are exchanged. Outside $\ol{D(S)}$ we assume only that the metric has the stated regularity and that $S$ is a partial Cauchy surface of the whole spacetime.
+
+\emph{Radiation.} Let $\cP^+$ be the bundle of future-directed null vectors $p\ne0$. Collisionless massless radiation is described by a Borel function $f\ge0$ on $\cP^+|_{D(S)}$ that is constant along the geodesic flow. This is the massless Vlasov equation. Its energy tensor is
+\begin{equation}\label{Trad}
+\Trad(X,Y)(q)=\int_{\cP^+_q}f(p)\,g(p,X)\,g(p,Y)\,d\mu_q(p),
+\end{equation}
+where $\mu_q$ is the Lorentz-invariant measure $d^3p/|p^0|$ on the null cone.
+
+Fix a complete smooth Riemannian metric $e$ on $M$, and let $\cN$ be the bundle of all $u\in\cP^+$ with $e(u,u)=1$. Each $p\in\cP^+$ is $p=\omega u$ with $\omega>0$ and $u\in\cN$. The \emph{intensity} of the radiation in the direction $u$ is
+\begin{equation}\label{intensity}
+\cI(u)=\int_0^\infty f(\omega u)\,\omega^3\,d\omega\ \in[0,\infty].
+\end{equation}
+We use two hypotheses.
+\begin{itemize}
+\item[(E)] For every $q\in D(S)$ and every null vector $L\in T_qM$,
+\begin{equation}\label{E}
+\Ric(L,L)\ \ge\ 8\pi G\,\Trad(L,L).
+\end{equation}
+\item[(R)] For every compact set $C\subset S$ there is a number $i_C>0$ such that $\cI(u)\ge i_C$ for all $u\in\cN$ at points of $C$.
+\end{itemize}
+
+Here $G>0$ is Newton's constant. Condition (E) follows from Einstein's equation, with any cosmological constant, for the energy tensor $T=\Trad+T^{\mathrm{other}}$ if $T^{\mathrm{other}}(L,L)\ge0$ for all null $L$. Condition (R) says that the sky is nowhere completely dark, locally uniformly on $S$. It does not depend on the choice of $e$, because another choice changes $\cI$ on compact sets by bounded factors. It gives no lower bound at infinity in $S$, and it does not say at which frequencies the radiation is present. It holds for example for a Planck spectrum whose temperature is a positive continuous function of place and direction.
+
+\subsection{Results}
+
+\begin{theorem}\label{thm:main}
+Let $S$ be a partial Cauchy surface in a spacetime $(M,g)$ with a $C^{2,\alpha}$ metric, and assume {\rm(E)} and {\rm(R)}. Then no generator of $H^+(S)$ or $H^-(S)$ is imprisoned in a compact set.
+\end{theorem}
+
+\begin{theorem}[Chronology protection]\label{thm:cpc}
+Under the assumptions of Theorem~\ref{thm:main}:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item No closed causal curve meets $\ol{D(S)}$.
+\item For every compact set $K\subset M$ there is a neighbourhood of $K\cap\ol{D(S)}$ that is not met by any closed causal curve contained in $K$.
+\item $H^{+}(S)$ is empty or not compactly generated, and the same holds for $H^-(S)$.
+\end{enumerate}
+\end{theorem}
+
+In other words, suppose that a solution as in (E), (R) is continued beyond $D(S)$ to a spacetime in which $S$ is still a partial Cauchy surface, and that a closed causal curve meets $\ol{D(S)}$, or that closed causal curves in a fixed compact set come arbitrarily close to it. Then the metric of the continuation is not of class $C^{2,\alpha}$. The hypotheses are needed only in the causal past of the place in question. Section~\ref{s:local} states this for time machines that are built in a finite region.
+
+Two steps of the proof hold without radiation. Part (ii) of the next theorem is included for comparison. It is essentially due to Hawking \cite[Sec.~III]{Haw}, as explained in Section~\ref{s:blue}. Fix the metric $e$ as above and call the ratio of photon energies with respect to $e$ the \emph{blueshift}.
+
+\begin{theorem}[Blueshift]\label{thm:hot}
+Let $S$ be a partial Cauchy surface in a spacetime with a $C^{2}$ metric.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Let a generator of $H^+(S)$ be imprisoned, and suppose that $\Ric(V,V)>0$ for all tangent vectors $V\ne0$ of its limit rays. Then the blueshift along the limit rays grows exponentially towards the future, at a uniform rate.
+\item Let $N\subset H^+(S)$ be a closed null geodesic with $\Ric(\dot N,\dot N)\ge0$, and let $e^{h}$ be the factor by which a photon on $N$ is blueshifted in one turn towards the future. Then $h\ge0$. If $h=0$ then $\Ric(\dot N,\dot N)=0$ on $N$. If $h>0$, an affine parameter $\sigma$ on $N$ has a finite future end $\sigma_*$, and with $k=d/d\sigma$
+\begin{equation}\label{hbound}
+h\ \ge\ 2\int_{\text{one turn}}(\sigma_*-\sigma)\,\Ric(k,k)\,d\sigma .
+\end{equation}
+The constant $2$ is the best possible.
+\end{enumerate}
+\end{theorem}
+
+The limit rays are defined in Section~\ref{ss:flow}. The next theorem is a statement about ordinary differential equations. Along an affinely parametrized null geodesic with tangent $k$, the matrix $R$ below is the curvature $x\mapsto R(x,k)k$ on the two-dimensional space $k^\perp/k$, in a parallel frame. Its trace is $\Ric(k,k)$, and $A$ describes the light beam that leaves the point $s=0$. The beam never meets a conjugate point if $A(s)$ is invertible for all $s>0$. This is a hypothesis on the whole half-line $s>0$, not only on a finite interval.
+
+\begin{theorem}[Spreading of light beams]\label{thm:spread}
+Let $R(s)$, $s\ge0$, be real symmetric $2\times2$ matrices with $\tr R(s)\ge0$. Let $A$ be a solution of $A''+RA=0$ on $[0,\infty)$ with $A(0)=0$ such that $A(s)$ is invertible for all $s>0$. Put $c=\frac{1+\sqrt2}2$. Then
+\begin{equation}\label{spread}
+\|A(s_2)A(s_1)^{-1}\|\ \le\ e^{\sqrt2}\Big(\frac{s_2}{s_1}\Big)^{c}\qquad(0<s_1\le s_2).
+\end{equation}
+The exponent is the best possible: there are such $R$ and $A$ with $\tr R=0$, $A'(0)=1$ and
+\begin{equation}\label{sharp}
+\|A(s_2)A(s_1)^{-1}\|\ \ge\ 2^{-c}\Big(\frac{s_2}{s_1}\Big)^{c}\qquad(1\le s_1\le s_2).
+\end{equation}
+\end{theorem}
+
+\subsection{Idea of the proof}\label{ss:idea}
+
+Suppose that a generator of $H^+(S)$ is imprisoned. Its limit rays are null geodesics in $H^+(S)$ without end points that stay in a compact set. The proof has four steps.
+\begin{enumerate}[label=\arabic*.,leftmargin=2em]
+\item Light from $S$ crosses every limit ray. By (E) this gives $\Ric(V,V)>0$ there (Section~\ref{s:light}).
+\item A generator of a Cauchy horizon has no conjugate points. By Raychaudhuri's equation the total focusing beyond affine length $s$ is then at most $1/s$. With step~1 this is possible only if photons are blueshifted along the limit rays at an exponential rate (Section~\ref{s:blue}).
+\item A small displacement to the past side of the null hyperplane decays like the inverse blueshift. With a stable manifold we find a ray in $D^+(S)$ that converges to a limit ray and never leaves $D^+(S)$ (Section~\ref{s:trap}, Figure~\ref{fig:trap}).
+\item Consider the light that arrives at a late point $r_n$ of this trapped ray, where the blueshift is $B$. By Theorem~\ref{thm:spread}, light whose direction differs from the trapped ray by less than $\eps B^{-c}$ was close to the ray all the time. So it comes from a region where the intensity is bounded below. The intensity grows by the factor $B^4$. The null energy density at $r_n$ is therefore at least of the order $B^4\cdot(B^{-c})^2=B^{3-\sqrt2}$. This is unbounded, and by (E) the curvature is unbounded as well (Section~\ref{s:pile}).
+\end{enumerate}
+
+The factor $B^4$ is Tolman's law for the surface brightness, here with a blueshift. The argument works because $c<2$. The optimal value of $c$ is not needed for Theorem~\ref{thm:main} (Section~\ref{s:spread}). The null energy condition is used in steps 2 and 4.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1.02cm,y=1cm,>=stealth]
+\fill[gray!25] plot[domain=0:9,samples=60] (\x,{-1.5*exp(-0.33*\x)+0.012*exp(0.42*(9-\x))}) -- plot[domain=9:0,samples=60] (\x,{-1.5*exp(-0.33*\x)-0.012*exp(0.42*(9-\x))}) -- cycle;
+\draw[thick] (-1.9,0)--(10.4,0) node[right]{$H^+(S)$};
+\node[above] at (4.6,0.05) {limit ray of an imprisoned generator, unrolled};
+\draw[thick] (-1.9,-3.3)--(10.4,-3.3) node[right]{$S$};
+\foreach \k in {0,1,2,3,4}{\draw[->] ({-1.75+0.3*\k},-3.3) -- (0,{-0.98-0.26*\k});}
+\draw[thick,->] plot[domain=0:9.9,samples=60] (\x,{-1.5*exp(-0.33*\x)});
+\fill (9,{-1.5*exp(-0.33*9)}) circle (1.6pt);
+\node[below] at (9,-0.12) {$r_n$};
+\node at (5.3,-0.95) {trapped ray in $D^+(S)$};
+\draw (3.75,-0.8)--(3.3,-0.56);
+\node[align=left] at (3.1,-2.3) {light that arrives at $r_n$: here the\\[3pt] intensity is bounded below};
+\node[align=left] at (8.6,-1.75) {opening $\sim B^{-c}$,\\[3pt] intensity $\sim B^4$};
+\draw (8.8,-1.25)--(8.95,-0.6);
+\end{tikzpicture}
+\caption{The trapped ray and the radiation that piles up along it. Time runs to the right, and the vertical direction is the depth below the horizon. In the spacetime the picture is rolled up in a compact region.}
+\label{fig:trap}
+\end{figure}
+
+\subsection{Earlier work}
+
+\emph{Horizons that are compactly generated.} A horizon is compactly generated if all its generators are imprisoned in one compact set. Hawking showed that the weak energy condition excludes such horizons for non-compact $S$ \cite{Haw}. Minguzzi completed the proof without assumptions on the differentiability of the horizon, and for compact $S$ he excluded them under a stable form of the dominant energy condition if there is some matter on $S$ \cite{Min1,Min2}. For $C^3$ metrics, part (iii) of Theorem~\ref{thm:cpc} follows from \cite[Thm.~18]{Min2} and Proposition~\ref{prop:light} below: under the null energy condition $\Ric(V,V)=0$ on every compactly generated horizon, but radiation makes $\Ric(V,V)$ positive. That proof is an area argument that uses all generators. It does not apply to one imprisoned generator, and Proposition~\ref{prop:family}(b) gives an example with $\Ric(V,V)>0$ on a single closed generator. The point of Theorem~\ref{thm:main} is that one imprisoned generator is excluded. This is what is needed for part (i) of Theorem~\ref{thm:cpc}, and for time machines like those of Ori, which are built from data on a compact set but whose horizons need not be compactly generated \cite[Sec.~I]{Ori}. On the surface gravity of compact horizons see \cite{HM,DA}. The generators of a compact Cauchy horizon can have complicated dynamics without attracting closed generators \cite{CI}. This is why we work with limit rays and an invariant measure, and not only with closed light rays.
+
+\emph{The instability.} The blueshift mechanism is Hawking's. For a closed null geodesic in the horizon he introduced the number $h$, proved $h\ge0$, and gave an inequality from which \eqref{hbound} follows \cite[Sec.~III]{Haw}. See \cite{FH} for a review. Krasnikov studied null geodesics that stay in a compact set below the horizon and accumulate energy there. He found them in wormhole-based time machines \cite{Kra94}, as reported in \cite[Sec.~1]{Kra14}. For compactly determined horizons he constructed, without any energy condition, a null geodesic in the initial globally hyperbolic region that is imprisoned in a compact set towards the future \cite[Prop.~5]{Kra14}. He also showed that the sum of its photon energies over successive unit lengths, relative to the energy at a suitable initial point, exceeds any given bound \cite[Prop.~9]{Kra14}. Our Proposition~\ref{prop:trap} starts from one imprisoned generator, uses (E) and (R), and gives convergence to a limit ray and an exponential blueshift. Denaro and Dotti found that solutions close to Misner space with a scalar field, a Maxwell field or gravitational waves end in a curvature singularity at the Cauchy horizon, except in fine-tuned cases \cite{DD}. Rauch and Rendall showed on Taub spacetime that a matter field with non-zero flux cannot extend, with continuous energy tensor, to both of the standard extensions \cite{RR}.
+
+\emph{Null energy on one generator.} Tipler proved, under several additional assumptions, that the creation of closed timelike curves leads to incomplete geodesics \cite{Tip1,Tip2}; see also \cite{MIN,FH}. We did not have access to the full text of \cite{Tip1,Tip2} and describe them through \cite{MIN,FH,MI}. One of the hypotheses in \cite{Tip2}, as quoted in \cite[Sec.~2]{MI}, is that $T(K,K)$ stays away from zero towards the past on at least one generator, where $K$ is the affine tangent. On our limit rays this fails. There $K$ tends to zero at an exponential rate by \eqref{hot}, although $\Ric(V,V)$ is bounded below for normalized tangents $V$.
+
+\emph{Kinetic matter.} Dafermos and Rendall proved strong cosmic censorship for $T^2$-symmetric spacetimes with collisionless matter, and in most cases for surface-symmetric ones \cite{DR1,DR2}. The first step of our proof, in which a positive distribution function gives $\Ric(V,V)>0$ on the horizon, is analogous to \cite[Prop.~7.1]{DR1}. There it is combined with the symmetry. For collisionless matter without symmetry, Shen, Song and Wan construct spacetimes with a singular null boundary up to which the Ricci tensor stays bounded \cite{SSW}. So radiation does not make the Ricci curvature unbounded at every kind of null boundary. Our argument needs an imprisoned generator.
+
+\emph{Spreading of beams.} The equation for $(\det A)^{1/2}$ and comparison bounds for the determinant are standard \cite{EO}. The plane waves that attain the exponent in \eqref{sharp} belong to the known homogeneous plane waves \cite{BO}. We did not find the norm bound \eqref{spread} in the literature.
+
+\emph{Quantum fields.} Kay, Radzikowski and Wald proved that a free quantum field has no Hadamard state on a spacetime with a compactly generated Cauchy horizon \cite{KRW}. That theorem is about a test field on a given spacetime and needs no energy condition. We do not use it.
+
+We searched the literature up to December 2026 and found no earlier proof, for a kinetic or another classical matter model and without symmetry, that a single imprisoned generator is impossible.
+
+\subsection{What is not covered}\label{ss:not}
+
+\begin{itemize}
+\item \emph{Closed causal curves through $S$.} We assume that $S$ is a partial Cauchy surface in all of $M$. This excludes them by definition. For example, a static universe with periodic time contains no such $S$.
+\item \emph{Horizons without imprisoned generators.} Closed timelike curves behind a horizon whose generators come from infinity or from a singularity, as in the Kerr solution, are not excluded. By Theorem~\ref{thm:cpc} they do not meet $\ol{D(S)}$, and they can come close to it only if they leave every compact set. Krasnikov showed that every spacetime $U$ has a maximal extension in which all closed causal curves lie in the chronological past of $U$ \cite{Kra}. So their existence depends on the choice of the continuation.
+\item \emph{Waves.} The radiation is a collisionless gas. Interference and diffraction are not included, and the theorem says nothing about vacuum spacetimes with gravitational waves. Limits of high-frequency vacuum metrics are described by massless kinetic matter under suitable assumptions \cite{HL,HL2}, but the limiting measure need not satisfy (R).
+\item \emph{Quantum matter,} and any other matter that violates the null energy condition.
+\item \emph{Rough continuations.} The theorem excludes $C^{2,\alpha}$ continuations. It makes no statement about continuations of lower regularity.
+\end{itemize}
+\section{Preliminaries}\label{s:prelim}
+
+By time reversal it is enough to treat $D^+(S)$ and $H:=H^+(S)$. Reversal exchanges $D^\pm(S)$ and preserves (E) and (R) if $f(p)$ is replaced by $f(-p)$.
+
+\subsection{Facts about Cauchy horizons}
+
+We use the following standard facts for $C^2$ metrics. The numbers refer to \cite{MinR}, where partial Cauchy surfaces are acausal sets without edge. Our $S$ is acausal, since it meets every inextendible causal curve at most once. It has no edge, since it is a closed topological hypersurface without boundary.
+\begin{enumerate}[label=(F\arabic*)]
+\item $D(S)$ is open and, with the induced metric, globally hyperbolic. [Cor.~3.36, Thm.~3.45]
+\item $H$ is closed and achronal, $H\subset I^+(S)$, and $\ol{D^+(S)}$ is the disjoint union of $D^+(S)$ and $H$. [Prop.~3.15, Prop.~3.16, Cor.~3.26, Cor.~3.36]
+\item $I^-(\ol{D^+(S)})\cap I^+(S)\subset D^+(S)$. [Eq.~(3.1)]
+\item Every point of $H$ is the future end point of a past-inextendible null geodesic contained in $H$. [Thm.~3.24]
+\item If $q\ne r$ and there is a future-directed causal curve from $q$ to $r$ that is not an unbroken null geodesic, then $q\ll r$. If $q\le r\ll r'$ or $q\ll r\le r'$ then $q\ll r'$. [Thm.~2.22, Thm.~2.24]
+\end{enumerate}
+Moreover
+\begin{equation}\label{Jminus}
+J^-(D^+(S))\cap I^+(S)\subset D^+(S).
+\end{equation}
+Indeed, let $r\le q\in D^+(S)$ and $r\in I^+(S)$, and let $\gamma$ be a past-inextendible causal curve from $r$. A causal curve from $q$ to $r$, followed by $\gamma$, meets $S$ at some point $y$. If $y$ lay on the first piece, then $r\le y$ and $r\in I^+(S)$ would give $y\in I^+(S)$, which contradicts the achronality of $S$. So $\gamma$ meets $S$.
+
+\subsection{The flow of null directions}\label{ss:flow}
+
+The bundle $\pi:\cN\to M$ of Section~\ref{ss:setting} is a six-dimensional manifold with fibre $S^2$. For $v\in\cN$ let $\varphi^t(v)\in\cN$ be the unit tangent vector, after $e$-length $t$ towards the future, of the null geodesic with initial direction $v$. Negative $t$ means towards the past. This local flow is generated by a vector field $X$ that contains the Christoffel symbols and no derivatives of them. So $X$ and $\varphi^t$ are of class $C^{1,\alpha}$ if $g$ is of class $C^{2,\alpha}$.
+
+Along such a curve with tangent $V$ we have $\nabla_VV=\kappa(V)V$ with a $C^{1}$ function $\kappa$ on $\cN$. Put
+\begin{equation}\label{ell}
+\ell(t,v)=-\int_0^t\kappa(\varphi^\tau v)\,d\tau ,\qquad \ell(t+t',v)=\ell(t,\varphi^{t'}v)+\ell(t',v).
+\end{equation}
+Then $e^{\ell(t,v)}\varphi^t(v)$ is parallel along the geodesic. A photon with momentum $\omega v$ arrives after length $t$ with momentum $\omega e^{\ell(t,v)}\varphi^t(v)$. The number $e^{\ell}$ is the blueshift. On a compact set another choice of $e$ changes $\ell$ by a bounded amount and $t$ by bounded factors.
+
+\begin{lemma}\label{lem:B}
+Let $\lambda$ be a generator of $H$ that is imprisoned in the compact set $K$, and let $v_0\in\cN$ be tangent to $\lambda$ at a point after which, towards the past, $\lambda$ stays in $K$. Then $\varphi^{-t}(v_0)$ exists for all $t\ge0$. The set $\cB\subset\cN$ of limit points of $\varphi^{-t}(v_0)$ for $t\to\infty$ is non-empty, compact and invariant under $\varphi^t$ for all $t\in\R$. For $v\in\cB$ the null geodesic $\pi(\varphi^t(v))$, $t\in\R$, lies in $K\cap H$.
+\end{lemma}
+\begin{proof}
+If the $e$-length of $\lambda$ towards the past were finite, $\varphi^{-t}(v_0)$ would converge in the compact set $\cN|_K$ and $\lambda$ could be extended, but $\lambda$ is past-inextendible. So $\varphi^{-t}(v_0)\in\cN|_{K\cap H}$ for all $t\ge0$, and $\cB$ is non-empty and compact. If $v=\lim\varphi^{-t_i}(v_0)$ with $t_i\to\infty$, then $\varphi^t(v)=\lim\varphi^{t-t_i}(v_0)\in\cB$ as long as $\varphi^t(v)$ exists, and it exists for all $t\in\R$ because the orbit stays in a compact set. The last claim holds since $K\cap H$ is closed.
+\end{proof}
+
+This is the argument of \cite[Prop.~1]{KRW}, which is stated there for compactly generated horizons. We call $\cB$ the \emph{accumulation set} of $\lambda$ and the geodesics $\pi(\varphi^t(v))$, $v\in\cB$, its \emph{limit rays}. For $v\in\cB$ we write
+\begin{equation}\label{Edef}
+\lambda_v(t)=\pi(\varphi^{-t}v),\quad E_v(t)=e^{\ell(-t,v)},\quad s_v(t)=\int_0^t\frac{dt'}{E_v(t')}\qquad(t\ge0).
+\end{equation}
+So $\lambda_v$ runs towards the past, and $k=E_v(t)\varphi^{-t}(v)$ is the parallel future-directed tangent with $k=v$ at $t=0$. The corresponding affine parameter is $s_v$, increasing towards the past, and $E_v'/E_v=\kappa(\varphi^{-t}v)$. Let $\kappa_0=\max_{\cB}|\kappa|$.
+
+\subsection{Transport of the intensity}\label{ss:transport}
+
+In the coordinates $p=\omega u$ with $\omega>0$, $u\in\cN_q$, the invariant measure is $d\mu_q=\omega\,d\omega\,d\sigma_q(u)$, where $\sigma_q$ is a measure on the sphere $\cN_q$ with a positive continuous density that depends continuously on $q$. So \eqref{Trad} and \eqref{intensity} give
+\begin{equation}\label{TI}
+\Trad(L,L)(q)=\int_{\cN_q}\cI(u)\,g(u,L)^2\,d\sigma_q(u)\qquad(L\text{ null}).
+\end{equation}
+Since $f$ is constant along the geodesic flow, $f(\omega\,\varphi^tu)=f(\omega e^{-\ell(t,u)}u)$. The substitution $\omega=e^{\ell(t,u)}\omega'$ in \eqref{intensity} yields
+\begin{equation}\label{tolman}
+\cI(\varphi^tu)=e^{4\ell(t,u)}\,\cI(u)
+\end{equation}
+as long as the geodesic stays in $D(S)$.
+
+Let $\cO\subset\cN|_{I^+(S)}$ be the set of all $u$ at points of $I^+(S)$ whose null geodesic meets $S$ in the past.
+
+\begin{lemma}\label{lem:dark}
+Assume {\rm(R)}. The set $\cO$ is open, and it contains every $u\in\cN$ at a point of $D^+(S)\setminus S$. For every compact set $\mathcal W\subset\cO$ there is $i_{\mathcal W}>0$ such that $\cI(u)\ge i_{\mathcal W}$ for all $u\in\mathcal W$ with $\pi(u)\in D^+(S)$.
+\end{lemma}
+\begin{proof}
+A null geodesic meets $S$ at most once, and transversally, because $S$ is a spacelike $C^1$ hypersurface. By the implicit function theorem $\cO$ is open, and the length $\tau(u)$ from $S$ to $\pi(u)$ and the direction $\varphi^{-\tau(u)}u$ at $S$ depend continuously on $u\in\cO$. The second claim is the definition of $D^+(S)$. For $u\in\mathcal W$ the directions $\varphi^{-\tau(u)}u$ lie over a compact subset of $S$, and $\ell(\tau(u),\varphi^{-\tau(u)}u)$ is bounded. Since $S$ is spacelike, a future-directed null geodesic from a point of $S$ enters $I^+(S)$ at once and stays there. So if $\pi(u)\in D^+(S)$, the geodesic between $S$ and $\pi(u)$ lies in $D^+(S)$ by \eqref{Jminus}. Now the claim follows from (R) and \eqref{tolman}.
+\end{proof}
+
+\section{From one generator to chronology protection}\label{s:cpc}
+
+This section derives Theorem~\ref{thm:cpc} from Theorem~\ref{thm:main}. It uses only the conclusion of Theorem~\ref{thm:main} and the facts (F1)--(F5).
+
+\begin{proof}[Proof of Theorem~\ref{thm:cpc}]
+By (F2), $\ol{D(S)}$ is the union of the open set $D(S)$ and of $H^\pm(S)$. No closed causal curve $\gamma$ meets $D(S)$. If $p\in\gamma\cap D^+(S)$, then $\gamma$, followed infinitely often towards the past, is a past-inextendible causal curve from $p$ and must meet $S$. This is impossible by the definition of a partial Cauchy surface. The same holds for $D^-(S)$.
+
+(i) Let $\gamma$ be a closed causal curve through a point $p\in\ol{D(S)}$. By the first paragraph and time reversal we may assume $p\in H=H^+(S)$.
+
+Suppose first that $\gamma$ is not a smoothly closed null geodesic. Choose $x\in\gamma$ with $x\ne p$ and follow $\gamma$ from $p$ once around and then on to $x$. For a suitable $x$ this causal curve is not an unbroken null geodesic, so $p\ll x\le p$ and $p\ll p$ by (F5). Since $I^+(p)$ is open, there is a point $p'\ll p$ near $p$ with $p\ll p'$. Then $p'\in I^-(H)\cap I^+(S)\subset D^+(S)$ by (F3), and $p'$ lies on a closed timelike curve. This was just excluded.
+
+Suppose now that $\gamma$ is a smoothly closed null geodesic. By (F4) there is a generator $\lambda$ with future end point $p$. If $\lambda$ does not run along $\gamma$, take a point $r\ne p$ of $\lambda$. The curve from $r$ along $\lambda$ to $p$ and then once around $\gamma$ has a corner at $p$, so $r\ll p$ by (F5). This contradicts the achronality of $H$. So $\lambda$ runs along $\gamma$ and is imprisoned in the compact set $\gamma$, in contradiction to Theorem~\ref{thm:main}.
+
+(ii) Suppose that there are closed causal curves $\gamma_i\subset K$ and points $p_i\in\gamma_i$ with $p_i\to p\in K\cap\ol{D(S)}$. No $\gamma_i$ meets the open set $D(S)$. Hence $p\notin D(S)$, and we may assume $p\in H=H^+(S)$. Follow $\gamma_i$ from $p_i$ towards the past infinitely often. This is a past-inextendible causal curve of infinite $e$-length in $K$. By the limit curve theorem \cite[Thm.~2.51, Rem.~2.52]{MinR} a subsequence converges, uniformly on compact parameter intervals, to a past-inextendible causal curve $r:[0,\infty)\to K$ with $r(0)=p$. Since $D(S)$ is open, $r$ does not meet $D(S)$.
+
+We claim that $r$ stays in $H$. The set $\mathcal A$ of all $t$ with $r([0,t])\subset H$ is closed and contains $0$. Let $t\in\mathcal A$. As $r(t)\in H\subset I^+(S)$, we have $r(t')\in I^+(S)$ for all $t'>t$ close to $t$. Points $x\ll r(t')$ close to $r(t')$ satisfy $x\ll r(t)\in H$ and $x\in I^+(S)$, so $x\in D^+(S)$ by (F3). Hence $r(t')\in\ol{D^+(S)}$, and $r(t')\notin D(S)$, so $r(t')\in H$. Therefore $\mathcal A$ is open in $[0,\infty)$, and $\mathcal A=[0,\infty)$. Since $H$ is achronal, $r$ is a null geodesic by (F5). So $r$ is a generator that is imprisoned in $K$, in contradiction to Theorem~\ref{thm:main}.
+
+(iii) If $H^\pm(S)$ is compactly generated and not empty, all its generators are imprisoned. By Theorem~\ref{thm:main} there is no such generator.
+\end{proof}
+
+\section{Imprisoned generators are blueshifted}\label{s:blue}
+
+In this section $\lambda$ is a generator of $H$ that is imprisoned in a compact set $K$, and $\cB$ is its accumulation set. A $C^2$ metric is enough, and neither (E) nor (R) is used.
+
+\begin{lemma}[past completeness]\label{lem:complete}
+$\int_0^\infty dt/E_v(t)=\infty$ for every $v\in\cB$.
+\end{lemma}
+\begin{proof}
+This is known \cite[Thms.~1.1 and 2.1]{Min1}. We give a short proof in the present notation. Write $E=E_v$, $V(t)=\varphi^{-t}(v)$, and suppose $\sigma:=\int_0^\infty dt/E<\infty$. Since $|(\log E)'|\le\kappa_0$, this implies $1/E\to0$, so $1/E$ is bounded. Let $Y$ be a smooth past-directed timelike vector field and let $N(t)=Y/g(Y,V(t))$ at $\lambda_v(t)$. Then $N$ is past-directed timelike, $g(N,V)=1$, and $N$, $\nabla_tN$ are bounded. Consider $F(t,u)=\exp_{\lambda_v(t)}(uN(t))$ for $0\le u\le u_0$. We have $\partial_tF(t,0)=-V$ and $\nabla_tV=-\kappa V$. Hence at $u=0$
+\[
+g(\partial_tF,\partial_tF)=0,\quad \partial_u\,g(\partial_tF,\partial_tF)=2g(\nabla_tN,-V)=2g(N,\nabla_tV)=-2\kappa ,\quad g(\partial_tF,\partial_uF)=-1 .
+\]
+All second-order terms are bounded uniformly in $t$, because $\partial_tF$ is a Jacobi field along $u\mapsto F(t,u)$ and everything takes place in a compact set. So for $\gamma(t)=F(t,x(t))$ with a positive $C^1$ function $x\le u_0$
+\[
+g(\gamma',\gamma')\le-2\kappa x-2x'+C_1x|x'|+C_1x^2 ,
+\]
+where the term $x'^2g(N,N)<0$ was dropped. Put $x=y/E$. Then $x'=y'/E-\kappa x$, so $-2\kappa x-2x'=-2y'/E$, and for $y'\ge0$ and $u_0$ small
+\[
+g(\gamma',\gamma')\le-\frac{y'}{E}+C_2\frac{y^2}{E^2}.
+\]
+Choose $y'=2C_2y^2/E$, that is $1/y=1/y_0-2C_2\int_0^tdt'/E$, with $1/y_0\ge4C_2\sigma$. Then $y_0\le y\le2y_0$, and $\gamma$ is timelike. It is past-directed, since $\gamma'$ is close to $-V$. If $y_0$ is small, $x\le 2y_0\sup(1/E)$ is as small as we like, and $\gamma$ stays in a small neighbourhood of $K\cap H$, hence in $I^+(S)$ by (F2). Also $\gamma(t)\in I^-(\lambda_v(t))\subset I^-(H)$, so $\gamma(t)\in D^+(S)$ by (F3). Since $x\to0$ and $\lambda_v$ has no past end point, $\gamma$ is past-inextendible. So $\gamma$ must meet $S$. But $\gamma\subset I^+(S)$ and $S$ is achronal, a contradiction.
+\end{proof}
+
+Next we recall Raychaudhuri's equation. Let $v\in\cB$. On $k^\perp/k$, a Euclidean plane that is parallel along $\lambda_v$, let $R_kx=R(x,k)k$, so that $\tr R_k=\Ric(k,k)$. Let $A(s)$ be the solution of $A''+R_kA=0$ with $A(0)=0$, $A'(0)=1$. All of $\lambda_v$ lies in the achronal set $H$, so $\lambda_v(0)$ has no conjugate point on it, and $A(s)$ is invertible for all $s>0$ \cite[Thm.~6.16(a), Rem.~6.17]{MinR}.
+
+\begin{lemma}\label{lem:ray}
+Let $R$ and $A$ be as in Theorem~\ref{thm:spread}. For $s>0$ the matrix $\mathsf B=A'A^{-1}$ is symmetric. Let $b=\frac12\tr\mathsf B$ and let $\pm\varsigma$, $\varsigma\ge0$, be the eigenvalues of $\mathsf B-b$. Then
+\begin{equation}\label{ray}
+b'=-b^2-\varsigma^2-\tfrac12\tr R ,
+\end{equation}
+\begin{equation}\label{bbound}
+0\le b(s)\le\frac1s,\qquad \int_s^\infty\!\big(\varsigma^2+\tfrac12\tr R\big)ds'\le b(s)\le\frac1s .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The derivative of $A^{T}A'-A'^{T}A$ is zero, since $R$ is symmetric, and its value at $s=0$ is zero. So $\mathsf B$ is symmetric. The trace of $\mathsf B'=-\mathsf B^2-R$ is \eqref{ray}. In particular $b'\le-b^2$ on $(0,\infty)$. If $b(s_0)<0$ for some $s_0$, then $b<0$ and $(1/b)'\ge1$ on $[s_0,\infty)$, so $1/b$ reaches $0$ at a finite $s$, which is impossible. Hence $b\ge0$. If $b(s)>0$, then $b>0$ and $(1/b)'\ge1$ on $(0,s]$, so $1/b(s)\ge s$. Integration of \eqref{ray} from $s$ to $\infty$ gives the last claim.
+\end{proof}
+
+\begin{proposition}\label{prop:hot}
+Suppose $\Ric(v,v)\ge\rho>0$ for all $v\in\cB$. Then there are constants $\eta>0$ and $C$ such that for all $v\in\cB$ and $t\ge0$
+\begin{equation}\label{hot}
+\ell(t,v)\ge\eta t-C,\qquad E_v(t)\le e^{C-\eta t},\qquad s_v(t)\le C/E_v(t).
+\end{equation}
+One can take $\eta=(\log4)\sqrt{\rho/8}$.
+\end{proposition}
+\begin{proof}
+Write $E=E_v$, $s=s_v$ and $G(t)=\int_t^\infty E\,dt'$. By Lemma~\ref{lem:complete} the affine parameter runs through $[0,\infty)$. Since $k=EV$ and $ds=dt/E$, \eqref{bbound} gives $\frac\rho2G(t)\le\int_{s}^\infty\frac12\Ric(k,k)ds'\le1/s(t)$, that is
+\begin{equation}\label{sG}
+s(t)\,G(t)\le2/\rho .
+\end{equation}
+By the Cauchy--Schwarz inequality, for $\tau>0$,
+\[
+\tau^2\le\int_t^{t+\tau}\!E\,dt'\int_t^{t+\tau}\!\frac{dt'}{E}\le G(t)\,s(t+\tau)\le\frac{2}{\rho}\,\frac{G(t)}{G(t+\tau)} .
+\]
+With $\tau_0=\sqrt{8/\rho}$ this says $G(t+\tau_0)\le\frac14G(t)$. Hence $G(t)\le4\cdot4^{-t/\tau_0}G(0)$ and $G(0)\le\frac43\int_0^{\tau_0}E\,dt'\le\frac43\tau_0e^{\kappa_0\tau_0}$, because $E(0)=1$. Since $G(t)\ge\int_t^{t+1}E\,dt'\ge e^{-\kappa_0}E(t)$, the second estimate in \eqref{hot} follows, and then the third from \eqref{sG}. The first follows from the second by $\ell(t,v)=-\ell(-t,\varphi^tv)$ and the invariance of $\cB$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:hot}(i)]
+The function $\Ric(v,v)$ is continuous and, by assumption, positive on the compact set $\cB$. So it has a positive minimum, and Proposition~\ref{prop:hot} applies.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:hot}(ii), except for the optimality of the constant]
+Let $v$ be tangent to $N$, let $\mathfrak l$ be the $e$-length of $N$ and $h=\ell(\mathfrak l,v)$. We use this section for $\lambda=N$, for which $\cB$ is the set of directions $\varphi^t(v)$. Now $E_v(t+\mathfrak l)=e^{-h}E_v(t)$, so $\int_0^\infty dt/E_v=\sum_{j\ge0}e^{jh}\int_0^{\mathfrak l}dt/E_v$. By Lemma~\ref{lem:complete} this is infinite, so $h\ge0$.
+
+If $h=0$, then $\Ric(k,k)\ge0$ is a periodic function of $s$, and its integral over $(s,\infty)$ is finite by \eqref{bbound}. So it vanishes.
+
+Let $h>0$. Towards the future the affine length is $\int_0^\infty e^{-\ell(t,v)}dt<\infty$, so $\sigma_*$ exists. The function $r=\sigma_*-\sigma>0$ is an affine parameter that increases towards the past, and it is multiplied by $e^h$ in each turn towards the past. Since $k$ is multiplied by $e^{-h}$, the function $\Phi=r^2\Ric(k,k)$ is a function on $N$. Fix a point of $N$ with $r=r_0$ and let $b$, $\varsigma$ be as in Lemma~\ref{lem:ray} for the beam from this point, with $s=r-r_0$. Then $\beta=rb$ satisfies
+\[
+\frac{d\beta}{d\log r}=\beta-\beta^2-r^2\varsigma^2-\tfrac12\Phi\ \le\ \tfrac14-\tfrac12\Phi ,
+\]
+and $0\le\beta\le r/(r-r_0)$ by \eqref{bbound}. We integrate over $n$ turns, from $r=2r_0$ to $r=2r_0e^{nh}$, and get
+\[
+-2\ \le\ \frac{nh}4-\frac n2\int_{\text{one turn}}\Phi\,\frac{dr}r .
+\]
+Divide by $n$ and let $n\to\infty$. This gives $h\ge2\int_{\text{one turn}}r\,\Ric(k,k)\,dr$, which is \eqref{hbound}.
+\end{proof}
+
+Theorem~\ref{thm:hot}(ii) is essentially contained in \cite[Sec.~III, p.~607]{Haw}. There Hawking proves $h\ge0$. For a closed null geodesic $N$ that is surrounded by a smooth pencil of generators he also shows
+\[
+\oint\Ric(l,l)\,dt\ \le\ -\big[h\mathsf f+\tfrac12(\mathsf f^2+|\mathsf q|^2)\big].
+\]
+Here $l$ is the tangent in a parametrization by $t$ in which one turn has length $1$ and $\nabla_ll=-hl$. The number $\mathsf f$ is the logarithmic growth of the area of the pencil in one turn towards the future, and $\mathsf q$ is its distortion. The right-hand side is at most $\frac12h^2$, with equality for $\mathsf f=-h$ and $\mathsf q=0$. For $h>0$ this is \eqref{hbound}, since $k=e^{ht}l$ is parallel and $\sigma_*-\sigma=e^{-ht}/h$. What we add is a proof that needs only the ray $N$ and no pencil, and the example in Proposition~\ref{prop:family}(b), which shows that the constant is optimal.
+
+\section{Light reaches the horizon}\label{s:light}
+
+From here to the end of Section~\ref{s:pile} we assume (E) and (R).
+
+\begin{proposition}\label{prop:light}
+Let $\lambda$ be a generator of $H$ that is imprisoned in a compact set, and let $\cB$ be its accumulation set. Then $\Ric(v,v)>0$ for all $v\in\cB$. In particular the conclusions of Proposition~\ref{prop:hot} hold.
+\end{proposition}
+\begin{proof}
+Let $v\in\cB$ and $q=\pi(v)\in H$. Choose any $u\in\cN_q$ with $u\ne v$. We claim that $u\in\cO$. By Lemma~\ref{lem:B} the geodesic of $v$ continues from $q$ to the future inside $H$. Let $q^+\in H$ be a point on it shortly after $q$. For small $\tau>0$ the point $q_\tau=\pi(\varphi^{-\tau}u)$ is joined to $q^+$ by a causal curve with a corner at $q$. By (F5) $q_\tau\ll q^+$, and $q_\tau\in I^+(S)$ for small $\tau$ since $I^+(S)$ is open. So $q_\tau\in D^+(S)$ by (F3). Hence the geodesic of $u$ meets $S$ in the past, and $u\in\cO$.
+
+Let $\mathcal W\subset\cO$ be a compact neighbourhood of $u$ in $\cN$ that is so small that $g(u',v')^2\ge\delta>0$ for all $u'\in\mathcal W$ and all $v'\in\cN$ near $v$. By (F2) there are points $q_i\in D^+(S)\setminus S$ with $q_i\to q$, and we choose $v_i\in\cN_{q_i}$ with $v_i\to v$. Then \eqref{E}, \eqref{TI} and Lemma~\ref{lem:dark} give
+\[
+\Ric(v_i,v_i)\ \ge\ 8\pi G\int_{\mathcal W\cap\cN_{q_i}}\cI(u')\,g(u',v_i)^2\,d\sigma_{q_i}(u')\ \ge\ 8\pi G\,i_{\mathcal W}\,\delta\,\sigma_{q_i}(\mathcal W\cap\cN_{q_i}).
+\]
+The last factor is bounded below by a positive number for large $i$. Let $i\to\infty$. Since $\Ric$ is continuous, $\Ric(v,v)>0$. As $\cB$ is compact, Proposition~\ref{prop:hot} applies.
+\end{proof}
+
+This gives no contradiction yet, because Proposition~\ref{prop:family}(b) exhibits a closed null geodesic $N\subset H^+(S)$ with $\Ric(\dot N,\dot N)>0$ in a smooth spacetime that satisfies the null energy condition.
+\section{How fast light beams spread}\label{s:spread}
+
+\begin{proof}[Proof of Theorem~\ref{thm:spread}, the inequality \eqref{spread}]
+Let $\mathsf B=A'A^{-1}$, $b$ and $\varsigma$ be as in Lemma~\ref{lem:ray}. Put $t=\log s$, $\beta=sb$ and $\tau=s\varsigma$. Then $0\le\beta\le1$ by \eqref{bbound}. By \eqref{ray} and $\tr R\ge0$,
+\[
+\beta_t:=\frac{d\beta}{dt}=\beta-\beta^2-\tau^2-\tfrac12s^2\tr R\le\beta-\beta^2-\tau^2 ,\qquad\text{so}\qquad \tau^2\le\beta-\beta^2-\beta_t .
+\]
+We use $\tau\le\sqrt2\,\tau^2+\frac{\sqrt2}8$. Then
+\begin{equation}\label{pointwise}
+\beta+\tau\ \le\ (1+\sqrt2)\beta-\sqrt2\beta^2+\tfrac{\sqrt2}8-\sqrt2\beta_t\ \le\ c-\sqrt2\,\beta_t ,
+\end{equation}
+because the maximum of $(1+\sqrt2)\beta-\sqrt2\beta^2$ is $\frac{(1+\sqrt2)^2}{4\sqrt2}=\frac{4+3\sqrt2}8$. The largest eigenvalue of $\mathsf B$ is $b+\varsigma$. If $x(s)=A(s)a$ with a constant vector $a\ne0$, then $x'=\mathsf Bx$ and $|x|'\le(b+\varsigma)|x|$. Therefore
+\[
+\log\frac{|x(s_2)|}{|x(s_1)|}\le\int_{\log s_1}^{\log s_2}(\beta+\tau)\,dt\le c\log\frac{s_2}{s_1}+\sqrt2\big(\beta(s_1)-\beta(s_2)\big)\le c\log\frac{s_2}{s_1}+\sqrt2 .
+\]
+Since $x(s_1)$ is arbitrary, this is \eqref{spread}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:spread}, optimality]
+Let $R(s)=(1+s)^{-2}\operatorname{diag}(-\frac14,\frac14)$ and $r=1+s$. Then
+\[
+A=\operatorname{diag}\Big(\frac{r^{c}-r^{1-c}}{2c-1},\ \sqrt r\,\log r\Big)
+\]
+solves $A''+RA=0$, because $m=c$ and $m=1-c$ are the solutions of $m(m-1)=\frac14$. Moreover $A(0)=0$, $A'(0)=1$, and $A(s)$ is invertible for $s>0$. As $1-r^{1-2c}$ increases with $r$, the first entry grows from $s_1$ to $s_2$ at least by the factor $\big(\frac{1+s_2}{1+s_1}\big)^{c}\ge\big(\frac{s_2}{2s_1}\big)^c$ if $s_1\ge1$.
+\end{proof}
+
+This example occurs in vacuum. Extend $R$ smoothly to $\R$ with trace $0$. The metric $-2\,du\,dv-\langle R(u)x,x\rangle du^2+|dx|^2$ on $\R^4$ is a vacuum plane wave, and $A''+RA=0$ is the Jacobi equation along its null geodesic $u=s$, $v=0$, $x=0$.
+
+For Theorem~\ref{thm:main} any exponent less than $2$ is sufficient, and there is a shorter way to one. By \eqref{ray}, $\beta^2+\tau^2\le\beta-\beta_t$. With $\Lambda=\log(s_2/s_1)$ the integral of $\beta^2+\tau^2$ over $[\log s_1,\log s_2]$ is therefore at most $\Lambda+1$. By the Cauchy--Schwarz inequality $\int(\beta+\tau)\,dt\le\sqrt{2\Lambda(\Lambda+1)}\le\sqrt2\,(\Lambda+\frac12)$, which gives the exponent $\sqrt2$. We use the optimal exponent, because it gives the better rate in \eqref{pileup}.
+
+We now translate the estimate into one for the flow $\varphi^{-t}$. For $\xi\in T_v\cN$ put
+\begin{equation}\label{depth}
+\mathsf D(\xi)=g(d\pi\,\xi,v).
+\end{equation}
+We call $\mathsf D$ the \emph{depth}. It is positive if the base point is displaced to the past side of the null hyperplane $v^\perp$. In this and the next two sections $\cB$ is the accumulation set of an imprisoned generator of $H$, so that \eqref{hot} holds by Proposition~\ref{prop:light}. Norms on $T\cN$ are taken with respect to a fixed Riemannian metric on $\cN$, and $C$ denotes constants that do not depend on $v\in\cB$ and $t$.
+
+\begin{proposition}\label{prop:linear}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\mathsf D(D\varphi^t(v)\xi)=e^{-\ell(t,v)}\,\mathsf D(\xi)$ for all $t\in\R$.
+\item $\|D\varphi^{-t}(v)\|\le C\,e^{-c\,\ell(-t,v)}$ for all $v\in\cB$ and $t\ge0$, with $c=\frac{1+\sqrt2}2$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Let $v_u$ be a $C^1$ curve in $\cN$ with $v_0=v$ and derivative $\xi$ at $u=0$. Write $J=d\pi\,\xi$ and $Z=\nabla_uv_u|_{u=0}$. Then $g(Z,v)=0$. Let $\gamma_u(s)$ be the affinely parametrized geodesic with $\gamma_u'(0)=-v_u$, and $\mathcal J=\partial_u\gamma_u|_{u=0}$. This is a Jacobi field along $\lambda_v$ with $\mathcal J(0)=J$ and $\mathcal J'(0)=-Z$. Since $g(\mathcal J',\gamma')$ is constant and vanishes at $s=0$, $g(\mathcal J,\gamma')$ is constant. The curve $\pi(\varphi^{-t}v_u)$ is $\gamma_u$ up to parametrization, so
+\begin{equation}\label{basevar}
+d\pi\,(D\varphi^{-t}\xi)=\mathcal J(s_v(t))+\text{a multiple of }\varphi^{-t}v .
+\end{equation}
+As $\gamma_0'=-E_v(t)\varphi^{-t}v$, we get $\mathsf D(D\varphi^{-t}\xi)=g(\mathcal J,\varphi^{-t}v)=\mathsf D(\xi)/E_v(t)=e^{-\ell(-t,v)}\mathsf D(\xi)$. This is (a) for negative times; positive times follow by the group property.
+
+(b) Let $\Theta_v=\ker\mathsf D\subset T_v\cN$. It has dimension 5, contains the generator $X(v)$ of the flow, and is invariant by (a). The four-dimensional quotient $\Theta_v/\R X(v)$ is the set of pairs $([J],[Z])\in(v^\perp/v)^2$. Here the metric $g$ on $v^\perp/v$ is positive definite, and it is preserved by parallel transport. Let $E=E_v$ and $s=s_v$. By \eqref{basevar} the flow $\varphi^{-t}$ acts on the quotient by
+\[
+\big([J],[Z]\big)\mapsto\big(y,-y'/E\big)\big|_{s(t)},\qquad y''+R_ky=0,\quad y(0)=[J],\ y'(0)=-[Z].
+\]
+Since $ds=dt/E$, the second component is $-dy/dt$, and as a function of $t$, in a parallel frame of the quotient,
+\[
+\frac{d^2y}{dt^2}+\kappa\,\frac{dy}{dt}+R_Vy=0 ,\qquad V=\varphi^{-t}v .
+\]
+The coefficients are bounded on $\cB$. Hence there are $\delta>0$ and $C$ with $|\frac{dy}{dt}(t)|\le C(|y(t)|+|y(t+\delta)|)$, and it is enough to estimate $|y|$. By Theorem~\ref{thm:spread}, applied with $R=R_k$, and by \eqref{hot} the Jacobi tensor $A_0$ with $A_0=0$, $A_0'=1$ at $s=0$ satisfies for $t\ge1$
+\[
+\|A_0(s(t))\|\le e^{\sqrt2}\Big(\frac{s(t)}{s(1)}\Big)^{c}\|A_0(s(1))\|\le C\,E(t)^{-c},
+\]
+since $s(1)$ is bounded below and $A_0(s(1))$ is bounded, uniformly on $\cB$. The same estimate holds for the Jacobi tensor $A_1$ that vanishes at the point $\pi(\varphi^1v)$, which is also a point of $\pi(\cB)$, with derivative $1$ there. The solutions $A_0a+A_1a_1$ with $a,a_1\in v^\perp/v$ form the whole four-dimensional solution space, because $\pi(v)$ and $\pi(\varphi^1v)$ are not conjugate along the achronal geodesic. By compactness of $\cB$ the coefficients $a,a_1$ are bounded by $C(|y(0)|+|y'(0)|)$. This proves the bound $CE(t)^{-c}$ for the action on $\Theta/\R X$.
+
+It remains to add the two other directions. It suffices to consider integer times $n$. Write $v_n=\varphi^{-n}v$, $E(n)=E_v(n)$. By \eqref{hot} and the cocycle property
+\begin{equation}\label{ratio}
+E(n)/E(j)=E_{v_j}(n-j)\le Ce^{-\eta(n-j)}\qquad(0\le j\le n).
+\end{equation}
+Choose over $\cB$ a continuous splitting $T\cN|_{\cB}=\R X\oplus Y\oplus\R\xi_0$ with $\Theta=\R X\oplus Y$ and $\mathsf D(\xi_0)=1$. For $\xi\in T_v\cN$ of norm one let $x_n$, $w_n$, $z_n$ be the components of $D\varphi^{-n}\xi$. Then $z_n=z_0/E(n)$. The component in $Y\cong\Theta/\R X$ satisfies $w_{n}=P_{n}w_{n-1}+O(|z_{n-1}|)$, where $P_n$ is the action on $\Theta/\R X$ over one unit of time. By the bound just proved and \eqref{ratio},
+\[
+|w_n|\le C\Big(\frac1{E(n)}\Big)^{c}+C\sum_{j=1}^{n}\Big(\frac{E(j)}{E(n)}\Big)^{c}\frac1{E(j)}\le CE(n)^{-c}\Big(1+\sum_{j}E(j)^{c-1}\Big)\le CE(n)^{-c},
+\]
+because $c>1$ and $E(j)\le Ce^{-\eta j}$. Finally $x_n=x_{n-1}+O(|w_{n-1}|+|z_{n-1}|)$, since $D\varphi^{-1}X=X$. So
+\[
+|x_n|\le C+C\sum_{j<n}E(j)^{-c}=C+CE(n)^{-c}\sum_{j<n}\Big(\frac{E(n)}{E(j)}\Big)^{c}\le CE(n)^{-c}. \qedhere
+\]
+\end{proof}
+
+\section{A trapped ray}\label{s:trap}
+
+\begin{proposition}\label{prop:trap}
+Let $\cB$ be the accumulation set of an imprisoned generator of $H$. There are $v_*\in\cB$, $w\in\cN$ and constants $\chi>0$ and $C$ such that for all $t\ge0$
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $d(\varphi^tw,\varphi^tv_*)\le Ce^{-\chi t}$,
+\item $\pi(\varphi^tw)\in D^+(S)$,
+\item $|\ell(t,w)-\ell(t,v_*)|\le C$, and therefore $e^{\ell(t,w)}\ge C^{-1}e^{\eta t}$.
+\end{enumerate}
+\end{proposition}
+
+So a photon with initial direction $w$ stays in $D^+(S)$ for ever, runs around in a compact set, and gains an unbounded amount of energy. Here $d$ is the distance of a fixed Riemannian metric on $\cN$.
+
+\begin{proof}
+\emph{Step 1: the time-one map.} $\cN$ is a $C^{2,\alpha}$ manifold and carries a compatible $C^\infty$ structure. Let $\psi$ be a smooth function with compact support on $\cN$ and $\psi=1$ on a neighbourhood $\mathcal U$ of $\cB$. The flow of $\psi X$ is complete, of class $C^{1,\alpha}$, and trivial outside the support of $\psi$. Put a compact domain with smooth boundary around this support and double it. We get a compact manifold $\mathcal M$ and a $C^{1,\alpha}$ diffeomorphism $F:\mathcal M\to\mathcal M$, the time-one map, which is equal to $\varphi^1$ near $\cB$.
+
+\emph{Step 2: a characteristic exponent.} Since $\cB$ is compact and $F(\cB)=\cB$, there is an ergodic $F$-invariant probability measure $m$ on $\cB$. Put $\bar h=\int\ell(1,\cdot)\,dm$. By \eqref{hot}, $n\bar h=\int\ell(n,\cdot)\,dm\ge\eta n-C$, so $\bar h\ge\eta>0$. By the ergodic theorems of Birkhoff and Oseledets \cite[Thm.~3.1 and Rem.~D.2(b)]{Rue}, for $m$-almost all $v$ we have $\ell(n,v)/n\to\bar h$ for $n\to\pm\infty$ and a splitting $T_v\cN=\bigoplus_jW_j$ with
+\[
+\lim_{n\to\pm\infty}\frac1n\log|DF^n(v)\xi|=\chi_j\qquad(0\ne\xi\in W_j).
+\]
+The numbers $\chi_1<\chi_2<\dots$ do not depend on $v$. Let $\xi\in W_j$ with $\mathsf D(\xi)\ne0$. Proposition~\ref{prop:linear}(a) gives $e^{-\ell(n,v)}|\mathsf D(\xi)|=|\mathsf D(DF^n\xi)|\le C|DF^n\xi|$. For $n\to+\infty$ this yields $-\bar h\le\chi_j$, and for $n\to-\infty$ it yields $\bar h\le-\chi_j$. So $\chi_j=-\bar h$. As $\mathsf D\ne0$, some $W_j$ is not contained in $\ker\mathsf D$. Hence $-\bar h$ is one of the exponents, and its space $W$ contains a vector $\xi_0$ with $\mathsf D(\xi_0)=1$.
+
+\emph{Step 3: the stable manifold.} Choose numbers
+\[
+-\bar h<\lambda'<\lambda''<-\frac{\bar h}{1+\alpha}
+\]
+such that $[\lambda',\lambda'']$ contains no exponent. Ruelle's theorem on local stable manifolds \cite[Thm.~6.1(a),(b$'$)]{Rue} holds for $C^{1,\alpha}$ maps of compact manifolds. It says that for $m$-almost every $v_*$ there are $\delta_*,\beta_*,\gamma_*>0$ such that
+\[
+\mathcal V=\{y\in\mathcal M:\ d(v_*,y)<\delta_*,\ \ d(F^nv_*,F^ny)\le\beta_*e^{n\lambda''}\ \text{for all }n\ge0\}
+\]
+is a $C^1$ submanifold whose tangent space at $v_*$ is the sum of all $W_j$ with $\chi_j<\lambda''$, and that $d(F^nv_*,F^ny)\le\gamma_*\,d(v_*,y)\,e^{n\lambda'}$ for $y\in\mathcal V$. We fix such a $v_*$ for which also Step~2 holds. The tangent space contains $\xi_0$. So there is a $C^1$ curve $y(u)$, $0\le u\le u_0$, in $\mathcal V$ with $y(0)=v_*$, $y'(0)=\xi_0$ and
+\begin{equation}\label{dn}
+d_n:=d(F^ny(u),F^nv_*)\le C_*u\,e^{-\chi n},\qquad\chi:=-\lambda'\in\Big(\frac{\bar h}{1+\alpha},\,\bar h\Big).
+\end{equation}
+The constants $C_*$ below depend on $v_*$ but not on $u$ and $n$. For small $u$ the orbit of $y(u)$ stays so close to $\cB$ that $F=\varphi^1$ along it. This gives (a) for $w=y(u)$, first for integers and then for all $t\ge0$. Part (c) follows, because $\kappa$ is Lipschitz continuous on compact sets and $\int_0^\infty e^{-\chi t}dt<\infty$.
+
+\emph{Step 4: the depth of the ray.} For $v\in\cB$ and $y\in\cN$ near $v$ put $\mathcal G(v,y)=g\big(\exp_{\pi(v)}^{-1}(\pi(y)),v\big)$. As a function of $y$ this is of class $C^{1,\alpha}$, uniformly in $v$, because the exponential map of a $C^{2,\alpha}$ metric is $C^{1,\alpha}$. It vanishes at $y=v$, and its differential there is $\mathsf D$. By Proposition~\ref{prop:linear}(a) the function $y\mapsto\mathcal G(Fv,Fy)-e^{-\ell(1,v)}\mathcal G(v,y)$ vanishes at $y=v$ together with its differential. Hence
+\[
+\big|\mathcal G(Fv,Fy)-e^{-\ell(1,v)}\mathcal G(v,y)\big|\le C\,d(v,y)^{1+\alpha}.
+\]
+Let $\ell_n=\ell(n,v_*)$ and $G_n=\mathcal G(F^nv_*,F^ny(u))$. Then $|e^{\ell_{n+1}}G_{n+1}-e^{\ell_n}G_n|\le Ce^{\ell_{n+1}}d_n^{1+\alpha}$. Fix $\eps>0$ with $(1+\alpha)\chi>\bar h+\eps$. Since $\ell_n\le(\bar h+\eps)n+C_*$, we may sum over $n$ and get $|e^{\ell_n}G_n-G_0|\le C_*u^{1+\alpha}$. Moreover $G_0=u+o(u)$ by the choice of $\xi_0$. So for small $u$
+\begin{equation}\label{Gn}
+G_n\ \ge\ \tfrac12u\,e^{-\ell_n}\qquad\text{for all }n\ge0 .
+\end{equation}
+
+\emph{Step 5: the ray stays in $D^+(S)$.} Let $q_n=\pi(F^nv_*)$, $r_n=\pi(F^ny(u))$ and $Z_n=\exp_{q_n}^{-1}(r_n)$. Then $g(Z_n,F^nv_*)=G_n$ and $|Z_n|\le Cd_n$. Because $2\chi\ge(1+\alpha)\chi>\bar h+\eps$, \eqref{dn} and \eqref{Gn} give
+\begin{equation}\label{ZG}
+\frac{|Z_n|^2}{G_n}\le C_*u\,e^{(\bar h+\eps-2\chi)n}\le C_*u .
+\end{equation}
+Fix a small $\tau>0$ and let $q_n^\tau=\pi(\varphi^\tau F^nv_*)$, a point on the same generator to the future of $q_n$. It lies in $H$ by Lemma~\ref{lem:B}. Let $\Omega(r,q)=\frac12g(\exp_r^{-1}q,\exp_r^{-1}q)$. This function is defined for close points and of class $C^2$, since its differential with respect to $r$ is $-g(\exp_r^{-1}q,\cdot)$. We have $\Omega(q_n,q_n^\tau)=0$ and $\exp_{q_n}^{-1}q_n^\tau=a_nF^nv_*$ with $a_n\ge\tau/C$. Hence
+\[
+\Omega(r_n,q_n^\tau)\le-a_n\,g(Z_n,F^nv_*)+C|Z_n|^2\le-\frac\tau CG_n+C|Z_n|^2 ,
+\]
+and this is negative for all $n\ge0$ if $u$ is small, by \eqref{ZG}. So $r_n$ and $q_n^\tau$ are joined by a timelike geodesic. Its tangent at $r_n$ is close to $a_nF^nv_*$, so it is directed towards the future from $r_n$ to $q_n^\tau$. We get $r_n\in I^-(H)$. For small $u$ the points $\pi(\varphi^ty(u))$, $t\ge0$, are close to the compact set $\pi(\cB)\subset H\subset I^+(S)$, hence in $I^+(S)$. By (F3) $r_n\in D^+(S)$, and by \eqref{Jminus} the whole ray up to $r_n$ after the time $0$ lies in $D^+(S)$. Since $n$ is arbitrary, (b) holds for $w=y(u)$ with $u>0$ small enough.
+\end{proof}
+
+\section{The radiation piles up}\label{s:pile}
+
+Let $v_*$ and $w$ be as in Proposition~\ref{prop:trap}. Put $w_n=\varphi^nw$, $r_n=\pi(w_n)$ and $B_n=e^{\ell(n,w)}\to\infty$. Recall $c=(1+\sqrt2)/2$.
+
+\begin{lemma}[beams that return]\label{lem:return}
+There are $\eps_1>0$ and $M$ such that the following holds for all $n\ge0$ and $0<\eps\le\eps_1$. If $w'\in\cN$ and $d(w',w_n)\le\eps B_n^{-c}$ then
+\[
+d(\varphi^{i-n}w',w_i)\le M\eps B_i^{-c}\quad(0\le i\le n),\qquad |\ell(n,\varphi^{-n}w')-\ell(n,w)|\le M .
+\]
+\end{lemma}
+\begin{proof}
+\emph{Linear part.} We claim that
+\begin{equation}\label{lin}
+\|D\varphi^{i-n}(w_n)\|\le C\,(B_n/B_i)^c\qquad(0\le i\le n).
+\end{equation}
+Let $v_n=\varphi^nv_*$ and $\ell_n=\ell(n,v_*)$. By Proposition~\ref{prop:linear}(b) and the cocycle property, $\|D\varphi^{i-n}(v_n)\|\le Ce^{c(\ell_n-\ell_i)}$. Identify the tangent spaces at $w_j$ and $v_j$ by parallel transport along the short geodesic between them. Then the matrices $a_j=D\varphi^{-1}(v_{j+1})$ and $a_j'=D\varphi^{-1}(w_{j+1})$ satisfy $\|a_j-a_j'\|\le\delta_j:=Cd(v_{j+1},w_{j+1})^\alpha$, and $\sum\delta_j<\infty$ by Proposition~\ref{prop:trap}(a). Let $\Pi_{i,n}=a_i\cdots a_{n-1}$ and $\Pi'_{i,n}=a'_i\cdots a'_{n-1}$. From $\Pi'_{i,n}=\Pi_{i,n}+\sum_{j=i}^{n-1}\Pi_{i,j}(a_j'-a_j)\Pi'_{j+1,n}$ we get for $m_i=e^{-c(\ell_n-\ell_i)}\|\Pi'_{i,n}\|$
+\[
+m_i\le C+C\sum_{j=i}^{n-1}\delta_j\,m_{j+1},
+\]
+so $m_i\le C\exp(C\sum\delta_j)\le C$. Since $|\ell_n-\ell(n,w)|\le C$, this is \eqref{lin}.
+
+\emph{Non-linear part.} Let $\zeta_i\in T_{w_i}\cN$ be the coordinates of $\varphi^{i-n}w'$ in the exponential chart of $\cN$ at $w_i$. As $\varphi^{-1}$ is of class $C^{1,\alpha}$, $\zeta_j=a'_j\zeta_{j+1}+O(|\zeta_{j+1}|^{1+\alpha})$, so
+\[
+\zeta_i=\Pi'_{i,n}\zeta_n+\sum_{j=i}^{n-1}\Pi'_{i,j}\,O(|\zeta_{j+1}|^{1+\alpha}).
+\]
+Suppose $|\zeta_j|\le M\eps B_j^{-c}$ for $i<j\le n$. By \eqref{lin}
+\[
+|\zeta_i|\le CB_i^{-c}\Big(\eps+(M\eps)^{1+\alpha}\sum_jB_j^{c}B_{j+1}^{-c(1+\alpha)}\Big)\le CB_i^{-c}\,\eps\,\big(1+C M^{1+\alpha}\eps_1^{\alpha}\big),
+\]
+because $B_j/B_{j+1}$ is bounded and $\sum_jB_{j+1}^{-c\alpha}<\infty$ by Proposition~\ref{prop:trap}(c). With $M=2C$ and $\eps_1$ small the right-hand side is at most $M\eps B_i^{-c}$. By induction from $i=n$ down to $i=0$ the first claim follows. The second follows from the first, because $\kappa$ is Lipschitz continuous and $\sum B_i^{-c}<\infty$; enlarge $M$ if necessary.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By time reversal we may consider $H=H^+(S)$. Suppose that a generator is imprisoned. Then we have $w$ as in Proposition~\ref{prop:trap}. Since $r_0\in D^+(S)\cap I^+(S)$, Lemma~\ref{lem:dark} gives a compact neighbourhood $\mathcal W\subset\cO$ of $w$ in $\cN$ and a number $i_{\mathcal W}>0$ such that $\cI(u)\ge i_{\mathcal W}$ for all $u\in\mathcal W$ at points of $D^+(S)$. Take $\eps\le\eps_1$ so small that the ball of radius $M\eps$ around $w$ lies in $\mathcal W$. Note that $B_0=1$. Let $\cC_n$ be the set of directions at $r_n$ with
+\begin{equation}\label{beam}
+w'\in\cN_{r_n},\qquad d(w',w_n)\le\eps B_n^{-c}.
+\end{equation}
+Let $w'\in\cC_n$. By Lemma~\ref{lem:return} the direction $\varphi^{-n}w'$ lies in $\mathcal W$, and if $\eps$ is small, the light ray between $\varphi^{-n}w'$ and $w'$ stays close to the ray of $w$ and hence in $I^+(S)$. As $r_n\in D^+(S)$, this piece lies in $D^+(S)$ by \eqref{Jminus}. So \eqref{tolman} and Lemma~\ref{lem:return} give
+\begin{equation}\label{bright}
+\cI(w')=e^{4\ell(n,\varphi^{-n}w')}\,\cI(\varphi^{-n}w')\ \ge\ e^{-4M}\,i_{\mathcal W}\,B_n^4\qquad(w'\in\cC_n).
+\end{equation}
+
+Let $L_n\in\cN_{r_n}$ be such that $|g(L_n,w_n)|$ is maximal. The points $r_n$ stay in a compact set. So $|g(L_n,w')|\ge1/C$ for $w'\in\cC_n$ if $\eps$ is small, and $\sigma_{r_n}(\cC_n)\ge C^{-1}\eps^2B_n^{-2c}$. Since $r_n\in D^+(S)$, \eqref{E}, \eqref{TI} and \eqref{bright} give
+\begin{equation}\label{pileup}
+\Ric(L_n,L_n)\ \ge\ 8\pi G\int_{\cC_n}\cI(w')\,g(w',L_n)^2\,d\sigma_{r_n}(w')\ \ge\ C^{-1}i_{\mathcal W}\,\eps^2\,B_n^{4-2c},\qquad 4-2c=3-\sqrt2>0 .
+\end{equation}
+The right-hand side tends to infinity. But the vectors $L_n$ stay in a compact subset of $TM$, on which the Ricci tensor is bounded. This contradiction proves the theorem.
+\end{proof}
+
+\begin{remark}[Absorption]\label{rem:abs}
+Suppose that $\cI$ is not transported by \eqref{tolman} but is reduced in addition by absorption, at a rate of at most $\nu(\varphi^tu)$ per unit of $e$-length, with a continuous function $\nu\ge0$ on $\cN$. Lemma~\ref{lem:dark} and Section~\ref{s:light} are unchanged, since the rays there have bounded length. In \eqref{bright} there is the additional factor $\exp\big(-\int_0^n\nu(\varphi^tw)\,dt-o(n)\big)$. By Birkhoff's theorem for the measure $m$ of Section~\ref{s:trap}, the contradiction remains if
+\[
+\int\!\int_0^1\nu(\varphi^tv)\,dt\,dm(v)\ <\ (3-\sqrt2)\int\ell(1,v)\,dm(v)
+\]
+for some ergodic $\varphi^1$-invariant probability measure $m$ on $\cB$. An opaque wall is not covered by this remark.
+\end{remark}
+
+\section{Time machines built in a finite region}\label{s:local}
+
+The hypotheses are needed only in the past of the point in question.
+
+\begin{corollary}\label{cor:local}
+Let $S$ be a partial Cauchy surface in a spacetime with a $C^{2,\alpha}$ metric, let $S_0\subset S$ be any subset, and let $D^+(S_0)$ be defined as for $S$. Suppose that {\rm(E)} holds at the points of $D^+(S_0)$ and that {\rm(R)} holds with $S_0$ in place of $S$. Then {\rm(i)} and {\rm(ii)} of Theorem~\ref{thm:cpc} hold with $\ol{D^+(S_0)}$ in place of $\ol{D(S)}$. In particular no closed causal curve meets $\ol{D^+(S_0)}$.
+\end{corollary}
+\begin{proof}
+Suppose that (i) or (ii) is false. Closed causal curves never meet $D(S)$, without any hypothesis. Since $D^+(S_0)\subset D^+(S)$, the proof of Theorem~\ref{thm:cpc} applies up to the point where Theorem~\ref{thm:main} is used. It gives a generator $\lambda$ of $H$ that is imprisoned and has its future end at a point $p\in H\cap\ol{D^+(S_0)}$. We show that the proof of Theorem~\ref{thm:main} for this generator uses the hypotheses only over $S_0$.
+
+Let $P=I^-(p)$. For every $r\in P$ there is a point $q\in D^+(S_0)$ with $r\ll q$, because $I^+(r)$ is open. Take a past-inextendible causal curve from $q$ through $r$. It meets $S$ exactly once, and this point belongs to $S_0$. If $r\in I^+(S)$, the point does not lie between $q$ and $r$, so $r\in D^+(S_0)$. If $r\in S$, the point is $r$. Hence $P\cap I^+(S)\subset D^+(S_0)$, and $P\cap S$ is an open subset of $S$ that is contained in $S_0$.
+
+All points of $\lambda$ lie in $J^-(p)$, and $I^-(q)\subset P$ for every $q\in\pi(\cB)$, since a point $r\ll q$ also satisfies $r\ll\lambda(t)\le p$ for some $t$. In the proof of Proposition~\ref{prop:light} the points $q_\tau$ lie in $I^-(\pi(\cB))$, and the points $q_i$ can be taken there. So the rays with directions in $\mathcal W$, for a small neighbourhood $\mathcal W$ of $u$, enter $P$ and meet $S$ in $P\cap S$. The points $r_n$ of Sections~\ref{s:trap} and~\ref{s:pile} lie in $I^-(\pi(\cB))$ by construction. So (E) is used only in $P\cap I^+(S)\subset D^+(S_0)$. A null geodesic from a point of $P\cap I^+(S)$ towards the past meets $S$ in $P\cap S\subset S_0$. So (R) is used only on compact subsets of $S_0$.
+\end{proof}
+
+Think of a compact set $S_0$ as the part of space that a builder controls. Suppose that the metric is of class $C^{2,\alpha}$, that $S$ is a partial Cauchy surface, and that a closed causal curve meets $\ol{D^+(S_0)}$, or that closed causal curves in a fixed compact set come arbitrarily close to a point of $\ol{D^+(S_0)}$ in that set. Then \textup{(E)} fails somewhere in $D^+(S_0)$, or the sky is completely dark in some direction at some place of $S_0$, at least in the limit. If Einstein's equation holds, the first case means that the matter other than the radiation violates the null energy condition. Closed causal curves that stay away from $\ol{D^+(S_0)}$ are not excluded.
+
+\section{Examples}\label{s:model}
+
+One explicit family of metrics shows what can happen if a hypothesis is dropped. For $m\in\R$ let $M=\R\times(\R/\mathbb Z)\times\R^2\ni(W,z,x)$ and
+\begin{equation}\label{family}
+g_m=-2\,dz\,dW-W\,dz^2+|dx-m\,x\,dz|^2 ,
+\end{equation}
+time-oriented such that $\partial_W$ is future-directed.
+
+\begin{proposition}\label{prop:family}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\Ric=-m(2m+1)\,dz^2$. The metric is flat for $m=0$, and the null energy condition $\Ric(L,L)\ge0$ holds if and only if $-\frac12\le m\le0$.
+\item For every $m$ the set $S=\{W=-1\}$ is a partial Cauchy surface, $D^+(S)=\{-1\le W<0\}$ and $H^+(S)=\{W=0\}$. The curve $N=\{W=0,\,x=0\}$ is a closed null geodesic in $H^+(S)$ with $h=\frac12$, and the circles $W=\mathrm{const}>0$, $x=0$ are closed timelike curves. For $m=-\frac14$ there is equality in \eqref{hbound}, and $\Ric(\dot N,\dot N)>0$.
+\item Let $m>\frac12$, let $e$ be a complete Riemannian metric, and let $f$ be the solution of the massless Vlasov equation on $D(S)$ with $f(p)=e^{-dW(p)}$ on $S$. Then {\rm(R)} holds, and $\Trad(L,L)$ is bounded for all null $L$ with $e(L,L)=1$ at points of $D^+(S)$ with $|x|\le1$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) With $T=W+\frac m2|x|^2$ and $F(x)=m(m+\frac12)|x|^2$ the metric is $-2\,dz\,dT+(F-T)dz^2+|dx|^2$, and $\Ric=-\frac12\Delta F\,dz^2$.
+
+(b) Along a future-directed causal curve $z$ does not decrease. Where $\dot z=0$ also $\dot x=0$ and $\dot W>0$. Otherwise, with $z$ as parameter,
+\begin{equation}\label{cone}
+\frac{dW}{dz}\ \ge\ \tfrac12\Big(-W+\Big|\frac{dx}{dz}-mx\Big|^2\Big).
+\end{equation}
+So $W$ is strictly increasing where $W<0$, and $e^{z/2}W$ never decreases. In particular no future-directed causal curve leaves $\{W\ge0\}$. The induced metric on $S$ is $dz^2+|dx-mx\,dz|^2$. Hence $S$ is a closed spacelike hypersurface that is met at most once by every causal curve. Let $\gamma$ be a past-inextendible causal curve from a point with $-1<W=W_0<0$, and suppose that it does not meet $S$. Then $-1<W\le W_0$ on $\gamma$. By \eqref{cone} $z$ changes on $\gamma$ by at most $2/|W_0|$, and $\int|\frac{dx}{dz}-mx|^2dz\le2$. So $W$, $z$ and $x$ converge along $\gamma$, and $\gamma$ has an end point, a contradiction. Hence $\{-1\le W<0\}\subset D^+(S)$. From a point with $W\ge0$ the null curve with $\frac{dx}{dz}=mx$ and $\frac{dW}{dz}=-\frac12W$ runs to the past with $W\ge0$ for ever and does not meet $S$. This proves the claims about $D^+(S)$ and $H^+(S)$. For $x=0$ we have $g(\partial_z,\partial_z)=-W$. On $N$ we have $\nabla_{\partial_z}\partial_z=-\frac12\partial_z$, so $h=\frac12$. The field $k=e^{z/2}\partial_z$ is parallel along $N$, and $\sigma_*-\sigma=2e^{-z/2}$. For $m=-\frac14$ we have $\Ric=\frac18dz^2$ and $\Ric(k,k)=\frac18e^{z}$. Hence $2\int(\sigma_*-\sigma)\Ric(k,k)d\sigma=2\int_0^12e^{-z/2}\cdot\frac18e^{z}\cdot e^{-z/2}dz=\frac12=h$.
+
+(c) The unit normal of $S$ gives the photon energy $dW(p)$, so $f$ is a positive continuous function on $\cP^+|_S$ and (R) holds. The geodesic equation gives $\dot z\propto e^{z/2}$ and $x_{zz}+\frac12x_z=\frac12\nabla F$, that is
+\[
+\Big(\frac d{dz}+m+\tfrac12\Big)\eta=0,\qquad\eta:=\frac{dx}{dz}-mx .
+\]
+For null geodesics equality holds in \eqref{cone}. Consider a photon at a point with $W=-U$, $0<U<1$, with $\dot z=\hat\omega$ and with $\eta$ at this point. When we follow it back until $z$ has decreased by $\zeta$, we find for $\dot z$, $\eta$ and $-W$ the values
+\begin{equation}\label{explicit}
+e^{-\zeta/2}\hat\omega,\qquad e^{(m+\frac12)\zeta}\eta,\qquad U(\zeta)=e^{\zeta/2}\Big(U+|\eta|^2\,\frac{e^{\nu\zeta}-1}{2\nu}\Big),\qquad\nu:=2m+\tfrac12 .
+\end{equation}
+On $S$ we have $U(\zeta)=1$. Let $\zeta$ be this value, $B=e^{\zeta/2}$ and $\eta_S=e^{(m+\frac12)\zeta}\eta$. The energy on $S$ is $\omega=dW(p)=\frac{\hat\omega}{2B}(1+|\eta_S|^2)$. The invariant measure is $d\mu=\hat\omega\,d\hat\omega\,d^2\eta$, and $|g(p,L)|\le C\hat\omega(1+|\eta|^2)$ for the vectors $L$ in question. Since $|\eta_S|\ge|\eta|$,
+\begin{align*}
+\Trad(L,L)&\le C\int(1+|\eta|^2)^2\int_0^\infty\hat\omega^3e^{-\omega}d\hat\omega\,d^2\eta\\
+&=96\,C\int\frac{B^4(1+|\eta|^2)^2}{(1+|\eta_S|^2)^4}\,d^2\eta\ \le\ 96\,C\int\frac{B^4}{(1+|\eta|^2)^2}\,d^2\eta .
+\end{align*}
+By \eqref{explicit}, $1\ge B|\eta|^2(B^{2\nu}-1)/(2\nu)$. So either $B^{2\nu}\le2$, or $B^{2\nu+1}|\eta|^2\le4\nu$ and then $B^4\le(4\nu/|\eta|^2)^{4/(2\nu+1)}$. For $m>\frac12$ we have $\nu>\frac32$ and $\frac{4}{2\nu+1}<1$, so the last integral is finite, with a bound that does not depend on $U$ and $x$.
+\end{proof}
+
+\emph{No radiation.} For $m=0$ the spacetime is flat. This is Misner's example in other coordinates. The null energy condition holds, and the conclusions of Theorems~\ref{thm:main} and~\ref{thm:cpc} are false.
+
+\emph{One stream of null dust.} For $-\frac12<m<0$ Einstein's equation holds with $\Lambda=0$ and $8\pi G\,T=|m|(2m+1)\,dz^2$. This is null dust that moves in the direction $\partial_W$. It crosses $N$, so that $\Ric(\dot N,\dot N)>0$, and still $N$ exists. Null dust is not a function $f$ as in \eqref{Trad}, but it is a limit of such functions in the sense of measures. So a flux of radiation through the horizon is not sufficient by itself. The example does not decide whether (R) can be weakened to an open set of directions at each point.
+
+\emph{No null energy condition.} For $m>\frac12$ there is radiation from every direction, and its energy tensor stays bounded up to $N$. The remaining matter, with the energy tensor $T-\Trad$, violates the null energy condition. The area of a pencil of generators grows in each turn by the factor $e^{2m}$. So $m>\frac12$ means that this factor is larger than $e^{2h}$, which is Hawking's criterion for classical stability \cite[Sec.~III]{Haw}.
+
+\section{Remarks}\label{s:remarks}
+
+\begin{remark}[Why the trapped ray is needed]
+One could try to shorten the proof as follows. Look at the sky of a point $q\in N$ on the horizon itself, in directions close to the generator. These rays run along $N$ for a long time and gain a large blueshift. But one has to know where they come from when they finally leave the neighbourhood of $N$, and they may leave it along the horizon. In the family \eqref{family} with $-\frac12<m<-\frac14$, a ray that arrives at $q\in N$ with small $\eta$ reaches $|x|=1$ in the past at a depth $|W|$ of the order $|\eta|^{2-1/(2|m|)}$, by \eqref{explicit} with $U=0$. This tends to zero with $\eta$. Hypothesis (R) gives no uniform lower bound for the intensity at such points. The rays in \eqref{beam} all pass through one compact set in $D^+(S)$.
+\end{remark}
+
+\begin{remark}[Rate]
+The power $3-\sqrt2\approx1.59$ in \eqref{pileup} is a lower bound that holds in general. We do not claim that it is optimal. It uses the largest possible spreading in both transverse directions, while by \eqref{bbound} the area of the beam grows at most like $s^2$, which suggests the power $2$.
+\end{remark}
+
+\begin{remark}[Other dimensions]
+We have written out four spacetime dimensions. The following is a sketch for $n$ transverse dimensions, and nothing in this paper depends on it. For $n\ge2$ the squares of the eigenvalues of a trace-free symmetric $n\times n$ matrix with largest eigenvalue $\varsigma$ add up to at least $\frac{n}{n-1}\varsigma^2$. With $b=\frac1n\tr\mathsf B$ the proof of \eqref{spread} then starts from $\tau^2\le(n-1)(\beta-\beta^2-\beta_t)$, and the maximum of $\beta+\sqrt{(n-1)(\beta-\beta^2)}$ on $[0,1]$ is $\frac{1+\sqrt n}2$. This number replaces $c$. In \eqref{pileup} the factor $B^4$ becomes $B^{n+2}$ and the solid angle becomes $B^{-nc}$, so the power is $2+\frac n2(1-\sqrt n)$. This is positive for $n\le3$ only. For $n=1$ we have $c=1$, and Proposition~\ref{prop:linear}(b) then needs an arbitrarily small loss in the exponent.
+\end{remark}
+
+\begin{remark}[Open problems]\label{rem:missing}
+(1) Replace the kinetic gas by solutions of Maxwell's equations or of the vacuum Einstein equation. One difficulty is that the photons in \eqref{beam} have transverse momenta of the order $B^{1-c}$. If beams really spread with an exponent $c>1$, these tend to zero, and at very large blueshift such photons cannot be localized in a region of fixed size. (2) Decide whether radiation in an open set of directions is sufficient. (3) Decide in which sense closed timelike curves behind horizons whose generators come from singularities or from infinity are produced by the initial data. This is a question about strong cosmic censorship.
+\end{remark}
+
+\section{Verification and disclosure}\label{s:ver}
+
+\emph{What is machine checked.} Theorem~\ref{thm:spread} is proved in Lean~4 with mathlib, both the bound \eqref{spread} and the optimality statement \eqref{sharp}. The Lean proof uses only the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+\begin{center}
+\begin{tabular}{ll}
+\hline
+Statement & Lean declarations\\
+\hline
+\eqref{spread} & \texttt{Challenge.spreading}, \texttt{Solution.spreading\_proof}\\
+\eqref{sharp} & \texttt{Challenge.sharp}, \texttt{Solution.sharp\_proof}\\
+\hline
+\end{tabular}
+\end{center}
+
+\emph{What is not machine checked.} Everything else. Lean does not check the relation of Theorem~\ref{thm:spread} to light beams, and it does not check Theorems~\ref{thm:main}, \ref{thm:cpc} and~\ref{thm:hot}. For these the proofs in the text are the evidence.
+
+\emph{Replay.} The files are \texttt{lean/Challenge.lean}, \texttt{lean/Solution.lean} and \texttt{lean/Verify.lean}. Run \texttt{bash lean/replay.sh}; the setup is described in \texttt{lean/STATEMENTS.md}. Two scripts test formulas numerically, and no proof depends on them. The script \texttt{scripts/check\_spreading.py} tests \eqref{spread} on random beams. The script \texttt{scripts/check\_family.py} tests the Ricci tensor of \eqref{family}, formula \eqref{explicit} and the exponent in the first remark of Section~\ref{s:remarks}. The code is at
+\begin{center}\small\url{\codeurl}.\end{center}
+
+\emph{Research-system disclosure.} Beyond, the research system operated by Nth Research Collective, materially assisted with proof development, computer checks, literature review and manuscript preparation. The author takes full responsibility for all claims and proofs in this paper.
+
+\begin{thebibliography}{99}\small
+\bibitem{BO} M. Blau and M. O'Loughlin, \emph{Homogeneous plane waves}, Nucl. Phys. B 654 (2003), 135--176, arXiv:hep-th/0212135.
+\bibitem{CI} P. T. Chru\'sciel and J. Isenberg, \emph{On the dynamics of generators of Cauchy horizons}, arXiv:gr-qc/9401015.
+\bibitem{DA} I. D'Ambrosio, \emph{Timelike convergence excludes degenerate compact Cauchy horizons}, preprint, not peer reviewed, Hexagon 2612.06009 (2026), \url{https://hexagonmath.org/abs/2612.06009}.
+\bibitem{DD} P. Denaro and G. Dotti, \emph{Strong cosmic censorship and Misner spacetime}, Phys. Rev. D 92 (2015), 024017, arXiv:1505.01092.
+\bibitem{DR1} M. Dafermos and A. D. Rendall, \emph{Strong cosmic censorship for $T^2$-symmetric cosmological spacetimes with collisionless matter}, arXiv:gr-qc/0610075.
+\bibitem{DR2} M. Dafermos and A. D. Rendall, \emph{Strong cosmic censorship for surface-symmetric cosmological spacetimes with collisionless matter}, Commun. Pure Appl. Math. 69 (2016), 815--908, arXiv:gr-qc/0701034.
+\bibitem{EO} J.-H. Eschenburg and J. J. O'Sullivan, \emph{Jacobi tensors and Ricci curvature}, Math. Ann. 252 (1980), 1--26.
+\bibitem{FH} J. L. Friedman and A. Higuchi, \emph{Topological censorship and chronology protection}, Ann. Phys. (Leipzig) 15 (2006), 109--128, arXiv:0801.0735.
+\bibitem{Haw} S. W. Hawking, \emph{Chronology protection conjecture}, Phys. Rev. D 46 (1992), 603--611.
+\bibitem{HM} R. A. Hounnonkpe and E. Minguzzi, \emph{Compact Cauchy horizons admit constant surface gravity}, Commun. Math. Phys. (2026), arXiv:2506.20004.
+\bibitem{HL} C. Huneau and J. Luk, \emph{Trilinear compensated compactness and Burnett's conjecture in general relativity}, Ann. Sci. \'Ec. Norm. Sup\'er. 57 (2024), 385--472, arXiv:1907.10743.
+\bibitem{HL2} C. Huneau and J. Luk, \emph{Burnett's conjecture in generalized wave coordinates}, arXiv:2403.03470.
+\bibitem{KRW} B. S. Kay, M. J. Radzikowski and R. M. Wald, \emph{Quantum field theory on spacetimes with a compactly generated Cauchy horizon}, Commun. Math. Phys. 183 (1997), 533--556, arXiv:gr-qc/9603012.
+\bibitem{Kra} S. Krasnikov, \emph{No time machines in classical general relativity}, Class. Quantum Grav. 19 (2002), 4109--4129, corrigendum 31 (2014), 079503, arXiv:gr-qc/0111054.
+\bibitem{Kra94} S. V. Krasnikov, \emph{On the classical stability of a time machine}, Class. Quantum Grav. 11 (1994), 2755--2759.
+\bibitem{Kra14} S. Krasnikov, \emph{Time machines with the compactly determined Cauchy horizon}, Phys. Rev. D 90 (2014), 024067, arXiv:1405.2277.
+\bibitem{MI} K. Maeda and A. Ishibashi, \emph{Causality violation and singularities}, Class. Quantum Grav. 13 (1996), 2569--2576, arXiv:gr-qc/9606075.
+\bibitem{MIN} K. Maeda, A. Ishibashi and M. Narita, \emph{Chronology protection and non-naked singularity}, Class. Quantum Grav. 15 (1998), 1637--1651, arXiv:gr-qc/9803020.
+\bibitem{Min1} E. Minguzzi, \emph{Completeness of Cauchy horizon generators}, J. Math. Phys. 55 (2014), 082503, arXiv:1406.5909.
+\bibitem{Min2} E. Minguzzi, \emph{Area theorem and smoothness of compact Cauchy horizons}, Commun. Math. Phys. 339 (2015), 57--98, arXiv:1406.5919.
+\bibitem{MinR} E. Minguzzi, \emph{Lorentzian causality theory}, Living Rev. Relativ. 22 (2019), 3.
+\bibitem{Ori} A. Ori, \emph{Formation of closed timelike curves in a composite vacuum/dust asymptotically flat spacetime}, Phys. Rev. D 76 (2007), 044002, arXiv:gr-qc/0701024.
+\bibitem{RR} J. Rauch and A. D. Rendall, \emph{Blow-up of test fields near Cauchy horizons}, arXiv:gr-qc/9306027.
+\bibitem{Rue} D. Ruelle, \emph{Ergodic theory of differentiable dynamical systems}, Publ. Math. IH\'ES 50 (1979), 27--58.
+\bibitem{SSW} D. Shen, Y. Song and J. Wan, \emph{Weak null singularities for the Einstein--Vlasov system}, arXiv:2611.15318.
+\bibitem{Tip1} F. J. Tipler, \emph{Causality violation in asymptotically flat space-times}, Phys. Rev. Lett. 37 (1976), 879--882.
+\bibitem{Tip2} F. J. Tipler, \emph{Singularities and causality violation}, Ann. Phys. (N.Y.) 108 (1977), 1--36.
+\end{thebibliography}
+\end{document}
