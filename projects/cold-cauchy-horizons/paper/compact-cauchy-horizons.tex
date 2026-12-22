@@ -1,0 +1,512 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\Ric}{Ric}
+\DeclareMathOperator{\Vol}{Vol}
+\DeclareMathOperator{\Area}{Area}
+\DeclareMathOperator{\diver}{div}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\codeurl}{https://github.com/Nth-Research-Collective/research/tree/main/projects/cold-cauchy-horizons}
+
+\title{Timelike convergence excludes degenerate compact Cauchy horizons}
+\author{Ian D'Ambrosio\\Nth Research Collective\\\texttt{ian@nthresearch.org}}
+\date{22 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Moncrief and Isenberg (2020) studied whether degenerate compact Cauchy horizons can occur in analytic vacuum spacetimes. Padhi (2026) claims nonexistence in smooth four-dimensional vacuum. We prove a geometric exclusion in every spacetime dimension at least two. Assume timelike convergence and let a connected partial Cauchy hypersurface have a nonempty compactly generated future horizon. Then every generator is future incomplete. The proof uses no field equation or analyticity.
+
+A future-complete generator gives a nearby timelike curve of infinite proper length. A maximizer of area plus a multiple of enclosed volume gives a conflicting focusing bound. For the quantitative estimate, let the initial hypersurface be smooth, spacelike and connected. Assume its future horizon is nonempty, smooth and compact, with all generators future complete. The same comparison bounds the supremum of negative-part Ricci integrals along unit timelike geodesic segments. The lower bound is the area of the initial hypersurface divided by the volume of its future domain of dependence.
+\end{abstract}
+
+\section{Results and scope}
+
+Let $(M,g)$ be a smooth, connected, time-oriented Lorentzian manifold.
+We use signature $(-,+,\ldots,+)$ in dimension $n+1$, with $n\geq 1$.
+A partial Cauchy hypersurface $S$ is acausal and has empty edge.
+The future domain of dependence $D^+(S)$ consists of points through which every past-inextendible causal curve meets $S$.
+The future Cauchy horizon is $H^+(S)=\overline{D^+(S)}\setminus I^-(D^+(S))$.
+A future horizon is compactly generated if every generator, followed into the past, enters a fixed compact set and stays there.
+We use \emph{null convergence} for $\Ric(L,L)\geq 0$ on null vectors. We use \emph{timelike convergence} for $\Ric(X,X)\geq 0$ on timelike vectors.
+These are the geometric forms of the null and strong energy conditions.
+
+In spacetime dimensions at least three, null convergence makes the compactly generated horizon in Theorem~\ref{thm:main} smooth and compact.
+Its generators are complete to the past. To the future, they are either all complete or all incomplete.
+We call the first case degenerate. In this setting it is equivalent to zero constant surface gravity for a normalized generator field \cite{minguzzi15,gm,hm}.
+Under timelike convergence, the proof of Theorem~\ref{thm:main} covers dimension two by taking a product with a flat circle.
+
+\begin{theorem}\label{thm:main}
+Suppose timelike convergence holds. Let $S$ be a connected partial Cauchy hypersurface. Suppose its future horizon $H^+(S)$ is nonempty and compactly generated.
+Then every generator is future incomplete. The horizon admits a smooth future-directed null field $V$ with $\nabla_V V=-V$.
+Moreover, the lengths of future-directed timelike curves in $D^+(S)$ are uniformly bounded.
+\end{theorem}
+
+The comparison below does not require null convergence. It assumes a smooth compact horizon directly.
+For a future-directed unit-speed timelike geodesic segment $\gamma$ in $D^+(S)$, set
+\[
+ B(\gamma)=\int_\gamma \bigl(-\Ric(\gamma',\gamma')\bigr)_+\,ds,
+ \qquad u_+=\max\{u,0\}.
+\]
+
+\begin{theorem}\label{thm:quantity}
+Let $S$ be a smooth spacelike connected partial Cauchy hypersurface. Suppose $H^+(S)$ is nonempty, smooth and compact, with all generators future complete.
+Then $A=\Area(S)$ and $W=\Vol(D^+(S))$ are finite and positive, and
+\begin{equation}\label{eq:integral-bound}
+ \sup_\gamma B(\gamma)\ \geq\ \frac{A}{W}.
+\end{equation}
+If, in addition, $\Ric(X,X)\geq-\Lambda_0$ on unit timelike vectors in $D^+(S)$ for some $\Lambda_0\geq0$, then
+\begin{equation}\label{eq:pointwise-bound}
+ \frac{A}{W}\ \leq\ \sqrt{n\Lambda_0}.
+\end{equation}
+\end{theorem}
+
+The statements have past versions by reversal of time. The scalar $B(\gamma)$ measures negative timelike Ricci curvature. It does not identify a matter source.
+Section~\ref{sec:examples} gives equality in \eqref{eq:pointwise-bound} for $n=1$ and limiting equality for every $n\geq3$.
+
+\paragraph{Proof idea.}
+The horizon has zero hypersurface area, but the volume between $S$ and the horizon is finite.
+For $0<c<A/W$, the functional ``area plus $c$ times enclosed volume'' is larger at $S$ than at the horizon.
+It has an achronal maximizer, with at least one point strictly below the horizon.
+At such a point a nearby observer can follow a complete generator and gain infinite proper time.
+In contrast, a distance sphere at a maximizing contact gives an index inequality that limits time under a lower curvature bound.
+The proof does not assume that the maximizing graph is smooth.
+
+\paragraph{Prior work and limits.}
+Hawking used compact generation to study chronology protection \cite{hawking}.
+Moncrief and Isenberg proposed nonexistence for analytic compact degenerate horizons \cite[Introduction and final section]{mi}.
+Padhi first claimed this in smooth $3+1$ vacuum on 31 October 2026. The 7 November revision states the result as Theorem~A \cite{padhi}. We do not claim priority for that case.
+
+Our result addresses compactly generated horizons, not the full strong cosmic censorship problem.
+It does not rule out extremal event horizons or prove Killing symmetry for matter spacetimes.
+Null convergence alone does not exclude degeneracy: Minguzzi gives a compact Cauchy horizon with future-complete generators in a metric that fails timelike convergence \cite[Example~11.20 in the HTML version]{minguzziex}.
+
+Goddard used a variational method for generalized constant mean curvature hypersurfaces \cite{goddard}. See \cite{galloway} for a review of existence results.
+Fewster and Kontou used index tests under weakened curvature assumptions \cite{fk}.
+Braun and McCann, and Graf, Kontou, Ohanyan and Schinnerl, give Hawking-type singularity theorems under integral curvature conditions \cite{bm,gkos}.
+Their results use initial mean curvature hypotheses. The estimate here bounds negative timelike Ricci curvature from the area and volume of a slab with a complete horizon.
+Graf and Sormani derive area and volume estimates from timelike convergence and integral mean curvature bounds at the initial cut \cite{gs}.
+Minguzzi, Ohanyan and Takahashi study splitting under timelike convergence and timelike geodesic completeness \cite{mot}. We do not assume timelike geodesic completeness.
+The proof here places the horizon itself at the upper obstacle of the variation.
+Cavalletti and Mondino's earlier area--volume comparison also gives \eqref{eq:pointwise-bound} once the long-time geometry is in place \cite[Corollary~5.5]{cm}.
+Section~\ref{sec:prior} gives that reduction. It also shows how a normal-flow Jacobian comparison gives the ray-integrated estimate \eqref{eq:integral-bound} without a pointwise bound.
+The obstacle argument gives a second proof. Both proofs use the long-curve lemma.
+
+\section{The slab and its timelike curves}\label{sec:slab}
+
+Write $D(S)=D^+(S)\cup D^-(S)$ and $H=H^+(S)$. We use standard causal facts in the following form \cite[Props.~3.15--3.16, 3.33, 3.43 and Thms.~3.45, 3.48, 3.50]{minguzzi19}.
+The domain $D(S)$ is open, causally convex and globally hyperbolic, with Cauchy hypersurface $S$.
+The horizon is achronal and locally Lipschitz, lies in $I^+(S)$, and is disjoint from $D(S)$.
+It is ruled by null generators, so when it is smooth it is a null hypersurface.
+Also, $I^+(S)\cap I^-(\overline{D^+(S)})\subset D^+(S)$.
+For $p\in D^+(S)$, the set $J^+(S)\cap J^-(p)$ is compact and lies in $D^+(S)$.
+A Cauchy hypersurface of $D(S)$ has the same domain and horizons in the ambient spacetime.
+Here and below $d$ denotes Lorentzian distance. In $D(S)$ it is finite and continuous, and the distance between chronologically related points is attained by a timelike geodesic.
+
+For the future assertions we can use these facts in a noncompact spacetime, as in \cite{minguzzi19}, even if the original spacetime is compact.
+Delete a point $p_*$ in $I^-(S)$. This open set is disjoint from $\overline{D^+(S)}$ by acausality of $S$.
+A past curve that reaches the deleted point can stop there in the punctured spacetime. Conversely, a past curve with endpoint $p_*$ can continue in $I^-(S)$ without meeting $S$.
+Thus $D^+(S)$ does not change. No timelike curve from $\overline{D^+(S)}$ passes through $p_*$, so $H$ is unchanged as well.
+If a compact set $C$ generates $H$, the compact set $C\setminus I^-(S)$ also generates it. All generators lie outside $I^-(S)$.
+The puncture leaves a connected spacetime because its dimension is at least two. For future assertions we work in this punctured spacetime when needed.
+
+\begin{lemma}[Compact slab]\label{lem:slab}
+Let $S$ be connected and let $H$ be nonempty and compact. Let $T$ be a complete future timelike vector field, with flow $\Phi_t$.
+Then $S$ is compact. The map $(z,\tau)\mapsto\Phi_\tau(z)$ is a homeomorphism onto an open set, and is a diffeomorphism if $S$ is smooth and spacelike.
+There is a continuous $h:S\to(0,\infty)$ with
+\[
+ H=\{\tau=h(z)\},\qquad D^+(S)=\{0\leq\tau<h(z)\}.
+\]
+In particular the closed slab $K=D^+(S)\cup H$ is compact.
+\end{lemma}
+
+\begin{proof}
+Rescale any future timelike field by a positive function to make its speed bounded in a complete auxiliary Riemannian metric. This gives a complete $T$.
+Acausality of $S$ implies that each flow line meets $S$ at most once. It also excludes a periodic flow line through $S$.
+Invariance of domain gives the homeomorphism, and transversality gives the smooth assertion.
+The past $T$-curve through a point of $D^+(S)$ meets $S$, since that curve is past inextendible.
+It cannot have a past endpoint: such an endpoint would be fixed by the flow.
+For a point of $H$, the short past $T$-curve lies in $I^+(S)\cap I^-(H)\subset D^+(S)$, so it too meets $S$.
+The projection of $H$ to $S$ is continuous and injective by achronality of $H$. It is open by invariance of domain and closed by compactness.
+Since $S$ is connected, the projection is onto. It defines $h>0$ and makes $S$ compact.
+The region $0<\tau<h(z)$ is in $D^+(S)$ by the same chronological inclusion. A point above the graph of $h$ has a past $T$-segment meeting $H$ before $S$ and cannot lie in $D^+(S)$.
+Indeed, $J^+(S)\cap J^-(p)\subset D^+(S)$ would then contain a horizon point. This proves the slab formula.
+\end{proof}
+
+Transverse timelike variations also occur in the proof of past completeness for future horizon generators \cite{minguzzicomplete}. Here the variation instead gives infinite timelike length near a future-complete generator.
+
+\begin{lemma}[Long timelike curves]\label{lem:cold}
+Let $S$ be connected and let $H$ be nonempty and compact. Suppose a future-directed affinely parametrized null geodesic $p:[0,\infty)\to H$ stays in $H$.
+For each $\eps>0$ there is a future timelike curve of infinite length of the form $x(s)=\Phi_{-t(s)}p(s)$, with $0<t(s)<\eps$ and $x(s)\in D^+(S)$.
+\end{lemma}
+
+\begin{proof}
+Set $G=-g(p',T)>0$. Compactness of the normalized future null vectors with $g(p',T)=-1$ gives constants $C_1,C_2>0$ such that
+\[
+ |p'|\leq C_1G,\qquad |G'|\leq C_2G^2,\qquad G(s)^{-1}\leq G(0)^{-1}+C_2s.
+\]
+Here $|\cdot|$ is an auxiliary Riemannian norm, and $G'=-\tfrac12(\mathcal L_Tg)(p',p')$ follows from the geodesic equation.
+Write $g_t=\Phi_{-t}^*g$. Compactness of $H$ gives $g_t=g-t\mathcal L_Tg+O(t^2)$ uniformly for small $t\geq0$.
+The velocity of $x$ is the pushforward of $p'-t'T$. Thus with $y=tG$ and a constant $C$ independent of $t$,
+\begin{align*}
+ g(x',x')
+ &\leq 2tG'+2t'G+C(t^2G^2+|t'|tG)\\
+ &\leq 2y'+C(1+C_2)y^2+Ct|y'|.
+\end{align*}
+The first line discards the nonpositive term $t'^2g_t(T,T)$. The second uses $t|t'|G\leq t|y'|+C_2y^2$.
+
+Choose $s_0=(C_2G(0))^{-1}$ and $y(s)=1/(k(s+s_0))$, with $k$ large.
+Then $y'=-ky^2$ and $t=y/G\leq C_2/k$. We can impose $t<\min\{\eps,\min h\}$, $Ct\leq 1/2$ and $3k/2\geq1+C(1+C_2)$.
+The curve lies in the slab and $g(x',x')\leq-y^2$.
+Moreover $|t'|\leq(kt+C_2)tG\leq2C_2tG$. Hence $g(x',T)=-G+O(tG)<0$ for sufficiently large $k$.
+Its proper length is at least $\int_0^\infty y(s)\,ds=\infty$.
+\end{proof}
+
+In particular, suppose all generators are future complete. For any point $q=\Phi_u(z)$ with $0\leq u<h(z)$, start the generator at $\Phi_{h(z)}(z)$.
+Use $\eps<h(z)-u$ in Lemma~\ref{lem:cold} to join $q$ by a timelike segment to the observer curve. Then $d(q,x(s))$ tends to infinity.
+
+\begin{lemma}[Short time for nonzero surface gravity]\label{lem:hot}
+Let $S$ be connected. Suppose $H$ is nonempty, smooth, compact and admits a future null tangent field $V$ with $\nabla_VV=-V$.
+Then lengths of future-directed timelike curves in $D^+(S)$ are uniformly bounded.
+\end{lemma}
+
+\begin{proof}
+Normalize $T$ by $g(T,V)=-1$ on $H$, with a compactly supported change of scale. Then $(\mathcal L_Tg)(V,V)=-2$ there.
+Choose a smooth complement to $\R V$ in $TH$. For $p'=aV+Z$ in this splitting, $g_t(p',p')\geq t a^2+b|Z|^2$ for small $t$, with $b>0$ uniform.
+Indeed the $V$ coefficient is $2t+O(t^2)$, the mixed terms are $O(t)|a||Z|$, and the metric on the complement is uniformly positive.
+Thus $t$ is a decreasing time coordinate along future timelike curves in the inner collar $\Phi_{-t}(H)$, $0<t<t_0$.
+For $x=\Phi_{-t}p$, boundedness of the mixed coefficients gives
+\[
+ -g(x',x')\leq -ta^2-b|Z|^2+C|t'|(|a|+|Z|)+Ct'^2\leq C'\frac{t'^2}{t}.
+\]
+The second inequality completes squares. Each curve can enter the collar only once, and its length there is at most $2\sqrt{C't_0}$.
+The remainder lies in the compact set $\{0\leq\tau\leq h(z)-t_0\}$ in $D(S)$, where the distance between pairs of points is bounded.
+\end{proof}
+
+\section{Area and volume maximization}\label{sec:maximum}
+
+In this section and the next, assume $S$ is connected, smooth and spacelike. Assume $H$ is nonempty, smooth and compact. Use the flow coordinates of Lemma~\ref{lem:slab}.
+Fix a Riemannian metric $\sigma$ on $S$. The spacetime volume density in the flow coordinates is $w\,d\sigma\,d\tau$, with $w>0$ smooth.
+Let $\mathcal C$ consist of graphs $\Sigma_u=\{\tau=u(z)\}$ that are achronal, with $0\leq u\leq h$.
+
+These functions have a common Lipschitz bound. On the compact interval of flow coordinates under consideration, a future-directed vector with sufficiently large positive $\tau$ component is timelike if its horizontal component has unit norm.
+If a graph exceeded the resulting Lipschitz bound, a spatial minimizing geodesic with linearly increasing $\tau$ would join two graph points by a timelike curve.
+The graph class is closed for uniform convergence by openness of the chronological relation. Thus $\mathcal C$ is compact by Arzel\`a--Ascoli.
+
+At points where $u$ is differentiable, set
+\[
+ \xi_u=w(d\tau-du),\qquad a_u=\sqrt{-g^{-1}(\xi_u,\xi_u)},\qquad
+ \mathcal A(u)=\int_S a_u\,d\sigma .
+\]
+The graph tangent contains no timelike vector by achronality. Therefore $\xi_u$ is causal and its metric dual is past directed, since $\xi_u(T)=w$.
+The determinant of the induced graph metric is $\det(g)g^{-1}(d\tau-du,d\tau-du)$ in spatial coordinates.
+In particular $\mathcal A(0)=A$, and $\mathcal A(h)=0$ because $H$ is null.
+The reverse Cauchy--Schwarz inequality gives
+\begin{equation}\label{eq:flux-inf}
+ a_u=\inf_{Y} \xi_u(Y),
+\end{equation}
+where $Y$ ranges over future unit timelike vectors at the graph point.
+For timelike $\xi_u$ the normalized negative dual gives equality. For null $\xi_u$, a boost toward its negative dual makes the evaluation tend to zero.
+
+\begin{lemma}[Existence of a maximizer]\label{lem:max}
+For $0<c<A/W$, the functional
+\[
+ \mathcal I_c(u)=\mathcal A(u)+c\int_S\int_0^{u(z)}w(z,\tau)\,d\tau\,d\sigma
+\]
+attains a maximum on $\mathcal C$. Each maximizer differs from $h$.
+\end{lemma}
+
+\begin{proof}
+The volume term is continuous. To verify upper semicontinuity of $\mathcal A$, choose smooth future unit timelike fields $Y_i$ whose values at each point of $K$ are dense in the future unit hyperboloid.
+For example, span the orthogonal complement of $T$ by finitely many smooth fields near $K$ and use their rational combinations as spatial components.
+For a uniformly convergent sequence $u_j\to u$ in $\mathcal C$, the differentials $du_j$ converge weakly-$*$ to $du$ by the common Lipschitz bound.
+The coefficients of $\xi_{u_j}(Y_i)$ are evaluated at $(z,u_j(z))$ and converge uniformly, apart from the linear $du_j$ term.
+Thus $\int_E\xi_{u_j}(Y_i)\,d\sigma$ converges to $\int_E\xi_u(Y_i)\,d\sigma$ for any measurable $E\subset S$.
+For finite $N$, partition $S$ according to which index $i\leq N$ attains the first minimum of $\xi_u(Y_i)$.
+By \eqref{eq:flux-inf}, sum the integrals on that partition to get
+\[
+ \limsup_j\mathcal A(u_j)\leq\int_S\min_{i\leq N}\xi_u(Y_i)\,d\sigma.
+\]
+The right side decreases to $\mathcal A(u)$. Compactness now gives a maximizer. The comparison $\mathcal I_c(0)=A>cW=\mathcal I_c(h)$ finishes the proof.
+\end{proof}
+
+We will also use the flux identity, for $u\leq v$ Lipschitz and $Y$ a compactly supported smooth field in the flow coordinates:
+\begin{equation}\label{eq:flux}
+ \int_S\bigl(\xi_v(Y)-\xi_u(Y)\bigr)\,d\sigma=\int_{\{u<\tau<v\}}\diver Y\,d\Vol .
+\end{equation}
+To verify it, integrate $w\diver Y=\partial_\tau(wY^\tau)+\diver_\sigma(wY^S)$ in $\tau$.
+The horizontal term follows by integrating the divergence of $\int_u^v wY^S\,d\tau$ on the closed manifold $S$.
+The Lipschitz chain rule gives the two graph derivative terms, so the formula also holds where the graphs agree.
+
+\section{A focusing bound at nonsmooth contact}\label{sec:index}
+
+\begin{proposition}\label{prop:index}
+Let $u$ maximize $\mathcal I_c$ and let $p\in D^+(S)$ lie chronologically to the future of a point of $\Sigma_u\cap D(S)$.
+The maximum timelike distance $L$ from $\Sigma_u\cap D(S)$ to $p$ is attained by a unit timelike geodesic $\gamma:[0,L]\to D^+(S)$.
+For $0<b<L$ and every smooth $\varphi:[0,b]\to\R$ with $\varphi(0)=1$ and $\varphi(b)=0$,
+\begin{equation}\label{eq:index}
+ c\leq \int_0^b \left(n(\varphi')^2-\Ric(\gamma',\gamma')\varphi^2\right)\,ds.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The relevant graph points lie in the compact set $\Sigma_u\cap J^+(S)\cap J^-(p)\subset D^+(S)$.
+Continuity of distance and global hyperbolicity give $L>0$, its initial point $q$, and the maximizing geodesic $\gamma$.
+
+\paragraph{A smooth support.}
+Choose $b<b_1<L$ and put $p_1=\gamma(b_1)$.
+The exponential map at $p_1$ is nonsingular along the past radial segment from $p_1$ to $q$.
+Otherwise $p_1$ would be conjugate to a point of that segment, which would contradict maximality of the segment continued to $p$ \cite[Thm.~2.22 and following remark]{minguzzi19}.
+The radial segment has no self-intersection by causality. The exponential map thus gives a diffeomorphism on a thin neighborhood of the radial segment.
+Use the length of the corresponding radial timelike geodesic from $x$ to $p_1$ as a smooth function $f(x)$ near $\gamma([0,b])$.
+The Gauss lemma gives a future unit timelike geodesic field $\nu=\nabla f$ there, equal to $\gamma'$ along the segment.
+For graph points $x$ near $q$, the reverse triangle inequality gives
+\begin{equation}\label{eq:contact}
+ f(x)\leq d(x,p_1)\leq d(x,p)-d(p_1,p)\leq b_1=f(q).
+\end{equation}
+
+\paragraph{A compact variation.}
+We prove $\diver\nu(q)\leq-c$. If the inequality fails, replace $f$ in a small flow box at $q$ by $f_\eta=f-\eta|z-z_q|^2$ with $\eta>0$ small.
+The future unit normal $\nu_\eta=\nabla f_\eta/\sqrt{-g(\nabla f_\eta,\nabla f_\eta)}$ then satisfies $\diver\nu_\eta+c>0$ throughout a smaller box.
+Take that box strictly below $H$, with the graph in its interior over the spatial base.
+On the old graph $f_\eta\leq b_1-\eta|z-z_q|^2$ by \eqref{eq:contact}. Above the old graph the function decreases strictly with $\tau$.
+Consequently, for sufficiently small $\delta>0$, the open set $U=\{\tau>u(z),\ f_\eta>b_1-\delta\}$ in the box is nonempty and has closure in its interior.
+Its vertical fibers are the intervals $u(z)<\tau<v(z)$ for a graph $v\geq u$. The raised part is the level set $f_\eta=b_1-\delta$.
+
+The new graph is achronal. In fact, let $a\ll b_*$ be points of the new graph and let $a_-$ be the point of the old graph below $a$ on the $T$-line.
+If $b_*$ is on the old graph, then $a_-\leq a\ll b_*$ contradicts old achronality.
+If $b_*$ is on the raised part, trace a timelike curve from $b_*$ back toward $a$. It first enters $U$ because $f_\eta$ increases to the past.
+It cannot leave through the level set where $f_\eta=b_1-\delta$, nor through the box boundary. Its first exit is at an old graph point $r$ with $f_\eta(r)>b_1-\delta$.
+If $r=a$, then $a$ is strictly below the raised graph there. Otherwise $a_-\leq a\ll r$ contradicts old achronality.
+This proves $v\in\mathcal C$. In particular $v$ is Lipschitz.
+
+On the raised part $a_v=\xi_v(\nu_\eta)$, while $a_u\leq\xi_u(\nu_\eta)$ almost everywhere there.
+Elsewhere the graphs and their differentials agree almost everywhere.
+Apply \eqref{eq:flux} with a cutoff extension of $\nu_\eta$ equal to $\nu_\eta$ near $\overline U$. It gives
+\[
+ \mathcal I_c(v)-\mathcal I_c(u)\geq\int_U(\diver\nu_\eta+c)\,d\Vol>0.
+\]
+This contradicts maximality, and proves the asserted divergence bound at $q$.
+
+\paragraph{Scalar comparison.}
+Put $\theta=\diver\nu$ along $\gamma$. The Raychaudhuri equation for the unit geodesic gradient field gives
+\begin{equation}\label{eq:riccati}
+ \theta'\leq-\theta^2/n-\Ric(\gamma',\gamma').
+\end{equation}
+Indeed $\nabla\nu$ is symmetric on the Riemannian space $\nu^\perp$, so the trace of its square is at least $\theta^2/n$.
+Multiply \eqref{eq:riccati} by $\varphi^2$ and use $2\varphi\varphi'\theta\leq n(\varphi')^2+\varphi^2\theta^2/n$.
+Integration of $(\varphi^2\theta)'$ gives \eqref{eq:index}, since $-\theta(0)\geq c$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:quantity}]
+Lemma~\ref{lem:slab} gives finiteness of $A$ and $W$, and the slab has positive depth over each point of $S$.
+Fix $0<c<A/W$. By Lemma~\ref{lem:max}, a maximizer has a point $q_0$ below the horizon.
+Lemma~\ref{lem:cold} gives a sequence $p$ with unbounded $d(q_0,p)$, so $L$ in Proposition~\ref{prop:index} is unbounded.
+With $\varphi(s)=1-s/b$, inequality \eqref{eq:index} gives $c\leq n/b+B(\gamma|_{[0,b]})$.
+Take $b\to\infty$ along geodesics with $b<L$. Then take $c\uparrow A/W$. This proves \eqref{eq:integral-bound}, allowing an infinite supremum.
+
+For $\Lambda_0=0$, this argument gives $A/W\leq0$, a contradiction to the hypotheses.
+For $\Lambda_0>0$ set $m=\sqrt{n\Lambda_0}$ and use $\varphi(s)=\sinh(m(b-s)/n)/\sinh(mb/n)$.
+This profile solves $n\varphi''=\Lambda_0\varphi$. Integration by parts yields
+\[
+ c\leq\int_0^b \bigl(n(\varphi')^2+\Lambda_0\varphi^2\bigr)\,ds
+   =-n\varphi'(0)=m\coth(mb/n).
+\]
+Again take $b\to\infty$ and then $c\uparrow A/W$. This proves \eqref{eq:pointwise-bound}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+First assume the spacetime has dimension at least three. By continuity, timelike convergence implies null convergence.
+Apply the time dual of the compact-generation structure theorem \cite[Theorems~1 and~18]{minguzzi15}.
+It gives compact $S$ and a connected smooth compact totally geodesic horizon with past-complete generators.
+Choose a Cauchy temporal function $t$ on $D(S)$ \cite{bs}. Take a level $S'$ above $\max_S t$.
+It lies in $D^+(S)$ and has the same future horizon. It is connected because $D(S)$ is connected.
+If all generators are future complete, applying Theorem~\ref{thm:quantity} to $S'$ contradicts $B=0$.
+
+Gurriaran and Minguzzi prove that one future-incomplete generator suffices to make every generator future incomplete \cite[Corollary~2]{gm}.
+They normalize the future generator field to $\nabla_VV=-V$ \cite[Theorem~7]{gm}.
+These results hold under null convergence by \cite[Theorem~1]{hm}.
+Lemma~\ref{lem:hot} gives bounded lengths in the original future domain.
+
+For a two-dimensional spacetime, give $\widetilde M=M\times\mathbb S^1$ the product metric $g+d\theta^2$ and the time orientation of $M$. Set $\widetilde S=S\times\mathbb S^1$.
+A nonzero causal vector in the product projects to a nonzero causal vector with the same time orientation, since the circle is spacelike.
+A causal curve between points of $\widetilde S$ would project to a nonconstant causal curve between points of $S$.
+Acausality excludes distinct endpoints. If the endpoints agree, causal convexity and global hyperbolicity of $D(S)$ exclude the resulting causal loop.
+Thus $\widetilde S$ is acausal. Locally $S$ is a graph along a timelike flow. Its product with the circle separates the two sides in a product neighborhood, so $\widetilde S$ is edgeless.
+The projection of a timelike vector is timelike, and the circle contributes no Ricci curvature. Thus $\widetilde M$ satisfies timelike convergence.
+
+A past-inextendible causal curve in the product projects to a past-inextendible causal curve. In fact, if the projection has a past endpoint, choose a local temporal coordinate $t$ near that endpoint. The base causal vectors with $dt=1$ have uniformly bounded norm in a compact coordinate neighborhood. The product causal inequality then gives a uniform bound on $|d\theta/dt|$. The circle coordinate has a limit at the endpoint, which allows continuation in the product. Horizontal lifts give the converse test for membership in the domain of dependence. Hence $D^+(\widetilde S)=D^+(S)\times\mathbb S^1$.
+
+For sets that contain whole circle fibers, taking the chronological past commutes with the product, by projection and horizontal lift. The same is true of closure. Hence $H^+(\widetilde S)=H^+(S)\times\mathbb S^1$. Its null generators are horizontal. A nonzero circle velocity would make the projection timelike on a segment, contrary to achronality of $H^+(S)$. The product connection preserves affine parameters on horizontal geodesics. Compact generation therefore passes to the product, with the original compact set times the circle.
+
+Apply the three-dimensional case. Future incompleteness passes to the base with the same affine parameters. Each fixed circle section is transverse to the smooth product horizon, since the circle direction is tangent to the horizon. Thus the base horizon is smooth. The normalized null field on the product horizon is horizontal, so its restriction to a fixed circle section gives $V$ with $\nabla_VV=-V$ on the base. Horizontal lifts preserve timelike lengths, so the product length bound gives the base bound.
+\end{proof}
+
+In spacetime dimensions at least three, let the future horizon of connected $S$ be nonempty and compactly generated. Under null convergence, Lemmas~\ref{lem:cold} and~\ref{lem:hot} give a dichotomy. Before a degenerate horizon there are timelike curves of infinite length in every neighborhood of the horizon. Before a nondegenerate one all timelike lengths are bounded.
+In the setting of Theorem~\ref{thm:main}, suppose $M$ is noncompact and $g$ is Ricci-flat. Then Petersen's extension theorem applies \cite[Theorem~1.4]{pet}.
+Its hypotheses are a closed acausal topological hypersurface, a compact horizon, and a null field tangent to that horizon with nonzero constant surface gravity.
+Here $S$ is a partial Cauchy hypersurface, and $V$ supplies the required field.
+The conclusion is a Killing field on an open set containing the original $D(S)$ and $H$, with restriction $V$ on $H$.
+
+\section{Proofs using late Cauchy slices}\label{sec:prior}
+
+We give the reduction of \eqref{eq:pointwise-bound} to Cavalletti and Mondino \cite[Corollary~5.5]{cm}.
+Use a Cauchy temporal function with $S$ as its zero level \cite[Theorem~1.2]{bs}. Take a compact positive level $S_e$ with $e>0$.
+For each $x\in S_e$, the conclusion after Lemma~\ref{lem:cold} gives a point $p_x$ with $d(x,p_x)>R$, for any fixed $R>0$.
+Continuity of $d$ and compactness of $S_e$ give finitely many such points that work on a cover of $S_e$.
+A later Cauchy level $P$ is to the future of each witness along some timelike curve. Hence $\inf_{x\in S_e}\sup_{y\in P}d(x,y)\geq R$.
+
+\paragraph{Pointwise curvature bound.}
+Apply the prior theorem in $I^+(S;D(S))$ with time reversed, taking its initial set $V=P$ and its comparison hypersurface $S_e$.
+The original future set is globally hyperbolic and contains the relevant causal diamonds. The compact achronal set $P$ is timelike complete in the sense of \cite[Definition~2.11]{cm}.
+This set condition does not require geodesic completeness. The cone swept by the maximizing geodesics lies in $D^+(S)$, so its volume is at most $W$.
+For $\Lambda_0=0$ their comparison function is $L/(n+1)$ at separation $L\geq R$. This conflicts with $W<\infty$ as $R$ tends to infinity.
+For $\Lambda_0>0$, set $a=\sqrt{\Lambda_0/n}$. Their comparison function is
+\[
+ D(L)=\int_0^L \left(\frac{\sinh(a(L-s))}{\sinh(aL)}\right)^n\,ds .
+\]
+Extend the integrand by zero above $L$. It is bounded by $e^{-nas}$ and converges to that function as $L\to\infty$.
+The theorem gives $\Area(S_e)D(L)\leq W$. Taking $R\to\infty$ gives $\Area(S_e)/(na)\leq W$.
+As $e\downarrow0$, the areas converge to $A$ by smoothness of the flow transverse to $S$.
+The result is \eqref{eq:pointwise-bound}. With $\Lambda_0=0$, this also proves the exclusion in Theorem~\ref{thm:main} after the structure theorem supplies a smooth compact horizon in dimensions at least three. The flat-circle reduction then gives the exclusion in dimension two.
+
+\paragraph{Integrated curvature bound.}
+Suppose $N=\sup_\gamma B(\gamma)<\infty$. Use the same cuts $S_e,P$, with separation at least $R$.
+For $y\in P$, write $F(y,t)$ for the unit past normal exponential map from $P$. Use those $y$ whose normal meets $S_e$ at time $r(y)$ and maximizes distance from $P$ up to that meeting point. Call this subset $E$.
+The hitting time is smooth locally wherever it is defined, by transversality to $S_e$. The equality $r(y)=\sup_{z\in P} d(F(y,r(y)),z)$ makes $E$ measurable. Each point of $S_e$ has such a maximizing normal, by compactness of $P$ and the first variation, so the endpoint map covers $S_e$. In particular, $r(y)\geq R$ on $E$.
+
+For $y\in E$ and $0<t<r(y)$ the map $F$ has no focal point. This follows from the focal-point criterion on a maximizing segment continued past $t$ \cite[Sec.~6.5, Theorem~6.16]{minguzzi19}.
+The open normal segments are also disjoint: if two meet at interior points, their lengths to the intersection both equal the distance to $P$. Swapping one portion would give a broken maximizing timelike curve unless their tangents agree. If the tangents agree, uniqueness gives the same normal.
+Let $J_y(t)$ be the normal Jacobian, measured relative to the area density of $P$. At the endpoint, the metric of the map $y\mapsto F(y,r(y))$ is $h_{r(y)}-dr\otimes dr$, with $h_t$ the metric from varying $y$ at fixed $t$. The cross terms vanish by the Gauss lemma. Thus its area Jacobian is at most $J_y(r(y))$, also at focal endpoints by continuity. The area and volume formulas give
+\[
+ \Area(S_e)\leq\int_E J_y(r(y))\,dA_P,\qquad
+ W\geq\int_E\int_0^{r(y)} J_y(t)\,dt\,dA_P.
+\]
+
+On each segment put $\theta=J_y'/J_y$. Let $I(t)$ be the integral of the negative part of unit timelike Ricci curvature along the past normal up to time $t$.
+Time reversal leaves the integral unchanged, so $0\leq I(t)\leq N$.
+Raychaudhuri implies $z'= (\theta-I)'\leq-\theta^2/n\leq0$. If $z(t)>0$, then $z>0$ and $\theta\geq z$ on $[0,t]$. Integration of $(1/z)'\geq1/n$ gives $z(t)\leq n/t$. The same upper bound holds if $z(t)\leq0$.
+Integration of $\theta\leq n/t+N$ gives, with $r=r(y)$,
+\[
+ J_y(r-s)\ \geq\ J_y(r)e^{-Ns}(1-s/r)^n\qquad(0<s<r).
+\]
+Take the endpoint limit by continuity if the endpoint is focal. Integrate for $0<s<R$ and use $r\geq R$. The two volume formulas give
+\[
+ W\ \geq\ \Area(S_e)\int_0^R e^{-Ns}(1-s/R)^n\,ds.
+\]
+If $N=0$, the integral is $R/(n+1)$, a contradiction as $R\to\infty$. If $N>0$, it tends to $1/N$ by dominated convergence. Then $e\downarrow0$ gives \eqref{eq:integral-bound}.
+
+\section{Examples}\label{sec:examples}
+
+\paragraph{A sharp pointwise bound.}
+Let $n\geq3$, $r>0$, $v\in\R/P\mathbb Z$ with $P>0$, and take the unit round metric $g_{S^{n-1}}$ on the sphere. Set
+\[
+ g=2\,dv\,dr-f(r)\,dv^2+r^2g_{S^{n-1}},
+\]
+where
+\[
+ f(r)=1-\frac{2}{n}\left(\frac{r_0}{r}\right)^{n-2}-\frac{r^2}{\ell^2},
+ \qquad r_0^2=\frac{n-2}{n}\ell^2.
+\]
+Here $\ell>0$ and $-\partial_r$ is future directed. This is a periodic quotient of the extremal Schwarzschild--de Sitter metric.
+To check the Einstein equation, use the base metric $q=2\,dv\,dr-f\,dv^2$.
+It has $\Ric_q=-f''q/2$, $\nabla^2_q r=f'q/2$, and $|dr|_q^2=f$.
+The warped product Ricci coefficients relative to $q$ and $g_{S^{n-1}}$ are $-(f''+(n-1)f'/r)/2$ and $(n-2)(1-f)-rf'$.
+Substituting $f$ gives $\Ric=(n/\ell^2)g$. Thus $\Lambda_0=n/\ell^2$.
+
+The function $f$ has a unique maximum zero at $r_0$, with $f'(r_0)=0$.
+For a future causal vector $a\partial_v+b\partial_r+Z$, we have $a\geq0$ and $-fa^2+2ab+|Z|^2\leq0$.
+It follows that $b<0$ off $r_0$, and $b\leq0$ on $r_0$. Equality on $r_0$ is possible only along the closed generators.
+In particular there are no closed timelike curves. The slice $S=\{r=R\}$ for $R>r_0$ is compact, spacelike and acausal.
+On $r>r_0$ the function $r$ has timelike gradient. Causal curves cannot remain in a compact subinterval of this region without a continuation, since a local parametrization by $r$ has bounded spatial speed there.
+Therefore $D^+(S)=\{r_0<r\leq R\}$. A past curve from $r<r_0$ can reach $r_0$ along $\partial_r$ and then follow a closed null generator without meeting $S$.
+Points at $r>R$ also lie outside $D^+(S)$ by radial monotonicity. The horizon is $r=r_0$, and $\partial_v$ is affine there because $f'(r_0)=0$.
+The area and volume densities give
+\[
+ \frac{A}{W}=\frac{nR^{n-1}\sqrt{-f(R)}}{R^n-r_0^n}\longrightarrow\frac n\ell=\sqrt{n\Lambda_0}
+ \qquad (R\to\infty).
+\]
+For $n=1$, omit the sphere and use $f=-\Lambda_0 r^2$, $r\in\R$, $r_0=0$, $\Lambda_0>0$. The same domain argument applies, and $A/W=\sqrt{\Lambda_0}$ for every $R>0$.
+
+\paragraph{Misner space and the initial endpoint.}
+For $k>0$ take the flat metric $2\,dv\,dr-2kr\,dv^2+|dy|^2$ on $\R\times T^n$ with periodic $v$ and future $\partial_r$.
+Flatness follows locally from $U=e^{kv}$ and $Z=re^{-kv}$, which give the two-dimensional metric $2\,dU\,dZ/k$.
+The slice $r=-R$ with $R>0$ has future horizon $r=0$. The radius increases along future causal curves in $r<0$, where its gradient is timelike.
+Past curves on the horizon can follow closed null generators, and past curves from $r>0$ can reach them along $-\partial_r$.
+The future generator $V=-\partial_v$ has $\nabla_VV=-kV$.
+On the timelike normals to the homogeneous slices $dr=2kr\,dv$, so the remaining normal proper time is $\tau=\sqrt{-2r/k}$.
+Write $\tau_S=\sqrt{2R/k}$. For a constant $Q>0$, the area is $Q\tau$ and the slab volume element is $Q\tau\,d\tau$ after integrating the spatial coordinates.
+Among homogeneous slices the functional is
+\[
+ \frac{\mathcal I_c(\tau)}{Q}=\tau+\frac c2(\tau_S^2-\tau^2),\qquad 0\leq\tau\leq\tau_S.
+\]
+It is maximized at $\min\{\tau_S,1/c\}$. In particular the maximizer can be the initial slice, rather than an interior stationary point.
+
+\section{Verification and disclosure}
+
+The proof is analytic. The accompanying exact arithmetic checks test example metrics at specified inputs. They do not prove the general geometric statements.
+The Misner check includes the case $k=1$, $R=1/2$, $c=1/2$: $1/c=2$ is outside the admissible interval $[0,1]$.
+
+\paragraph{Machine-checked scalar comparison.}
+Lean 4 checks the implication from the scalar Riccati and initial conditions to the index inequality \eqref{eq:index} for continuously differentiable test profiles.
+It also checks \eqref{eq:integral-bound} as a scalar implication from arbitrarily long contact intervals with a common bound on their curvature integrals.
+The geometric construction of those intervals is an assumption of the formal result.
+Lean does not check the spacetime geometry, the variational construction, the example metrics, or the pointwise bound \eqref{eq:pointwise-bound}.
+
+The files are released with this paper at
+\par\noindent{\footnotesize\ttfamily
+\href{\codeurl}{github.com/Nth-Research-Collective/research/}\\
+\href{\codeurl}{tree/main/projects/cold-cauchy-horizons}}\par\smallskip
+{\centering\small
+\begin{tabular}{@{}ll@{}}
+Checked statement & Lean declaration \\
+\hline
+Scalar index inequality \eqref{eq:index} & \texttt{Solution.indexComparison} \\
+Scalar implication for \eqref{eq:integral-bound} & \texttt{Solution.integralComparison} \\
+Joint reference proposition & \texttt{Challenge.frozen} \\
+Nonempty scalar test case & \texttt{Control.inhabitedLongContacts}
+\end{tabular}
+\par}\smallskip
+The exact check is \texttt{lean/Check.lean}.
+Run \texttt{bash lean/replay.sh} with the pinned project path.
+See \texttt{lean/STATEMENTS.md} for setup. The replay uses Lean 4.32.2.
+It reports only \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+
+\paragraph{Research-system disclosure.}
+Beyond, the research system operated by Nth Research Collective, materially assisted with proof development, symbolic checks, literature review and manuscript preparation.
+The author takes responsibility for all claims and proofs.
+
+\begin{thebibliography}{99}
+\footnotesize
+\setlength{\itemsep}{1pt}
+\bibitem{bs} A. N. Bernal and M. S\'anchez, Further results on the smoothability of Cauchy hypersurfaces and Cauchy time functions, \emph{Lett. Math. Phys.} 77 (2006), 183--197. \href{https://arxiv.org/abs/gr-qc/0512095}{arXiv:gr-qc/0512095}.
+\bibitem{bm} M. Braun and R. J. McCann, Causal convergence conditions through variable timelike Ricci curvature bounds, \href{https://arxiv.org/abs/2312.17158v2}{arXiv:2312.17158v2}.
+\bibitem{cm} F. Cavalletti and A. Mondino, A sharp isoperimetric-type inequality for Lorentzian spaces satisfying timelike Ricci lower bounds, \href{https://arxiv.org/abs/2401.03949v2}{arXiv:2401.03949v2}.
+\bibitem{fk} C. J. Fewster and E.-A. Kontou, A new derivation of singularity theorems with weakened energy hypotheses, \emph{Class. Quantum Grav.} 37 (2020), 065010. \href{https://arxiv.org/abs/1907.13604}{arXiv:1907.13604}.
+\bibitem{galloway} G. J. Galloway, Existence of CMC Cauchy surfaces and spacetime splitting, \href{https://arxiv.org/abs/1902.08803}{arXiv:1902.08803}.
+\bibitem{goddard} A. J. Goddard, A generalization of the concept of constant mean curvature and canonical time, \emph{Gen. Relativ. Gravit.} 8 (1977), 525--537.
+\bibitem{gkos} M. Graf, E.-A. Kontou, A. Ohanyan and Y. Schinnerl, Hawking-type singularity theorems for worldvolume energy inequalities, \href{https://arxiv.org/abs/2209.04347v3}{arXiv:2209.04347v3}.
+\bibitem{gs} M. Graf and C. Sormani, Lorentzian area and volume estimates for integral mean curvature bounds, \href{https://arxiv.org/abs/2106.02319v2}{arXiv:2106.02319v2}.
+\bibitem{gm} S. Gurriaran and E. Minguzzi, Surface gravity of compact non-degenerate horizons under the dominant energy condition, \emph{Commun. Math. Phys.} 395 (2022), 679--713. Numbering as in the PDF of \href{https://arxiv.org/pdf/2108.04056v2}{arXiv:2108.04056v2}.
+\bibitem{hawking} S. W. Hawking, Chronology protection conjecture, \emph{Phys. Rev. D} 46 (1992), 603--611.
+\bibitem{hm} R. A. Hounnonkpe and E. Minguzzi, Compact Cauchy horizons admit constant surface gravity, \emph{Commun. Math. Phys.} 407 (2026), article 185. Numbering as in the PDF of \href{https://arxiv.org/pdf/2506.20004v3}{arXiv:2506.20004v3}.
+\bibitem{minguzzi15} E. Minguzzi, Area theorem and smoothness of compact Cauchy horizons, \emph{Commun. Math. Phys.} 339 (2015), 57--98. Numbering as in the PDF of \href{https://arxiv.org/pdf/1406.5919v2}{arXiv:1406.5919v2}.
+\bibitem{minguzzicomplete} E. Minguzzi, Completeness of Cauchy horizon generators, \href{https://arxiv.org/abs/1406.5909}{arXiv:1406.5909}.
+\bibitem{minguzzi19} E. Minguzzi, Lorentzian causality theory, \emph{Living Rev. Relativ.} 22 (2019), article 3.
+\bibitem{minguzziex} E. Minguzzi, Causality of spacetimes admitting a parallel null vector and weak KAM theory, \href{https://arxiv.org/html/1211.2685v2}{arXiv:1211.2685v2}, revised 28 November 2026.
+\bibitem{mot} E. Minguzzi, A. Ohanyan and K. Takahashi, Proof of Bartnik's cosmological splitting conjecture, \href{https://arxiv.org/abs/2612.21104v1}{arXiv:2612.21104v1}.
+\bibitem{mi} V. Moncrief and J. Isenberg, Symmetries of cosmological Cauchy horizons with non-closed orbits, \emph{Commun. Math. Phys.} 374 (2020), 145--186. \href{https://arxiv.org/abs/1807.10141}{arXiv:1807.10141}.
+\bibitem{padhi} J. S. Padhi, The Isenberg--Moncrief conjecture for smooth vacuum spacetimes in $3+1$ dimensions, and the non-genericity of compact Cauchy horizons, preprint, version 2, 7 November 2026. \href{https://doi.org/10.5281/zenodo.24025010}{doi:10.5281/zenodo.24025010}. \href{https://doi.org/10.5281/zenodo.23826721}{Version 1}, 31 October 2026.
+\bibitem{pet} O. L. Petersen, Extension of Killing vector fields beyond compact Cauchy horizons, \emph{Adv. Math.} 391 (2021), 107953. \href{https://arxiv.org/abs/1903.09135}{arXiv:1903.09135}.
+\end{thebibliography}
+
+\end{document}

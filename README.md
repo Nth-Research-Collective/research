@@ -41,6 +41,7 @@ Read the papers. Run the checks. Challenge the results.
 | [Rotating dust stars do not exist in regular circular spacetimes](projects/rotating-dust-stars/) | General relativity; differential geometry | Preprint | [Publication](https://doi.org/10.5281/zenodo.25511576) · [Verification](projects/rotating-dust-stars/paper/checks/) |
 | [Bose–Einstein condensation implies static superfluidity in the Bose–Hubbard model](projects/bec-superfluidity/) | Mathematical physics; quantum many-body theory | Preprint | [Publication](https://doi.org/10.5281/zenodo.25518838) · [Verification](projects/bec-superfluidity/lean/) |
 | [Isolated stationary spacetimes satisfying the null energy condition are globally hyperbolic or totally vicious](projects/eternal-time-machines/) | General relativity; differential geometry | Preprint | [Publication](https://doi.org/10.5281/zenodo.25528037) · [Verification](projects/eternal-time-machines/paper/) |
+| [Timelike convergence excludes degenerate compact Cauchy horizons](projects/cold-cauchy-horizons/) | General relativity; differential geometry | Preprint | [Publication](https://doi.org/10.5281/zenodo.25528540) · [Verification](projects/cold-cauchy-horizons/lean/) |
 
 ## Beyond
 
