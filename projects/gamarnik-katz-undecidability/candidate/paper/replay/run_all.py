@@ -8,7 +8,6 @@ import sys
 SCRIPTS = (
     "check_counter_pair.py",
     "check_compiled_network.py",
-    "check_fifo_extension.py",
 )
 
 

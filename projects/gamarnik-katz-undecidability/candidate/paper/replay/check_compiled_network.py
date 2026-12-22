@@ -1,5 +1,13 @@
 #!/usr/bin/env python3
-"""Exact stdlib verifier for compiled fixed-route priority queue controllers.
+"""Exact stdlib verifier for an independent Python reference priority-circuit compiler.
+
+Note on scope: this script implements an independent Python reference compiler
+for the same counter-pair and priority-circuit architecture rather than
+exporting Lean's `QueueCircuit.compileNetwork`. It uses a fixed tick grid
+(T = 10^10, EPS = 10 ticks = 10^-9, gate spacing 5*EPS) and explicit fan-out
+buffer stations (different from Lean's `a_g = 0.02 + 10*g*eps`, `eps = 10/K`,
+and `28*R + 6*G` station count). Lean's `compileNetwork` itself is formally
+verified in `candidate/formal/CircuitNetwork.lean` through `Solution.lean`.
 
 Compiles finite controllers into pure deterministic multiclass static-priority
 queueing networks (positive rational service times, infinite buffers, acyclic
@@ -14,6 +22,9 @@ Checks:
    (nonzero and zero branches), cross-register switching, unrelated-pair holds,
    and HALT under both event rules, verifying exact register run lengths and
    post-halt periodicity.
+4. Compiled 3-register unary counter transfer loop with backward branches and
+   both transfer directions (2,0,0) -> (0,2,0) -> (2,0,0) reaching HALT at
+   frame 110 under both event rules (unary counter loops, not a base-b TM).
 """
 
 from collections import Counter, defaultdict, deque

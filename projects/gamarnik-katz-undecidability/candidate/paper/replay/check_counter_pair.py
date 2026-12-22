@@ -6,7 +6,7 @@ Checks:
 2. Complete finite truth tables for NOR, NOT, unary fan-out, detector, and
    offset selectors (including absent inputs).
 3. Empty setup under both simultaneous-event rules.
-4. Lemma 1 run transitions across all n <= 100 and high-n tie boundaries
+4. Run-rule lemma transitions across all n <= 100 and high-n tie boundaries
    (up to n = 1000) for all (p, q) in {1, 2, 3}^2 under both event rules,
    including explicit tie-delay controls and strict arrival-before-dispatch
    checks for every H job.
@@ -277,7 +277,7 @@ def main():
         if n >= p - 1:
             check_run(n, p, q, policy)
             count += 1
-    print(f"PASS empty setup under both orders and {count} Lemma 1 runs (n up to {max(n_values)})")
+    print(f"PASS empty setup under both orders and {count} run-rule runs (n up to {max(n_values)})")
     print("PASS tie control: n=50, p=1, q=3 starts pending P at 0.50 (arrivals-first) vs 0.51 (old-waiters-first)")
 
 
