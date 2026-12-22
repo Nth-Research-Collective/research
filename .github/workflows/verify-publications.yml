@@ -80,3 +80,15 @@ jobs:
         run: |
           (cd projects/random-lifts-hamilton/paper && shasum -a 256 -c SHA256SUMS.txt)
           sh projects/random-lifts-hamilton/paper/checks/replay.sh
+
+  rotating-dust-stars:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Replay finite checks
+        run: |
+          (cd projects/rotating-dust-stars/paper && shasum -a 256 -c SHA256SUMS.txt)
+          sh projects/rotating-dust-stars/paper/checks/replay.sh

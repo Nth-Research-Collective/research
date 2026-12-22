@@ -38,6 +38,7 @@ Read the papers. Run the checks. Challenge the results.
 | [Graph balancing has a polynomial-time (7/4 − 10^-8)-approximation](projects/graph-balancing-below-seven-quarters/) | Scheduling; approximation algorithms | Preprint | [Publication](https://doi.org/10.5281/zenodo.25498874) · [Verification](projects/graph-balancing-below-seven-quarters/paper/checks/) |
 | [Upper boundedness of copyless linear min-plus cost register automata is Σ⁰₂-complete with six registers](projects/cra-boundedness-undecidable/) | Automata theory; computability | Preprint | [Version 1](https://doi.org/10.5281/zenodo.25499677) · [Verification](projects/cra-boundedness-undecidable/lean/) |
 | [Partition function zeros of ferromagnetic classical rotors with any number of components are purely imaginary](projects/lee-yang-rotors/) | Mathematical physics; probability | Preprint | [PDF](projects/lee-yang-rotors/paper/lee-yang-rotors.pdf) · [Verification](projects/lee-yang-rotors/lean/) |
+| [Rotating dust stars do not exist in regular circular spacetimes](projects/rotating-dust-stars/) | General relativity; differential geometry | Preprint | [Publication](https://doi.org/10.5281/zenodo.25511576) · [Verification](projects/rotating-dust-stars/paper/checks/) |
 
 ## Beyond
 
