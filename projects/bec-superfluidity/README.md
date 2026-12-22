@@ -31,4 +31,12 @@ From the repository root:
 sh projects/bec-superfluidity/paper/checks/replay.sh
 ```
 
-For the Lean replay, follow [lean/STATEMENTS.md](lean/STATEMENTS.md).
+To build the Lean files:
+
+```sh
+cd projects/bec-superfluidity/lean
+lake exe cache get
+lake build
+```
+
+[lean/STATEMENTS.md](lean/STATEMENTS.md) gives the clean-build script that produced the released log.
