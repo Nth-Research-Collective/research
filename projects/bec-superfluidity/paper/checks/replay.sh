@@ -10,4 +10,5 @@ run check_torus.py grid
 run check_torus.py soft
 run crossing_exact.py
 run canonical_projection_exact.py
+run check_source.py
 echo "ALL CHECKS PASSED"

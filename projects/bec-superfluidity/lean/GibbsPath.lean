@@ -29,7 +29,7 @@ theorem hasDerivAt_deriv_mul_log_of_stationary {Z : ℝ → ℝ} {x c z₂ : ℝ
     exact hh
   exact hz.congr_of_eventuallyEq he
 
-private def phase (a s : ℝ) : ℂ := Complex.exp ((↑(s * a) : ℂ) * Complex.I)
+def phase (a s : ℝ) : ℂ := Complex.exp ((↑(s * a) : ℂ) * Complex.I)
 
 private theorem hasDerivAt_phase (a s : ℝ) :
     HasDerivAt (phase a) (phase a s * ((a : ℂ) * Complex.I)) s := by

@@ -4,17 +4,19 @@
 \usepackage{array,booktabs}
 \usepackage{enumitem}
 \usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
 \numberwithin{equation}{section}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}[section]
 \newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{remark}[lemma]{Remark}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\Tr}{\operatorname{Tr}}
 
 \title{Bose--Einstein condensation implies static superfluidity\\in the Bose--Hubbard model}
 \author{Ian D'Ambrosio\thanks{\href{mailto:ian@nthresearch.org}{ian@nthresearch.org}}\\Nth Research Collective}
-\date{22 December 2026}
+\date{22 December 2026\\[2pt]\small Version 2}
 
 \begin{document}
 \maketitle
@@ -24,6 +26,8 @@ Does Bose--Einstein condensation imply a superfluid response? Lieb, Seiringer an
 \section{Introduction}
 
 London proposed a link between condensation and superfluidity in liquid helium \cite{London}. The two properties measure different things. Condensation is a large eigenvalue of the one-particle density matrix \cite{PO,Yang}. Equilibrium superfluidity concerns the free-energy response to a phase twist \cite{FBJ,SWZ}. Lieb, Seiringer and Yngvason treated dilute continuum ground states in the Gross--Pitaevskii limit and identified the general relation as unresolved \cite{LSY}. Here we treat the static response of a homogeneous lattice model.
+
+The implication has been stated before. Shi argued from a boundary condition on the one-particle density matrix that off-diagonal long-range order makes the free energy of a rotating system depend on the rotation rate \cite{Shi}. The argument gives no lower bound on the second derivative and no estimate that is uniform in the volume. Sewell and Wreszinski derived rotational superfluidity of the condensate from off-diagonal long-range order of an axially symmetric state in infinite volume, assuming that the condensate and superfluid drift velocities coincide \cite[Sec.~4]{SW}. Neither work bounds a static finite-volume Hessian such as \eqref{ns} from below. Some restriction on the model is needed: in a one-dimensional continuum model with a strong random potential, complete condensation can coexist with an arbitrarily small superfluid fraction \cite{KMSY}.
 
 \subsection{Model and response}\label{ss:model}
 
@@ -57,6 +61,8 @@ For $U=\infty$ and $0<\beta\le\infty$, if $n_0>1/L$, then for every $k$ with $k_
 \]
 \end{theorem}
 
+The constant in Theorem~\ref{thm:hc} is very small. With $N$ hard-core bosons, the total-spin bound gives $\sum_{x,y}b_x^\dagger b_y\le N(V-N+1)\le(V+1)^2/4$. Hence $n_0\le(V+1)^2/(4V^2)$, also for thermal mixtures and their cooled limits. Since $V\ge L$, this gives $n_0-1/L\le(1-1/L)^2/4<1/4$. The theorem therefore never guarantees more than $2e^{-32}\approx2.5\times10^{-14}$. It shows that the stiffness stays positive, and its constant has no quantitative use.
+
 \begin{theorem}[Every positive on-site repulsion]\label{thm:all}
 Fix $d,t,U,\mu$ and $0<\beta\le\infty$. Let $L$ tend to infinity.
 \begin{enumerate}[label=\textup{(\alph*)}]
@@ -85,12 +91,11 @@ In that work the opposite phases do not depend on the occupations. We call such 
 
 Without a source, a scalar opposite twist has no mixed response with the physical twist. We instead weight the opposite phases by a diagonal exchange operator at an anchor site. The phase uses the average of the operator's values before and after the hop. Choose the weight on each bond from a divergence-free flow. For example, send the same flow around each oriented bond of a periodic line. A difference $f(y)-f(x)$ sums to zero along this cycle. This is the cancellation in the mixed current term. The surviving term contains the two correlations that join the bond's endpoints to the anchor.
 
-The new parts are:
+With a symmetry-breaking source, a static bound follows quickly from the two-copy comparison with scalar opposite phases, as in \cite[Lemma~6]{Misaki}: it reads $n_s\ge m^4/G(e_1)$, where $m=\langle b_x\rangle$ (Remark~\ref{rem:source}). The new step here is the argument without a source at finite volume. It pairs an occupation-dependent twist with a flow. The paper carries it through:
 \begin{itemize}[nosep]
-\item the occupation-dependent twist and its pairing with a flow, which remove the source,
-\item the static response at every transverse wave vector, at positive temperature and in every dimension,
-\item the extension to every positive on-site repulsion, and
-\item the step from a positive box average to a pointwise lower bound on $G$, with the resulting constants.
+\item at every transverse wave vector, at positive temperature and in every dimension,
+\item for every positive on-site repulsion, and
+\item from a positive box average to a pointwise lower bound on $G$, with explicit constants.
 \end{itemize}
 In a different setting, Misaki also removes a symmetry-breaking field from an optical bound by conditioning on a remote one-site spin measurement \cite[Sec.~8.3]{MisakiXXZ}. That argument uses neither the two-copy fold nor a flow.
 
@@ -241,7 +246,15 @@ Monotonicity in the other coordinates gives $G(r)\le G(r_1e_1)$. Each positive a
  &\le\frac1L+\frac{2}{L}\frac{1}{\exp[\log(1/g_*)/(2J_*)]-1}
  \le\frac1L+\frac{2}{\log(1/g_*)}.
 \end{align*}
-Thus if $n_0>1/L$, then $g_*\ge \exp[-2/(n_0-1/L)]$. Insert this into \eqref{eq:line} to prove Theorem~\ref{thm:hc} at positive temperature. Section~\ref{s:cool} gives the fixed-volume limits, so the same bound holds at $\beta=\infty$ when the limiting density exceeds $1/L$.
+Thus if $n_0>1/L$, then $g_*\ge \exp[-2/(n_0-1/L)]$. Insert this into \eqref{eq:line} to prove Theorem~\ref{thm:hc} at positive temperature. Section~\ref{s:cool} gives the fixed-volume limits, so the same bound holds at $\beta=\infty$ when the limiting condensate density exceeds $1/L$.
+
+\begin{remark}[With a symmetry-breaking source]\label{rem:source}
+Let $U=\infty$, $0<\beta<\infty$ and $h>0$. Put $H_h=H-h\sum_x(b_x+b_x^\dagger)$, and keep the source fixed under the twist. Let $m=\langle b_x\rangle$, which is real, and compute $G$ and $n_s$ in the Gibbs state of $H_h$. Then $n_s(k)\ge m^4/G(e_1)$ for every $k$ with $k_1=0$.
+\end{remark}
+\begin{proof}
+The source of the two copies is $-\sqrt2\,h\sum_x(c_x+c_x^\dagger)$ in the folded modes. Its matrix entries have the sign required in Section~\ref{s:fold} and carry no phase, so $Q$ remains positive semidefinite. Let $\Phi_A$ give both channels the physical phases $A_{xy}$, and let $\Phi_B$ give the $c$ and $s$ channels the scalar phases $\pm A_{xy}$. Then $Q(\Phi_A,\Phi_A)=2\Upsilon(A)$ and $Q(\Phi_B,\Phi_B)\le4WG(e_1)$. In the mixed term, $\langle\!\langle X_{xy}\rangle\!\rangle=2m^2$. The Duhamel part pairs the physical current $J$ with the cross-copy current. It factorizes into multiples of $m\,(J,b_x^\dagger)_{H_h}$ and $m\,(J,b_y)_{H_h}$, which sum to zero because $t_{xy}A_{xy}$ is an antisymmetric flow with zero row sums. Hence $Q(\Phi_A,\Phi_B)=4Wm^2$, and \eqref{eq:Qcs} gives $(4Wm^2)^2\le8W\,\Upsilon(A)\,G(e_1)$. This is the claim.
+\end{proof}
+The source-free theorems above do not follow from this remark by letting $h$ tend to zero at fixed volume, because $m$ then tends to zero.
 \section{The bound for every positive repulsion}\label{s:allu}
 
 Write $N=\sum_x n_x$. We use the two averages
@@ -275,7 +288,7 @@ In each number sector the Gibbs matrix is nonnegative and translation invariant.
 
 Suppose $n_0\ge\nu>0$ for all large $L$ under consideration. Average \eqref{eq:softgks} over $u$ for $x\ne y$. The two excluded anchors contribute $2\rho G(y-x)/V$ on the left. On the right we can insert the two missing number terms, which are nonnegative in the original occupation basis. We obtain $(G*G)(s)\le G^N(s)+\rho G(s)$ for $s=y-x\ne0$. At $s=0$ use $(G*G)(0)\le\rho^2$. Thus $(G*G)(s)\le2rG(s)+\epsilon_L$ for all $s$, with $\epsilon_L\to0$.
 
-We give the resulting pointwise bound. Set $\eta=\nu/(8dr)$, $j_0=\lceil\eta L\rceil$, and $\gamma_j=G(j,\ldots,j)$ for $0\le j\le J_*$. If $\gamma_{j_0}<\nu/2$, then $G(s)<\nu/2$ outside the union of the $d$ strips $|s_i|<j_0$, by Lemma~\ref{lem:mono}. The fraction of the union is at most $d(2j_0-1)/L$. For $L>4dr/\nu$ this would give $n_0<\nu$, so $\gamma_{j_0}\ge\nu/2$.
+We give the resulting pointwise bound. Set $\eta=\nu/(8dr)$, $j_0=\lceil\eta L\rceil$, and $\gamma_j=G(j,\ldots,j)$ for $0\le j\le J_*$. Since $\nu\le n_0\le\rho\le r$ for large $L$, we have $\eta\le1/(8d)\le1/8$. Hence $j_0\le\lceil L/8\rceil\le J_*$ for every $L\ge3$. If $\gamma_{j_0}<\nu/2$, then $G(s)<\nu/2$ outside the union of the $d$ strips $|s_i|<j_0$, by Lemma~\ref{lem:mono}. The fraction of the union is at most $d(2j_0-1)/L$. For $L>4dr/\nu$ this would give $n_0<\nu$, so $\gamma_{j_0}\ge\nu/2$.
 
 For $j_0\le j<J_*$ put $j'=\min(J_*,\lceil3j/2\rceil)$. If each coordinate of $u$ is between $j'-j$ and $j$, both $u$ and $(j',\ldots,j')-u$ have coordinates of absolute value at most $j$. There are at least $(j/2)^d$ such $u$. Their terms in the convolution yield
 \[
@@ -315,7 +328,7 @@ Under the extra hypothesis of Theorem~\ref{thm:all}(b), let $\lambda(q)=\sum_s e
  V^{-1}\sum_s(G(s)-n_0)^2=\sum_{q\ne0}(\lambda(q)/V)^2
  \le\rho\max_{q\ne0}\lambda(q)/V\longrightarrow0.
 \]
-Fix $0<\delta<\bar n_0$. Outside a set of $o(V)$ displacements, $G(s)\ge\bar n_0-\delta$. Split $M_w=M_1+M_2$, with $M_2$ containing anchors for which either displacement $x-u$ or $y-u$ belongs to this exceptional set. Call their set $E$, with $|E|=o(V)$. For the hard-core diagonal the bound $S(0)\ge\bar n_0$ follows from $G(s)\le1/2$ for $s\ne0$. Elsewhere $S(s)\ge G(s)$. Thus
+Fix $0<\delta<\bar n_0$. Outside a set of $o(V)$ displacements, $G(s)\ge\bar n_0-\delta$. Split $M_w=M_1+M_2$, with $M_2$ containing anchors for which either displacement $x-u$ or $y-u$ belongs to this exceptional set. Call their set $E$, with $|E|=o(V)$. For hard-core bosons, $\rho\le1$ and $G(s)\le1/2$ for $s\ne0$ give $n_0\le((V-1)/2+1)/V$. Hence $\bar n_0\le1/2=S(0)$. Elsewhere $S(s)\ge G(s)$. Thus
 \[
  \limsup_L T(M_1)\le(\bar n_0-\delta)^{-4}\limsup_L T(M_0)
  \le8r\bar n_0^2(\bar n_0-\delta)^{-4}.
@@ -382,40 +395,57 @@ The estimates concern infinitesimal twists. They do not give a cost at fixed non
 The proof uses the grand-canonical state. The original untwisted doubled Hamiltonian conserves both copy numbers. But projection to fixed separate numbers need not be nonnegative in the folded basis, which is required for the transition comparison. We do not obtain a canonical-ensemble result. We also do not address continuum pair interactions, persistent currents, or a critical velocity.
 \section*{Verification}
 
-Theorems~\ref{thm:hc} and~\ref{thm:all} are proved in the text of this paper. Neither theorem is machine checked. A Lean~4 formalization of the hard-core theorem has started and is incomplete. Lean checks only the supporting statements in Table~\ref{tab:lean}, for finite hard-core matrices.
+Lean~4 checks every numbered theorem, proposition and lemma of this paper. Each statement is fixed in a file named \texttt{Challenge*.lean}, which imports no proof. A second file proves it. Table~\ref{tab:lean} lists the pairs. The files \texttt{ChallengeLemmas.lean} and \texttt{ChallengeCooled.lean} were written after the corresponding proofs. The comparison of these statements with the paper was made by the research system that wrote them. No human referee has checked it.
 
 \begin{table}[ht]
-\centering\small
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.41\textwidth}>{\raggedright\arraybackslash}p{0.54\textwidth}@{}}
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.26\textwidth}>{\raggedright\arraybackslash}p{0.39\textwidth}>{\raggedright\arraybackslash}p{0.32\textwidth}@{}}
 \toprule
-Statement in Section~\ref{s:fold} & Lean declaration\\
+Paper statement & Lean statement & Lean proof\\
 \midrule
-The local matrix of $m$ and the forms of $K_{xy}$, $X_{xy}$ in the $c,s$ basis on one bond & \texttt{LocalFold.fold\_exchange}, \texttt{LocalFold.fold\_hop\_sum}, \texttt{LocalFold.fold\_hop\_cross}\\
+Theorem~\ref{thm:hc}, $\beta<\infty$ and cooled & \texttt{Challenge.hardCoreFinite} & \texttt{Main.hardCoreFinite}\\
 \addlinespace
-The same forms on any finite set of sites & \texttt{ProductFold.product\_fold\_hop\_sum}, \texttt{ProductFold.product\_fold\_hop\_cross}, \texttt{OccupationFold.fold\_physical\_hop}\\
+Theorem~\ref{thm:hc} with the definitions of Theorem~\ref{thm:all}, $0<\beta\le\infty$ & \texttt{ChallengeCooled.hardCoreUnified} & \texttt{CooledMain.hardCoreUnified}\\
 \addlinespace
-A nonzero hopping entry identifies its directed bond and channel & \texttt{BondSupport.bond\_tag\_unique}\\
+Theorem~\ref{thm:all}(a), (b), and the density-slope statements & \texttt{ChallengeLimit.everyRepulsion} & \texttt{SoftLimit.everyRepulsion}\\
 \addlinespace
-Phases on the off-diagonal entries do not increase the trace & \texttt{PhaseBound.re\_trace\_exp\_phaseTwist\_le}, \texttt{PhysicalPhase.physical\_trace\_bound}\\
+Proposition~\ref{prop:flow}, soft and hard-core sites & \texttt{ChallengeSoft.folding} & \texttt{SoftMain.folding}\\
 \addlinespace
-First and second derivatives of the twisted traces & \texttt{GibbsPath.hasDerivAt\_partition}, \texttt{GibbsPath.hasDerivAt\_deriv\_partition}\\
+Lemma~\ref{lem:mono} & \texttt{ChallengeLemmas.monotonicity} & \texttt{SoftLemmas.monotonicity}\\
 \addlinespace
-The free-energy curvature, assuming that the trace is nonzero and stationary at zero phase & \texttt{GibbsPath.curvature\_of\_stationary}\\
+Lemma~\ref{lem:gks}, $\beta<\infty$ & \texttt{ChallengeLemmas.product} & \texttt{SoftLemmas.product}\\
+\addlinespace
+Lemma~\ref{lem:gks}, cooled & \texttt{ChallengeCooled.productCooled} & \texttt{CooledMain.productCooled}\\
 \bottomrule
 \end{tabular}
-\caption{The parts of the argument that Lean checks. Each name is \texttt{file.declaration}.}
+\caption{Paper statements and Lean declarations. Each name is \texttt{file.declaration}.}
 \label{tab:lean}
 \end{table}
 
-Lean does not check that $Q$ is positive semidefinite, Proposition~\ref{prop:flow}, the correlation lemmas of Section~\ref{s:torus}, the hard-core torus bound, any soft-boson estimate, or the cooling limit. The file \texttt{Challenge.lean} states the hard-core theorem and Proposition~\ref{prop:flow} for hard-core sites as targets. It does not prove them. A Lean follow-up for the hard-core theorem is planned.
+The Lean statements write the dimension as $d+1$ and the side as $L+3$, so that they cover exactly $d\ge1$ and $L\ge3$. The value at $\beta=\infty$ is a proved limit, and volume limits are taken along every filter that tends to infinity. For hard-core sites, \texttt{Challenge.lean} uses matrices indexed by the sets of occupied sites. The module \texttt{HardBridge} proves that this model agrees with the one used for Theorem~\ref{thm:all} at $U=\infty$. The Lean proof of the cooling limit differs from Section~\ref{s:cool}: it uses the nonnegativity of the curvature and does not use a simple ground state in each sector.
 
-We also compared the bounds with exact diagonalization on small rings at positive temperature. The bound $n_s(0)\ge4/T(M_w)$ from Section~\ref{ss:cost} held in all $72$ hard-core and $12$ soft-boson parameter sets tested. Theorem~\ref{thm:hc} held in every hard-core set with $n_0>1/L$. In those sets the bound is smaller than the computed stiffness by a factor of at least $e^{51}$, so they do not test its constant. The soft-boson runs truncate the particle number. The runs are not part of the proofs and do not test the infinite-volume statements.
+A clean build of all 77 modules in an empty output directory succeeded with Lean~4.32.2 and Mathlib commit \texttt{905b958}. The research system ran it on 22 December 2026, and its log is released with the files. The main results depend only on the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. No module uses \texttt{sorry} or \texttt{native\_decide}.
 
-The Lean files, check scripts and replay commands are released with this paper at
+Lean does \emph{not} check the following:
+\begin{itemize}[nosep]
+\item the explicit constant $\kappa^4/(2r^3)$ for Theorem~\ref{thm:all}(a); it checks only that the limit inferior is positive,
+\item that $n_s(k)$ does not depend on $\alpha$, or that $Vn_0$ is the largest eigenvalue of the one-particle density matrix,
+\item the upper bound $2e^{-32}$ on the constant of Theorem~\ref{thm:hc}, and Remark~\ref{rem:source},
+\item the formulas for mean and minimal sector curvatures and the three-site example in Section~\ref{s:cool}, or
+\item the remarks in the section on the scope of the bounds.
+\end{itemize}
+Condensation is a hypothesis throughout. No module proves it for a model, so there is no Lean instance of the hypotheses of Theorem~\ref{thm:all}. The Lean example for the hypotheses of Theorem~\ref{thm:hc} is one-dimensional.
+
+We also compared the bounds with exact diagonalization. The bound $n_s(0)\ge4/T(M_w)$ from Section~\ref{ss:cost} held in all $72$ hard-core and $12$ soft-boson parameter sets tested on small rings at positive temperature. Theorem~\ref{thm:hc} held in every hard-core set with $n_0>1/L$. In those sets the bound is smaller than the computed stiffness by a factor of at least $e^{51}$, so they do not test its constant. The bound of Remark~\ref{rem:source} held in $48$ hard-core ring cases with up to six sites. The soft-boson runs truncate the particle number. The runs are not part of the proofs and do not test the infinite-volume statements.
+
+The Lean files, the build log, the check scripts and the replay commands are released with this paper at
 \begin{center}
 \footnotesize\url{https://github.com/Nth-Research-Collective/research/tree/main/projects/bec-superfluidity}
 \end{center}
-The commands are in \texttt{lean/STATEMENTS.md}. They build the files in order. The last one is \texttt{GibbsPath.lean}.
+The commands are in \texttt{lean/STATEMENTS.md}. In the \texttt{lean} folder, run \texttt{lake exe cache get} and then \texttt{sh build.sh}.
+
+\section*{Changes from version 1}
+The theorem statements are unchanged. Version 1 was released with a partial formalization and reported that neither theorem was machine checked. The Verification section now describes a formalization of every numbered theorem, proposition and lemma. Version 2 also cites earlier statements of the implication and the random-potential example, adds Remark~\ref{rem:source} on the bound with a source, states the upper bound on the constant of Theorem~\ref{thm:hc}, and supplies two short steps in Section~\ref{s:allu}.
 
 \section*{Research-system disclosure}
 The results in this paper were produced by Beyond, the AI research system run by Nth Research Collective. This covers the proofs, the Lean files, the numerical checks, and the text. No human referee has reviewed the paper. Automated reviews do not replace peer review. The author takes responsibility for the content.
@@ -431,6 +461,8 @@ The results in this paper were produced by Beyond, the AI research system run by
 
 \bibitem{Josephson} B. D. Josephson, Relation between the superfluid density and order parameter for superfluid He near $T_c$, \emph{Phys. Lett.} \textbf{21} (1966), 608--609.
 
+\bibitem{KMSY} M. K\"onenberg, T. Moser, R. Seiringer and J. Yngvason, Superfluid behavior of a Bose--Einstein condensate in a random potential, \emph{New J. Phys.} \textbf{17} (2015), 013022, arXiv:1407.3568.
+
 \bibitem{LSY} E. H. Lieb, R. Seiringer and J. Yngvason, Superfluidity in dilute trapped Bose gases, \emph{Phys. Rev. B} \textbf{66} (2002), 134529.
 
 \bibitem{London} F. London, The $\lambda$-phenomenon of liquid helium and the Bose--Einstein degeneracy, \emph{Nature} \textbf{141} (1938), 643--644.
@@ -444,6 +476,10 @@ The results in this paper were produced by Beyond, the AI research system run by
 \bibitem{Miyao} T. Miyao, Quantum Griffiths inequalities, \emph{J. Stat. Phys.} \textbf{164} (2016), 255--303, arXiv:1507.05355.
 
 \bibitem{PO} O. Penrose and L. Onsager, Bose--Einstein condensation and liquid helium, \emph{Phys. Rev.} \textbf{104} (1956), 576--584.
+
+\bibitem{SW} G. L. Sewell and W. F. Wreszinski, On the mathematical theory of superfluidity, \emph{J. Phys. A} \textbf{42} (2009), 015207, arXiv:0810.4874.
+
+\bibitem{Shi} Y. Shi, Superfluidity or supersolidity as a consequence of off-diagonal long-range order, \emph{Phys. Rev. B} \textbf{72} (2005), 014533, arXiv:cond-mat/0501441.
 
 \bibitem{SWZ} D. J. Scalapino, S. R. White and S. Zhang, Insulator, metal, or superconductor: The criteria, \emph{Phys. Rev. B} \textbf{47} (1993), 7995--8007.
 
