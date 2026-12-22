@@ -81,13 +81,13 @@ determine the exact rank of this tensor over other fields, does not change
 the asymptotic complexity of matrix multiplication, and does not produce a
 faster practical algorithm — Hopcroft and Kerr's 20-multiplication algorithm
 for this format already exists. The profile lemma is machine-checked with a
-DRAT/LRAT certificate; the row-restriction case analysis is reviewed and
+DRAT/LRAT certificate; the row-restriction case analysis is
 exact but not formalized in a proof assistant.
 
 ## Disclosure
 
 Beyond, the research system operated by Nth Research Collective, materially
 assisted with literature retrieval, hypothesis generation, the finite
-exclusion search, exact controls, and adversarial review. Research systems
+exclusion search, and exact controls. Research systems
 are not authors; the author made the final scientific judgments and accepts
 full responsibility.

@@ -16,7 +16,7 @@ This paper is not peer reviewed.
 - [Checks](paper/checks/): what each script verifies
 - [Lean files](lean/) with [statements and replay commands](lean/STATEMENTS.md) and the [clean build log](lean/build-20261222.log)
 
-Lean 4 checks every numbered theorem, proposition and lemma of the paper. [lean/STATEMENTS.md](lean/STATEMENTS.md) lists what it does not check. No human referee has checked the comparison between the Lean statements and the paper.
+Lean 4 checks every numbered theorem, proposition and lemma of the paper. [lean/STATEMENTS.md](lean/STATEMENTS.md) lists what it does not check. No human has checked the comparison between the Lean statements and the paper.
 
 Version 2 keeps the theorem statements. It replaces the verification account of version 1, adds citations of earlier statements of the implication, adds a remark on the bound with a symmetry-breaking source, states that the constant of Theorem 1 is at most 2e^-32, and supplies two short proof steps.
 

@@ -18,7 +18,7 @@ On radial repeats the deficit vanishes only when $\Delta=0$ everywhere. Equality
 
 ## A second proof of the inverse-cube step
 
-The scoped referee derived a single boundary primitive that does not need the monotone partition. Set $r=\sqrt I$, $H=\sqrt{2|E|}$, $\ell=|J|/H$, and $\Delta_{\rm phys}=r^2(2K-\dot r^2)-|J|^2$, where $K$ is the centered kinetic energy. Write $x=\log(r/\ell)$, $w=\sqrt{r/\ell}\,\dot r/H$, and $z=2\cosh(x/2)$. Define
+A single boundary primitive gives a proof that does not need the monotone partition. Set $r=\sqrt I$, $H=\sqrt{2|E|}$, $\ell=|J|/H$, and $\Delta_{\rm phys}=r^2(2K-\dot r^2)-|J|^2$, where $K$ is the centered kinetic energy. Write $x=\log(r/\ell)$, $w=\sqrt{r/\ell}\,\dot r/H$, and $z=2\cosh(x/2)$. Define
 \[
 F=\frac{wz}{2}+\left(\frac{w^2+z^2}{2}-1\right)\arctan(w/z).
 \]

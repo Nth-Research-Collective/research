@@ -117,7 +117,7 @@ acceptance of that build.
   pinned Wang acceptance log; `proof.drat`/`proof.lrat` land under
   `output/f2-234-tensor-rank/profile-orbits/` once fetched
 - `knowledge/data/`: the tracked 20-term upper-bound witness
-- `docs/research/`: the canonical proof note and the independent referee report
+- `docs/research/`: the canonical proof note
 
 Downloaded sources and built checkers are written under `tmp/` and are not part
 of the archive.

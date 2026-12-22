@@ -11,7 +11,7 @@ Each paper statement is fixed in a `Challenge*.lean` file, which imports no solu
 | `ChallengeCooled.lean` | Lemma 4.2 at `beta = infinity`, and Theorem 1 with the definitions of Theorem 2 | `7dcd2b6b0f423b63260ab25eb3383b39ecf365a1ec99bfec0853e24f01937ad2` |
 
 `ChallengeLemmas.lean` and `ChallengeCooled.lean` were written after the corresponding proofs.
-No human referee has checked the comparison between these statements and the paper.
+No human has checked the comparison between these statements and the paper.
 
 ## Status
 

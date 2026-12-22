@@ -45,7 +45,7 @@ class TestTangentEnvelope(unittest.TestCase):
 
     def test_sparse_tangent_negative_control_fails(self):
         # The two scales corresponding to tangencies at a=0 and a=10 do not
-        # give a constant envelope at u=1.  This preserves the referee's
+        # give a constant envelope at u=1.  This preserves the
         # smallest witness while showing why the geometric grid is needed.
         request = Fraction(1)
         allocation = Fraction(1)

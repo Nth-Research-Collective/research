@@ -42,15 +42,13 @@ The finite certificates use `decide +kernel`. The project imports only the
 pinned standard library and these three local modules. The dependency audit
 reports only standard axioms for the exact frozen claim.
 
-## 2026-12-21, independent replay turn
+## 2026-12-21, second replay
 
 No paper or Lean input changed. The source hashes above still apply.
 An extra `nice -n 10 bash lean/build.sh` run hit the shell's 120-second
 foreground limit while compiling `DoubleAP.lean`. The shell sent signal 15.
 It returned no axiom output. This is not a failed theorem or a successful replay.
 The same command ran detached and exited 0, with the three axiom lines above.
-Its log is
-`/var/folders/v7/470y835s4hg2c12v5cl55b7c0000gn/T/opencode/double-ap-build-audit.log`.
 
 ## 2026-12-21, review manuscript builds
 
@@ -73,7 +71,6 @@ Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd
 'Solution.answer' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-The Opus referee independently ran `bash lean/build.sh` on v3. It exited 0
-and reported the same three standard axioms for `Solution.answer`.
-The referee found a truncated script hash above. The corrected hash comes
-from `shasum -a 256 lean/build.sh`. No script, proof, or paper input changed.
+A later run of `bash lean/build.sh` on v3 exited 0 and reported the same three
+standard axioms for `Solution.answer`. A truncated script hash above was corrected
+with `shasum -a 256 lean/build.sh`. No script, proof, or paper input changed.

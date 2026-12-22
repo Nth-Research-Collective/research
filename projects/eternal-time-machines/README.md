@@ -24,6 +24,6 @@ LEAN_PROJECT=<dir> bash lean/replay.sh
 
 `<dir>` is a Lake project with the toolchain and mathlib commit named in `lean/STATEMENTS.md`.
 
-Lean checks only these two inequalities. It does not check the geometry or the theorems. The exact checks test formulas at sample points and are not proofs. No human referee has checked the proofs.
+Lean checks only these two inequalities. It does not check the geometry or the theorems. The exact checks test formulas at sample points and are not proofs. No human has checked the proofs.
 
 Beyond, a research system operated by Nth Research Collective, produced this work with the author.

@@ -66,6 +66,6 @@ adversary, or the tighter fixed-memory function.
 
 Beyond, the research system operated by Nth Research Collective, materially
 assisted with literature retrieval, hypothesis generation, formalization,
-executable controls, and adversarial review. Research systems are not authors;
+and executable controls. Research systems are not authors;
 the author made the final scientific judgments and accepts full
 responsibility.
