@@ -1,0 +1,1187 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Partition function zeros of ferromagnetic classical rotors with any number of components are purely imaginary},pdfauthor={Ian D'Ambrosio}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\B}{\mathbb B}
+\newcommand{\Bbar}{\overline{\mathbb B}}
+\newcommand{\Sc}{\mathcal S}
+\newcommand{\Dom}{\mathcal D}
+\newcommand{\Pn}{\mathcal P_N}
+\newcommand{\Ph}{\widehat P}
+\newcommand{\eps}{\varepsilon}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\lan}{\langle}
+\newcommand{\ran}{\rangle}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\codeurl}{https://github.com/Nth-Research-Collective/research/tree/main/projects/lee-yang-rotors}
+
+\title{\bfseries Partition function zeros of ferromagnetic\\ classical rotors with any number of components\\ are purely imaginary}
+\author{Ian D'Ambrosio\thanks{Corresponding author: \texttt{ian@nthresearch.org}}\\ \normalsize Nth Research Collective}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent We prove the Lee--Yang theorem for isotropic classical $D$-component rotors for every
+$D\ge2$. On every finite graph, with arbitrary ferromagnetic pair couplings, all zeros of the
+partition function in the magnetic field are purely imaginary. More generally, the partition
+function does not vanish when the field $h_x\in\C^D$ at every site satisfies
+$\Re h_{x,1}>|\Im h_{x,\perp}|$. This was known on general graphs for at most three components. The case
+$D\ge4$ is among the major open problems in Simon's 2026 book on phase transitions. The proof rests on a Grace-type theorem for spheres of all dimensions: if a polynomial on the
+sphere, written as a polynomial in the coordinates of the Lie ball, has no zeros in the closed Lie ball, then its
+mean over the real sphere is not zero. We deduce it from a statement about the heat equation: the heat flow on
+the sphere never creates zeros in the open Lie ball. The theorem also holds under the anisotropic
+condition $J^1\ge\max_{i\ge2}|J^i|$ and for $D$-component lattice $\varphi^4$ fields. As consequences, for
+every $D$ the pressure is analytic in the field away from zero field, truncated two-spin correlations decay
+exponentially with distance in every non-zero uniform field, truncated correlations are bounded by transverse ones, and the
+even cumulants of the magnetization alternate in sign. All theorems and corollaries are verified in Lean~4.
+\end{abstract}
+
+\section{Introduction and results}\label{sec:intro}
+
+\subsection{The theorem}
+
+Let $V$ be a finite set, let $D\ge2$, and let $\sigma$ be the uniform probability measure on the
+unit sphere $S^{D-1}\subset\R^D$. For couplings $J_{xy}=J_{yx}\in\R$ and fields $h_x\in\C^D$ the
+partition function of the classical $D$-rotor model is
+\begin{equation}\label{eq:Z}
+  Z(h)=\int_{(S^{D-1})^V}\exp\Bigl(\sum_{\{x,y\}\subset V}J_{xy}\,s_x\cdot s_y
+  +\sum_{x\in V}h_x\cdot s_x\Bigr)\prod_{x\in V}d\sigma(s_x),
+\end{equation}
+where $a\cdot b=\sum_ja_jb_j$ is bilinear, also for complex vectors. The sum runs over the pairs $x\ne y$. The
+inverse temperature is absorbed in $J$ and $h$. Since $J$ may vanish on some pairs, \eqref{eq:Z} covers every
+finite graph. Write $h=(h_1,h_\perp)\in\C\times\C^{D-1}$ and
+\begin{equation}\label{eq:Omega}
+  \Omega=\{h\in\C^D:\ \Re h_1>|\Im h_\perp|\}.
+\end{equation}
+
+\begin{theorem}\label{thm:main}
+Let $D\ge2$, let $V$ be finite and let $J_{xy}\ge0$ for all $x,y$. Then $Z(h)\ne0$ whenever
+$h_x\in\Omega$ for every $x\in V$. In particular, if $h_x=z\,c_x\,e$ with $c_x\ge0$ and a fixed real
+unit vector $e$, then every zero of the entire function $z\mapsto Z$ is purely imaginary.
+\end{theorem}
+
+For a single rotor this is classical: $Z(ze_1)$ is a multiple of $z^{1-D/2}I_{D/2-1}(z)$, and the zeros of this
+Bessel function are imaginary. For $D=1$ the theorem is due to Lee and Yang \cite{LY}. The property is used in
+physics for every number of components. For example, computations of the Yang--Lee edge singularity in the $O(N)$
+universality classes, with $N=4$ as a case of interest for QCD, take as their starting point that the
+singularities lie at purely imaginary field \cite{CJRS,JRS}.
+
+The next result replaces isotropy by the condition that the first component has the strongest coupling. Fr\"ohlich
+and Rodriguez \cite[(2.16)]{FR} call this condition ``more natural'' than the one of the general theorem of Lieb and
+Sokal \cite{LS}. For $D=3$ and diagonal couplings they prove it \cite[Proposition~6]{FR}.
+
+\begin{theorem}\label{thm:aniso}
+Theorem~\ref{thm:main}, with $e=e_1$ in its second statement, remains true if $J_{xy}\,s_x\cdot s_y$ is
+replaced by $J_{xy}\,s_{x,1}s_{y,1}+s_{x,\perp}\cdot K_{xy}s_{y,\perp}$, where $K_{xy}$ is any real
+$(D-1)\times(D-1)$ matrix whose operator norm is at most $J_{xy}$, and $K_{yx}=K_{xy}^{\mathsf T}$. This includes
+$\sum_{i=1}^DJ^i_{xy}s_{x,i}s_{y,i}$ with $J^1_{xy}\ge\max_{2\le i\le D}|J^i_{xy}|$.
+\end{theorem}
+
+Dunlop and Newman \cite{DN} obtained multicomponent $\varphi^4$ fields as limits of rotors. Their limit and
+Theorem~\ref{thm:main} give the following result, which is therefore a corollary; it was known for $D=2,3$.
+
+\begin{theorem}\label{thm:phi4}
+Let $D\ge2$, $V$ finite, $J_{xy}\ge0$, $\lambda_x>0$ and $b_x\in\R$. If $h_x\in\Omega$ for every
+$x\in V$, then
+\[
+  \int_{(\R^D)^V}\exp\Bigl(-\sum_x\bigl(\lambda_x|\varphi_x|^4+b_x|\varphi_x|^2\bigr)
+  +\sum_{\{x,y\}}J_{xy}\,\varphi_x\cdot\varphi_y+\sum_xh_x\cdot\varphi_x\Bigr)\prod_xd\varphi_x\ \ne\ 0 .
+\]
+\end{theorem}
+
+Theorem~\ref{thm:main} has the usual thermodynamic consequences, now for every $D$. For a uniform
+field $h=\mathsf h e_1$, $\mathsf h>0$, let $M(\mathsf h)=\sum_x\lan s_{x,1}\ran_{\mathsf h}$ be
+the magnetization, $\chi_\parallel=M'(\mathsf h)$ the longitudinal susceptibility and
+$\chi_\perp=\sum_{x,y}\lan s_{x,2}s_{y,2}\ran_{\mathsf h}$ the transverse one.
+
+\begin{corollary}\label{cor:thermo}
+Let $D\ge2$ and $J_{xy}\ge0$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em,itemsep=1pt]
+\item On every finite $V$ the ratio $M(\mathsf h)/\mathsf h$ is non-increasing in $\mathsf h>0$, and
+$\chi_\parallel\le\chi_\perp=M(\mathsf h)/\mathsf h$.
+\item Let $c_x\ge0$ and $S=\sum_xc_xs_{x,1}$. In zero field the cumulants of $S$ satisfy
+$(-1)^{m-1}u_{2m}(S)\ge0$ for all $m\ge1$, and $\lan S^{2m}\ran\le(2m-1)!!\,\lan S^2\ran^m$.
+\item Let $J_{xy}=J(x-y)$ on $\Z^\nu$ with $J\ge0$, $J(-x)=J(x)$ and $\sum_xJ(x)<\infty$. For $h\in\Omega$
+let $\log Z_\Lambda(h)$ be the holomorphic logarithm on $\Omega$ that is real for real $h$. In a uniform field $h$ the
+pressure $\lim_\Lambda|\Lambda|^{-1}\log Z_\Lambda(h)$ exists for all $h\in\Omega$ and is holomorphic there. Here
+$\Lambda$ runs through any boxes whose side lengths all tend to infinity, and the convergence is locally uniform. For
+real fields $h\ne0$ the pressure is a real analytic function of $|h|$. Hence a phase transition in the real field can
+only occur at $h=0$.
+\end{enumerate}
+\end{corollary}
+
+Part (b) is a result of Newman \cite[Theorems~3 and~5]{New}, applied to the new models.
+The theorem also controls correlations. For $h\in\Omega^V$ put
+$\lan s_x\ran_h=\nabla_{h_x}\log Z(h)\in\C^D$. For real fields this is the mean of $s_x$. We write
+$\lan A;B\ran=\lan AB\ran-\lan A\ran\lan B\ran$.
+
+\begin{corollary}\label{cor:corr}
+Let $D\ge2$, let $V$ be finite and let $J_{xy}\ge0$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em,itemsep=1pt]
+\item If $h\in\Omega^V$, then $\lan s_x\ran_h$ lies in the closure $\overline\Omega$ of $\Omega$ for every $x\in V$.
+\item If all fields $h_x$ are real and orthogonal to a real unit vector $e$, then for all $x,y\in V$ and
+all real unit vectors $a,b$
+\[
+ |\lan a\cdot s_x;\,b\cdot s_y\ran_h|\le\lan(e\cdot s_x)(e\cdot s_y)\ran_h .
+\]
+\item Let $\sum_yJ_{xy}\le\mathsf K$ for all $x$, and let $d(x,y)$ be the distance in the graph with the edges
+$\{x,y\}$, $J_{xy}>0$. For every compact set $\mathcal Q\subset\{\Re z>0\}$ there are $C,m>0$, which depend only on
+$D$, $\mathsf K$ and $\mathcal Q$, such that in the uniform field $h=ze_1$ with $z\in\mathcal Q$
+\[
+ \Bigl|\frac{\partial^2\log Z}{\partial h_{x,i}\,\partial h_{y,j}}\Bigr|\le C\,e^{-m\,d(x,y)}
+ \qquad(x,y\in V,\ 1\le i,j\le D).
+\]
+If $x$ and $y$ are not connected, then $d(x,y)=\infty$ and the left side is zero.
+\end{enumerate}
+\end{corollary}
+
+By (b), in a uniform field the truncated longitudinal correlation of two spins is at most their transverse
+correlation. For three and four components, comparisons of parallel and transverse correlations are due to
+Dunlop \cite{Dun}. By (c), a non-zero field opens a mass gap at every temperature, uniformly in the volume.
+Lebowitz and Penrose \cite{LP} proved this for Ising ferromagnets, and Fr\"ohlich and Rodriguez \cite{FR2} for
+models with a Lee--Yang theorem. For transverse correlations, exponential decay in a non-zero field was already known
+for every number of components: Lees and Taggi \cite{LT} proved it without a Lee--Yang theorem. To our knowledge, what (c) adds for
+$D\ge4$ is the decay of truncated longitudinal correlations and the extension to complex fields.
+
+\subsection{Status of the problem}\label{ss:status}
+
+Lee and Yang \cite{LY} proved the theorem for Ising spins in 1952. Asano \cite{Asano} and Suzuki and
+Fisher \cite{SF} treated quantum Heisenberg ferromagnets, whose classical limit is the case $D=3$.
+Dunlop and Newman \cite{DN} proved the theorem for classical rotors with $D=2$ and $D=3$ in 1975, and
+Dunlop \cite{Dun79} used it to study the pressure. Lieb and
+Sokal \cite{LS} gave a general theory. For $D=2$ it includes the isotropic model. For $D\ge3$ it
+requires $J^1_{xy}\ge\sum_{i\ge2}|J^i_{xy}|$, which excludes isotropic couplings; see
+\cite[Theorem~4 and the discussion after it]{FR}. For all $D$, Kurtze \cite{Kurtze} studied the zeros of
+chains numerically, and Kozitsky \cite{Koz88,Koz90,Koz97} treated hierarchical couplings. The class in
+\cite{Koz90} includes a single bond and equal couplings on a complete graph.
+
+Simon's book \cite{Simon} discusses the general case in Section~9.2.8, ``Lee--Yang for $D$-Rotors'', of its
+Section~9.2, ``Major Open Problems''. These titles are in the published table of contents. We did not have access to
+the text of the section. According to \cite{Koz26}, Conjecture~9.2.27 on page~570 reads ``Prove a Lee--Yang theorem for
+isotropic classical $D$-rotors for $D\ge4$''. We quote this wording second-hand.
+
+Nearest-neighbour chains with even $D$ are the subject of \cite{Koz90,Koz26}. A comment on these papers is in order.
+Lemma~3.1 of \cite{Koz26}, which corresponds to Lemma~4.3 ($D=2$) and Lemma~4.5 (even $D$) of \cite{Koz90}, concerns the generating function of a chain in
+two fields, written as an entire function $\Psi(\zeta_1,\zeta_2,\zeta_{12})$ of $\zeta_i=z_i\cdot z_i$ and
+$\zeta_{12}=z_1\cdot z_2$. It asserts that $\Psi\ne0$ as soon as $\zeta_1,\zeta_2\notin(-\infty,0]$,
+whatever $\zeta_{12}$ is. This cannot hold as stated: for two plane rotors with $J=1$ one has
+$\Psi(1,1,-6)>0>\Psi(1,1,-8)$, see Part~15 of Table~\ref{tab:checks}. So the proofs of the chain theorems in
+\cite{Koz90,Koz26} have a gap at this point. For uniform spins on spheres the chain theorems themselves are contained in
+Theorem~\ref{thm:main}. We found no earlier result for $D\ge4$
+on general graphs.
+
+\subsection{How the proof works}\label{ss:how}
+
+The classical proofs remove one spin at a time by a contraction. For $D=3$ this contraction is
+Grace's theorem \cite{Grace}: if a polynomial has no zeros when its variables lie in a closed disc,
+then its contraction is not zero. We prove the analogue for polynomials on $S^{D-1}$ for all $D$.
+Let $\Sc=\{s\in\C^D:s\cdot s=1\}$ be the complexified sphere and $\Dom=\Sc\cap\Omega$. This is the
+forward tube of complexified de Sitter space. The stereographic coordinates $q\in\C^{D-1}$ of \eqref{eq:X} below map the
+Lie ball $\B\subset\C^{D-1}$, the unit ball of the norm \eqref{eq:L}, onto $\Dom$. A polynomial $P$ of degree at most $N$ on
+the sphere becomes the polynomial $p(q)=X_0(q)^NP(s(q))$ with $X_0(q)=1+q\cdot q$. The contraction becomes the mean over
+the real sphere.
+
+\smallskip
+\noindent\textbf{Theorem~\ref{thm:grace} (Grace-type theorem).} \emph{If $p$ has no zeros in the closed Lie
+ball~$\Bbar$, then the mean $\int_{S^{D-1}}P\,d\sigma$ is not zero.}
+\smallskip
+
+\noindent The hypothesis includes the points of $\Bbar$ with $X_0(q)=0$, which are not points of $\Sc$. It cannot be
+replaced by the absence of zeros of $P$ on the closure of $\Dom$: for $D=2$ the function $P(s)=s_1+is_2$ has no zeros on
+$\Sc$, and its mean is zero. Here $p(q)=(1+iq)^2$ vanishes at $q=i$.
+
+As a simple example, let $P(s)=c+s_1$ with $c\in\C$. Its mean is $c$, and $p=cX_0+X_1$. The zeros of $P$ satisfy
+$\Re s_1=-\Re c$, so $p$ has no zeros in $\Bbar$ if $\Re c>0$. The heat flow gives $P_t=c+e^{-(D-1)t}s_1$. The zeros of $P_t$
+satisfy $\Re s_1=-e^{(D-1)t}\Re c$, so they move away from $\Dom$.
+
+\smallskip
+We use Theorem~\ref{thm:grace} as follows. By Lemma~\ref{lem:tube}(d) every $h\in\Omega$ is a sum $\sum_j\zeta_jg_j$ with
+$\Re\zeta_j>0$ and vectors $g_j=(1,iv_j)$, $v_j$ real, $|v_j|\le1$. The factors
+\[
+ \bigl(1+\tfrac{J}{M}s\cdot s'\bigr)^M\qquad\text{and}\qquad\bigl(1+\tfrac{\zeta_j}{M}\,g_j\cdot s\bigr)^M
+\]
+approximate the Boltzmann weight as $M\to\infty$. For $M\ge\max(1,J)$ they have no zeros for $s,s'\in\Dom$
+(Lemma~\ref{lem:factors}). So Theorem~\ref{thm:grace} lets us integrate out the spins one by one.
+
+For $D=2,3$ Theorem~\ref{thm:grace} reduces to the classical Grace theorem
+(Remark~\ref{rem:D3}). For $D\ge4$ we know of no such reduction, and we argue dynamically. Let $P$
+evolve by the heat equation on the sphere. If its mean were zero, then $e^{(D-1)t}P_t$ would converge
+to a linear function $a\cdot s$. After a small change of $P$ the vector $a$ is generic, and a generic linear function has
+a zero in $\Dom$. It is therefore enough to prove that the heat flow does not create zeros in $\B$
+(Theorem~\ref{thm:heat}). Suppose it did, and look at the first zero to reach the boundary. Near this point a second
+stereographic chart turns $\Dom$ into a flat tube, and the Laplacian into the wave operator $\square$. The absence of zeros
+in the tube constrains the first and second derivatives at the boundary zero. These constraints fix the sign of the
+Laplacian relative to the first derivative in such a way that the zero must have come from inside $\B$, which is a
+contradiction.
+
+The logical order is as follows. Section~\ref{sec:prelim} contains the geometry
+(Lemmas~\ref{lem:tube}--\ref{lem:lap}). Section~\ref{sec:heat} proves Theorem~\ref{thm:heat} from the genericity
+Lemma~\ref{lem:generic}, the first-zero Lemma~\ref{lem:first}, the chart Lemma~\ref{lem:chart} and the sign
+Lemma~\ref{lem:flat}. Section~\ref{sec:grace} deduces Theorem~\ref{thm:grace}. Section~\ref{sec:proofs} deduces
+Theorem~\ref{thm:poly} for polynomial weights, and from it Theorems~\ref{thm:main} and~\ref{thm:aniso}.
+Section~\ref{sec:conseq} contains the consequences. Section~\ref{sec:remarks} explains why the sphere and the sign of the
+couplings matter. Section~\ref{sec:verify} describes the formal verification and an independent script. It also lists the
+Lean declarations for every theorem, corollary and lemma.
+
+\medskip
+We use Hurwitz's theorem in this form. Let $U\subset\C^m$ be open and connected and let $f:U\to\C$. Suppose that for every
+compact $K\subset U$ the functions $f_k$ are, for large $k$, holomorphic and without zeros in a neighbourhood of $K$, and
+converge to $f$ uniformly on $K$. Then $f$ has no zeros on $U$, or $f\equiv0$.
+
+\section{The tube, the complex sphere and the Lie ball}\label{sec:prelim}
+
+Throughout, $D\ge2$, $d=D-1$, and $|\cdot|$ is the Euclidean (Hermitian) norm.
+
+\subsection{The tube}
+
+Let $\mathcal K=\{(1,iv):v\in\R^{D-1},\ |v|\le1\}\subset\C^D$. It contains $e_1$.
+
+\begin{lemma}\label{lem:tube}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em,itemsep=1pt]
+\item $\Omega$ is an open convex cone, and $\diag(1,R)\Omega=\Omega$ for $R\in O(D-1)$.
+\item If $h\in\Omega$ and $g\in\mathcal K$, then $\Re(g\cdot h)>0$.
+\item If $h\in\Omega$, then $h\cdot h\notin(-\infty,0]$.
+\item Every $h\in\Omega$ is a finite sum $h=\sum_j\zeta_jg_j$ with $g_j\in\mathcal K$ and
+$\Re\zeta_j>0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) is clear. For (b), $\Re\bigl((1,iv)\cdot h\bigr)=\Re h_1-v\cdot\Im h_\perp\ge\Re h_1-|\Im h_\perp|$.
+
+(c) Let $h=(a+ib,u+iv)$ with $a>|v|$. If $\Im(h\cdot h)=2(ab+u\cdot v)=0$, then $|b|\le|u||v|/a$ and
+\[
+ \Re(h\cdot h)=a^2-|v|^2+|u|^2-b^2\ge(a^2-|v|^2)\bigl(1+|u|^2/a^2\bigr)>0 .
+\]
+
+(d) Let $h=(a+ib,u+iv)$ again and let $f_1,\dots,f_{D-1}$ be the standard basis of $\R^{D-1}$. For
+$\delta>0$ put $a'=a-(2D-1)\delta$, and take $\delta$ so small that $a'>|v|$. Then
+\begin{equation}\label{eq:decomp}
+ h=a'\,(1,iv/a')+(\delta+ib)\,e_1
+  +\sum_{k=1}^{D-1}\Bigl[(\delta-\tfrac i2u_k)(1,if_k)+(\delta+\tfrac i2u_k)(1,-if_k)\Bigr].
+\end{equation}
+Indeed, the first components add up to $a'+\delta+ib+2(D-1)\delta=a+ib$, and the others to
+$iv+\sum_ku_kf_k=u+iv$. All coefficients have positive real part.
+\end{proof}
+
+Let $\Sc=\{s\in\C^D:s\cdot s=1\}$ and $\Dom=\Sc\cap\Omega$.
+
+\begin{lemma}\label{lem:factors}
+Let $s,s'\in\Dom$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em,itemsep=1pt]
+\item $1+\eps\,s\cdot s'\ne0$ for $0\le\eps\le1$.
+\item $1+\zeta\,g\cdot s\ne0$ for $g\in\mathcal K$ and $\Re\zeta>0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) By Lemma~\ref{lem:tube}(a), $s+s'\in\Omega$. By Lemma~\ref{lem:tube}(c),
+$2+2s\cdot s'=(s+s')\cdot(s+s')\notin(-\infty,0]$. Hence $s\cdot s'\notin(-\infty,-1]$, while
+$1+\eps s\cdot s'=0$ would give $s\cdot s'=-1/\eps\le-1$. (b) Both $\zeta$ and $g\cdot s$ have positive
+real part, so their product is not in $(-\infty,0]$.
+\end{proof}
+
+\subsection{The Lie ball}
+
+For $q\in\C^d$ let $Q=q\cdot q$ and
+\begin{equation}\label{eq:X}
+ X_0(q)=1+Q,\qquad X(q)=(1-Q,\,2q)\in\C^D,\qquad X\cdot X=X_0^2 .
+\end{equation}
+If $X_0(q)\ne0$, then $s(q):=X(q)/X_0(q)$ lies in $\Sc$ and $1+s_1=2/X_0$. Conversely, let $s\in\Sc$
+with $s_1\ne-1$. Then $q=s_\perp/(1+s_1)$ has $Q=(1-s_1)/(1+s_1)$ and $X_0(q)=2/(1+s_1)$, so
+$s(q)=s$. Thus
+\begin{equation}\label{eq:chart}
+ q\mapsto s(q),\qquad s\mapsto q=\frac{s_\perp}{1+s_1}
+\end{equation}
+are inverse biholomorphic maps between $\{q:X_0(q)\ne0\}$ and $\{s\in\Sc:s_1\ne-1\}$.
+
+Given $q$, choose $\theta$ with $e^{-2i\theta}Q\ge0$ and write $q=e^{i\theta}(a+ib)$ with
+$a,b\in\R^d$. Then $a\cdot b=0$. Put
+\begin{equation}\label{eq:L}
+ L(q)=|a|+|b|=\Bigl(|q|^2+\sqrt{|q|^4-|Q|^2}\Bigr)^{1/2}.
+\end{equation}
+The second formula holds because $|q|^2=|a|^2+|b|^2$ and $|Q|=\bigl||a|^2-|b|^2\bigr|$. It shows
+that $L$ is well defined and continuous. The real $2\times d$ matrix with rows $\Re q$, $\Im q$ is a
+rotation times the matrix with the orthogonal rows $a,b$. So $L(q)$ is its trace norm, and $L$ is a
+norm on $\C^d$ with $L(cq)=|c|L(q)$ for $c\in\C$. Let $\B=\{L<1\}$, the open Lie ball, and
+$\Bbar=\{L\le1\}$. For $d=1$ this is the unit disc.
+
+\begin{lemma}\label{lem:lie}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em,itemsep=1pt]
+\item $X_0\ne0$ on $\B$, and $q\mapsto s(q)$ is a biholomorphic map of $\B$ onto $\Dom$.
+\item If $L(q)=1$ and $X_0(q)\ne0$, then $s=s(q)$ satisfies $\Re s_1=|\Im s_\perp|$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Since $|Q|\le L(q)^2$, $X_0\ne0$ on $\B$. Points of $\Dom$ have $\Re s_1>0$, so $s_1\ne-1$. By
+\eqref{eq:chart} it remains to show, for $X_0(q)\ne0$, that $s(q)\in\Omega$ if and only if $L(q)<1$.
+Multiplying numerators and denominators by $1+\bar Q$ gives
+\[
+ \Re s_1=\frac{1-|Q|^2}{|1+Q|^2},\qquad \Im s_\perp=\frac{2\,\Im\bigl(q(1+\bar Q)\bigr)}{|1+Q|^2}.
+\]
+Let $q=e^{i\theta}(a+ib)$ as above and $\kappa=|a|^2-|b|^2$, so $Q=e^{2i\theta}\kappa$. Then
+$q(1+\bar Q)=(a+ib)\bigl((1+\kappa)\cos\theta+i(1-\kappa)\sin\theta\bigr)$, and since $a\cdot b=0$,
+\begin{equation}\label{eq:im}
+ |\Im(q(1+\bar Q))|^2=|a|^2(1-\kappa)^2\sin^2\theta+|b|^2(1+\kappa)^2\cos^2\theta .
+\end{equation}
+So $s(q)\in\Omega$ means
+\begin{equation}\label{eq:cond}
+ 1-\kappa^2>0\quad\text{and}\quad
+ (1-\kappa^2)^2>4|a|^2(1-\kappa)^2\sin^2\theta+4|b|^2(1+\kappa)^2\cos^2\theta .
+\end{equation}
+If $|\kappa|<1$, then each of $1+\kappa>2|a|$ and $1-\kappa>2|b|$ is equivalent to $|a|+|b|<1$.
+Indeed $1+\kappa>2|a|$ says $(1-|a|)^2>|b|^2$, that is, $1-|a|>|b|$ or $|a|-1>|b|$, and the second
+option gives $\kappa>1$. The other case is the same with $a$ and $b$ exchanged. Now let $L(q)<1$. Then
+$|\kappa|<1$, so $(1-\kappa^2)^2$ exceeds both $4|a|^2(1-\kappa)^2$ and $4|b|^2(1+\kappa)^2$, hence
+also their convex combination, and \eqref{eq:cond} holds. Conversely, let \eqref{eq:cond} hold. Then
+$|\kappa|<1$. If $L(q)\ge1$, then $1+\kappa\le2|a|$ and $1-\kappa\le2|b|$, so $(1-\kappa^2)^2$ is at
+most the convex combination, contrary to \eqref{eq:cond}.
+
+(b) For $0<r<1$ we have $rq\in\B$, so $s(rq)\in\Omega$, and $r\to1$ gives $\Re s_1\ge|\Im s_\perp|$. If
+the inequality were strict, then $s\in\Dom$ and (a) would give $L(q)<1$.
+\end{proof}
+
+\subsection{Polynomials on the sphere}
+
+For $N\ge0$ let $\Pn$ be the space of functions $p(q)=\Ph(X_0(q),X(q))$ on $\C^d$, where
+$\Ph$ is a homogeneous polynomial of degree $N$ in $1+D$ variables. With $P(s)=\Ph(1,s)$,
+a polynomial of degree at most $N$, we have
+\begin{equation}\label{eq:pP}
+ p(q)=X_0(q)^N\,P(s(q))\qquad(X_0(q)\ne0).
+\end{equation}
+Every polynomial $P$ of degree at most $N$ occurs, and $p$ and the restriction $P|_\Sc$ determine
+each other. Two polynomials $\Ph$ give the same $p$ if and only if they agree on the cone
+$\{X\cdot X=X_0^2\}$. By Lemma~\ref{lem:lie}(a), $p$ has no zeros in $\B$ if and only if $P$ has no zeros in
+$\Dom$.
+
+\begin{lemma}\label{lem:PN}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em,itemsep=1pt]
+\item $1\in\Pn$, and $q_1,\dots,q_d\in\Pn$ if $N\ge1$. Hence, for $N\ge1$ and every $q\in\C^d$, the
+linear map $\Pn\to\C\times\C^d$, $p\mapsto(p(q),\nabla p(q))$, is onto.
+\item If $p\in\Pn$ and $c\in\C$, then $q\mapsto p(cq)$ is in $\Pn$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $X_0+X_1=2$, so $1=\bigl(\tfrac{X_0+X_1}2\bigr)^N$ and
+$q_j=\tfrac12X_{\perp,j}\bigl(\tfrac{X_0+X_1}2\bigr)^{N-1}$. (b) $X_\perp(cq)=c\,X_\perp(q)$ and
+\[
+ X_0(cq)=\tfrac12\bigl((1+c^2)X_0(q)+(1-c^2)X_1(q)\bigr),\quad
+ X_1(cq)=\tfrac12\bigl((1-c^2)X_0(q)+(1+c^2)X_1(q)\bigr).\qedhere
+\]
+\end{proof}
+
+\subsection{The Laplacian}
+
+For a homogeneous polynomial $\Ph(X_0,X)$ of degree $N$ let $E=\sum_{j=1}^DX_j\partial_j$, where $\partial_j=\partial/\partial X_j$, and
+\begin{equation}\label{eq:lap}
+ \Delta\Ph=X_0^2\sum_{j=1}^D\partial_j^2\Ph-E^2\Ph-(D-2)E\Ph .
+\end{equation}
+This is again homogeneous of degree $N$.
+
+\begin{lemma}\label{lem:lap}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em,itemsep=1pt]
+\item If $\Ph$ vanishes on the cone $\{X\cdot X=X_0^2\}$, then so does $\Delta\Ph$. So \eqref{eq:lap} defines a linear
+operator $\Delta$ on $\Pn$.
+\item Let $N\ge1$. Every $\Ph$ is a sum
+\begin{equation}\label{eq:DeltaP}
+ \Ph=c\,X_0^N+X_0^{N-1}\,a\cdot X+\sum_{l=2}^NZ_l,\qquad \Delta Z_l=-l(l+D-2)\,Z_l ,
+\end{equation}
+with $c\in\C$ and $a\in\C^D$. The first two terms are eigenvectors with the eigenvalues $0$ and $-(D-1)$. Moreover
+$\int_{S^{D-1}}P\,d\sigma=c$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $L_{ij}=X_i\partial_j-X_j\partial_i$. A computation gives
+\begin{equation}\label{eq:casimir}
+ \Delta=\tfrac12\sum_{i,j=1}^DL_{ij}^2+(X_0^2-X\cdot X)\sum_{j=1}^D\partial_j^2 .
+\end{equation}
+The operators $L_{ij}$ generate rotations of $X$. The complex rotations of $X$ preserve the cone, so
+each $L_{ij}$ preserves the space of polynomials that vanish on the cone. This proves (a).
+
+(b) If $\Ph$ is homogeneous of degree $k$ in $X$, then $E\Ph=k\Ph$, so $\Delta\Ph+k(k+D-2)\Ph=X_0^2\sum_j\partial_j^2\Ph$
+has degree $k-2$ in $X$. So $\Delta$ is triangular with respect to the degree in $X$, with the diagonal entries
+$-k(k+D-2)$, $0\le k\le N$. These numbers are distinct for different $k$, so $\Delta$ is diagonalizable. The eigenspaces for
+$k=0,1$ have dimensions $1$ and $D$. They are spanned by $X_0^N$ and by the $X_0^{N-1}X_j$. This gives \eqref{eq:DeltaP}. On the real
+sphere, where $X_0=1$, \eqref{eq:casimir} shows that $\Delta\Ph$ is a sum of derivatives along rotations. The measure
+$\sigma$ is invariant under rotations, so $\int\Delta\Ph\,d\sigma=0$. For an eigenvector with a non-zero eigenvalue this
+gives mean zero.
+\end{proof}
+
+On the real sphere \eqref{eq:casimir} is the Laplace--Beltrami operator, so $e^{t\Delta}$ is the usual heat flow. On
+$\Pn$, which has finite dimension, $e^{t\Delta}$ is the exponential series.
+
+\section{The heat flow creates no zeros in the tube}\label{sec:heat}
+
+\begin{theorem}\label{thm:heat}
+Let $D\ge2$, $N\ge0$ and $p\in\Pn$. If $p$ has no zeros in $\Bbar$, then $e^{t\Delta}p$ has no zeros in
+$\B$ for every $t\ge0$.
+\end{theorem}
+
+For $N=0$ this is trivial, so let $N\ge1$. By Lemma~\ref{lem:PN}(b), $(e^{\tau \Theta}p)(q)=p(e^{-\tau}q)$
+defines a one-parameter group of linear maps on $\Pn$ with some generator $\Theta$. For $\tau>0$, $e^{\tau \Theta}$
+moves the zeros of $p$ outwards by the factor $e^\tau$. Fix $\eps>0$ and consider the perturbed flow
+\[
+ p_t=e^{t(\Delta+\eps \Theta)}p_0 .
+\]
+The plan is as follows. For generic $p_0$ no $p_t$ has a degenerate zero (Lemma~\ref{lem:generic}). If zeros
+enter $\Bbar$, there is a first one, on the boundary, and certain families of points near it are forbidden
+(Lemma~\ref{lem:first}). We then construct such a family, with the help of a chart (Lemma~\ref{lem:chart}) and of a
+sign (Lemma~\ref{lem:flat}).
+
+\subsection{Generic initial data}
+
+\begin{lemma}\label{lem:generic}
+For all $p_0\in\Pn$ outside a set of Lebesgue measure zero, the following holds for every $t\in\R$:
+there is no $q\in\C^d$ with $p_t(q)=0$ and $\nabla p_t(q)=0$.
+\end{lemma}
+
+\begin{proof}
+Let $m=\dim_\C\Pn$. By Lemma~\ref{lem:PN}(a) the set $\{(q,p):p(q)=0,\nabla p(q)=0\}$ is a vector bundle
+over $\C^d$ with fibres of complex dimension $m-(d+1)$. So it is a smooth manifold of real dimension
+$2d+2m-2(d+1)=2m-2$. The initial data that violate the statement for some $t$ form the image of the product of
+$\R$ with this manifold under the smooth map $(t,q,p)\mapsto e^{-t(\Delta+\eps \Theta)}p$. The product has
+dimension $2m-1<\dim_\R\Pn$, so the image has measure zero.
+\end{proof}
+
+\subsection{The first zero}
+
+\begin{lemma}\label{lem:first}
+Let $p_0$ have no zeros in $\Bbar$ and be generic in the sense of Lemma~\ref{lem:generic}. Suppose that $p_t$ has a zero
+in $\Bbar$ for some $t>0$. Then there is a smallest such $t$, called $t_0$, and $t_0>0$. The polynomial
+$p_*=p_{t_0}$ has no zeros in $\B$, it has a zero $q^*$ with $L(q^*)=1$, and $\nabla p_*(q^*)\ne0$.
+Moreover, there is no family $q_\tau\in\Bbar$, $0<\tau<\tau_0$, such that $q_\tau\to q^*$ as $\tau\to0$ and
+\begin{equation}\label{eq:criterion}
+ p_*(q_\tau)-\tau\,(\Delta p_*)(q_\tau)=O(\tau^2).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $\Bbar$ is compact, the set of $t\ge0$ for which $p_t$ has a zero in $\Bbar$ is closed. It does
+not contain $0$. So $t_0>0$ exists. For $t<t_0$, $p_t$ has no zeros in $\Bbar$. Let $t\uparrow t_0$. By
+Hurwitz's theorem $p_*$ has no zeros in $\B$ or vanishes identically, and the second option is
+impossible because $e^{t_0(\Delta+\eps \Theta)}$ is invertible. So the zero of $p_*$ in $\Bbar$ lies on
+$\{L=1\}$, and Lemma~\ref{lem:generic} gives $\nabla p_*(q^*)\ne0$.
+
+Suppose a family $q_\tau$ as in the last statement exists. Let
+\[
+ g_\tau(q)=p_{t_0-\tau}(e^{-\eps\tau}q)=\bigl(e^{\eps\tau \Theta}e^{-\tau(\Delta+\eps \Theta)}p_*\bigr)(q).
+\]
+On the finite-dimensional space $\Pn$ we have
+$e^{\eps\tau \Theta}e^{-\tau(\Delta+\eps \Theta)}=1-\tau\Delta+O(\tau^2)$. So $g_\tau=p_*-\tau\Delta p_*+O(\tau^2)$,
+uniformly with all derivatives on bounded sets, and $g_\tau(q_\tau)=O(\tau^2)$. Choose $v\in\C^d$ with
+$c_1:=\nabla p_*(q^*)\cdot v\ne0$ and let $k_\tau(\zeta)=g_\tau(q_\tau+\zeta v)$ for $|\zeta|\le1$. Then
+$|k_\tau(0)|\le C_0\tau^2$ for some $C_0>0$, $k_\tau'(0)\to c_1$, and $|k_\tau''|$ is bounded. Let
+$C=4C_0/|c_1|$. On the circle $|\zeta|=C\tau^2$ we have
+$|k_\tau(\zeta)-k_\tau'(0)\zeta|\le C_0\tau^2+O(\tau^4)$ and
+$|k_\tau'(0)\zeta|\ge\tfrac12|c_1|C\tau^2=2C_0\tau^2$ for small $\tau$. By Rouch\'e's theorem $k_\tau$ has a
+zero $\zeta_\tau$ with $|\zeta_\tau|<C\tau^2$. Hence $p_{t_0-\tau}$ vanishes at
+$e^{-\eps\tau}(q_\tau+\zeta_\tau v)$. But
+\[
+ L\bigl(e^{-\eps\tau}(q_\tau+\zeta_\tau v)\bigr)\le e^{-\eps\tau}\bigl(1+C\tau^2L(v)\bigr)<1
+\]
+for small $\tau>0$. So $p_{t_0-\tau}$ has a zero in $\B$, which contradicts the choice of $t_0$.
+\end{proof}
+
+In the rest of this section $p_*$ and $q^*$ are as in Lemma~\ref{lem:first}, and $\Ph$ is a homogeneous polynomial that
+represents $p_*$. We construct a family $q_\tau$ that the lemma forbids. If $X_0(q^*)=0$, this is easy. We have
+$E\Ph=N\Ph-X_0\partial_{X_0}\Ph$ by Euler's identity, so at points with $X_0=0$ and $\Ph=0$ we get $E\Ph=0$ and
+$E^2\Ph=NE\Ph-X_0E\partial_{X_0}\Ph=0$. Hence $(\Delta p_*)(q^*)=0$, and the constant family $q_\tau=q^*$ satisfies
+\eqref{eq:criterion}. This contradicts Lemma~\ref{lem:first}. From now on let $X_0(q^*)\ne0$ and $s^*=s(q^*)\in\Sc$.
+
+\subsection{A chart in which the tube is flat}
+
+It is convenient to use Lorentzian coordinates. For $\xi=(\xi_0,\vec\xi)\in\C^D$ put
+$\iota(\xi)=(-i\xi_0,\vec\xi)$. Then
+\begin{equation}\label{eq:iota}
+ \iota(\xi)\cdot\iota(\xi')=\lan\xi,\xi'\ran:=-\xi_0\xi_0'+\vec\xi\cdot\vec\xi',
+ \qquad \iota(\xi)\in\Omega\iff\Im\xi\in V_+:=\{y\in\R^D:y_0>|\vec y|\}.
+\end{equation}
+Let $\sigma\in\R^D$ with $\lan\sigma,\sigma\ran=1$, and let $T=\{v\in\R^D:\lan v,\sigma\ran=0\}$. Since $\sigma$ is
+spacelike, $\lan\cdot,\cdot\ran$ is a Lorentzian form on $T$, of signature $(1,D-2)$. Let $T_+=T\cap V_+$, an open convex cone,
+let $T_\C=T+iT$, and let $\mathcal T=T+iT_+$ be the flat tube. For $v\in T_\C$ put
+\begin{equation}\label{eq:flatchart}
+ \kappa=\tfrac14\lan v,v\ran,\qquad Y_0(v)=1+\kappa,\qquad Y(v)=\iota\bigl((1-\kappa)\sigma+v\bigr).
+\end{equation}
+Since $\lan\sigma,v\ran=0$, we have $Y\cdot Y=(1-\kappa)^2+4\kappa=Y_0^2$. So $v\mapsto Y(v)/Y_0(v)$ is the stereographic chart of
+$\Sc$ centred at $\iota(\sigma)$. In an orthonormal basis $e_0,e_1,\dots,e_{D-2}$ of $T$, with $e_0\in T_+$ and
+$\lan e_0,e_0\ran=-1$, let $\partial_a$ be the derivative along $e_a$ and $\square=-\partial_0^2+\sum_{j\ge1}\partial_j^2$.
+
+\begin{lemma}\label{lem:chart}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em,itemsep=1pt]
+\item If $v\in\mathcal T$, then $Y_0(v)\ne0$ and $Y(v)/Y_0(v)\in\Dom$.
+\item Let $s\in\Sc$ with $\Re s_1=|\Im s_\perp|$. Then $s=\iota(\sigma+iy)$ with $\sigma\in\R^D$, $\lan\sigma,\sigma\ran=1$, and $y\in T$, $y_0\ge0$,
+$\lan y,y\ran=0$. In the chart \eqref{eq:flatchart} at $\sigma$, $Y_0(iy)=1$ and $Y(iy)=s$.
+\item Let $\Ph$ be homogeneous of degree $N$, let $g(v)=\Ph(Y_0(v),Y(v))$, and let $v\in T_\C$ satisfy $\lan v,v\ran=0$, $g(v)=0$ and
+$dg(v)[v]=0$. Then $\square g(v)=(\Delta\Ph)(Y_0(v),Y(v))$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $v=x+iy$ with $x\in T$ and $y\in T_+$. We compute
+\begin{equation}\label{eq:herm}
+ |Y_0|^2+|Y_1|^2-|Y_\perp|^2=|1+\kappa|^2-|1-\kappa|^2-\lan v,\bar v\ran=4\Re\kappa-\lan v,\bar v\ran=-2\lan y,y\ran>0 .
+\end{equation}
+If $Y_0=0$, then $Y_1^2=-Y_\perp\cdot Y_\perp$, so $|Y_1|\le|Y_\perp|$, contrary to \eqref{eq:herm}. So $Y_0\ne0$. Let $s=Y/Y_0$. For
+$s\in\Sc$ one has $1+|s_1|^2-|s_\perp|^2=2\bigl((\Re s_1)^2-|\Im s_\perp|^2\bigr)$, because $\Re(s\cdot s)=1$. By
+\eqref{eq:herm} this is positive. In particular $\Re s_1\ne0$ on the connected set $\mathcal T$. For $v=i\delta e_0$ with small $\delta>0$ we have
+$\Re s_1>0$, so $\Re s_1>0$ on $\mathcal T$ and $s\in\Omega$.
+
+(b) Write $s=\iota(\xi)$, $\sigma=\Re\xi$ and $y=\Im\xi$. Then $y_0=\Re s_1$ and $\vec y=\Im s_\perp$, so $y_0\ge0$ and $\lan y,y\ran=0$.
+From $\lan\xi,\xi\ran=1$ we get $\lan\sigma,\sigma\ran-\lan y,y\ran=1$ and $\lan\sigma,y\ran=0$. In the chart $\kappa(iy)=0$.
+
+(c) We regard $\lan\cdot,\cdot\ran$-orthonormal vectors as vectors in $\C^D$ through $\iota$, and $\C^D$ as a subspace of $\C\times\C^D$. Let
+$e$ be the unit vector of the coordinate $X_0$, $\rho=\iota(\sigma)$, $f_a=\iota(e_a)$ and $w=e-\rho$. Then the point
+$(Y_0,Y)$ is $e+\rho+\iota(v)+\kappa w$. Let $\eta_0=-1$ and $\eta_j=1$ for $j\ge1$. Since $\sum_a\eta_a\partial_a\kappa\,f_a=\frac12\iota(v)$,
+$\sum_a\eta_a(\partial_a\kappa)^2=\frac14\lan v,v\ran=0$ and $\square\kappa=\frac{D-1}2$, the chain rule gives at $v$
+\[
+ \square g=\sum_a\eta_a\Ph''[f_a,f_a]+\Ph''[v,w]+\tfrac{D-1}2\Ph'[w],
+\]
+where the derivatives are taken at the point $Y^*=e+\rho+v$ and $v$ stands for $\iota(v)$. The vectors $\rho,f_1,\dots,f_{D-2},if_0$ are orthonormal in $\C^D$, so
+$\sum_{j=1}^D\partial_j^2\Ph=\sum_a\eta_a\Ph''[f_a,f_a]+\Ph''[\rho,\rho]$. Euler's identities are $\Ph'[Y^*]=N\Ph=0$ and
+$\Ph''[v,Y^*]=(N-1)\Ph'[v]$. Also $\Ph'[v]=dg(v)[v]=0$. Hence $\Ph'[e]=-\Ph'[\rho]$ and $\Ph''[v,e]=-\Ph''[v,\rho]-\Ph''[v,v]$, so
+\[
+ \square g=\sum_a\eta_a\Ph''[f_a,f_a]-2\Ph''[v,\rho]-\Ph''[v,v]-(D-1)\Ph'[\rho].
+\]
+On the other hand $X_0=1$ and $X=\rho+v$ at $Y^*$, so $E\Ph=\Ph'[\rho+v]=\Ph'[\rho]$ and $E^2\Ph=\Ph''[\rho+v,\rho+v]+\Ph'[\rho]$. By \eqref{eq:lap}
+\[
+ \Delta\Ph=\sum_a\eta_a\Ph''[f_a,f_a]+\Ph''[\rho,\rho]-\Ph''[\rho+v,\rho+v]-(D-1)\Ph'[\rho],
+\]
+which is the same number.
+\end{proof}
+
+\subsection{The sign of the wave operator at a boundary zero}
+
+\begin{lemma}\label{lem:flat}
+Let $g$ be a polynomial on $T_\C$ without zeros in $\mathcal T$. Let $y\in T$ with $y_0\ge0$ and $\lan y,y\ran=0$, and let $v^*=iy$. Suppose
+that $g(v^*)=0$ and $dg(v^*)\ne0$. Then for a suitable $e_0\in T_+$ with $\lan e_0,e_0\ran=-1$
+\[
+ \partial_0g(v^*)\ne0,\qquad dg(v^*)[v^*]=0,\qquad \Im\frac{\square g(v^*)}{\partial_0g(v^*)}\ge0 .
+\]
+\end{lemma}
+
+\begin{proof}
+We repeatedly use the following fact. (F) \emph{If a polynomial $A$ in one variable has no zeros in the upper half-plane and $\Im z\ge0$, $A(z)\ne0$, then
+$\Im\frac{A'(z)}{A(z)}\le0$.} Indeed $\frac{A'(z)}{A(z)}=\sum_r\frac1{z-r}$ over the zeros $r$ of $A$, and $\Im(z-r)\ge0$.
+
+\smallskip\noindent\emph{The case $y\ne0$.} Here $D\ge3$. Choose the basis such that $y=c\nu$ with $c>0$ and $\nu=e_0+n$, where $n=\sum_jn_je_j$ and $|n|=1$. All limits below are for
+$\epsilon\downarrow0$.
+
+\emph{Step 1: $g(\zeta\nu)=0$ for all $\zeta\in\C$.} For $\Im\zeta>0$ the point $\zeta\nu+i\epsilon e_0$ is in $\mathcal T$. So
+$g(\zeta\nu+i\epsilon e_0)$ has no zeros in the upper half-plane. The limit $g(\zeta\nu)$ vanishes at $\zeta=ic$, so by Hurwitz's theorem it vanishes identically.
+
+\emph{Step 2: if $x\in T$ and $\lan x,\nu\ran=0$, then $dg(\zeta\nu)[x]=0$ for $\Im\zeta>0$.} Let $a=\Im\zeta$ and $|\theta|<1$. The imaginary part of
+$\zeta\nu+\epsilon\theta x+i\epsilon^2be_0$ is $a\nu+\epsilon(\Im\theta)x+\epsilon^2be_0$. Its square is
+$\epsilon^2\bigl((\Im\theta)^2\lan x,x\ran-2ab\bigr)+O(\epsilon^3)$. We fix $b$ with $2ab>|\lan x,x\ran|$, so that the point is in $\mathcal T$ for small $\epsilon$. By Step~1,
+$\epsilon^{-1}g(\zeta\nu+\epsilon\theta x+i\epsilon^2be_0)\to\theta\,dg(\zeta\nu)[x]$. This limit vanishes at $\theta=0$. By Hurwitz's theorem it vanishes identically.
+
+The vectors $x_j=e_j+n_je_0$ satisfy $\lan x_j,\nu\ran=0$, so $\partial_jg=-n_j\partial_0g$ at $\zeta\nu$, $\Im\zeta>0$. Hence
+$\partial_0g(v^*)\ne0$ because $dg(v^*)\ne0$. Step~1 gives $dg(v^*)[v^*]=0$.
+
+\emph{Step 3.} Let $A(\zeta)=\partial_0g(\zeta\nu)$, a polynomial with $A(ic)\ne0$. By Step~1, $\epsilon^{-1}g(\zeta\nu+i\epsilon e_0)\to iA(\zeta)$. By Hurwitz's theorem
+$A$ has no zeros in the upper half-plane, and (F) gives $\Im\frac{A'(ic)}{A(ic)}\le0$.
+
+\emph{Step 4: if $x\in T$ and $\lan x,\nu\ran=0$, then $\Im\frac{g''(v^*)[x,x]}{A(ic)}\ge0$.} For $\Im b>0$ the point $v^*+\epsilon x+\epsilon^2be_0$ has the imaginary part
+$c\nu+\epsilon^2(\Im b)e_0\in T_+$. By Step~2, $\epsilon^{-2}g(v^*+\epsilon x+\epsilon^2be_0)\to bA(ic)+\frac12g''(v^*)[x,x]$. This is not constant in $b$, so by
+Hurwitz's theorem its zero $b=-\frac12g''(v^*)[x,x]/A(ic)$ does not satisfy $\Im b>0$.
+
+\emph{Step 5.} At $v^*$, since $|n|=1$ and $\partial_0+\sum_jn_j\partial_j$ is the derivative along $\nu$,
+\[
+ \sum_{j=1}^{D-2}g''[x_j,x_j]=\sum_j\partial_j^2g+2\sum_jn_j\partial_j\partial_0g+\partial_0^2g
+ =\square g+2\Bigl(\partial_0+\sum_jn_j\partial_j\Bigr)\partial_0g=\square g+2A'(ic).
+\]
+So $\Im\frac{\square g(v^*)}{A(ic)}\ge0$ by Steps~3 and~4.
+
+\smallskip\noindent\emph{The case $y=0$.} Now $v^*=0$, and $dg(v^*)[v^*]=0$ is trivial. Take any $e_0$. Let $\ell=dg(0)\ne0$.
+
+\emph{Step 1: $\ell=A\,(v_0-\sum_ju_jv_j)$ with $A=\partial_0g(0)\ne0$ and $u$ real, $|u|\le1$.} For $v\in\mathcal T$ we have $\epsilon^{-1}g(\epsilon v)\to\ell(v)$. By Hurwitz's theorem
+$\ell$ has no zeros in $\mathcal T$. Write $\ell|_T=\ell_1+i\ell_2$ with real linear forms. If $\ell_1,\ell_2$ were linearly independent, then
+$\ell(T)=\C$, and for $y'\in T_+$ there would be $x\in T$ with $\ell(x)=-i\ell(y')$, so $\ell(x+iy')=0$. Hence $\ell$ is a complex multiple of a real linear form without zeros on $T_+$. A
+real form $v_0-\sum u_jv_j$ is non-zero on $T_+$ only if $|u|\le1$, and a form without $v_0$ always has a zero there.
+
+Let $\mathsf B(x)=\Im\frac{g''(0)[x,x]}{A}$, a real quadratic form on $T$.
+
+\emph{Step 2: $\mathsf B\le0$ on $T_+$.} For $x\in T_+$ the polynomial $\zeta\mapsto g(\zeta x)$ has no zeros in the upper half-plane, and it has a simple zero at $0$ with the derivative
+$\ell(x)$. Write it as $\zeta\psi(\zeta)$. Then $g''(0)[x,x]/\ell(x)=2\psi'(0)/\psi(0)$ has non-positive imaginary part by (F), and $\ell(x)/A>0$.
+
+\emph{Step 3: $\mathsf B(x)\ge0$ if $x\in T$ and $\ell(x)=0$.} This follows from $\epsilon^{-2}g(\epsilon x+\epsilon^2be_0)\to bA+\frac12g''(0)[x,x]$, $\Im b>0$, as in Step~4 above.
+
+\emph{Step 4: $\Im\frac{\square g(0)}A=\sum_{j\ge1}\mathsf B(e_j)-\mathsf B(e_0)\ge0$.} If $D=2$, there are no $e_j$, and the claim is Step~2. Let $D\ge3$ and choose $e_1$ such that $u=re_1$, $0\le r\le1$. For $j\ge2$ we have $\ell(e_j)=0$, so
+$\mathsf B(e_j)\ge0$. It remains to show $\beta_{11}\ge\beta_{00}$, where $\mathsf B(ae_0+be_1)=a^2\beta_{00}+2ab\beta_{01}+b^2\beta_{11}$. Since $\ell(re_0+e_1)=0$ and by continuity from $T_+$,
+\[
+ r^2\beta_{00}+2r\beta_{01}+\beta_{11}\ge0,\qquad f(\theta):=\beta_{00}+2\theta\beta_{01}+\theta^2\beta_{11}\le0\quad(|\theta|\le1).
+\]
+If $r<1$, subtract $f(r)\le0$ from the first inequality to get $(1-r^2)(\beta_{11}-\beta_{00})\ge0$. If $r=1$, the first inequality says $f(1)\ge0$. So $f$ has
+its maximum over $[-1,1]$ at $\theta=1$ and $f(1)=0$. Hence $0\le f'(1)=2\beta_{01}+2\beta_{11}=\beta_{11}-\beta_{00}$.
+\end{proof}
+
+\subsection{End of the proof of Theorem~\ref{thm:heat}}\label{ss:end}
+
+By Lemma~\ref{lem:lie}(b), $\Re s_1^*=|\Im s_\perp^*|$. Let $\sigma$ and $y$ be as in Lemma~\ref{lem:chart}(b) for $s=s^*$, and let
+$g(v)=\Ph(Y_0(v),Y(v))$ and $v^*=iy$. We check the hypotheses of Lemma~\ref{lem:flat}. By Lemma~\ref{lem:chart}(a) and since $p_*$ has no zeros in $\B$, $g$ has no zeros in
+$\mathcal T$. Next, $g(v^*)=\Ph(1,s^*)=0$. Finally, on the set where $Y_0+Y_1\ne0$, which contains $v^*$ because $1+s_1^*\ne0$, the point
+\begin{equation}\label{eq:qv}
+ q(v)=\frac{Y_\perp(v)}{Y_0(v)+Y_1(v)}\qquad\text{satisfies}\qquad (X_0,X)(q(v))=\frac{2}{Y_0+Y_1}\,(Y_0,Y)(v).
+\end{equation}
+Therefore $p_*(q(v))=\bigl(\frac2{Y_0+Y_1}\bigr)^Ng(v)$. The map $v\mapsto q(v)$ is a local biholomorphic map at $v^*$, as a composition of two charts of $\Sc$, and
+$q(v^*)=q^*$. So $dg(v^*)\ne0$ follows from $\nabla p_*(q^*)\ne0$.
+
+Lemma~\ref{lem:flat} gives $e_0$, and $\omega:=\square g(v^*)/\partial_0g(v^*)$ has $\Im\omega\ge0$. By Lemma~\ref{lem:chart}(c),
+$\square g(v^*)=(\Delta\Ph)(Y_0,Y)(v^*)$. Let $v_\tau=v^*+\tau\omega e_0$. Then $\Im v_\tau=y+\tau(\Im\omega)e_0$ lies in the closure of $T_+$, so $v_\tau\in\overline{\mathcal T}$. By
+Lemma~\ref{lem:chart}(a) and continuity, $q_\tau:=q(v_\tau)\in\Bbar$ for small $\tau$, and $q_\tau\to q^*$. Moreover
+\[
+ g(v_\tau)=\tau\,\omega\,\partial_0g(v^*)+O(\tau^2)=\tau\,(\Delta\Ph)\bigl((Y_0,Y)(v_\tau)\bigr)+O(\tau^2).
+\]
+Multiplying by $\bigl(\frac2{Y_0+Y_1}\bigr)^N$ we obtain \eqref{eq:criterion}. This contradicts Lemma~\ref{lem:first}.
+
+So for every $\eps>0$ and every generic $p_0$ without zeros in $\Bbar$ the polynomial $e^{t(\Delta+\eps \Theta)}p_0$ has no zeros in $\Bbar$ for
+all $t\ge0$. Now let $p\in\Pn$ be any polynomial without zeros in $\Bbar$. Since $\Bbar$ is compact, all
+polynomials close to $p$ have no zeros in $\Bbar$. By Lemma~\ref{lem:generic} there are
+$p^{(k)}\to p$ without zeros in $\Bbar$ that are generic for $\eps=1/k$. Then
+$e^{t(\Delta+\Theta/k)}p^{(k)}\to e^{t\Delta}p$ locally uniformly. The limit is not identically zero because
+$e^{t\Delta}$ is invertible. By Hurwitz's theorem it has no zeros in $\B$. \qed
+
+\section{A Grace-type theorem for spheres}\label{sec:grace}
+
+\begin{theorem}\label{thm:grace}
+Let $D\ge2$, and let $p\in\Pn$ have no zeros in $\Bbar$. Then the corresponding polynomial $P$ satisfies
+$\int_{S^{D-1}}P\,d\sigma\ne0$.
+\end{theorem}
+
+\begin{proof}
+For $N=0$ this is clear. Let $N\ge1$ and suppose that the mean $c$ of $P$ in \eqref{eq:DeltaP} is zero.
+Having no zeros in $\Bbar$ is an open condition on $p$. So we may add to $\Ph$ a small multiple of some $X_0^{N-1}a'\cdot X$, which does not change
+the mean, and assume that the vector $a$ in \eqref{eq:DeltaP} satisfies $a_1\ne0$ and $\Re(a_2/a_1)\ne0$. By \eqref{eq:DeltaP},
+\[
+ e^{(D-1)t}\,e^{t\Delta}p\ \longrightarrow\ X_0^{N-1}\,a\cdot X\qquad(t\to\infty)
+\]
+locally uniformly, since $l(l+D-2)>D-1$ for $l\ge2$. By Theorem~\ref{thm:heat} and Hurwitz's theorem the
+limit has no zeros in $\B$, since it is not identically zero.
+
+On the other hand, let $q=(\zeta,0,\dots,0)$. Then $a\cdot X(q)=a_1(1-\zeta^2)+2a_2\zeta$, which vanishes if
+$\zeta^2-2\gamma\zeta-1=0$ with $\gamma=a_2/a_1$. The product of the two roots is $-1$ and their sum is $2\gamma$. If both had absolute value $1$, they would be
+$\zeta_1$ and $-\bar\zeta_1$, and their sum would be imaginary. Since $\Re\gamma\ne0$, one root has $|\zeta|<1$. Then $L(q)=|\zeta|<1$, so $q\in\B$, a
+contradiction.
+\end{proof}
+
+\section{Proof of Theorems~\ref{thm:main} and~\ref{thm:aniso}}\label{sec:proofs}
+
+\begin{theorem}\label{thm:poly}
+Let $V$ be finite and let $(x_i,y_i)$ be finitely many ordered pairs of sites, with repetitions allowed. Let $0\le\eps_i\le1$,
+$R_i\in\{\diag(1,R):R\in O(D-1)\}$ and $m_i\in\{0,1,2,\dots\}$. For finitely many indices $j$ let $w_j\in V$, $g_j\in\mathcal K$ and
+$k_j\in\{0,1,2,\dots\}$. Then
+\[
+ I(\zeta)=\int\prod_i\bigl(1+\eps_i\,s_{x_i}\cdot R_is_{y_i}\bigr)^{m_i}
+ \prod_j\bigl(1+\zeta_j\,g_j\cdot s_{w_j}\bigr)^{k_j}\prod_{x\in V}d\sigma(s_x)\ \ne\ 0
+\]
+whenever $\Re\zeta_j>0$ for all $j$.
+\end{theorem}
+
+\begin{proof}
+Let $V=\{1,\dots,n\}$ and let $P(s_1,\dots,s_n)$ be the integrand. By Lemma~\ref{lem:factors}, and since
+$R_i$ maps $\Dom$ to $\Dom$, $P$ has no zeros in $\Dom^n$. Let $N$ be the maximal degree of $P$ in a
+single variable and
+\[
+ p(q_1,\dots,q_n)=\prod_{x}X_0(q_x)^N\,P\bigl(s(q_1),\dots,s(q_n)\bigr).
+\]
+This is a polynomial which belongs to $\Pn$ in each variable, and it has no zeros in $\B^n$. For
+$0<r<1$ let $p^r(q_1,\dots,q_n)=p(rq_1,\dots,rq_n)$. By Lemma~\ref{lem:PN}(b), $p^r$ again belongs to
+$\Pn$ in each variable, and it has no zeros in $\Bbar^n$. Let $\mathcal I:\Pn\to\C$ be the linear
+functional $p\mapsto\int P\,d\sigma$, and let $\mathcal I_x$ be $\mathcal I$ acting on the variable
+$q_x$. For fixed $(q_2,\dots,q_n)\in\Bbar^{n-1}$ the polynomial $p^r(\cdot,q_2,\dots,q_n)$ has no zeros in
+$\Bbar$. By Theorem~\ref{thm:grace}, $\mathcal I_1p^r$ is a polynomial in $q_2,\dots,q_n$ without zeros in
+$\Bbar^{n-1}$, and it belongs to $\Pn$ in each variable. Repeating this we obtain
+$I_r(\zeta):=\mathcal I_n\cdots\mathcal I_1p^r\ne0$ for all $\zeta$ in the connected set
+$\{\zeta:\Re\zeta_j>0\text{ for all }j\}$. As $r\to1$, the polynomials $I_r(\zeta)$ converge locally uniformly to
+$I(\zeta)$. By Hurwitz's theorem $I$ has no zeros there or $I\equiv0$. The second option is impossible,
+because $I(\zeta)\to I(0)$ as $\zeta\to0$, and $I(0)$ is the integral of a non-negative function which is positive
+almost everywhere.
+\end{proof}
+
+\begin{corollary}\label{cor:finite}
+Let $0\le\eps_{xy}\le1$, $c_x\ge0$ and $m_{xy},k_x\in\{0,1,2,\dots\}$. Then all zeros of the polynomial
+\[
+ z\mapsto\int\prod_{\{x,y\}}(1+\eps_{xy}\,s_x\cdot s_y)^{m_{xy}}\prod_x(1+z\,c_x\,s_{x,1})^{k_x}
+ \prod_xd\sigma(s_x)
+\]
+are purely imaginary.
+\end{corollary}
+
+\begin{proof}
+The factors with $c_x=0$ are equal to $1$ and can be omitted. For the others,
+Theorem~\ref{thm:poly} with $g_j=e_1$ and $\zeta_j=zc_x$ excludes zeros with $\Re z>0$. The substitution $s\mapsto-s$ at all
+sites shows that the polynomial is even.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{thm:main} and~\ref{thm:aniso}]
+Consider the couplings of Theorem~\ref{thm:aniso}, and fix an order of the two sites in every pair. If $J_{xy}>0$, then $K_{xy}/J_{xy}$ has operator norm at
+most $1$, so it is a convex combination $\sum_i\theta_{xy,i}R'_{xy,i}$ of orthogonal matrices. This
+follows from the singular value decomposition, because a diagonal matrix with entries in $[-1,1]$ is a
+convex combination of diagonal matrices with entries $\pm1$. With $R_{xy,i}=\diag(1,R'_{xy,i})$ the
+coupling is $\sum_iJ_{xy}\theta_{xy,i}\,s_x\cdot R_{xy,i}s_y$. The isotropic case is
+$R_{xy,i}=1$. Let $h\in\Omega^V$ and write $h_x=\sum_j\zeta_{x,j}g_{x,j}$ as in Lemma~\ref{lem:tube}(d). Now
+keep the $g_{x,j}$ fixed and regard $\zeta=(\zeta_{x,j})$ as variables in the set $\{\Re\zeta_{x,j}>0\}$.
+For integers $M\ge\max(1,\max J_{xy})$ apply Theorem~\ref{thm:poly} with $\eps_{xy,i}=J_{xy}\theta_{xy,i}/M$, with
+field factors $1+\frac1M\zeta_{x,j}\,g_{x,j}\cdot s_x$, and with all exponents equal to $M$. As $M\to\infty$ these
+integrals converge to $Z(h(\zeta))$ locally uniformly in $\zeta$. By Hurwitz's theorem $Z(h(\zeta))$ has
+no zeros in $\{\Re\zeta_{x,j}>0\}$ or vanishes identically. The second option is impossible, because
+$Z(h(\zeta))\to Z(0)>0$ as $\zeta\to0$. This proves the first statement of both theorems.
+
+For $h_x=zc_xe_1$ with all $c_x>0$, $h_x\in\Omega$ when $\Re z>0$. If some $c_x$ are zero, replace them by
+$\epsilon>0$, let $\epsilon\to0$ and use Hurwitz's theorem once more, noting that $Z>0$ for real $z$. The
+substitution $s\mapsto-s$ at all sites gives $Z(-z)=Z(z)$, so there are no zeros with $\Re z<0$ either. In the
+isotropic case $e_1$ can be replaced by any real unit vector $e$ by rotation invariance.
+\end{proof}
+
+\section{Consequences}\label{sec:conseq}
+
+\subsection{Proof of Corollary~\ref{cor:thermo}}
+
+If all $c_x$ are zero, then $S=0$ and (b) is trivial. Let $c_x\ge0$, $S=\sum_xc_xs_{x,1}\not\equiv0$ and $f(z)=\lan e^{zS}\ran$, the zero-field expectation. This
+is an even entire function with $f(0)=1$ and $|f(z)|\le e^{|z|\sum c_x}$. So $f(z)=G(z^2)$ with an entire
+function $G$ of order at most $\frac12$. By Theorem~\ref{thm:main} the zeros of $f$ are $\pm iy_j$ with
+$y_j>0$. Hadamard's theorem gives
+\begin{equation}\label{eq:prod}
+ \lan e^{zS}\ran=\prod_j\Bigl(1+\frac{z^2}{y_j^2}\Bigr),\qquad \sum_j\frac1{y_j^2}=\tfrac12\lan S^2\ran .
+\end{equation}
+
+(b) Taking the logarithm of \eqref{eq:prod} we get
+$u_{2m}(S)=(-1)^{m-1}\frac{(2m)!}m\sum_jy_j^{-2m}$. The coefficient of $z^{2m}$ in \eqref{eq:prod} is the
+elementary symmetric function $e_m(y_1^{-2},y_2^{-2},\dots)\le\frac1{m!}\bigl(\sum_jy_j^{-2}\bigr)^m$. So
+$\lan S^{2m}\ran\le\frac{(2m)!}{2^mm!}\lan S^2\ran^m$.
+
+(a) Take $c_x=1$. Then $M(\mathsf h)=\frac d{d\mathsf h}\log f(\mathsf h)=\sum_j\frac{2\mathsf h}{\mathsf h^2+y_j^2}$.
+So $M(\mathsf h)/\mathsf h$ is non-increasing, and $M'(\mathsf h)\le M(\mathsf h)/\mathsf h$. By rotation
+invariance, $Z$ in the uniform real field $(h_1,h_2,0,\dots,0)$ depends only on $(h_1^2+h_2^2)^{1/2}$.
+Differentiating $\log Z$ twice in $h_2$ at $h_2=0$ gives $\chi_\perp=M(\mathsf h)/\mathsf h$.
+
+(c) Let $\Lambda$ be a finite box. All limits are along boxes whose side lengths all tend to infinity. On the convex set $\Omega$ the function $Z_\Lambda$ of the uniform field
+$h$ has no zeros, so $\pi_\Lambda=|\Lambda|^{-1}\log Z_\Lambda$ is holomorphic on $\Omega$, with the branch
+that is real for real $h$. Let $\bar J=\frac12\sum_{x\ne0}J(x)$. Then $\Re\pi_\Lambda(h)\le|h|+\bar J$, and
+Jensen's inequality gives $\pi_\Lambda(h)\ge0$ for real $h$. Fix $R>0$ and a real point $h^0$ in
+$\Omega_R=\{h\in\Omega:|h|<R\}$. The functions $R+\bar J-\pi_\Lambda$ have positive real part on $\Omega_R$ and
+take values in $[0,R+\bar J]$ at $h^0$. By Harnack's inequality and the Borel--Carath\'eodory inequality
+they are bounded on compact subsets of $\Omega_R$, uniformly in $\Lambda$. For real $h$ the limit
+$\lim_\Lambda\pi_\Lambda(h)$ exists by the usual argument \cite{Ruelle}. Indeed, let $h=|h|e_1$, which is no restriction by rotation
+invariance. For disjoint $\Lambda,\Lambda'$ Jensen's inequality shows that $\log Z_{\Lambda\cup\Lambda'}-\log Z_\Lambda-\log Z_{\Lambda'}$ is at
+least $\sum J(x-y)\lan s_{x,1}\ran\lan s_{y,1}\ran$, summed over $x\in\Lambda$, $y\in\Lambda'$, which is non-negative by Corollary~\ref{cor:corr}(a). So $\log Z_\Lambda$ is
+superadditive, and it is at most $(|h|+\bar J)|\Lambda|$. Moreover, $\R^D\cap\Omega$ is a set of uniqueness for holomorphic functions on $\Omega$. Vitali's theorem gives
+locally uniform convergence on $\Omega$ to a holomorphic function. By rotation invariance the pressure for
+real fields is a function of $|h|$, so it is real analytic for $h\ne0$. \qed
+
+\begin{remark}
+Lebowitz and Penrose \cite{LP} for Ising ferromagnets, and Fr\"ohlich and Rodriguez \cite{FR} for models
+with a Lee--Yang theorem, derive further properties at non-zero field, such as uniqueness and analyticity
+of the infinite-volume correlation functions. Theorem~\ref{thm:main} supplies the zero-free region for
+$D\ge4$.
+\end{remark}
+
+\subsection{Proof of Corollary~\ref{cor:corr}}\label{ss:corr}
+
+(a) Let $h\in\Omega^V$, $x\in V$ and $g\in\mathcal K$. Choose $\eta>0$ with $h_x-\eta g\in\Omega$ and decompose
+$h_x-\eta g$ and the fields at the other sites as in Lemma~\ref{lem:tube}(d). This gives
+$h_y=\sum_j\zeta_{y,j}g_{y,j}$ for all $y$, with $\Re\zeta_{y,j}>0$ and $g_{x,1}=g$. By the proof of
+Theorem~\ref{thm:main}, $Z(h(\zeta))$ is the locally uniform limit of polynomials $I_M(\zeta)$ without zeros in
+$\{\Re\zeta_{y,j}>0\}$. If all zeros $r_j$ of a polynomial $q$ in one variable have $\Re r_j\le0$, then
+$\Re\frac{q'(\zeta)}{q(\zeta)}=\sum_j\Re\frac1{\zeta-r_j}\ge0$ for $\Re\zeta>0$. We apply this to $I_M$ as a
+polynomial in $\zeta_{x,1}$ and let $M\to\infty$. Since $Z(h)\ne0$,
+\[
+ \Re\bigl(g\cdot\lan s_x\ran_h\bigr)=\Re\,\partial_{\zeta_{x,1}}\log Z(h(\zeta))\ge0 .
+\]
+For $g=(1,iv)$ this says $\Re\lan s_{x,1}\ran_h\ge v\cdot\Im\lan s_{x,\perp}\ran_h$. Here $v$ is any real vector with
+$|v|\le1$, so $\Re\lan s_{x,1}\ran_h\ge|\Im\lan s_{x,\perp}\ran_h|$. This is the condition for $\overline\Omega$, so (a) follows.
+
+(b) By rotation invariance we may take $e=e_1$, so $h_y=(0,u_y)$ with $u_y\in\R^{D-1}$. The reflection
+$s_{y,1}\mapsto-s_{y,1}$ at all sites shows that $\lan s_{y,1}\ran_h=0$ and $\lan s_{x,1}s_{y,k}\ran_h=0$ for
+$k\ge2$. Let $G_{xy}=\lan s_{x,1}s_{y,1}\ran_h$ and let $T_{xy}$ be the matrix with the entries
+$\lan s_{x,k};s_{y,l}\ran_h$, $2\le k,l\le D$. Let $p_y\in\R$ and $w_y\in\R^{D-1}$ with $p_y>|w_y|$. For $\delta>0$
+the fields $h_y^\delta=(\delta p_y,\,u_y+i\delta w_y)$ are in $\Omega$. Since $Z(h)>0$, for small $\delta$
+\[
+ \lan s_x\ran_{h^\delta}=\bigl(0,\lan s_{x,\perp}\ran_h\bigr)
+ +\delta\sum_y\bigl(G_{xy}\,p_y,\ i\,T_{xy}w_y\bigr)+O(\delta^2),
+\]
+and $\lan s_{x,\perp}\ran_h$ is real. So (a) gives $\sum_yG_{xy}\,p_y\ge\bigl|\sum_yT_{xy}w_y\bigr|$. By continuity
+this also holds if only $p_y\ge|w_y|$ for all $y$. Take $p_y=|w_y|=1$ at one site and $p=0$, $w=0$ at all others.
+This gives $|T_{xy}w|\le G_{xy}$ for every unit vector $w$. With $a=(a_1,a_\perp)$ and $b=(b_1,b_\perp)$ we
+conclude
+\[
+ |\lan a\cdot s_x;b\cdot s_y\ran_h|=|a_1b_1G_{xy}+a_\perp\cdot T_{xy}b_\perp|
+ \le\bigl(|a_1||b_1|+|a_\perp||b_\perp|\bigr)G_{xy}\le G_{xy}.
+\]
+
+(c) The strategy is that of \cite{LP,FR2}: a uniform bound, decay in strong fields, and an interpolation. We may
+assume $\mathsf K>0$. Fix $x,y,i,j$ and let $u(z)$ be the second derivative in question.
+
+\emph{Step 1: a bound.} Let $\mathcal Q'\subset\{\Re z>0\}$ be compact. We claim that $|u(z)|\le C_1$ for
+$z\in\mathcal Q'$, where $C_1$ depends only on $\mathcal Q'$ and $D$. Let $\rho=\frac12\min_{\mathcal Q'}\Re z$. For
+$z\in\mathcal Q'$ and $t\in\C$ with $|t|\le\rho$ let $h$ be the field with $h_y=ze_1+te_j$ and $h_v=ze_1$ for
+$v\ne y$. Then $h\in\Omega^V$. For $\lambda\in\C$ let $h^\lambda_v=(1-\lambda)e_1+\lambda h_v$. Since $\Omega$ is
+convex, $h^\lambda\in\Omega^V$ for $0\le\lambda\le1$. At most two different vectors occur among the $h^\lambda_v$, and
+they depend continuously on $(\lambda,z,t)$. By compactness there is $r>0$, which depends only on $\mathcal Q'$ and $D$, such
+that $h^\lambda\in\Omega^V$ for all $\lambda$ in the $r$-neighbourhood $U_r$ of $[0,1]$. The vector
+$e_1\in\mathcal K$ and, for $2\le k\le D$, the vectors $e_1\pm ie_k\in\mathcal K$ can be used in (a). So the
+holomorphic functions
+\[
+ \lambda\mapsto\lan s_{x,1}\ran_{h^\lambda},\qquad
+ \lambda\mapsto\lan s_{x,1}\ran_{h^\lambda}\pm i\lan s_{x,k}\ran_{h^\lambda}
+\]
+have non-negative real part on $U_r$. At $\lambda=0$ the field is real and their absolute value is at most $1$. By
+Harnack's inequality and the Borel--Carath\'eodory inequality they are bounded at $\lambda=1$ by a constant $C_2$ that
+depends only on $r$. Hence $|\lan s_{x,i}\ran_h|\le C_2$ for all $i$. Now $u(z)$ is the derivative of
+$\lan s_{x,i}\ran_h$ with respect to $t$ at $t=0$, and Cauchy's estimate gives $|u(z)|\le C_2/\rho$.
+
+\emph{Step 2: strong real fields.} Let $x\ne y$ and let $z=\mathsf h$ be real,
+$\mathsf h\ge\mathsf h_0:=\mathsf K+4\mathsf K^2$. We show that $|u(\mathsf h)|\le2^{-d(x,y)}$ by Dobrushin's method
+\cite{Dob}. Given the other spins, $s_v$ has a density proportional to $e^{H\cdot s}$, where
+$H=\mathsf he_1+\sum_wJ_{vw}s_w$ and $|H|\ge\mathsf h-\mathsf K$. The covariance matrix of this law has the
+eigenvalues $A(|H|)/|H|$ and $A'(|H|)$, where $A(t)=\frac d{dt}\log\int e^{ts_1}d\sigma\le1$. By
+Corollary~\ref{cor:thermo}(a) for a single spin, $A'(t)\le A(t)/t$. So the eigenvalues are at most
+$(\mathsf h-\mathsf K)^{-1}$. If only the spin $s_w$ changes, then $H$ moves by at most $2J_{vw}$, along a segment on
+which $|H|\ge\mathsf h-\mathsf K$. The derivative of the density $\varrho_H$ in a direction $k$ is
+$\varrho_H(s)\,k\cdot(s-\lan s\ran_H)$. Hence the total variation distance between the two laws of $s_v$ is at most
+\[
+ c_{vw}:=\tfrac12\cdot2J_{vw}\,(\mathsf h-\mathsf K)^{-1/2},\qquad\text{and}\qquad
+ \sum_wc_{vw}\le\alpha:=\mathsf K\,(\mathsf h-\mathsf K)^{-1/2}\le\tfrac12 .
+\]
+For a continuous function $F$ of the spins let $\delta_v(F)$ be the supremum of $|F(s)-F(s')|$ over all
+configurations that differ only at $v$, and let $P_vF$ be the conditional expectation of $F$ given all spins except
+$s_v$. Then $\delta_v(P_vF)=0$ and
+\[
+ \delta_w(P_vF)\le\delta_w(F)+c_{vw}\,\delta_v(F)\qquad(w\ne v).
+\]
+Let $(G_v)$ be the solution of $G_y=1$ and $G_v=\sum_wc_{vw}G_w$ for $v\ne y$. Then $0\le G_v\le1$, and iterating the
+equation gives $G_v\le\alpha^{d(v,y)}$. Let $v\ne y$. If $F$ is replaced by $P_vF$, then $\sum_w\delta_w(F)G_w$ does not
+increase, and $\sum_{w\ne y}\delta_w(F)$ decreases by at least $(1-\alpha)\,\delta_v(F)$. Start with $F=s_{x,i}$, for
+which the first sum is at most $2G_x$, and in each step choose the site $v\ne y$ with the largest $\delta_v(F)$. Then
+$\delta_w(F)\to0$ for all $w\ne y$, while $\delta_y(F)\le2G_x$. The covariance $\lan F;s_{y,j}\ran$ does not change in
+these steps, because $s_{y,j}$ does not depend on $s_v$. The covariance of two real functions is at most a quarter of the
+product of their oscillations, and the oscillation of $F$ is at most $\sum_w\delta_w(F)$. In the limit we obtain
+\[
+ |u(\mathsf h)|=|\lan s_{x,i};s_{y,j}\ran|\le\tfrac14\cdot2G_x\cdot2=G_x\le2^{-d(x,y)} .
+\]
+
+\emph{Step 3: interpolation.} Let $\mathcal G$ be a bounded, simply connected domain with smooth boundary such that
+$\overline{\mathcal G}\subset\{\Re z>0\}$ and $\mathcal G$ contains $\mathcal Q$ and the interval
+$\mathcal I=[\mathsf h_0,\mathsf h_0+1]$. Let $C_1\ge1$ be the constant of Step~1 for $\overline{\mathcal G}$. Let
+$\omega$ be the continuous function on $\overline{\mathcal G}$ that is $1$ on $\mathcal I$, $0$ on $\partial\mathcal G$
+and harmonic in $\mathcal G\setminus\mathcal I$. The function $\log(|u|/C_1)$ is subharmonic and at most $0$ on
+$\mathcal G$. By Step~2 it is at most $-(\log2)\,d(x,y)$ on $\mathcal I$. By the maximum principle
+$\log(|u|/C_1)\le-(\log2)\,d(x,y)\,\omega$ on $\mathcal G$. Since $\omega$ has a positive minimum on $\mathcal Q$, this
+proves (c) for $x\ne y$. For $x=y$ it is Step~1. \qed
+
+\subsection{Proof of Theorem~\ref{thm:phi4}}\label{ss:phi4}
+
+We follow the block-spin approximation of Simon and Griffiths \cite{SG}. For rotors it is due to
+Dunlop and Newman \cite{DN}. Let
+\begin{equation}\label{eq:phiD}
+ \Phi(t)=\int e^{ts_1}d\sigma(s)=\sum_{k\ge0}\frac{t^{2k}}{4^kk!\,(D/2)_k},\qquad
+ (a)_k=a(a+1)\cdots(a+k-1).
+\end{equation}
+Then $\log\Phi(t)=\frac{t^2}{2D}-\frac{t^4}{4D^2(D+2)}+O(t^6)$ as $t\to0$. Since $(D/2)_k>(D/2)^k$ for
+$k\ge2$, we have $\Phi(t)<e^{t^2/2D}$ for $t>0$. Also $\log\Phi(t)\le t$ for $t\ge0$. So the continuous
+function $\bigl(\frac{t^2}{2D}-\log\Phi(t)\bigr)\frac{1+t^2}{t^4}$ is positive on $(0,\infty)$ and stays
+away from $0$ at both ends. Hence there is $c_1=c_1(D)>0$ with
+\begin{equation}\label{eq:logbound}
+ \log\Phi(t)\le\frac{t^2}{2D}-c_1\frac{t^4}{1+t^2}\qquad(t\ge0).
+\end{equation}
+
+Let $\beta_x\in\R$ and $J_{xy}\ge0$. For $n\ge1$ take $n$ rotors $s_{x,1},\dots,s_{x,n}$ at each $x\in V$ (the
+second index now numbers the rotors) and let $S_x=n^{-3/4}\sum_is_{x,i}$. Consider
+\[
+ Z_n(h)=\int\exp\Bigl(\tfrac D2\sum_x(\sqrt n-\beta_x)|S_x|^2+\sum_{\{x,y\}}J_{xy}S_x\cdot S_y+\sum_xh_x\cdot S_x\Bigr)
+ \prod_{x,i}d\sigma(s_{x,i}).
+\]
+Up to a positive constant factor this is the partition function of a rotor model on $V\times\{1,\dots,n\}$.
+Its couplings are $\frac Dn(1-\beta_xn^{-1/2})$ inside the block at $x$ and $n^{-3/2}J_{xy}$ between blocks,
+and its fields are $n^{-3/4}h_x$. For large $n$ the couplings are non-negative. By Theorem~\ref{thm:main},
+$Z_n(h)\ne0$ for $h\in\Omega^V$.
+
+The exponent in $Z_n$ is $\frac12\lan S,\mathcal AS\ran+\lan h,S\ran$, where
+$\mathcal A=D\sqrt n-D\beta+J$ is a real symmetric matrix on $\R^V$, acting on each component, with
+$\beta=\diag(\beta_x)$. For large $n$ it is positive definite. The Gaussian identity
+\[
+ e^{\frac12\lan S,\mathcal AS\ran+\lan h,S\ran}=\det(2\pi\mathcal A)^{-D/2}\int_{(\R^D)^V}
+ e^{-\frac12\lan\chi-h,\mathcal A^{-1}(\chi-h)\ran+\lan\chi,S\ran}\,d\chi
+\]
+holds for real $h$ and, since both sides are entire in $h$, for all $h\in(\C^D)^V$. Integrate over the
+rotors and substitute $\chi=\sqrt n\,\eta$. This gives $Z_n(h)=c_n\,\widetilde Z_n(h)$ with $c_n>0$ and
+\[
+ \widetilde Z_n(h)=\int\exp\Bigl(-\tfrac n2\lan\eta,\mathcal A^{-1}\eta\ran+\sqrt n\,\lan h,\mathcal A^{-1}\eta\ran
+ -\tfrac12\lan h,\mathcal A^{-1}h\ran+n\sum_x\log\Phi(n^{-1/4}|\eta_x|)\Bigr)d\eta .
+\]
+As $n\to\infty$, $\mathcal A^{-1}\to0$, $\sqrt n\,\mathcal A^{-1}\to\frac1D$ and
+$n\mathcal A^{-1}-\frac{\sqrt n}D\to\frac{D\beta-J}{D^2}$, while
+$n\log\Phi(n^{-1/4}|\eta_x|)=\frac{\sqrt n}{2D}|\eta_x|^2-\frac{|\eta_x|^4}{4D^2(D+2)}+O(n^{-1/2})$. So, with
+$\eta=D\varphi$, the exponent converges to
+\begin{equation}\label{eq:limitS}
+ -\sum_x\Bigl(\frac{D^2}{4(D+2)}|\varphi_x|^4+\frac{D\beta_x}2|\varphi_x|^2\Bigr)
+ +\sum_{\{x,y\}}J_{xy}\,\varphi_x\cdot\varphi_y+\sum_xh_x\cdot\varphi_x .
+\end{equation}
+For the domination, \eqref{eq:logbound} bounds the real part of the exponent by
+\[
+ C(1+|\eta|^2)-c_1\sum_x\frac{|\eta_x|^4}{1+|\eta_x|^2/\sqrt n},
+\]
+with $C$ uniform for large $n$ and $h$ in a compact set. If $\sqrt n\ge2K$, then
+$\frac{|\eta_x|^4}{1+|\eta_x|^2/\sqrt n}\ge K|\eta_x|^2-K^2$: for $|\eta_x|^2\le\sqrt n$ the left side is at least
+$\frac12|\eta_x|^4\ge K|\eta_x|^2-\frac12K^2$, and for $|\eta_x|^2>\sqrt n$ it is at least
+$\frac12\sqrt n|\eta_x|^2\ge K|\eta_x|^2$. With $K$ large, the integrand is dominated by a constant times
+$e^{-|\eta|^2}$. So $\widetilde Z_n(h)$ converges, locally uniformly in $h$, to a positive constant times the
+integral of the exponential of \eqref{eq:limitS}. This limit is positive for real $h$. By Hurwitz's theorem
+it has no zeros in $\Omega^V$.
+
+This is Theorem~\ref{thm:phi4} for $\lambda_x=\frac{D^2}{4(D+2)}$ and arbitrary $b_x=\frac12D\beta_x\in\R$ and
+$J_{xy}\ge0$. The substitution $\varphi_x=\kappa_x\varphi_x'$ with $\kappa_x>0$ multiplies $\lambda_x$ by $\kappa_x^4$ and
+maps the assumptions on $b$, $J$ and $h$ into themselves. So all $\lambda_x>0$ are covered. \qed
+
+\section{Remarks}\label{sec:remarks}
+
+\begin{remark}[Two and three components]\label{rem:D3}
+Let $D=3$ and $u=q_1+iq_2$, $v=q_1-iq_2$. Then $L(q)=\max(|u|,|v|)$, so $\B$ is a bidisc, and $\Pn$ consists
+of all polynomials $p=\sum_{a,b\le N}p_{ab}u^av^b$. On the real sphere $v=\bar u$, and one computes
+\begin{equation}\label{eq:D3}
+ \int_{S^2}P\,d\sigma=\frac1{N+1}\sum_{a=0}^N\binom Na^{-1}p_{aa}.
+\end{equation}
+So for $D=3$ Theorem~\ref{thm:grace} is Grace's theorem in the form of a contraction: if $p$ has no zeros
+for $|u|,|v|\le1$, then the sum in \eqref{eq:D3} is not zero. For $N=1$ this is Asano's contraction. For
+$D=2$ the Lie ball is a disc, $\Pn$ is the space of polynomials in $q$ of degree at most $2N$, and
+Theorem~\ref{thm:grace} is again a case of the classical theorem: the mean is the apolar pairing of $p$ with $(1+q^2)^N$, whose zeros
+$\pm i$ lie in the closed disc.
+\end{remark}
+
+\begin{remark}[The sphere matters]\label{rem:sphere}
+Lieb and Sokal \cite{LS} couple general single-spin transforms by the operator
+$\exp(J\sum_i\partial_{h_i}\partial_{h'_i})$. For $D\ge3$ isotropic couplings do not preserve the class of
+all rotation-invariant transforms without zeros in $\Omega$, so a proof for $D\ge3$ has to use more than the
+single-site Lee--Yang property. For example, $f(h)=1+h\cdot h$ has no zeros in $\Omega$ by
+Lemma~\ref{lem:tube}(c). But for $J>0$
+\begin{equation}\label{eq:example}
+ \exp\Bigl(J\sum_{i=1}^D\partial_{h_i}\partial_{h_i'}\Bigr)f(h)f(h')\Big|_{h=h'=ze_1}
+ =z^4+(2+4J)z^2+1+2DJ^2 .
+\end{equation}
+As a polynomial in $z^2$ the right side has discriminant $8J\,(2-(D-2)J)$. This is negative for
+$J>\frac2{D-2}$, and then no zero is imaginary. (The transform $f$ comes from the distribution
+$(1+\Delta)\delta_0$ and not from a positive measure.)
+\end{remark}
+
+\begin{remark}[The sign matters]\label{rem:anti}
+The assumption $\eps\ge0$ is needed in Corollary~\ref{cor:finite}: for three rotors with $D=4$ the integral of
+$\prod_{x<y}(1-\frac12s_x\cdot s_y)^2\prod_x(1+zs_{x,1})$ equals $\frac{3493}{3072}-\frac{163}{1024}z^2$, which has two real zeros. The
+assumption $J\ge0$ is needed in Theorem~\ref{thm:main}. Here our example is numerical and not certified: for two rotors with $D=4$, $J=-2$ and the field
+$ze_1$ at both sites, a quadrature in 30-digit arithmetic gives zeros of $Z$ with $z^2\approx-17.3632\pm20.6481\,i$, so these $z$ are not imaginary.
+\end{remark}
+
+\section{Formal verification and exact checks}\label{sec:verify}
+
+\subsection{The Lean proof}
+
+All theorems and corollaries of this paper are proved in Lean~4 with Mathlib. The code is at
+\begin{center}\small\url{\codeurl}\end{center}
+The file \texttt{lean/LeeYang/Challenge.lean} imports only Mathlib. It contains the definitions and the statements of all
+theorems and corollaries, and no proofs. A reader who wants to know what has been verified needs to read only this file. The
+file \texttt{lean/LeeYang/Solution.lean} proves the statements, and \texttt{lean/LeeYang/Check.lean} checks that the
+proof matches the frozen statement \texttt{Challenge.frozen} and prints the axioms. It also gives examples that satisfy the
+hypotheses. To replay the verification, run in the folder \texttt{lean}
+\begin{center}
+\texttt{lake exe cache get}\qquad\texttt{lake build}
+\end{center}
+The versions of Lean and Mathlib are fixed by the files \texttt{lean-toolchain} and \texttt{lake-manifest.json}. The only
+axioms are the standard ones of Mathlib: \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The code contains no
+\texttt{sorry} and no \texttt{native\_decide}. Table~\ref{tab:lean} gives the Lean declarations for every theorem, corollary and lemma.
+
+\begin{table}[!htbp]
+\centering\small
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}p{8.2cm}@{}}
+\toprule
+Statement & Frozen statement & Proof\\
+\midrule
+Theorem \ref{thm:main} & \mbox{\texttt{Challenge.Thm\_1\_1\_a}}, \mbox{\texttt{Challenge.Thm\_1\_1\_b}} & \mbox{\texttt{MainThm.main\_ne\_zero}}, \mbox{\texttt{MainThm.main\_zeros}}\\
+Theorem \ref{thm:aniso} & \mbox{\texttt{Challenge.Thm\_1\_2\_a}}, \mbox{\texttt{Challenge.Thm\_1\_2\_b}}, \mbox{\texttt{Challenge.Thm\_1\_2\_c}} & \mbox{\texttt{MainThm.aniso\_ne\_zero}}, \mbox{\texttt{MainThm.aniso\_zeros}}, \mbox{\texttt{Solution.thm\_1\_2\_c}}\\
+Theorem \ref{thm:phi4} & \mbox{\texttt{Challenge.Thm\_1\_3}} & \mbox{\texttt{Phi4.phi4\_ne\_zero}}\\
+Corollary \ref{cor:thermo}(a) & \mbox{\texttt{Challenge.Cor\_1\_4\_a}} & \mbox{\texttt{Cor14.mag\_div\_antitone}}, \mbox{\texttt{Cor14.chi\_par\_le}}, \mbox{\texttt{Cor14.chi\_perp\_eq}}\\
+Corollary \ref{cor:thermo}(b) & \mbox{\texttt{Challenge.Cor\_1\_4\_b}} & \mbox{\texttt{Cor14.cumulant\_sign}}, \mbox{\texttt{Cor14.moment\_bound}}\\
+Corollary \ref{cor:thermo}(c) & \mbox{\texttt{Challenge.Cor\_1\_4\_c}} & \mbox{\texttt{Pressure.pressure}}\\
+Corollary \ref{cor:corr}(a) & \mbox{\texttt{Challenge.Cor\_1\_5\_a}} & \mbox{\texttt{Cor15a.mag\_closure}}, \mbox{\texttt{Cor15a.mvec\_grad}}\\
+Corollary \ref{cor:corr}(b) & \mbox{\texttt{Challenge.Cor\_1\_5\_b}} & \mbox{\texttt{Cor15b.trunc\_le}}\\
+Corollary \ref{cor:corr}(c) & \mbox{\texttt{Challenge.Cor\_1\_5\_c}} & \mbox{\texttt{Cor15c.mass\_gap}}\\
+Theorem \ref{thm:heat} & \mbox{\texttt{Challenge.Thm\_3\_1}} & \mbox{\texttt{HeatThm.heat\_flow}}\\
+Theorem \ref{thm:grace} & \mbox{\texttt{Challenge.Thm\_4\_1}} & \mbox{\texttt{GraceThm.grace}}\\
+Theorem \ref{thm:poly} & \mbox{\texttt{Challenge.Thm\_5\_1}} & \mbox{\texttt{PolyThm.poly\_ne\_zero}}\\
+Corollary \ref{cor:finite} & \mbox{\texttt{Challenge.Cor\_5\_2}} & \mbox{\texttt{MainThm.finite\_zeros}}\\
+\midrule
+Lemma \ref{lem:tube} & supporting lemma & \mbox{\texttt{Phi4.isOpen\_Omega}}, \mbox{\texttt{Phi4.convex\_Omega}}, \mbox{\texttt{TubeLemmas.actT\_Omega}}, \mbox{\texttt{TubeLemmas.Omega\_pair}}, \mbox{\texttt{TubeLemmas.Omega\_sq}}, \mbox{\texttt{Decomp.tube\_decomp}}\\
+Lemma \ref{lem:factors} & supporting lemma & \mbox{\texttt{TubeLemmas.factor\_pair}}, \mbox{\texttt{TubeLemmas.factor\_field}}\\
+Lemma \ref{lem:lie} & supporting lemma & \mbox{\texttt{LieBall.lie\_ball\_tube}}, \mbox{\texttt{LieBall.lie\_sphere\_boundary}}\\
+Lemma \ref{lem:PN} & supporting lemma & \mbox{\texttt{HeatOps.exists\_one}}, \mbox{\texttt{HeatOps.exists\_co}}, \mbox{\texttt{HeatOps.eval\_dil}}, \mbox{\texttt{FlowCalc.dilation}}\\
+Lemma \ref{lem:lap} & supporting lemma & \mbox{\texttt{Rotations.two\_lap}}, \mbox{\texttt{Rotations.pull\_lap}}, \mbox{\texttt{Spectral.decomp}}, \mbox{\texttt{GraceThm.mean\_high}}\\
+Lemma \ref{lem:generic} & supporting lemma & \mbox{\texttt{Generic.generic\_dense}}\\
+Lemma \ref{lem:first} & supporting lemma & \mbox{\texttt{FirstZero.exists\_first}}, \mbox{\texttt{FirstZero.step\_back}}, \mbox{\texttt{NoFirstZero.no\_first\_zero}}\\
+Lemma \ref{lem:chart} & supporting lemma & \mbox{\texttt{ChartBox.zero\_free}}, \mbox{\texttt{FrameExists.exists\_chart}}, \mbox{\texttt{ChartBox.box\_eq}}\\
+Lemma \ref{lem:flat} & supporting lemma & \mbox{\texttt{FlatNull.flat\_null}}, \mbox{\texttt{FlatVertex.flat\_vertex}}, \mbox{\texttt{LorentzTrace.lorentz\_trace}}\\
+End of Section \ref{sec:heat} & supporting lemma & \mbox{\texttt{Static.static}}, \mbox{\texttt{HeatLimit.heat\_abstract}}\\
+The case $X_0(q^*)=0$ & supporting lemma & \mbox{\texttt{Static.lap\_at\_infinity}}\\
+\bottomrule
+\end{tabular}
+\caption{Paper statements and Lean declarations, written as \texttt{Module.declaration}. The module
+\texttt{Name} is the file \texttt{lean/LeeYang/Name.lean}. Namespaces are omitted: they are \texttt{Challenge} and \texttt{Solution} in the files with these names, \texttt{LeeYang} in all others, and the two names in \texttt{ChartBox} have the further prefix \texttt{Frame}. The supporting lemmas are not part of the frozen statement.}
+\label{tab:lean}
+\end{table}
+
+\paragraph{Conventions in the code.} The number of components is $D=m+2$ with a natural number $m$, so all $D\ge2$ are covered. The
+components are numbered from $0$. A sum over pairs $\{x,y\}$ is one half of the sum over the ordered pairs $x\ne y$. A polynomial $p\in\Pn$ is given
+by a homogeneous polynomial $\Ph(X_0,X)$, and $e^{t\Delta}p$ by the exponential series of \eqref{eq:lap}. In
+Corollary~\ref{cor:corr}(c) the bound is stated for every integer $n\le d(x,y)$, which includes $d(x,y)=\infty$.
+
+\paragraph{Where the two proofs differ.} The Lean proofs of Theorems~\ref{thm:main}, \ref{thm:aniso}, \ref{thm:heat},
+\ref{thm:grace} and~\ref{thm:poly} follow Sections~\ref{sec:prelim}--\ref{sec:proofs}. In four places the Lean proof takes
+another route to the same statement. The transverse susceptibility in Corollary~\ref{cor:thermo}(a) is computed from an
+infinitesimal rotation of the spins. In Corollary~\ref{cor:thermo}(c) and in Step~3 of Corollary~\ref{cor:corr}(c) the
+theorems of Vitali and of harmonic measure are replaced by the three-lines theorem. In Step~2 of
+Corollary~\ref{cor:corr}(c) the contraction bound uses cruder constants that depend on $D$. In Theorem~\ref{thm:phi4} each block has $n=k^4$
+rotors, and one Gaussian integral is used for each site and each pair. The formal verification covers the
+statements. It does not cover the sentences of this text, the remarks of Section~\ref{sec:remarks}, or the historical claims.
+
+\subsection{The script}
+
+Independently of the formal proof, the script \texttt{code/verify\_lee\_yang.py} in the same folder checks the exact
+identities and many finite instances. It uses only the Python standard library and rational
+arithmetic. Table~\ref{tab:checks} lists its parts. Run \texttt{python3 verify\_lee\_yang.py}; single
+parts can be run by number.
+
+\begin{table}[!htbp]
+\centering\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}r>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{9.2cm}@{}}
+\toprule
+Part & Statement & Check\\
+\midrule
+1 & Lemmas \ref{lem:tube}--\ref{lem:lie}, \eqref{eq:decomp}, \eqref{eq:chart}, \eqref{eq:im} &
+300 decompositions, 600 rational points of $\C^d$ on both sides of $\partial\B$ and on it, 300 pairs in $\Dom$\\
+2 & Lemma \ref{lem:PN}, counts in Lemma \ref{lem:generic} & dilation identities, exact ranks of the map
+$p\mapsto(p(q),\nabla p(q))$, $\dim\Pn$\\
+3 & Lemma \ref{lem:lap} & random polynomials in complex orthonormal frames, eigenvalues\\
+4 & Lemma \ref{lem:chart}(c) & 120 exact second-order jets of $g$ at null vectors\\
+5 & Lemma \ref{lem:chart}(a), (b) & 400 points of flat tubes with \eqref{eq:herm}, 300 boundary points\\
+6 & Lemma \ref{lem:flat} & 600 exact products with a boundary zero, half of them with $y\ne0$\\
+7 & Theorem \ref{thm:heat} & 1200 zonal polynomials, exact Schur--Cohn test; the backward flow is a control\\
+8--10 & Corollary \ref{cor:finite} & 49 fixed and 5000 random weighted graphs with up to five sites,
+$2\le D\le50$, exact Sturm certificates; the sphere integrals are computed by two independent routines\\
+11 & Remark \ref{rem:anti} & the exact example; negative couplings and $\eps>1$ violate the certificate\\
+12 & Remark \ref{rem:D3} & the bidisc, \eqref{eq:D3} for $N\le5$\\
+13 & Remark \ref{rem:sphere} & \eqref{eq:example} and its discriminant for $2\le D\le7$\\
+14 & Section \ref{ss:phi4} & \eqref{eq:phiD}, the expansion of $\log\Phi$, the constants in \eqref{eq:limitS}\\
+15 & Section \ref{ss:status} & $\Psi(1,1,-6)=0.2004\ldots$ and $\Psi(1,1,-8)=-0.2662\ldots$ with rigorous error bounds\\
+16 & Theorem \ref{thm:poly} & 600 models with complex transverse fields and rotated couplings, $D\le4$,
+exact Schur--Cohn test; $|v|>1$ in $g=(1,iv)$ is a control\\
+17 & Corollary \ref{cor:corr}(a), (b) & the models of Theorem \ref{thm:poly}: 300 with complex fields, 150 with
+real fields, $D\le4$; $|v|>1$ and $J<0$ are controls\\
+\bottomrule
+\end{tabular}
+\caption{The parts of \texttt{verify\_lee\_yang.py}. All parts pass; a full run takes about fifteen seconds on a
+laptop.}
+\label{tab:checks}
+\end{table}
+
+\paragraph{Acknowledgments.} This work was produced with material assistance from Beyond, a research system operated by Nth
+Research Collective, which assisted with the development of the proofs, the formal verification, the script and the text. The author accepts full
+responsibility for all mathematical claims, proofs and verification artifacts.
+
+\begin{thebibliography}{99}\itemsep2pt
+
+\bibitem{Asano} T. Asano, Theorems on the partition functions of the Heisenberg ferromagnets,
+J. Phys. Soc. Japan 29 (1970), 350--359.
+
+\bibitem{CJRS} A. Connelly, G. Johnson, F. Rennecke and V. V. Skokov, Universal location of the Yang--Lee
+edge singularity in $O(N)$ theories, Phys. Rev. Lett. 125 (2020), 191602. arXiv:2006.12541.
+
+\bibitem{Dob} R. L. Dobrushin, Prescribing a system of random variables by conditional distributions,
+Theory Probab. Appl. 15 (1970), 458--486.
+
+\bibitem{Dun} F. Dunlop, Correlation inequalities for multicomponent rotators, Commun. Math. Phys. 49 (1976),
+247--256.
+
+\bibitem{DN} F. Dunlop and C. M. Newman, Multicomponent field theories and classical rotators,
+Commun. Math. Phys. 44 (1975), 223--235.
+
+\bibitem{Dun79} F. Dunlop, Analyticity of the pressure for Heisenberg and plane rotator models,
+Commun. Math. Phys. 69 (1979), 81--88.
+
+\bibitem{FR} J. Fr\"ohlich and P.-F. Rodriguez, Some applications of the Lee--Yang theorem,
+J. Math. Phys. 53 (2012), 095218. arXiv:1205.6643.
+
+\bibitem{FR2} J. Fr\"ohlich and P.-F. Rodriguez, On cluster properties of classical ferromagnets in an external
+magnetic field, J. Statist. Phys. 166 (2017), 828--840. arXiv:1512.05707.
+
+\bibitem{Grace} J. H. Grace, The zeros of a polynomial, Proc. Cambridge Philos. Soc. 11 (1902), 352--357.
+
+\bibitem{JRS} G. Johnson, F. Rennecke and V. V. Skokov, Universal location of Yang--Lee edge singularity in
+classic $O(N)$ universality classes, Phys. Rev. D 107 (2023), 116013. arXiv:2211.00710.
+
+\bibitem{Koz88} Y. Kozitsky, Hierarchical model of a vector ferromagnet. Self-similar block-spin
+distributions and the Lee--Yang theorem, Rep. Math. Phys. 26 (1988), 429--445.
+
+\bibitem{Koz90} Yu. V. Kozitskii, The Lee--Yang property for some isotropic spin models, Teoret. Mat. Fiz. 83
+(1990), 23--33; English translation: Theoret. and Math. Phys. 83 (1990), 353--361.
+
+\bibitem{Koz97} Y. Kozitsky, Hierarchical ferromagnetic vector spin model possessing the Lee--Yang
+property. Thermodynamic limit at the critical point and above, J. Statist. Phys. 87 (1997), 799--820.
+
+\bibitem{Koz26} Y. Kozitsky, The Lee--Yang property of isotropic vector ferromagnets and lattice fields,
+arXiv:2603.18675 (2026).
+
+\bibitem{Kurtze} D. A. Kurtze, The Yang--Lee edge singularity in one-dimensional Ising and $N$-vector
+models, J. Statist. Phys. 30 (1983), 15--35.
+
+\bibitem{LP} J. L. Lebowitz and O. Penrose, Analytic and clustering properties of thermodynamic functions
+and distribution functions for classical lattice and continuum systems, Commun. Math. Phys. 11 (1968),
+99--124.
+
+\bibitem{LT} B. Lees and L. Taggi, Exponential decay of transverse correlations for $O(N)$ spin systems and related models,
+Probab. Theory Related Fields 180 (2021), 1099--1133. arXiv:2006.06654.
+
+\bibitem{LY} T. D. Lee and C. N. Yang, Statistical theory of equations of state and phase transitions. II.
+Lattice gas and Ising model, Phys. Rev. 87 (1952), 410--419.
+
+\bibitem{LS} E. H. Lieb and A. D. Sokal, A general Lee--Yang theorem for one-component and multicomponent
+ferromagnets, Commun. Math. Phys. 80 (1981), 153--179.
+
+\bibitem{New} C. M. Newman, Inequalities for Ising models and field theories which obey the Lee--Yang theorem,
+Commun. Math. Phys. 41 (1975), 1--9.
+
+\bibitem{Ruelle} D. Ruelle, Statistical Mechanics: Rigorous Results, Benjamin, New York, 1969.
+
+\bibitem{Simon} B. Simon, Phase Transitions in the Theory of Lattice Gases, New Mathematical Monographs 52,
+Cambridge University Press, 2026.
+
+\bibitem{SG} B. Simon and R. B. Griffiths, The $(\varphi^4)_2$ field theory as a classical Ising model,
+Commun. Math. Phys. 33 (1973), 145--164.
+
+\bibitem{SF} M. Suzuki and M. E. Fisher, Zeros of the partition function for the Heisenberg, ferroelectric,
+and general Ising models, J. Math. Phys. 12 (1971), 235--246.
+
+\end{thebibliography}
+\end{document}
