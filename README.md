@@ -43,6 +43,7 @@ Read the papers. Run the checks. Challenge the results.
 | [Isolated stationary spacetimes satisfying the null energy condition are globally hyperbolic or totally vicious](projects/eternal-time-machines/) | General relativity; differential geometry | Preprint | [Publication](https://doi.org/10.5281/zenodo.25528037) · [Verification](projects/eternal-time-machines/paper/) |
 | [Timelike convergence excludes degenerate compact Cauchy horizons](projects/cold-cauchy-horizons/) | General relativity; differential geometry | Preprint | [Publication](https://doi.org/10.5281/zenodo.25528540) · [Verification](projects/cold-cauchy-horizons/lean/) |
 | [Collisionless radiation from every direction excludes imprisoned Cauchy horizon generators](projects/radiation-chronology-protection/) | General relativity; differential geometry | Preprint | [Publication](https://doi.org/10.5281/zenodo.25536098) · [Verification](projects/radiation-chronology-protection/lean/) |
+| [Schwarzschild maximizes black-hole temperature at fixed area under energy conditions](projects/hottest-black-hole/) | General relativity; differential geometry | Preprint | [Publication](https://doi.org/10.5281/zenodo.25540810) · [Verification](projects/hottest-black-hole/paper/checks/) |
 
 ## Beyond
 
