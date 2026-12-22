@@ -11,7 +11,7 @@ This paper is not peer reviewed.
 ## Paper and versions
 
 - Version 2: [PDF](paper.pdf) and LaTeX source ([paper.tex](paper.tex))
-- Version 1 is archived at [doi:10.5281/zenodo.25489238](https://doi.org/10.5281/zenodo.25489238). Version 2 does not have a Zenodo DOI yet.
+- Version 1 is archived at [doi:10.5281/zenodo.25489238](https://doi.org/10.5281/zenodo.25489238). Version 2 is archived at [doi:10.5281/zenodo.25511645](https://doi.org/10.5281/zenodo.25511645).
 - [Lean 4 source](candidate/formal/), [Python replay](candidate/paper/replay/) and [notes on the checks](checks/README.md)
 
 ## Run the checks

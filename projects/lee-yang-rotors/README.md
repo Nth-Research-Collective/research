@@ -5,6 +5,8 @@ Ian D'Ambrosio, Nth Research Collective.
 The theorem: for isotropic `D`-component rotors on any finite graph with ferromagnetic couplings, for every `D >= 2`,
 all zeros of the partition function in the magnetic field are purely imaginary.
 
+Publication and permanent archive: [doi:10.5281/zenodo.25511644](https://doi.org/10.5281/zenodo.25511644)
+
 | Path | Content |
 |---|---|
 | `paper/` | The paper (TeX and PDF) |
