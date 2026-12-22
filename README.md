@@ -39,6 +39,7 @@ Read the papers. Run the checks. Challenge the results.
 | [Upper boundedness of copyless linear min-plus cost register automata is Σ⁰₂-complete with six registers](projects/cra-boundedness-undecidable/) | Automata theory; computability | Preprint | [Version 2](https://doi.org/10.5281/zenodo.25511646) · [Version 1](https://doi.org/10.5281/zenodo.25499677) · [Verification](projects/cra-boundedness-undecidable/lean/) |
 | [Partition function zeros of ferromagnetic classical rotors with any number of components are purely imaginary](projects/lee-yang-rotors/) | Mathematical physics; probability | Preprint | [Publication](https://doi.org/10.5281/zenodo.25511644) · [Verification](projects/lee-yang-rotors/lean/) |
 | [Rotating dust stars do not exist in regular circular spacetimes](projects/rotating-dust-stars/) | General relativity; differential geometry | Preprint | [Publication](https://doi.org/10.5281/zenodo.25511576) · [Verification](projects/rotating-dust-stars/paper/checks/) |
+| [Bose–Einstein condensation implies static superfluidity in the Bose–Hubbard model](projects/bec-superfluidity/) | Mathematical physics; quantum many-body theory | Preprint | [Publication](https://doi.org/10.5281/zenodo.25518838) · [Verification](projects/bec-superfluidity/lean/) |
 
 ## Beyond
 

@@ -1,0 +1,453 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array,booktabs}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Tr}{\operatorname{Tr}}
+
+\title{Bose--Einstein condensation implies static superfluidity\\in the Bose--Hubbard model}
+\author{Ian D'Ambrosio\thanks{\href{mailto:ian@nthresearch.org}{ian@nthresearch.org}}\\Nth Research Collective}
+\date{22 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Does Bose--Einstein condensation imply a superfluid response? Lieb, Seiringer and Yngvason identified this relation as unresolved in 2002. We prove the implication for the homogeneous grand-canonical Bose--Hubbard model with any positive on-site repulsion. If the condensate density stays positive on periodic boxes, the static transverse stiffness is bounded away from zero uniformly over the allowed wave vectors. This includes the uniform twist. For hard-core bosons on a torus of side $L$, the stiffness is at least $2\exp[-8/(n_0-1/L)]$ when the condensate density $n_0$ exceeds $1/L$. At zero temperature we cool the finite-volume Hessian, rather than differentiate the ground energy at a level crossing. The proof builds on Misaki's folded two-copy comparison. We let the opposite twist of the two channels depend on the folded occupations. A divergence-free flow cancels the mixed current term and leaves a product of two-point correlations.
+\end{abstract}
+\section{Introduction}
+
+London proposed a link between condensation and superfluidity in liquid helium \cite{London}. The two properties measure different things. Condensation is a large eigenvalue of the one-particle density matrix \cite{PO,Yang}. Equilibrium superfluidity concerns the free-energy response to a phase twist \cite{FBJ,SWZ}. Lieb, Seiringer and Yngvason treated dilute continuum ground states in the Gross--Pitaevskii limit and identified the general relation as unresolved \cite{LSY}. Here we treat the static response of a homogeneous lattice model.
+
+\subsection{Model and response}\label{ss:model}
+
+Let $\Lambda=(\Z/L\Z)^d$, where $d\ge1$ and $L\ge3$, and put $V=|\Lambda|$. Write $b_x$ for the annihilation operator at site $x$ and $n_x=b_x^\dagger b_x$. For $t>0$, $0<U\le\infty$ and $\mu\in\R$, set
+\begin{equation}\label{BH}
+ H=-t\sum_{\{x,y\}}(b_x^\dagger b_y+b_y^\dagger b_x)
+    +\frac{U}{2}\sum_x n_x(n_x-1)-\mu\sum_x n_x.
+\end{equation}
+The sum is over unordered nearest-neighbour bonds. At $U=\infty$, the allowed occupations are $0,1$ and we omit the quadratic term. For $0<\beta<\infty$, write $\langle X\rangle=\Tr(e^{-\beta H}X)/\Tr(e^{-\beta H})$. There is no source term. Define
+\[
+ G(r)=\langle b_x^\dagger b_{x+r}\rangle,\qquad
+ \rho=G(0),\qquad n_0=V^{-1}\sum_{r\in\Lambda}G(r).
+\]
+The occupation-basis Gibbs matrix has nonnegative entries. Thus $G$ is nonnegative and its Fourier transform attains its maximum at $0$. The largest eigenvalue of the one-particle density matrix is $Vn_0$. We use $\liminf_L n_0>0$ as the condensation hypothesis on a sequence of periodic boxes.
+
+For a torus wave vector $k$ with $k_1=0$, let $a(x)=\cos(k\cdot x+\alpha)$ be nonzero. In $H(\varepsilon a)$ multiply the hop $b^\dagger_{x+e_1}b_x$ by $e^{i\varepsilon a(x)}$ and its adjoint by the conjugate phase. Leave the other hops unchanged. Put
+\begin{equation}\label{ns}
+ F_\beta(\varepsilon a)=-\beta^{-1}\log\Tr e^{-\beta H(\varepsilon a)},\qquad
+ n_s(k)=\frac{F_\beta''(0)}{2t\sum_x a(x)^2}.
+\end{equation}
+Here the derivative is in $\varepsilon$. Translation invariance and reflection give equal quadratic weights for the cosine and sine when $k\ne -k$ on the torus. When $k=-k$, the allowed profiles are scalar multiples of the real character. Thus the ratio does not depend on $\alpha$ when the profile is nonzero. For $k=0$, choose $a\equiv 1$. The total phase around a periodic line is then $L\varepsilon$.
+
+At $\beta=\infty$, define $G$ by cooling the finite-volume Gibbs state. Define $n_s(k)$ by first taking the Hessian in \eqref{ns} and then cooling at fixed $\Lambda$. Section~\ref{s:cool} proves existence and explains why the order matters. All subsequent volume limits use these finite-volume definitions.
+
+\subsection{Results}
+
+\begin{theorem}[Hard core]\label{thm:hc}
+For $U=\infty$ and $0<\beta\le\infty$, if $n_0>1/L$, then for every $k$ with $k_1=0$,
+\[
+ n_s(k)\ge 2\exp\!\left(-\frac{8}{n_0-1/L}\right).
+\]
+\end{theorem}
+
+\begin{theorem}[Every positive on-site repulsion]\label{thm:all}
+Fix $d,t,U,\mu$ and $0<\beta\le\infty$. Let $L$ tend to infinity.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $\liminf_L n_0>0$, then $\liminf_L\min_{k_1=0} n_s(k)>0$.
+\item Suppose that $n_0\to\bar n_0>0$ and
+\[
+ \max_{q\ne0}\frac1V\sum_{r\in\Lambda}e^{iq\cdot r}G(r)\longrightarrow0.
+\]
+Then $\displaystyle\liminf_L\min_{k_1=0}n_s(k)\ge \bar n_0^2/(2\rho_+)$.
+\end{enumerate}
+Here $\rho_+$ is the upper density slope defined by finite-volume pressure secants in Section~\ref{ss:density}. If the thermodynamic pressure exists near $\mu$, this is its right derivative. At differentiability points $\rho_+=\lim_L\rho$.
+\end{theorem}
+
+The conclusions hold along subsequences with the stated condensation hypotheses. They bound the static response at every allowed transverse wave vector. They do not imply that different response limits exist or agree.
+
+\subsection{Proof idea and relation to earlier work}
+
+This work started from a preprint of Misaki on two-dimensional hard-core ground states \cite{Misaki}. Our proof takes four ingredients from it:
+\begin{itemize}[nosep]
+\item the equal-time fold of two copies into a sum and a difference mode \cite[Sec.~3.3]{Misaki},
+\item the sign property that makes both folded hopping channels nonnegative,
+\item the comparison showing that opposite phases on the two channels cannot lower the energy, and
+\item a cross term that telescopes to zero by translation invariance \cite[Lemma~6 and Eq.~(4.4)]{Misaki}.
+\end{itemize}
+In that work the opposite phases do not depend on the occupations. We call such a twist scalar. With a symmetry-breaking source it bounds a current response. This gives the optical Drude weight after the volume tends to infinity and the source tends to zero. The frequency tends to zero last. This limit is not the static transverse Hessian in \eqref{ns}. Misaki leaves the relation between the two open. We do not use Misaki's condensation theorem to supply the whole-box hypothesis of either theorem.
+
+Without a source, a scalar opposite twist has no mixed response with the physical twist. We instead weight the opposite phases by a diagonal exchange operator at an anchor site. The phase uses the average of the operator's values before and after the hop. Choose the weight on each bond from a divergence-free flow. For example, send the same flow around each oriented bond of a periodic line. A difference $f(y)-f(x)$ sums to zero along this cycle. This is the cancellation in the mixed current term. The surviving term contains the two correlations that join the bond's endpoints to the anchor.
+
+The new parts are:
+\begin{itemize}[nosep]
+\item the occupation-dependent twist and its pairing with a flow, which remove the source,
+\item the static response at every transverse wave vector, at positive temperature and in every dimension,
+\item the extension to every positive on-site repulsion, and
+\item the step from a positive box average to a pointwise lower bound on $G$, with the resulting constants.
+\end{itemize}
+In a different setting, Misaki also removes a symmetry-breaking field from an optical bound by conditioning on a remote one-site spin measurement \cite[Sec.~8.3]{MisakiXXZ}. That argument uses neither the two-copy fold nor a flow.
+
+Section~\ref{s:fold} proves the trace comparison and the second variation. Section~\ref{s:ineq} uses the flow to turn that variation into a stiffness bound. Section~\ref{s:torus} relates the box average to the correlations needed for the hard-core bound. Section~\ref{s:allu} controls the corresponding cost for soft bosons and proves the limit statements. Section~\ref{s:cool} justifies the zero-temperature definitions.
+
+Duplicate variables and the correlation inequalities that follow from them go back to Ginibre \cite{Ginibre}. For quantum lattice systems see \cite{BLU,Miyao}. The Josephson relation uses a zero-frequency one-particle Green function and an infrared limit \cite{Josephson,HB}. It does not by itself control the finite-volume transverse Hessians considered here. Our estimates require no identification of these limits.
+\section{A trace comparison for two copies}\label{s:fold}
+
+The fold, its signs and the phase comparison in this section follow Misaki \cite[Secs.~3.3 and 4.1]{Misaki}, who used them for hard-core ground states. We need them for Gibbs states, soft bosons, general graphs and phases that depend on the transition.
+
+Work first at $0<\beta<\infty$. We allow a finite connected graph with real site energies and site-dependent positive repulsion, including hard-core sites. Write $t_{xy}=t_{yx}>0$ on its edges and zero otherwise, with $t_{xx}=0$. All sums over $(x,y)$ are ordered. Let $\Upsilon(A)$ be the curvature of the single-copy free energy when the directed hop from $y$ to $x$ has phase $\varepsilon A_{xy}$. Here $A_{xy}=-A_{yx}$ is real. Set $G_{xy}=\langle b_x^\dagger b_y\rangle$. These numbers are real and nonnegative. For $x\ne y$, $G_{xy}>0$: the one-particle sector contributes a strictly positive term because the hopping graph is connected.
+
+Let $\mathcal H=H\otimes1+1\otimes H$. Use $\langle\!\langle\cdot\rangle\!\rangle$ for its Gibbs state and subscripts $1,2$ for the copies. At each site define
+\[
+ c=\frac{b_1+b_2}{\sqrt2},\qquad
+ s=\frac{b_1-b_2}{i\sqrt2},\qquad
+ m=b_1^\dagger b_2+b_2^\dagger b_1,\qquad N_x=n_{1x}+n_{2x}.
+\]
+At a soft site use the joint occupation basis of $c$ and $s$. In this basis, $m=n_c-n_s$ and $N_x=n_c+n_s$. The sum of the two interaction polynomials is
+\begin{equation}\label{eq:softfold}
+ \sum_{i=1}^2 b_i^{\dagger 2} b_i^2
+ =\tfrac12\big(c^{\dagger 2}c^2+s^{\dagger 2}s^2+4n_c n_s\big)
+  -\tfrac12\big(c^{\dagger 2}s^2+s^{\dagger 2}c^2\big).
+\end{equation}
+To see the signs, square $b_1=(c+is)/\sqrt2$ and $b_2=(c-is)/\sqrt2$. The two terms linear in $cs$ cancel in the sum of their squares against their adjoints.
+
+At a hard-core site use the orthonormal basis $|0\rangle$, $|c\rangle=c^\dagger|0\rangle$, $|s\rangle=s^\dagger|0\rangle$, and $|p\rangle=b_1^\dagger b_2^\dagger|0\rangle$. The local matrices are
+\begin{align*}
+ c&=|0\rangle\langle c|+|c\rangle\langle p|,&
+ s&=|0\rangle\langle s|+|s\rangle\langle p|,\\
+ m&=\operatorname{diag}(0,1,-1,0),&
+ N_x&=\operatorname{diag}(0,1,1,2).
+\end{align*}
+For example, $s|p\rangle=(|01\rangle-|10\rangle)/(i\sqrt2)=|s\rangle$. In both cases the matrices of $c,s$ are nonnegative, and $|m|\le N_x$. At a hard-core site $|m|\le1$.
+
+On a directed bond the same-copy and cross-copy operators are
+\begin{align*}
+ K_{xy}&=b_{1x}^\dagger b_{1y}+b_{2x}^\dagger b_{2y}=c_x^\dagger c_y+s_x^\dagger s_y,\\
+ X_{xy}&=b_{1x}^\dagger b_{2y}+b_{2x}^\dagger b_{1y}=c_x^\dagger c_y-s_x^\dagger s_y.
+\end{align*}
+Thus in the product of the local bases, $\mathcal H=D-P$ with $D$ real diagonal and $P$ nonnegative with zero diagonal. The terms in $P$ are hops and the single-site conversions in \eqref{eq:softfold}. On a nonzero hopping entry, the changes in total local occupation identify the directed bond. The occupation labels identify the channel, including at hard-core sites, where the $c$ and $s$ ladder matrices have disjoint supports. A single-site conversion does not change any total local occupation.
+
+For real antisymmetric transition phases $\Phi$, let $\mathcal H_\varepsilon=D-e^{i\varepsilon\Phi}\circ P$, where $\circ$ denotes entrywise multiplication. These operators preserve the total occupation $M$ of both copies. In each finite $M$ block, choose $r$ so that $r-D+P$ is nonnegative. The exponential series then compares each entry of $e^{-\beta\mathcal H_\varepsilon}$ in absolute value with the corresponding entry at $\varepsilon=0$. Indeed, the comparison holds term by term for powers of the shifted generator. In particular, the trace is maximal at zero. The comparison also gives a lower bound on the twisted block energy: apply the quadratic form to the vector of absolute component values.
+
+At fixed graph, the soft-site repulsion gives $\mathcal H\ge c_0 M^2-C_0$ if there are soft sites. This follows from the hopping form bound by a constant times $M$ and the bounded occupation of hard-core sites. It applies to all the twisted blocks by the form comparison. The block dimensions grow at most polynomially in $M$. The phases used below grow at most linearly in $M$, and the norms of the first two derivatives grow at most polynomially. For instance, one can bound the norms by the block dimension times the largest entry. The trace derivatives in each block are bounded by polynomial factors times $e^{-\beta(c_0 M^2-C_0)}$, uniformly for real $\varepsilon$ near zero. This follows by trace H\"older in the exponential derivative integrals. The bound justifies the sums of the traces and their first two derivatives. When every site is hard core, the full matrix is finite.
+
+For the doubled state define the Duhamel form
+\[
+ (Y,W)_{\mathcal H}=\frac{1}{\Tr e^{-\beta\mathcal H}}
+  \int_0^1\Tr(e^{-(1-v)\beta\mathcal H}Y^\dagger e^{-v\beta\mathcal H}W)\,dv.
+\]
+The same notation with subscript $H$ denotes the single-copy form. The form is positive because the diagonal integrand is a squared Hilbert--Schmidt norm. It is symmetric and real on self-adjoint arguments after integration, by cyclicity and $v\mapsto1-v$.
+
+Set $L_\Phi=i\Phi\circ P$. The first derivative of the trace vanishes: the Gibbs matrix is real symmetric and $L_\Phi$ is imaginary antisymmetric. The Hessian of the doubled free energy is the quadratic form associated with
+\[
+ Q(\Phi,\Psi)=\langle\!\langle(\Phi\Psi)\circ P\rangle\!\rangle
+     -\beta(L_\Phi,L_\Psi)_{\mathcal H}.
+\]
+For the derivative formula, in a finite block write $B=-\beta\mathcal H$. The derivative of $e^B$ in direction $V$ is $\int_0^1 e^{vB}V e^{(1-v)B}\,dv$. It follows by integrating the derivative of $e^{v(B+V)}e^{(1-v)B}$ and taking the linear term in $V$. Cyclicity first gives $\partial\Tr e^B=\Tr(e^B\partial B)$. A second derivative gives the Duhamel term and the term with $\partial^2 B$. The preceding block bounds justify the same formula for the trace sum. Since the trace is maximal at zero, $Q$ is positive semidefinite. In particular,
+\begin{equation}\label{eq:Qcs}
+ Q(\Phi,\Psi)^2\le Q(\Phi,\Phi)Q(\Psi,\Psi).
+\end{equation}
+
+\section{The mixed variation is a flow pairing}\label{s:ineq}
+
+The next inequality replaces the scalar weights in \cite[Lemma~6]{Misaki} by operators and the sum over translations by a flow.
+
+Put $S_{xy}=\tfrac12\langle b_x^\dagger b_y+b_y b_x^\dagger\rangle$. This equals $G_{xy}$ off the diagonal. At a hard-core site $S_{xx}=1/2$. At a soft site $S_{xx}=G_{xx}+1/2$. Fix an antisymmetric flow $I_u(x,y)$ for each anchor $u$, supported on edges, with $\sum_y I_u(x,y)=0$. Define on supported edges
+\[
+ B_{xy}=\frac1{t_{xy}}\sum_u\frac{I_u(x,y)m_u}{S_{xu}S_{yu}},\qquad
+ D_B=\sum_{x,y}t_{xy}\left\langle\!\left\langle
+       \tfrac14\{B_{xy},\{B_{xy},K_{xy}\}\}\right\rangle\!\right\rangle .
+\]
+Here $\{Y,W\}=YW+WY$. Off the support, set $B_{xy}=0$. There is no division by a zero weight.
+
+\begin{proposition}[Flow inequality]\label{prop:flow}
+For the phases and flows above,
+\begin{equation}\label{eq:flow}
+ \Upsilon(A)D_B\ge 2\Big(\sum_{u,x,y}A_{xy}I_u(x,y)\Big)^2.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Give both channels the physical addition $\Phi_A=A_{xy}$ on a hop from $y$ to $x$. Give the $c$ and $s$ channels opposite auxiliary additions $\Phi_B=\pm[B_{xy}(n)+B_{xy}(n')]/2$ for a transition from $n$ to $n'$. All other phases are zero. Reversing the hop reverses both phases. The physical variation gives two copies of the original twisted system, so $Q(\Phi_A,\Phi_A)=2\Upsilon(A)$. By positivity of the Duhamel form, $Q(\Phi_B,\Phi_B)\le D_B$. In fact, multiplying a hopping matrix by the midpoint of the two diagonal values is the half anticommutator. Applying the midpoint a second time gives the double anticommutator in $D_B$.
+
+We compute the mixed term, including an anchor on the bond. Let $J=-i\sum_{x,y}t_{xy}A_{xy}b_x^\dagger b_y$ be the physical current and set $E_{zw}=(J,b_z^\dagger b_w)_H$. The matrix of $J$ is purely imaginary and self-adjoint. Thus $E$ is imaginary, $E_{wz}=-E_{zw}$ and $E_{zz}=0$. Also $(J,1)_H=0$. In particular, $(J,b_wb_z^\dagger)_H=E_{zw}$, even when $z=w$: the diagonal reversed product is $1+n_z$ or $1-n_z$.
+
+For $x\ne y$ the number-conserving part of $\{m_u,X_{xy}\}/2$ is
+\[
+ \tfrac12\left[C\otimes D+D\otimes C+R\otimes T+T\otimes R\right],
+ \quad (C,D,R,T)=(b_u^\dagger b_y,b_u b_x^\dagger,b_x^\dagger b_u,b_y b_u^\dagger).
+\]
+All other terms change the separate copy numbers and have zero Gibbs expectation. They also have zero Duhamel pairing with $J\otimes1+1\otimes J$, which preserves those numbers. The expectation of the displayed part is $\langle C\rangle\langle D\rangle+\langle R\rangle\langle T\rangle=2S_{xu}S_{yu}$. At $u=x$, this is $G_{xy}\langle b_x b_x^\dagger+b_x^\dagger b_x\rangle$. At $u=y$ the same endpoint identity holds with $y$ in place of $x$.
+
+The Duhamel pairing of a tensor product with $J\otimes1$ is $(J,C)_H\langle D\rangle$ on $C\otimes D$, by factorization of the Gibbs trace. Adding the four terms and the current on the other copy gives
+\begin{align*}
+ \left(J\otimes1+1\otimes J,\tfrac12\{m_u,X_{xy}\}\right)_{\mathcal H}
+ &=2S_{xu}E_{uy}+2S_{yu}E_{xu}\\
+ &=2S_{xu}S_{yu}\left(\frac{E_{uy}}{S_{yu}}-\frac{E_{ux}}{S_{xu}}\right).
+\end{align*}
+Multiply by $I_u(x,y)/(S_{xu}S_{yu})$ and sum. The differences vanish against the flow because its row sums are zero and it is antisymmetric. In $Q$ the factors $i$ and the sign of $J$ only multiply this vanishing sum by a constant. The mixed term therefore equals $2\sum_{u,x,y} A_{xy}I_u(x,y)$, from the ordinary Gibbs expectation above. Equation~\eqref{eq:Qcs} gives \eqref{eq:flow}.
+\end{proof}
+\section{Correlations and the hard-core bound}\label{s:torus}
+
+Return to the homogeneous torus in \eqref{BH}. Let $J_*=\lfloor L/2\rfloor$ and write $S(r)=S_{x,x+r}$. Represent coordinates by residues of absolute value at most $J_*$. The reflections of the torus imply that $G(r)$ depends only on the absolute values of its coordinates.
+
+\begin{lemma}[Coordinate monotonicity]\label{lem:mono}
+For either hard or soft bosons, $G(r)$ is nonincreasing as any $|r_i|$ increases from $0$ to $J_*$.
+\end{lemma}
+\begin{proof}
+Use coordinate $1$. This is a quantum version of the reflection comparison in \cite{MMS}. For $0\le j<J_*$ reflect by $z_1\mapsto2j+1-z_1$. One half of the torus consists of the slices $j,j-1,\ldots,j-J_*+1$. Its mirror is disjoint. For odd $L$, there is also the fixed slice $j-J_*$. For even $L$, there is no fixed slice.
+
+Fold the mirror pairs of this single system into the local $c,s$ modes of Section~\ref{s:fold}. Interior bonds and their mirrors split into two positive channels. A bond between the two halves joins mirror partners. Its exchange term is diagonal. On odd sides, the two bonds from a mirror pair into the fixed slice couple to $c$ alone, with hopping coefficient $\sqrt2t$. Hops within the fixed slice are unchanged. The interaction signs follow from \eqref{eq:softfold} or the hard-core local matrices. The folded Hamiltonian therefore has nonpositive off-diagonal entries. Its Gibbs matrix is nonnegative, so $\langle s_x^\dagger s_y\rangle\ge0$ for $x,y$ in the chosen half. Reflection symmetry identifies this with $G(y-x)-G(\theta y-x)$, where $\theta$ is the reflection. Take $x_1=0$ and $y_1=j$, with the other coordinates arbitrary. The first coordinate of $\theta y$ is $j+1$. This proves the stated step.
+\end{proof}
+
+\begin{lemma}[Product inequality]\label{lem:gks}
+For distinct $x,y,u$,
+\begin{equation}\label{eq:softgks}
+ G_{xu}G_{uy}\le \langle b_x^\dagger b_y n_u\rangle+\langle n_u\rangle G_{xy}.
+\end{equation}
+If $u$ is hard core, then $G_{xu}G_{uy}\le G_{xy}$.
+\end{lemma}
+\begin{proof}
+The folded product $s_x^\dagger s_y c_u^\dagger c_u$ has nonnegative entries. Its expectation is nonnegative by the trace comparison at zero phase. To expand the expectation, use the number invariance of each original copy. The terms with both hops in one copy give $\frac12\langle b_x^\dagger b_y n_u\rangle$. The terms with a same-copy hop and a number operator in the other copy give $\frac12 G_{xy}\langle n_u\rangle$. There are two opposite cross-copy pairs with negative signs, each giving $-G_{xu}G_{uy}/4$. This proves \eqref{eq:softgks}. If $u$ is hard core, use also $s_x^\dagger s_y c_uc_u^\dagger$. The expansion replaces each $n_u$ with $1-n_u$ and leaves the negative pair unchanged, since $u$ differs from $x$ and $y$. Add the two inequalities.
+\end{proof}
+
+For a transverse profile $a$, set $A_{x+e_1,x}=a(x)$ and extend by antisymmetry on those bonds, with $A=0$ elsewhere. The quantity $t_{xy}A_{xy}$ is a flow because $a$ is constant along each periodic line in direction $e_1$. Write
+\[
+ W=t\sum_x a(x)^2>0.
+\]
+The full ordered sum $\sum_{x,y} t_{xy}A_{xy}^2$ is $2W$, and $n_s(k)=\Upsilon(A)/(2W)$.
+
+For $U=\infty$, let $g(j)=G(je_1)$ and $g_*=g(J_*)$. Use $I_u=t_{xy}A_{xy}/L$ on the line through $u$, and zero elsewhere. Then $\sum_u I_u=t_{xy}A_{xy}$. All correlations $S(x-u)$ on that line are at least $g_*$, by monotonicity and $S(0)=1/2$. The off-diagonal hard-core bound $G_{xy}\le1/2$ follows because $b_x^\dagger b_y+b_y^\dagger b_x$ has norm $1$. In the hard-core folded basis $|m_u|\le1$, so $|B_{xy}(n)|\le |A_{xy}|/g_*^2$. The nonnegative expectation weights on the transitions bound the midpoint cost by
+\[
+ D_B\le g_*^{-4}\sum_{x,y}t_{xy}A_{xy}^2\langle\!\langle K_{xy}\rangle\!\rangle
+     =4W G(e_1)g_*^{-4}.
+\]
+Equation~\eqref{eq:flow} gives $\Upsilon(A)D_B\ge8W^2$. In particular, $D_B>0$ and
+\begin{equation}\label{eq:line}
+ n_s(k)\ge g_*^4/G(e_1)\ge 2g_*^4.
+\end{equation}
+
+For $i,j\ge1$ with $i+j\le J_*$, Lemma~\ref{lem:gks} gives $g(i+j)\ge g(i)g(j)$. To bound $g(j)$ for a fixed $j$, split $J_*$ into $\lceil J_*/j\rceil$ positive lengths at most $j$. Repeated use of the product inequality and monotonicity gives $g_*\ge g(j)^{\lceil J_*/j\rceil}$. Since $\lceil J_*/j\rceil\le2J_*/j$, we obtain $g(j)\le g_*^{j/(2J_*)}$. This includes $L=3$, where $J_*=1$ and the split has one part.
+
+Monotonicity in the other coordinates gives $G(r)\le G(r_1e_1)$. Each positive absolute first coordinate appears at most twice. Since $\rho\le1$ and $0<g_*\le1/2$ at positive temperature, sum the geometric series to obtain
+\begin{align*}
+ n_0&\le \frac{1+2\sum_{j=1}^{J_*}g(j)}{L}\\
+ &\le\frac1L+\frac{2}{L}\frac{1}{\exp[\log(1/g_*)/(2J_*)]-1}
+ \le\frac1L+\frac{2}{\log(1/g_*)}.
+\end{align*}
+Thus if $n_0>1/L$, then $g_*\ge \exp[-2/(n_0-1/L)]$. Insert this into \eqref{eq:line} to prove Theorem~\ref{thm:hc} at positive temperature. Section~\ref{s:cool} gives the fixed-volume limits, so the same bound holds at $\beta=\infty$ when the limiting density exceeds $1/L$.
+\section{The bound for every positive repulsion}\label{s:allu}
+
+Write $N=\sum_x n_x$. We use the two averages
+\[
+ G^N(r)=V^{-1}\langle b_x^\dagger b_{x+r}N\rangle,\qquad
+ (G*G)(r)=V^{-1}\sum_u G(u)G(r-u).
+\]
+First we control $N/V$. We then use this control twice: to turn the average of $G$ into a pointwise lower bound, and to bound the cost of a flow spread over all anchors.
+
+\subsection{A cutoff in density}\label{ss:density}
+
+Let $p_\Lambda(\mu)=(\beta V)^{-1}\log\Tr e^{-\beta H}$ for finite $\beta$. At $\beta=\infty$ use $p_\Lambda(\mu)=-\min\operatorname{spec}(H)/V$. These are convex nondecreasing functions of $\mu$. Define the upper density slope by
+\[
+ \rho_+ = \inf_{\delta>0}\limsup_{L\to\infty}
+        \frac{p_\Lambda(\mu+\delta)-p_\Lambda(\mu)}{\delta}.
+\]
+The secants are nondecreasing in $\delta$, so this is a right limit. It is finite. To see this, bound $H$ below by the sum of single-site energies with chemical potential $\mu+2dt$. This bounds $p_\Lambda$ above uniformly on bounded intervals. The vacuum gives a uniform lower bound of zero. If the thermodynamic pressure exists in a neighbourhood of $\mu$, then $\rho_+$ is its right derivative. If it is differentiable at $\mu$, the two secants on either side squeeze the finite-volume density to this derivative. This works also at zero temperature, where the density of each minimizing sector lies between the two secants.
+
+Fix $r>\rho_+$. Choose $\delta>0$ and $r'<r$ so that, for all large $L$,
+\[
+ p_\Lambda(\mu+\delta)-p_\Lambda(\mu)\le\delta r'.
+\]
+For finite $\beta$, conservation of $N$ gives $\langle e^{\beta\delta N}\rangle\le e^{\beta\delta r'V}$. It follows that $\Pr(N>rV)\le e^{-\beta\delta(r-r')V}$. Convexity also gives $\langle e^{2N/V}\rangle\le e^{2r'}$ once $2/(\beta V)\le\delta$. Cauchy--Schwarz then gives $\langle (N/V)^j \mathbf1_{N>rV}\rangle=o(1)$ for each fixed $j$, since $v^{2j}\le(2j)!e^v$ for $v\ge0$. The secant bounds $\rho$ by $r'$. At zero temperature, testing $H(\mu+\delta)$ on each active sector ground vector gives $N/V\le r'$ for every such sector. The same moment bounds hold with zero tail, including for the thermal mixture.
+
+In each number sector the Gibbs matrix is nonnegative and translation invariant. Cauchy--Schwarz therefore bounds $\langle b_x^\dagger b_{x+s}\mathbf1_{N=M}\rangle$ between zero and $(M/V)\Pr(N=M)$. Splitting the sum at $M=rV$ gives, uniformly in $s$,
+\begin{equation}\label{eq:GN}
+ G^N(s)\le rG(s)+o(1),\qquad 0\le G(s)\le\rho\le r.
+\end{equation}
+
+\subsection{Positive average implies a pointwise lower bound}\label{ss:order}
+
+Suppose $n_0\ge\nu>0$ for all large $L$ under consideration. Average \eqref{eq:softgks} over $u$ for $x\ne y$. The two excluded anchors contribute $2\rho G(y-x)/V$ on the left. On the right we can insert the two missing number terms, which are nonnegative in the original occupation basis. We obtain $(G*G)(s)\le G^N(s)+\rho G(s)$ for $s=y-x\ne0$. At $s=0$ use $(G*G)(0)\le\rho^2$. Thus $(G*G)(s)\le2rG(s)+\epsilon_L$ for all $s$, with $\epsilon_L\to0$.
+
+We give the resulting pointwise bound. Set $\eta=\nu/(8dr)$, $j_0=\lceil\eta L\rceil$, and $\gamma_j=G(j,\ldots,j)$ for $0\le j\le J_*$. If $\gamma_{j_0}<\nu/2$, then $G(s)<\nu/2$ outside the union of the $d$ strips $|s_i|<j_0$, by Lemma~\ref{lem:mono}. The fraction of the union is at most $d(2j_0-1)/L$. For $L>4dr/\nu$ this would give $n_0<\nu$, so $\gamma_{j_0}\ge\nu/2$.
+
+For $j_0\le j<J_*$ put $j'=\min(J_*,\lceil3j/2\rceil)$. If each coordinate of $u$ is between $j'-j$ and $j$, both $u$ and $(j',\ldots,j')-u$ have coordinates of absolute value at most $j$. There are at least $(j/2)^d$ such $u$. Their terms in the convolution yield
+\[
+ 2r\gamma_{j'}\ge (\eta/2)^d\gamma_j^2-\epsilon_L.
+\]
+In at most $m=\lceil\log(1/(2\eta))/\log(3/2)\rceil$ steps, the index reaches $J_*$. Starting with $\kappa_0=\nu/2$, define $\kappa_{i+1}=(\eta/2)^d\kappa_i^2/(4r)$. These constants decrease and are positive. For large $L$, $\epsilon_L\le(\eta/2)^d\kappa_m^2/2$, so the lower bound propagates at every step. It follows that $G(s)\ge\kappa_m$ throughout the torus. In what follows choose $\kappa=\min(\kappa_m,1/2)$, so $S(s)\ge\kappa$ as well.
+
+\subsection{The cost of the spread-out flow}\label{ss:cost}
+
+For a bond $\{x,y\}$ in direction $e_1$, write $K'=K_{xy}+K_{yx}$. For a diagonal operator $M$ in the folded basis let
+\[
+ T(M)=\left\langle\!\left\langle\tfrac14\{M,\{M,K'\}\}\right\rangle\!\right\rangle .
+\]
+This is a nonnegative sum of squares of $(M(n)+M(n'))/2$, with weights from the Gibbs and hopping entries. Hence $T^{1/2}$ is a seminorm. Also, $T(M)\le T(M')$ if $|M(n)|\le M'(n)$ for all $n$. There is a separate coefficient comparison: if $0\le w_u\le w'_u$ then $T(\sum_u w_um_u)\le T(\sum_u w'_um_u)$. To see this, expand the double anticommutator. In the original occupation basis, all matrices $m_u$, $K'$ and $e^{-\beta\mathcal H}$ have nonnegative entries. Thus every coefficient of the quadratic polynomial in $w$ is nonnegative. All these cost identities remain valid for the cooled state. At each fixed volume they involve only polynomially bounded operators in $N$ or $N_{\mathrm{tot}}=\sum_u N_u$, so the sector bounds in Section~\ref{s:cool} justify the limit.
+
+Set $M_0=V^{-1}\sum_u m_u$. We claim
+\begin{equation}\label{eq:cost}
+ T(M_0)\le\frac8V\sum_s G^N(s)G(s)
+       +\frac4V\big(G^N(0)+\rho^2\big)+\frac{4\rho}{V^2}.
+\end{equation}
+The anticommutator equals $M_0K'M_0+[M_0,[M_0,K']]/4$. For soft bosons the hopping terms preserve the total occupation of each folded channel, so the commutator vanishes. For hard-core bosons a hop changes $m_x+m_y$ by at most $2$. The entries of the double commutator are then bounded by $4K'(n',n)/V^2$. Since $\langle\!\langle K'\rangle\!\rangle=4G(e_1)\le4\rho$, this proves the last term of \eqref{eq:cost}.
+
+The operator inequality $K'\le N_x+N_y$ follows by expanding $(b_{ix}-b_{iy})^\dagger(b_{ix}-b_{iy})$ in both copies. In the expectation of $M_0K'M_0$, average the bound over translates of the bond. Since $M_0$ commutes with the total number, this gives $(2/V)\langle\!\langle M_0^2N_{\mathrm{tot}}\rangle\!\rangle$. Copy symmetry replaces $N_{\mathrm{tot}}$ with twice the first copy number $N^{(1)}$ in this expectation. For $u\ne v$, expand the exchange operators and keep the terms that preserve both copy numbers. They give $\langle\!\langle m_um_vN^{(1)}\rangle\!\rangle=2VG^N(u-v)G(u-v)$. For $u=v$ in the soft case, the two surviving terms use $b_ub_u^\dagger=n_u+1$ and yield $V[2G^N(0)\rho+G^N(0)+\rho^2]$. The same expression is an upper bound in the hard-core case, by $m_u^2\le N_u$. Summing gives \eqref{eq:cost}.
+
+Use $I_u(x,y)=t_{xy}A_{xy}/V$ for the profile in Section~\ref{s:torus}. The diagonal phase operator is $B_{xy}=A_{xy}M_w$ with
+\[
+ M_w=V^{-1}\sum_u w_um_u,\qquad w_u=[S(x-u)S(y-u)]^{-1}.
+\]
+The sum over both orientations of each bond gives $D_B=W T(M_w)$. Translation invariance makes the cost per squared phase independent of the bond's location. The pairing in \eqref{eq:flow} is $2W$. Thus at positive temperature $n_s(k)T(M_w)\ge4$. This inequality holds also in the cooled limit when $S$ is positive throughout the torus, since all its denominators and the trace moments converge at fixed volume. The pointwise lower bound above ensures this condition for all large $L$.
+
+By the coefficient comparison, $T(M_w)\le\kappa^{-4} T(M_0)$. Equations~\eqref{eq:GN} and \eqref{eq:cost} give $T(M_0)\le8r^3+o(1)$. This proves Theorem~\ref{thm:all}(a), with the explicit lower bound $\kappa^4/(2r^3)$ for the limit inferior. All estimates are independent of the transverse profile.
+
+\subsection{The single-mode coefficient}\label{ss:single}
+
+Under the extra hypothesis of Theorem~\ref{thm:all}(b), let $\lambda(q)=\sum_s e^{iq\cdot s}G(s)$. The occupation matrix is positive semidefinite, so $\lambda(q)\ge0$ and $\sum_q\lambda(q)=V\rho$. Parseval gives
+\[
+ V^{-1}\sum_s(G(s)-n_0)^2=\sum_{q\ne0}(\lambda(q)/V)^2
+ \le\rho\max_{q\ne0}\lambda(q)/V\longrightarrow0.
+\]
+Fix $0<\delta<\bar n_0$. Outside a set of $o(V)$ displacements, $G(s)\ge\bar n_0-\delta$. Split $M_w=M_1+M_2$, with $M_2$ containing anchors for which either displacement $x-u$ or $y-u$ belongs to this exceptional set. Call their set $E$, with $|E|=o(V)$. For the hard-core diagonal the bound $S(0)\ge\bar n_0$ follows from $G(s)\le1/2$ for $s\ne0$. Elsewhere $S(s)\ge G(s)$. Thus
+\[
+ \limsup_L T(M_1)\le(\bar n_0-\delta)^{-4}\limsup_L T(M_0)
+ \le8r\bar n_0^2(\bar n_0-\delta)^{-4}.
+\]
+The last step uses \eqref{eq:GN}, \eqref{eq:cost} and $V^{-1}\sum_sG(s)^2\to\bar n_0^2$.
+
+For the exceptional anchors, $|M_2|\le\kappa^{-2} Y_E$ with $Y_E=V^{-1}\sum_{u\in E}N_u$. Thus $T(M_2)\le\kappa^{-4}T(Y_E)$. Write $R=N_{\mathrm{tot}}/V$. At both endpoints of a hop $0\le Y_E\le R$, with the same $R$ at both endpoints. For $R\le2r$, a midpoint square is at most $2r$ times the midpoint. For $R>2r$, bound it by $R^2$. It follows that
+\[
+ T(Y_E)\le 2r\left\langle\!\left\langle\tfrac12\{Y_E,K'\}\right\rangle\!\right\rangle
+    +\langle\!\langle R^2\mathbf1_{R>2r}K'\rangle\!\rangle .
+\]
+The second term is at most $2\langle\!\langle R^3\mathbf1_{R>2r}\rangle\!\rangle$. Use $K'\le N_x+N_y$ on each total-number sector and average over translations. If $R>2r$, at least one copy has density greater than $r$. The density moment bounds of Section~\ref{ss:density} and independence of the two copies give $\langle\!\langle R^3\mathbf1_{R>2r}\rangle\!\rangle=o(1)$.
+
+For the first term, Cauchy--Schwarz bounds each $\langle\!\langle\{N_u,K'\}/2\rangle\!\rangle$ by $\langle\!\langle N_x^2\rangle\!\rangle^{1/2}\langle\!\langle K'^2\rangle\!\rangle^{1/2}$. In the soft case $K'^2\le(N_x+N_y)^2$: the symmetric and antisymmetric bond modes diagonalize both operators, with difference and sum of occupations. For hard-core bosons $\|K'\|\le2$ and $\|N_x\|\le2$. We only need a uniform second moment of the soft-site occupation to conclude that this term is $O(|E|/V)$.
+
+\paragraph{Uniform second moment.}
+Fix $0<U<\infty$. Write $p_\Lambda(U)$ for the finite-volume pressure, holding $t,\mu,\beta$ fixed. Use the state at $U$ as a trial state at $U/2$ in the free-energy variational principle. At zero temperature use the normalized ground-space projection in the energy variational principle. Translation invariance then gives
+\[
+ \tfrac12\langle n_x(n_x-1)\rangle_U
+ \le \frac{p_\Lambda(U/2)-p_\Lambda(U)}{U/2}
+ \le \frac{2p_\Lambda(U/2)}{U}.
+\]
+The last inequality uses the vacuum trial state, which gives $p_\Lambda(U)\ge0$. The bound
+\[
+ H(U/2)\ge\sum_x\left[\tfrac U4 n_x(n_x-1)-(\mu+2dt)n_x\right]
+\]
+gives a product upper bound on the partition function and hence a volume-independent pressure bound. At zero temperature use the minimum of the same single-site energy. The inequality $n^2\le 2n(n-1)+1$ for integers $n\ge0$ now bounds $\langle n_x^2\rangle_U$ uniformly in $L$. This argument does not differentiate pressure in $U$ and holds at a level crossing.
+
+We have $T(M_2)=o(1)$. The seminorm inequality for $T^{1/2}$ gives $\limsup_LT(M_w)\le8r\bar n_0^2(\bar n_0-\delta)^{-4}$. First send $\delta$ to zero and then send $r$ down to $\rho_+$. The bound $n_s(k)T(M_w)\ge4$, uniform in $k$, gives Theorem~\ref{thm:all}(b).
+\section{Cooling the finite-volume response}\label{s:cool}
+
+Fix the torus and a bounded phase profile. For particle number $N$, let $H_N(\varepsilon)$ be the restriction of $H(\varepsilon a)$ to that sector. Denote its lowest eigenvalue at zero phase by $E_N$ and its sector free energy by $F_{\beta,N}$. The hopping graph on occupation configurations in each nonempty sector is connected. In the soft model, particles can be moved along graph paths one at a time. In the hard-core model, configurations with the same number of occupied sites are connected by particle--hole swaps on edges. Indeed, edge transpositions of a connected graph generate all permutations, and swaps of equal occupations leave the configuration unchanged. Perron--Frobenius applied after a scalar shift gives a simple lowest eigenvalue in each sector. This also holds for one-dimensional sectors.
+
+The phase dependence is analytic in each finite sector. Complex conjugation takes $H_N(\varepsilon)$ to $H_N(-\varepsilon)$. The sector trace is even, and the simple eigenvalue near $E_N$ defines an even analytic branch $E_N(\varepsilon)$. In particular, $F_{\beta,N}'(0)=0$. Write $Z_{\beta,N}=\Tr_N e^{-\beta H_N(0)}$ and $Z_\beta=\sum_N Z_{\beta,N}$. Differentiating the grand-canonical partition trace gives
+\begin{equation}\label{eq:sector-average}
+ F_\beta''(0)=\sum_N\frac{Z_{\beta,N}}{Z_\beta}F_{\beta,N}''(0).
+\end{equation}
+There is no variance of slopes because each slope vanishes.
+
+For each fixed $N$, let $\psi_0$ be the ground vector and $(\psi_j,E_j)$ the excited eigenpairs of $H_N(0)$. Set $J=H_N'(0)$ and $D=H_N''(0)$. In a real eigenbasis $J$ is purely imaginary and self-adjoint, so all its diagonal entries vanish. The spectral formula for the second variation has terms with the kernel
+\[
+ \frac{e^{-\beta E_i}-e^{-\beta E_j}}{(E_j-E_i)Z_{\beta,N}},
+\]
+including $\beta e^{-\beta E_i}/Z_{\beta,N}$ when $E_i=E_j$. Pairs of excited levels vanish in the cooling limit. The two orders of each ground-to-excited pair give the reduced-resolvent term. Consequently
+\[
+ \lim_{\beta\to\infty}F_{\beta,N}''(0)
+ =\langle\psi_0,D\psi_0\rangle
+   -2\sum_{j>0}\frac{|\langle\psi_j,J\psi_0\rangle|^2}{E_j-E_N}
+ = E_N''(0).
+\]
+The last equality follows by differentiating the sector eigenvector equation and projecting onto the excited eigenvectors.
+
+In the hard-core model there are finitely many sectors. In the soft model, at fixed $\Lambda$, the dimension of sector $N$ grows polynomially in $N+1$. The hopping bound $H(\varepsilon a)\ge \tfrac U2\sum_x n_x(n_x-1)-(\mu+2dt)N$ gives a lower bound $cN^2-C$ for its energy. This bound holds uniformly for real phases. The first two derivative norms in a sector are $O(N+1)$. For example, $\|b_x^\dagger b_y\|$ in that sector is at most $N+1$. Trace H\"older bounds the normalized integral term in the Hessian by $\beta\|J\|^2$. Thus the magnitude of the sector Hessian is at most $C'(1+\beta)(N+1)^2$. Together these estimates justify differentiating the thermal sum locally at positive temperature. They also give a summable bound on the tail as $\beta\to\infty$: after dividing by $Z_\beta\ge e^{-\beta\min_N E_N}$, the quadratic growth absorbs the factor $1+\beta$. The same argument with $\|b_x^\dagger b_y\|\le N+1$ treats $G$.
+
+Let $S=\{N:E_N=\min_M E_M\}$. Each member of this finite set has Gibbs weight tending to $1/|S|$. Equation~\eqref{eq:sector-average} therefore gives the arithmetic mean $|S|^{-1}\sum_{N\in S} E_N''(0)$. The state converges to the normalized ground-space projection. By uniform coercivity, only finitely many sectors can minimize for small $\varepsilon$. The ground energy is the minimum of the active even analytic branches near zero. Its Hessian is $\min_{N\in S} E_N''(0)$. These formulas agree exactly when the active curvatures coincide.
+
+For example, take the three-site hard-core ring with $\mu=2t$ and a uniform phase $\varepsilon$ on each oriented bond. The active sectors at zero phase have two and three particles. The filled state has energy $-6t$ for all phases. Near zero the one-hole branch has energy $-4t-2t\cos\varepsilon$, since the lowest Fourier mode of the hole remains the zero mode. The cooled curvature is $t$ and the ground-energy curvature is zero. The two sectors have $n_0=4/9$ and $n_0=1/3$, respectively. Their equal mixture gives $n_0=7/18$, above the threshold $1/3$ of Theorem~\ref{thm:hc}. Substituting the ground-energy curvature in that theorem would give a false claim.
+\section{Scope of the bounds}
+
+The finite-volume estimates give lower bounds along sequences with the stated box condensation. They do not establish a phase diagram. In particular, long-range order of a limiting state need not by itself give the required full-box average. Averages of fixed-separation correlations and averages with separation of order $L$ are different operations.
+
+The estimates concern infinitesimal twists. They do not give a cost at fixed nonzero total twist from order at zero twist. If one holds a uniform phase per bond fixed while taking the volume limit, a periodic gauge reduces it to a phase $\varepsilon'$ with $|\varepsilon'|\le\pi/L$. Diamagnetism gives a nonnegative free-energy difference. The untwisted state as a variational trial state then bounds the difference per site by $2tG(e_1)(1-\cos\varepsilon')$. This tends to zero. It is not the limit of the finite-volume Hessians.
+
+The proof uses the grand-canonical state. The original untwisted doubled Hamiltonian conserves both copy numbers. But projection to fixed separate numbers need not be nonnegative in the folded basis, which is required for the transition comparison. We do not obtain a canonical-ensemble result. We also do not address continuum pair interactions, persistent currents, or a critical velocity.
+\section*{Verification}
+
+Theorems~\ref{thm:hc} and~\ref{thm:all} are proved in the text of this paper. Neither theorem is machine checked. A Lean~4 formalization of the hard-core theorem has started and is incomplete. Lean checks only the supporting statements in Table~\ref{tab:lean}, for finite hard-core matrices.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.41\textwidth}>{\raggedright\arraybackslash}p{0.54\textwidth}@{}}
+\toprule
+Statement in Section~\ref{s:fold} & Lean declaration\\
+\midrule
+The local matrix of $m$ and the forms of $K_{xy}$, $X_{xy}$ in the $c,s$ basis on one bond & \texttt{LocalFold.fold\_exchange}, \texttt{LocalFold.fold\_hop\_sum}, \texttt{LocalFold.fold\_hop\_cross}\\
+\addlinespace
+The same forms on any finite set of sites & \texttt{ProductFold.product\_fold\_hop\_sum}, \texttt{ProductFold.product\_fold\_hop\_cross}, \texttt{OccupationFold.fold\_physical\_hop}\\
+\addlinespace
+A nonzero hopping entry identifies its directed bond and channel & \texttt{BondSupport.bond\_tag\_unique}\\
+\addlinespace
+Phases on the off-diagonal entries do not increase the trace & \texttt{PhaseBound.re\_trace\_exp\_phaseTwist\_le}, \texttt{PhysicalPhase.physical\_trace\_bound}\\
+\addlinespace
+First and second derivatives of the twisted traces & \texttt{GibbsPath.hasDerivAt\_partition}, \texttt{GibbsPath.hasDerivAt\_deriv\_partition}\\
+\addlinespace
+The free-energy curvature, assuming that the trace is nonzero and stationary at zero phase & \texttt{GibbsPath.curvature\_of\_stationary}\\
+\bottomrule
+\end{tabular}
+\caption{The parts of the argument that Lean checks. Each name is \texttt{file.declaration}.}
+\label{tab:lean}
+\end{table}
+
+Lean does not check that $Q$ is positive semidefinite, Proposition~\ref{prop:flow}, the correlation lemmas of Section~\ref{s:torus}, the hard-core torus bound, any soft-boson estimate, or the cooling limit. The file \texttt{Challenge.lean} states the hard-core theorem and Proposition~\ref{prop:flow} for hard-core sites as targets. It does not prove them. A Lean follow-up for the hard-core theorem is planned.
+
+We also compared the bounds with exact diagonalization on small rings at positive temperature. The bound $n_s(0)\ge4/T(M_w)$ from Section~\ref{ss:cost} held in all $72$ hard-core and $12$ soft-boson parameter sets tested. Theorem~\ref{thm:hc} held in every hard-core set with $n_0>1/L$. In those sets the bound is smaller than the computed stiffness by a factor of at least $e^{51}$, so they do not test its constant. The soft-boson runs truncate the particle number. The runs are not part of the proofs and do not test the infinite-volume statements.
+
+The Lean files, check scripts and replay commands are released with this paper at
+\begin{center}
+\footnotesize\url{https://github.com/Nth-Research-Collective/research/tree/main/projects/bec-superfluidity}
+\end{center}
+The commands are in \texttt{lean/STATEMENTS.md}. They build the files in order. The last one is \texttt{GibbsPath.lean}.
+
+\section*{Research-system disclosure}
+The results in this paper were produced by Beyond, the AI research system run by Nth Research Collective. This covers the proofs, the Lean files, the numerical checks, and the text. No human referee has reviewed the paper. Automated reviews do not replace peer review. The author takes responsibility for the content.
+\begin{thebibliography}{99}
+
+\bibitem{BLU} C. Benassi, B. Lees and D. Ueltschi, Correlation inequalities for the quantum XY model, \emph{J. Stat. Phys.} \textbf{164} (2016), 1157--1166, arXiv:1510.03215.
+
+\bibitem{FBJ} M. E. Fisher, M. N. Barber and D. Jasnow, Helicity modulus, superfluidity, and scaling in isotropic systems, \emph{Phys. Rev. A} \textbf{8} (1973), 1111--1124.
+
+\bibitem{Ginibre} J. Ginibre, General formulation of Griffiths' inequalities, \emph{Commun. Math. Phys.} \textbf{16} (1970), 310--328.
+
+\bibitem{HB} M. Holzmann and G. Baym, Condensate superfluidity and infrared structure of the single-particle Green's function: The Josephson relation, \emph{Phys. Rev. B} \textbf{76} (2007), 092502, arXiv:cond-mat/0703755.
+
+\bibitem{Josephson} B. D. Josephson, Relation between the superfluid density and order parameter for superfluid He near $T_c$, \emph{Phys. Lett.} \textbf{21} (1966), 608--609.
+
+\bibitem{LSY} E. H. Lieb, R. Seiringer and J. Yngvason, Superfluidity in dilute trapped Bose gases, \emph{Phys. Rev. B} \textbf{66} (2002), 134529.
+
+\bibitem{London} F. London, The $\lambda$-phenomenon of liquid helium and the Bose--Einstein degeneracy, \emph{Nature} \textbf{141} (1938), 643--644.
+
+\bibitem{MMS} A. Messager and S. Miracle-Sol\'e, Correlation functions and boundary conditions in the Ising ferromagnet, \emph{J. Stat. Phys.} \textbf{17} (1977), 245--262.
+
+\bibitem{Misaki} K. Misaki, Ground-state Bose--Einstein condensation and optical Drude weight at all densities in the square-lattice hard-core Bose gas, preprint, version 2 (19 December 2026), \href{https://hexagonmath.org/abs/2612.04243v2}{Hexagon 2612.04243v2}.
+
+\bibitem{MisakiXXZ} K. Misaki, Ground-state N\'eel order and ballistic spin transport in the spin-1/2 honeycomb Heisenberg and XXZ antiferromagnets, preprint, version 2 (December 2026), \href{https://hexagonmath.org/abs/2612.03256v2}{Hexagon 2612.03256v2}.
+
+\bibitem{Miyao} T. Miyao, Quantum Griffiths inequalities, \emph{J. Stat. Phys.} \textbf{164} (2016), 255--303, arXiv:1507.05355.
+
+\bibitem{PO} O. Penrose and L. Onsager, Bose--Einstein condensation and liquid helium, \emph{Phys. Rev.} \textbf{104} (1956), 576--584.
+
+\bibitem{SWZ} D. J. Scalapino, S. R. White and S. Zhang, Insulator, metal, or superconductor: The criteria, \emph{Phys. Rev. B} \textbf{47} (1993), 7995--8007.
+
+\bibitem{Yang} C. N. Yang, Concept of off-diagonal long-range order and the quantum phases of liquid He and of superconductors, \emph{Rev. Mod. Phys.} \textbf{34} (1962), 694--704.
+
+\end{thebibliography}
+\end{document}
