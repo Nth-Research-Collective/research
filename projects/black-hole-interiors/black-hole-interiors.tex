@@ -1,0 +1,1983 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{patterns,arrows.meta}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}{Lemma}[section]
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\lap}{\operatorname{lap}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dv}{\operatorname{div}}
+\newcommand{\interior}{\operatorname{int}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\Surf}{\mathsf{S}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\codeurl}{https://github.com/Nth-Research-Collective/research/tree/main/projects/black-hole-interiors}
+\setlist{itemsep=2pt,topsep=4pt}
+
+\title{Rotating or charged black holes can have complete interiors\\ of positive energy if closed timelike curves are allowed}
+\author{Ian D'Ambrosio\\ \small Nth Research Collective\\ \small \texttt{ian@nthresearch.org}}
+\date{December 23, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Kerr--Newman black holes with rotation or charge need neither a singularity nor matter of negative energy if closed timelike curves (CTCs) are allowed behind the inner horizon. Newman's
+example (1989) has a closed trapped surface, complete causal geodesics and CTCs through every point. (1) In every
+Kerr--Newman black hole with $0<a^2+Q^2\le M^2$ the singularity can be replaced, in any neighbourhood, by smooth matter with the strong and dominant energy conditions (SEC, DEC). The result is geodesically complete; its CTCs fill exactly the region behind the inner horizon. (2) This matter can solve one Lagrangian law for all these black holes: an elastic solid with two charged currents that obeys SEC and DEC in every state. Its relaxed
+shape, composition and frozen vorticity are fitted to the metric. (3) After a prescribed drop of surface stress a star in
+asymptotically flat space can collapse to a charged black hole, bounce behind the inner horizon and re-emerge in a second such region, with SEC, DEC, the generic condition and complete causal geodesics. By Hawking and Penrose (1970) CTCs are needed here. The example contradicts a theorem of Maeda and Ishibashi (1996, arXiv version); we locate the gap. (4) A stationary metric with timelike Killing field, SEC and DEC on a collar inside the nonempty boundary of a
+compact connected orientable 3-manifold extends over it with SEC, DEC and CTCs after a change in the collar. (5) No complete spacetime with DEC contains the Schwarzschild black-hole region. A stationary axisymmetric core (ball or solid torus) with timelike symmetry orbits behind a Kerr--Newman inner horizon violates SEC if no momentum flows across them.
+There dust, Maxwell fields and fluids of positive density and pressure need such a flow. Under SEC no rigidly rotating body can replace a ball behind a Kerr inner horizon if its Killing field is timelike there. Stability is open.
+\end{abstract}
+
+\section{Introduction}
+
+\subsection{The question}
+
+The black-hole interiors in this paper are complete and have matter of positive energy, and they contain closed timelike curves. We
+first explain why this combination is of interest.
+
+A closed trapped surface is the usual sign of a black hole, and the theorem of Hawking and Penrose~\cite{HP} states
+its price. If a spacetime satisfies the strong energy condition and the generic condition, contains a closed
+trapped surface, and has no closed timelike curves, then some timelike or null geodesic in it is incomplete.
+A \emph{regular} black hole, one without incomplete geodesics, must violate one of these hypotheses. Regular black holes with a de Sitter core give up the energy condition: in the spherically symmetric case it is
+the failure of the strong energy condition that circumvents the theorem~\cite{BLV}. For static spherically symmetric models with a regular centre this
+is unavoidable. Mars, Mart\'in-Prats and Senovilla~\cite{MMS2} proved that such a spacetime has no black-hole region if it satisfies the strong energy condition, and
+Zaslavskii~\cite{Zaslavskii} showed that in a black hole with a spherically symmetric metric that does not depend on the coordinate $t$ and has a regular centre the condition fails in every static region under the event horizon. For a recent class of rotating models, those of minimal order with nonnegative mass function, even the
+weak energy condition has to fail~\cite{Torres}. Another way out is to allow closed timelike curves. Tipler~\cite{Tipler}
+showed that causality violation that develops from noncompact initial data cannot prevent the singularities unless it begins ``at infinity'', in a region
+free of matter and gravitational radiation, ``and this seems very unlikely''. By an earlier theorem of the same author \cite{Tipler76} a complete spacetime
+with the null and generic conditions cannot violate chronology to the future of initial data in a region that is visible from an infinity that is predictable from these data. In
+Theorem~\ref{thm:collapse} below this region is visible only from a second infinity, which is not predictable (Section~\ref{sec:HP}). Newman~\cite{Newman} proposed the opposite view: gravitational collapse may lead to a violation of chronology instead of a singularity,
+and realistic collapse might be modelled by spacetimes that are complete for causal geodesics but contain closed timelike curves. Newman also remarked that the Kerr solution comes close to being an example, and gave a spacetime with a closed trapped surface that is complete for causal geodesics, by a
+conformal change of G\"odel's universe. So a closed trapped surface alone does not force incompleteness when chronology is given up. For a large
+class of spacetimes without singularities, Newman showed further that a closed trapped surface forces a violation of chronology, that all closed trapped surfaces and
+all violations of chronology are confined to black holes, and that the region visible from infinity is globally hyperbolic. In
+Newman's example there is a closed timelike curve through every point. Maeda and Ishibashi~\cite{MI} write that it ``seems too special and even
+unphysical'' and ask that at least part of spacetime preserves causality. The examples below have this property. Singularity theorems that tolerate some causality violation were proved
+in \cite{Tipler,Kriele,Lesourd,Minguzzi20} and in \cite[Theorem~1]{MI}.
+
+For rotating black holes the question is not academic. Carter~\cite{Carter} showed that in the Kerr--Newman
+family with $a\neq0$ the whole region inside the inner horizon is filled by closed timelike curves, so the
+Hawking--Penrose theorem does not apply to it. The same paper ends with the suggestion ``that the breakdown in
+general relativity may be of a global rather than (or as well as) of a local
+nature''~\cite[Sec.~4]{Carter}. Kerr~\cite{Kerr23} has recently argued that there is no proof that black holes
+made by real bodies contain singularities.
+
+Can matter of positive energy take the place of the singularity of a Kerr--Newman black hole? For the extremal charged metric, $a=0$ and $Q^2=M^2$, a positive example was known. In Boulware's study of charged
+shells~\cite{Boulware} a shell of charged dust collapses through the horizon, bounces and comes out again, and its flat interior covers the singularity, as Cho, Kastor and Traschen~\cite{CKT} point out. An extremal
+black hole need not contain a closed trapped surface. This example contains none, so the Hawking--Penrose theorem for closed trapped surfaces does not apply to it, and it has no closed timelike curves (Section~\ref{sec:earlier}). Theorems~\ref{thm:KN} and~\ref{thm:S} below decide the question for the whole family: the singularity can be replaced by matter that satisfies the strong and the dominant energy condition, except in
+the Schwarzschild case, where the dominant energy condition excludes this. The spacetimes of Theorems~\ref{thm:KN} and~\ref{thm:collapse} contain closed timelike curves.
+
+\subsection{Results}
+
+We use units $G=c=1$ and signature $(-,+,+,+)$. The stress tensor $T$ is defined by Einstein's equation
+$\Ric-\tfrac12Rg=8\pi T$. The \emph{strong energy condition} (SEC) is $\Ric(v,v)\ge0$ for all timelike $v$; the
+\emph{dominant energy condition} (DEC) says that $-T^a{}_bv^b$ is future causal or zero for every future causal
+$v$, that is, $T(v,w)\ge0$ for all future causal $v,w$; it implies the weak and the null energy condition. The
+\emph{generic condition} says that every
+inextendible causal geodesic with tangent $k$ contains a point where
+$k_{[a}R_{b]cd[e}k_{f]}k^ck^d\neq0$; this holds in particular at every point where $\Ric(k,k)\neq0$. Spacetimes
+are smooth, connected and time-oriented. Kerr--Newman blocks are called I ($r>r_+$), II ($r_-<r<r_+$) and III
+($r<r_-$), where $r_\pm=M\pm\sqrt{M^2-a^2-Q^2}$; if $a^2+Q^2=M^2$, there is no block II, and the inner horizon $r=r_-$ is the horizon $r=r_+$.
+
+\begin{theorem}[Healing Kerr--Newman]\label{thm:KN}
+Let $M>0$ and $0<a^2+Q^2\le M^2$, let $(\cK,g)$ be the maximal analytic extension of the Kerr--Newman black
+hole, and let $\delta>0$. There is a smooth spacetime $(\hat\cK,\hat g)$ such that:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\hat g=g$ outside the $\delta$-neighbourhoods $\{r^2+a^2\cos^2\theta<\delta^2\}$ of the singularities.
+If $a\neq0$, the missing ring in each block III is put back and the metric is changed only on (time)$\,\times\,$(a
+solid torus around the ring). If $a=0$, the part $r<r_0$ of each block III, with some $r_0<\delta$, is replaced by
+(time)$\,\times\,$(a ball).
+\item The strong and the dominant energy conditions hold everywhere.
+\item All geodesics are complete.
+\item The Killing fields $\partial_t$ and $\partial_\varphi$, all horizons, the exterior and, if
+$a^2+Q^2<M^2$, the closed trapped surfaces $\{t,r=\mathrm{const}\}$ in the blocks II are those of $(\cK,g)$.
+\item The closed timelike curves of $(\hat\cK,\hat g)$ fill exactly the blocks III. If $a\ne0$, the same is
+true of $(\cK,g)$ itself.
+\end{enumerate}
+If $a\neq0$ there is also a second version: for any prescribed $r_0\in(0,r_-)$ the whole part $r<r_0$ of each
+block III, including the ring and the second asymptotic region $r\to-\infty$, is replaced by
+(time)$\,\times\,$(a ball), and \textup{(b)--(e)} hold with $\hat g=g$ for $r\geq r_0$.
+\end{theorem}
+
+So every rotating or charged black hole of the family can be the field of a nonsingular source that obeys the
+two energy conditions and sits inside the inner horizon, and for a rotating one the source introduces no new
+region of closed timelike curves.
+
+\begin{theorem}[Collapse without singularity]\label{thm:collapse}
+There is a smooth spacetime $(\cM,g)$ with the following properties.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The strong and the dominant energy conditions hold, and every inextendible causal geodesic passes
+through a point where $\Ric(\dot\gamma,\dot\gamma)>0$. In particular the generic condition holds.
+\item $\cM$ contains a complete asymptotically flat spacelike hypersurface $S_0\cong\R^3$ that carries the data of a
+static spherical star of mass $M=1$ and charge $Q^2=27/32$ surrounded by the Reissner--Nordstr\"om field. To the
+future of $S_0$ the star collapses through both horizons, and closed trapped surfaces form.
+\item Every timelike and every null geodesic is complete to the future and to the past.
+\item There are closed timelike curves. They fill exactly one connected open set $\cV$, a block $r<r_-$ that lies
+beyond the Cauchy horizon of $S_0$. Every causal curve meets $\cV$ in a connected set, and no closed causal curve
+leaves $\cV$.
+\item $\cM$ is simply connected, so the closed timelike curves are not produced by identifications, and $\cM$
+contains no compact spacelike hypersurface.
+\end{enumerate}
+\end{theorem}
+
+The star does not stay behind the horizons. It bounces inside the inner horizon and re-emerges, through a white hole, in a second
+asymptotically flat region, where it is static again (Figure~\ref{fig:penrose}). That region can receive signals from $\cV$. The first
+asymptotically flat region cannot.
+
+\begin{corollary}\label{cor:HP}
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item In the Hawking--Penrose theorem the hypothesis that there are no closed timelike curves cannot be weakened to the
+hypothesis that they are confined to one connected region behind the inner horizon, not even for the collapse of a star in
+asymptotically flat space.
+\item Theorem~2 of Maeda and Ishibashi~\cite{MI}, as stated in the arXiv version, is false.
+\item In Minguzzi's extension of Penrose's theorem to spacetimes without predictability~\cite[Theorem~2.12]{Minguzzi20}
+the hypothesis that the spacetime is past reflecting cannot be omitted.
+\end{enumerate}
+\end{corollary}
+
+That the hypothesis in (i) cannot simply be dropped follows already from Newman's example~\cite{Newman}. Confinement to a black hole, in a large class of
+spacetimes, is also due to Newman. Part (i) adds to this the exact Reissner--Nordstr\"om exterior of a collapsing star and the confinement behind the inner horizon, so
+that the region between the horizons contains no closed timelike curves either. As to (iii), Minguzzi modifies Newman's example to show that
+past reflectivity cannot be omitted in a related statement \cite[Theorem~2.3 and Remark~2.13]{Minguzzi20}; that example is a spacetime from which a
+set has been removed.
+
+The Hawking--Penrose theorem does not show that closed timelike curves are necessary in Theorem~\ref{thm:KN}. The generators of the
+horizons never meet the new matter and violate the generic condition, and for $a^2+Q^2=M^2$ there is no block II, so the trapped surfaces of part~(d) are missing. In the first version with $a\ne0$ and
+small $\delta$, closed timelike curves are already present in the unchanged part of the solution. We do not know whether they can be avoided if only the exterior and the horizons have to stay unchanged. For $Q^2=M^2$ they can be avoided if the matter
+may pass through the exterior (Section~\ref{sec:earlier}).
+
+\begin{theorem}[Schwarzschild is the exception]\label{thm:S}
+Let $0<r_2<2M$ and $T>\int_0^{r_2}\frac{r\,dr}{2M-r}$. Let $(\cN,\hat g)$ be a smooth spacetime that satisfies the
+dominant energy condition and contains an isometric, time-orientation preserving copy of a neighbourhood of the
+compact hypersurface $H=\{r=r_2,\ |t|\le T\}$ in the Schwarzschild black-hole interior. Then at least one of the
+future-directed geodesics that start orthogonally to $H$ cannot be extended to proper time $\pi M$. In particular
+$(\cN,\hat g)$ is not complete for future-directed timelike geodesics.
+\end{theorem}
+
+No causality assumption is made in Theorem~\ref{thm:S}. DEC cannot be replaced by the weak energy condition there
+(Remark~\ref{rem:wec}). Special cases and related facts were known. By the theorem of~\cite{MMS2} quoted above, which extends a result of Baumgarte and Rendall~\cite{BR}, a static spherically symmetric spacetime with a regular centre and SEC contains no black-hole region.
+According to Magli~\cite{Magli97}, such theorems show that no nonsingular spherically symmetric interior that matches the Schwarzschild metric inside the horizon satisfies SEC or DEC.
+Klinkhamer~\cite{Klink} gives a vacuum metric without curvature singularity that agrees with the Schwarzschild metric down to a radius $b$ with $0<b<2M$. At $r=b$ it degenerates, and, as noted there, it does not describe a smooth Lorentzian manifold. So Theorem~\ref{thm:S} does not apply to it.
+Maeda~\cite[Section~3.1]{Maeda} notes that the conservation theorem for DEC excludes matter that fills the hole from the event horizon on. Theorem~\ref{thm:S} also starts from the conservation theorem,
+and it assumes no symmetry of $\hat g$. Together with Theorem~\ref{thm:KN} it gives a sharp
+dichotomy: \emph{the exterior and the black-hole region down to the inner horizon of a Kerr--Newman black hole embed
+in a geodesically complete spacetime with the dominant energy condition if and only if $(a,Q)\ne(0,0)$}. In this family
+the energy condition enforces the singularity exactly when no Cauchy horizon separates it from the regular part.
+
+The exception is unstable. For small $(a,Q)\ne(0,0)$ the hypersurface $\{r=r_2,\ |t|\le T\}$ of the Kerr--Newman black hole lies in
+block II, and as $(a,Q)\to(0,0)$ its data converge to those of $H$. By Theorem~\ref{thm:KN} it is contained in a complete
+spacetime with both energy conditions. So an arbitrarily small charge or angular momentum is enough to make the healing possible.
+
+The tool behind Theorems~\ref{thm:KN} and~\ref{thm:collapse} is a relative existence theorem.
+
+\begin{theorem}[Filling]\label{thm:fill}
+Let $\Surf$ be the sphere $S^2$ or the torus $T^2$, let $X_*>0$, and let
+\begin{equation}\label{collar}
+g_0=-f_0^2(dt+w_0\,d\varphi)^2+e^{2\mu_0}(dX^2+dy^2)+b_0^2\,d\varphi^2,\qquad f_0>0,
+\end{equation}
+be a smooth Lorentzian metric on $\R\times(-X_*,X_*)\times\Surf$ whose coefficients depend on $(X,y)$ only. Here
+$\varphi\in\R/2\pi$; for the torus $y\in\R/2\pi$, and for the sphere $y=\theta\in[0,\pi]$ is the polar angle. Suppose
+that $g_0$ satisfies SEC and DEC where $X\ge0$. Let $\cB$ be the solid region obtained by filling $\Surf$:
+\[
+\begin{aligned}
+\cB&=\{x\in\R^3:|x|<e^{X_*}\},& X&=-\log|x|&&(S^2);\\
+\cB&=\{x\in\R^2:|x|<e^{X_*}\}\times S^1,& X&=-\log|x|,\ y=\arg x&&(T^2).
+\end{aligned}
+\]
+Then there is a smooth metric $g=-f^2(dt+\omega)^2+h$ on $\R\times\cB$, invariant under $\partial_t$ and
+$\partial_\varphi$, with $f>0$ and $h$ Riemannian, such that
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $g=g_0$ for $X\le0$;
+\item $g$ satisfies SEC and DEC for $X\ge0$, and strictly for $X>0$;
+\item some orbit of $\partial_\varphi$ in $X>0$ is a closed timelike curve.
+\end{enumerate}
+\end{theorem}
+
+``Strictly'' means that the inequalities are strict for all nonzero causal vectors. There is no size, mass or
+smallness assumption in Theorem~\ref{thm:fill}. If the symmetry under $\partial_\varphi$ is given up, the form \eqref{collar} is not needed either.
+
+\begin{theorem}[Filling without symmetry]\label{thm:general}
+Let $N$ be a compact connected orientable three-manifold with nonempty boundary $\Surf$, let $X$ be a collar coordinate with $X=0$ on
+$\Surf$ and $X>0$ inside, and let $\hat N$ be $N$ with an outer collar $\{-X_*<X\le0\}$ attached. Let
+$g_0=-f_0^2(dt+\omega_0)^2+h_0$ with $f_0>0$ and $h_0$ Riemannian be a smooth stationary metric on $\R\times\{|X|<X_*\}$ that satisfies SEC
+and DEC where $X\ge0$. Then there is a smooth stationary metric $g=-f^2(dt+\omega)^2+h$ on $\R\times\hat N$, with $f>0$ and $h$
+Riemannian, such that $g=g_0$ for $X\le0$, SEC and DEC hold strictly for $X>0$, and there is a closed timelike curve in $X>0$.
+\end{theorem}
+
+So if a stationary region with $\partial_t$ timelike satisfies SEC and DEC near its boundary, the two conditions put no further restriction on what its boundary data can be. For time-symmetric
+initial data the corresponding statement is false: by the theorem of Shi and Tam~\cite{ShiTam} a compact region with nonnegative scalar curvature has nonnegative
+Brown--York mass if its boundary spheres have positive Gauss and mean curvature.
+
+Finster and Nardmann~\cite[Section~3.4]{FN} ask for the following: given a Lorentzian metric that satisfies the dominant energy condition on a suitable closed set
+$A$, find a metric that equals it on $A$ and satisfies the condition everywhere. Theorem~\ref{thm:general} treats one case of this question, also for SEC. There $A$ is the complement of a core $\R\times N$ with $N$ compact and orientable, and the metric is
+stationary with $\partial_t$ timelike and satisfies SEC and DEC also on a collar inside the core. If DEC is assumed on $A$ only, an extension need not exist: if the energy density vanishes at the boundary of $A$ and has a nonzero normal derivative there, then it is negative just
+outside $A$ for every smooth extension. For stationary vacuum exteriors that approach a Schwarzschild metric of any real mass at the rate assumed in \cite[Theorem~4]{DA}, for example Kerr metrics, complete examples
+with both conditions were constructed there, with a transition layer at a large distance from the body. Theorem~\ref{thm:general} needs neither vacuum nor asymptotic flatness, and the
+boundary can be any closed orientable surface near which $\partial_t$ is timelike and SEC and DEC hold.
+
+The next two theorems say what the matter behind the inner horizon cannot be, and Theorem~\ref{thm:matter} says what it can be. Rotating matter is called \emph{circular} if nothing flows from one orbit of the
+symmetry to another. Let $\cB$ be a ball with the rotations about an axis, or the product of a disc and a circle with the rotations of the circle, and let $\partial_\varphi$ generate them. We call a
+smooth metric on $\R\times\cB$ a \emph{circular filling} if it is invariant under $\partial_t$ and $\partial_\varphi$, if at each point these two vectors span a subspace that contains
+a timelike vector, and if $T$ maps this subspace to itself.
+
+\begin{theorem}[Circular interiors violate the strong energy condition]\label{thm:circ}
+Let $M>0$ and $0<a^2+Q^2\le M^2$. In a block III replace the part $r\le r_0$, for some $0<r_0<r_-$, by a circular filling with $\cB$ a ball, or, if $a\ne0$, replace a solid torus around
+the ring by a circular filling with $\cB=\mathrm{(disc)}\times S^1$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If the null energy condition holds in the filling, then $\partial_\varphi$ is spacelike away from the axis in the whole filled block, and the filled block contains no closed timelike curve.
+So a small solid torus around the ring has no such filling, because $\partial_\varphi$ is timelike on the whole part $r_*<r<0$ of the equatorial plane, for some $r_*<0$, and this part leaves the torus.
+\item The strong energy condition fails at some point of the filling.
+\item On the other hand, for every $\eta>0$ the filling in Theorem~\ref{thm:KN} can be chosen such that at each point of the core
+$|T-T'|\le\eta\,T_{00}$ in the adapted frame, where $T'$ is a pointwise sum of stress tensors of dust and of Maxwell fields.
+\end{enumerate}
+\end{theorem}
+
+Dust, collisionless matter, Maxwell fields, and perfect fluids with $\rho+p\ge0$ and $\rho+3p\ge0$ satisfy SEC, and so do mixtures of them. So by (b) no circular filling with such matter can replace the singularity. The fillings in Theorem~\ref{thm:KN} can satisfy SEC only because they are not circular. Their twist has a component along the meridian surfaces, and the matter carries momentum from one orbit to
+another. By (b) this cannot be avoided in a stationary axisymmetric core that satisfies SEC and has timelike symmetry orbits. Part (c) is a statement about the algebraic form of $T$ at each point. We do not claim that the terms of $T'$ obey field equations of their own. Theorem~\ref{thm:matter} gives field equations, for a different decomposition of $T$.
+
+For static spherical metrics (b) follows from the argument of Mars, Mart\'in-Prats and Senovilla~\cite{MMS2}, who showed that under SEC the lapse does not decrease from a regular centre outwards; see also Zaslavskii~\cite{Zaslavskii}. Part (a) is an application of Proposition~5 of~\cite{DA}. The proof of (b) uses that SEC makes the lapse subharmonic if the slices $t=\mathrm{const}$ are
+spacelike. Ye et al.~\cite{Ye} use this to exclude a second inner horizon, and they assume that the slices are spacelike. Here this follows from (a).
+The static case of their result is due to Yang, Cai and Li~\cite{YCL}, and a version with the Komar integral is in~\cite{YY}. Dust in circular motion was excluded in~\cite{DA2}, by a different inequality, for asymptotically flat circular metrics on $\R^4$ with a regular axis and without surface layers, under the assumptions that coordinates adapted to the two symmetries exist globally and that the orbits of $\partial_\varphi$ are spacelike off the axis.
+
+In the next theorem a \emph{stationary filling} is a smooth metric on $\R\times\cB$, with $\cB$ a ball or a solid torus as above, that continues the Kerr metric smoothly and has the Killing field $K$ named there. No other symmetry is assumed.
+
+\begin{theorem}[No rigid body in Kerr]\label{thm:rigid}
+Let $0<|a|\le M$ and $Q=0$. Suppose that a stationary filling of the ball $r<r_0$, where $0<r_0<r_-$, or of a solid torus around the ring satisfies
+SEC, that $K=\partial_t+\Omega\partial_\varphi$ is a Killing field which is timelike on the closed filled region, and that the matter is at rest
+with respect to $K$, that is, $K$ is an eigenvector of $\Ric$. If the filling is a ball, no such metric exists. If it is a solid torus, then
+$\rho+p_1+p_2+p_3=0$ everywhere in the filled region, where $\rho$ is the energy density and $p_i$ are the principal pressures.
+\end{theorem}
+
+The metric need not be circular here. So no rigidly rotating fluid or elastic body that satisfies SEC and has $\rho+p_1+p_2+p_3>0$ can replace the singularity of a Kerr black hole, by a ball $r<r_0$ or by a solid torus around the ring, if its Killing field $K$ is timelike on the whole closed filled region. The
+fillings that we construct for Theorem~\ref{thm:KN} satisfy SEC strictly inside (Theorem~\ref{thm:fill}(ii)). So for $Q=0$ their matter is not at rest with respect to any such $K$.
+
+Here is matter that is allowed. Consider an elastic solid that carries two currents. As in the usual description of relativistic elasticity~\cite{CQ,BS}, the solid is given by a map $q$ of rank three from the region that it occupies
+to a three-manifold, the \emph{body}, such that the fibres of $q$ are timelike curves, the world lines of the solid. On the body there are given a Riemannian metric $\kappa$ (its relaxed shape), two positive functions $W_\pm$ (its composition)
+and two one-forms $\beta_\pm$ (the vorticity frozen into it). The currents are described by two functions $\phi_\pm$, and there is a Maxwell potential $A$. Let $e>0$ be a constant, let
+$w_\pm=W_\pm\circ q$, $k=q^*\kappa$ and
+\begin{equation}\label{law}
+\begin{gathered}
+p_\pm=d\phi_\pm+q^*\beta_\pm\mp eA,\qquad E_1=\tr_gk,\qquad E_2=\tfrac12\bigl((\tr_gk)^2-|k|_g^2\bigr),\\
+\mathcal L=-(w_++w_-)(E_1+E_2)-\tfrac12\sum_{s=\pm}w_s\,g^{-1}(p_s,p_s)-\tfrac1{16\pi}|dA|^2,\quad |dA|^2=(dA)_{\mu\nu}(dA)^{\mu\nu}.
+\end{gathered}
+\end{equation}
+So $E_1$ is the Lagrangian of a wave map, $E_2$ is the term that Skyrme added to it (Manton~\cite{Manton} discusses the geometry of this energy), and each current is a charged superfluid $w_sp_s$ whose vorticity is pinned to the solid. We call \eqref{law} the \emph{matter law}. It contains the
+constant $e$ only.
+
+\begin{theorem}[A matter law for the core]\label{thm:matter}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For all values of the fields the stress tensor of \eqref{law} satisfies SEC and DEC. The equations for $q$ and $\phi_\pm$ on a given spacetime with given $A$, linearised at any solution with $w_\pm>0$, are
+hyperbolic, and all their characteristic speeds lie in $(0,1]$.
+\item Let $e>0$. The spacetimes in Theorem~\ref{thm:KN} can be chosen such that every core carries fields $q,\phi_\pm,A$, with data $\kappa,W_\pm,\beta_\pm$, that solve the Einstein, Maxwell and matter equations of \eqref{law}. The field
+$dA$ continues the field of the black hole smoothly. The functions $W_\pm$ are positive inside the core and vanish to infinite order at its edge, and so do the stress tensor and the currents of the matter. If $Q=0$, then $A=0$. If $Q\ne0$ and the ring is filled by a solid torus, we assume $e<\frac1{64}$.
+\item If the metric $g_0$ in Theorem~\ref{thm:general} is a vacuum metric for $X\ge0$, then the filling can be chosen such that the same holds with $A=0$.
+\end{enumerate}
+\end{theorem}
+
+With a fixed $e<\frac1{64}$ the law is the same for all black holes and all cores. The data $\kappa,W_\pm,\beta_\pm$ are not. They consist of $14$ functions on the body, as many as the components of the Ricci tensor and of the Maxwell current together, and they are fitted to a metric that is constructed first. We do not claim that a body with prescribed data, for example with a flat relaxed shape, fits into the core. By
+Theorem~\ref{thm:rigid} the solid alone, at rest with respect to $K$, cannot fill a ball in Kerr. The currents carry the momentum.
+
+\subsection{How it works}
+
+Section~\ref{sec:cone} computes the Ricci tensor and describes the set that SEC and DEC allow. Sections~\ref{sec:fill} and~\ref{sec:general} prove the two filling theorems. Sections~\ref{sec:KN} and~\ref{sec:collapse} apply the first one to
+Kerr--Newman black holes and to collapse, and Section~\ref{sec:HP} compares the result with singularity theorems. Sections~\ref{sec:S}
+and~\ref{sec:limits} prove the limits: Theorem~\ref{thm:S} by the uniqueness of vacuum developments, Theorem~\ref{thm:circ} by a maximum principle for the lapse, and Theorem~\ref{thm:rigid} by a flux identity for a Killing
+field. Section~\ref{sec:matter} proves Theorem~\ref{thm:matter}. There the Einstein equation is solved for the data of the matter at each point, and the conservation laws follow from the Bianchi identity and the Killing field. Section~\ref{sec:script} gives numerical samples, which illustrate the proofs and are not part of them.
+
+Write a stationary metric as $g=-f^2(dt+\omega)^2+h$. The twist $F=d\omega$ enters its Ricci tensor in two ways:
+quadratically, through a term that lies in the interior of the set allowed by SEC and DEC, and linearly, through the
+momentum density $\frac1{2f^2}\dv(f^3F)$. A large twist is therefore good, and only the passage from small to
+large twist is dangerous. We make this passage in two moves. First, a thin layer in which $f$ is raised and $h$ is
+contracted by the same small factor adds to the Ricci tensor a large multiple of the Ricci tensor of cold dust at rest,
+at almost no cost in $C^1$. Second, inside this layer we switch on a twist potential
+$\Lambda e^{k(X-\eps)}Y(y)\,d\varphi$. Here $X$ is the depth below the boundary surface, $\eps$ is the thickness of the layer, $k$ is a large wave number,
+$\Lambda$ is the amplitude, and $Y$ is an eigenfunction on the surface (Section~\ref{sec:fill}), chosen so that the second-order part of
+$\dv(f^3F)$ cancels. The momentum density is then at most $Cf|B|$, where $|B|$ is the size of the twist and
+$C$ does \emph{not} depend on the wave number $k$ or on the amplitude $\Lambda$. The dust term and the quadratic term
+$\frac14f^2|B|^2$ together absorb $Cf|B|$ for \emph{every} amplitude. Because the potential grows like $e^{kX}$, it can be
+exponentially small where it is switched on and exponentially large where the layer ends. Behind that point the
+quadratic term dominates, because the core is closed with a twist that vanishes nowhere.
+
+\subsection{What is not claimed}
+
+(1) The theorems concern exact solutions and the logical role of the hypotheses. They do not describe generic collapse.
+For perturbations of rotating black holes with $|a|<M$ the metric is expected to remain continuous up to the inner
+horizon~\cite{DafermosLuk}, and a weak null singularity forms there under the bounds on the event horizon that are assumed in~\cite{LukSbierski}. Stability of the
+healed interiors is not discussed. (2) The metrics are constructed first, and the matter is defined by Einstein's equation. Theorem~\ref{thm:matter} shows that it obeys a local law, but the relaxed shape, the
+composition and the frozen vorticity of the body are chosen to fit the metric. We do not know which bodies given in advance fit, and we do not show that such a core forms or is stable. The equations of the matter are hyperbolic where $w_\pm>0$. This degenerates at the edge of the body, and we do not show that the initial value problem is well posed there. The curvature in the core is very large. Theorems~\ref{thm:circ} and~\ref{thm:rigid} exclude several standard matter models, under the symmetry
+assumptions stated there. They do not exclude cores that depend on time or have less symmetry. In Theorem~\ref{thm:collapse} the star starts to collapse
+because its surface stress is lowered by prescription, not by an equation of state. (3) Nothing here contradicts the
+Hawking--Penrose theorem. On the contrary, that theorem shows that the closed timelike curves in
+Theorem~\ref{thm:collapse} are unavoidable. (4) In Theorem~\ref{thm:collapse} completeness is proved for timelike and null
+geodesics only. (5) Theorem~\ref{thm:fill} assumes the form \eqref{collar} of the metric, without cross terms between $(t,\varphi)$ and
+$(X,y)$. For general data Theorem~\ref{thm:general} applies, but its filling need not be axisymmetric. Both theorems assume that $\partial_t$ is timelike near the
+boundary.
+
+\subsection{Relation to earlier work}\label{sec:earlier}
+
+Newman's paper~\cite{Newman}, which was described above, shows that a closed trapped surface is compatible
+with complete causal geodesics once chronology is given up, and it proposes such spacetimes with closed timelike curves as models of
+collapse. The present paper differs from it in that the exterior and the horizons are those of a
+Kerr--Newman black hole, and the closed timelike curves are confined to the region behind the inner horizon. The earlier paper~\cite{DA} by the same
+author treats isolated systems, that is, stationary spacetimes that are asymptotically flat, geodesically complete and without horizons \cite[Definition~1]{DA}. For these the null energy condition leaves only two cases: the spacetime is globally
+hyperbolic, or a future-directed timelike curve leads from every event to every other event. The spacetimes of Theorems~\ref{thm:KN} and~\ref{thm:collapse} have horizons, and both kinds
+of regions occur in them.
+
+Two results restrict what can lie inside a black hole. Rudnicki~\cite{Rudnicki} gives conditions under which black hole interiors cannot be
+totally vicious. According to \cite{RudnickiKerr}, that paper introduces a condition on null geodesics that end at a
+singularity. In Theorem~\ref{thm:collapse}, and in Theorem~\ref{thm:KN} if $a^2+Q^2<M^2$, no closed timelike curve meets the part of the black-hole region between the horizons, so the black-hole region is not totally vicious. If $a^2+Q^2=M^2$, there is no such part, and
+closed timelike curves fill the whole block III behind the horizon. Ye et al.~\cite{Ye} consider stationary axisymmetric black holes with compact horizon sections and a reflection symmetry in $(t,\varphi)$, for which $\partial_\varphi$ is spacelike off the axis. They show that under SEC there is
+at most one nondegenerate inner Killing horizon on each connected branch of the interior. The black holes of
+Theorem~\ref{thm:KN} have one, at $r=r_-$, if $a^2+Q^2<M^2$.
+
+That a strongly twisted (non-integrable) distribution favours both energy conditions was shown by
+Nardmann. Theorem~0.5 of~\cite{Nardmann} produces, on almost every manifold, a metric that satisfies both conditions on a
+given compact set. It has no boundary values, and the global conditions on a noncompact manifold and geodesic
+completeness are left open there \cite[Remarks~8.5]{Nardmann}. Theorem~\ref{thm:fill} is a relative version with
+prescribed boundary values. Its proof uses an exponentially growing eigenmode and an estimate that
+holds for every amplitude of the twist. Theorem~4 of~\cite{DA} gives complete stationary spacetimes that satisfy
+both conditions and agree near infinity with prescribed stationary vacuum exteriors of suitable falloff. Its proof already uses a thin layer of dust \cite[Section~7.3]{DA}, but at
+a large distance from the body, where the twist is a small perturbation. Theorem~\ref{thm:fill} starts from data at a given surface, with no
+smallness. Theorem~\ref{thm:general} needs no symmetry except the timelike Killing field $\partial_t$; in
+the core it uses, like \cite{Nardmann}, an h-principle. The question whether metrics with DEC on a closed set can be extended with DEC was asked by Finster and
+Nardmann~\cite[Section~3.4]{FN}.
+
+Interiors of the Kerr metric have a long history, which includes the disc of Israel~\cite{Israel70}. Kyriakopoulos~\cite{Kyr} gives metrics that match the Kerr metric on a spheroid $r=k$, which may lie inside the inner horizon; in the plotted examples $|a|>M$. For suitable parameters they satisfy the weak and
+strong, but, by the computation given there, not the dominant energy condition. They are regular for $0\le r\le k$; the
+surface $r=0$ is a spheroid of positive area (the function $\sqrt F$ of that paper equals $(1-\sin1)k$ there), not a
+centre, and completeness is not addressed. Hern\'andez-Pastora and Herrera~\cite{HPH} and Majidi~\cite{Majidi} give sources of the Kerr metric and report energy conditions for them. These are models of
+stars or planets whose surface lies outside the horizon, so they do not replace a singularity inside a black hole. Elastic matter was used by Magli, for sources of the Kerr metric that consist of an elastic body and a shell of elastic
+stress on its surface~\cite{Magli95}, and for black-hole interiors that satisfy the weak energy condition and match the Schwarzschild metric inside the horizon~\cite{Magli97}. A preprint of Baron~\cite{Baron} proposes to join a
+G\"odel-like metric to the Kerr metric near the inner horizon, with closed timelike curves behind the event horizon; its abstract states no energy condition and no completeness. Meyler~\cite{Meyler} formulates the matching problem for a toroidal fluid core in the Kerr metric with $|a|>M$ and leaves open whether the weak energy condition can hold in a
+whole layer. Gunara~\cite{Gunara} determines when certain deformations of the Kerr--Newman metric near the ring are complete for timelike geodesics; no energy condition is considered. Rotating regular cores that match the Kerr metric were given by Masa and Zanchin~\cite{MZ}, who find that their matter violates the weak energy condition for all $a\ne0$,
+and in a preprint of Drossos~\cite{Drossos}, whose abstract states the radial pressure $-\rho$ and no energy condition. Regular black holes with the weak energy condition and their need for topology
+change were discussed by Borde~\cite{Borde}. In the spacetime of Theorem~\ref{thm:collapse} a curve in Figure~\ref{fig:penrose} from the centre of the star through $P$ to the centre of the core represents a
+three-sphere, but by part~(e) such a three-sphere is not spacelike. The bounce of a charged shell inside $r_-$ is
+classical~\cite{CI,Boulware}. Krasi\'nski and Bolejko~\cite{KB06,KB07} study balls of charged dust that pass through the tunnel of the Reissner--Nordstr\"om solution. For the weakly charged balls
+in~\cite{KB07} they find that there is always a singularity, a shell crossing, or a time with negative energy density. Time machines whose matter has positive energy are known: Schein and Aichelburg~\cite{SA}
+join two charged shells by a Reissner--Nordstr\"om black hole, Krasnikov~\cite{Krasnikov} gives a time machine that respects the weak energy condition and is itself free of singularities, in a universe of Friedmann type with cosmological singularities, and Ori~\cite{Ori} an asymptotically flat one made of vacuum and
+dust. These papers concern closed timelike curves, not the removal of black-hole singularities.
+
+Some solutions with NUT charge have horizons and closed timelike curves but no curvature singularity. Cl\'ement, Gal'tsov and Guenouche~\cite{CGG} show that the Taub--NUT vacuum spacetime, extended through both horizons
+and without periodic time, is geodesically complete if geodesics are continued through the Misner strings on the axis. These strings reach infinity. For wormholes with rotation and NUT charge, Cl\'ement and Gal'tsov~\cite{CG} find
+that the strings, read as matter, violate the null energy condition. In five dimensions Gibbons and Herdeiro~\cite{GH} show that certain charged supersymmetric solutions with large angular momentum are asymptotically flat, free of singularities
+and complete for causal geodesics; they satisfy DEC, and their closed timelike curves are not hidden behind a horizon. None of these solutions contains the horizons of a Kerr--Newman black hole.
+
+Complete black holes with SEC and DEC and without closed timelike curves were known in the extremal charged case. Let a shell of charged dust with rest mass $m$, $0<m<M$, have a flat interior and the
+Reissner--Nordstr\"om metric with $Q^2=M^2$ outside. Its radius $R$ obeys $\sqrt{1+\dot R^2}=\beta_{\rm in}$ with $m\beta_{\rm in}=M-\frac{M^2-m^2}{2R}$. So the shell comes from infinity, turns at $R=\frac{M+m}2<M$, behind the horizon, and
+escapes to infinity in the next asymptotically flat region. Along the whole motion $m\beta_{\rm out}=m\beta_{\rm in}-\frac{m^2}R=M-\frac{M^2+m^2}{2R}>0$, so the area radius grows from the shell outwards, the outer part is $\{r>R\}$, and the singularity
+is not part of the spacetime. This is the example of Boulware~\cite{Boulware} that Cho, Kastor and Traschen~\cite{CKT} describe as a regular extremal black hole; see also Pr\'oszy\'nski~\cite{Pro}. It contains no closed trapped surface: the area radius does not decrease along outgoing radial light rays, so on a closed
+surface the outgoing null expansion is nonnegative where the null coordinate that is constant along these rays is smallest. The matter of this example is a distribution on the shell, with
+positive density. The other regular black holes in~\cite{CKT} have a de Sitter core. The abstract of~\cite{CKT} says that they satisfy SEC, but in the core $\Ric=\Lambda g$ with $\Lambda>0$, so SEC fails there. Kehle and Unger~\cite{KU} construct the smooth collapse of charged collisionless matter to an extremal black hole without trapped surfaces. For $a=0$ and $Q^2=M^2$, what Theorem~\ref{thm:KN} adds is smooth matter behind the
+horizon that leaves the exterior and the horizons unchanged.
+
+\section{Stationary metrics and the energy cone}\label{sec:cone}
+
+\subsection{The Ricci tensor}
+
+Let $h$ be a Riemannian metric, $f>0$ a function and $\omega$ a one-form on a three-manifold $N$, and let
+\begin{equation}\label{stat}
+g=-f^2(dt+\omega)^2+h\qquad\text{on }\R\times N .
+\end{equation}
+If $(\bar e_i)$ is an orthonormal frame of $h$, then $e_0=f^{-1}\partial_t$, $e_i=\bar e_i-\omega(\bar e_i)\partial_t$ is an
+orthonormal frame of $g$; we call it the adapted frame. Let $F=d\omega$ and let $B$ be the vector with
+$F_{ij}=\epsilon_{ijk}B_k$, so that $|B|^2=\frac12\sum F_{ij}^2$ and $\sum_kF_{ik}F_{jk}=|B|^2\delta_{ij}-B_iB_j$. The last
+two expressions do not depend on an orientation. We call $B$ the twist vector of $\omega$; the script letter $\cB$ always denotes a filled region. $\nabla$ is the connection of $h$
+and $\lap=\tr_h\nabla^2$.
+
+\begin{lemma}\label{lem:Ricci}
+In the adapted frame
+\begin{equation}\label{Ricci}
+\begin{aligned}
+R_{00}&=\frac{\lap f}{f}+\tfrac12f^2|B|^2,\qquad
+R_{0j}=\frac1{2f^2}\sum_i\nabla_i\bigl(f^3F_{ij}\bigr),\\
+R_{ij}&=\Ric^h_{ij}-\frac{\nabla^2_{ij}f}{f}+\tfrac12f^2\bigl(|B|^2\delta_{ij}-B_iB_j\bigr).
+\end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $\vartheta^0=f(dt+\omega)$, let $(\vartheta^i)$ be the dual frame of $(\bar e_i)$, and let $\gamma^i{}_j$ be its
+connection forms. Since $d\vartheta^0=f^{-1}df\wedge\vartheta^0+fF$, the connection forms of $g$ are
+$\omega^0{}_i=\omega^i{}_0=f^{-1}f_i\vartheta^0+\frac12fF_{ij}\vartheta^j$ and
+$\omega^i{}_j=\gamma^i{}_j+\frac12fF_{ij}\vartheta^0$. Inserting them into
+$\Omega^a{}_b=d\omega^a{}_b+\omega^a{}_c\wedge\omega^c{}_b$ and contracting gives \eqref{Ricci}. The formulas were also
+compared with a brute-force computation in exact rational arithmetic (Section~\ref{sec:script}).
+\end{proof}
+
+\subsection{The cone \texorpdfstring{$\cC$}{C}}
+
+For a symmetric bilinear form $R$ on Minkowski space $(\R^{1,3},\eta)$ put $G_R=R-\frac12(\tr_\eta R)\eta$, and let
+\[
+\cC=\{R:\ R(v,v)\ge0\ \text{and}\ G_R(v,w)\ge0\ \text{for all future causal }v,w\}.
+\]
+This is a closed convex cone, invariant under Lorentz transformations. A spacetime satisfies SEC and DEC if and only if at
+each point the matrix of its Ricci tensor in an orthonormal frame lies in $\cC$. The matrix lies in $\interior\cC$ if and only
+if both inequalities are strict for nonzero $v,w$. We write $\Id$ for the form with matrix $\delta_{ab}$. Since
+$G_{\Id}=2\,e^0\otimes e^0$, $\Id$ is the Ricci tensor of dust at rest. For $B\in\R^3$ let $\cQ(B)$ be the form
+\[
+\cQ_{00}=\tfrac12|B|^2,\qquad\cQ_{0i}=0,\qquad\cQ_{ij}=\tfrac12\bigl(|B|^2\delta_{ij}-B_iB_j\bigr),
+\]
+so that the quadratic terms in \eqref{Ricci} are $\cQ(fB)$. For a matrix $E$ let $|E|=\max|E_{ab}|$.
+
+\begin{lemma}\label{lem:cone}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $|E|\le e$, then $E+6e\,\Id\in\cC$. In particular $\Id\in\interior\cC$.
+\item $\cQ(B)-\frac14|B|^2\,\Id\in\cC$.
+\item $|\cQ(B+B')-\cQ(B)-\cQ(B')|\le2|B||B'|$.
+\end{enumerate}
+Consequently, if $R_0\in\cC$, $|E|\le e$ and $c+\frac14|B|^2-6e>0$, then $R_0+c\,\Id+\cQ(B)+E\in\interior\cC$.
+\end{lemma}
+
+\begin{proof}
+(a) Let $v=(1,n)$, $w=(1,m)$ with $|n|,|m|\le1$. By Cauchy--Schwarz
+$|E(v,v)|\le e(\sum|v_a|)^2\le4e(1+|n|^2)\le6e\,\Id(v,v)$. Also $|E(v,w)|\le(1+\sqrt3)^2e$, $|\tr_\eta E|\le4e$ and
+$|\eta(v,w)|\le2$, so $|G_E(v,w)|\le(4+2\sqrt3+4)e<12e=6e\,G_{\Id}(v,w)$.
+(b) Rotate so that $B=|B|e_1$. The form is $\frac14|B|^2\operatorname{diag}(1,-1,1,1)$; its trace $\tr_\eta$ vanishes, so it
+equals its own $G$. For future causal $v,w$ we have $v_0w_0-v_1w_1+v_2w_2+v_3w_3\ge v_0w_0-|\vec v||\vec w|\ge0$.
+(c) The entries of the difference are $B\cdot B'$ and $B\cdot B'\delta_{ij}-\frac12(B_iB'_j+B'_iB_j)$.
+The last statement follows by adding (a) and (b).
+\end{proof}
+
+\begin{remark}\label{rem:matter}
+$G_{\cQ(B)}=\frac12|B|^2e^0\otimes e^0+\mathsf M$, where $\mathsf M_{00}=|\beta|^2$, $\mathsf M_{0i}=0$,
+$\mathsf M_{ij}=|\beta|^2\delta_{ij}-2\beta_i\beta_j$ with $\beta=\frac12B$ is $8\pi$ times the Maxwell stress tensor of the
+magnetic field $\beta$. A strongly twisted region therefore looks like cold dust threaded by magnetic flux. No tension exceeds
+the energy density.
+\end{remark}
+
+\subsection{Static perturbations}
+
+\begin{lemma}\label{lem:static}
+Let $g_0=-f_0^2(dt+\omega_0)^2+h_0$ be a smooth stationary metric on $\R\times N$, let $K\subset N$ be compact and $D_0>0$.
+There is a constant $C$ such that for every $C^2$ function $\psi$ near a point of $K$ at which $|\psi|\le\frac12$ and
+$|d\psi|\le D_0$, the metric
+\begin{equation}\label{gpsi}
+g_\psi=-f_0^2(1+\psi)^2(dt+\omega_0)^2+(1-\psi)^2h_0
+\end{equation}
+satisfies $\Ric(g_\psi)=\Ric(g_0)+(\lap\psi)\,\Id+E$ there, with $|E|\le C(|\psi|+|d\psi|+|\psi||\nabla^2\psi|)$. Here $\lap$,
+$\nabla$ and the norms refer to $h_0$, and each Ricci tensor is written in the adapted frame of its own metric, $e_0/(1+\psi)$,
+$e_i/(1-\psi)$ for $g_\psi$. If $g_0$ is the Minkowski metric, then $\Ric(g_{\eta\psi})=\eta(\lap\psi)\Id+O(\eta^2)$ as
+$\eta\to0$, uniformly on compact sets.
+\end{lemma}
+
+\begin{proof}
+Put $\sigma=\log(1-\psi)$. For $h=e^{2\sigma}h_0$ in dimension three
+\[
+\begin{aligned}
+\Ric^h&=\Ric^{h_0}-\nabla^2\sigma-(\lap\sigma)h_0+d\sigma\otimes d\sigma-|d\sigma|^2h_0,\\
+\nabla_h^2f&=\nabla^2f-d\sigma\otimes df-df\otimes d\sigma+\langle d\sigma,df\rangle h_0 .
+\end{aligned}
+\]
+By Lemma~\ref{lem:Ricci} the components of $\Ric(g_\psi)$ are therefore of the form $A(\psi,d\psi)+L(\psi)[\nabla^2\psi]$ with
+$A$ and $L$ depending smoothly on their arguments and on the point. At $\psi=0$, $d\psi=0$ we have
+$\nabla^2\sigma=-\nabla^2\psi$ and $\nabla^2(f_0(1+\psi))=\nabla^2f_0+f_0\nabla^2\psi$. Hence $R_{00}$ gains $\lap\psi$, and
+$R_{ij}$ gains $\nabla^2_{ij}\psi+(\lap\psi)\delta_{ij}-\nabla^2_{ij}\psi=(\lap\psi)\delta_{ij}$, while $F$ is unchanged. So
+$A(0,0)=\Ric(g_0)$ and $L(0)[\nabla^2\psi]=(\lap\psi)\Id$, and Taylor's formula gives the claim. For the Minkowski metric the
+linearised Ricci tensor contains second derivatives only.
+\end{proof}
+
+\section{The filling theorem}\label{sec:fill}
+
+This section proves Theorem~\ref{thm:fill}. Constants $C$, $c>0$ may change from line to line. They depend on $g_0$ and, once
+the parameter $A$ below is fixed, on $A$ and on the choice of background in the core, but never on $k$ or $\Lambda$.
+
+\subsection{Eigenmodes}
+
+\begin{lemma}\label{lem:modes}
+For the torus let $k\in\N$ and $Y(y)=\cos ky$. For the sphere let $l$ be odd, $k=\sqrt{l(l+1)}$ and
+$Y(\theta)=\sin\theta\,\partial_\theta P_l(\cos\theta)=-\sin^2\!\theta\,P_l'(\cos\theta)$, where $P_l$ is the Legendre
+polynomial.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\alpha=e^{kX}Y$ satisfies $\alpha_{XX}+\alpha_{yy}=0$ (torus),
+$\alpha_{XX}+\alpha_{\theta\theta}-\cot\theta\,\alpha_\theta=0$ (sphere).
+\item For the sphere $Y\,d\varphi$ is a smooth one-form on $S^2$, and $W:=(k^2Y^2+Y_\theta^2)/\sin^2\theta$ satisfies
+$\frac12k^2l\le W\le k^4$.
+\item For each $j$ the $C^j$ norm of $Y\,d\varphi$ on $\Surf$ is at most a power of $k$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The torus is clear. For the sphere put $P(\theta)=P_l(\cos\theta)$. Legendre's equation
+$P_{\theta\theta}+\cot\theta P_\theta+k^2P=0$ gives $Y_\theta=\cos\theta P_\theta+\sin\theta P_{\theta\theta}=-k^2\sin\theta P$,
+and then $Y_{\theta\theta}=\cot\theta Y_\theta-k^2Y$, which is (a). On the unit sphere
+$\sin^2\!\theta\,d\varphi=x_1dx_2-x_2dx_1$, so $Y\,d\varphi=-P_l'(x_3)(x_1dx_2-x_2dx_1)$ is smooth, and (c) follows from
+$|P_l|\le1$ on $[-1,1]$ and Markov's inequality for derivatives of polynomials. Moreover $W=k^2(P_\theta^2+k^2P^2)$ and
+$\partial_\theta(P_\theta^2+k^2P^2)=-2\cot\theta P_\theta^2$. So $W$ is largest at the poles, where it equals $k^4$, and
+smallest on the equator. There $P=0$ because $l$ is odd, and $W=k^2P_l'(0)^2=k^2l^2P_{l-1}(0)^2$. For $l-1=2n\ge2$ we have
+$P_{2n}(0)^2=16^{-n}\binom{2n}n^2\ge\frac1{4n}$, so $l^2P_{l-1}(0)^2\ge\frac{l^2}{2(l-1)}\ge\frac l2$; for $l=1$ the value is
+$1$.
+\end{proof}
+
+\begin{lemma}\label{lem:twist}
+Let $h=e^{2\nu}(dX^2+dy^2)+\beta^2d\varphi^2$ and $\omega=\alpha\,d\varphi$ with $f,\nu,\beta,\alpha$ depending on $(X,y)$ only.
+Then $|B|=e^{-\nu}|\nabla\alpha|/\beta$ with $|\nabla\alpha|^2=\alpha_X^2+\alpha_y^2$; the components $R_{0X}$, $R_{0y}$ vanish;
+and, with $\Pi=f^3/\beta$, in the unit frame
+\begin{equation}\label{mom}
+R_{0\varphi}=\frac{e^{-2\nu}}{2f^2}\bigl[\partial_X(\Pi\alpha_X)+\partial_y(\Pi\alpha_y)\bigr].
+\end{equation}
+If $\alpha=\Lambda e^{kX}Y$ is a mode from Lemma~\ref{lem:modes}, then
+\begin{equation}\label{key}
+|R_{0\varphi}|\le\tfrac12e^{-\nu}\,|\nabla\log\hat\Pi|\;f|B|,\qquad \hat\Pi=\Pi\ \text{(torus)},\quad
+\hat\Pi=\Pi\sin\theta\ \text{(sphere)}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The first part is \eqref{Ricci} for $F=d\alpha\wedge d\varphi$, since $\sqrt{\det h}\,f^3F^{X\varphi}=\Pi\alpha_X$ and
+$\sqrt{\det h}\,f^3F^{y\varphi}=\Pi\alpha_y$. For a mode on the torus the bracket is $\nabla\Pi\cdot\nabla\alpha$. On the sphere
+it is $\frac1{\sin\theta}\bigl[\hat\Pi(\alpha_{XX}+\alpha_{\theta\theta}-\cot\theta\,\alpha_\theta)+\nabla\hat\Pi\cdot\nabla\alpha\bigr]
+=\frac1{\sin\theta}\nabla\hat\Pi\cdot\nabla\alpha$. In both cases
+\[
+|R_{0\varphi}|\le\frac{e^{-2\nu}}{2f^2}\,\Pi\,|\nabla\log\hat\Pi|\,|\nabla\alpha|
+=\tfrac12e^{-\nu}|\nabla\log\hat\Pi|\;f\,\frac{e^{-\nu}|\nabla\alpha|}{\beta}.\qedhere
+\]
+\end{proof}
+
+The point of \eqref{key} is that its right-hand side contains neither $k$ nor $\Lambda$ except through $|B|$.
+
+\subsection{Step 1: a layer of cold dust}
+
+For $A\ge1$ put $\eps=1/A$ and
+\begin{equation}\label{psi}
+\psi_A(X)=A\int_0^X(X-s)\,e^{1-\eps/s}\,ds\quad(X>0),\qquad\psi_A(X)=0\quad(X\le0).
+\end{equation}
+This function is smooth, and $\psi_A''=Ae^{1-\eps/X}$ is increasing on $(0,\eps]$ with $\psi_A''(\eps)=A$. Hence for
+$0<X\le\eps$
+\begin{equation}\label{psiineq}
+\psi_A'\le X\psi_A'',\qquad\psi_A\le\tfrac12X^2\psi_A'',\qquad\psi_A'\le1,\qquad\psi_A\le\tfrac12\eps,\qquad
+\psi_A''\ge\frac Ae\ \text{ on }[\tfrac\eps2,\eps],
+\end{equation}
+where $e=\exp(1)$. Fix $X_1\in(0,X_*)$ and $m_0>0$ with $|dX|^2_{h_0}=e^{-2\mu_0}\ge2m_0$ on $[0,X_1]\times\Surf$, and let $g_A$ be the metric
+\eqref{gpsi} with $\psi=\psi_A(X)$. We have $\lap\psi_A=|dX|^2\psi_A''+\psi_A'\lap X\ge(2m_0-C\eps)\psi_A''$, $|d\psi_A|\le C$
+and $|\nabla^2\psi_A|\le C(\psi_A''+\psi_A')\le C/\eps$. So the error in Lemma~\ref{lem:static} is at most
+$C(\eps^2+\eps+\eps^2/\eps)\psi_A''\le C\eps\psi_A''$, and by Lemma~\ref{lem:cone}(a), for all large $A$,
+\begin{equation}\label{dust}
+\Ric(g_A)\in\Ric(g_0)+m_0\psi_A''\,\Id+\cC\qquad(0<X\le\eps).
+\end{equation}
+Here and below, two Ricci tensors are compared through the components in the adapted frames of their metrics.
+
+\subsection{Step 2: the twist costs a bounded amount}
+
+On $0<X\le\eps$ write $g_A=-f^2(dt+w_0d\varphi)^2+h$ with $f=f_0(1+\psi_A)$, $h=(1-\psi_A)^2h_0$, and let $B_0$ be its twist
+vector. Add to $w_0d\varphi$ the one-form $\alpha\,d\varphi$ with $\alpha=\Lambda e^{k(X-\eps)}Y$, and let $B_1$ be the twist
+vector of $\alpha\,d\varphi$. In the notation of Lemma~\ref{lem:twist}, $\hat\Pi=f^3/\bigl((1-\psi_A)b_0\bigr)$ for the torus and
+$\hat\Pi=f^3/\bigl((1-\psi_A)\hat b_0\bigr)$ for the sphere, where $b_0=\hat b_0\sin\theta$. Because $h_0$ is a smooth metric near
+the axis, $\hat b_0$ is a smooth positive function on the collar. Since $\psi_A\le\frac12$ and $\psi_A'\le1$, the quantity
+$\frac12e^{-\nu}|\nabla\log\hat\Pi|$ is bounded on $0<X\le\eps$ by a constant that does not depend on $A$, $k$ or $\Lambda$. The
+components $R_{0j}$ depend linearly on $\omega$, and $f^2|B_0||B_1|\le Cf|B_1|$. Lemma~\ref{lem:twist} and
+Lemma~\ref{lem:cone}(c) therefore give
+\begin{equation}\label{twistcost}
+\Ric=\Ric(g_A)+\cQ(fB_1)+E',\qquad|E'|\le C_1f|B_1|,
+\end{equation}
+where $C_1$ depends only on $g_0$. (On the axis of the sphere this holds by continuity.) By \eqref{dust} and
+Lemma~\ref{lem:cone}, with $x=f|B_1|$,
+\begin{equation}\label{absorb}
+\Ric\in\Ric(g_0)+\bigl(m_0\psi_A''+\tfrac14x^2-6C_1x\bigr)\Id+\cC\subset\Ric(g_0)+\bigl(m_0\psi_A''-36C_1^2\bigr)\Id+\cC .
+\end{equation}
+Now fix $A$ so large that \eqref{dust} holds, $2\eps<X_1$, and $m_0A/e\ge36C_1^2+1$. By \eqref{psiineq} the coefficient of $\Id$
+is then at least $1$ on $\frac\eps2\le X\le\eps$, \emph{for every $k$ and every $\Lambda$}.
+
+\subsection{Step 3: the whole construction}
+
+Choose a rotation-invariant triple $(f_c,h_c,\omega_c)$ of a positive function, a Riemannian metric and a one-form on $\cB$,
+smooth and equal to $\bigl(f_0(1+\psi_A),(1-\psi_A)^2h_0,w_0d\varphi\bigr)$ for $X\le\eps+\eps'$ with some small $\eps'>0$. This is
+possible because positive functions and Riemannian metrics form convex sets. The triple is fixed from now on. We look for
+\begin{equation}\label{ansatz}
+g=-f_c^2(dt+\omega_c+\Lambda\hat\omega_k)^2+h_c,\qquad\Lambda=e^{k\eps/4}.
+\end{equation}
+Let $s=k(X-\eps)$ and $\varrho=e^{-(X-\eps)}$. Choose smooth cutoffs with values in $[0,1]$:
+$\chi(X)=0$ for $X\le\frac\eps2$ and $1$ for $X\ge\frac{5\eps}8$; $\zeta(s)=1$ for $s\le1$ and $0$ for $s\ge2$; $\xi(s)=0$ for
+$s\le0$ and $1$ for $s\ge1$. For the sphere let $\varpi=\varrho\sin\theta$, $z=\varrho\cos\theta$. Put
+\begin{equation}\label{omegahat}
+\hat\omega_k=
+\begin{cases}
+\chi\zeta e^{s}Y\,d\varphi+\frac12\xi\varrho^2\,dy&\text{(torus)},\\[2pt]
+\bigl[\chi\zeta e^{s}Y-(1-\zeta)\varpi^2\bigr]d\varphi+\xi\varpi^2\,dz&\text{(sphere)}.
+\end{cases}
+\end{equation}
+For $X\le\eps$ this is $\chi e^{k(X-\eps)}Y\,d\varphi$. For $s\ge2$ it is $\frac12\varrho^2dy$ or $-\varpi^2d\varphi+\varpi^2dz$.
+Both are smooth at $\varrho=0$, where $\varrho,y$ are polar coordinates and $\varpi,\varphi,z$ cylindrical ones. So $g$ is a
+smooth stationary axisymmetric metric on $\R\times\cB$.
+
+\begin{lemma}\label{lem:nonzero}
+There are constants $c>0$ and $m$, independent of $k$, such that on $\{X\ge\eps\}$, for all large $k$, the twist vector $\hat B$
+of $\hat\omega_k$ satisfies $|\hat B|\ge ck^{-2}$ and $|\hat B|+|\nabla\hat B|\le k^m$.
+\end{lemma}
+
+\begin{proof}
+On $\{X\ge\eps\}$ the metric $h_c$ is uniformly equivalent to the flat metric $d\varrho^2+\varrho^2dy^2+d\varphi^2$ or
+$d\varpi^2+\varpi^2d\varphi^2+dz^2$, so we may use the latter to measure $d\hat\omega_k$. The upper bound follows from
+Lemma~\ref{lem:modes}(c). Split $d\hat\omega_k$ into its part containing $d\varphi$ (poloidal) and the rest (toroidal). These parts
+are orthogonal.
+
+\emph{Torus.} For $0\le s\le1$ the poloidal part is $ke^s(\cos ky\,dX-\sin ky\,dy)\wedge d\varphi$, of norm at least $k$. For
+$s\ge1$ the toroidal part is $\varrho\,d\varrho\wedge dy$, the area form of the disc, of norm $1$.
+
+\emph{Sphere.} For $0\le s\le1$ the poloidal part is $d(e^sY)\wedge d\varphi$, of norm at least $W^{1/2}\ge1$ by
+Lemma~\ref{lem:modes}(b). For $s\ge2$ the poloidal part is $-2\varpi\,d\varpi\wedge d\varphi$, of norm $2$. Let $1\le s\le2$, so
+that $\frac12\le\varrho\le1$. The toroidal part is $2\varpi\,d\varpi\wedge dz$, of norm $2\varpi\ge\sin\theta$. This is at least
+$\frac12k^{-2}$ unless $\sin\theta<\frac12k^{-2}$. In the latter case write the $d\varphi$-component of $\hat\omega_k$ as
+$-\sin^2\!\theta\,G$ with $G=\zeta e^sP_l'(\cos\theta)+(1-\zeta)\varrho^2$. Since $l$ is odd, $P_l'(\pm1)=\frac12k^2$; since
+$|P_l''|\le P_l''(1)=\frac18(l-1)l(l+1)(l+2)\le\frac18k^4$ on $[-1,1]$, we get
+$P_l'(\cos\theta)\ge\frac12k^2-\frac18k^4\sin^2\!\theta\ge\frac14k^2$ and hence $G\ge\frac14$. The poloidal part has norm at least
+\[
+\frac{|\partial_\theta(\sin^2\!\theta\,G)|}{\sin\theta}\ \ge\ 2|\cos\theta|G-\sin\theta|\partial_\theta G|\ \ge\
+\frac{|\cos\theta|}2-\frac{e^2k^4}8\sin^2\!\theta\ \ge\ \frac{|\cos\theta|}2-\frac{e^2}{32}\ >\ \frac15 ,
+\]
+because $e^2/32<\frac14$ and $|\cos\theta|$ is close to $1$.
+\end{proof}
+
+\subsection{Step 4: end of the proof of Theorem~\ref{thm:fill}}
+
+Statement (i) holds because $\psi_A$ and $\hat\omega_k$ vanish for $X\le0$. We check (ii) for large $k$.
+
+\emph{Region $0<X\le\frac\eps2$.} Here $g=g_A$ and \eqref{dust} gives
+$\Ric\in\Ric(g_0)+m_0\psi_A''\Id+\cC\subset\interior\cC$.
+
+\emph{Region $\frac\eps2\le X\le\frac{5\eps}8$.} The one-form $\Lambda\hat\omega_k$ is at most
+$k^me^{k\eps/4-3k\eps/8}=k^me^{-k\eps/8}$ in $C^2$, so $\Ric\to\Ric(g_A)$ uniformly as $k\to\infty$, and
+$\Ric(g_A)\in\frac{m_0A}e\Id+\cC$ by \eqref{dust} and \eqref{psiineq}. Hence $\Ric\in\interior\cC$ for large $k$.
+
+\emph{Region $\frac{5\eps}8\le X\le\eps$.} By \eqref{absorb} and the choice of $A$, $\Ric\in\Id+\cC\subset\interior\cC$.
+
+\emph{Region $X\ge\eps$.} This set is compact. The Ricci tensor of $-f_c^2(dt+\omega_c)^2+h_c$ is bounded there. By
+Lemmas~\ref{lem:Ricci} and~\ref{lem:cone}(c) the Ricci tensor of $g$ is $\Lambda^2\cQ(f_c\hat B)+E''$ with
+$|E''|\le C+C\Lambda(|\hat B|+|\nabla\hat B|)\le C\Lambda k^m$, and $\frac14\Lambda^2f_c^2|\hat B|^2\ge c\Lambda^2k^{-4}$ by
+Lemma~\ref{lem:nonzero}. Since $\Lambda=e^{k\eps/4}$, the second quantity exceeds $6C\Lambda k^m$ for large $k$, and
+$\Ric\in\interior\cC$ by Lemma~\ref{lem:cone}.
+
+(iii) For the torus take the circle $X=\eps$, $y=0$, where $\hat\omega_k(\partial_\varphi)=1$; for the sphere take
+$\varpi=\frac12$, $z=0$, where $\hat\omega_k(\partial_\varphi)=-\frac14$. There
+$g(\partial_\varphi,\partial_\varphi)=h_c(\partial_\varphi,\partial_\varphi)
+-f_c^2\bigl(\omega_c(\partial_\varphi)+\Lambda\hat\omega_k(\partial_\varphi)\bigr)^2<0$ for large $k$. \qed
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1.32cm,y=1cm,font=\small]
+\fill[black!6] (0,0) rectangle (2,1.1);
+\fill[black!18] (2,0) rectangle (3.6,1.1);
+\fill[black!30] (3.6,0) rectangle (4.6,1.1);
+\fill[black!60] (4.6,0) rectangle (6.4,1.1);
+\fill[black!75] (6.4,0) rectangle (9.2,1.1);
+\draw (0,0) rectangle (9.2,1.1);
+\foreach \x in {2,3.6,4.6,6.4} \draw (\x,0)--(\x,1.1);
+\node at (1,0.55) {given $g_0$};
+\node at (2.8,0.55) {dust};
+\node at (4.1,0.55) {switch};
+\node[white] at (5.5,0.55) {twist $\propto e^{kX}$};
+\node[white] at (7.8,0.55) {core: twist dominates};
+\foreach \x/\l in {2/$0$,3.6/$\frac{\eps}{2}$,4.6/$\frac{5\eps}{8}$,6.4/$\eps$} \node[below] at (\x,0) {\l};
+\node[below] at (9.2,0) {centre};
+\draw[-{Latex}] (0.2,-0.55)--(1.3,-0.55) node[right] {$X$ (inwards)};
+\end{tikzpicture}
+\caption{The layers in the proof of Theorem~\ref{thm:fill}. The metric is unchanged for $X\le0$. Dust alone pays for the Ricci
+tensor up to $X=\eps/2$. The twist is exponentially small where it is switched on, and in $[\frac{5\eps}8,\eps]$ dust and twist
+together absorb the momentum density at every amplitude.}
+\label{fig:layers}
+\end{figure}
+
+\section{Filling without symmetry: proof of Theorem~\ref{thm:general}}\label{sec:general}
+
+The scheme is that of Section~\ref{sec:fill}. Three points change. The explicit eigenmode is replaced by an exact solution of an
+elliptic equation, for which the momentum density of the new twist vanishes. The lower bound on the twist comes from a transversality
+argument. Behind the layer we contract $h$ instead of estimating the core. Constants $C$ do not depend on the parameters $\mu$, $P$ and
+$\lambda_0$ introduced below, and they may change from line to line.
+
+\subsection{The layer and the potential}
+
+Lemma~\ref{lem:static} and Step~1 of Section~\ref{sec:fill} use no symmetry. So for $A\ge1$, $\eps=1/A$ and $\psi_A$ as in \eqref{psi}, the
+metric $g_A=-f^2(dt+\omega_0)^2+h$ with $f=f_0(1+\psi_A)$, $h=(1-\psi_A)^2h_0$ satisfies \eqref{dust}. Let $B_0$ be its twist vector.
+There is a constant $C_1$, independent of $A$, with $2f|B_0|\le C_1$ for $0\le X\le\eps$. Fix $A$ so large that \eqref{dust} holds,
+$2\eps<X_*$ and $m_0A/e\ge36C_1^2+1$.
+
+Let $L=\{\frac\eps4\le X\le\eps\}$ with the metric $\tilde h=f^{-6}h$. For $\phi\in C^\infty(\Surf)$ let $u=u_\phi$ be the
+$\tilde h$-harmonic function on $L$ with $u=\phi$ on $\{X=\eps\}$ and $u=0$ on $\{X=\frac\eps4\}$. In dimension three
+$*_{\tilde h}du=f^{-3}*_hdu$. So if $\omega_1$ is a one-form with
+\begin{equation}\label{exacttwist}
+d\omega_1=f^{-3}*_hdu ,
+\end{equation}
+its twist vector is $B_1=f^{-3}\nabla u$, and $\sum_i\nabla_i(f^3F_{ij})$ is, up to sign, the curl of $\nabla u$, which vanishes. By
+Lemma~\ref{lem:Ricci} the twist $\omega_1$ makes no contribution to $R_{0j}$. Together with Lemma~\ref{lem:cone}(c) this gives for
+$\omega=\omega_0+\Lambda\omega_1$ and every $\Lambda\in\R$
+\begin{equation}\label{gencost}
+\Ric=\Ric(g_A)+\cQ(\Lambda fB_1)+E',\qquad|E'|\le2f^2|B_0||\Lambda B_1|\le C_1f|\Lambda B_1| ,
+\end{equation}
+which has the form of \eqref{twistcost}, but without any condition on $u$.
+
+\begin{lemma}\label{lem:random}
+For all large $\mu$ there is $\phi=\phi_\mu\in C^\infty(\Surf)$ such that \eqref{exacttwist} has a solution $\omega_1=\omega_\mu$ on $L$, and
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\|\omega_\mu\|_{C^2(\{X\le3\eps/4\})}\le C_p\,\mu^{-p}$ for every $p$;
+\item $\|\omega_\mu\|_{C^3(L)}\le\mu^{C}$, and $|du|\ge\mu^{-C}$ on $\{X=\eps\}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $\Delta_\Surf$ be the Laplacian of the metric that $\tilde h$ induces on $\{X=\eps\}\cong\Surf$, and let $E_\mu$ be the span of its eigenfunctions with
+eigenvalues in $[\mu^2,\mu^8]$. It has dimension $d\le C\mu^8$. Norms of $\phi$ are $L^2$ norms.
+
+\emph{Smallness.} At points with $X\le\frac{7\eps}8$ we have $u(x)=\int_\Surf\mathcal P(x,y)\phi(y)\,dy$ with a smooth kernel $\mathcal P$. For
+$\phi\in E_\mu$ we integrate by parts, $\int\mathcal P\phi=\int(\Delta_\Surf^q\mathcal P)(\Delta_\Surf^{-q}\phi)$, and get
+$\|u\|_{C^4(\{X\le7\eps/8\})}\le C_q\mu^{-2q}\|\phi\|$ for every $q$. Elliptic regularity up to the boundary gives
+$\|u\|_{C^4(L)}\le C\mu^{C}\|\phi\|$.
+
+\emph{Transversality.} For $y\in\Surf$ let $V_y(\phi)=(\partial_\nu u,d\phi)(y)\in\R\oplus T^*_y\Surf\cong\R^3$, where $\nu$ is the unit normal of
+$\{X=\eps\}$ for $\tilde h$ in the direction of increasing $X$. The map $\phi\mapsto\partial_\nu u$ is a first-order pseudodifferential operator with
+principal symbol $|\xi|$~\cite{LeeUhlmann}. Let $\zeta$ be a cutoff function in a chart centred at $y$, let $\xi_1,\xi_2$ be an orthonormal basis of
+$T_y^*\Surf$, and let $\sigma=\mu^2$. The functions $\zeta\cos(\sigma\xi_1\cdot y')$, $\zeta\sin(\sigma\xi_1\cdot y')$,
+$\zeta\sin(\sigma\xi_2\cdot y')$ have $V_y=\sigma(1,0,0)+O(1)$, $\sigma(0,1,0)+O(1)$ and $\sigma(0,0,1)+O(1)$, uniformly in $y$. Their projections to $E_\mu$
+differ from them by $O(\mu^{-p})$ in every $C^j$ and for every $p$. For the eigenvalues below $\mu^2$ this follows by integrating by parts against
+the oscillating factor, since there are at most $C\mu^2$ such eigenfunctions and the $C^q$ norm of each is at most $C_q\mu^{q+2}$ while $\sigma^{-q}=\mu^{-2q}$.
+For the eigenvalues above $\mu^8$ it follows from $\|\Delta_\Surf^q\phi\|\le C_q\sigma^{2q}=C_q\mu^{4q}$. So for each unit vector $v\in\R^3$ there is
+$\phi_v\in E_\mu$ with $\|\phi_v\|\le C$ and $V_y(\phi_v)=\sigma v+O(1)$.
+
+Let $\phi=\sum g_ie_i$ with an orthonormal basis $(e_i)$ of $E_\mu$ and independent standard normal variables $g_i$. Then $V_y(\phi)$ is a Gaussian vector in
+$\R^3$, and the variance of $\langle v,V_y(\phi)\rangle$ is at least $\langle v,V_y(\phi_v)\rangle^2/\|\phi_v\|^2\ge1$ for every unit vector $v$ if $\mu$ is
+large. So its density is at most $(2\pi)^{-3/2}$, and $|V_y(\phi)|\le\delta$ has probability at most $\delta^3$. With probability at least $\frac34$ we have
+$\|\phi\|^2\le4d$, and then $y\mapsto V_y(\phi)$ has Lipschitz constant at most $\mu^{C'}$. Cover $\Surf$ by $C\delta^{-2}\mu^{2C'}$ balls of radius
+$\frac12\delta\mu^{-C'}$. The probability that $|V_y(\phi)|\le\frac12\delta$ for some $y$ is at most $\frac14+C\delta^{-2}\mu^{2C'}\delta^3$, which is less than $1$ for
+$\delta=\mu^{-2C'-1}$ and large $\mu$. So there is $\phi\in E_\mu$ with $\|\phi\|^2\le4d$ and $|V_y(\phi)|\ge\frac12\delta$ for all $y$.
+
+\emph{Flux.} For a component $\Surf_c$ of $\Surf$ the integral $\ell_c(\phi)$ of $*_{\tilde h}du$ over $\Surf_c\times\{X\}$ does not depend on $X$. At $X=\frac\eps2$ we
+see that $\ell_c(\phi)=O(\mu^{-p})$ for every $p$. If $\phi^c$ is $1$ on $\Surf_c$ and $0$ on the other components, then $\ell_{c'}(\phi^c)=0$ for $c'\neq c$, and
+$\ell_c(\phi^c)\ne0$ by the maximum principle. We subtract $\sum_c\ell_c(\phi)\ell_c(\phi^c)^{-1}\phi^c$ from $\phi$. This changes $u$ by $O(\mu^{-p})$ in
+$C^4(L)$, so the bounds above persist, and now all $\ell_c(\phi)$ vanish. Write $*_{\tilde h}du=F_X+dX\wedge\beta_X$ with forms $F_X$, $\beta_X$ on $\Surf$. The
+restriction of $F_X$ to each component is exact, and $\partial_XF_X=d_\Surf\beta_X$ because $*_{\tilde h}du$ is closed. With the Green operator $G$ of $\Surf$
+\[
+\omega_\mu=d_\Surf^*G\,F_{\eps/4}+\int_{\eps/4}^X\beta_s\,ds
+\]
+solves \eqref{exacttwist}. Its norms on $\{X\le\frac{3\eps}4\}$ depend only on $u$ in that set. This gives (a) and (b).
+\end{proof}
+
+\subsection{Contraction}
+
+\begin{lemma}\label{lem:contract}
+Let $f_c>0$ and a Riemannian metric $h_c$ be given on a compact set. There are $c,C>0$ such that for every function $0<\lambda\le1$ and every one-form
+$\omega$ with $F=d\omega$ the metric $-f_c^2(dt+\omega)^2+\lambda^2h_c$ has Ricci tensor in $\interior\cC$ at each point where
+\[
+c|F|^2>\lambda^2+|d\lambda|^2+\lambda|\nabla^2\lambda|+(\lambda+|d\lambda|)|F|+\lambda|\nabla F| .
+\]
+The norms refer to $h_c$, and $c$ depends only on $f_c$ and $h_c$.
+\end{lemma}
+
+\begin{proof}
+Multiply the Ricci tensor in the adapted frame by $\lambda^4$. By Lemma~\ref{lem:Ricci} the quadratic term becomes $\cQ(f_cB)$ with $B$ computed from $h_c$. In the
+static part, $\Ric^{\lambda^2h_c}$ and $\nabla^2f_c/f_c$ are $\lambda^{-2}$ times expressions in $\log\lambda$ with at most two derivatives, so after
+multiplication they are at most $C(\lambda^2+|d\lambda|^2+\lambda|\nabla^2\lambda|)$. The momentum density is the $\lambda^2h_c$-norm of the two-form
+$\frac1{2f_c^2}d(\lambda^{-1}f_c^3*_{h_c}F)$, so after multiplication it is at most $C(\lambda|\nabla F|+\lambda|F|+|d\lambda||F|)$. Now apply
+Lemma~\ref{lem:cone}.
+\end{proof}
+
+\begin{lemma}\label{lem:core}
+Let $N_1$ be a compact connected oriented three-manifold with nonempty boundary, $f_c>0$ and $h_c$ given on $N_1$, and $\omega$ a one-form
+near $\partial N_1$ with $d\omega\ne0$ there. After a change of $f_c,h_c$ away from $\partial N_1$ there is an extension of $\omega$ to $N_1$ and there are disjoint
+closed balls $D_1,\dots,D_j$ in the interior of $N_1$ such that $d\omega\neq0$ outside the centres of the $D_i$, and for every $\lambda_0\in(0,1]$ the Ricci tensor of
+$-f_c^2(dt+\omega)^2+\lambda_0^2h_c$ lies in $\interior\cC$ on $D_1\cup\dots\cup D_j$.
+\end{lemma}
+
+\begin{proof}
+\emph{The model.} On a ball $|x|\le\rho_0$ let $f_c=1+\eta|x|^2$ and $h_c=(1-\eta|x|^2)^2|dx|^2$ with a small $\eta>0$. By Lemma~\ref{lem:static} the Ricci tensor
+of $-f_c^2dt^2+h_c$ is $6\eta\,\Id+O(\eta^2)\in\interior\cC$, and for $-f_c^2dt^2+\lambda_0^2h_c$ it is $\lambda_0^{-2}$ times this matrix. Let
+$u=a(|x|)\bigl(2x_1^2-x_2^2-x_3^2\bigr)/(2|x|^2)$, where $a$ is the solution with $a(\rho)=\rho^2(1+O(\rho^2))$ of the radial equation that makes $u$ harmonic
+for $f_c^{-6}h_c$. If $\rho_0$ is small, $du\neq0$ except at $x=0$. Let $d\omega=\pm f_c^{-3}*_{h_c}du$. As in \eqref{exacttwist} the momentum density vanishes, for every
+$\lambda_0$, and the twist adds an element of $\cC$ to the Ricci tensor. The twist vector is a positive multiple of $\pm\nabla u$, and it has an isolated
+zero of index $+1$ for the upper sign and $-1$ for the lower sign.
+
+\emph{The rest.} The tangent bundle of $N_1$ is trivial, so the twist vector $B$ near $\partial N_1$ defines a map $\partial N_1\to S^2$, whose degree is an integer $e$.
+Place $|e|$ disjoint balls with the model in the interior of $N_1$, with the sign for which the degrees on the boundary of
+$N_2=N_1\setminus\bigcup\interior D_i$, taken with the orientation of $\partial N_2$, add up to zero. By Hopf's theorem the map $\partial N_2\to S^2$ extends to
+$N_2$. So there is a nowhere vanishing two-form on $N_2$ that equals $d\omega$ near $\partial N_2$. The condition $d\omega\ne0$ on one-forms in
+dimension three is an open differential relation of first order. It is ample: if all first derivatives of $\omega$ except $\partial_1\omega$ are fixed, the
+values of $\partial_1\omega\in\R^3$ with $d\omega=0$ form the empty set or a line, whose complement is connected and has convex hull $\R^3$. By Gromov's theorem
+\cite{Gromov,EM} the relative h-principle holds, and there is a one-form on $N_2$ that equals $\omega$ near $\partial N_2$ and whose differential vanishes nowhere.
+Positive functions and Riemannian metrics form convex sets, so $f_c$ and $h_c$ can be changed to the model in the $D_i$.
+\end{proof}
+
+\subsection{End of the proof}
+
+Extend $f$ and $h$ from $\{X\le\eps\}$ to $f_c$, $h_c$ on $\hat N$, extend $\omega_0$ to a one-form $\omega_c$ on $\hat N$, and extend $\omega_\mu$ from $L$ to
+$\{X\geq\frac\eps4\}$ by a bounded extension operator. By Lemma~\ref{lem:random}(b) there are $C_2$ and $\delta=\mu^{-C_2}$ such that $|d\omega_\mu|\ge\delta$ on
+$\{\eps\le X\le\eps+2\delta\}$, while $\omega_\mu$ and its first three derivatives are at most $\delta^{-1}$ there. Let $\chi(X)$ be a cutoff function with $\chi=0$ for
+$X\le\frac\eps2$ and $\chi=1$ for $X\ge\frac{5\eps}8$, let $\Lambda=\mu^P$, and put
+\[
+g=-f_c^2(dt+\omega_c+\Lambda\chi\omega_\mu)^2+\lambda^2h_c\qquad\text{for }X\le\eps+2\delta ,
+\]
+where $\lambda(X)=1$ for $X\le\eps$ and $\lambda(X)=\lambda_0$ for $X\ge\eps+\delta$, with $|\lambda'|\le C\delta^{-1}$ and $|\lambda''|\le C\delta^{-2}$. First $P$ is
+chosen, depending on $C_2$, then $\mu$, depending on $P$, and finally $\lambda_0$.
+
+\emph{Region $0<X\le\frac\eps2$.} Here $g=g_A$, and \eqref{dust} applies.
+
+\emph{Region $\frac\eps2\le X\le\frac{5\eps}8$.} By Lemma~\ref{lem:random}(a) $\Lambda\chi\omega_\mu\to0$ in $C^2$ as $\mu\to\infty$ with $P$ fixed. So
+$\Ric\to\Ric(g_A)\in\frac{m_0A}e\Id+\cC$, and $\Ric\in\interior\cC$ for large $\mu$.
+
+\emph{Region $\frac{5\eps}8\le X\le\eps$.} By \eqref{gencost} the estimate \eqref{absorb} holds, and $\Ric\in\Id+\cC$ by the choice of $A$.
+
+\emph{Region $\eps\le X\le\eps+\delta$.} Let $F=d(\omega_c+\Lambda\omega_\mu)$. Then $|F|\ge\Lambda\delta-C$, $|F|+|\nabla F|\le C\Lambda\delta^{-1}$, and the terms with
+$\lambda$ in Lemma~\ref{lem:contract} are at most $C\delta^{-2}$, for every $\lambda_0\in(0,1]$. The condition of that lemma follows from
+$c(\Lambda\delta-C)^2>C(\delta^{-2}+\Lambda\delta^{-2})$, which holds for large $\mu$ if $P>4C_2$.
+
+\emph{Region $X\ge\eps+\delta$.} Now $\mu$ is fixed. Apply Lemma~\ref{lem:core} to $N_1=\{X\ge\eps+\delta\}$ and the one-form $\omega_c+\Lambda\omega_\mu$ near its
+boundary. In the balls $D_i$ we have $\Ric\in\interior\cC$ for every $\lambda_0$. On the rest of $N_1$, which is compact, $|F|$ is bounded below by a positive constant. There
+the condition of Lemma~\ref{lem:contract} with constant $\lambda=\lambda_0$ is $c|F|^2>\lambda_0^2+\lambda_0(|F|+|\nabla F|)$, and it holds for small $\lambda_0$.
+
+\emph{Closed timelike curves.} Let $\Sigma'$ be a small embedded disc in $N_1$ with $\int_{\Sigma'}d\omega>0$ and boundary curve $x(s)$, $0\le s\le1$. For small $\lambda_0$
+its length in the metric $f_c^{-2}\lambda_0^2h_c$ is less than $\oint\omega$. Hence there is a function $t(s)$ with $t(0)=t(1)$ and
+$\dot t+\omega(\dot x)>f_c^{-1}\lambda_0|\dot x|_{h_c}$, because the integrals over $[0,1]$ satisfy this inequality. The curve $(t(s),x(s))$ is closed and timelike.
+This completes the proof of Theorem~\ref{thm:general}. \qed
+
+
+\section{Kerr--Newman: proof of Theorem~\ref{thm:KN}}\label{sec:KN}
+
+We use repeatedly that a geodesic $\gamma:[0,s_*)\to M$, $s_*<\infty$, which converges to a point of $M$ as $s\to s_*$ can be
+extended beyond $s_*$.
+
+\subsection{Two collars}
+
+With $\Sigma=r^2+a^2\cos^2\theta$ and $\Delta=r^2-2Mr+a^2+Q^2$ the metric is
+\[
+g=-\frac\Delta\Sigma(dt-a\sin^2\!\theta\,d\varphi)^2+\frac{\sin^2\!\theta}\Sigma\bigl((r^2+a^2)d\varphi-a\,dt\bigr)^2
++\Sigma\Bigl(\frac{dr^2}\Delta+d\theta^2\Bigr).
+\]
+It is a solution of the Einstein--Maxwell equations (vacuum if $Q=0$). The Maxwell stress tensor is trace-free and satisfies DEC,
+so $\Ric=8\pi T$ satisfies SEC as well. For a constant $\Omega$ let $K=\partial_t+\Omega\partial_\varphi$. Then
+\begin{equation}\label{normK}
+-\Sigma\,g(K,K)=\Delta(1-a\Omega\sin^2\!\theta)^2-\sin^2\!\theta\bigl((r^2+a^2)\Omega-a\bigr)^2 .
+\end{equation}
+In a part of block III where $K$ is timelike we use the angle $\tilde\varphi=\varphi-\Omega t$, so that $K=\partial_t$. Since the
+determinant of the $(t,\varphi)$ part of $g$ is $-\Delta\sin^2\!\theta$, the metric has the form
+$-f_0^2(dt+w_0d\tilde\varphi)^2+h_0$ with
+\begin{equation}\label{KNform}
+f_0^2=-g(K,K),\qquad h_0=\Sigma\Bigl(\frac{dr^2}\Delta+d\theta^2\Bigr)+\frac{\Delta\sin^2\!\theta}{f_0^2}\,d\tilde\varphi^2 .
+\end{equation}
+
+\emph{The ring collar} ($a\ne0$). Near $r=0$ we have $\Delta>0$. Put
+$w=\int_0^r\frac{dr'}{\sqrt{\Delta(r')}}+i\bigl(\theta-\frac\pi2\bigr)$. This is a smooth complex coordinate near the ring $w=0$ of
+the $(r,\theta)$-plane, where $r$ takes both signs, and $\frac{dr^2}\Delta+d\theta^2=|dw|^2$. Let $q=(a^2+Q^2)/a^2\ge1$, let
+$s_0>0$ be small, and take $a\Omega=1-qs_0^2$. On the circle $|w|=s_0$ put $p=(\operatorname{Im}w)^2/s_0^2\in[0,1]$. Then
+$\cos^2\!\theta=ps_0^2+O(s_0^4)$ and $r^2=(a^2+Q^2)(1-p)s_0^2+O(s_0^3)$, so that
+$1-a\Omega\sin^2\!\theta=(p+q)s_0^2+O(s_0^4)$ and, since $qa^2=a^2+Q^2$,
+$a\bigl((r^2+a^2)\Omega-a\bigr)=r^2-qs_0^2(r^2+a^2)=-(a^2+Q^2)ps_0^2+O(s_0^3)$. Inserting this in \eqref{normK} gives
+\begin{equation}\label{ringpos}
+\begin{gathered}
+-\Sigma\,g(K,K)=(a^2+Q^2)\bigl[(p+q)^2-qp^2\bigr]s_0^4+O(s_0^5),\\
+(p+q)^2-qp^2=q^2+p\bigl[q(2-p)+p\bigr]\ge q^2 .
+\end{gathered}
+\end{equation}
+So $K$ is timelike near the torus $|w|=s_0$ if $s_0$ is small. With $w=s_0e^{-X+iy}$ we get $|dw|^2=|w|^2(dX^2+dy^2)$, and
+\eqref{KNform} is of the form \eqref{collar} with $\Surf=T^2$ for $|X|<X_*$ and some $X_*>0$. The circle $y$ runs around the ring,
+so the filled region is a solid torus (disc $\times$ circle of $\tilde\varphi$) in which the ring is an interior circle.
+
+\emph{The sphere collar.} Let $0<r_0<r_-$ and $\Omega=a/(r_0^2+a^2)$. For $r=r_0$ the last term of \eqref{normK} vanishes and
+$-g(K,K)=\Delta\Sigma/(r_0^2+a^2)^2>0$. So $K$ is timelike for $r$ near $r_0$. With
+$X=\int_r^{r_0}\frac{dr'}{\sqrt{\Delta(r')}}$ and $y=\theta$ the metric is of the form \eqref{collar} with $\Surf=S^2$.
+
+\subsection{The healed spacetime}
+
+If $a\ne0$, choose $s_0$ and $X_*$ so small that $\{|w|<s_0e^{X_*}\}$ lies in the $\delta$-neighbourhood of the ring, and apply
+Theorem~\ref{thm:fill} to the ring collar in every block III. If $a=0$, choose $r_0<\min(\delta,r_-)$ and apply it to the sphere
+collar, with $\Omega=0$. The second version for $a\ne0$ uses the sphere collar with the prescribed $r_0$. This gives
+$(\hat\cK,\hat g)$ with (a) and (b), and by construction $\partial_t$ and $\partial_\varphi$ remain Killing fields. Let
+$\cT\subset\hat\cK$ be the union of the open tubes $\{X>0\}$ and $\cT'$ the union of the larger tubes $\{X\ge-\frac12X_*\}$. On
+$\cT'$ the Killing field $K$ is timelike, and $f=\sqrt{-\hat g(K,K)}$ is bounded below by a positive constant because it is a
+positive function on a compact subset of $\cB$.
+
+\emph{Completeness.} Let $\gamma:[0,s_*)\to\hat\cK$ be a geodesic with $s_*<\infty$ that cannot be extended beyond $s_*$. The
+numbers $\epsilon=\hat g(\dot\gamma,\dot\gamma)$ and $E=-\hat g(K,\dot\gamma)$ are constant. In $\cT'$ the metric is
+$-f^2(dt+\omega)^2+h$, so the projection $\dot x$ of $\dot\gamma$ to $\cB$ satisfies $|\dot x|_h^2=\epsilon+E^2/f^2\le C$ and then
+$|\dot t|\le|E|/f^2+|\omega||\dot x|\le C$. In particular each passage of $\gamma$ between $\cT$ and the complement of $\cT'$
+takes at least a fixed parameter time, and there are only finitely many of them. So for $s$ close to $s_*$ either $\gamma$ stays in
+$\cT'$ or it stays outside $\cT$. In the first case $t$ and $x$ are Lipschitz in $s$ and $x$ stays in a compact set, so $\gamma(s)$
+converges in $\hat\cK$ and $\gamma$ can be extended, a contradiction. In the second case $\gamma$ is, near $s_*$, a geodesic of
+$(\cK,g)$ that stays away from the singularity. Carter~\cite[Sec.~3B]{Carter} proved that the extension $(\cK,g)$ is maximal ``and
+that only geodesics which strike the singularity are incomplete''. (That discussion does not mention the geodesics that stay inside
+a horizon. They are complete, too: the projection to the sphere of generators is a geodesic of a smooth Riemannian metric on $S^2$,
+and the coordinate along the generators, a Kruskal coordinate or, if $a^2+Q^2=M^2$, an Eddington--Finkelstein coordinate, satisfies
+a linear differential equation with bounded coefficients.) So $\gamma(s)$ converges to a point of $\cK\setminus\cT$, and
+$\gamma$ can be extended, again a contradiction. This proves (c).
+
+\emph{Trapped surfaces.} Let $a^2+Q^2<M^2$ and consider a sphere $t,r=\mathrm{const}$ with $r_-<r<r_+$. Its area element is
+$\sin\theta\,\cA^{1/2}d\theta d\varphi$ with $\cA=(r^2+a^2)^2-\Delta a^2\sin^2\!\theta>0$, and
+\[
+\partial_r\cA=4r^3+2a^2r(2-\sin^2\!\theta)+2Ma^2\sin^2\!\theta>0 .
+\]
+The area element does not change along $\partial_t$, and the part of $\partial_t$ tangent to the sphere is a multiple of
+$\partial_\varphi$ by a function of $\theta$, hence divergence-free. So the mean curvature vector is a multiple of $\partial_r$.
+This is timelike, and the area element decreases in every future normal direction in a black-hole block II (and in every past
+normal direction in a white-hole block). These spheres are closed trapped surfaces. They lie outside the region that was changed,
+which proves (d).
+
+\emph{Closed timelike curves.} Neighbouring blocks are separated by null hypersurfaces $r=r_\pm$, which a future-directed causal
+curve crosses in one direction only. The blocks can be numbered so that every crossing leads to a block with a larger number: a
+block II, the two blocks III after it, the block II after them, the two blocks I after that, and so on; if $a^2+Q^2=M^2$, blocks I
+and III alternate. So a causal curve that leaves a block never returns to it, in $\cK$ (as Carter~\cite[Sec.~2]{Carter} noted) and
+also in $\hat\cK$, since nothing was changed near the horizons. The horizons themselves contain no closed causal curve, because
+their null generators are not closed. In a block II the function $r$ is a time function. In a block I the function $t$ is one,
+because $g^{tt}=-\cA/(\Delta\Sigma)$ and $0<\Delta<r^2+a^2$ there. So closed causal curves lie in blocks III, and it remains to show:
+\begin{equation}\label{vicious}
+\begin{gathered}
+\text{in a healed block III, and for $a\ne0$ also in the original one,}\\
+\text{any two points $p$, $q$ satisfy $p\ll q$.}
+\end{gathered}
+\end{equation}
+For the original blocks with $a\neq0$ this is again due to Carter. The vector field $V=(r^2+a^2)\partial_t+a\partial_\varphi$ is
+timelike in block III, since $g(V,V)=-\Delta\Sigma$. In the tubes $\cT'$ also $K$ is timelike, and where both are defined
+$g(K,V)=-\Delta(1-a\Omega\sin^2\!\theta)<0$, so they lie in the same half of the light cone. Let $\chi$ be a function of $X$ with
+$\chi=1$ for $X\ge0$ and $\chi=0$ for $X\le-\frac12X_*$. With a suitable sign $Z=\pm(\chi K+(1-\chi)V)$ is a future-directed
+timelike vector field on the healed block, invariant under $\partial_t$ and $\partial_\varphi$. In the original block take
+$Z=\pm V$. The space of orbits of $\partial_t$ and $\partial_\varphi$ in the block is connected, and every path in it is the
+projection of a future-directed timelike curve: lift the path and add a large multiple of $Z$ to its velocity. Next, there is an
+orbit over some point $x_c$ of the orbit space on which $\partial_{\tilde\varphi}$ is timelike. In the healed block this is
+Theorem~\ref{thm:fill}(iii). In the original one take the equator and a small $r<0$, where
+$r^2g(\partial_\varphi,\partial_\varphi)=(r^2+a^2)r^2+(2Mr-Q^2)a^2<0$. Let $\sigma=\pm1$ be such that
+$\sigma\partial_{\tilde\varphi}$ is future-directed there. For small $|\eta|$ and either sign of $\eta$ the vector
+$\sigma\partial_{\tilde\varphi}+\eta Z$ is also future timelike. Its integral curves stay over $x_c$, and by following one of them
+long enough, with a suitable small $\eta$, we can change $t$ by any prescribed amount and end at any prescribed angle. Now go from
+$p$ to a point over $x_c$, adjust $t$ and $\tilde\varphi$ there, and go on to $q$ along the lift of a path in the orbit space; the
+changes of $t$ and $\tilde\varphi$ along this last curve do not depend on where it starts over $x_c$. This gives \eqref{vicious}
+and (e). \qed
+
+\begin{remark}[why the core is twisted]\label{rem:whytwist}
+Let $a=0$ and suppose that the core were static, $\omega=0$. By Lemma~\ref{lem:Ricci} and SEC, $\lap f=fR_{00}\ge0$ in the ball, so
+the flux of $\nabla f$ through its boundary would be nonnegative. But for $r<r_-$ the function $f^2=1-\frac{2M}r+\frac{Q^2}{r^2}$
+decreases outwards, since $r_-\le Q^2/M$. So a static core violates SEC, in accordance with \cite{MMS2,Zaslavskii}. With twist,
+$\lap f=fR_{00}-\frac12f^3|B|^2$ can be negative. Rotation does the work for which one usually calls in negative pressure.
+\end{remark}
+
+\begin{remark}
+The change of the metric can be confined to an arbitrarily thin tube around the ring, but the curvature is not small: the core
+metric contains the factor $\Lambda=e^{k\eps/4}$. By Remark~\ref{rem:matter} and the estimate in Step~4, the stress tensor of the
+core is, up to a relative error that tends to zero as $k\to\infty$, that of cold dust threaded by magnetic flux. The matter that is
+added in the outer layer $0<X\le\frac\eps2$ is cold dust up to a relative error $O(\eps)$.
+\end{remark}
+
+\begin{remark}[the sign of the mass]\label{rem:mass}
+The filling of the ring uses neither $M>0$ nor $a^2+Q^2\le M^2$: the computation \eqref{ringpos} holds for every $M\in\R$, since
+$\Delta(0)=a^2+Q^2>0$. So the rings of Kerr--Newman solutions with negative mass or without horizons can be filled in the same way. In this
+respect Theorem~\ref{thm:fill} is a statement about the energy conditions in the absence of a causality condition, not only about black
+holes. For stationary vacuum exteriors of any real mass, with the falloff assumed in \cite[Theorem~4]{DA}, complete examples with both energy
+conditions were constructed there. What is special about black holes is that such matter fits behind the inner horizon, and no causal curve leads from there back to the exterior from which the black hole was entered.
+\end{remark}
+
+\section{Collapse: proof of Theorem~\ref{thm:collapse}}\label{sec:collapse}
+
+\subsection{Smoothing a corner}
+
+\begin{lemma}\label{lem:corner}
+Let $N=\R\times S^2$, let $\gamma_\pm(n)$, $|n|\le n_0$, be smooth families of Lorentzian metrics on $N$ that do not depend on the
+first variable outside a compact interval, and suppose $\gamma_-(0)=\gamma_+(0)=:\gamma$. Put $g_\pm=dn^2+\gamma_\pm(n)$ and
+$D=\partial_n\gamma_+(0)-\partial_n\gamma_-(0)$. Assume that $\Ric(g_-)\in\cC$ for $n\le0$, that $\Ric(g_+)\in\cC$ for $n\ge0$, and
+that the form
+\begin{equation}\label{jump}
+J(D)=-\tfrac12D-\tfrac12(\tr_\gamma D)\,dn^2
+\end{equation}
+lies in $\interior\cC$ everywhere on $N$. Then for all small $\delta>0$ there is a smooth metric $g_\delta=dn^2+\gamma_\delta(n)$
+with $g_\delta=g_-$ for $n\le-\delta$, $g_\delta=g_+$ for $n\ge\delta$, and $\Ric(g_\delta)\in\interior\cC$ for $|n|<\delta$.
+\end{lemma}
+
+\begin{proof}
+For a metric $dn^2+\gamma(n)$ the second derivative $\gamma''$ enters the Ricci tensor only through a term $-\frac12\gamma''$ in the
+components along $N$ and a term $-\frac12\tr_\gamma\gamma''$ in the $nn$ component. Let $j\ge0$ be a smooth even function that is
+positive exactly on $(-1,1)$ and nonincreasing on $[0,1)$, with $\int j=1$. Let $\lambda_\delta''(n)=\delta^{-1}j(n/\delta)$ with
+$\lambda_\delta=0$ for $n\le-\delta$. Because $j$ is even, $\lambda_\delta(n)=n$ for $n\ge\delta$. Write
+$\gamma_+(n)=\gamma_-(n)+nD+n^2D_2(n)$ with $D_2$ smooth, and put
+\[
+\gamma_\delta=\gamma_-+\lambda_\delta D+\lambda_\delta^2D_2 .
+\]
+This equals $\gamma_-$ for $n\le-\delta$ and $\gamma_+$ for $n\ge\delta$. We write Ricci tensors as matrices in the orthonormal
+frames that the Gram--Schmidt process produces from a fixed frame. Then
+$\Ric(g_\delta)=\lambda_\delta''\bigl(J(D)+O(\delta)\bigr)+\mathcal P(n,\lambda_\delta,\lambda_\delta')$, where $\mathcal P$ is a
+smooth function with $\mathcal P(n,0,0)=\Ric(g_-)$ and $\mathcal P(n,n,1)=\Ric(g_+)$. On $[-\delta,0]$ the function
+$\lambda_\delta''$ is nondecreasing, so $0\le\lambda_\delta'\le\delta\lambda_\delta''$ and
+$0\le\lambda_\delta\le\delta^2\lambda_\delta''$. On $[0,\delta]$ it is nonincreasing, so
+$0\le1-\lambda_\delta'\le\delta\lambda_\delta''$ and $0\le\lambda_\delta-n\le\delta^2\lambda_\delta''$. Hence
+\[
+\Ric(g_\delta)=\Ric(g_\mp)+\lambda_\delta''\bigl(J(D)+O(\delta)\bigr)\qquad(\mp n\ge0),
+\]
+with a uniform error, because outside a compact set nothing depends on the first variable. For the same reason $J(D)$ stays in a
+compact subset of $\interior\cC$. As $\lambda_\delta''>0$ for $|n|<\delta$, the claim follows for small $\delta$.
+\end{proof}
+
+\subsection{A charged shell that bounces}
+
+Let $M=1$, $Q^2=\frac{27}{32}$ and $V(r)=1-\frac2r+\frac{Q^2}{r^2}$, with zeros $r_\mp=1\mp\sqrt{5/32}$, so $r_-=0.6047\ldots$ and
+$r_+=1.3952\ldots$ Consider the history $N$ of a sphere whose radius at proper time $\tau$ is $R(\tau)$, with flat space inside and
+the Reissner--Nordstr\"om metric outside. Let $n$ be the unit normal pointing outwards, and suppose $n(r)=\beta_{\rm in}$ inside and
+$n(r)=\beta_{\rm out}$ outside, where
+\[
+\beta_{\rm in}=\sqrt{1+\dot R^2},\qquad\beta_{\rm out}=\sqrt{V(R)+\dot R^2}>0 .
+\]
+The second fundamental form $\frac12\partial_n\gamma$ has the eigenvalue $\beta/R$ on the sphere and
+$(\ddot R+\frac12V'(R))/\beta$ along $\partial_\tau$, with $V\equiv1$ inside~\cite{Israel66}. The form \eqref{jump} is therefore the
+Ricci form $8\pi(\mathsf T-\frac12(\tr\mathsf T)g)$ of the surface stress $\mathsf T=\operatorname{diag}(\sigma;0,p,p)$ in the order
+$(\tau;n,\theta,\varphi)$, where
+\begin{equation}\label{sigmap}
+4\pi\sigma=\frac{\beta_{\rm in}-\beta_{\rm out}}R,\qquad
+8\pi p=\frac{\ddot R+\frac12V'(R)}{\beta_{\rm out}}-\frac{\ddot R}{\beta_{\rm in}}-\frac{\beta_{\rm in}-\beta_{\rm out}}R .
+\end{equation}
+It lies in $\interior\cC$ if and only if
+\begin{equation}\label{open}
+\sigma>0,\qquad-\tfrac12<p/\sigma<1 .
+\end{equation}
+
+\begin{lemma}\label{lem:shell}
+Let $R_0=\frac98(2+\sqrt3)=4.1985\ldots$ There is a smooth even function $R:\R\to(\frac12,5)$ with $R=R_0$ outside a compact interval
+and $R(0)<r_-$, such that $V(R)+\dot R^2>0$ and \eqref{open} hold everywhere, and such that for $\tau<0$ the shell crosses each of the
+radii $r_+$ and $r_-$ exactly once, with $\dot R<0$ wherever $r_-\le R\le r_+$.
+\end{lemma}
+
+\begin{proof}
+Solving \eqref{sigmap} for $\ddot R$ with $\kappa=p/\sigma$ gives
+\begin{equation}\label{ode}
+\ddot R=\frac{(1+2\kappa)\beta_{\rm in}\beta_{\rm out}}R-\frac{V'(R)\,\beta_{\rm in}}{2(\beta_{\rm in}-\beta_{\rm out})} .
+\end{equation}
+For a prescribed smooth function $\kappa(\tau)$ this is a smooth second-order equation for $R$ as long as $V(R)+\dot R^2>0$ and
+$V(R)<1$, that is $R>\frac{27}{64}$; the second condition gives $\sigma>0$. For $\kappa=-\frac14$ it has the solution given, with
+$x=\sqrt R$, by
+\begin{equation}\label{exact}
+\beta_{\rm in}=\frac9{4x}-\frac{27}{32x^3},\qquad\beta_{\rm out}=\frac7{4x}-\frac{27}{32x^3},\qquad
+\beta_{\rm in}-\beta_{\rm out}=\frac1{2x} ,
+\end{equation}
+as one checks by differentiating $\dot R^2=\beta_{\rm in}^2-1$ (these are exact identities between rational functions of $x$). Now
+$\beta_{\rm in}=1$ means $32x^3-72x^2+27=(4x-3)(8x^2-12x-9)=0$, with positive roots $x=\frac34$ and $x=\frac34(1+\sqrt3)$, that is
+$R=\frac9{16}$ and $R=R_0$. Between them $\beta_{\rm in}>1$, and $\beta_{\rm out}$, which first increases and then decreases, is at
+least its value $\frac13$ at $x=\frac34$. At $R=\frac9{16}$ we have $V=\frac19$ and $\ddot R=\frac83$; at $R_0$ one finds
+$\ddot R=-0.0957\ldots$ So this ideal shell falls from rest at $R_0$ and comes to rest at $\frac9{16}<r_-$ after a finite proper time
+$\tau_*$, where $\ddot R>0$. We let it start at $\tau=-\tau_*$.
+
+At rest at $R_0$ equation \eqref{ode} gives $\ddot R=0$ for
+$\kappa=\kappa_0:=\frac12\Bigl(\frac{R_0V'(R_0)}{2\sqrt{V(R_0)}\,(1-\sqrt{V(R_0)})}-1\Bigr)=0.0158\ldots$ Let $\kappa_\nu(\tau)$ equal
+$\kappa_0$ for $\tau\le-\tau_*$, equal $-\frac14$ for $\tau\ge-\tau_*+\nu$, and be smooth and monotone in between. Let $R_\nu$ solve
+\eqref{ode} with $\kappa=\kappa_\nu$ and $R_\nu=R_0$ for $\tau\le-\tau_*$. As $\nu\to0$, $R_\nu$ converges in $C^1$ on
+$[-\tau_*,\tau_*/2]$ to the ideal solution. Since the ideal solution has $\dot R=0$, $\ddot R>0$ at $\tau=0$, for small $\nu$ there is
+a time $\tau_\nu$ near $0$ with $\dot R_\nu(\tau_\nu)=0$ and $R_\nu(\tau_\nu)$ near $\frac9{16}$. Near $\tau_\nu$ equation \eqref{ode}
+is autonomous and invariant under $\tau\to-\tau$, so $R_\nu$ is even about $\tau_\nu$ there, and $R(\tau):=R_\nu(\tau_\nu-|\tau|)$ is
+smooth and even. It satisfies \eqref{open} because $\kappa_\nu\in[-\frac14,\kappa_0]$ and $\sigma>0$. The remaining properties hold
+for the ideal solution on $(-\tau_*,0)$, where $\dot R<0$, and they are stable under small changes in $C^1$, because $R$ is close to
+$R_0>r_+$ or to $\frac9{16}<r_-$ near the ends of the time interval.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=1.42,font=\small]
+% star region
+\fill[black!12] (1,-1) .. controls (0.45,-0.15) and (0.2,0.45) .. (-0.1,1) .. controls (-0.32,1.4) and (-0.5,1.7) .. (-0.5,2)
+ .. controls (-0.5,2.3) and (-0.32,2.6) .. (-0.1,3) .. controls (0.2,3.55) and (0.45,4.15) .. (1,5)
+ .. controls (0.1,3.95) and (-1.25,2.8) .. (-1.25,2) .. controls (-1.25,1.2) and (0.1,0.05) .. (1,-1);
+% core
+\fill[pattern=north east lines,pattern color=black!60] (1,1) .. controls (0.72,1.5) and (0.72,2.5) .. (1,3) -- cycle;
+\draw[thick] (1,1) .. controls (0.72,1.5) and (0.72,2.5) .. (1,3);
+\draw[thick] (1,1) -- (1,3);
+% star centre and surface
+\draw[very thick] (1,-1) .. controls (0.1,0.05) and (-1.25,1.2) .. (-1.25,2) .. controls (-1.25,2.8) and (0.1,3.95) .. (1,5);
+\draw[thick] (1,-1) .. controls (0.45,-0.15) and (0.2,0.45) .. (-0.1,1) .. controls (-0.32,1.4) and (-0.5,1.7) .. (-0.5,2)
+ .. controls (-0.5,2.3) and (-0.32,2.6) .. (-0.1,3) .. controls (0.2,3.55) and (0.45,4.15) .. (1,5);
+% scri
+\draw (1,-1)--(2,0)--(1,1);
+\draw (1,3)--(2,4)--(1,5);
+% initial surface
+\draw[densely dotted,thick] (0.51,-0.46) .. controls (1.0,-0.42) and (1.5,-0.22) .. (2,0);
+\node[font=\scriptsize] at (1.27,-0.45) {$S_0$};
+% horizons
+\draw[dashed] (0.25,0.25)--(1,1);
+\draw[dashed] (0.25,3.75)--(1,3);
+\draw[dashed] (1,1)--(-0.86,2.86);
+\draw[dashed] (1,3)--(-0.86,1.14);
+\fill (0,2) circle (1.3pt);
+\node[font=\scriptsize] at (0.02,2.26) {$P$};
+% labels
+\node at (1.12,0.08) {I};
+\node at (0.14,0.85) {II};
+\node at (0.5,2) {$\cV$};
+\node at (0.14,3.15) {II$'$};
+\node at (1.12,4) {I$''$};
+\node at (-0.29,1.98) {\scriptsize III$_L$};
+\node at (-0.88,2) {star};
+\node[left] at (-0.95,0.95) {centre $\Gamma$};
+\node[right] at (1.02,2) {core};
+\node[right] at (1.5,-0.55) {$\mathscr I^-$};
+\node[right] at (1.5,0.55) {$\mathscr I^+$};
+\node[right] at (1.5,3.45) {$\mathscr I^-$};
+\node[right] at (1.5,4.55) {$\mathscr I^+$};
+\node[font=\scriptsize,rotate=45] at (0.70,0.55) {$r_+$};
+\node[font=\scriptsize,rotate=-45] at (0.46,1.40) {$v=v_-$};
+\node[font=\scriptsize,rotate=45] at (0.46,2.60) {$u=u_c$};
+\node[font=\scriptsize,rotate=-45] at (0.70,3.45) {$r_+$};
+\end{tikzpicture}
+\caption{Conformal diagram of the spacetime of Theorem~\ref{thm:collapse}. The thick line on the left is the centre $\Gamma$ of the
+star. The star (grey) is static for a long time in the past, collapses through $r_+$ and $r_-$, bounces in the block III$_L$,
+re-emerges and is static again. The block $\cV$, the right block $r<r_-$, contains the healed core (hatched), whose centre is the
+vertical line. All closed timelike curves lie in $\cV$. The core is not spherically symmetric, so there the diagram is only
+schematic.}
+\label{fig:penrose}
+\end{figure}
+
+\subsection{Assembly}\label{sec:assembly}
+
+\emph{Exterior.} Let $\cR$ be the maximal Reissner--Nordstr\"om spacetime with the above $M$ and $Q$, and draw its quotient by
+$SO(3)$ in the usual conformal diagram with coordinates $(\mathsf x,\mathsf t)$, in which left-moving null lines are
+$\mathsf t+\mathsf x=\mathrm{const}$ and right-moving ones $\mathsf t-\mathsf x=\mathrm{const}$ (Figure~\ref{fig:penrose}). We define
+the history $N$ of the shell for $\tau\le0$ in ingoing Eddington--Finkelstein coordinates $(\hat v,r)$, which cover a block I, the
+black-hole block II after it and the left block III$_L$, by $r=R(\tau)$ and $d\hat v/d\tau=1/(\beta_{\rm out}-\dot R)$. Here
+$\beta_{\rm out}-\dot R>0$: where $V>0$ we have $\beta_{\rm out}>|\dot R|$, and where $V\le0$ we have $\dot R<0$ by
+Lemma~\ref{lem:shell}. This is a future-directed timelike curve (times $S^2$) with proper time $\tau$, and its unit normal $n$ that
+points to the right satisfies $n(r)=\beta_{\rm out}$. It comes from $r=R_0$ in I, crosses II and is at rest at $\tau=0$ in III$_L$. The
+reflection of III$_L$ in its static slice through this point extends to an isometry of $\cR$ that takes I, II, III$_L$ to blocks
+I$''$, II$'$, III$_L$. Since $R$ is even, it maps the curve to a smooth continuation to $\tau\ge0$, again with $r=R(\tau)$ and
+$n(r)=\beta_{\rm out}$. So $N$ runs from I through II, III$_L$ and II$'$ to the second exterior I$''$, where it stays at $r=R_0$.
+
+Let $\cE$ be the closed part of $\cR$ to the right of $N$. It contains the right block III$_R$ and the sphere $P$ at which II,
+III$_L$, III$_R$ and II$'$ meet. On $\cE\setminus$III$_R$ the radius is bounded below by $\min R>\frac12$, because in III$_L$ it
+increases to the right and in the other blocks $r\ge r_-$.
+
+\emph{Star.} For small $\eta>0$ let the interior be the static metric
+\begin{equation}\label{star}
+g_\eta=-(1+\eta|x|^2)^2dt^2+(1-\eta|x|^2)^2|dx|^2\qquad(|x|\le6) .
+\end{equation}
+By Lemma~\ref{lem:static} its Ricci tensor is $6\eta\,\Id+O(\eta^2)$, which lies in $\interior\cC$. As $\eta\to0$ it tends to flat
+space with all derivatives. Glue the part of \eqref{star} inside the sphere of area radius $R(\tau)$ to $\cE$ along $N$, identifying
+points with the same $\tau$ and the same angles. Seen from the inside, the second fundamental form of $N$ is a smooth function of $\eta$, $R$,
+$\dot R$ and $\ddot R$, which for $\eta=0$ has the eigenvalues $\beta_{\rm in}/R$ and $\ddot R/\beta_{\rm in}$. The conditions
+\eqref{open} are open and hold uniformly, since the shell is static outside a compact time interval. So they persist for small $\eta$,
+with slightly changed values of $\sigma$ and $p$. Fix such an $\eta$
+and apply Lemma~\ref{lem:corner} with $\delta$ so small that the layer $|n|\le\delta$ does not meet the closure of III$_R$. The result
+is a smooth, spherically symmetric spacetime $\cM_1$ with SEC and DEC. It equals $\cR$ outside the star, where by the \emph{star} $\cS$
+we mean the closed region bounded by $n=\delta$. In $\cS$ the Ricci tensor lies in $\interior\cC$ except on the boundary.
+
+\emph{Healing.} Finally choose $r_0<\frac12$ and replace $\{r<r_0\}\subset$ III$_R$ by the core that Theorem~\ref{thm:fill} provides
+for the sphere collar with $a=\Omega=0$, exactly as in the proof of Theorem~\ref{thm:KN}. The result is $(\cM,g)$. We write $\cV$ for
+the healed block III$_R$. The slice $S_0=\{t=t_0\}$ with $t_0$ very negative consists of the static star and a static slice of
+block I. It is complete, asymptotically flat and diffeomorphic to $\R^3$. The spheres of radius $r\in(r_-,r_+)$ in II are closed
+trapped surfaces. This proves (b) and the first part of (a).
+
+\subsection{Causal structure}\label{sec:causal}
+
+Let $\cM_s$ be $\cM$ without the closed core $\{r\le r_0\}\subset\cV$. It is spherically symmetric, and its quotient by $SO(3)$ is a
+surface with boundary $\Gamma$, the centre of the star, which we parametrise by proper time. In the diagram $\cE$ is the region between
+$N$ and a right-hand boundary that consists of $\mathscr I^\pm$ and the singularity of III$_R$. The functions $\mathsf t+\mathsf x$ and
+$\mathsf t-\mathsf x$ increase along $N$, which runs from the past timelike infinity of I to the future timelike infinity of I$''$,
+and they take on $N$ all values that they take on $\cE$. So the null line through a point of $\cE$ that moves to the left meets $N$
+exactly once, to the future of the point, and the one that moves to the right meets $N$ exactly once, to the past of the point; the
+segments in between lie in $\cE$, and they avoid the core, since in III$_R$ the radius increases to the left. In the smoothed layer
+$|n|\le\delta$ the coordinate $n$ is strictly monotone along the null lines of the quotient, and in the static metric \eqref{star}
+they reach the centre in finite time. Hence in $\cM_s$ every left-moving null line, followed to the future, ends on $\Gamma$, and every
+right-moving one, followed to the past, starts on $\Gamma$.
+
+For $p\in\cM_s$ let $u(p)$ be the proper time at which the right-moving null line through $p$ leaves $\Gamma$, and $v(p)$ the proper
+time at which the left-moving null line through $p$ arrives at $\Gamma$. Off $\Gamma$ these functions are smooth, $u<v$, and
+$du(\mathsf X)\ge0$, $dv(\mathsf X)\ge0$ for every future causal vector $\mathsf X$, with $du(\mathsf X)=dv(\mathsf X)=0$ only for
+$\mathsf X=0$. Near $\Gamma$ we have $u+v=2t$. Hence
+\begin{equation}\label{time}
+\begin{gathered}
+\tau:=u+v\ \text{ is a smooth function on $\cM_s$ with timelike gradient,}\\
+\text{strictly increasing along future-directed causal curves.}
+\end{gathered}
+\end{equation}
+Let $u_c=u(P)$ and $v_-=v(P)$. The null lines $u=u_c$ and $v=v_-$ through $P$ are the horizons $r=r_-$, III$_R$ is the region to the
+right of $P$ between them. No point of the star satisfies $u<u_c$ and $v>v_-$: the right-moving null line through such a point would leave the star through the curve
+$n=\delta$, at the same $u$ and with $v$ at least as large, hence at a point of III$_R$, which the layer does not meet. So
+\begin{equation}\label{Vregion}
+\cV\cap\cM_s=\{u<u_c,\ v>v_-\},\qquad\cM\setminus\cV=\{v\le v_-\}\cup\{u\ge u_c\}\subset\cM_s .
+\end{equation}
+A future-directed causal curve that leaves $\cV$ does so at a point with $v>v_-$, because $v$ does not decrease along it near the
+boundary of $\cV$. Hence it leaves through $u=u_c$, and from then on $u\ge u_c$, so it never returns. A closed causal curve therefore
+lies either in $\cV$ or in $\cM\setminus\cV\subset\cM_s$; the latter is excluded by \eqref{time}. By \eqref{vicious}, any two points
+of $\cV$ satisfy $p\ll q$. So the closed timelike curves fill exactly $\cV$, which is open and connected. We also need the futures and
+pasts of its points. For $q\in\cV$
+\begin{equation}\label{futures}
+I^+(q)=\cV\cup\{v>v_-\},\qquad I^-(q)=\cV\cup\{u<u_c\} .
+\end{equation}
+The inclusions $\subset$ hold because $v$ and $u$ do not decrease to the future. Conversely let $p\notin\cV$ and $v(p)>v_-$. Follow the
+right-moving null line of $p$ to the past, and if it reaches $\Gamma$ follow $\Gamma$, until $v$ is only slightly larger than $v_-$;
+from there the left-moving null line, followed to the past, passes close to $P$ and enters $\cV$. So
+$p\in J^+(\cV)=I^+(\cV)=I^+(q)$. The second statement is the time reverse.
+
+\emph{The Cauchy horizon of $S_0$ is $\{v=v_-\}$, and $S_0$ is a Cauchy surface of $\{v<v_-\}$.} Let $v(p)>v_-$. By \eqref{futures}
+there is a past-directed timelike curve from $p$ to a point of $\cV$, where it can circle for ever. It does not meet $S_0$, because
+$v<v_-$ holds on $S_0$ and $v$ does not increase to the past. Future-directed curves from $p$ do not meet $S_0$ either. So $p$ is not
+in the domain of dependence of $S_0$. Now let $v(p)<v_-$, let
+$p$ lie to the future of $S_0$, and let $\lambda$ be a past-inextendible causal curve from $p$. It stays in $\{v\le v(p)\}$. The set
+$\{u\ge u_1,v\le v(p)\}$ is compact for every $u_1$, since in the diagram it keeps away from $\mathscr I^\pm$, from the core and from the
+timelike and spatial infinities. By \eqref{time} $\lambda$ cannot stay in a compact set. So $u\to-\infty$ along $\lambda$ while $v$ is
+bounded above. This means that $\lambda$ enters the static region formed by the early star and a part of block I and that $t\to-\infty$
+there. So $\lambda$ meets $S_0$. Points to the past of $S_0$ lie in this static region, whose metric is $-f^2dt^2+h$ with $h$ complete and
+$f$ bounded. A future-inextendible causal curve there cannot have $t$ bounded by $t_0$, since its $h$-length would be finite and it would
+converge. So it meets $S_0$. This proves the claim and (d).
+
+\emph{Proof of (e).} Shrinking the right-moving null lines to $\Gamma$ shows that $\cM_s$ is contractible. The core is the product of a
+line and a ball, and a neighbourhood of it meets $\cM_s$ in the product of a line and a spherical shell. So $\cM$ is simply connected by
+van Kampen's theorem. Let $\Sigma\subset\cM$ be a compact connected spacelike hypersurface without boundary. Since $\cM$ is simply
+connected, $\Sigma$ separates $\cM$ into two components $A_\pm$, and future-directed timelike curves can cross $\Sigma$ only from $A_-$
+to $A_+$. So $\Sigma$ does not meet $\cV$, and $\cV$ lies in one component, say in $A_+$; the other case is the time reverse. Then
+$\Sigma$ does not meet $I^+(\cV)$. By \eqref{futures}, $\Sigma\subset\{v\le v_-\}$. It has no point with $v=v_-$, because $v|_\Sigma$ would
+have a maximum there: off $\Gamma$ the differential $dv$ is null and does not vanish on a spacelike tangent space, and at a point of
+$\Gamma$, where $v=t+|x|$ to first order, a spacelike hypersurface also contains nearby points with larger $v$. So $\Sigma$ lies in the
+globally hyperbolic spacetime $\{v<v_-\}$ with the noncompact Cauchy surface $S_0\cong\R^3$. The flow of a timelike vector field maps
+$\Sigma$ to $S_0$, continuously and, since timelike curves meet $\Sigma$ at most once, injectively. So the image is open and compact, a
+contradiction. \qed
+
+\subsection{Completeness}
+
+Let $\gamma:[0,s_*)\to\cM$ be a future-directed causal geodesic with $s_*<\infty$ that cannot be extended. By
+Section~\ref{sec:causal} $\gamma(s)$ lies either in $\cV$ for all $s$ near $s_*$, or outside $\cV$ for all $s$ near $s_*$.
+
+\emph{Case A: $\gamma(s)\in\cV$ near $s_*$.} The closure of $\cV$ in $\cM$ is
+$\cV\cup\{u\le u_c,v=v_-\}\cup\{u=u_c,v\ge v_-\}$. It does not meet the star, and a neighbourhood of it is also part of the healed
+Reissner--Nordstr\"om spacetime $\hat\cK$ of Theorem~\ref{thm:KN} with $a=0$ and the same $r_0$. In $\hat\cK$ all geodesics are complete,
+so $\gamma(s)$ converges to a point of the closure of $\cV$, and $\gamma$ can be extended in $\cM$. This is a contradiction.
+
+\emph{Case B: $\gamma(s)\notin\cV$ near $s_*$.} Then $\gamma$ stays in $\cM_s$ near $s_*$, and $u$, $v$ do not decrease along it. Choose
+$u^*$ so large and $v^*$ so negative that the star is static for $t\ge u^*$ and for $t\le v^*$, and let $\cU_+=\{u\ge u^*\}$,
+$\cU_-=\{v\le v^*\}$. A right-moving null line that leaves $\Gamma$ at a time $\geq u^*$ runs through the static star into block I$''$ and
+then outwards. So $\cU_+$ is a closed subset of a static region $\{t\geq u^*\}$ with metric $-f^2dt^2+h$, formed by the late star and a
+part of I$''$, in which $f\ge c>0$ and $h$ is a complete metric on $\R^3$. In the same way $\cU_-$ is a closed subset of a static region
+formed by the early star and a part of I. By monotonicity of $u$ and $v$, near $s_*$ either $\gamma$ stays in $\cU_+$, or it stays in
+$\cU_-$, or it avoids both.
+
+(B1) \emph{$\gamma$ stays in $\cU_+$ or in $\cU_-$.} Let $m^2=-g(\dot\gamma,\dot\gamma)$ and $E=-g(\partial_t,\dot\gamma)$. Then
+$|\dot x|_h^2=E^2/f^2-m^2\le E^2/c^2$ and $0<\dot t\le E/c^2$. So $t$ and $x$ converge as $s\to s_*$, and $\gamma$ can be extended, a
+contradiction.
+
+(B2) \emph{$\gamma$ avoids $\cU_\pm$ near $s_*$, but there are $s_i\to s_*$ with $\gamma(s_i)\in\cS$.} On $\cS$ the difference $v-u$ is
+bounded, so $\cS\setminus(\cU_+\cup\cU_-)$ has compact closure, and we may assume that $\gamma(s_i)\to p\in\cS$. By \eqref{time}
+$\tau(\gamma(s))$ increases to $\tau(p)$. Since the gradient of $\tau$ is timelike, there is a coordinate neighbourhood of $p$ in which the
+Euclidean length of a future causal curve is at most a constant times the increase of $\tau$ along it. After $s_i$ this increase is at
+most $\tau(p)-\tau(\gamma(s_i))\to0$. So $\gamma(s)\to p$ and $\gamma$ can be extended, a contradiction.
+
+(B3) \emph{$\gamma$ avoids $\cV$ and $\cS$ near $s_*$.} Then it is, near $s_*$, a geodesic of $\cR$ in $\cE\setminus$III$_R$, and
+$r\ge\frac12$ along it. By Carter's theorem quoted above it is not incomplete in $\cR$, so it converges. For causal geodesics in the
+Reissner--Nordstr\"om spacetime this is easy to see directly. Let $m$ and $E$ be as in (B1), with the Killing field $\partial_t$ of $\cR$,
+and let $L$ be the total angular momentum. Then $\dot r^2=E^2-V(r)(m^2+L^2/r^2)$ is bounded, so $r$ converges to some $r_\infty\ge\frac12$
+as $s\to s_*$, and so does the position on the sphere. If $V(r_\infty)\ne0$, then $\dot t=E/V$ is bounded and $\gamma$ converges. If
+$V(r_\infty)=0\neq E$, then $\dot r\to E$ or $\dot r\to-E$; because $(E+\dot r)(E-\dot r)=V(m^2+L^2/r^2)$, one of the derivatives
+$(E\pm\dot r)/V$ of the two Eddington--Finkelstein times is bounded, and $\gamma$ converges to a point of a horizon. If
+$V(r_\infty)=0=E$, then $\gamma$ either runs in a slice $t=\mathrm{const}$ of a block II towards the sphere where the horizons intersect, or
+it is a null generator of a horizon, on which a Kruskal coordinate is an affine parameter; in both cases it converges. The limit lies in the
+closed set $\cE\setminus$III$_R$, so $\gamma$ can be extended in $\cM$, a contradiction.
+
+This proves completeness to the future. The statements about $u$, $v$, $\tau$ and the static regions are symmetric under time reversal,
+which exchanges the roles of $u$ and $v$, and Theorem~\ref{thm:KN}(c) covers both directions. So the same argument proves completeness to
+the past. This is (c).
+
+\subsection{The generic condition}
+
+Let $\gamma$ be an inextendible causal geodesic of $\cM$. If it meets the interior of the star or the part $X>0$ of the core, then
+$\Ric(\dot\gamma,\dot\gamma)>0$ there, because the Ricci tensor lies in $\interior\cC$. Otherwise $\gamma$ lies in the region where the
+metric is exactly Reissner--Nordstr\"om. There the Ricci tensor is $\frac{Q^2}{r^4}$ times the metric on the tangent spaces of the spheres
+minus the metric on their orthogonal complements, so
+\begin{equation}\label{RNric}
+\Ric(\dot\gamma,\dot\gamma)=\frac{Q^2}{r^4}\bigl(-g(\dot\gamma,\dot\gamma)+2|\dot\gamma_{S^2}|^2\bigr),
+\end{equation}
+where $\dot\gamma_{S^2}$ is the component tangent to the spheres. This is positive unless $\gamma$ is null and radial. But a radial null
+geodesic that avoids the core lies in $\cM_s$ and meets the centre $\Gamma$ of the star, to the future if it moves to the left and to the
+past if it moves to the right. This includes the generators of all horizons. So every inextendible causal geodesic passes through a point
+with $\Ric(\dot\gamma,\dot\gamma)>0$. This completes the proof of Theorem~\ref{thm:collapse}. \qed
+
+\section{Consequences for singularity theorems}\label{sec:HP}
+
+\begin{proof}[Proof of Corollary~\ref{cor:HP}]
+(i) In $(\cM,g)$ SEC, the generic condition and a closed trapped surface are present, all timelike and null geodesics are complete, and
+the only hypothesis of the Hawking--Penrose theorem that fails is the absence of closed timelike curves.
+
+(ii) Theorem~2 of \cite{MI} states that a spacetime ``which satisfies the conditions (a), (b), and either (c) or (c$'$) is null or
+timelike geodesically incomplete''. Here (a) says that the set $V$ of points on closed timelike curves is not empty and not the whole
+spacetime. (b) says that every inextendible causal geodesic contains a pair of conjugate points. For (c$'$) write $V$ as the disjoint union
+of its components $V_i=I^+(q)\cap I^-(q)$; then $(\partial J^+(q)\cup\partial J^-(q))\cap V_j=\emptyset$ for all $q\in V_i$ and $j\ne i$. In
+$(\cM,g)$ we have $V=\cV$, which gives (a). By \eqref{vicious} there is only one $V_i$, so (c$'$) holds trivially. Every inextendible causal
+geodesic is complete, satisfies $\Ric(\dot\gamma,\dot\gamma)\ge0$ and passes through a point where this is positive, so it contains a pair
+of conjugate points \cite[Propositions~4.4.2 and~4.4.5]{HE}, and (b) holds. But $(\cM,g)$ is timelike and null geodesically complete.
+
+(iii) Theorem~2.12 of \cite{Minguzzi20} states that a past reflecting spacetime which contains no compact spacelike hypersurface, satisfies
+$\Ric(k,k)\ge0$ for null $k$, and contains a future trapped surface that does not meet the set of closed timelike curves is future null
+geodesically incomplete. By Theorem~\ref{thm:collapse}, $(\cM,g)$ has all these properties except past reflection, and it is null
+geodesically complete. Past reflection means that $q\in\overline{J^+(p)}$ implies $p\in\overline{J^-(q)}$. It fails for $p\in\cV$ and any $q$
+with $v(q)=v_-$: by \eqref{futures} $q\in\overline{J^+(p)}$, but $J^-(q)\subset\{v\le v_-\}$ and $p$ is an interior point of the complement.
+\end{proof}
+
+\emph{Where the proof in \cite{MI} fails.} For $q\in\cV$ we have by \eqref{futures} $\partial J^+(q)=\{v=v_-\}$,
+$\partial J^-(q)=\{u=u_c\}$ and $S:=\partial J^+(q)\cap\partial J^-(q)=P$. The proof extends the null generators of $\partial J^+(q)$ and
+$\partial J^-(q)$ through $S$, uses (b) to find a pair of conjugate points on each of them, and concludes that $S$ ``plays the same role as
+the trapped surface'' in Kriele's theorem~\cite{Kriele}. But a trapped surface needs focal points to the future along both families of null
+normals. Here only the left-moving family $v=v_-$ has them, at the centre of the star. The right-moving family $u=u_c$ runs along the horizon
+$r=r_-$ for ever, and its cross-sections keep their area. The null geodesics that extend its generators to the past contain pairs of conjugate points, but the earlier point of each pair lies
+to the past of $P$, so these pairs say nothing about focal points of $P$. The gap does not come from our example. The generators of $\partial J^-(q)$
+cannot leave this achronal set to the future, because $q\in I^-(q)$ does not lie on it. So a future-directed generator that starts on $S$
+never contains a focal point of $S$, since otherwise a timelike curve would join $S$ to a point of $\partial J^-(q)$. The authors remark that
+it is open whether (c$'$) can be removed; the example shows that the theorem fails even with it.
+
+\emph{Consistency with other theorems.} We compare $(\cM,g)$ with other theorems that allow closed timelike curves or restrict them. For each theorem listed here we say why it does not apply. The broader statement quoted at the end of (6) fails for the spacetimes of Theorem~\ref{thm:KN}.
+
+(1) \emph{Kriele} \cite{Kriele} (as quoted in \cite[Sec.~2]{MI}) assumes, among other things, that the cut locus of the trapped surface,
+the set of first focal points on its future null normals, contains no closed causal curve that is a limit of closed timelike curves. Take the null geodesic $\gamma$
+that starts at the equator of a round trapped sphere in II and moves to the right into the core. Since $g(\dot\gamma,\partial_\varphi)=0$, it
+never enters the region where $\partial_\varphi$ is timelike. For $X\le\eps$ the metric is symmetric under $\theta\to\pi-\theta$, so $\gamma$
+stays over the equator and reaches, for some $X_b<\eps$, a point where $\partial_\varphi$ is null. There $\dot\gamma$ is a multiple of
+$\partial_\varphi$, so the Jacobi field $\partial_\varphi$ is tangent to $\gamma$, and this is a focal point. It is the first one. Indeed
+null geodesics with energy $1$ and $g(\dot\gamma,\partial_\varphi)=0$ project to geodesics of the metric $\Psi^2(dX^2+d\theta^2)$ with
+$\Psi^2=e^{2\nu}(f^{-2}-\alpha^2/\beta^2)$ in the notation of Lemma~\ref{lem:twist}; at the equator $\partial_\theta^2\Psi^2\ge0$ because
+$Y_{\theta\theta}=-k^2Y$ there, so nearby null normals move away from $\gamma$. By rotation the cut locus contains the whole orbit of
+$\partial_\varphi$, a closed null curve and a limit of closed timelike orbits.
+
+(2) \emph{Theorem~1 of} \cite{MI} requires that near some $p\in\partial V$ the closed timelike curves stay in a compact set. Here a closed
+timelike curve through a point with $v$ close to $v_-$ must pass through the core, by \eqref{time}, and on its way back from there $v$ does not
+decrease. So it visits the core at an arbitrarily early static time. Near $u=u_c$ it does so at an arbitrarily late one.
+
+(3) \emph{Tipler} \cite{Tipler} assumes that $\Ric(k,k)$ stays bounded away from zero along some generator of the Cauchy horizon, followed to
+the past. Here the generators of $\{v=v_-\}$ run back along $r=r_-$ to the future timelike infinity of the first exterior, and
+$\Ric(k,k)=0$ along them outside the star. So the causality violation begins ``at infinity'', the case that this theorem of Tipler leaves open.
+
+Another theorem of Tipler (\cite{Tipler76}; \cite[Theorem~1]{Tipler}) seems to contradict Theorem~\ref{thm:collapse}. It says that an asymptotically flat spacetime is
+not null geodesically complete if (A) $\Ric(k,k)\ge0$ for all null $k$, (B) the generic condition holds, (C) the spacetime is partially
+asymptotically predictable from a partial Cauchy surface $S$, that is, every generator of $\mathscr I^+$ meets the closure of the future domain of
+dependence $D^+(S)$ (see \cite{RudnickiKerr}), and (D) chronology is violated in $J^+(S)\cap J^-(\mathscr I^+)$. (The definition in \cite{Tipler} has a second condition of this kind on $\mathscr I^-$ and $D^-(S)$, which we do not need.) In $(\cM,g)$ the conditions (A) and (B) hold, but (C)
+and (D) exclude each other for \emph{every} $S$. If $\mathscr I^+$ is that of the first exterior I alone, then (D) fails: chronology is violated only in $\cV$, and by
+\eqref{futures} a future-directed causal curve from $\cV$ stays in $\cV\cup\{v>v_-\}$, which does not meet I. Now let $\mathscr I^+$ contain that of
+the second exterior I$''$, and suppose that (D) holds. Then some point of $\cV$ lies in $J^+(S)$, and since any two points $p,q$ of $\cV$ satisfy $p\ll q$,
+we get $\cV\subset I^+(S)$. Near the infinity of I$''$ we have $u>u_c$ and $v>v_-$. So from each point $x$ there, by \eqref{futures}, a past-directed timelike curve leads to a point of $\cV$, and it can
+be continued in $\cV$ for ever. It does not meet $S$, because a point $s\in S$ on it would lie in $I^+(\cV)\subset I^+(S)$, or in $\cV\subset I^+(S)$, although $S$ is achronal. So $x$ is not in
+$D^+(S)$, and (C) fails. The closed timelike curves of $(\cM,g)$ can be seen from the second infinity, but this infinity cannot be predicted from
+any surface that lies before them.
+
+(4) \emph{Lesourd} \cite{Lesourd} notes in Sec.~4 of that paper that the theorem does not apply when the interior opens into another
+universe, because $I^+(S)$ then extends beyond the region for which the theorem is made. This is the case here. \emph{Minguzzi} notes that the Kerr--Newman solution violates past reflection at the past boundary of its set of
+closed timelike curves \cite[Remark~2.13]{Minguzzi20}; $(\cM,g)$ does so at the same place.
+\emph{Bargue\~no}~\cite{Bargueno} proves incompleteness theorems that apply to the Reissner--Nordstr\"om solution. They assume past reflection or future causal simplicity, that is, $J^+(X)\setminus I^+(X)=\partial I^+(X)$ for
+every compact achronal set $X$. The second condition fails in $(\cM,g)$ for $X=\{q\}$ if $v(q)=v_-$ and $u(q)<u_c$. Then $I^+(q)$ meets $\cV$, so $\partial I^+(q)=\{v=v_-\}$ by \eqref{futures}. A point $z$ with $v(z)=v_-$ and $u(z)<u(q)$, for
+example an earlier point on the horizon generator through $q$, lies in $\partial I^+(q)$ but not in $J^+(q)$: a future-directed causal curve that enters $\cV$ stays in $\cV\cup\{v>v_-\}$, so a curve from $q$ to $z$ would avoid $\cV$, and $u$ does not decrease along it.
+
+(5) \emph{Hawking's} theorem on compact spacelike hypersurfaces, which needs no causality assumption \cite[Sec.~8.2]{HE}, does not apply
+because of Theorem~\ref{thm:collapse}(e).
+
+(6) \emph{Hawking's} theorem on chronology protection~\cite{HawkingCPC} says that the averaged weak energy condition fails on the Cauchy horizon if closed timelike curves develop from a noncompact initial surface in a finite region without
+singularities. It assumes that the horizon is compactly generated. In $(\cM,g)$ this is false, because the generators in (3), followed to the past, leave every compact set. Gutti, Kulkarni and Prasad~\cite{GKP} take a broader statement from~\cite{HawkingCPC}: a spacetime with closed timelike
+curves has a singularity, or an energy--momentum tensor with pathological behaviour at infinity, or it violates the weak energy condition. The spacetimes of Theorem~\ref{thm:KN} have none of the three properties. So the broader statement needs a further
+hypothesis, such as a compactly generated horizon.
+
+\emph{Questions.} (1) In Theorem~\ref{thm:matter} the body is part of the solution. Is there a healed interior made of a body that is given in advance, for example with a flat relaxed shape, or of a
+simple fluid? By Theorem~\ref{thm:circ}(b) the matter of a stationary axisymmetric core that satisfies SEC and has timelike symmetry orbits has to flow across these orbits. (2) Is there a collapse with rotation and a
+Kerr exterior that has the properties of Theorem~\ref{thm:collapse}? (3) How small can the region of closed timelike curves be in a
+complete example? (4) Is there a complete spacetime without closed timelike curves that satisfies SEC and DEC and contains the whole exterior and
+the horizons of a Reissner--Nordstr\"om black hole? For $Q^2=M^2$ the shell in Section~\ref{sec:earlier} gives an example that is not smooth and contains only a part of the exterior and of the horizon.
+
+\section{Schwarzschild: proof of Theorem~\ref{thm:S}}\label{sec:S}
+
+In the black-hole interior the metric is $g_S=-\frac{dr^2}{F}+F\,dt^2+r^2d\Omega^2$ with $F=\frac{2M}r-1>0$, and the future is the
+direction of decreasing $r$. Let $\mathcal X(r)=\int_r^{r_2}\frac{dr'}{F(r')}=\int_r^{r_2}\frac{r'dr'}{2M-r'}$, choose $\lambda>0$ with
+$(1+\lambda)\mathcal X(0)<T$, and let
+\[
+\cD=\bigl\{(r,t,\vartheta):0<r\le r_2,\ |t|\le T-(1+\lambda)\mathcal X(r),\ \vartheta\in S^2\bigr\}.
+\]
+The geodesics orthogonal to $\{r=r_2\}$ are the curves $t,\vartheta=\mathrm{const}$, with proper time
+$\tau(r)=\int_r^{r_2}F^{-1/2}dr'$. So $(\tau,t,\vartheta)$ are Gaussian coordinates and $g_S=-d\tau^2+\gamma_S(\tau)$. The total time to
+$r=0$ is $\tau_0=\tau(0)<\int_0^{2M}F^{-1/2}dr=\pi M$. The lateral boundary of $\cD$ is spacelike: for $t>0$ its conormal is
+$dt-(1+\lambda)F^{-1}dr$, with norm $F^{-1}\bigl(1-(1+\lambda)^2\bigr)<0$, and the function $t+(1+\lambda)\mathcal X(r)$ increases along
+future-directed causal curves. So a past-directed causal curve cannot leave $\cD$ through the lateral boundary. The same holds for $t<0$.
+
+Suppose that all future-directed geodesics $c_p$ of $\hat g$ that start orthogonally to $H$ at points $p\in H$ exist for proper time
+$0\le\tau\le\tau_0$. We derive a contradiction, which proves the theorem because $\tau_0<\pi M$. The normal exponential map
+$\Phi(\tau,p)=c_p(\tau)$ is then defined and smooth on a neighbourhood of $[0,\tau_0]\times H$. We regard $\cD$ as a subset of
+$[0,\tau_0)\times H$ by means of the Gaussian coordinates, and write $\cD(\tau_1)$ for its slice $\tau=\tau_1$. Let $I$ be the set of all
+$\tau_1\in[0,\tau_0)$ such that $\Phi^*\hat g=g_S$ on $\cD\cap\{\tau\le\tau_1\}$. We show that $I=[0,\tau_0)$.
+
+By hypothesis $I$ contains $0$, and it is closed in $[0,\tau_0)$ by continuity. To see that it is open, let $\tau_1\in I$. On the compact
+slice $\cD(\tau_1)$ the form $\Phi^*\hat g=g_S$ is nondegenerate. So $\Phi$ is a local diffeomorphism near $\cD(\tau_1)$, and by the Gauss
+lemma $g':=\Phi^*\hat g=-d\tau^2+\gamma'(\tau)$ is a Lorentzian metric on $\cD_\eps:=\cD\cap\{\tau_1\le\tau\le\tau_1+\eps\}$ for small
+$\eps>0$. It satisfies DEC, and all its derivatives agree with those of $g_S$ on $\cD(\tau_1)$. For small $\eps$ the lateral boundary of
+$\cD_\eps$ is spacelike for $g'$ too.
+
+\emph{$g'$ is a vacuum metric.} Let $G'$ be its Einstein tensor, which vanishes on $\cD(\tau_1)$, and let
+$J^a=-G'^a{}_b(\partial_\tau)^b$. By DEC $J$ is future causal or zero, and in an orthonormal frame with $e_0=\partial_\tau$ we have
+$|G'_{ab}|\le G'_{00}$. So $|\dv J|=|G'^{ab}\nabla_a(\partial_\tau)_b|\le CG'_{00}$. The flux of $J$ through the lateral boundary is outgoing.
+Hence $\mathcal E(\tau)=\int_{\cD(\tau)}G'_{00}$ satisfies $\mathcal E(\tau)\le C\int_{\tau_1}^\tau\mathcal E$, and Gronwall's inequality gives
+$\mathcal E=0$, so $G'=0$ on $\cD_\eps$. This is the vacuum conservation theorem; see \cite{Minguzzi}.
+
+\emph{$g'=g_S$ on $\cD_\eps$.} Both are vacuum metrics with the same data on $\cD(\tau_1)$. Let $\Sigma_1$ be the interior of $\cD(\tau_1)$,
+and let $\cD_\eps^\circ$ be the interior of $\cD_\eps$ together with $\Sigma_1$ and a small globally hyperbolic neighbourhood of $\Sigma_1$ to
+the past, on which the two metrics agree. For both metrics $\Sigma_1$ is a Cauchy surface of $\cD_\eps^\circ$, since past-directed causal
+curves cannot leave through the lateral boundary. So both are globally hyperbolic developments of the same vacuum data and embed
+isometrically into the maximal one \cite{CBG,Sbierski}, by maps that agree on $\Sigma_1$. Both maps send the point $(\tau,p)$ to the point at
+proper time $\tau-\tau_1$ on the geodesic that starts orthogonally to $\Sigma_1$ at $p$. So the maps are equal and $g'=g_S$ on
+$\cD_\eps^\circ$, hence on $\cD_\eps$ by continuity. This shows that $I$ is open.
+
+So $\Phi^*\hat g=g_S$ on $\cD$. Let $p\in H$ be a point with $t=0$. The Kretschmann scalar of $\hat g$ at $c_p(\tau)$ is
+$48M^2/r(\tau)^6$, which is unbounded as $\tau\to\tau_0$. But $c_p(\tau_0)$ exists and $\hat g$ is smooth there. This contradiction proves
+Theorem~\ref{thm:S}. \qed
+
+The argument does not apply to the other black holes of the family. Their singularities lie beyond a Cauchy horizon, where the data outside no longer
+determine the interior, and there DEC leaves enough freedom to replace the singularity.
+
+\begin{remark}\label{rem:wec}
+The weak energy condition is not enough in Theorem~\ref{thm:S}. Regular black holes with a Schwarzschild exterior and this condition were given by Mars,
+Mart\'in-Prats and Senovilla~\cite{MMS}. Here is a short example. Let $0<\epsilon<r_1<2M$, and let $\phi\ge0$ be a smooth nonincreasing function of $r\ge0$ that is constant for
+$r\le r_1-\epsilon$, vanishes for $r\ge r_1$ and satisfies $\int_0^\infty\phi\,s^2ds=M$. Put
+\[
+g=-F\,dt^2+\frac{dr^2}F+r^2g_{S^2},\qquad F=1-\frac{2m(r)}r,\qquad m(r)=\int_0^r\phi\,s^2ds .
+\]
+This is the Schwarzschild metric for $r\ge r_1$, and it is smooth at the centre $r=0$. The energy density is $\phi/4\pi$, the radial pressure is
+$-\phi/4\pi$, and the tangential pressures are $-\phi/4\pi-r\phi'/8\pi$. Since $\phi\ge0\ge\phi'$, the weak energy condition holds. DEC would make
+$r^4\phi$ nondecreasing, so it fails near $r_1$. On $[0,r_1-\epsilon]$ the function $2m/r$ is a multiple of $r^2$, and on $[r_1-\epsilon,r_1]$ it exceeds $1$ if
+$\epsilon$ is small. So $F$ has exactly two zeros, $2M$ and one below $r_1$, and both are simple. The maximal extension is built like that of a
+Reissner--Nordstr\"om black hole, with a regular centre in place of the singularity, and the constants of motion show that it is geodesically complete. For $r_1<r_2$ it contains a neighbourhood of the hypersurface $H$ of Theorem~\ref{thm:S}.
+\end{remark}
+
+\section{What the core cannot be made of}\label{sec:limits}
+
+\subsection{Circular fillings: proof of Theorem~\ref{thm:circ}}
+
+Since $T$ and hence $\Ric$ map the span of $\partial_t,\partial_\varphi$ to itself, the twist three-forms of the two
+Killing fields have constant coefficients~\cite[Theorem~7.1.1]{Wald}. They vanish near the boundary, where the metric is the Kerr--Newman metric, so they vanish
+everywhere, and the planes orthogonal to the orbits are integrable. So the one-form that is $1$ on $\partial_t$ and vanishes on $\partial_\varphi$ and on these planes is closed. Near $\partial\cB$ it is
+$dt$, and its periods are zero, because it vanishes on $\partial_\varphi$. Hence $t$ extends to a function on the filled block, and in the same way $\varphi$ extends as an angle. The filled block has
+the metric
+\[
+g=g_{ab}\,d\xi^ad\xi^b+q,\qquad\xi=(t,\varphi),
+\]
+away from the axis, where $q$ is a Riemannian metric on the orbit surface and $g_{ab}$ depends only on the point of this surface. In the Kerr--Newman metric
+\begin{equation}\label{gphiphi}
+g_{\varphi\varphi}=\frac{\cA\sin^2\!\theta}\Sigma,\qquad\cA=(r^2+a^2)^2-a^2\Delta\sin^2\!\theta .
+\end{equation}
+
+(a) The orbit surface of the filled block without the axis is diffeomorphic to $\R^2$. We claim that the set where $g_{\varphi\varphi}\le0$ is compact in it. As $r\to r_-$ we have $\cA\to(r_-^2+a^2)^2>0$, and as
+$r\to-\infty$ we have $\cA/r^4\to1$, both uniformly in $\theta$. On the axis of the Kerr--Newman part $\cA=(r^2+a^2)^2>0$, where $r\geq r_0>0$ or $a\ne0$. Near the axis of a ball $\cB$ the field $\partial_\varphi$
+is spacelike, since it generates rotations in a plane orthogonal to the timelike vector $\partial_t$. This proves the claim. The null energy condition holds in the filling, and it holds in the Kerr--Newman metric. So
+Proposition~5 of~\cite{DA} applies. Its hypotheses are that the orbit surface is diffeomorphic to $\R^2$, that $\Ric(k,k)\ge0$ for all null vectors $k$ in the span of $\partial_t,\partial_\varphi$, and that the set
+$\{g_{\varphi\varphi}\le0\}$ lies in a compact subset of the orbit surface. Its conclusion is that $g_{\varphi\varphi}>0$ and that, for a suitable time orientation, $t$ increases strictly along every future-directed causal curve away from the axis. On the axis $dt$ is timelike too. So the filled block contains no closed causal
+curve. For the last statement of (a) note that at $\theta=\frac\pi2$
+\[
+\cA=r^4+a^2r^2+2Ma^2r-a^2Q^2 ,
+\]
+which is negative for small $r<0$.
+
+(b) Suppose that SEC holds in the filling. Then the null energy condition holds, and by (a) the surface $S=\{t=0\}$ in the filled block is spacelike. Let $n$ be its future unit normal, $K$ its second fundamental form, $D$ the
+connection of its induced metric, and $N=(-g^{tt})^{-1/2}$ the lapse, a smooth positive function on $S$. Then $\partial_t=Nn+\omega\,\partial_\varphi$, where $\omega=g_{t\varphi}/g_{\varphi\varphi}$ does not depend on $\varphi$.
+So the unit normal field of the slices $t=\mathrm{const}$ has divergence zero. Its acceleration is $D\log N$, whose divergence is $D^2N/N$, and the Raychaudhuri equation~\cite[Section~4.1]{HE} for this
+field reads
+\begin{equation}\label{lapse}
+D^2N=N\bigl(\Ric(n,n)+|K|^2\bigr),\qquad|K|^2=\frac{g_{\varphi\varphi}|d\omega|^2}{2N^2} .
+\end{equation}
+By SEC the right-hand side is nonnegative. In the Kerr--Newman part
+\[
+N^2=\frac{\Sigma\Delta}\cA,\qquad\cA-\Sigma\Delta=(r^2+a^2)(2Mr-Q^2) .
+\]
+So $N\to0$ as $r\to r_-$. If $\cB$ is a ball, then $N$ has a positive maximum at an interior point of $S$. By \eqref{lapse} and the maximum principle $N$ is constant, a contradiction. If $\cB$ is the product of a
+disc and a circle, then $S$ has in addition the end $r\to-\infty$. There $N\to1$ uniformly in $\theta$, but $N>1$ for all large negative $r$, since $\cA-\Sigma\Delta<0$. So $N$ has a maximum, which is larger than $1$, at an interior point, and again $N$ is constant, a
+contradiction. \qed
+
+(c) Let $\mathfrak M$ be the cone of the sums of stress tensors of dust and of Maxwell fields, and write $\hat{\mathfrak M}$ for the corresponding set of Ricci tensors
+$8\pi(T-\frac12(\tr T)g)$. It contains $\Id$, which is dust at rest, and $\cQ(B)$ for every $B$ by Remark~\ref{rem:matter}. It also contains
+$\Ric(g_0)$ at each point, because the Kerr--Newman metric is a solution of the Einstein--Maxwell equations. We go through the layers in the proof of
+Theorem~\ref{thm:fill} and write $\Ric=R'+E$ with $R'\in\hat{\mathfrak M}$. In $0<X\le\frac\eps2$ we have $R'=\Ric(g_0)+(\lap\psi_A)\Id$ and $|E|\le C\eps\psi_A''$, by
+Lemma~\ref{lem:static}. In $\frac\eps2\le X\le\frac{5\eps}8$ the twist changes the Ricci tensor by a quantity that tends to zero as $k\to\infty$. In
+$\frac{5\eps}8\le X\le\eps$ we take $R'=\Ric(g_0)+(\lap\psi_A)\Id+\cQ(fB_1)$. By \eqref{twistcost} and $\psi_A''\geq A/e$ the error is at most
+$C\eps\psi_A''+C_1x$ with $x=f|B_1|$, and $C_1x\le\eta'(\psi_A''+x^2)$ if $4\eta'^2A\ge eC_1^2$ with $e=\exp(1)$. In $X\ge\eps$ we take $R'=\Lambda^2\cQ(f_c\hat B)$, and the error is at most
+$C\Lambda k^m$, which is an arbitrarily small multiple of $\Lambda^2|\hat B|^2$ for large $k$. In each case $T_{00}$ is at least a positive constant times the added
+terms $\psi_A''+x^2$ or $\Lambda^2|\hat B|^2$. So for given $\eta>0$ one first chooses $A$ large and then $k$ large. \qed
+
+\subsection{Matter at rest: proof of Theorem~\ref{thm:rigid}}
+
+We may assume $a>0$. Use the angle $\tilde\varphi=\varphi-\Omega t$, so that $K=\partial_t$, and write the metric of the filling as $-f^2(dt+\omega)^2+h$ on
+$\R\times\cB$. The matter is at rest with respect to $K$ if and only if $R_{0j}=0$ in the adapted frame. By Lemma~\ref{lem:Ricci} this means that the one-form
+$\tau=f^3B^\flat$ is closed. Then $\dv(\omega\times\tau)=\langle\tau,B\rangle=f^3|B|^2$, where $\omega\times\tau$ is the vector product for $h$, and
+the formula for $R_{00}$ gives
+\begin{equation}\label{komar}
+\dv\bigl(\nabla f+\tfrac12\,\omega\times\tau\bigr)=fR_{00},\qquad
+\mathcal F:=\int_{\partial\cB}\bigl\langle\nabla f+\tfrac12\,\omega\times\tau,\nu\bigr\rangle\,dA=\int_\cB fR_{00}\,d\mathrm{vol}_h\ \ge\ 0
+\end{equation}
+by SEC. The flux $\mathcal F$ depends only on the Kerr metric near $\partial\cB$. In the notation $\xi=(t,\tilde\varphi)$, $\omega=\alpha\,d\tilde\varphi$, one has
+$g_{tt}=-f^2$, $g_{t\tilde\varphi}=-f^2\alpha$ and $g_{\tilde\varphi\tilde\varphi}=W^2f^{-2}-f^2\alpha^2$, and a short computation gives
+\[
+\frac Wf\bigl\langle\nabla f+\tfrac12\,\omega\times\tau,\nu\bigr\rangle=\frac Wf\,\partial_\nu f+\frac{f^4}{2W}\,\alpha\,\partial_\nu\alpha
+=\tfrac12\,W\,g^{tc}\,\partial_\nu\,g(\partial_c,K) ,
+\]
+where $c$ runs over $t,\tilde\varphi$. The right-hand side is $\frac12Wg^{tc}\partial_\nu(g_{ct}+\Omega g_{c\varphi})$ in the original coordinates, and $\frac Wf\,ds\,d\tilde\varphi$ is
+the area element of $\partial\cB$. In the Kerr metric
+\begin{equation}\label{potentials}
+\begin{gathered}
+W g^{tc}\bigl(\sqrt\Delta\,\partial_r,\ \partial_\theta\bigr)g_{cb}=\bigl(-\partial_\theta,\ \sqrt\Delta\,\partial_r\bigr)\Psi_b\qquad(b=t,\varphi),\\
+\Psi_t=\frac{2M(r^2+a^2)\cos\theta}{\Sigma},\qquad
+\Psi_\varphi=-2Ma\cos\theta\Bigl(2+\frac{(r^2+a^2)\sin^2\!\theta}{\Sigma}\Bigr),
+\end{gathered}
+\end{equation}
+as one checks by differentiation (Section~\ref{sec:script}). The functions $\Psi_b$ are smooth and single-valued on the $(r,\theta)$-plane away from the ring.
+
+\emph{Solid torus.} The flux of $\frac12Wg^{tc}\partial_\nu(g_{ct}+\Omega g_{c\varphi})$ through a closed curve around the ring is the total variation of
+$\frac12(\Psi_t+\Omega\Psi_\varphi)$ along it, which is zero. So $\mathcal F=0$, and $R_{00}=0$ in $\cB$ by \eqref{komar}. Einstein's equation gives
+$R_{00}=4\pi(\rho+p_1+p_2+p_3)$ in the adapted frame.
+
+\emph{Ball.} Here $\mathcal F=\pi\bigl[\Psi_t+\Omega\Psi_\varphi\bigr]_{\theta=\pi}^{\theta=0}=4\pi M(1-2a\Omega)=4\pi(M-2\Omega J)$ with the angular momentum $J=aM$. For
+a rotating fluid body in its own exterior field, the relation between $M-2\Omega J$ and the matter is in~\cite{Meinel}. We get $x:=a\Omega\le\frac12$. On the other hand, $K$ is timelike at
+$r=r_0$, $\theta=\frac\pi2$. By \eqref{normK} this means $\sqrt\Delta\,|1-x|>|(r_0^2+a^2)\Omega-a|=\frac1a\bigl(a^2(1-x)-r_0^2x\bigr)$. The last expression is positive, because
+$r_0<r_-\le a$ and $x\le\frac12$. We divide by $1-x$, use $\frac x{1-x}\le1$, and get $\sqrt\Delta>a-\frac{r_0^2}a>0$. Squaring and inserting $\Delta=r_0^2-2Mr_0+a^2$ gives
+\[
+3r_0-2M-\frac{r_0^3}{a^2}>0 .
+\]
+The left-hand side increases in $r_0$ on $(0,a]$, and at $r_0=a$ it equals $2a-2M\le0$. This is a contradiction. \qed
+
+\section{A matter law for the core: proof of Theorem~\ref{thm:matter}}\label{sec:matter}
+
+\subsection{The stress tensor and part (a)}
+
+Let $u$ be the unit vector along the fibres of $q$. Then $k(u,\cdot)=0$, and $k$ is positive on $u^\perp$. Put $w=w_++w_-$. Since $k$ does not depend on $g$, variation of \eqref{law} with respect to $g^{-1}$ gives the stress tensor of the matter,
+\begin{equation}\label{Tmat}
+T^{\mathrm{mat}}=w\bigl\{2(1+E_1)k-2kg^{-1}k-(E_1+E_2)g\bigr\}+\sum_sw_s\bigl(p_s\otimes p_s-\tfrac12|p_s|^2g\bigr),
+\end{equation}
+where $|p|^2=g^{-1}(p,p)$. Write $k=\sum_Ab^A\otimes b^A$ with the pullbacks $b^A$ of a $\kappa$-orthonormal coframe. By Lagrange's identity $E_1=\sum_A|b^A|^2$ and $E_2=\sum_{A<B}|b^A\wedge b^B|^2$. So \eqref{Tmat} is a sum, with positive
+coefficients, of the tensors $b\otimes b-\frac12|b|^2g$ for one-forms $b$ and of Maxwell stress tensors for two-forms. The first type has the trace reversal $b\otimes b\ge0$, and in an orthonormal frame its energy density $\frac12(b_0^2+|\vec b|^2)$ is at least the length
+$|b_0||\vec b|$ of its momentum density. The second type is trace-free, and its energy density is at least the length of its momentum density. Both hold in every frame, which gives SEC and DEC. (For the $\mathrm{SU}(2)$ Skyrme model this is due to
+Gibbons~\cite{Gibbons}, see also~\cite{Wong}.)
+
+For the characteristic speeds let $\xi^A$ be the components of the variation of $q$ in the $\kappa$-orthonormal frame and $\delta\phi_s$ the variations of the phases. Up to terms without derivatives $\delta p_s=d\hat\phi_s$ with $\hat\phi_s=\delta\phi_s+\beta_s(\xi)$,
+and $\delta b^A=d\xi^A$. For a covector $\ell$ the principal symbol of the linearised equations is therefore the matrix of the quadratic form
+\[
+-\sum_sw_s|\ell|^2\hat\phi_s^2-2w\Bigl(|\ell|^2|\xi|^2+\sum_{A<B}|\ell\wedge c_{AB}|^2\Bigr),\qquad c_{AB}=\xi^Ab^B-\xi^Bb^A .
+\]
+In the rest frame of the solid let $\ell=(-\tau,\vec\ell)$. The covectors $c_{AB}$ are spatial, so $|\ell\wedge c|^2=(|\vec\ell|^2-\tau^2)|c|^2-(\vec\ell\cdot c)^2$. The bracket is $-\tau^2M(\xi)+P_\ell(\xi)$ with
+\[
+M(\xi)=|\xi|^2+\sum_{A<B}|c_{AB}|^2,\qquad P_\ell(\xi)=|\vec\ell|^2M(\xi)-\sum_{A<B}(\vec\ell\cdot c_{AB})^2,
+\]
+We have $|\vec\ell|^2|\xi|^2\le P_\ell(\xi)\le|\vec\ell|^2M(\xi)$, so both forms are positive definite, and for each $\vec\ell\neq0$ the values $\tau^2$ are real and lie in $(0,|\vec\ell|^2]$. The phases have speed one. This proves (a).
+
+\subsection{Which Ricci tensors can occur}
+
+Let $g=-f^2(dt+\omega)^2+h$ be stationary and let $dA$ be an invariant Maxwell field. Let $T^{\mathrm{em}}$ be its stress tensor and $I$ its current, $4\pi I^\nu=\nabla_\mu(dA)^{\nu\mu}$. The matter is to satisfy $T=T^{\mathrm{mat}}+T^{\mathrm{em}}$ and
+$I=e(J_+-J_-)$ with $J_s=w_sp_s^\sharp$. Since $T^{\mathrm{em}}$ is trace-free, the first equation says that the trace reversal of $T^{\mathrm{mat}}$ is
+\[
+\mathsf R=\tfrac1{8\pi}\Ric-T^{\mathrm{em}} .
+\]
+We look for a solid at rest, $u=e_0$ in the adapted frame. Let $S$ be the matrix of $k$ on $e_0^\perp$, and let $p_s$ have the components $(-b_s,a_s)$ with $a_s\in\R^3$. Write $E_2(S)$ for the second elementary symmetric function of the eigenvalues of $S$ and
+$\operatorname{cof}S=S^2-E_1S+E_2\Id$. The trace of the first term in \eqref{Tmat} is $-2wE_1$, so the equations become
+\begin{equation}\label{match}
+\begin{gathered}
+\mathsf R_{00}=wE_2(S)+\sum_sw_sb_s^2,\qquad\mathsf R_{0i}=-\sum_sw_sb_sa_{s,i},\\
+\mathsf R_{ij}=wL(S)_{ij}+\sum_sw_sa_{s,i}a_{s,j},\qquad L(S)=E_2(S)\Id+2(S-\operatorname{cof}S),\\
+I^0=e(w_+b_+-w_-b_-),\qquad I^i=e(w_+a_{+,i}-w_-a_{-,i}).
+\end{gathered}
+\end{equation}
+Let $\mathcal P=\{\Id-\tau\,n\otimes n:0\le\tau\le1,\ n\in S^2\}$, a compact set of $3\times3$ matrices. If $\mathsf R_{00}>0$, put
+\[
+D=\mathsf R_{00},\qquad H=(\mathsf R_{ij})/D,\qquad m=(\mathsf R_{0i})/D,\qquad j=I/(eD).
+\]
+
+\begin{lemma}\label{lem:invert}
+Let $0<b_0<\frac14$. There are $\eta>0$ and a smooth map that assigns to all $b_\pm\in[b_0,\frac14]$ and all $(H,m,j)$ with
+\begin{equation}\label{near}
+\operatorname{dist}(H,\mathcal P)+|m|+|j|\le\eta
+\end{equation}
+a solution $(S,w_\pm/D,a_\pm)$ of \eqref{match} with $S>0$, $w_\pm>0$ and $|a_\pm|<b_\pm$. The map is equivariant under $O(3)$.
+\end{lemma}
+
+\begin{proof}
+Put $y_s=w_s/D$ and $v_s=y_sa_s$. For given $S>0$ the equations for $\mathsf R_{00},I^0$ and for $\mathsf R_{0i},I^i$ are the linear systems
+\[
+\begin{aligned}
+(E_2+b_+^2)y_++(E_2+b_-^2)y_-&=1,&\qquad b_+y_+-b_-y_-&=j^0,\\
+b_+v_++b_-v_-&=-m,&v_+-v_-&=\vec\jmath,
+\end{aligned}
+\]
+whose determinants do not vanish. So $y_\pm$ and $v_\pm$ are smooth functions of $(S,m,j,b_\pm)$. It remains to solve $H=\Phi(S):=(y_++y_-)L(S)+\sum_sv_sv_s^{T}/y_s$, where $\Phi$ depends on $m$, $j$ and $b_\pm$ as well. Let first $m=0$, $j=0$. Then $v_s=0$, $y_\pm=b_\mp/((b_++b_-)(E_2+c))$ with $c=b_+b_-\in(0,\frac1{16}]$, and $\Phi(S)=L(S)/(E_2(S)+c)$. For
+$\frac34\le x\le3$ let
+\[
+S_x=\operatorname{diag}\Bigl(1-\frac c{2x},\,x,\,x\Bigr).\qquad\text{Then}\quad E_2(S_x)+c=x^2+2x=:d,\quad\Phi(S_x)=\operatorname{diag}(\rho(x),1,1),
+\]
+\[
+\rho(x)=1+\frac{2(1-x^2)-c(1+\frac1x)}d,\qquad d^2\rho'(x)=-4(x^2+x+1)+c\Bigl(2x+5+\frac4x\Bigr)<0 .
+\]
+We have $\rho(\frac34)>1$ and $\rho(3)<0$. So the matrices $S_x$ with $0\le\rho(x)\le1$, together with their rotations, form a compact set $\mathcal S$ that $\Phi$ maps onto $\mathcal P$. This map is injective: $\rho$ is monotone, and where $\rho(x)=1$ the matrix $S_x$ is a multiple of
+$\Id$, because for $S=\operatorname{diag}(p,x,x)$ the first two entries of $L(S)$ differ by $2(p-x)(1+x)$.
+
+The derivative of $\Phi$ at $S_x$ is invertible. On the off-diagonal entry $(i,l)$ it is multiplication by $2(1+S_{rr})/d$, where $r$ is the third index. By rotation about the first axis the direction $\operatorname{diag}(0,1,-1)$ has the same factor as the entry $(2,3)$.
+In the remaining plane of matrices $\operatorname{diag}(p,x,x)$ the second entry of $\Phi$ is $1+(2x(1-p)-c)/(2px+x^2+c)$. On the curve $S_x$ its $p$-derivative is $-2x/d\ne0$, while the derivative of $\Phi$ along the curve is $(\rho',0)$ with $\rho'\neq0$.
+
+So the map $(S,m,j,b_\pm)\mapsto(\Phi(S),m,j,b_\pm)$ is a local diffeomorphism at each point of the compact set $\mathcal S\times\{0\}\times\{0\}$, taken over all $b_\pm\in[b_0,\frac14]$, and it is injective on this set. (The set $\mathcal S$ depends on $c$.) Hence it is a diffeomorphism of a
+neighbourhood, which may be taken invariant under $O(3)$, onto a neighbourhood of $\mathcal P\times\{0\}\times\{0\}$. For small $\eta$ the inverse is defined under \eqref{near}. Equivariance follows from injectivity, and the inequalities hold by continuity, because $a_\pm=0$ if $m=0$ and $j=0$.
+\end{proof}
+
+\subsection{The matter equations hold}
+
+\begin{lemma}\label{lem:frozen}
+Let $g=-f^2(dt+\omega)^2+h$ and $A=V\,dt+L$ be smooth and invariant under $K=\partial_t$ on $\R\times U$. Let $\sigma>0$, suppose that $b_\pm=(\sigma\pm eV)/f$ lies in $[b_0,\frac14]$ and that $D>0$ and \eqref{near} hold everywhere. Let $S,w_\pm,a_\pm$ be given by
+Lemma~\ref{lem:invert}. Let $q:\R\times U\to U$ be the projection and $\phi_\pm=-\sigma t$. Then there are data $\kappa,W_\pm,\beta_\pm$ on $U$ for which these fields solve the Einstein, Maxwell and matter equations of \eqref{law}.
+\end{lemma}
+
+\begin{proof}
+By equivariance $S,w_s,a_s$ define tensors that do not depend on the choice of the frame, are smooth and are invariant under $K$. So $k$, which has $k(K,\cdot)=0$, is the pullback of a metric $\kappa$ on $U$, and $w_s=W_s\circ q$. Let $p_s=-(\sigma+seV)(dt+\omega)+a_s$; its
+$e_0$-component is $-b_s$. The form $p_s+seA+\sigma dt$ is invariant and vanishes on $K$, so it is $q^*\beta_s$ for a one-form $\beta_s$. Hence $p_s=d\phi_s+q^*\beta_s-seA$, as \eqref{law} requires. By \eqref{match} the Einstein equation and the Maxwell equation $I=e(J_+-J_-)$ hold.
+
+The equation of $\phi_s$ is $\dv J_s=0$. From $4\pi I^\nu=\nabla_\mu(dA)^{\nu\mu}$ we get $\dv I=0$ and $\nabla_\mu T^{\mathrm{em}\,\mu}{}_\nu=-(dA)_{\nu\mu}I^\mu$. By the contracted Bianchi identity $\nabla_\mu T^{\mathrm{mat}\,\mu}{}_\nu=(dA)_{\nu\mu}I^\mu$. Since $K$ is a Killing
+field and $(dA)(K,\cdot)=-dV$, the vector field $T^{\mathrm{mat}}(K)+VI$ has divergence zero. By \eqref{Tmat}, $k(K,\cdot)=0$ and $p_s(K)=-(\sigma+seV)$, it equals
+\[
+-\sigma(J_++J_-)-\Bigl(w(E_1+E_2)+\tfrac12\sum_sw_s|p_s|^2\Bigr)K .
+\]
+The last term is an invariant function times $K$ and has divergence zero. So $\dv(J_++J_-)=0$. Together with $\dv I=0$ and $I=e(J_+-J_-)$ this gives $\dv J_+=\dv J_-=0$.
+
+It remains to check the equations of $q$. Let $\mathcal E_A$ be the variational derivatives of the matter action with respect to the components of $q$. The matter action does not change if a compactly supported diffeomorphism acts on all fields. For a vector field $Y$ with compact support this gives, since the equations of $\phi_s$ hold,
+\[
+0=\int\bigl(-\nabla_\mu T^{\mathrm{mat}\,\mu}{}_\nu+(dA)_{\nu\mu}I^\mu+\mathcal E_A\partial_\nu q^A\bigr)Y^\nu=\int\mathcal E_A\,\partial_\nu q^A\,Y^\nu .
+\]
+So $\mathcal E_A\partial_\nu q^A=0$, and $\mathcal E_A=0$ because $q$ has rank three.
+\end{proof}
+
+\subsection{The estimates in the layer and in the core}
+
+Lemma~\ref{lem:frozen} reduces (b) and (c) to \eqref{near}. The next observation is the reason why \eqref{near} can be reached. For $c\ge0$ and $B\in\R^3$, not both zero, the form $c\,\Id+\cQ(B)$ has $D=c+\frac12|B|^2$, $m=0$ and
+$H=\Id-\frac1{2D}B\otimes B\in\mathcal P$. So for every $\eta>0$ there is $\eta'>0$, which depends on $\eta$ and $e$, such that
+\begin{equation}\label{close}
+8\pi\mathsf R=c\,\Id+\cQ(B)+E,\qquad|E|+|I|\le\eta'(c+|B|^2)
+\end{equation}
+implies $D>0$ and \eqref{near}. We show that the constructions in Sections~\ref{sec:fill} and~\ref{sec:general} give \eqref{close} for every prescribed $\eta'$, if first $A$ and then $k$ are chosen large.
+
+\emph{The bounds for $b_\pm$.} Here and below $A$ without index is the parameter of the layer, as in Section~\ref{sec:fill}, and the potential is called $A_{\mathrm{em}}$. Let $g_0$ be a collar as in Section~\ref{sec:KN}, with the potential $A_0=V_0\,dt+L_0$ of the black hole,
+$V_0=A_0(K)$. (In copies of the collar where $K$ is past-directed replace $t$ by $-t$.) Let $f_*$ and $f^*$ be the minimum and the maximum of $f_0$ on $X=0$. We choose the function $f_c$ in Section~\ref{sec:fill} between $\frac12f_*$ and $2f^*$. Put $\sigma=\frac1{16}f_*$. If
+\begin{equation}\label{Vsmall}
+e|V|\le\tfrac12\sigma ,
+\end{equation}
+then $b_\pm\in[b_0,\frac14]$ with $b_0=f_*/(64f^*)$. This interval, and hence $\eta$ and $\eta'$, do not depend on $A$ and $k$.
+
+The potential of the black hole is $A_0=-\frac{Qr}\Sigma(dt-a\sin^2\!\theta\,d\varphi)$ up to a multiple of $dt$. For $K=\partial_t+\Omega\partial_\varphi$ it gives $A_0(K)=-\frac{Qr}\Sigma(1-a\Omega\sin^2\!\theta)$. On the sphere collar $1-a\Omega\sin^2\!\theta=\Sigma/(r_0^2+a^2)$ at
+$r=r_0$, so $A_0(K)$ is constant there. We add a multiple of $dt$ such that $V_0=0$ on $X=0$. Then $|V_0|\le C\eps$ on the layer $0\le X\le\eps$, and \eqref{Vsmall} holds there for large $A$, for every $e$.
+
+\emph{The ring for $Q\neq0$.} Here we replace the circle $|w|=s_0$ of Section~\ref{sec:KN} by the curve $\Gamma=\{\Sigma=s^2\}$ with a small $s>0$, and take $a\Omega=1-s^2/a^2$. In the $w$-plane $\Gamma$ is a real-analytic closed curve around the ring without singular points. A regular $2\pi$-periodic real-analytic
+parametrisation $w(y)$ of $\Gamma$ extends to an injective holomorphic map $w(y\pm iX)$ of a strip $|X|<X_*$ (modulo $2\pi$), and with the sign for which $X$ increases inwards the metric has again the form \eqref{collar}. On $\Gamma$ let $p=a^2\cos^2\!\theta/s^2\in[0,1]$. Then $r^2=(1-p)s^2$, and
+\begin{equation}\label{ringtwo}
+1-a\Omega\sin^2\!\theta=\frac{s^2}{a^2}\Bigl(1+p-\frac{ps^2}{a^2}\Bigr),\qquad a\bigl((r^2+a^2)\Omega-a\bigr)=-ps^2-\frac{r^2s^2}{a^2}.
+\end{equation}
+With $q=(a^2+Q^2)/a^2$ and $l_s=\sqrt q\,s/|a|$, \eqref{normK} gives $f_0^2=l_s^2\bigl[(1+p)^2-p^2/q\bigr]+O(s^3)\ge l_s^2+O(s^3)$. So $K$ is timelike near $\Gamma$, and the proof of Theorem~\ref{thm:KN} applies to this collar without change. Moreover
+$|V_0|\le\frac{|Q|}{a^2}(1+p)s+O(s^3)\le2l_s+O(s^3)$, because $|Q|\le\sqrt q\,|a|$. So $f_*\ge(1-Cs)l_s$, and \eqref{Vsmall} holds on the layer, for small $s$ and large $A$, if $e<\frac1{64}$. This bound does not depend on the black hole.
+
+\emph{The potential.} Let $\vartheta(X)$ be a cutoff function with $\vartheta=1$ for $X\le\frac{13}{16}\eps$, $\vartheta=0$ for $X\ge\frac78\eps$ and $0\le\vartheta\le1$, and take $A_{\mathrm{em}}=\vartheta A_0$. This does not change the metric, and $dA_{\mathrm{em}}$ is the field of the black hole for
+$X\le0$. In the adapted frame $dA_{\mathrm{em}}$ has the components $f^{-1}\nabla_iV$ and $\Phi=dL-dV\wedge\omega$, and
+\begin{equation}\label{current}
+4\pi I^0=\sum_i\nabla_i(f^{-1}\nabla_iV)+\tfrac12f\sum_{i,j}F_{ij}\Phi_{ij},\qquad4\pi I^i=f^{-1}\sum_j\nabla_j(f\Phi_{ij}).
+\end{equation}
+
+\emph{Region $0<X\le\frac{5\eps}8$.} For $g_0$ we have $\Ric=8\pi T^{\mathrm{em}}$ and $I=0$. By Lemma~\ref{lem:static}, \eqref{psiineq} and \eqref{current}, for $g_A$ these change to $8\pi\mathsf R=(\lap\psi_A)\Id+E$ with $|E|+|I|\le C\eps\psi_A''$, while $\lap\psi_A\ge m_0\psi_A''$. This is \eqref{close} for
+large $A$. For $\frac\eps2\le X\le\frac{5\eps}8$ the twist $\Lambda\hat\omega_k$ tends to zero in $C^2$ as $k\to\infty$, and $\psi_A''\ge A/e_1$, where $e_1=\exp(1)$. So \eqref{close} persists for large $k$.
+
+\emph{Region $\frac{5\eps}8\le X\le\frac{13\eps}{16}$.} Let $x=f|B_1|$ as in \eqref{absorb}, and let $\hat\alpha=\alpha\,d\varphi$. We claim that
+\begin{equation}\label{alphabound}
+|\hat\alpha|\le Cx/k,\qquad|\nabla\hat\alpha|\le Cx
+\end{equation}
+with $C$ independent of $A$, $k$ and $\Lambda$. For the torus this is clear. For the sphere let $P=P_l(\cos\theta)$ and $W$ be as in Lemma~\ref{lem:modes}. Then $|Y\,d\varphi|=|P_\theta|\le W^{1/2}/k$. The covariant derivative on $S^2$ is at most $C(|P_l'|+\sin^2\!\theta|P_l''|)\le C(3|P_l'|+k^2|P_l|)$ by Legendre's equation, and
+$k^2|P_l|\le W^{1/2}$. Finally $|P_l'|\le W^{1/2}$: if $k\sin\theta\ge1$, then $|P_l'|=|P_\theta|/\sin\theta\le k|P_\theta|$. If $k\sin\theta\le1$, then $1-|\cos\theta|\le\sin^2\!\theta\le k^{-2}$, and since $|P_l'|\le\frac12k^2$ on $[-1,1]$ we get $|P_l(\cos\theta)|\ge\frac12$ and
+$W^{1/2}\ge\frac12k^2\ge|P_l'|$. This proves \eqref{alphabound}.
+
+If $\omega$ is replaced by $\omega+\hat\alpha$, then $\Phi$ changes by $-dV\wedge\hat\alpha$. By \eqref{alphabound} and \eqref{current}, $T^{\mathrm{em}}$ and $I$ change by at most $C(x+x^2/k)$. With \eqref{twistcost} we get
+\[
+8\pi\mathsf R=(\lap\psi_A)\Id+\cQ(fB_1)+E,\qquad|E|+|I|\le C\bigl(\eps\psi_A''+x+x^2/k\bigr).
+\]
+Since $\psi_A''\ge A/e_1$, we have $x\le(\psi_A''+x^2)/(2\sqrt{\psi_A''})\le A^{-1/2}(\psi_A''+x^2)$. So the error is at most $C(\eps+A^{-1/2}+k^{-1})(\psi_A''+x^2)$, for every amplitude of the twist. This is \eqref{close} for large $A$ and $k$. Now $A$ is fixed.
+
+\emph{Region $\frac{13\eps}{16}\le X\le\eps$.} Here the potential is switched off. Its derivatives up to order two are bounded by a constant $C_A$ that depends on $A$, and as before $|T^{\mathrm{em}}|+|I|\le C_A(1+x+x^2/k)$. So $8\pi\mathsf R=\cQ(fB_1)+E$ with
+$|E|+|I|\le C_A(1+x+x^2/k)$. By Lemma~\ref{lem:modes}, $x\ge c\Lambda e^{k(X-\eps)}\ge ce^{k\eps/16}$, and the error divided by $x^2$ tends to zero uniformly as $k\to\infty$.
+
+\emph{Region $X\ge\eps$.} Here $A_{\mathrm{em}}=0$. In Step~4 of Section~\ref{sec:fill} we found $\Ric=\Lambda^2\cQ(f_c\hat B)+E''$ with $|E''|\le C\Lambda k^m$ and $\Lambda^2|\hat B|^2\ge c\Lambda^2k^{-4}$. The quotient tends to zero as $k\to\infty$.
+
+\emph{The case of Theorem~\ref{thm:general}, vacuum collar.} Now $V=0$, $I=0$ and $b_\pm=\sigma/f$. In Section~\ref{sec:general} we choose $f_c$ as above. In the layer the argument is the same, with \eqref{gencost} instead of \eqref{twistcost}. For
+$\eps\le X\le\eps+\delta$ the quotient of the two sides of the condition in Lemma~\ref{lem:contract} tends to infinity as $\mu\to\infty$, and in $N_1$ outside the balls $D_i$ it does so as $\lambda_0\to0$. By the proof of that lemma this is \eqref{close} with $c=0$. In the balls $D_i$ we replace $f_c=1+\eta|x|^2$ by a
+constant multiple, which lies between $\frac12f_*$ and $2f^*$; this only rescales $t$. The Ricci tensor there is $\lambda_0^{-2}(6\eta\,\Id+O(\eta^2))$ plus $\cQ$ of the twist, with no momentum density. This is \eqref{close} if the number $\eta$ of Lemma~\ref{lem:core} is small.
+
+\subsection{The edge of the body}
+
+By Lemma~\ref{lem:frozen} all equations hold for $X>0$. For $X\le0$ there is no matter, and $g_0$ with $dA_0$ solves the Einstein--Maxwell equations. It remains to look at $X=0$. The substitution $1/s=1/X+\tau$ in \eqref{psi} gives for $X>0$
+\[
+\frac{\psi_A'}{\psi_A''}=X^2\int_0^\infty\frac{e^{-\eps\tau}\,d\tau}{(1+X\tau)^2},\qquad\frac{\psi_A}{\psi_A''}=X^4\int_0^\infty\frac{\tau e^{-\eps\tau}\,d\tau}{(1+X\tau)^3},
+\]
+and both functions extend smoothly to $X\ge0$. For $0<X\le\frac\eps2$ the components of $\mathsf R$ and $I$ are smooth functions of the point and of $\psi_A,\psi_A',\psi_A''$, they are affine in $\psi_A''$, and they vanish if $\psi_A=\psi_A'=\psi_A''=0$. So $\mathsf R/\psi_A''$ and $I/\psi_A''$ extend smoothly to $X=0$, and $D/\psi_A''$ has a
+positive limit. Hence $H,m,j$ and, by Lemma~\ref{lem:invert}, $S$, $a_\pm$ and $w_\pm/\psi_A''$ extend smoothly to $X=0$. So the solid has a smooth edge at which $S>0$, and $w_\pm$, $T^{\mathrm{mat}}$ and $J_\pm$ vanish there to infinite order and extend smoothly by zero. This proves Theorem~\ref{thm:matter}. The filled metrics are
+those of Sections~\ref{sec:fill} and~\ref{sec:general}, with possibly larger $A$ and $k$, so all other statements of Theorems~\ref{thm:KN} and~\ref{thm:general} remain true. \qed
+
+\begin{remark}\label{rem:freedom}
+Lemma~\ref{lem:frozen} is a statement about stationary metrics, not about black holes. Its hypotheses are the bounds on $b_\pm$ and the pointwise conditions $D>0$ and \eqref{near}. It is possible because the body has $14$ functions as data, as many as there are equations at a point. What the law adds to Theorem~\ref{thm:KN} is that the energy conditions
+hold for all states of the matter, and not only for one solution, and that small disturbances of the matter on a given spacetime with given $A$ propagate causally where $w_\pm>0$. The combination of terms in \eqref{law} was chosen for this purpose. Carter and Samuelsson~\cite{CarterSam} describe the crust of a neutron star by an elastic solid with an independent superfluid current, also with vortices that are pinned to the solid. Without the term $E_2$ the matrix
+$(\mathsf R_{ij})$ in \eqref{match} would be positive definite, and in the core its smallest eigenvalue need not be positive.
+\end{remark}
+
+\section{Two explicit interiors and the verification scripts}\label{sec:script}
+
+The proofs above are complete without a computer. The script \texttt{verify\_healing.py}, which uses only the Python standard library and one
+processor core, checks the finite and exact statements in them. It confirms in exact rational arithmetic
+\begin{itemize}
+\item Lemma~\ref{lem:Ricci} and formula \eqref{mom}, at randomly chosen second-order jets, against the four-dimensional Ricci tensor computed
+directly from the metric;
+\item Lemma~\ref{lem:cone}, where (a) is reduced to the $2^{10}$ extreme points of a cube and (b), (c) are tested on random vectors;
+\item the leading term in Lemma~\ref{lem:static} and the energy conditions of the star \eqref{star} at sample points;
+\item the coefficient \eqref{jump} and the condition \eqref{open};
+\item the identities of Lemma~\ref{lem:modes} as polynomial identities for $l<25$, and the lower bound in (b) for all odd $l<3000$;
+\item the algebraic form of the Kerr--Newman Ricci tensor, \eqref{normK}, the derivative of $\cA$ at random points, and the form of the
+geodesic equation inside a horizon;
+\item the shell solution \eqref{exact} and equation \eqref{ode}, the Kretschmann scalar, and the stress tensor in Remark~\ref{rem:wec}.
+\end{itemize}
+The second script \texttt{verify\_limits.py} confirms, also in exact arithmetic, the lapse equation \eqref{lapse} against a brute-force Ricci tensor, the vanishing of $R_{0j}$
+for the twist \eqref{exacttwist}, the scaling in Lemma~\ref{lem:contract}, the potentials \eqref{potentials}, the algebra in the proof of Theorem~\ref{thm:rigid}, and the motion of the shell in Section~\ref{sec:earlier}. The third script \texttt{verify\_matter.py} derives \eqref{Tmat} from the Lagrangian and confirms \eqref{match}, the principal symbol, the bound for the ring below \eqref{Vsmall}, the curve $S_x$ and the invertibility of the
+derivative of $\Phi$, in exact arithmetic at sampled rational values. In floating-point arithmetic it also tests Lemma~\ref{lem:frozen}: for six metrics with twist and with no symmetry except $\partial_t$ it solves \eqref{match} at one point and at its neighbours in a finite-difference stencil, and finds that $\dv J_\pm$ vanishes there up to a relative error below $10^{-9}$. A seventh metric without twist is a trivial control. In trial runs with a larger momentum density $\dv J_\pm$ vanished as well, but some currents were not timelike. So we reduced the momentum density of the test metrics until all currents were timelike, as in Lemma~\ref{lem:invert}.
+
+In floating-point arithmetic the first script integrates one trajectory of Lemma~\ref{lem:shell}: with a ramp of length $\nu=0.05$ the shell bounces at
+$R=0.5625$ after proper time $8.08$, and $\beta_{\rm out}\ge0.333$ all the way.
+
+As an illustration the script also evaluates two healed interiors with concrete parameters. The cutoffs, the dust profile, the amplitude of the twist and its coefficients in the core differ from those in
+Section~\ref{sec:fill}. They, the core functions and the sample points are given in the script.
+\begin{enumerate}[label=(\Alph*)]
+\item \emph{A Kerr ring}, $M=1$, $a=0.9$, $Q=0$, with a solid torus $|w|<s_0=0.0012$ and $a\Omega=1-10^{-4}$. The dust layer is
+$\psi=6e^{-1.6/X}$ for $X\le\frac12$, and the twist has wave number $k=200$ and is switched on for $0.22\le X\le0.30$.
+\item \emph{A Reissner--Nordstr\"om centre}, $M=1$, $Q^2=27/32$, with a ball that replaces $r<r_0=\frac12$. The dust layer is
+$\psi=0.35e^{-0.1/X}$ for $X\le0.04$, and the twist has $l=3001$ and is switched on for $0.018\le X\le0.024$.
+\end{enumerate}
+At each sample point the Ricci matrix is computed in floating-point arithmetic from closed formulas, and SEC and DEC are then certified for
+this matrix in exact arithmetic with multipliers of the S-lemma. Table~\ref{tab:margins} lists lower bounds for the relative margin, found by bisection with a finite grid of multipliers. The relative margin is the largest $c$
+for which the matrix minus $c$ times its largest entry times $\Id$ still lies in $\cC$. The orbits of $\partial_\varphi$ at $X=0.5$, $y=0$ in
+(A) and at $X=0.3$ on the equator in (B) are closed timelike curves. In (B) the script also follows the equatorial null normal of
+Section~\ref{sec:HP}(1): its first focal point lies at $X_b=0.0368$.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+& \multicolumn{2}{c}{(A) Kerr ring} & \multicolumn{2}{c}{(B) Reissner--Nordstr\"om centre}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+layer & sample points & smallest bound & sample points & smallest bound\\
+\midrule
+dust & 210 & 0.955 & 240 & 0.014\\
+twist inside the dust & 360 & 0.051 & 480 & 0.355\\
+transition to the core & 300 & 0.486 & 400 & 0.480\\
+core & 300 & 0.486 & 400 & 0.486\\
+\bottomrule
+\end{tabular}
+\caption{Energy conditions in two explicit interiors. All sampled matrices satisfy both conditions strictly. The samples cover $0.06\le X\le6$ in (A) and
+$0.006\le X\le3$ in (B). Very close to the edge $X=0$ the script cannot certify the sign, because the added terms are too small for its floating-point evaluation and its search grid. The samples illustrate
+Theorem~\ref{thm:fill} and are not part of its proof.}
+\label{tab:margins}
+\end{table}
+
+\section*{Verification and research-system disclosure}
+
+All checks are in the scripts \texttt{verify\_healing.py}, \texttt{verify\_limits.py} and \texttt{verify\_matter.py}. Each needs only \texttt{python3} and runs in less than a minute. The scripts are
+part of the ancillary files. After publication they will also be available at
+\par\smallskip
+{\raggedright\noindent\expandafter\url\expandafter{\codeurl}.\par}
+
+This research was carried out with Beyond, an AI-assisted research system operated by Nth Research Collective that uses language models of several providers. Beyond developed the
+theorems, proofs, scripts and text. The proofs were checked line by line within the system, with the scripts, and in separate automated
+reviews. They have not been checked by a human expert, and no part has been formalised in a proof assistant. Ian D'Ambrosio is the sole
+author and accepts responsibility for the work. Beyond is not an author.
+
+The statements taken from \cite{Carter,MI,Minguzzi20,Lesourd,Nardmann,Kyr,Tipler,Ye,FN,Meinel,MMS2} were checked in the full texts. Of \cite{HPH,Majidi} we read the parts on the boundary and on the energy conditions, and of \cite{Bargueno,GKP,KB07,Klink,Maeda,Magli97,MZ} the parts that we quote. Of \cite{Gunara} we read the introduction and the main theorems, of \cite{CKT,GH,KU} the introductions, of \cite{CG,CGG} the introductions and the conclusions, and of \cite{Baron,Boulware,Drossos,Magli95,Meyler} only the abstracts. We could not obtain \cite{Rudnicki}; what we say about it is taken from its title and from \cite{RudnickiKerr}. The example of \cite{Boulware} is quoted from \cite{CKT}, and \cite{Pro} from \cite{KU}; the motion of the shell was computed again. Theorem~\ref{thm:circ} uses Proposition~5 of \cite{DA}, an earlier paper of the same author that was also made with Beyond and has not been peer reviewed;
+the proof of that proposition was checked again in the automated reviews of the present paper. The paper \cite{DA2}, which is quoted for comparison only, was made in the same way and has not been peer reviewed either. Of \cite{MI} we read the arXiv version, not the journal version. Of \cite{Tipler76} we read the abstract; its theorem is quoted from
+\cite{Tipler}. Of \cite{Newman} we read
+the abstract and the introduction; that its example is conformal to G\"odel's universe and has a closed timelike curve through every point is taken from
+\cite{MI,Lesourd}. We did not check the class of spacetimes in its general statement, nor the proof. The theorem of \cite{Kriele} is quoted from the accounts in \cite{MI,Lesourd}. The remaining references were consulted
+through abstracts or bibliographic records; they serve as background or for standard facts. In particular, the numbers of the propositions and theorems in the books \cite{HE,Wald} were not checked against the books.
+
+\begin{thebibliography}{99}\small
+\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+
+\bibitem{Bargueno} P. Bargue\~no, Singularity theorems for the Reissner--Nordstr\"om spacetime and topology change in regular black holes, Phys. Rev. D 104 (2021), 024063.
+
+\bibitem{Baron} B. Baron, Modeling the Kerr black hole interior with G\"odel-like metrics: a geometric junction approach, preprint (2025), doi:\href{https://doi.org/10.20944/preprints202506.0257.v1}{10.20944/preprints202506.0257.v1}.
+
+\bibitem{BR} T. W. Baumgarte and A. D. Rendall, Regularity of spherically symmetric static solutions of the Einstein equations, Class. Quantum Grav. 10 (1993), 327--332.
+
+\bibitem{BS} R. Beig and B. G. Schmidt, Relativistic elasticity, Class. Quantum Grav. 20 (2003), 889--904; arXiv:gr-qc/0211054.
+
+\bibitem{Borde} A. Borde, Regular black holes and topology change, Phys. Rev. D 55 (1997), 7615--7617; arXiv:gr-qc/9612057.
+
+\bibitem{BLV} J. Borissova, S. Liberati and M. Visser, Timelike convergence condition in regular black-hole spacetimes with
+(anti-)de Sitter core, Phys. Rev. D 112 (2025), 104072; arXiv:2509.08590.
+
+\bibitem{Boulware} D. G. Boulware, Naked singularities, thin shells, and the Reissner--Nordstr\"om metric, Phys. Rev. D 8 (1973),
+2363--2368.
+
+\bibitem{Carter} B. Carter, Global structure of the Kerr family of gravitational fields, Phys. Rev. 174 (1968), 1559--1571.
+
+\bibitem{CQ} B. Carter and H. Quintana, Foundations of general relativistic high-pressure elasticity theory, Proc. R. Soc. Lond. A 331 (1972), 57--83.
+
+\bibitem{CarterSam} B. Carter and L. Samuelsson, Relativistic mechanics of neutron superfluid in (magneto) elastic star crust, Class. Quantum Grav. 23 (2006),
+5367--5388; arXiv:gr-qc/0605024.
+
+\bibitem{CKT} H. Cho, D. Kastor and J. Traschen, The dynamics of collapsing monopoles and regular black holes, arXiv:hep-th/0002220 (2000).
+
+\bibitem{CBG} Y. Choquet-Bruhat and R. Geroch, Global aspects of the Cauchy problem in general relativity, Commun. Math. Phys. 14 (1969),
+329--335.
+
+\bibitem{CG} G. Cl\'ement and D. Gal'tsov, Rotating traversable wormholes in Einstein--Maxwell theory, Phys. Lett. B 838 (2023), 137677; arXiv:2210.08913.
+
+\bibitem{CGG} G. Cl\'ement, D. Gal'tsov and M. Guenouche, Rehabilitating space-times with NUTs, Phys. Lett. B 750 (2015), 591--594; arXiv:1508.07622.
+
+\bibitem{DafermosLuk} M. Dafermos and J. Luk, The interior of dynamical vacuum black holes I: The $C^0$-stability of the Kerr Cauchy horizon,
+Ann. of Math. (2) 202 (2025), 309--630; arXiv:1710.01722.
+
+\bibitem{DA} I. D'Ambrosio, Isolated stationary spacetimes satisfying the null energy condition are globally hyperbolic or totally vicious,
+hexagon:2612.06008 (2026), \href{https://doi.org/10.5281/zenodo.25528037}{doi:10.5281/zenodo.25528037}.
+
+\bibitem{DA2} I. D'Ambrosio, Rotating dust stars do not exist in regular circular spacetimes, hexagon:2612.05786 (2026), \href{https://doi.org/10.5281/zenodo.25511576}{doi:10.5281/zenodo.25511576}.
+
+\bibitem{CI} V. de la Cruz and W. Israel, Gravitational bounce, Nuovo Cimento A 51 (1967), 744--760.
+
+\bibitem{Drossos} L. Drossos, A compactly supported regular interior for rotating black holes: exact Kerr exterior and a spin threshold, preprint (2026), doi:10.5281/zenodo.22163145.
+
+\bibitem{EM} Y. Eliashberg and N. Mishachev, Introduction to the $h$-Principle, Graduate Studies in Mathematics 48, American Mathematical Society,
+Providence, 2002.
+
+\bibitem{FN} F. Finster and M. Nardmann, Some curvature problems in semi-Riemannian geometry, in: Global Differential Geometry, Springer Proceedings in
+Mathematics, Springer, Berlin, 2012, 201--230; arXiv:1010.2311.
+
+\bibitem{Gibbons} G. W. Gibbons, Causality and the Skyrme model, Phys. Lett. B 566 (2003), 171--174; arXiv:hep-th/0302149.
+
+\bibitem{GH} G. W. Gibbons and C. A. R. Herdeiro, Supersymmetric rotating black holes and causality violation, Class. Quantum Grav. 16 (1999), 3619--3652; arXiv:hep-th/9906098.
+
+\bibitem{Gromov} M. Gromov, Partial Differential Relations, Springer, Berlin, 1986.
+
+\bibitem{Gunara} B. E. Gunara, Global $C^0$-inextendibility of charged Kerr--Newman deformations, arXiv:2612.08523 (2026).
+
+\bibitem{GKP} S. Gutti, S. Kulkarni and V. Prasad, Closed timelike curves and energy conditions in regular spacetimes, Eur. Phys. J. C 82 (2022), 1136.
+
+\bibitem{HawkingCPC} S. W. Hawking, Chronology protection conjecture, Phys. Rev. D 46 (1992), 603--611.
+
+\bibitem{HE} S. W. Hawking and G. F. R. Ellis, The Large Scale Structure of Space-Time, Cambridge University Press, 1973.
+
+\bibitem{HP} S. W. Hawking and R. Penrose, The singularities of gravitational collapse and cosmology, Proc. R. Soc. Lond. A 314 (1970),
+529--548.
+
+\bibitem{HPH} J. L. Hern\'andez-Pastora and L. Herrera, Interior solution for the Kerr metric, Phys. Rev. D 95 (2017), 024003; arXiv:1701.02098.
+
+\bibitem{Israel66} W. Israel, Singular hypersurfaces and thin shells in general relativity, Nuovo Cimento B 44 (1966), 1--14; erratum 48
+(1967), 463.
+
+\bibitem{Israel70} W. Israel, Source of the Kerr metric, Phys. Rev. D 2 (1970), 641--646.
+
+\bibitem{KU} C. Kehle and R. Unger, Extremal black hole formation as a critical phenomenon, arXiv:2402.10190 (2024).
+
+\bibitem{Kerr23} R. P. Kerr, Do black holes have singularities?, arXiv:2312.00841 (2023).
+
+\bibitem{Klink} F. R. Klinkhamer, Black-hole solution without curvature singularity, Mod. Phys. Lett. A 28 (2013), 1350136; arXiv:1304.2305.
+
+\bibitem{KB06} A. Krasi\'nski and K. Bolejko, Avoidance of singularities in spherically symmetric charged dust, Phys. Rev. D 73 (2006), 124033; erratum 75 (2007), 069904; arXiv:gr-qc/0602090.
+
+\bibitem{KB07} A. Krasi\'nski and K. Bolejko, Can a charged dust ball be sent through the Reissner--Nordstr\"om wormhole?, Phys. Rev. D 76 (2007), 124013; arXiv:0705.4066.
+
+\bibitem{Krasnikov} S. V. Krasnikov, A singularity-free WEC-respecting time machine, Class. Quantum Grav. 15 (1998), 997--1003;
+arXiv:gr-qc/9702031.
+
+\bibitem{Kriele} M. Kriele, A generalization of the singularity theorem of Hawking and Penrose to space-times with causality violations, Proc.
+R. Soc. Lond. A 431 (1990), 451--464.
+
+\bibitem{Kyr} E. Kyriakopoulos, Regular interior solutions to the solution of Kerr which satisfy the weak and the strong energy conditions, J.
+Math. Phys. 63 (2022), 012501; arXiv:2201.12458.
+
+\bibitem{LeeUhlmann} J. M. Lee and G. Uhlmann, Determining anisotropic real-analytic conductivities by boundary measurements, Comm. Pure Appl. Math. 42
+(1989), 1097--1112.
+
+\bibitem{Lesourd} M. Lesourd, A new singularity theorem for black holes which allows chronology violation in the interior, Class. Quantum Grav.
+35 (2018), 245003; arXiv:1804.01893.
+
+\bibitem{LukSbierski} J. Luk and J. Sbierski, The formation of a weak null singularity in the interior of generic rotating black holes,
+arXiv:2604.04877 (2026).
+
+\bibitem{Maeda} H. Maeda, Fake Schwarzschild and Kerr black holes, Class. Quantum Grav. 42 (2025), 235005; arXiv:2410.11937.
+
+\bibitem{MI} K. Maeda and A. Ishibashi, Causality violation and singularities, Class. Quantum Grav. 13 (1996), 2569--2576;
+arXiv:gr-qc/9606075.
+
+\bibitem{Magli95} G. Magli, Kerr--Schild gravitational fields in matter and the Kerr-interior problem in general relativity, J. Math. Phys. 36 (1995), 5877--5896.
+
+\bibitem{Magli97} G. Magli, Physically valid black hole interior models, Rep. Math. Phys. 44 (1999), 407--412; arXiv:gr-qc/9706083.
+
+\bibitem{Majidi} F. Z. Majidi, Another Kerr interior solution, arXiv:1705.00584 (2017).
+
+\bibitem{Manton} N. S. Manton, Geometry of Skyrmions, Commun. Math. Phys. 111 (1987), 469--478.
+
+\bibitem{MMS} M. Mars, M. M. Mart\'in-Prats and J. M. M. Senovilla, Models of regular Schwarzschild black holes satisfying weak energy
+conditions, Class. Quantum Grav. 13 (1996), L51--L58.
+
+\bibitem{MMS2} M. Mars, M. M. Mart\'in-Prats and J. M. M. Senovilla, The $2m\le r$ property of spherically symmetric static space-times, Phys. Lett. A 218 (1996), 147--150; arXiv:gr-qc/0202003.
+
+\bibitem{MZ} A. D. Masa and V. T. Zanchin, Rotating regular black holes and other compact objects with a Tolman type potential as a regular interior for the Kerr metric,
+arXiv:2204.08113 (2022).
+
+\bibitem{Meinel} R. Meinel, On the black hole limit of rotating fluid bodies in equilibrium, Class. Quantum Grav. 23 (2006), 1359--1364;
+arXiv:gr-qc/0506130.
+
+\bibitem{Meyler} N. Meyler, Boundary-value matching and anisotropic fluid interiors for the hyperextreme 2-soliton vortex, preprint (2026), \url{https://philpapers.org/rec/MEYBMA}.
+
+\bibitem{Minguzzi} E. Minguzzi, The vacuum conservation theorem, Gen. Relativ. Gravit. 47 (2015), 32; arXiv:1406.5915.
+
+\bibitem{Minguzzi20} E. Minguzzi, A gravitational collapse singularity theorem consistent with black hole evaporation, Lett. Math. Phys. 110
+(2020), 2383--2396; arXiv:1909.07348.
+
+\bibitem{Nardmann} M. Nardmann, Nonexistence of spacelike foliations and the dominant energy condition in Lorentzian geometry,
+arXiv:math/0702311 (2007).
+
+\bibitem{Newman} R. P. A. C. Newman, Black holes without singularities, Gen. Relativ. Gravit. 21 (1989), 981--995.
+
+\bibitem{Ori} A. Ori, Formation of closed timelike curves in a composite vacuum/dust asymptotically flat spacetime, Phys. Rev. D 76 (2007),
+044002; arXiv:gr-qc/0701024.
+
+\bibitem{Pro} M. Pr\'oszy\'nski, Thin charged shells and the violation of the third law of black hole mechanics, Gen. Relativ. Gravit. 15 (1983), 403--415.
+
+\bibitem{Rudnicki} W. Rudnicki, Black hole interiors cannot be totally vicious, Phys. Lett. A 208 (1995), 53--58.
+
+\bibitem{RudnickiKerr} W. Rudnicki, Testing cosmic censorship in Kerr-like collapse situations, arXiv:gr-qc/9710022.
+
+\bibitem{Sbierski} J. Sbierski, On the existence of a maximal Cauchy development for the Einstein equations: a dezornification, Ann. Henri
+Poincar\'e 17 (2016), 301--329; arXiv:1309.7591.
+
+\bibitem{SA} F. Schein and P. C. Aichelburg, Traversable wormholes in geometries of charged shells, Phys. Rev. Lett. 77 (1996), 4130--4133;
+arXiv:gr-qc/9606069.
+
+\bibitem{ShiTam} Y. Shi and L.-F. Tam, Positive mass theorem and the boundary behaviors of compact manifolds with nonnegative scalar curvature, J.
+Differential Geom. 62 (2002), 79--125; arXiv:math/0301047.
+
+\bibitem{Tipler76} F. J. Tipler, Causality violation in asymptotically flat space-times, Phys. Rev. Lett. 37 (1976), 879--882.
+
+\bibitem{Tipler} F. J. Tipler, Singularities and causality violation, Ann. Phys. (N.Y.) 108 (1977), 1--36.
+
+\bibitem{Torres} R. Torres, Nonsingular rotating black holes in the dark-energy dominated universe, Class. Quantum Grav. 43 (2026), 095015;
+arXiv:2601.17509.
+
+\bibitem{Wald} R. M. Wald, General Relativity, University of Chicago Press, 1984.
+
+\bibitem{Wong} W. W.-Y. Wong, Regular hyperbolicity, dominant energy condition and causality for Lagrangian theory of maps, Class. Quantum Grav. 28 (2011),
+215008; arXiv:1011.3029.
+
+\bibitem{YCL} R.-Q. Yang, R.-G. Cai and L. Li, Constraining the number of horizons with energy conditions, Class. Quantum Grav. 39 (2022), 035005; arXiv:2104.03012.
+
+\bibitem{Ye} J.-P. Ye, Y.-X. Li, R.-Q. Yang and L. Li, At most one inner Killing horizon in stationary black holes, arXiv:2609.16698.
+
+\bibitem{YY} J.-P. Ye and R.-Q. Yang, Constraints on the number of inner horizons from gravitational Noether charges, arXiv:2610.30812 (2026).
+
+\bibitem{Zaslavskii} O. B. Zaslavskii, Regular black holes and energy conditions, Phys. Lett. B 688 (2010), 278--280; arXiv:1004.2362.
+
+\end{thebibliography}
+
+\end{document}
