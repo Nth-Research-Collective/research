@@ -1,0 +1,939 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\codeurl}{https://github.com/Nth-Research-Collective/research/tree/main/projects/horizon-arms-hoop}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dA}{\,dA}
+\newcommand{\Area}{\operatorname{Area}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\diver}{\operatorname{div}}
+\newcommand{\inte}{\operatorname{int}}
+\newcommand{\sA}{\sqrt{A}}
+
+\title{Black-hole horizons in four spacetime dimensions have\\ at most two long arms, and time-symmetric horizons\\ obey the hoop bound $\beta<121\,M$}
+\author{Ian D'Ambrosio\\ Nth Research Collective\\ \texttt{ian@nthresearch.org}}
+\date{December 23, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Thorne's hoop conjecture (1972) says that horizons form when and only when a mass $M$ is compacted into a
+region whose circumference in every direction is $\lesssim 4\pi M$. For the ``only when'' half, Gibbons (2009)
+proposed the precise inequality $\beta\le 4\pi M$. Here $\beta$ is the Birkhoff invariant of the horizon: the least
+number such that the horizon can be swept out by disjoint circles of length at most $\beta$. Mantoulidis and Schoen
+(2015) showed that the constant $4\pi$ is too small. Reiris and Gabach Clement (2013) had proved $\beta\le 8\pi M$
+for axisymmetric outermost minimal spheres, and for horizons of positive Gauss curvature a bound follows from work of Treibergs (1985) on convex surfaces. We prove a bound without any condition of symmetry or convexity: every
+component of the outermost minimal surface in time-symmetric asymptotically flat data with nonnegative scalar
+curvature satisfies $\beta<121\,M$.
+
+The proof has two parts. The first restricts the shape. Let $S$ be a spherical stable marginally outer trapped surface of
+area $A$ in initial data obeying the dominant energy condition. Then every point of $S$ is within
+$3.08\sqrt A$ of any geodesic that realizes the diameter of $S$. So a horizon
+may have two long thin arms but never three. The second part is a theorem on all Riemannian discs $\Omega$. The boundary of $\Omega$ can be contracted in $\Omega$ through loops of
+length at most $|\partial\Omega|+2r+8.82\sqrt{\operatorname{Area}(\Omega)}$, where $r$ is the inradius. The earlier bounds of Liokumovich, Nabutovsky and Rotman (2015) and of Papasoglu (2019)
+have the diameter in place of $r$ and the area constants $686$ and $1000$. Together the two parts give $\beta<16.98\sqrt A$.
+
+Two long arms do occur, so the length of a horizon is not bounded by any multiple of $M$, and in five spacetime
+dimensions any number of long arms can occur. For data that are not time symmetric we bound $\beta$ by the horizon
+area only. We do not address the ``when'' half of the hoop conjecture.
+\end{abstract}
+
+\section{Introduction}
+
+\subsection{The question}
+
+In 1972 Thorne \cite{Thorne} proposed the \emph{hoop conjecture}: black holes with horizons form when and only when a
+mass $M$ gets compacted into a region whose circumference in every direction is $\lesssim 4\pi M$ (units
+$G=c=1$). The statement has two halves. The ``when'' half is a criterion for the formation of black holes; Schoen and
+Yau \cite{SY83} proved a theorem of this kind. The ``only when'' half says that a horizon cannot be large in
+comparison with its mass. This paper concerns the second half.
+
+To make it precise one must say what a hoop is. Gibbons \cite{Gibbons} proposed the following. Let $(S,g)$ be a
+Riemannian two-sphere. For a smooth function $f:S\to\R$ with exactly two critical points, all levels other than the
+two extreme ones are circles. Put
+\begin{equation}\label{beta}
+ \beta(g)=\inf_f\,\max_c\ \mathrm{length}_g\bigl(f^{-1}(c)\bigr),
+\end{equation}
+where the infimum is over all such $f$. This is \emph{Birkhoff's invariant}. A hoop of length greater than $\beta(g)$
+can be slipped over the whole horizon. Gibbons conjectured that the outermost marginally trapped surface $S$ in
+asymptotically flat data that satisfy the dominant energy condition obeys
+\begin{equation}\label{gib}
+ \beta(g)\le 4\pi M .
+\end{equation}
+
+The following was known.
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item Reiris and Gabach Clement \cite[Prop.~1]{RGC} proved $\beta\le 8\pi M$ for \emph{axisymmetric} stable outermost minimal
+spheres in maximal data that satisfy an energy condition. They wrote that they did not know whether $8\pi$ or $4\pi$ is the right coefficient. An axisymmetric sphere has
+only two poles, and its orbits form a sweepout, so the question of arms does not arise.
+\item If the Gauss curvature of a sphere $S$ is positive, then $S$ is isometric to a convex surface in $\R^3$. For these Treibergs \cite{Tre} compared $\beta(S)$ with $\sqrt{\Area(S)}$; see \cite[Section~1]{AMM}. With the Riemannian Penrose inequality this bounds $\beta/M$ for time-symmetric horizons of positive curvature. Remark~\ref{convex} contains a simple argument with the constant $22.3$. The Gauss curvature of a horizon can be negative in places, however, and then this method does not apply.
+\item Mantoulidis and Schoen \cite{MS} disproved \eqref{gib}. They realized a smoothed double of an equilateral
+triangle as a horizon of almost minimal mass. The examples show that the constant in a bound $\beta\le CM$ must
+satisfy $C\ge\sqrt{32\sqrt3\,\pi}>13.19$, while $4\pi<12.57$.
+\item In spacetime dimension five, Cvetič, Gibbons and Pope \cite{CGP} proposed a bound with tori in place of circles.
+By \cite{DA5} no universal constant works there. The analogous bounds fail in every
+dimension $D\ge7$ \cite{DAH}. Both papers are preprints of our group that have not been peer reviewed.
+\end{itemize}
+These results leave open whether \emph{any} universal constant works for all horizons in four dimensions. The doubt is
+reasonable. For general metrics on the sphere, $\beta/\sqrt{\Area}$ is unbounded, by examples of Sabourau
+\cite[Rem.~4.10]{Sab} (see \cite[p.~3]{LNR}); spheres with three long thin legs are the model case. So the area alone
+does not control $\beta$, and the energy condition must be used on the shape of the horizon.
+
+\subsection{Results}
+
+The energy condition enters through one inequality. We say that a Riemannian two-sphere $(S,g)$ with Gauss curvature
+$K$ is \emph{spectrally nonnegative} if
+\begin{equation}\label{spec}
+ \int_S |\nabla\varphi|^2+K\varphi^2\dA\ \ge 0\qquad\text{for all }\varphi\in C^\infty(S),
+\end{equation}
+that is, if $\lambda_1(-\Delta+K)\ge0$. This holds for stable minimal spheres in three-manifolds with nonnegative scalar
+curvature. It also holds for spherical stable marginally outer trapped surfaces (MOTS) in data that satisfy the
+dominant energy condition; see Lemma~\ref{mots}. In particular it holds for the spherical outermost MOTS of such data.
+
+\begin{theorem}[at most two arms]\label{arms}
+Let $(S,g)$ be a smooth spectrally nonnegative Riemannian two-sphere with area $A$ and diameter $D$. Let $\gamma$ be a
+minimizing geodesic of length $D$. Then every point of $S$ lies within distance $C_0\sA$ of $\gamma$, where
+\[
+ C_0=\Bigl(9+\frac3{2\pi}\Bigr)^{1/2}<3.0786 .
+\]
+Consequently:
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt]
+\item any three points of $S$ can be labelled $x_1,x_2,x_3$ so that
+ $d(x_1,x_3)\ge d(x_1,x_2)+d(x_2,x_3)-6C_0\sA$;
+\item the Gromov--Hausdorff distance between $S$ and the interval $[0,D]$ is at most $C_0\sA$.
+\end{enumerate}
+\end{theorem}
+
+Part (i) says that $S$ has no third arm. In a sphere with three thin arms of length $L\gg\sA$, the three tips have
+pairwise distances about $2L$, and (i) fails.
+
+The second ingredient concerns all Riemannian discs. For a Riemannian disc $\Omega$ let $r(\Omega)$ be the inradius, that is, the largest distance in $\Omega$ of a point from $\partial\Omega$. Put
+\[
+ K_0=\sqrt{20/3}\,(2+\sqrt2)<8.8155 .
+\]
+
+\begin{theorem}[path homotopies in a disc]\label{disc}
+Let $\Omega$ be a Riemannian two-disc with smooth boundary, let $\mu,\nu$ be the two arcs of $\partial\Omega$ between two boundary points, and let $\varepsilon>0$. Then $\mu$ is homotopic to $\nu$ in $\Omega$, with fixed endpoints, through paths of
+length at most
+\[
+ \max(|\mu|,|\nu|)+2r(\Omega)+K_0\sqrt{\Area(\Omega)}+\varepsilon .
+\]
+In particular $\partial\Omega$ can be contracted in $\Omega$ to any of its points $z$ through loops based at $z$ of length at most $|\partial\Omega|+2r(\Omega)+K_0\sqrt{\Area(\Omega)}+\varepsilon$.
+\end{theorem}
+
+Bounds of this kind were known with larger constants. Liokumovich, Nabutovsky and Rotman \cite[arXiv version, Thms.~1.2 and~1.8]{LNR} proved the bound $2|\partial\Omega|+2\diam(\Omega)+686\sqrt{\Area(\Omega)}$. For spheres they found sweepouts by loops of length at most $2\diam(S)+664\sqrt{\Area(S)}$ \cite[arXiv version, Thm.~1.4]{LNR}, and with \cite{CCMOR} this bounds $\beta(S)$. They asked whether the coefficient of $|\partial\Omega|$ can be lowered to one. Papasoglu \cite[Thm.~2.2]{Pap} proved this, with the bound $|\partial\Omega|+2\diam(\Omega)+1000\sqrt{\Area(\Omega)}$. New in Theorem~\ref{disc} are the constant $K_0$, the inradius in place
+of the diameter, and the longer of the two arcs in place of the whole boundary. (Since $\diam(\Omega)\le2r(\Omega)+\frac12|\partial\Omega|$, the inradius improves the coefficients and not the type of the bound. If $\sqrt{\Area(\Omega)}$ is much larger than $\diam(\Omega)$, a third bound in \cite[arXiv version, Thm.~1.3]{LNR}, which contains $\diam(\Omega)\log(\sqrt{\Area(\Omega)}/\diam(\Omega))$ in place of $\sqrt{\Area(\Omega)}$, is better than ours.) Our proof does not use these results. For spheres it gives $\beta(S)\le2\diam(S)+K_0\sqrt{\Area(S)}$ (Corollary~\ref{allspheres}). For very long thin spheres an earlier bound of Liokumovich, Nabutovsky and Rotman is better: if $\diam(S)>\sqrt{3\Area(S)}$, then $S$ has a sweepout by loops of length at most
+$\diam(S)+700\sqrt{\Area(S)}$ \cite[arXiv version, remark after Thm.~1.4]{LNR}, \cite{LNR2}.
+
+\begin{theorem}[hoops]\label{hoop}
+Let $(S,g)$ be as in Theorem~\ref{arms}. Then there is a diffeomorphism from the round sphere to $S$ that maps every
+parallel to a curve of length less than $16.98\sA$. In particular $\beta(g)<16.98\sA$.
+\end{theorem}
+
+\begin{theorem}[horizons and mass]\label{mass}
+Let $(N^3,g)$ be a complete, connected three-manifold with one end, asymptotically flat in the sense of \cite{HI}, with
+nonnegative scalar curvature and ADM mass $m$. Suppose that $\partial N$ is compact and minimal and that $N$ contains no other closed minimal
+surface. Let $S$ be a component of $\partial N$. Then
+\begin{equation}\label{massbound}
+ \beta(S)\ <\ 16.98\sqrt{16\pi}\;m\ <\ 121\,m ,
+\end{equation}
+and every point of $S$ is within $21.9\,m$ of any geodesic that realizes the diameter of $S$.
+\end{theorem}
+
+So \eqref{gib} holds for time-symmetric data when $4\pi$ is replaced by a larger universal constant. The optimal constant lies between $13.19$ and $121$. We do not think that
+$121$ is close to optimal.
+
+The two ingredients play different parts here. Theorem~\ref{arms} is what makes a universal constant possible. Theorem~\ref{disc} is not needed for its existence: if one uses the earlier disc theorems
+\cite{LNR,Pap} in its place, the argument of Section~\ref{sechoop} still gives a universal constant, of several thousand. Theorem~\ref{disc} reduces it to $121$.
+
+Two limits of these theorems are genuine and not defects of the proof. The first is that the length of a horizon is not
+bounded by its mass.
+
+\begin{proposition}[two long arms occur]\label{two}
+For every $L$ there are data as in Theorem~\ref{mass} whose boundary is a connected sphere $S$ with
+$\diam(S)>L\,m$.
+\end{proposition}
+
+So no constant $C$ makes true the literal statement that the circumference of a horizon is at most $C M$ in
+\emph{every} direction, if hoops that run along the horizon are counted. The hoop that can be slipped over the horizon is bounded, and this is the reading that Gibbons chose. The second limit is the dimension.
+
+\begin{proposition}[many long arms in five dimensions]\label{five}
+For all $N\in\mathbb N$ and $\varepsilon,L>0$ there is an asymptotically flat four-manifold with nonnegative scalar
+curvature and ADM mass less than $\varepsilon$, whose boundary is an outermost minimal three-sphere of volume less
+than $\varepsilon$ that contains points $o,x_1,\dots,x_N$ with $d(o,x_i)\ge L$ and $d(x_i,x_j)\ge 2L$ for all
+$i\neq j$.
+\end{proposition}
+
+Thus the restriction to two arms is special to four spacetime dimensions. Figure~\ref{fig} shows the two shapes.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.92]
+% capsule
+\draw[thick] (0,0.28) -- (5.2,0.28) arc (90:-90:0.28) -- (0,-0.28) arc (270:90:0.28);
+\foreach \x in {0.3,1.1,1.9,2.7,3.5,4.3,5.0}{
+ \draw[black!65] (\x,0.28) arc (90:270:0.09 and 0.28);
+ \draw[black!65,densely dotted] (\x,0.28) arc (90:-90:0.09 and 0.28);}
+\node at (2.6,-1.9) {(a) allowed};
+% three arms
+\begin{scope}[xshift=9.2cm,yshift=0.1cm]
+\foreach \a in {90,210,330}{
+ \begin{scope}[rotate=\a]
+  \draw[thick] (0.50,0.18) -- (2.1,0.18) arc (90:-90:0.18) -- (0.50,-0.18);
+ \end{scope}}
+\foreach \a in {90,210,330}{
+ \draw[thick] ({0.50*cos(\a)-0.18*sin(\a)},{0.50*sin(\a)+0.18*cos(\a)})
+   .. controls ({0.25*cos(\a+60)},{0.25*sin(\a+60)}) ..
+   ({0.50*cos(\a+120)+0.18*sin(\a+120)},{0.50*sin(\a+120)-0.18*cos(\a+120)});}
+\node[font=\footnotesize] at (0,0) {$o$};
+\node at (0,-1.98) {(b) impossible};
+\end{scope}
+\end{tikzpicture}
+\caption{(a) A horizon may be an arbitrarily long thin capsule. Hoops slip along it. (b) A horizon cannot have three
+long thin arms. By Gauss--Bonnet the total curvature near the junction $o$ is about $-2\pi$, and this violates
+\eqref{spec}.}\label{fig}
+\end{figure}
+
+\subsection{Why three arms are impossible}
+
+Suppose that three thin arms of length $R$ meet at $o$, and let $A\ll R^2$. The
+ball $B(o,s)$ is a sphere with three holes for most $s<R$, so its Euler characteristic is $-1$. Its boundary
+is short for most $s$, so by Gauss--Bonnet its total curvature is about $-2\pi$. Now test \eqref{spec} with the function $\varphi$ that is $1$ on a ball $B(o,s)$ with short boundary and falls linearly to $0$ at distance $R$ from $o$.
+The gradient term is at most $A/(R-s)^2\ll1$. The curvature term is an average of the total
+curvatures of the balls $B(o,\sigma)$ with $s<\sigma<R$, hence about $-2\pi$. The sum is negative, which contradicts \eqref{spec}. With
+two arms the Euler characteristic is $0$ and there is no contradiction.
+
+Such radial test functions go back to Pogorelov, Colding--Minicozzi and Castillon \cite{Castillon}. They have been used to bound areas, isoperimetric ratios and diameters
+(Section~\ref{prior}). For a \emph{complete noncompact} surface the resulting inequality bounds the Euler characteristic of large balls from
+below, and this is the classical proof that such a surface has at most two ends. A closed sphere has no ends. What has to be
+added here is a scale: we need a bound, in terms of the area alone, for the radii at which two of the three arms are not yet
+separated by a distance circle. This is the set $T$ in Lemma~\ref{tripod}.
+
+\subsection{How the hoops are found, and plan of the paper}
+
+By Theorem~\ref{arms}, $S$ is close to an interval. We cut $S$ along short distance circles into annuli whose points are all close to $\gamma$ or to the boundary, and we must move one short circle to the next across such an annulus. This is the task of Theorem~\ref{disc}.
+
+The idea of Theorem~\ref{disc} is to halve the area at each step and to keep a short path at all times. In every disc $Q$ there is a point $y$ with two or three shortest paths to $\partial Q$ (\emph{spokes}) that cut $Q$ into pieces of at most half the area
+(Lemma~\ref{centre}). If $y$ is close to $\partial Q$ the spokes are short, and we cross the pieces one after the other. If $y$ is far from $\partial Q$, we also cut along short level curves of the distance to $\partial Q$ that surround $y$. We cross the layers from outside to inside. At each time the path runs to the current layer
+along one spoke and returns along the same spoke. This is the origin of the term $2r$. While we cross one piece, the length exceeds the longer of the two paths before and after the crossing by an amount that belongs to the piece alone. So the excesses add up over the halvings, but the boundary lengths do not. The first step contributes at most $\sqrt{20A/3}$, and the step after $j$ halvings at most $\sqrt{20\cdot2^{-j}A/3}$. The sum of this geometric series is $K_0\sqrt A$.
+
+Section~2 recalls that horizons satisfy \eqref{spec} and collects facts on distance circles. Section~3 proves the lemma on three arms, and Section~4 deduces Theorem~\ref{arms}. Section~\ref{secdisc} proves Theorem~\ref{disc} and does not use \eqref{spec}. Section~\ref{sechoop} combines the two theorems and proves
+Theorem~\ref{hoop}. There we use one result on sweepouts as a black box: a theorem of Chambers, Chambers, de Mesmay, Ophelders and Rotman \cite{CCMOR}, which replaces a sweepout by a foliation without loss of length. Section~\ref{secmass} gives the mass bound and the examples. The constants are
+\begin{center}
+\begin{tabular}{lll}
+$C_0=(9+\frac3{2\pi})^{1/2}<3.0786$ & distance from a diameter & Theorem~\ref{arms}\\
+$K_0=\sqrt{20/3}\,(2+\sqrt2)<8.8155$ & area term for discs & Theorem~\ref{disc}\\
+$2+K_0+2C_0<16.98$ & hoops & Theorem~\ref{hoop}\\
+$16.98\sqrt{16\pi}<121$ & hoops and mass & Theorem~\ref{mass}
+\end{tabular}
+\end{center}
+
+\subsection{Relation to earlier work}\label{prior}
+
+\emph{Hoop inequalities.} Besides \cite{Gibbons,MS,RGC,CGP,DA5,DAH} quoted above we mention the work of
+Flanagan \cite{Flanagan}, Malec \cite{Malec}, and Ó Murchadha, Tung, Xie and Malec \cite{OTXM} on hoop criteria for trapped
+surfaces, Senovilla's reformulation \cite{Senovilla}, and the numerical study \cite{CGPani} of 2026. For the
+length $\ell(g)$ of the shortest closed geodesic, Mantoulidis and Schoen also refute the constant $4\pi$. A universal constant for
+$\ell$ is easy, since $\ell(g)\le4\sqrt2\,\sA$ for \emph{every} metric on the sphere by Rotman \cite{Rotman}. For
+$\beta$ no such bound holds without a curvature condition, as noted above.
+
+\emph{The two-ends theorem.} The noncompact form of ``at most two arms'' is classical. Let $\Sigma$ be a complete noncompact
+orientable stable minimal surface in an oriented three-manifold of nonnegative scalar curvature. Fischer-Colbrie and Schoen
+\cite[Thm.~3]{FCS} proved that $\Sigma$ is conformally the plane or a cylinder, so it has at most two ends. The same holds for every complete
+noncompact surface with $-\Delta+aK\ge0$ and $a>\frac14$, by Castillon \cite{Castillon} and Bérard and Castillon
+\cite[Thm.~1.2]{BC}. These theorems are qualitative and concern ends. They say nothing about a closed sphere. Nor does a limit argument
+give Theorem~\ref{arms}: a sequence of spheres of area one with three arms of length tending to infinity may collapse near the junction, and
+then there is no limit surface to which the two-ends theorem applies. New in Theorem~\ref{arms} are the statement for closed
+spheres and the explicit bound $C_0\sA$, which depends on no other quantity. New in Theorem~\ref{hoop} is the bound for $\beta$.
+
+\emph{Short sweepouts.} For general metrics a bound for $\beta$ must contain the diameter. Liokumovich \cite{Lio} proved that every Riemannian two-sphere has a Morse function with fibres of total length at most $52\sA$. The fibres may be disconnected, so
+this does not bound $\beta$. Balacheff \cite{Bal} mapped every sphere to a trivalent tree with fibres of length at most $7.6\sA$. The tree may branch, so this allows three arms and does not bound $\beta$ either. The bounds of \cite{LNR} and \cite{Pap} for the contraction of the boundary of a disc are quoted after Theorem~\ref{disc}. Both proofs cut the disc by short arcs found with Besicovitch's lemma. Ours cuts along shortest paths from a centre to the boundary.
+
+\emph{Spectrally nonnegative closed surfaces.} Reiris \cite{Reiris} is closest to our method. He put radial functions of the distance to a point or to a system of loops into the stability inequality. For stable minimal surfaces in three-manifolds with $\mathcal R\ge0$ he
+compared the areas of concentric balls \cite[Prop.~1]{Reiris}, showed that the first nonzero eigenvalue of the Laplacian of a stable sphere is comparable to $\diam(S)^{-2}$ \cite[Prop.~4]{Reiris}, and restricted
+how the lengths of loops can change along a thin tube \cite[Props.~6 and~8]{Reiris}. The Euler characteristic of balls, which counts the arms here, does not enter these applications. Reiris and Gabach Clement \cite{RGC} describe the shape of axisymmetric rotating
+horizons. Xu \cite{Xu} studied closed surfaces with $\lambda_1(-\Delta+cK)\ge\lambda\ge0$ and proved isoperimetric and
+area-growth inequalities, a diameter bound when $\lambda>0$, and a compactness theorem. Liokumovich, Maximo and Rotman \cite{LMR} find short closed geodesics in closed three-manifolds with scalar curvature at least $6$. Under this strict bound a stable sphere has bounded area and diameter, so the sweepouts of \cite{LNR} are short. They also point out that spheres with three long spikes have no short sweepouts.
+These papers contain no bound on the number of arms of a closed surface and no bound for $\beta$ without symmetry. For convex surfaces such a bound was known \cite{Tre}. For general spectrally nonnegative spheres our
+literature search found none. Ambrozio, Miranda and Montezuma \cite{AMM} give \emph{lower} bounds for $\beta$ in terms of
+widths of embedded circles.
+
+\emph{Mass and area.} For time-symmetric data we use the Riemannian Penrose inequality of Huisken--Ilmanen
+\cite{HI} and Bray \cite{Bray}.
+
+\subsection{What is not proved}\label{limits}
+
+(1) For data that are not time symmetric, Theorems~\ref{arms} and~\ref{hoop} hold for the outermost MOTS if it is a sphere, but
+they bound $\beta$ by $\sA$ and not by the mass. The area of the outermost MOTS can exceed $16\pi M^2$, by an example
+of Ben-Dov \cite{BenDov}. Allen, Bryden, Kazaras and Khuri \cite{ABKK} proved $m\ge\sqrt{A_{\min}/C}$ with a universal
+$C<10^{18}$, where $A_{\min}$ is the least area needed to enclose an outermost apparent horizon (for at least one choice of
+the latter). If $S$ is that apparent horizon and has least area among the surfaces that enclose it, then
+$A=A_{\min}$, and Theorem~\ref{hoop} gives $\beta\le16.98\sqrt{C}\,m$. We do not know a bound of $\beta$ by the mass
+without such a condition. (A preprint of 2026 \cite{OpenAI} claims $C=16\pi$; we do not use it.)
+
+(2) Our examples and the energy condition allow matter. We do not know whether vacuum data permit long arms.
+
+(3) We say nothing about the ``when'' half of the hoop conjecture.
+
+\section{Preliminaries}
+
+\subsection{Horizons are spectrally nonnegative}
+
+\begin{lemma}\label{mots}
+Let $S$ be a two-sphere. Then $S$ is spectrally nonnegative in each of the following cases.
+\begin{enumerate}[label=\textup{(\alph*)},itemsep=1pt]
+\item $S$ is a two-sided minimal surface in a Riemannian three-manifold with scalar curvature $\mathcal R\ge0$, and its
+second variation of area is nonnegative.
+\item $S$ is a stable MOTS in an initial data set $(N^3,g,k)$ that satisfies the dominant energy condition $\mu\ge|J|$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) is the case $k=0$ of (b), but the direct argument is short. The second variation inequality is
+$\int|\nabla\psi|^2-(\mathrm{Ric}(\nu,\nu)+|h|^2)\psi^2\ge0$, and by the Gauss equation
+$\mathrm{Ric}(\nu,\nu)+|h|^2=\frac12\mathcal R-K+\frac12|h|^2$. Hence
+$\int|\nabla\psi|^2+K\psi^2\ge\int\frac12(\mathcal R+|h|^2)\psi^2\ge0$.
+
+(b) This is the argument of Galloway and Schoen \cite{GS}. Stability means that there is a function $\phi>0$ on $S$ with
+$L\phi\ge0$ \cite{AMS}, where
+\[
+ L\phi=-\Delta\phi+2\langle X,\nabla\phi\rangle+\bigl(Q+\diver X-|X|^2\bigr)\phi,\qquad
+ Q=K-(\mu+J(\nu))-\tfrac12|\chi|^2 .
+\]
+Here $\chi$ is the null second fundamental form of $S$, $X$ is a tangent field, and $\mu,J$ are normalized by
+$2\mu=\mathcal R+(\mathrm{tr}\,k)^2-|k|^2$ and $J=\diver k-d\,\mathrm{tr}\,k$. Put $Y=X-\nabla\log\phi$. Dividing $L\phi\ge0$ by $\phi$ gives
+\[
+ \diver Y-|Y|^2+Q\ge0 .
+\]
+Multiply by $\psi^2$ and integrate by parts:
+\[
+ 0\le\int -2\psi\langle\nabla\psi,Y\rangle-\psi^2|Y|^2+Q\psi^2
+ =\int|\nabla\psi|^2-|\nabla\psi+\psi Y|^2+Q\psi^2\le\int|\nabla\psi|^2+Q\psi^2 .
+\]
+The dominant energy condition gives $\mu+J(\nu)\ge0$, so $Q\le K$.
+\end{proof}
+
+An outermost MOTS is stable \cite{AMS,AM}, so Lemma~\ref{mots}(b) applies to it whenever it is a sphere.
+
+\subsection{Distance circles}\label{circles}
+
+Let $S$ be a Riemannian two-sphere and $o\in S$. Write $\rho=d(o,\cdot)$, $B(s)=\{\rho<s\}$, $R_o=\max\rho$, and
+$\ell(s)$ for the length of $\{\rho=s\}$. We use the following results of Fiala \cite{Fiala}, Hartman \cite{Hartman}, and
+Shiohama and Tanaka \cite{ST89,ST93}; see also \cite[pp.~533--535]{ST96}, \cite[Section~2.1]{BC} and
+\cite[Lemma~2.1]{Xu}. There is a set $E$ of measure zero such that for $s\in(0,R_o)\setminus E$ the following
+hold.
+\begin{enumerate}[label=(F\arabic*),itemsep=1pt]
+\item The set $\{\rho=s\}$ is a finite disjoint union of piecewise $C^2$ simple closed curves. At each corner the angle measured in $B(s)$ lies in $(\pi,2\pi)$, so there are no cusps.
+\item $\ell$ is differentiable at $s$, and $\displaystyle \ell'(s)\le2\pi\chi(B(s))-\int_{B(s)}K\dA$.
+\item For $r<t$ in $(0,R_o)\setminus E$ we have $\ell(t)-\ell(r)\le\int_r^t\ell'(s)\,ds$, and $\ell(r)\to0$ as $r\to0$.
+\end{enumerate}
+Also $\int_0^r\ell(s)\,ds=\Area(B(r))$, by the coarea formula. (Some of the cited statements are for complete noncompact
+surfaces. For $s<r<R_o$ they concern only $B(r)$. One may therefore remove a small disc around a point at
+distance $R_o$ from $o$ and attach a complete end there. A curve from $o$ into the end has length greater than $r$ if the disc is
+small, so no ball $B(s)$ with $s<r$ changes.)
+
+The claim on corners in (F1) follows from two facts \cite[Thms.~B and~C]{ST96}. For almost every $s$ the value $s$ is not critical for $\rho$, and at most two shortest paths from $o$ end at any point of $\{\rho=s\}$. If there is one, $\rho$ is differentiable at the point and
+the angle is $\pi$. If there are two, they form an angle $2\alpha<\pi$ there, and the angle in $B(s)$ is $\pi+2\alpha$.
+
+The reason for (F2) is simple. Off the cut locus, the length of the front $\{\rho=s\}$ changes at the rate given by its
+geodesic curvature. Where the front crosses the cut locus it has a corner, with angle $\pi+2\alpha$ measured in $B(s)$,
+$0<\alpha<\pi/2$. Two pieces of the front collide there, and length is lost at the rate $2\tan\alpha$. Gauss--Bonnet charges only $2\alpha$
+for the corner, and $\tan\alpha\ge\alpha$.
+
+\begin{lemma}\label{topology}
+Let $s\in(0,R_o)\setminus E$. Then $S\setminus B(s)$ is a disjoint union of $k\ge1$ closed discs, the boundary of each disc is one
+of the curves in \textup{(F1)}, and $\chi(B(s))=2-k$. If $\eta:[0,\rho(x)]\to S$ is a minimizing geodesic from $o$ to a point $x$ with
+$\rho(x)\ge s$, then $\eta(s)$ lies on the boundary of the disc that contains $x$.
+\end{lemma}
+
+\begin{proof}
+Every point with $\rho=s$ is a limit of points with $\rho<s$. So $\partial B(s)=\{\rho=s\}$ is a union of $k$ disjoint simple closed
+curves, and $k\ge1$ because $s<R_o$. The ball $B(s)$ is connected and open, and it is relatively closed in the complement of these curves.
+So it is one of the $k+1$ components of that complement, and its closure contains all $k$ curves. By the Jordan
+curve theorem the components of the complement form the vertices of a tree whose edges are the curves. The vertex $B(s)$ lies on every
+edge, so the tree is a star. The other $k$ components are therefore open discs, each bounded by one curve. This proves the
+first claim, and $\chi(B(s))=2-k$ follows. For the second claim, $\eta([s,\rho(x)])$ is connected and contained in $\{\rho\ge s\}$. So it lies
+in the disc that contains $x$, and its point $\eta(s)$ has $\rho=s$, hence lies on the boundary.
+\end{proof}
+
+\section{The inequality for balls and the lemma on three arms}
+
+The next lemma is the known inequality for radial test functions \cite{Castillon}, \cite[Lemma~2.2]{BC}, \cite[Thm.~1]{Reiris}, with the hypothesis $\chi\le-1$ inserted and then integrated. We give the short proof, because we need it up to the radius $R_o$ and with explicit constants.
+
+\begin{lemma}\label{ball}
+Let $S$ be spectrally nonnegative, let $o\in S$ and $0<s<R\le R_o$, and suppose that $\chi(B(\sigma))\le-1$ for almost every
+$\sigma\in(s,R)$. Then
+\[
+ \Area\bigl(B(R)\setminus B(s)\bigr)\ \ge\ \frac{2\pi}3\,(R-s)^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+For $\tau\in(s,R)$ put $H(\tau)=\int_\tau^R\ell=\Area(B(R)\setminus B(\tau))$ and $\xi=R-\tau$. Let $\tau\notin E$. We test \eqref{spec} with the Lipschitz
+function $\varphi$ that is $1$ on $B(\tau)$, equals $(R-\rho)/\xi$ on $B(R)\setminus B(\tau)$, and vanishes outside $B(R)$. The gradient term is $H(\tau)/\xi^2$. For the
+curvature term write $\varphi^2=\int_\rho^Rw(\sigma)\,d\sigma$ with $w(\sigma)=2(R-\sigma)/\xi^2$ for $\sigma\in(\tau,R)$ and $w=0$ for $\sigma<\tau$; note that $\int_\tau^Rw=1$.
+By Fubini, (F2) and the hypothesis,
+\[
+ \int_SK\varphi^2\dA=\int_\tau^Rw(\sigma)\int_{B(\sigma)}K\dA\,d\sigma\ \le\ \int_\tau^Rw\,\bigl(2\pi\chi(B(\sigma))-\ell'(\sigma)\bigr)d\sigma\ \le\ -2\pi-\int_\tau^Rw\,\ell'\,d\sigma .
+\]
+(By (F2) and the hypothesis $\ell'$ is bounded above, because $K$ is bounded. By (F3) its integral over $(\tau,R')$ is at least $-\ell(\tau)$ for almost every $R'<R$. So $\ell'$ is integrable on $(\tau,R)$.)
+Since $w(\sigma)=\int_\sigma^R2\xi^{-2}du$, Fubini and (F3) give
+\[
+ \int_\tau^Rw\,\ell'\,d\sigma=\frac2{\xi^2}\int_\tau^R\Bigl(\int_\tau^u\ell'\,d\sigma\Bigr)du\ \ge\ \frac2{\xi^2}\int_\tau^R\bigl(\ell(u)-\ell(\tau)\bigr)du=\frac{2H(\tau)}{\xi^2}-\frac{2\ell(\tau)}\xi .
+\]
+So \eqref{spec} yields $0\le \frac{H}{\xi^2}-2\pi-\frac{2H}{\xi^2}+\frac{2\ell(\tau)}\xi$, that is,
+\begin{equation}\label{ode}
+ 2\xi\,\ell(\tau)\ \ge\ H(\tau)+2\pi \xi^2 .
+\end{equation}
+Regard $H$ as a function of $\xi\in(0,R-s)$. It is absolutely continuous and $dH/d\xi=\ell$. By \eqref{ode},
+$\frac{d}{d\xi}\bigl(\xi^{-1/2}H\bigr)=\xi^{-1/2}\bigl(\ell-\frac H{2\xi}\bigr)\ge\pi \xi^{1/2}$. Since $\xi^{-1/2}H\ge0$, integration from $0$ gives $\xi^{-1/2}H\ge\frac{2\pi}3\xi^{3/2}$. Let $\xi\to R-s$.
+\end{proof}
+
+For three points $p,q,x$ and a point $o$, let $T$ be the set of $s\in(0,R_o)\setminus E$ for which at least two of $p,q,x$ lie in the same component of
+$S\setminus B(o,s)$. If $s'<s$ then $S\setminus B(s')\supset S\setminus B(s)$. So if two of the points are together at the radius $s$, they are together at every smaller radius.
+
+\begin{lemma}[three arms]\label{tripod}
+Let $S$ be spectrally nonnegative with area $A$. Let $\gamma$ be a minimizing geodesic from $p$ to $q$, let $x\in S$, and let $o$ be a
+point of $\gamma$ nearest to $x$. Put $R=\min\{d(o,x),d(o,p),d(o,q)\}$ and $b=\sup\,(T\cap(0,R))$ if $R>0$. Put $b=0$ if $R=0$. Then
+\[
+ b^2+\frac{2\pi}3(R-b)^2\ \le\ A .
+\]
+In particular $R\le\sqrt{1+\frac3{2\pi}}\,\sA<1.2156\,\sA$.
+\end{lemma}
+
+\begin{proof}
+Let $h=d(o,x)$; we may assume $R>0$. For $s\in(0,R)\setminus E$ the points $p,q,x$ lie in $S\setminus B(s)$. Let $p_s,q_s$ be the points of $\gamma$ at distance $s$ from $o$ towards
+$p$ and $q$, and let $x_s$ be the point at distance $s$ from $o$ on a minimizing geodesic from $o$ to $x$.
+
+\emph{Claim: $\ell(s)\ge2s$ for almost every $s<b$.} By the remark before the lemma, two of the points $p,q,x$ lie in one component of $S\setminus B(s)$. By Lemma~\ref{topology} the boundary of that component is a simple closed curve that contains two of the
+points $p_s,q_s,x_s$. A closed curve through two points has at least twice the length of their distance. Now
+$d(p_s,q_s)=2s$, because $\gamma$ is minimizing. Also $d(x,p_s)\ge d(x,\gamma)=h$ and $d(x,x_s)=h-s$, so $d(p_s,x_s)\ge s$. In the same way
+$d(q_s,x_s)\ge s$. This proves the claim. So $\Area(B(b))=\int_0^b\ell\ge b^2$.
+
+For almost every $s\in(b,R)$ the points $p,q,x$ lie in three different components of $S\setminus B(s)$, so $\chi(B(s))\le-1$ by Lemma~\ref{topology}. Here $b>0$, because for small $s$ the set $S\setminus B(s)$ is a single disc, which contains $p,q,x$. If $b<R$, Lemma~\ref{ball} with $s=b$ gives
+$\Area(B(R)\setminus B(b))\ge\frac{2\pi}3(R-b)^2$. Add the two areas. The last claim follows from the Cauchy--Schwarz inequality, applied to $R=b+(R-b)$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{arms}}
+
+Write $a=\sA$. Let $\gamma$ run from $p$ to $q$ with $d(p,q)=D$. Let $x\in S$, let $o\in\gamma$ be a nearest point to $x$, and put $h=d(o,x)$,
+$r_1=d(o,p)$, $r_2=d(o,q)$. We may assume $r_1\le r_2$. Note that $r_1+r_2=D$. We show that $h\le C_0a$.
+
+\emph{Step 1.} Let $b_1$ be the supremum of the $s\in(0,\min(h,r_2))\setminus E$ for which $x$ and $q$ lie in the same component of $S\setminus B(o,s)$, and $b_1=0$ if there is no such $s$. As in the
+proof of Lemma~\ref{tripod}, $\ell(s)\ge2s$ for almost every $s<b_1$, so $b_1\le a$.
+
+If $b_1=\min(h,r_2)$, then $h\le a$ or $r_2\le a$. In the second case $h\le D\le2r_2\le2a$. So $h\le2a$ in both cases.
+
+If $b_1<\min(h,r_2)$, let $s\in(b_1,\min(h,r_2))\setminus E$. Then $x$ and $q$ lie in different components of $S\setminus B(o,s)$. So a minimizing geodesic from $x$ to $q$ contains a point $y$ with $d(o,y)=s$. Hence
+\[
+ D\ge d(x,q)=d(x,y)+d(y,q)\ge(h-s)+(r_2-s).
+\]
+Since $D=r_1+r_2$, we get $h\le r_1+2s$. Let $s\to b_1$. Then
+\begin{equation}\label{step1}
+ h\le r_1+2b_1 ,\qquad b_1\le a .
+\end{equation}
+
+\emph{Step 2.} Suppose that \eqref{step1} holds. If $r_1\le b_1$, then $h\le3b_1\le3a$. If $h\le r_1$, then $h=\min(h,r_1,r_2)$ and Lemma~\ref{tripod} gives $h\le1.22a$. There remains the case $b_1<r_1<h$. Here
+$R=\min(h,r_1,r_2)=r_1$, and the number $b$ of Lemma~\ref{tripod} satisfies $b_1\le b\le r_1$. So
+\[
+ h\le r_1+2b=3b+(r_1-b),\qquad b^2+\tfrac{2\pi}3(r_1-b)^2\le a^2 .
+\]
+By the Cauchy--Schwarz inequality $h\le\bigl(9+\frac3{2\pi}\bigr)^{1/2}a=C_0a$. This proves the main claim.
+
+\emph{Consequences.} For $x\in S$ let $\gamma(t(x))$ be a nearest point on $\gamma$, where $\gamma:[0,D]\to S$ has unit speed. Since $\gamma$ is minimizing,
+\begin{equation}\label{qi}
+ \bigl|d(x,y)-|t(x)-t(y)|\bigr|\le2C_0a\qquad(x,y\in S).
+\end{equation}
+Label three points so that $t(x_1)\le t(x_2)\le t(x_3)$. Three applications of \eqref{qi} give (i). The map $x\mapsto t(x)$ is onto $[0,D]$, because
+$t(\gamma(\tau))=\tau$. So its graph is a correspondence of distortion at most $2C_0a$, and this gives (ii). \qed
+
+\begin{remark}[Weaker spectral conditions]\label{weaker}
+Suppose only that $\lambda_1(-\Delta+cK)\ge0$ for some $c>0$. The computation in Lemma~\ref{ball} then gives $2c\,\xi\,\ell\ge(2c-1)H+2\pi c\,\xi^2$ in place of \eqref{ode}. Put
+$e=\frac{1-2c}{2c}>-1$. Then $\frac d{d\xi}(\xi^eH)\ge\pi\xi^{e+1}$, and $H\ge\frac{\pi}{e+2}\xi^2=\frac{2\pi c}{1+2c}\xi^2$. (If $e<0$ use $\xi^eH\ge0$ as above; if $e\ge0$ use $\xi^eH\to0$.) So Theorem~\ref{arms} holds for every $c>0$ with
+$C_0(c)=\bigl(9+\frac{1+2c}{2\pi c}\bigr)^{1/2}$ in place of $C_0$, and Theorem~\ref{hoop} holds with any number larger than $2+K_0+2C_0(c)$ in place of $16.98$. Indeed, the choice of levels and Theorem~\ref{disc} do not depend on $c$, and only the bound for the inradius in Section~\ref{annuli} changes.
+\end{remark}
+
+\section{Path homotopies in a disc: proof of Theorem~\ref{disc}}\label{secdisc}
+
+\subsection{Conventions}
+
+We fix a Riemannian disc $\Omega$ with smooth boundary, and an open Riemannian disc $\Omega^+$ that contains $\Omega$. A \emph{subdisc} is a closed disc $Q\subset\Omega$ whose boundary is a simple closed
+piecewise $C^2$ curve without cusps, so all interior angles lie in $(0,2\pi)$. We write $A(Q)$ for its area, $\rho_Q(x)$ for the least length of a path in $Q$ from $x$ to $\partial Q$, and
+$r(Q)=\max\rho_Q$. If $e_1\ne e_2$ are points of $\partial Q$, they split $\partial Q$ into two arcs $\mu,\nu$ from $e_1$ to $e_2$. Let $P(Q)$ be the least number such that for all $e_1,e_2$ and all $\varepsilon>0$ there is a homotopy in $\Omega$
+with fixed endpoints from $\mu$ to $\nu$ through paths of length at most $\max(|\mu|,|\nu|)+P(Q)+\varepsilon$. We shall prove that
+\begin{equation}\label{goal}
+ P(Q)\ \le\ 2r(Q)+K_0\sqrt{A(Q)}\qquad\text{for every subdisc }Q\subset\Omega .
+\end{equation}
+Theorem~\ref{disc} is the case $Q=\Omega$. We call $\mathcal E(Q)=\max\{0,\,P(Q)-2r(Q)\}$ the \emph{excess} of $Q$.
+
+\emph{Rounding.} Let $Q$ be a subdisc and $\varepsilon>0$. We claim that there is a subdisc $Q'\subset Q$ with smooth boundary, $|\partial Q'|\le|\partial Q|+\varepsilon$, $r(Q')\le r(Q)$ and $P(Q)\le P(Q')+\varepsilon$.
+
+To get $Q'$, first push $\partial Q$ slightly into the interior of $Q$, along a vector field that points into $Q$ also at the corners. There is such a field, because there are no cusps. Then smooth the pushed curve inside the interior of $Q$. Then $Q\setminus Q'$ is a thin collar. The two boundary curves are close: there is a homotopy from $\partial Q$ to $\partial Q'$ in the collar whose tracks have length at most
+$\varepsilon/20$, and whose curves have arcs that are longer than the corresponding arcs of $\partial Q$ by at most $\varepsilon/20$. Given $e_1,e_2\in\partial Q$ and the arcs $\mu,\nu$, let $e_1',e_2'$ and $\mu',\nu'$ be their images. Let $\kappa_i$ be the track from $e_i$ to $e_i'$. The homotopy moves $\mu$ to $\kappa_1\mu'\kappa_2^{-1}$ through paths from $e_1$ to $e_2$ of length at most
+$|\mu|+\varepsilon/4$. Then we move $\mu'$ to $\nu'$ in $\Omega$, and go back to $\nu$ in the same way. The lengths are at most $\max(|\mu|,|\nu|)+P(Q')+\varepsilon$. Finally $r(Q')\le r(Q)$, because a path in $Q$ from a point of $Q'$ to $\partial Q$ meets $\partial Q'$.
+
+So we may always round corners at the price of an arbitrarily small error. Below, each disc is cut into finitely many pieces, and the number of halving steps is fixed before the errors are chosen. Hence all errors together can be made as small as we like, and we do not mention the rounding any more.
+
+\subsection{A centre with two or three spokes}
+
+Let $Q$ be a subdisc with smooth boundary. A \emph{spoke} of $y\in Q$ is a shortest path in $Q$ from $y$ to $\partial Q$; its endpoint on $\partial Q$ is its \emph{foot}. A spoke meets $\partial Q$ only at its foot. So it is a
+geodesic of length $\rho_Q(y)$, orthogonal to $\partial Q$. Hence the foot determines the spoke. Two different spokes of $y$ meet only at $y$, since otherwise we could
+exchange their parts and get a shortest path with a corner.
+
+\begin{lemma}[centre]\label{centre}
+Let $\mathfrak m$ be the area measure on $Q$ or the length measure on $\partial Q$. There is a point $y$ in the interior of $Q$ with two or three spokes that cut $Q$ into two or three closed discs, each of
+measure at most $\frac12\mathfrak m(Q)$.
+\end{lemma}
+
+\begin{proof}
+For $y\in Q$ let $F(y)\subset\partial Q$ be the closed set of feet and $\Sigma(y)$ the union of the spokes; for $y\in\partial Q$ put $F(y)=\Sigma(y)=\{y\}$. Limits of spokes of $y_n\to y$ are spokes of $y$. For a component $J$ of
+$\partial Q\setminus F(y)$ let $G_J$ be the component of $Q\setminus\Sigma(y)$ that contains $J$. It is bounded by $J$ and by the spokes at the ends of $J$, and $G_J\cap\partial Q=J$. Single spokes have measure zero.
+
+\emph{Step 1. Suppose that $y\in\inte Q$ and $\mathfrak m(G_J)\le\frac12\mathfrak m(Q)$ for all $J$. Then $y$ is as claimed.} The set $F(y)$ has at least two points, since for a single foot $G_J$ has full measure. Fix $f_1\in F(y)$ and
+orient $\partial Q$. For $f\in F(y)\setminus\{f_1\}$ let $g(f)$ be the measure of the closed sector between the spokes of $f_1$ and $f$ that is swept from $f_1$ to $f$ in the positive direction. Then $g$ is
+nondecreasing. It is continuous on $F(y)\setminus\{f_1\}$, tends to $0$ if $f\to f_1$ from the positive side, and tends to $\mathfrak m(Q)$ if $f\to f_1$ from the negative side, because spokes converge to spokes and have measure zero.
+Let $F^-$ be the set where $g\le\frac12\mathfrak m(Q)$ and $F^+$ the set where $g>\frac12\mathfrak m(Q)$.
+
+If $F^-=\emptyset$, then $F^+$ has a first point $f$, and the gap $J$ from $f_1$ to $f$ has $\mathfrak m(G_J)=g(f)>\frac12\mathfrak m(Q)$, which is excluded. So $F^-$ has a last point $f^-$. If $F^+=\emptyset$, the gap $J$ from $f^-$ to $f_1$ has
+$\mathfrak m(G_J)=\mathfrak m(Q)-g(f^-)\ge\frac12\mathfrak m(Q)$. So $g(f^-)=\frac12\mathfrak m(Q)$, and the two spokes of $f_1$ and $f^-$ are as claimed. Let $F^+\ne\emptyset$. If $F^+$ accumulates at $f^-$, then $g(f^-)=\frac12\mathfrak m(Q)$ by continuity and we conclude in
+the same way. Otherwise $F^+$ has a first point $f^+$. The spokes of $f_1,f^-,f^+$ cut $Q$ into three discs. The first has measure $g(f^-)\le\frac12\mathfrak m(Q)$. The second is the closure of $G_J$ for the gap $J$ from $f^-$ to $f^+$. The third has
+measure $\mathfrak m(Q)-g(f^+)<\frac12\mathfrak m(Q)$.
+
+\emph{Step 2. Such a point $y$ exists.} Suppose not. Then for every $y\in Q$ there is a component $J(y)$ of $\partial Q\setminus F(y)$ with $\mathfrak m(G_{J(y)})>\frac12\mathfrak m(Q)$. (For $y\in\partial Q$ this is clear.) It is unique, because
+different $G_J$ are disjoint. Let $I(y)=\partial Q\setminus J(y)$. This is a point or a closed arc, and $I(y)=\{y\}$ for $y\in\partial Q$. We claim that $\Gamma=\{(y,z):y\in Q,\ z\in I(y)\}$ is closed. Let
+$(y_n,z_n)\in\Gamma$ converge to $(y,z)$ and suppose that $z\in J(y)$. Choose a compact connected subset $C$ of $G_{J(y)}$ that contains a neighbourhood of $z$ in $\partial Q$ and has $\mathfrak m(C)>\frac12\mathfrak m(Q)$. Since limits of spokes are
+spokes, $C\cap\Sigma(y_n)=\emptyset$ for large $n$. So $C$ lies in one component of $Q\setminus\Sigma(y_n)$, and this component is $G_{J(y_n)}$, by its measure. Then $z_n\in J(y_n)$ for large $n$, a contradiction.
+
+The projection $\Gamma\to Q$ is a continuous surjection of compact metric spaces whose fibres are points or arcs. By the Vietoris--Begle theorem \cite[Ch.~6, Sec.~9]{Spanier} it induces an isomorphism in \v{C}ech cohomology, so $\check H^1(\Gamma)=0$. But
+the identity of $\partial Q$ is the composition of $\partial Q\to\Gamma$, $y\mapsto(y,y)$, with the projection $\Gamma\to\partial Q$. So the identity of $H^1(\partial Q)=\mathbb Z$ factors through $0$. This is a contradiction.
+\end{proof}
+
+\subsection{Layers}\label{layers}
+
+\begin{lemma}[level curves]\label{curves}
+Let $Q$ be a subdisc with smooth boundary. For almost every $s\in(0,r(Q))$ the set $\{\rho_Q=s\}$ is a finite disjoint union of piecewise $C^2$ simple closed curves. At each corner the angle measured in $\{\rho_Q<s\}$ lies in $(\pi,2\pi)$.
+\end{lemma}
+
+\begin{proof}
+Extend the metric of $Q$ to a complete Riemannian metric on a plane that contains $Q$, flat outside a compact set. A path from a point of $Q$ to $\partial Q$ may be stopped where it first meets $\partial Q$. So on $Q$ the distance to $\partial Q$ in this plane is $\rho_Q$.
+For the distance to a simple closed curve in such a plane the first claim is a theorem of Hartman \cite{Hartman}, stated as item~(1) in \cite[p.~533]{ST96}. The second claim follows as in Section~\ref{circles}, since \cite[Thms.~B and~C]{ST96} hold for the distance to any compact set.
+\end{proof}
+
+Let $Q$ be a subdisc with smooth boundary, let $y$ and its spokes be as in Lemma~\ref{centre}, and put $t=\rho_Q(y)$. For $0<s<t$ let $\ell(s)$ be the length of $\{\rho_Q=s\}$, and let $V(s)$ be the component of
+$\{\rho_Q\ge s\}$ that contains $y$. Let $s$ be as in Lemma~\ref{curves}. The set $\{\rho_Q<s\}$ is connected, because it contains $\partial Q$ and each of its points is joined to $\partial Q$ inside
+it by a shortest path. As in Lemma~\ref{topology}, $V(s)$ is therefore a closed disc bounded by one of these curves, which we call $c(s)$. We have
+\begin{equation}\label{coarea}
+ |c(s)|\le\ell(s),\qquad \int_0^t\ell(s)\,ds\le A(Q),\qquad V(s')\subset\inte V(s)\ \text{ for }s<s'.
+\end{equation}
+Along a spoke of $y$ the function $\rho_Q$ increases with speed one from the foot to $y$. So the spoke meets $c(s)$ exactly once, at distance $s$ from its foot. This point is not a cut point, so $c(s)$ is smooth there and
+orthogonal to the spoke. We put $c(0)=\partial Q$, $V(0)=Q$, and $c(t)=V(t)=\{y\}$.
+
+\begin{lemma}[choice of levels]\label{levels}
+Let $\ell\ge0$ be an integrable function on $(0,t)$, put $\ell(0)=\ell(t)=0$, and let $Z\subset(0,t)$ be a null set. Let $(\alpha,\alpha')$ be $(\frac12,\frac12)$ or $(\frac23,1)$, and let $X>0$ satisfy
+\[
+ X^2>4\int_0^t\ell\quad\text{if }(\alpha,\alpha')=(\tfrac12,\tfrac12),\qquad X^2>\tfrac{20}3\int_0^t\ell\quad\text{if }(\alpha,\alpha')=(\tfrac23,1).
+\]
+Then there are $0=s_0<s_1<\dots<s_{n+1}=t$ with $s_1,\dots,s_n\notin Z$, such that $\alpha\ell(s_k)<X/2$ for all $k$ and
+\begin{equation}\label{chain}
+ \alpha\ell(s_k)+\alpha'\ell(s_{k+1})+2(s_{k+1}-s_k)<X\qquad(0\le k\le n).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Call $s\in[0,t)$ \emph{reachable} if there is a chain $0=s_0<\dots<s_j=s$ outside $Z\cup\{t\}$ with $\alpha\ell(s_k)<X/2$ for all $k\le j$, and with \eqref{chain} for all $k<j$. For reachable $s$ put $e(s)=s+\frac12\bigl(\frac X2-\alpha\ell(s)\bigr)>s$. If $s$ is
+reachable, $s'>s$ and $s'\notin Z$, then the step from $s$ to $s'$ is allowed if and only if
+\begin{equation}\label{allowed}
+ \alpha'\ell(s')+2\bigl(s'-e(s)\bigr)<\tfrac X2 .
+\end{equation}
+Let $u=\sup e(s)$ over all reachable $s$. So $u\ge e(0)=X/4$. Suppose that the claim fails. Then $t$ cannot be reached, and \eqref{allowed} for $s'=t$ gives $t\ge e(s)+X/4$ for all reachable $s$. So $X/4\le u\le t-X/4$. We estimate $\ell$ from below on
+$(u-\frac X4,u+\frac X4)$, outside $Z$.
+
+\emph{Right side.} Let $s'=u+v$ with $0<v<X/4$. If $\alpha'\ell(s')<X/2-2v$, then \eqref{allowed} holds for a reachable $s$ with $e(s)$ close to $u$; here $s<e(s)\le u<s'$. Since $\alpha\le\alpha'$, we have $\alpha\ell(s')<X/2$. So $s'$ is reachable and $e(s')>s'>u$, a contradiction. Hence
+$\ell(s')\ge(\frac X2-2v)/\alpha'$.
+
+\emph{Left side.} Let $s'=u-v$ with $0<v<X/4$. We claim that
+\begin{equation}\label{left}
+ \ell(s')\ \ge\ \min\Bigl\{\frac1\alpha\Bigl(\frac X2-2v\Bigr),\ \frac1{\alpha'}\Bigl(\frac X2+2v\Bigr)\Bigr\}.
+\end{equation}
+Suppose that $\alpha\ell(s')<\frac X2-2v$. If $s'$ were reachable, then $e(s')>s'+v=u$, a contradiction. So $s'$ is not reachable. Let $\varepsilon>0$ and let $s$ be reachable with $e(s)>u-\varepsilon$.
+
+If $s<s'$, then \eqref{allowed} fails, so $\alpha'\ell(s')\ge\frac X2+2(e(s)-s')\ge\frac X2+2v-2\varepsilon$.
+
+If $s>s'$, consider a chain that reaches $s$, and let $\sigma<s'<\sigma'$ be consecutive members of it. The step from $\sigma$ to $\sigma'$ is allowed, and the step from $\sigma$ to $s'$ is not. By \eqref{allowed}, $\alpha'\ell(s')+2s'>\alpha'\ell(\sigma')+2\sigma'$. Also $e(\sigma')\le u$, that is,
+$\alpha\ell(\sigma')\ge\frac X2-2(u-\sigma')$. Since $\alpha\le\alpha'$,
+\[
+ \alpha\ell(s')\ >\ \alpha\ell(\sigma')+\frac{2\alpha}{\alpha'}(\sigma'-s')\ \ge\ \frac X2-2(u-\sigma')\ \ge\ \frac X2-2(u-s')=\frac X2-2v ,
+\]
+a contradiction. So only the case $s<s'$ occurs, for every $\varepsilon$. This proves \eqref{left}.
+
+\emph{Area.} For $(\alpha,\alpha')=(\frac12,\frac12)$ the two sides give $\int\ell\ge2\cdot2\int_0^{X/4}(\frac X2-2v)\,dv=\frac{X^2}4$. For $(\alpha,\alpha')=(\frac23,1)$ the right side gives $\frac{X^2}{16}$. On the left side the minimum in \eqref{left} is the second term for $v<\frac X{20}$ and the first term for $v>\frac X{20}$. So the left side gives
+\[
+ \int_0^{X/20}\Bigl(\frac X2+2v\Bigr)dv+\frac32\int_{X/20}^{X/4}\Bigl(\frac X2-2v\Bigr)dv=\frac{11X^2}{400}+\frac{3X^2}{50}=\frac{7X^2}{80}.
+\]
+The sum is $\frac{3X^2}{20}$. In both cases this contradicts the assumption on $X$.
+\end{proof}
+
+\subsection{Crossing the pieces}
+
+Let $0=s_0<\dots<s_{n+1}=t$ be levels for which $c(s_1),\dots,c(s_n)$ are as in Section~\ref{layers}. Write $c_k=c(s_k)$ and $\Delta_k=s_{k+1}-s_k$. The $k$-th layer is $N_k=V(s_k)\setminus\inte V(s_{k+1})$ (and $N_n=V(s_n)$). The two or
+three spokes of $y$ cut $N_k$ into two or three closed discs, the \emph{pieces} of the layer (Figure~\ref{figlayers}). A piece is bounded by an arc of $c_k$, an arc of $c_{k+1}$ and two spoke segments of length $\Delta_k$.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=1.0]
+\draw[thick] (0,0) ellipse (3.4 and 2.0);
+\draw (0,0) ellipse (2.2 and 1.25);
+\draw (0,0) ellipse (1.05 and 0.6);
+\fill (0,0) circle (1.6pt); \node[font=\footnotesize] at (0.24,0.17) {$y$};
+\draw[thick,densely dashed] (0,0)--(0,2.0); \draw[thick,densely dashed] (0,0)--(-2.72,-1.2); \draw[thick,densely dashed] (0,0)--(2.72,-1.2);
+\node[font=\footnotesize] at (0.27,2.23) {$f^*$};
+\node[font=\footnotesize] at (3.75,0.9) {$\partial Q$};
+\node[font=\footnotesize] at (1.95,0.22) {$c_1$};
+\node[font=\footnotesize] at (0.80,0.10) {$c_2$};
+\node[font=\footnotesize] at (2.3,0.95) {$Q_3$};
+\node[font=\footnotesize] at (-2.3,0.95) {$Q_1$};
+\node[font=\footnotesize] at (0,-1.62) {$Q_2$};
+\node[font=\footnotesize] at (-0.27,1.62) {$S^*$};
+\end{tikzpicture}
+\caption{A centre $y$, its three spokes (dashed), and two level curves $c_1,c_2$. The spokes cut the outermost layer into the pieces $Q_1,Q_2,Q_3$.}\label{figlayers}
+\end{figure}
+
+\begin{lemma}[pieces are small]\label{small}
+Every piece $Q_i$ of the $k$-th layer has $r(Q_i)\le r(Q)-s_k$. If $y$ is a centre for the area, then $A(Q_i)\le\frac12A(Q)$.
+\end{lemma}
+
+\begin{proof}
+Let $x\in Q_i$ and follow a shortest path in $Q$ from $x$ to $\partial Q$. Along it $\rho_Q$ decreases with speed one. The path leaves $Q_i$, or reaches $\partial Q$, at a point of $\partial Q_i$ where $\rho_Q\ge s_k$, since $\rho_Q\ge s_k$ on $V(s_k)$. So its part in $Q_i$ has length at most
+$\rho_Q(x)-s_k$. The second claim holds because $Q_i$ lies in one of the discs of Lemma~\ref{centre}.
+\end{proof}
+
+\begin{lemma}[crossing]\label{crossing}
+Put $\hat\ell_k=|c_k|$ for $1\le k\le n$ and $\hat\ell_0=\hat\ell_{n+1}=0$. Then
+\[
+ P(Q)\ \le\ \max_{0\le k\le n}\Bigl[\,2s_k+\max\bigl\{\hat\ell_k,\ \tfrac23\hat\ell_k+\hat\ell_{k+1}+2\Delta_k\bigr\}+\max_{Q_i\subset N_k}P(Q_i)\Bigr].
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{Choice of names.} Let $\mu,\nu$ be the arcs of $\partial Q$ from $e_1$ to $e_2$. A homotopy from $\nu$ to $\mu$, run backwards, is a homotopy from $\mu$ to $\nu$. So we may exchange the names $\mu$ and $\nu$. There are two or three feet. A small shift of $e_1,e_2$ changes all lengths by a small amount, so we may also assume that $e_1,e_2$ are not feet. We choose the names and a foot $f^*\in\nu$ such that one of the following holds.
+\begin{enumerate}[label=(\Alph*),itemsep=1pt]
+\item All feet lie on $\nu$. Then $\mu$ lies on the boundary of one piece of the layer $N_0$.
+\item The interior of $\nu$ contains exactly one foot $f^*$, and the interior of $\mu$ contains the one or two other feet.
+\end{enumerate}
+Indeed, if (A) fails for both choices of names, then both arcs contain a foot, and one of them contains exactly one.
+
+\emph{Lassos.} Let $S^*$ be the spoke of $f^*$, and split $\nu=\nu_1\nu_2$ at $f^*$. For $1\le k\le n+1$ let $S^*_k$ be the part of $S^*$ from $f^*$ to $c_k$, of length $s_k$, and let
+\[
+ \omega_k=\nu_1\,S^*_k\,c_k\,(S^*_k)^{-1}\,\nu_2 ,
+\]
+where $c_k$ is regarded as a loop at the endpoint of $S^*_k$. The loop $c_{n+1}$ is constant, so $\omega_{n+1}$ is homotopic to $\nu$ by shortening the tail. We put $\omega_0=\mu$ and construct homotopies from
+$\omega_k$ to $\omega_{k+1}$ for $0\le k\le n$.
+
+\emph{Cutting along $S^*$.} Cut the layer $N_k$ along $S^*$. The result is a disc $N^*$. It is a chain of $m\in\{2,3\}$ pieces $Q_1,\dots,Q_m$. Consecutive pieces $Q_i,Q_{i+1}$ share one spoke segment $\sigma_i$. The copies $\sigma_0$ and $\sigma_m$ of the segment of
+$S^*$ lie on $\partial Q_1$ and $\partial Q_m$. For $k=0$ the two arcs of $\partial N^*$ from $e_1$ to $e_2$ are $\mu^*=\mu$ and $\nu^*=\omega_1=\nu_1\sigma_0c_1\sigma_m^{-1}\nu_2$, with suitable orientation. For $k\ge1$ we keep the parts $\nu_1S^*_k$ and $(S_k^*)^{-1}\nu_2$ of $\omega_k$ fixed.
+The remaining part $\mu^*=c_k$ is an arc of $\partial N^*$, and we have to move it to the complementary arc $\nu^*=\sigma_0c_{k+1}\sigma_m^{-1}$.
+
+\emph{Crossing.} To cross a piece $Q'$ means to move the arc in which the current path meets $\partial Q'$ to the complementary arc of $\partial Q'$, by a homotopy as in the definition of $P(Q')$. Let $L$ and $L'$ be the lengths of the current path before and after the crossing, and let $L_0$ be the length
+of its part outside $\partial Q'$. During the crossing the length is at most
+\begin{equation}\label{cross}
+ L_0+\max(L-L_0,L'-L_0)+P(Q')=\max(L,L')+P(Q'),
+\end{equation}
+up to an arbitrarily small error. So we only have to bound the lengths of the paths between two crossings.
+
+\emph{Admissible orders.} We cross first a piece whose boundary contains a part of $\mu^*$, and then always a piece that is adjacent in the chain to the crossed ones. The crossed pieces then form a block of consecutive pieces. The current path
+consists of the parts of $\mu^*$ on pieces that are not yet crossed, the parts of $\nu^*$ on pieces that are crossed, and those $\sigma_l$ with $1\le l\le m-1$ that separate a crossed piece from one that is not crossed.
+We check that the current path meets the boundary of the next piece $Q'$ in one arc whose complement in $\partial Q'$ is not a point. For the first piece this arc is its part of $\mu^*$. Later, $Q'$ shares a segment $\sigma_l$ with the block. If $\partial Q'$ contains no part of $\mu^*$, the arc is $\sigma_l$. If it contains one, then so does
+the neighbour of $Q'$ in the block, because the pieces with a part of $\mu^*$ are consecutive and the first crossed piece is one of them. So $\sigma_l$ has an endpoint on $\mu^*$, and the arc is the union of $\sigma_l$ and the part of $\mu^*$.
+
+\emph{Spoke segments.} If the block is neither empty nor the whole chain, the current path contains exactly two of the segments $\sigma_0,\dots,\sigma_m$, namely the two ends of the block. The same holds for $\nu^*$. So the segments contribute $2\Delta_k$ to the length.
+
+\emph{Layers $k\ge1$.} Here every piece contains a part of $c_k$. We first cross the piece with the largest share of $c_k$. This share is at least $\frac13|c_k|$. So after the first crossing the moving part of the path has length at most $\frac23|c_k|+|c_{k+1}|+2\Delta_k$, where $|c_{n+1}|=0$. Before the first crossing the length is $|c_k|$. The fixed part has
+length $|\nu|+2s_k$. With \eqref{cross} this gives the terms with $k\ge1$ in the claim.
+
+\emph{Layer $k=0$.} We claim that there is an admissible order in which the parts of $\mu$ and $\nu$ in the current path always have total length at most $\max(|\mu|,|\nu|)$. Since the parts of $c_1$ have length at most $\hat\ell_1$, this gives the term with $k=0$. Let $x_i$ and $y_i$ denote the lengths of the parts of $\mu$ and $\nu$ on $\partial Q_i$.
+In case (A) cross the piece that contains $\mu$ first. After that only parts of $\nu$ are left. In case (B) with $m=2$, the two admissible orders give one intermediate path each, with the lengths $y_1+x_2$ and $x_1+y_2$. The sum is $|\mu|+|\nu|$, so one of them is at most $\max(|\mu|,|\nu|)$.
+In case (B) with $m=3$ the outer arc of $Q_2$ lies between two feet on $\mu$, so $y_2=0$. Cross $Q_2$ first. The path then has the length $x_1+x_3\le|\mu|$. If we cross $Q_1$ next, the length is $y_1+x_3$; if we cross $Q_3$ next, it is $x_1+y_3$. The sum is at most $|\mu|+|\nu|$, so one of the two choices is as required.
+\end{proof}
+
+\emph{Example.} Take one layer $k\ge1$ with three pieces, $|c_k|=x_1+x_2+x_3$ and $|c_{k+1}|=y_1+y_2+y_3$, and let $x_2$ be the largest $x_i$. Cross $Q_2$, then $Q_1$, then $Q_3$. The moving part of the path is
+\begin{center}
+\begin{tabular}{lll}
+crossed pieces & moving part & length\\ \hline
+none & $c_k$ & $x_1+x_2+x_3$\\
+$Q_2$ & old arc, $\sigma_1$, new arc, $\sigma_2$, old arc & $x_1+y_2+x_3+2\Delta_k$\\
+$Q_1,Q_2$ & $\sigma_0$, new arcs, $\sigma_2$, old arc & $y_1+y_2+x_3+2\Delta_k$\\
+all & $\sigma_0$, new arcs, $\sigma_3$ & $y_1+y_2+y_3+2\Delta_k$
+\end{tabular}
+\end{center}
+Since $x_1+x_3\le\frac23|c_k|$, no line exceeds the bound in Lemma~\ref{crossing}.
+
+\begin{corollary}[one step]\label{onestep}
+Let $Q$ be a subdisc and $\varepsilon>0$. There are finitely many subdiscs $Q_i\subset Q$ with $A(Q_i)\le\frac12A(Q)$, $r(Q_i)\le r(Q)$, $|\partial Q_i|\le|\partial Q|+3X$ and
+\[
+ \mathcal E(Q)\ \le\ X+\varepsilon+\max_i\mathcal E(Q_i),\qquad X=\sqrt{\tfrac{20}3A(Q)}+\varepsilon .
+\]
+\end{corollary}
+
+\begin{proof}
+Round the corners of $Q$, and take a centre for the area. By \eqref{coarea} we can apply Lemma~\ref{levels} to $\ell$ with $(\alpha,\alpha')=(\frac23,1)$. Since $\hat\ell_k\le\ell(s_k)$, we get $\frac23\hat\ell_k+\hat\ell_{k+1}+2\Delta_k<X$ and $\hat\ell_k<\frac34X$. By Lemma~\ref{small}, $P(Q_i)\le2r(Q)-2s_k+\mathcal E(Q_i)$ for a piece of the $k$-th layer. Insert this in Lemma~\ref{crossing}.
+The terms $2s_k$ cancel. Finally $|\partial Q_i|\le|\partial Q|+|c_1|+2\Delta_0$ for $k=0$, and $|\partial Q_i|\le|c_k|+|c_{k+1}|+2\Delta_k$ for $k\ge1$.
+\end{proof}
+
+\subsection{Thin discs and the end of the proof}
+
+\begin{lemma}[thin discs]\label{thin}
+For every $\varepsilon>0$ there are $\lambda,\eta,C>0$, which depend on $\Omega,\Omega^+$ and $\varepsilon$, such that every subdisc $Q$ with $A(Q)\le\eta$ satisfies
+\[
+ P(Q)\le\varepsilon+C\sqrt{A(Q)}\,\bigl(1+\log_2^+(|\partial Q|/\lambda)\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Choose $\lambda\le1$ so small that every ball in $\Omega^+$ of radius $\lambda$ with centre in $\Omega$ is strongly convex, and that there is a map from the $\lambda$-neighbourhood of $\Omega$ to $\Omega$ that is the identity on $\Omega$ and is Lipschitz with constant $1+\varepsilon/2$. (Send each point outside $\Omega$ to the nearest point of $\partial\Omega$.)
+
+\emph{Short boundary.} Let $|\partial Q|\le\lambda$. Then $\partial Q$ lies in a strongly convex ball. Let $[e_1,\mu(\tau)]$ be the minimizing segment. The paths $[e_1,\mu(\tau)]\cup\mu|_{[\tau,1]}$, $0\le\tau\le1$, move $\mu$ to $[e_1,e_2]$, and their length is at most $|\mu|$. Do the same with
+$\nu$, and compose with the Lipschitz map. So $P(Q)\le\frac\varepsilon2|\partial Q|\le\varepsilon/2$.
+
+\emph{Inradius.} Let $\kappa>0$ be so small that all closed balls of $\Omega^+$ with centre in $\Omega$ and radius at most $\kappa$ are compact. Put $t=\min\{r(Q),\kappa\}$. The ball of radius $t$ around a point where $\rho_Q=r(Q)$ is contained in $Q$, and its area is at least $c\,t^2$ with $c>0$ that depends on $\Omega,\Omega^+$. If $\eta<c\kappa^2$, then $t<\kappa$. So $t=r(Q)$ and $r(Q)\le C'\sqrt{A(Q)}$. If $\eta$ is small enough, then also $4r(Q)\le\lambda/4$.
+
+\emph{Halving the boundary.} Let $|\partial Q|>\lambda$. Apply Lemma~\ref{crossing} to a centre $y$ for the length measure on $\partial Q$, with the two levels $0$ and $t=\rho_Q(y)\le r(Q)$ only. This gives
+\[
+ P(Q)\le2r(Q)+\max_iP(Q_i),\qquad |\partial Q_i|\le\tfrac12|\partial Q|+2r(Q),\quad r(Q_i)\le r(Q).
+\]
+We round corners after each step, with errors whose sum is less than $\varepsilon/2$ and less than $\lambda/4$. So after $N$ steps the boundaries have length at most $2^{-N}|\partial Q|+4r(Q)+\lambda/4\le2^{-N}|\partial Q|+\lambda/2$. Take the least $N$ with $2^{-N}|\partial Q|\le\lambda/2$. Then the first case applies, and
+$P(Q)\le2Nr(Q)+\varepsilon$.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{goal} and Theorem~\ref{disc}]
+Let $Q$ be a subdisc and $\varepsilon>0$. Apply Corollary~\ref{onestep} $J$ times, with errors $\varepsilon2^{-j}$. We get
+\[
+ \mathcal E(Q)\le\sum_{j=0}^{J-1}\sqrt{\tfrac{20}3\,2^{-j}A(Q)}+4\varepsilon+\max\mathcal E(Q^{(J)}),
+\]
+where $Q^{(J)}$ runs over finitely many subdiscs with area at most $2^{-J}A(Q)$ and boundary length at most $B_J=|\partial Q|+3J\,(\sqrt{\tfrac{20}3A(Q)}+1)$. By Lemma~\ref{thin}, for large $J$,
+\[
+ \mathcal E(Q^{(J)})\le\varepsilon+C\,2^{-J/2}\sqrt{A(Q)}\,\bigl(1+\log_2^+(B_J/\lambda)\bigr),
+\]
+and the last term tends to $0$ as $J\to\infty$. The geometric series has the sum $\sqrt{20/3}\,\bigl(1-2^{-1/2}\bigr)^{-1}\sqrt{A(Q)}=\sqrt{20/3}\,(2+\sqrt2)\sqrt{A(Q)}=K_0\sqrt{A(Q)}$. Let $J\to\infty$ and then $\varepsilon\to0$.
+
+For the statement on loops, let $z\in\partial\Omega$ and let $e_1=z$, $e_2\to z$. A homotopy from the long arc $\mu$ to the short one gives a contraction of $\partial\Omega$ to $z$ through loops based at $z$, after we close the paths with the short arc. The error tends to $0$.
+\end{proof}
+
+\begin{corollary}[all spheres]\label{allspheres}
+Every Riemannian two-sphere $S$ satisfies $\beta(S)\le K_0\sqrt{\Area(S)}+2\diam(S)$.
+\end{corollary}
+
+\begin{proof}
+Let $p\in S$ and remove a small geodesic disc around $p$. The rest is a disc $\Omega$ with $|\partial\Omega|\to0$ and $r(\Omega)\le\diam(S)$. The contraction of $\partial\Omega$ in $\Omega$, together with the contraction of $\partial\Omega$ to $p$, is a sweepout. Now use Theorem~\ref{ccm} below.
+\end{proof}
+
+\section{Proof of Theorem~\ref{hoop}}\label{sechoop}
+
+A \emph{sweepout} of $S$ is a map $F:S^1\times S^1\to S$ of degree one, regarded as the family of closed curves $F(\cdot,\tau)$.
+
+\begin{theorem}[Chambers, Chambers, de Mesmay, Ophelders, Rotman {\cite[Thm.~1.3]{CCMOR}}]\label{ccm}
+If a Riemannian two-sphere has a sweepout by curves of length less than $L$, then there is a diffeomorphism from the round sphere to it that maps
+every parallel to a curve of length less than $L$.
+\end{theorem}
+
+If $f=z\circ\Phi^{-1}$, where $\Phi$ is a diffeomorphism as in Theorem~\ref{ccm} and $z$ is the height function of the round sphere, then $f$ has exactly two
+critical points, and its levels are the images of the parallels. The lengths of the levels depend continuously on the height and tend to $0$ at the poles, so their maximum is less than $L$. Hence $\beta(g)<L$. So Theorem~\ref{hoop} follows from Theorem~\ref{ccm} and the next proposition.
+
+\begin{proposition}\label{sweep}
+A spectrally nonnegative sphere $S$ of area $A$ has a sweepout by curves of length less than $16.98\sA$.
+\end{proposition}
+
+Let $a=\sA$, let $D$ be the diameter, and let $\gamma:[0,D]\to S$ be a unit-speed minimizing geodesic from $p$ to $q$ of length $D$. Fix a small $\delta>0$. It absorbs small errors, and we choose it at the end.
+
+\subsection{Cutting along short circles}
+
+We use Section~\ref{circles} for the point $p$, with $\rho=d(p,\cdot)$; here $R_p=D$. By Lemma~\ref{levels} with $\alpha=\alpha'=\frac12$ and $X=(2+\delta)a$ there are $0=s_0<s_1<\dots<s_{n+1}=D$, with $s_1,\dots,s_n\notin E$, such that $\ell(s_k)<(2+\delta)a$ and
+\begin{equation}\label{gaps}
+ \tfrac12\ell(s_k)+\tfrac12\ell(s_{k+1})+2(s_{k+1}-s_k)<(2+\delta)\,a\qquad(0\le k\le n),
+\end{equation}
+where $\ell(s_0)=\ell(s_{n+1})=0$. For $1\le k\le n$ let $U_k$ be the component of $S\setminus B(p,s_k)$ that contains $q$. By Lemma~\ref{topology}, $U_k$ is a closed disc, and its boundary $c_k$ is a piecewise
+$C^2$ simple closed curve of length at most $\ell(s_k)$. The set $U_{k+1}$ is connected, contains $q$ and is disjoint from $B(p,s_k)\cup\{\rho=s_k\}$. So
+$U_{k+1}\subset\inte U_k$. Since $\rho(\gamma(\tau))=\tau$, the curve $\gamma$ meets $c_k$ only at $\gamma(s_k)$, at a right angle, and $c_k$ is smooth there, because $\gamma(s_k)$ is an interior point of a minimizing geodesic from $p$.
+For the ends let $U_0$ be the complement of a very small open geodesic disc around $p$, and $U_{n+1}$ a very small closed geodesic disc around $q$. Their boundaries $c_0,c_{n+1}$ have length at most $\delta a$, and $\gamma$ meets each of them once.
+
+For $0\le k\le n$ let $W_k=U_k\setminus\inte U_{k+1}$. This is a closed annulus. Put
+$\gamma_k=\gamma\cap W_k$. This arc joins $c_k$ to $c_{k+1}$ in $W_k$ and has length at most $s_{k+1}-s_k$.
+
+\subsection{From one circle to the next}\label{annuli}
+
+Orient $c_k$ and $c_{k+1}$ in parallel and regard them as loops at the endpoints of $\gamma_k$. Cut $W_k$ along $\gamma_k$. The result is a closed disc
+$V$ whose boundary consists of the two arcs
+\[
+ \mu=c_k,\qquad \nu=\gamma_k\,c_{k+1}\,\gamma_k^{-1}
+\]
+with common endpoints, the two copies of the first point of $\gamma_k$. We may assume that $|c_{k+1}|\le|c_k|$; otherwise exchange the roles of $c_k$ and $c_{k+1}$ in this subsection and run the homotopy backwards. Then \eqref{gaps} gives
+$|\nu|\le|c_{k+1}|+2(s_{k+1}-s_k)\le\frac12|c_k|+\frac12|c_{k+1}|+2(s_{k+1}-s_k)$. So $\max(|\mu|,|\nu|)\le(2+3\delta)a$, also for $k=0$ and $k=n$. Moreover $\Area(V)\le A$.
+
+\emph{Inradius of $V$.} Let $x\in V$. By Theorem~\ref{arms} a minimizing geodesic in $S$ from $x$ to a nearest point of $\gamma$ has length at most $C_0a$. Follow it until it first meets $\partial V$. This happens, because a geodesic that does not meet $\partial W_k$ stays in $W_k$ and ends
+on $\gamma\cap W_k=\gamma_k$. So $r(V)\le C_0a$.
+
+The disc $V$ has finitely many corners and no cusps. As in Section~\ref{secdisc} we round them inside $V$ and get a disc $V'$ with smooth boundary and $r(V')\le C_0a$, whose two arcs have length at most $(2+4\delta)a$. The metric disc $V'$ is mapped to $S$ by a local isometry. By Theorem~\ref{disc}, $\mu$ can be deformed to $\nu$ in $V$, with
+fixed endpoints, through paths of length at most
+\[
+ (2+K_0+2C_0+6\delta)\,a .
+\]
+In $S$ this is a homotopy of loops from $c_k$ to $\gamma_kc_{k+1}\gamma_k^{-1}$. Then shorten the two tails $\gamma_k$ and $\gamma_k^{-1}$. This gives a free homotopy from $c_k$ to $c_{k+1}$ in $W_k$ and does not increase the length.
+
+The constant is $2+K_0+2C_0<2+8.8155+6.1572=16.9727$. We choose $\delta$ so small that all curves have length less than $16.975\,a$.
+
+\subsection{The sweepout}
+
+Concatenate the following families: point curves that grow to $c_0$ in the small disc around $p$; the homotopies from $c_k$ to $c_{k+1}$ in $W_k$ for $k=0,\dots,n$, where between two consecutive families we rotate the parameter circle to match the base points, which changes no length; the contraction of
+$c_{n+1}$ in the small disc around $q$; and constant curves that move from $q$ to $p$ along a smooth arc. The result is a continuous map $F:S^1\times S^1\to S$, and all
+its curves have length less than $16.975a$.
+
+\emph{Degree.} Let $y$ be an interior point of the small disc around $p$ that is not on the arc of constant curves. The homotopies in $W_0,\dots,W_n$ and the contraction near $q$ do not meet $y$, so only the first family contributes to the
+degree of $F$ at $y$. This family is a map from a disc to the small disc that maps the boundary homeomorphically onto $c_0$. So its degree at $y$ is $\pm1$. After
+reversing all curves if necessary, $F$ has degree one.
+
+\emph{Regularity.} For large $N$ replace each curve $F(\cdot,\tau)$ by the geodesic polygon with vertices $F(j/N,\tau)$, $0\le j<N$. This does not increase lengths, and
+it gives a family that is uniformly close to $F$, hence homotopic to $F$. Approximate the $N$ vertex functions of $\tau$ by smooth ones and round the corners. This gives a smooth sweepout
+whose curves have length less than $16.98a$. Proposition~\ref{sweep} is proved, and with it Theorem~\ref{hoop}. \qed
+
+\section{Mass bounds and examples}\label{secmass}
+
+\begin{proof}[Proof of Theorem~\ref{mass}]
+Under the hypotheses of the theorem $\partial N$ consists of spheres and minimizes area in its homology class \cite[Section~4]{HI}. So the second variation of the area of $S$ is
+nonnegative for all variations $\psi\nu$ with $\psi\ge0$ that point into $N$. The first eigenfunction of the second variation operator can be chosen positive, so the
+second variation is nonnegative for all $\psi$. By Lemma~\ref{mots}(a), $S$ is spectrally nonnegative.
+The Riemannian Penrose inequality \cite{HI,Bray} gives $\Area(S)\le16\pi m^2$. Now apply Theorems~\ref{arms} and~\ref{hoop} and note that
+$16.98\sqrt{16\pi}<121$ and $C_0\sqrt{16\pi}<21.9$.
+\end{proof}
+
+Mantoulidis and Schoen proved the following. If $g$ is a metric on the sphere with $\lambda_1(-\Delta+K)>0$ and $16\pi m^2>\Area(g)$, then there is an asymptotically flat three-manifold with
+nonnegative scalar curvature and mass $m$ whose boundary is minimal and isometric to $(S^2,g)$, and which is foliated by mean convex spheres \cite{MS}. By the maximum principle such a manifold has no other closed
+minimal surface.
+
+\begin{proof}[Proof of Proposition~\ref{two}]
+Let $g$ be the metric of a convex surface of revolution close to a cylinder of radius $r$ and length $l$ that is closed by two hemispheres. Then $K\ge0$ and $K\not\equiv0$, so
+$\lambda_1(-\Delta+K)>0$. The area is at most $2\pi rl+4\pi r^2+r^2$ and the diameter is at least $l$. For fixed $l=1$ and $r\to0$ the area tends to $0$. By the theorem just quoted there are data with
+$16\pi m^2\le2\Area(g)$, so $m\to0$ while $\diam(S)\ge1$.
+\end{proof}
+
+The lower bound $13.19$ for the optimal constant is also contained in \cite{MS}. For smooth positively curved spheres close to the double of an equilateral triangle, the length $\ell$ of the shortest closed geodesic
+satisfies $\ell^2\to2\sqrt3\,A$. Since $\beta\ge\ell$ by Birkhoff's minimax argument, and $A$ can be taken arbitrarily close to $16\pi m^2$, the ratio $\beta/m$ comes arbitrarily close to a
+number that is at least $\sqrt{2\sqrt3\cdot16\pi}=\sqrt{32\sqrt3\,\pi}$.
+
+\begin{proof}[Proof of Proposition~\ref{five}]
+We attach arms to a round sphere in the way of Gromov and Lawson \cite{GL}, with an explicit profile. A metric $dt^2+\varrho(t)^2g_{S^2}$ has the scalar curvature $\frac{2q}{\varrho^2}-\frac{4\varrho''}{\varrho}$, where $q=1-\varrho'^2$. So it is positive if and only if $\varrho''<\frac q{2\varrho}$.
+
+Start with a round three-sphere of radius $r$, choose $N$ points on it, and let $\theta>0$ be small. Around each point remove the ball of radius $r\theta$. Its boundary is a sphere $S^2(\varrho_0)$ with $\varrho_0=r\sin\theta$, and there $q=\sin^2\theta$. Continue the metric inwards with the profile that satisfies
+$\varrho''=\frac q{4\varrho}$. Then $\frac{dq}{d\varrho}=-2\varrho''=-\frac q{2\varrho}$, so $q=\sin^2\theta\,(\varrho_0/\varrho)^{1/2}$. Hence $\varrho$ decreases until $q=1$, that is $\varrho'=0$, and this happens at $\varrho=r'$ with $r'=\varrho_0\sin^4\theta$. The length of this part is
+\[
+ \int_{r'}^{\varrho_0}\frac{d\varrho}{\sqrt{1-(r'/\varrho)^{1/2}}}\ \le\ 14\,\varrho_0 .
+\]
+(For $\varrho\ge4r'$ the integrand is at most $\sqrt2$. The part with $\varrho\le4r'$ contributes at most $8\sqrt2\,r'$, as the substitution $\varrho=r'w^2$ shows.) So its volume is at most $4\pi\varrho_0^2\cdot14\varrho_0=O(r^3)$. Continue with the product $S^2(r')\times[0,L]$ and close it by a hemisphere of $S^3(r')$.
+Here $\varrho$ is $C^1$, and $\varrho''$ jumps at finitely many places. On both sides of each jump $\varrho''<\frac q{2\varrho}$, and this condition is convex in $\varrho''$. Let $\varrho_\delta$ be a mollification of $\varrho$, and let $\zeta$ be a smooth function of $t$ that is $1$ near the jumps and has its support close to them. Then $\varrho+\zeta(\varrho_\delta-\varrho)$ is smooth. For $\delta\to0$ it converges to $\varrho$ in $C^1$, and its second derivative differs by $o(1)$ from $(1-\zeta)\varrho''+\zeta(\varrho'')_\delta$, which is an average of nearby values of $\varrho''$.
+So for small $\delta$ the scalar curvature is positive, and we replace $\varrho$ by this function. The result is a metric $h$ of positive scalar curvature on $S^3$. For fixed $N$ and $L$ its
+volume is $O(r^3)+O(r'^2)$, with $r'\le r$. So it is as small as we like. Let $o$ be a point of the central part and let $x_i$ be the tip of the $i$-th arm. Then
+$d(o,x_i)\ge L$ and $d(x_i,x_j)\ge2L$.
+
+By Cabrera Pacheco and Miao \cite[Thm.~1.1]{CPM}, for every $m>0$ with $2\pi^2(2m)^{3/2}>\mathrm{vol}(h)$ the sphere $(S^3,h)$ is the minimal boundary of an asymptotically flat four-manifold with
+nonnegative scalar curvature that equals a Schwarzschild manifold of mass $m$ outside a compact set and is foliated by mean convex spheres. By the foliation the boundary is outermost. Take the volume of $h$ so small that some $m<\varepsilon$ is allowed.
+\end{proof}
+
+\section{Further remarks}
+
+\begin{remark}[What the proof uses]
+For horizons, Theorems~\ref{arms} and~\ref{hoop} use no asymptotic condition, and they use the field equations only through the energy condition. They hold for every stable MOTS of spherical topology, for example in cosmological
+data. A cosmological constant $\Lambda\ge0$ is allowed, since it can be moved into the matter term. For $\Lambda<0$ one has only $\lambda_1(-\Delta+K)\ge\Lambda$, and
+the argument gives information at scales below $|\Lambda|^{-1/2}$.
+\end{remark}
+
+\begin{remark}[Where dimension four enters]
+The proof uses Gauss--Bonnet on balls of the horizon, and this is special to two-dimensional horizons. Proposition~\ref{five} shows that its conclusion is special as well. In higher dimensions a
+junction of thin arms has positive scalar curvature, supplied by the small spheres $S^2(r')$ that are the cross-sections of the arms. In four dimensions the cross-sections are circles and have no curvature to
+offer.
+\end{remark}
+
+\begin{remark}[Positive curvature]\label{convex}
+Let $S$ have positive Gauss curvature. Then $\beta(S)\le\pi\sqrt{\Area(S)}$, and hence $\beta(S)\le\pi\sqrt{16\pi}\,m<22.3\,m$ under the hypotheses of Theorem~\ref{mass}. This is not new in substance: Treibergs \cite{Tre} studied this case. Here is a simple proof. We may regard $S$ as the boundary of a convex body in $\R^3$. Let $u$ be the direction of a longest chord, and let $d$ be its length.
+The height in the direction $u$ has exactly two critical points on $S$, and its range has length $d$. Let $\delta$ be the largest diameter of a section by a plane orthogonal to $u$. Then $\delta\le d$. Each section is a convex curve of diameter at most $\delta$, so its length is at most $\pi\delta$. Project the body to the plane spanned by $u$ and a chord of length $\delta$ in such a section. The image contains a segment of length $d$ in the direction $u$ and a segment of length $\delta$ orthogonal to it, whose height lies in the range of the first segment.
+So its area is at least $\frac12d\delta$, and $\Area(S)\ge2\cdot\frac12d\delta\ge\delta^2$.
+\end{remark}
+
+\begin{remark}[Questions]
+(1) What is the best constant $C$ in $\beta\le CM$ for time-symmetric data? It lies in $[13.19,121]$. For axisymmetric horizons $8\pi$ suffices \cite{RGC}. (2) Does $\beta\le CM$ hold for the outermost MOTS in all
+asymptotically flat data that satisfy the dominant energy condition? By Theorem~\ref{hoop} a counterexample must have horizon area much larger than $M^2$. (3) Can the horizon of a vacuum black hole have a diameter much larger than its mass?
+\end{remark}
+
+\paragraph{Code.} The scripts are at
+\begin{center}
+\url{\codeurl}
+\end{center}
+They need only the Python standard library.
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item \texttt{python3 verify.py} checks the numerical constants, in rational arithmetic with certified enclosures of the square roots and of $\pi$.
+\item \texttt{python3 verify\_crossing.py} checks the order of crossings in Lemma~\ref{crossing}. It goes through all admissible orders and confirms that the path stays connected and contains two spoke segments. It also tests the length bounds on small integer data.
+\end{itemize}
+The proofs do not depend on the scripts.
+
+\paragraph{Status and disclosure.} Beyond, a research system operated by Nth Research Collective, produced the proofs, the scripts and the
+text of this paper. The author takes responsibility for the content. No human specialist has checked the proofs so far. The proofs rely on published theorems, which we quote and did not re-prove. The main ones are in \cite{CCMOR,Hartman,ST89,ST93,ST96,Spanier,AMS,AM,HI,Bray,MS,CPM}.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{1pt}
+\bibitem{ABKK} B. Allen, E. Bryden, D. Kazaras and M. Khuri, Proof of the spacetime Penrose inequality with suboptimal constant in the asymptotically flat and asymptotically hyperboloidal regimes, preprint (2025), arXiv:2504.10641.
+\bibitem{AMM} L. Ambrozio, I. Miranda and R. Montezuma, Ambient geometry via min-max widths of embedded circles, preprint (2026), arXiv:2607.12979.
+\bibitem{AMS} L. Andersson, M. Mars and W. Simon, Local existence of dynamical and trapping horizons, Phys. Rev. Lett. 95 (2005), 111102.
+\bibitem{AM} L. Andersson and J. Metzger, The area of horizons and the trapped region, Commun. Math. Phys. 290 (2009), 941--972.
+\bibitem{Bal} F. Balacheff, Measurements of Riemannian two-disks and two-spheres, Pacific J. Math. 275 (2015), 167--181, arXiv:1401.7184.
+\bibitem{BenDov} I. Ben-Dov, Penrose inequality and apparent horizons, Phys. Rev. D 70 (2004), 124031.
+\bibitem{BC} P. Bérard and P. Castillon, Inverse spectral positivity for surfaces, Rev. Mat. Iberoam. 30 (2014), 1237--1264, arXiv:1111.5928.
+\bibitem{Bray} H. L. Bray, Proof of the Riemannian Penrose inequality using the positive mass theorem, J. Differential Geom. 59 (2001), 177--267.
+\bibitem{CPM} A. J. Cabrera Pacheco and P. Miao, Higher dimensional black hole initial data with prescribed boundary metric, Math. Res. Lett. 25 (2018), 937--956, arXiv:1505.01800.
+\bibitem{Castillon} P. Castillon, An inverse spectral problem on surfaces, Comment. Math. Helv. 81 (2006), 271--286.
+\bibitem{CCMOR} E. W. Chambers, G. R. Chambers, A. de Mesmay, T. Ophelders and R. Rotman, Constructing monotone homotopies and sweepouts, J. Differential Geom. 119 (2021), 383--401, arXiv:1704.06175.
+\bibitem{CGPani} R. Croft, G. García-Moreno and P. Pani, Challenging the hoop conjecture with spinning pancakes and baguettes, preprint (2026), arXiv:2611.13266.
+\bibitem{CGP} M. Cvetič, G. W. Gibbons and C. N. Pope, More about Birkhoff's invariant and Thorne's hoop conjecture for horizons, Class. Quantum Grav. 28 (2011), 195001, arXiv:1104.4504.
+\bibitem{DA5} I. D'Ambrosio, No universal torus hoop bound holds in five spacetime dimensions, preprint (2026), hexagon:2612.04974.
+\bibitem{DAH} I. D'Ambrosio, Hyperhoop bounds fail in dimensions $D\ge7$ and shortest-geodesic horizon bounds fail in high dimensions, preprint (2026), hexagon:2612.05208.
+\bibitem{Fiala} F. Fiala, Le problème des isopérimètres sur les surfaces ouvertes à courbure positive, Comment. Math. Helv. 13 (1940/41), 293--346.
+\bibitem{FCS} D. Fischer-Colbrie and R. Schoen, The structure of complete stable minimal surfaces in 3-manifolds of non-negative scalar curvature, Comm. Pure Appl. Math. 33 (1980), 199--211.
+\bibitem{Flanagan} É. Flanagan, Hoop conjecture for black-hole horizon formation, Phys. Rev. D 44 (1991), 2409--2420.
+\bibitem{GS} G. J. Galloway and R. Schoen, A generalization of Hawking's black hole topology theorem to higher dimensions, Commun. Math. Phys. 266 (2006), 571--576.
+\bibitem{Gibbons} G. W. Gibbons, Birkhoff's invariant and Thorne's hoop conjecture, preprint (2009), arXiv:0903.1580.
+\bibitem{GL} M. Gromov and H. B. Lawson, The classification of simply connected manifolds of positive scalar curvature, Ann. of Math. 111 (1980), 423--434.
+\bibitem{Hartman} P. Hartman, Geodesic parallel coordinates in the large, Amer. J. Math. 86 (1964), 705--727.
+\bibitem{HI} G. Huisken and T. Ilmanen, The inverse mean curvature flow and the Riemannian Penrose inequality, J. Differential Geom. 59 (2001), 353--437.
+\bibitem{Lio} Y. Liokumovich, Slicing a 2-sphere, J. Topol. Anal. 6 (2014), 573--590, arXiv:1401.0060.
+\bibitem{LMR} Y. Liokumovich, D. Maximo and R. Rotman, Length of a closed geodesic in 3-manifolds of positive scalar curvature, preprint (2025), arXiv:2504.05459.
+\bibitem{LNR} Y. Liokumovich, A. Nabutovsky and R. Rotman, Contracting the boundary of a Riemannian 2-disc, Geom. Funct. Anal. 25 (2015), 1543--1574, arXiv:1205.5474.
+\bibitem{LNR2} Y. Liokumovich, A. Nabutovsky and R. Rotman, Lengths of three simple periodic geodesics on a Riemannian 2-sphere, Math. Ann. 367 (2017), 831--855, arXiv:1410.8456.
+\bibitem{Malec} E. Malec, Hoop conjecture and trapped surfaces in nonspherical massive systems, Phys. Rev. Lett. 67 (1991), 949--952.
+\bibitem{MS} C. Mantoulidis and R. Schoen, On the Bartnik mass of apparent horizons, Class. Quantum Grav. 32 (2015), 205002, arXiv:1412.0382.
+\bibitem{OTXM} N. Ó Murchadha, R.-S. Tung, N. Xie and E. Malec, The Brown--York mass and the Thorne hoop conjecture, Phys. Rev. Lett. 104 (2010), 041101, arXiv:0912.4001.
+\bibitem{OpenAI} OpenAI, Spacetime Penrose inequalities: enclosing area, charge, and rigidity, preprint (October 5, 2026), \texttt{github.com/openai/math}.
+\bibitem{Pap} P. Papasoglu, Contracting thin disks, J. Topol. Anal. 11 (2019), 965--970, arXiv:1309.2967.
+\bibitem{Reiris} M. Reiris, Geometric relations of stable minimal surfaces and applications, preprint (2010), arXiv:1002.3274.
+\bibitem{RGC} M. Reiris and M. E. Gabach Clement, On the shape of rotating black-holes, Phys. Rev. D 88 (2013), 044031, arXiv:1306.1019.
+\bibitem{Rotman} R. Rotman, The length of a shortest closed geodesic and the area of a 2-dimensional sphere, Proc. Amer. Math. Soc. 134 (2006), 3041--3047.
+\bibitem{Sab} S. Sabourau, Filling radius and short closed geodesics of the 2-sphere, Bull. Soc. Math. France 132 (2004), 105--136.
+\bibitem{SY83} R. Schoen and S.-T. Yau, The existence of a black hole due to condensation of matter, Commun. Math. Phys. 90 (1983), 575--579.
+\bibitem{Senovilla} J. M. M. Senovilla, A reformulation of the hoop conjecture, Europhys. Lett. 81 (2008), 20004, arXiv:0709.0695.
+\bibitem{ST89} K. Shiohama and M. Tanaka, An isoperimetric problem for infinitely connected complete open surfaces, in: Geometry of Manifolds (Matsumoto, 1988), Perspect. Math. 8, Academic Press, 1989, 317--343.
+\bibitem{ST93} K. Shiohama and M. Tanaka, The length function of geodesic parallel circles, in: Progress in Differential Geometry, Adv. Stud. Pure Math. 22, 1993, 299--308.
+\bibitem{ST96} K. Shiohama and M. Tanaka, Cut loci and distance spheres on Alexandrov surfaces, in: Actes de la Table Ronde de Géométrie Différentielle (Luminy, 1992), Sémin. Congr. 1, Soc. Math. France, 1996, 531--559.
+\bibitem{Spanier} E. H. Spanier, Algebraic topology, McGraw-Hill, New York, 1966.
+\bibitem{Thorne} K. S. Thorne, Nonspherical gravitational collapse---a short review, in: J. R. Klauder (ed.), Magic Without Magic: John Archibald Wheeler, Freeman, San Francisco, 1972, 231--258.
+\bibitem{Tre} A. Treibergs, Estimates of volume by the length of shortest closed geodesics on a convex hypersurface, Invent. Math. 80 (1985), 481--488.
+\bibitem{Xu} K. Xu, On closed surfaces with nonnegative curvature in the spectral sense, J. Geom. Anal. 36 (2026), 379, arXiv:2211.11715 (2022).
+\end{thebibliography}
+
+\end{document}
