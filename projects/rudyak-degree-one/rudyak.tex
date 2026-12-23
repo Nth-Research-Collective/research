@@ -1,0 +1,424 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amssymb,mathtools,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\cat}{cat}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Mo}{M^\circ}
+\newcommand{\Xo}{X^\circ}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\codeurl}{https://github.com/Nth-Research-Collective/research/tree/main/projects/rudyak-degree-one}
+
+\title[Degree-one maps can raise the Lusternik--Schnirelmann category]{Degree-one maps can raise\\ the Lusternik--Schnirelmann category}
+\author{Ian D'Ambrosio}
+\address{Nth Research Collective}
+\email{ian@nthresearch.org}
+\date{23 December 2026}
+\subjclass[2020]{55M30, 55Q25, 57R19}
+\keywords{Lusternik--Schnirelmann category, degree-one map, Rudyak's conjecture, connected sum, Hopf invariant}
+
+\hypersetup{pdftitle={Degree-one maps can raise the Lusternik-Schnirelmann category},pdfauthor={Ian D'Ambrosio}}
+\begin{document}
+\begin{abstract}
+We construct closed, simply connected, smooth $19$-manifolds $M$ and $N$ and a map $M\to N$ of degree one such that $\cat M=2$ and $\cat N=3$, where $\cat$ is the Lusternik--Schnirelmann category. Rudyak's conjecture says that a degree-one map $M\to N$ between closed orientable manifolds always satisfies $\cat M\ge\cat N$. Later papers attribute it to a paper of Rudyak of 1999, and Rudyak stated it as a question in 2016. Our example shows that the conjecture is false. Here $N$ is a principal $S^3$-bundle over $S^{16}$, and $\cat N=3$ follows from a theorem of Iwase (2003). The manifold $M$ is the connected sum of $N$ with the nontrivial $S^{17}$-bundle over $S^2$, and the map is the collapse. So the formula $\cat(M_1\# M_2)=\max\{\cat M_1,\cat M_2\}$ also fails for closed simply connected manifolds. The formula was stated with a proof in two papers. We name the step that fails in their arXiv versions, and we prove a corrected statement.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let $\cat Y$ be the Lusternik--Schnirelmann category of a space $Y$: the least $k$ such that $Y$ has a cover by $k+1$ open sets, each contractible in $Y$. A point has category $0$.
+
+A map $f\colon M\to N$ of degree one between closed oriented manifolds is onto in homology and on fundamental groups. So $M$ is at least as complicated as $N$ in these respects. The statement that $\cat M\ge\cat N$ for every such map is known as \emph{Rudyak's conjecture} \cite[Conjecture 1.1]{D1}, \cite[Conjecture 1.1]{DK}. Later papers attribute it to Rudyak's paper \cite{Ru1} of 1999; see \cite[Section 1]{DSc} and \cite[Section 1]{DK}. In that paper Rudyak proved the inequality under extra hypotheses (quoted in \cite[Theorem 1.2]{D1}). He stated the general case as a question in 2016 \cite[Question 1.1]{Ru2}. The conjecture is known in the following cases, among others:
+\begin{itemize}
+\item in dimension at most $4$ \cite[Section 4]{Ru2}, and for simply connected spin manifolds of dimension at most $8$ \cite[Theorem 4.6]{DK};
+\item if $M$ and $N$ are stably parallelizable, $N$ is $(r-1)$-connected and $\dim N\le 2r\cat N-4$ \cite[Theorem 5.1]{Ru2};
+\item for normal maps, if $N$ is simply connected, $(r-1)$-connected and $\dim N\le 2r\cat N-3$ \cite[Theorem 3.3]{DSc}. The proof there also covers other fundamental groups, but its last step uses the connected sum formula discussed below; see Section \ref{later};
+\item if $\cat N$ is equal to the cup length or the Toomer invariant of $N$ in a cohomology theory for which $M$ is orientable \cite[Corollary 3.4]{Ru2}.
+\end{itemize}
+Conditional routes to a counterexample go through products of lens spaces \cite{D1} and products of Iwase's manifolds \cite{D2}.
+
+\begin{theorem}\label{main}
+Let $N$ be the principal $S^3$-bundle over $S^{16}$ with characteristic element
+\[\alpha=\nu'\circ\eta_6\circ\eps_7\in\pi_{15}(S^3),\]
+in Toda's notation. Let $X$ be the total space of the nontrivial $S^{17}$-bundle over $S^2$, that is, the unit sphere bundle of the nontrivial oriented vector bundle of rank $18$. Let $M=N\#X$. Then $M$ and $N$ are closed, simply connected, smooth $19$-manifolds with
+\[\cat M=2,\qquad \cat N=3,\]
+and the collapse $M\to N$ has degree one.
+\end{theorem}
+
+\begin{corollary}\label{cor}
+\textup{(a)} Rudyak's conjecture is false.
+
+\textup{(b)} For closed simply connected manifolds the following formula is false in general:
+\[\cat(M_1\#M_2)=\max\{\cat M_1,\cat M_2\}.\]
+\end{corollary}
+
+The equality $\cat N=3$ is not new: it follows from Iwase's computation of the category of sphere bundles over spheres \cite[Theorem 2.7]{Iw}. We give a short independent proof, because the proof of $\cat M\le2$ uses the same formula for the top cell. The new part of the theorem is $\cat M\le2$.
+
+Part (b) contradicts \cite[Theorem 1]{DS1} and \cite[Theorem 24]{DS2}. Section \ref{gap} names the step that fails in the arXiv version of each proof. Newton \cite[Corollary 3.3]{Ne} stated
+\begin{equation}\label{newton}
+\max\{\cat M_1,\cat M_2\}-1\ \le\ \cat(M_1\#M_2)\ \le\ \max\{\cat M_1,\cat M_2\}.
+\end{equation}
+The upper bound is proved in all cases in \cite[Theorem 1.7]{D1}. Newton remarked that it was unknown whether the lower bound is ever attained \cite[Remark 3.5]{Ne}. It is attained here, since $\cat X=2$.
+
+\subsection*{The idea} By Ganea and Schwarz, $\cat Y\le k$ if and only if a certain fibration $p_k\colon G_k(Y)\to Y$, with fibre $F_k(Y)$, has a section. Let $M_i^\circ$ be $M_i$ minus an open ball, and let $\partial_i\colon S^{n-1}\to M_i^\circ$ be the inclusion of the boundary. Then $M_1\#M_2$ is $M_1^\circ\vee M_2^\circ$ with one $n$-cell attached along $\partial_1+\partial_2$. Suppose $p_k$ has a section over $M_1\#M_2$, and push it to $G_k(M_1)$. On $M_1^\circ$ we get a section $s_1$. On $M_2^\circ$, which is collapsed to the base point, we get a map $\lambda\colon M_2^\circ\to F_k(M_1)$. The $n$-cell gives
+\begin{equation}\label{balance}
+s_1\circ\partial_1+\lambda\circ\partial_2=0 .
+\end{equation}
+If $\lambda$ were trivial, then $s_1$ would extend over $M_1$ and $\cat M_1\le k$ would follow. But $\lambda$ is not trivial in general, so $M_2$ can absorb the obstruction that $M_1$ carries.
+
+To build an example we need a manifold $N$ whose obstruction $s_1\circ\partial_1$ is nonzero but \emph{divisible} by the attaching map of another manifold. In the simplest case, $\partial_2$ contains $\eta_{17}$, and we need the obstruction to be $\kappa\circ\eta_{17}$. For our $N$ the obstruction is carried by a sphere $S^8\subset F_2(N)$, where it is
+\[o=\eta_8\circ\eta_9\circ\eps_{10}\in\pi_{18}(S^8).\]
+Relations of Toda give the coincidence that we need:
+\begin{equation}\label{coincidence}
+\eta_8\circ\eta_9\circ\eps_{10}=[\iota_8,\iota_8]\circ\eta_{15}\circ\eta_{16}\circ\eta_{17}\neq0 .
+\end{equation}
+So $o=\kappa\circ\eta_{17}$ with $\kappa=[\iota_8,\iota_8]\circ\eta_{15}\circ\eta_{16}$. Two things can still go wrong. Changing the section on $S^{17}$ by $\kappa$ creates a cross term with $S^2$; it vanishes by the Jacobi identity, because it is twice an element composed with $\eta_{16}^2$. And a cleverer section over $N$ alone could remove the obstruction; a map $G_2(S^3)\to S^8$ that kills every possible change rules this out.
+
+The element $o$ vanishes after one suspension. This fits the last case in the list above: $\cat N=3$ cannot be detected by the cup length or the Toomer invariant of a cohomology theory for which $M$ is orientable.
+
+\subsection*{Organisation} The proof has two inputs. Proposition \ref{input} is the input from the homotopy groups of spheres: it gives \eqref{coincidence}. Proposition \ref{topcell} and Lemma \ref{degree} are the geometric input: they show that the obstruction for $N$ is $J\circ o$, where $J\colon S^8\to G_2(S^3)$ is an odd multiple of a generator $V$. Both inputs are used twice.
+\begin{itemize}
+\item The upper bound $\cat M\le2$ (Proposition \ref{ub}) also needs the attaching map \eqref{phi} of $X$ and the vanishing of the cross term (Lemma \ref{cross}).
+\item The lower bound $\cat N\ge3$ (Proposition \ref{lb}) also needs the map $q\colon G_2(S^3)\to S^8$ of Lemma \ref{q}.
+\end{itemize}
+Section \ref{gap} treats the connected sum formula and does not affect the proof of Theorem \ref{main}. Section \ref{comp} describes a script that checks the finite claims. Table \ref{notation} lists the notation that is used across sections.
+
+\begin{table}[ht]
+\caption{Notation used across sections.}\label{notation}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Symbol & Meaning & Defined in\\
+\midrule
+$p_k\colon G_k(Y)\to Y$, $F_k(Y)$ & Ganea fibration and its fibre & \S\ref{ganea}\\
+$c$ & natural right inverse of $p_k$ on homotopy groups & (G3)\\
+$i_3$ & the class $c(\iota_3)$, a section over $S^3$ & \S\ref{s3}\\
+$H_1(\theta)$ & Berstein--Hilton invariant $i_3\circ\theta-c(\theta)$ & \S\ref{s3}\\
+$j\colon S^5\to F_1(S^3)$ & bottom cell & \S\ref{s3}\\
+$V\in\pi_8(G_2(S^3))$ & image of a generator of $\pi_8(F_2(S^3))\cong\Z$ & \S\ref{s3}\\
+$o$, $\kappa$ & $\eta_8\eta_9\eps_{10}$ and $[\iota_8,\iota_8]\eta_{15}\eta_{16}$ & \S\ref{toda}\\
+$Q$, $\psi$ & $N$ without its top cell, and the attaching map & \S\ref{top}\\
+$J=dV$ & the class that carries the obstruction for $N$ & \S\ref{top}\\
+$\varphi$ & attaching map of the top cell of $X$ & \S\ref{X}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Preliminaries}\label{prelim}
+
+All spaces are well-pointed and have the homotopy type of CW complexes. We write $\iota_n$ for the class of the identity of $S^n$. For a suspension $\Sigma\beta$ we use freely that $(x+y)\circ\Sigma\beta=x\circ\Sigma\beta+y\circ\Sigma\beta$, and that $x\circ(\beta+\beta')=x\circ\beta+x\circ\beta'$ always.
+
+\subsection{Ganea fibrations}\label{ganea} Let $PY\to Y$ be the path fibration, $\gamma\mapsto\gamma(1)$, on paths with $\gamma(0)=*$. Let $p_k\colon G_k(Y)\to Y$ be the fibrewise join of $k+1$ copies of $PY$. A point of $G_k(Y)$ over $y$ is a formal sum $\sum_{i=0}^k t_i\gamma_i$ with $t_i\ge0$, $\sum t_i=1$ and $\gamma_i(1)=y$. The fibre is $F_k(Y)=\Omega Y*\dots*\Omega Y$ ($k+1$ factors), and $G_k(Y)\subset G_{k+1}(Y)$ by $t_{k+1}=0$. Everything is natural in $Y$. The base point of $G_k(Y)$ is the constant path in place $0$. We use the following standard facts.
+
+\begin{enumerate}
+\item[(G1)] For path-connected $Y$, $\cat Y\le k$ if and only if $p_k$ has a section. This is a theorem of Ganea and Schwarz; we quote it from \cite[Theorem 10]{DS2}.
+\item[(G2)] The inclusion $F_k(Y)\to F_{k+1}(Y)$ is null-homotopic, by the homotopy $\Gamma[f,r]=(1-r)f+r\,\mathrm{const}$ with the constant path in the last place.
+\item[(G3)] There is a natural equivalence $\Sigma\Omega Y\simeq G_1(Y)$ over $Y$: the space $G_1(Y)$ is the homotopy pushout of the two projections $PY\leftarrow PY\times_YPY\to PY$, the space $PY$ is contractible, and $PY\times_YPY\simeq\Omega Y$. For $m\ge2$ the assignment $\theta\mapsto\Sigma(\theta^{\mathrm{ad}})$, where $\theta^{\mathrm{ad}}\colon S^{m-1}\to\Omega Y$ is the adjoint, gives a natural homomorphism $c\colon\pi_m(Y)\to\pi_m(G_1(Y))$ with $p_1c=\id$. We also write $c$ for its image in $G_k(Y)$, $k\ge1$. If $\beta$ is a suspension, then $c(\theta\circ\beta)=c(\theta)\circ\beta$.
+\item[(G4)] Hence $0\to\pi_m(F_k(Y))\to\pi_m(G_k(Y))\to\pi_m(Y)\to0$ is split exact for $m\ge2$ and $k\ge1$. We regard $\pi_m(F_k(Y))$ as a subgroup of $\pi_m(G_k(Y))$.
+\end{enumerate}
+
+\begin{lemma}\label{extend}
+Let $W=W^\circ\cup_\psi e^n$ be a simply connected CW complex, $n\ge3$, and let $s\colon W^\circ\to G_k(W)$ be a lift of the inclusion, $k\geq 1$. If $s\circ\psi=0$ in $\pi_{n-1}(G_k(W))$, then $\cat W\le k$. If $\cat W\leq k$, then some lift $s$ satisfies $s\circ\psi=0$.
+\end{lemma}
+\begin{proof}
+If $s\circ\psi=0$, extend $s$ to $\bar s\colon W\to G_k(W)$. The maps $p_k\bar s$ and $\id$ agree on $W^\circ$ and differ on the cell by some $\delta\in\pi_n(W)$. By (G4) $\delta$ lifts to $\pi_n(G_k(W))$, and we change $\bar s$ on the cell by $-\delta$. Then $p_k\bar s\simeq\id$, and the homotopy lifting property gives a section. The converse is clear: restrict a section.
+\end{proof}
+
+\begin{lemma}\label{product}
+For based spaces $Y$ and $Z$ there is a natural map
+\[\Pi\colon G_1(Y)\times G_1(Z)\to G_2(Y\times Z)\]
+over $Y\times Z$. On $G_1(Y)\times\{*\}$ and on $\{*\}\times G_1(Z)$ it is the map induced by the inclusion of the axis.
+\end{lemma}
+\begin{proof}
+Let $a=(1-s)a_0+s\,a_1$ and $b=(1-t)b_0+t\,b_1$. The pairs $(a_i,b_j)$ are paths in $Y\times Z$. Put
+\[\Pi(a,b)=\begin{cases}(1-t)(a_0,b_0)+(t-s)(a_0,b_1)+s\,(a_1,b_1)&s\le t,\\(1-s)(a_0,b_0)+(s-t)(a_1,b_0)+t\,(a_1,b_1)&s\ge t,\end{cases}\]
+where the three terms are in places $0,1,2$. The two formulas agree for $s=t$, and a path is used with positive weight only if it has positive weight in $a$ or $b$. The base point is a constant path in place $0$. For $b=*$ we have $t=0$ and $\Pi(a,*)=(1-s)(a_0,*)+s(a_1,*)$. For $a=*$ we have $s=0$ and $\Pi(*,b)=(1-t)(*,b_0)+t(*,b_1)$.
+\end{proof}
+
+\subsection{The sphere \texorpdfstring{$S^3$}{S3}}\label{s3} Let $i_3\colon S^3\to G_1(S^3)$ be a based section of $p_1$ in the class $c(\iota_3)$. We use the same name for its composite to $G_2(S^3)$ and to $G_k(Y)$ for $S^3\subset Y$. For $\theta\in\pi_m(S^3)$ the \emph{Berstein--Hilton invariant} is
+\[H_1(\theta)=i_3\circ\theta-c(\theta)\in\pi_m(F_1(S^3)).\]
+It is additive in $\theta$, and $H_1(\theta\circ\beta)=H_1(\theta)\circ\beta$ if $\beta$ is a suspension.
+
+Recall that $H_*(\Omega S^3)=\Z[u]$ with $|u|=2$, and that $\Sigma\Omega S^3\simeq S^3\vee S^5\vee S^7\vee\cdots$. So $F_1(S^3)\simeq\Sigma\,\Omega S^3\wedge\Omega S^3$ is a wedge of spheres: one $S^5$, two $S^7$, and higher ones. Let $E\colon S^2\to\Omega S^3$ be the bottom cell and
+\[j=E*E\colon S^5=S^2*S^2\to F_1(S^3).\]
+The space $F_2(S^3)$ is $7$-connected with $\pi_8(F_2(S^3))\cong\Z$, generated by $E*E*E$. Let $V\in\pi_8(G_2(S^3))$ be the image of this generator.
+
+\begin{lemma}\label{q}
+There is a map $q\colon G_2(S^3)\to S^8$ with $q\circ V=\iota_8$ and $q\circ i_3=0$.
+\end{lemma}
+\begin{proof}
+Write $F_1,F_2,G_2$ for $F_1(S^3)$, and so on. We show that
+\[(i_3,v)\colon S^3\vee(S^2*F_1)\to G_2,\qquad v\colon S^2*F_1\xrightarrow{E*\id}\Omega S^3*F_1=F_2\to G_2,\]
+is a homotopy equivalence. The group $\tilde H_*(F_2)$ is free on classes $u^a\otimes u^b\otimes u^c$ with $a,b,c\ge1$, in degree $2(a+b+c)+2$. The holonomy of $p_2$ is the diagonal action of $\Omega S^3$ on the join by translation of loops, and $u$ is primitive. So $u$ acts as multiplication by $D=u_1+u_2+u_3$. The Wang sequence of a fibration over $S^3$ is
+\[\cdots\to H_{n-2}(F_2)\xrightarrow{D}H_n(F_2)\to H_n(G_2)\to H_{n-3}(F_2)\xrightarrow{D}H_{n-1}(F_2)\to\cdots .\]
+On $\tilde H_*(F_2)$ the map $D$ is injective, as $\Z[u_1,u_2,u_3]$ is a domain. So $\tilde H_*(G_2)$ is $\Z$ in degree $3$, detected by $S^3$, plus the cokernel of $D$ on $\tilde H_*(F_2)$. Since
+\[D(u^a\otimes u^b\otimes u^c)=u^{a+1}\otimes u^b\otimes u^c+(\text{terms with first exponent }a),\]
+the images $D(u^a\otimes u^b\otimes u^c)$ together with the classes $u\otimes u^b\otimes u^c$ form a basis of $\tilde H_*(F_2)$. So the classes $u\otimes u^b\otimes u^c$ form a basis of the cokernel. They are the image of $\tilde H_*(S^2*F_1)$. Hence $(i_3,v)$ is a homology isomorphism of simply connected spaces, so an equivalence.
+
+Now $S^2*F_1\simeq\Sigma^3F_1$ is a wedge of spheres with bottom sphere $S^2*j(S^5)=S^8$, on which $v$ is $V$. Let $q$ be the pinch $G_2\simeq S^3\vee\Sigma^3F_1\to\Sigma^3F_1$ followed by the projection to $S^8$.
+\end{proof}
+
+\subsection{Input from the homotopy groups of spheres}\label{toda}
+We use Toda's notation for elements and work with $2$-primary components. Table \ref{todatable} lists every relation that we use. The original source is Toda's book \cite{To}. We did not have access to the book, so we quote each relation from the later source named in the table. The last column gives the location in \cite{To} when \cite{IM} states one.
+
+\begin{table}[ht]
+\caption{Relations among elements of homotopy groups of spheres ($2$-primary).}\label{todatable}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+& Relation & Quoted from & In \cite{To}\\
+\midrule
+(T1) & $H(\nu')=\eta_5$, \ $2\nu'=\eta_3^3$, \ $2\nu_5=\Sigma^2\nu'$ & \cite{Art}, \S4.2 (3) & \\
+(T2) & $2\eps'=\eta_3^2\circ\eps_5$, \ $\Sigma^2\eps'=\pm2\,\nu_5\circ\sigma_8$ & \cite{Art}, \S4.2 (7) & (7.10)\\
+(T3) & $\pi_{18}(S^8)=\Z_8\{\sigma_8\nu_{15}\}\oplus\Z_8\{\nu_8\sigma_{11}\}\oplus\Z_2\{\eta_8\mu_9\}$ & \cite{Art}, App.\ B & Thm.\ 7.3\\
+(T4) & $\pi_{19}(S^9)=\Z_8\{\sigma_9\nu_{16}\}\oplus\Z_2\{\eta_9\mu_{10}\}$ & \cite{Art}, App.\ B & Thm.\ 7.3\\
+(T5) & $2\sigma_8-\Sigma\sigma'=\pm[\iota_8,\iota_8]$ & \cite{IM}, (2.4) & (5.16)\\
+(T6) & $\sigma'\circ\nu_{14}=x\,\nu_7\circ\sigma_{10}$ with $x$ odd & \cite{IM}, (2.15) & (7.19)\\
+(T7) & $\eta_9^2\circ\eps_{11}=4\,\nu_9\circ\sigma_{12}=0$ & \cite{Art}, (7.3) & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent Put
+\[o=\eta_8\circ\eta_9\circ\eps_{10}\in\pi_{18}(S^8),\qquad \kappa=[\iota_8,\iota_8]\circ\eta_{15}\circ\eta_{16}\in\pi_{17}(S^8).\]
+
+\begin{proposition}\label{input}
+\textup{(a)} $H_1(\nu')=j\circ\eta_5$, and $H_1(\alpha)=j\circ\eta_5\circ\eta_6\circ\eps_7$ for $\alpha=\nu'\circ\eta_6\circ\eps_7$. If $\omega$ generates $\pi_6(S^3)\cong\Z_{12}$, then $H_1(\omega)=j\circ\eta_5$.
+
+\textup{(b)} $o\ne0$ and $2o=0$.
+
+\textup{(c)} $\kappa\circ\eta_{17}=o$.
+\end{proposition}
+\begin{proof}
+(a) Since $F_1(S^3)\simeq S^5\vee S^7\vee S^7\vee\cdots$, we have $\pi_6(F_1(S^3))=\Z_2\{j\circ\eta_5\}$. So it is enough to show $H_1(\nu')\ne0$ and $H_1(\omega)\neq 0$. Let $h\colon G_1(S^3)\simeq\Sigma\Omega S^3\to S^5$ be the adjoint of the James--Hopf map $\Omega S^3\to\Omega S^5$. Then $h\circ i_3\in\pi_3(S^5)=0$, and $h\circ c(\theta)$ is the Hopf invariant $H(\theta)\in\pi_m(S^5)$ by the definition of $c$. So $h\circ H_1(\theta)=-H(\theta)$. By (T1), $H(\nu')=\eta_5\ne0$, so $H_1(\nu')\neq0$. (This also follows from the exact sequence $\pi_6(S^3)\xrightarrow{H}\pi_6(S^5)\to\pi_4(S^2)\xrightarrow{\Sigma}\pi_5(S^3)$, since the last map sends the generator $\eta_2\circ\eta_3$ of $\Z_2$ to the generator $\eta_3\circ\eta_4$ of $\Z_2$, so $H$ is onto.) As $\nu'$ is a multiple of $\omega$ and $H_1$ is additive, $H_1(\omega)\ne0$. Finally $\eta_6\circ\eps_7$ is a suspension, so $H_1(\alpha)=H_1(\nu')\circ\eta_6\circ\eps_7$.
+
+(b) By (T2), $\eta_5^2\circ\eps_7=\Sigma^2(2\eps')=\pm4\,\nu_5\circ\sigma_8$. After three suspensions, $o=\pm4\,\nu_8\circ\sigma_{11}$. By (T3) the element $\nu_8\circ\sigma_{11}$ has order $8$. Hence $o=4\,\nu_8\circ\sigma_{11}\ne0$ and $2o=0$.
+
+(c) By (T1), $\eta_5^3=\Sigma^2(2\nu')=4\nu_5$, so $\eta_{15}^3=4\nu_{15}$. By (T5) and (T6), and since $8\,\sigma_8\circ\nu_{15}=0$ and $x$ is odd,
+\[\kappa\circ\eta_{17}=[\iota_8,\iota_8]\circ4\nu_{15}=\pm\bigl(8\,\sigma_8\circ\nu_{15}-4x\,\nu_8\circ\sigma_{11}\bigr)=4\,\nu_8\circ\sigma_{11}=o.\]
+Both sides have order at most $2$ in $\pi_{18}(S^8)$, because $2\eta_{17}=0$ and $2\eps_{10}=0$. So the equality of $2$-primary components is an equality in $\pi_{18}(S^8)$.
+\end{proof}
+
+\begin{remark}\label{second}
+Here is a second route to (c) that avoids (T5) and (T6). The $2$-primary kernel of $\Sigma\colon\pi_{18}(S^8)\to\pi_{19}(S^9)$ is $[\iota_8,\iota_8]\circ\pi_{18}(S^{15})$, a quotient of $\Z_8\{\nu_{15}\}$. By (T3) and (T4) the two groups have $2$-primary orders $128$ and $16$, so the kernel has order at least $8$ and is cyclic of order $8$. Its unique element of order $2$ is $[\iota_8,\iota_8]\circ4\nu_{15}=\kappa\circ\eta_{17}$. Now $o\ne0$ and $2o=0$ by (b), and $\Sigma o=0$ by (T7), so $o$ is that element.
+\end{remark}
+
+\section{The top cell of a principal \texorpdfstring{$S^3$}{S3}-bundle over a sphere}\label{top}
+
+Let $t\ge4$ and $\alpha\in\pi_t(S^3)$. Let $N_\alpha$ be the principal $S^3$-bundle over $S^{t+1}$ with characteristic element $\alpha$. Collapsing the part over one hemisphere to a fibre gives an $S^3$-equivariant homotopy equivalence from $N_\alpha$ to
+\[S^3\cup_\Phi(S^3\times D^{t+1}),\qquad\Phi(x,z)=x\,\alpha(z)\quad(z\in S^t),\]
+with $S^3$ acting on the left; we work with this model. Its cells are $e^0,e^3,e^{t+1},e^{t+4}$. Let $\chi\colon D^{t+1}\to N_\alpha$, $\chi(z)=(1,z)$, be the characteristic map of $e^{t+1}$, so that $\chi|_{S^t}=\alpha$. Let $Q=S^3\cup_\alpha e^{t+1}$. The top cell is attached by
+\begin{equation}\label{psi}
+\psi\colon S^{t+3}=D^3\times S^t\cup S^2\times D^{t+1}\to Q,\qquad \psi(x,z)=\begin{cases}\bar x\,\alpha(z)&z\in S^t,\\ \chi(z)&x\in S^2,\end{cases}
+\end{equation}
+where $x\mapsto\bar x$ is the quotient map $D^3\to D^3/S^2=S^3$, which sends $S^2$ to $1$.
+
+\subsection{The universal obstruction} We need a small change of model for $G_2$. The formal sums of constant paths form a $2$-simplex $\Delta\subset G_2(Y)$ over the base point. Let $\hat G_2(Y)=G_2(Y)/\Delta$. The inclusion of $\Delta$ is a cofibration, because $Y$ is well-pointed, and $\Delta$ is contractible. So the quotient map $G_2(Y)\to\hat G_2(Y)$ is a homotopy equivalence. It commutes with the projections to $Y$ and is natural in $Y$. It induces a bijection on homotopy classes of maps, and a section up to homotopy of $\hat G_2(Y)\to Y$, relative to a subcomplex on which a lift to $G_2(Y)$ is given, corresponds to a lift to the fibration $G_2(Y)$. The homotopy $\Gamma$ of (G2) sends the base point into $\Delta$ at all times. So it defines a map, also called $\Gamma$, from the \emph{reduced} cone $CF_1(Y)$ to $\hat G_2(Y)$, natural in $Y$, and $\Gamma$ is the inclusion on $F_1(Y)$. In this section maps to $G_2$ are regarded as maps to $\hat G_2$. We do not change $G_1$.
+
+Let $\mu\colon S^3\times N_\alpha\to N_\alpha$ be the action. By Lemma \ref{product},
+\[\Pi_\mu=G_2(\mu)\circ\Pi\colon G_1(S^3)\times G_1(N_\alpha)\to G_2(N_\alpha)\]
+covers $\mu$. On $\{*\}\times G_1(N_\alpha)$ it is the inclusion, and on $G_1(S^3)\times\{*\}$ it is induced by $S^3\subset N_\alpha$. Write $S^2*F_1$ as $D^3\times F_1\cup S^2\times CF_1$, and define
+\begin{equation}\label{U}
+U\colon S^2*F_1(N_\alpha)\to G_2(N_\alpha),\qquad U(x,f)=\Pi_\mu(i_3(\bar x),f),\quad U(y,[f,r])=\Gamma[f,r],
+\end{equation}
+with the reduced cone and $\Gamma$ as above. For $x=y\in S^2$ both formulas give $f$. The same formulas with $N_\alpha$ replaced by $S^3$ define $U\colon S^2*F_1(S^3)\to G_2(S^3)$, and the two maps are compatible with $S^3\subset N_\alpha$. The composite $p_2U$ is null-homotopic: it factors through $S^2*F_1\to D^3$, $(x,f)\mapsto x$, $(y,[f,r])\mapsto y$. Put
+\[J=U\circ(S^2*j)\in\pi_8(G_2(S^3)).\]
+As $p_2J=0$, (G4) gives $J=dV$ for some $d\in\Z$. We keep the name $J$ for the image of this class in $G_2(Y)$ whenever $S^3\to Y$ is given.
+
+\begin{proposition}[compare {\cite[Lemma 2.6]{Iw}}]\label{topcell}
+Suppose $H_1(\alpha)=j\circ\beta$ with $\beta\in\pi_t(S^5)$. Then there is a section $s_0\colon Q\to G_2(Q)$ of $p_2$ with $s_0|_{S^3}=i_3$ such that in $\pi_{t+3}(G_2(N_\alpha))$
+\[s_0\circ\psi=\pm J\circ\Sigma^3\beta .\]
+\end{proposition}
+\begin{proof}
+The plan is as follows. We write $i_3\circ\alpha$ as the sum of $H_1(\alpha)$ and $c(\alpha)$, and we extend each summand over the disc $D^{t+1}$ in its own way. This gives $s_0$. Then $s_0\circ\psi$ also splits into two summands. The summand of $c(\alpha)$ is zero, and the summand of $H_1(\alpha)$ is $\pm J\circ\Sigma^3\beta$.
+
+\emph{Choice of $\alpha$ and of a lift.} Let $\nabla\colon S^t\to S^t\vee S^t$ be the pinch map and $\alpha_0$ a representative of $\alpha$. We may take $\alpha=(*\vee\alpha_0)\circ\nabla$ and $\chi=(*\vee\chi_0)\circ C\nabla$, where $C\nabla\colon D^{t+1}\to D^{t+1}\vee D^{t+1}$ is the reduced cone of $\nabla$ and $\chi_0\colon D^{t+1}\to Q$ extends $\alpha_0$. Indeed, take $(*\vee\alpha_0)\circ\nabla$ as the characteristic map $\alpha$, and let $\chi_0$ be any extension of $\alpha_0$ to $D^{t+1}$ (one exists because $\alpha_0\simeq\alpha$ is null-homotopic in $Q$). Then $\chi$ and $(*\vee\chi_0)\circ C\nabla$ both extend $\alpha$, so they differ by some $\delta\in\pi_{t+1}(Q)$. If we change $\chi_0$ by $\delta$ in the interior of the disc, the two maps become homotopic relative to $S^t$, and such a homotopy does not affect the argument. Let $g\colon S^t\to F_1(S^3)$ represent $H_1(\alpha)$. Let $\tau\colon S^t\to G_1(S^t)$ be the section in the class $c(\iota_t)$, and $c_0=G_1(\alpha_0)\circ\tau$, which represents $c(\alpha)$. Then $\bar\alpha=(g\vee c_0)\circ\nabla$ lifts $\alpha$ to $G_1(S^3)$, and in $\pi_t(G_1(S^3))$ its class is $H_1(\alpha)+c(\alpha)=i_3\circ\alpha$. So $\bar\alpha$ and $i_3\circ\alpha$ are homotopic. They are even homotopic through based lifts of $\alpha$: a homotopy between them projects to a self-homotopy of $\alpha$, that is, to an element of $\pi_{t+1}(S^3)$; this group is the image of $\pi_{t+1}(G_1(S^3))$, so we can correct the homotopy until its projection is trivial, and then lift.
+
+\emph{Extension over the disc.} The composite $S^t\to G_1(S^t)\to G_1(D^{t+1})$ extends to a section over $D^{t+1}$, since $G_1(D^{t+1})\to D^{t+1}$ is a fibration and an equivalence. Composing with $G_1(\chi_0)$ gives a lift $\tilde c_0\colon D^{t+1}\to G_1(Q)$ of $\chi_0$ that extends $c_0$. The composite of the reduced cone $Cg\colon D^{t+1}\to CF_1(S^3)$ with $\Gamma$ extends $g$ and lies over the base point. Together they give
+\[\tilde e=\bigl((\Gamma\circ Cg)\vee\tilde c_0\bigr)\circ C\nabla\colon D^{t+1}\to G_2(Q),\]
+a lift of $\chi$ that extends $\bar\alpha$. Insert the homotopy $i_3\circ\alpha\simeq\bar\alpha$ on a collar. The result is a map $\tilde\chi$ that extends $i_3\circ\alpha$ and lifts $\chi$ up to a reparametrisation of the collar, which is a homotopy relative to $S^t$. So $i_3\cup\tilde\chi$ is a section over $Q$ up to homotopy relative to $S^3$. By the remarks on $\hat G_2$ above, it is homotopic relative to $S^3$ to a section $s_0$ with values in $G_2(Q)$. For the computation of $s_0\circ\psi$ we may use $i_3\cup\tilde\chi$.
+
+\emph{A homotopy.} On $D^3\times S^t$ the map $s_0\circ\psi$ is $(x,z)\mapsto i_3(\bar x\,\alpha(z))$. Consider the two lifts of the multiplication $S^3\times S^3\to S^3$ to $G_2(S^3)$ given by $(x,y)\mapsto i_3(xy)$ and $(x,y)\mapsto \Pi_\mu(i_3(x),i_3(y))$. They agree on $S^3\vee S^3$. The obstruction to a homotopy through lifts, relative to $S^3\vee S^3$, lies in $\pi_6(F_2(S^3))=0$. So through lifts we have homotopies
+\[i_3(\bar x\,\alpha(z))\ \simeq\ \Pi_\mu(i_3(\bar x),i_3(\alpha(z)))\ \simeq\ \Pi_\mu(i_3(\bar x),\bar\alpha(z)).\]
+For $x\in S^2$ the first is constant and the second is the homotopy $i_3\circ\alpha\simeq\bar\alpha$ in the collar. Hence $s_0\circ\psi$ is homotopic to
+\[T(x,z)=\begin{cases}\Pi_\mu(i_3(\bar x),\bar\alpha(z))&z\in S^t,\\ \tilde e(z)&x\in S^2.\end{cases}\]
+
+\emph{Splitting $T$.} Both $\bar\alpha$ and $\tilde e$ are defined through the pinch map. So $T$ factors through $S^2*\nabla\colon S^2*S^t\to S^2*(S^t\vee S^t)$, say $T=T'\circ(S^2*\nabla)$, and the domain of $T'$ is the union of two copies of $S^{t+3}$ along the space $S^2**$. The restriction of $T'$ to $S^2**$ is not constant. But $S^2**$ is contractible and $G_2(N_\alpha)$ is simply connected. So by homotopy extension we can make $T'$ constant on $S^2**$, and this does not change the classes of its restrictions to the two spheres. Therefore $T=T_g+T_c$, where $T_g$ is built from $(g,\Gamma\circ Cg)$ and $T_c$ from $(c_0,\tilde c_0)$. By \eqref{U}, $T_g=U\circ(S^2*g)$. The map $T_c$ extends over $D^3\times D^{t+1}$ by $(x,z)\mapsto \Pi_\mu(i_3(\bar x),\tilde c_0(z))$, because $\tilde c_0$ has values in $G_1$. So $T_c=0$ and
+\[s_0\circ\psi=U\circ(S^2*(j\circ\beta))=U\circ(S^2*j)\circ(S^2*\beta)=\pm J\circ\Sigma^3\beta.\qedhere\]
+\end{proof}
+
+\begin{lemma}\label{degree}
+The integer $d$ in $J=dV$ is odd.
+\end{lemma}
+\begin{proof}
+Apply Proposition \ref{topcell} to the bundle $S^3=\Sp(1)\to\Sp(2)\to S^7$. Its characteristic element generates $\pi_6(S^3)$, because $\pi_6(\Sp(2))=\pi_6(\Sp)=0$ by Bott periodicity. By Proposition \ref{input}(a), $\beta=\eta_5$ and $s_0\circ\psi=J\circ\eta_8$. If $d$ were even, then $J\circ\eta_8=V\circ(d\iota_8)\circ\eta_8=V\circ(d\,\eta_8)=0$, and Lemma \ref{extend} would give $\cat\Sp(2)\le2$. But $\cat\Sp(2)=3$ by a theorem of Schweitzer \cite{Sch}, which we quote from \cite[Section 1]{FGST}.
+\end{proof}
+
+\begin{remark}
+We expect that $d=\pm1$. The reason is as follows; we do not give a full proof. In the bar construction of $\Omega S^3$ the class of $J$ is the shuffle product $[u]*[u^2]=[u|u^2]-[u^2|u]$, which is $\pm\partial[u|u|u]$ for the bar differential $\partial$, the image of the generator of $H_8(F_2(S^3))$. The proof of Theorem \ref{main} uses only that $d$ is odd.
+\end{remark}
+
+From now on $t=15$, $\alpha=\nu'\circ\eta_6\circ\eps_7$ and $N=N_\alpha$. By Propositions \ref{input}(a) and \ref{topcell}, and as $2o=0$,
+\begin{equation}\label{obsN}
+s_0\circ\psi=J\circ o\quad\text{in }\pi_{18}(G_2(N)).
+\end{equation}
+
+\section{The upper bound: \texorpdfstring{$\cat M\le2$}{cat M <= 2}}\label{upper}
+
+\subsection{The manifold \texorpdfstring{$X$}{X}}\label{X}
+Let $X$ be the unit sphere bundle of the nontrivial oriented rank $18$ vector bundle $\xi$ over $S^2$. It is a closed simply connected $19$-manifold. It has a section, and a cell structure $X=(S^2\vee S^{17})\cup_\varphi e^{19}$ with $S^2$ the section and $S^{17}$ a fibre. We claim
+\begin{equation}\label{phi}
+\varphi=\pm[\iota_2,\iota_{17}]+\iota_{17}\circ\eta_{17}.
+\end{equation}
+Indeed $\pi_{18}(S^2\vee S^{17})=\pi_{18}(S^2)\oplus\pi_{18}(S^{17})\oplus\Z\{[\iota_2,\iota_{17}]\}$. The first component of $\varphi$ is zero, as $X\to S^2$ is a retraction onto $S^2$ that kills $S^{17}$. The third is $\pm1$, as the cup product $H^2(X)\times H^{17}(X)\to H^{19}(X)$ is unimodular. The second is detected by $Sq^2\colon H^{17}(X;\Z_2)\to H^{19}(X;\Z_2)$, which is multiplication by the Wu class $v_2=w_2(X)$. Now $w_2(X)$ is the pullback of $w_2(\xi)\ne0$, since $TX\oplus\R$ is the pullback of $TS^2\oplus\xi$. So $Sq^2\ne0$ on $H^{17}(X;\Z_2)$, and the second component is $\eta_{17}$.
+
+\subsection{The connected sum} Let $Y=S^2\vee S^{17}$. Then $M=N\#X$ is homotopy equivalent to $(Q\vee Y)\cup e^{19}$, attached along $\psi\pm\varphi$. Let $i_2=c(\iota_2)$ and $i_{17}=c(\iota_{17})$ in $\pi_*(G_2(Y))$.
+
+\begin{lemma}\label{two}
+\textup{(a)} In $\pi_{18}(G_2(Q))$ we have $s_0\circ\psi=J\circ o+c(\psi)$.
+\textup{(b)} In $\pi_{18}(G_2(Y))$ we have $\pm[i_2,i_{17}]+i_{17}\circ\eta_{17}=c(\varphi)$, with the sign of \eqref{phi}.
+\end{lemma}
+\begin{proof}
+(a) The element $s_0\circ\psi-J\circ o-c(\psi)$ projects to $\psi-0-\psi=0$ in $\pi_{18}(Q)$, so it lies in $\pi_{18}(F_2(Q))$. Its image in $\pi_{18}(G_2(N))$ is zero by \eqref{obsN}, as $c(\psi)$ maps to $c(0)=0$. The map $\pi_{18}(F_2(Q))\to\pi_{18}(F_2(N))$ is an isomorphism: $N$ is $Q$ with a $19$-cell, so $\Omega N$ is $\Omega Q$ with cells of dimension at least $18$ up to homotopy, and $F_2(N)$ is $F_2(Q)$ with cells of dimension at least $18+3+3=24$. So the element is zero.
+
+(b) The map $\tau=i_2\vee i_{17}\colon Y\to G_1(Y)$ is a section of $p_1$ up to homotopy. So $\tau\circ\varphi-c(\varphi)\in\pi_{18}(F_1(Y))$, and this becomes zero in $G_2(Y)$ by (G2).
+\end{proof}
+
+\begin{lemma}\label{cross}
+In $\pi_{18}(G_2(M))$ we have $[i_2,J\circ\kappa]=0$.
+\end{lemma}
+\begin{proof}
+We have $J\circ\kappa=[J,J]\circ\eta_{15}\circ\eta_{16}$. Since $\eta_{15}\circ\eta_{16}$ is a suspension, $[i_2,J\circ\kappa]=[i_2,[J,J]]\circ\eta_{16}\circ\eta_{17}$. The classes $i_2,J,J$ have dimensions $2,8,8$, all even, so the Jacobi identity and the symmetry of the Whitehead product give $[[J,J],i_2]+2[[i_2,J],J]=0$, hence $[i_2,[J,J]]=-2\,[[i_2,J],J]$. As $\eta_{16}\circ\eta_{17}$ is a suspension of order $2$,
+\[[i_2,J\circ\kappa]=-[[i_2,J],J]\circ2(\eta_{16}\circ\eta_{17})=0.\qedhere\]
+\end{proof}
+
+\begin{proposition}\label{ub}
+$\cat M=2$.
+\end{proposition}
+\begin{proof}
+Define $s\colon Q\vee S^2\vee S^{17}\to G_2(M)$ by $s|_Q=s_0$, $s|_{S^2}=i_2$ and $s|_{S^{17}}=i_{17}+J\circ\kappa$. As $p_2J=0$, this is a lift of the inclusion up to homotopy, and we make it strict. By Lemma \ref{two}(a), $s\circ\psi=J\circ o+c(\psi)$. By \eqref{phi}, bilinearity, and Lemmas \ref{two}(b) and \ref{cross},
+\begin{align*}
+s\circ\varphi&=\pm[i_2,i_{17}+J\circ\kappa]+(i_{17}+J\circ\kappa)\circ\eta_{17}\\
+&=c(\varphi)\pm[i_2,J\circ\kappa]+J\circ\kappa\circ\eta_{17}=c(\varphi)+J\circ o,
+\end{align*}
+where the last step is Proposition \ref{input}(c). Since $2(J\circ o)=0$,
+\[s\circ(\psi\pm\varphi)=c(\psi\pm\varphi)+J\circ o\pm J\circ o=c(\psi\pm\varphi).\]
+The attaching map $\psi\pm\varphi$ is null-homotopic in $M$, and $c$ is natural, so $c(\psi\pm\varphi)=0$ in $\pi_{18}(G_2(M))$. Lemma \ref{extend} gives $\cat M\le2$. The product $H^2(M)\times H^{17}(M)\to H^{19}(M)$ is nonzero, so $\cat M\ge2$.
+\end{proof}
+
+The same cup product and the cell structure of $X$ give $\cat X=2$.
+
+\section{The lower bound: \texorpdfstring{$\cat N\ge3$}{cat N >= 3}}\label{lower}
+
+Equation \eqref{obsN} shows that one section over $Q$ does not extend over $N$. We must exclude all others.
+
+\begin{proposition}\label{lb}
+$\cat N=3$.
+\end{proposition}
+\begin{proof}
+The space $N$ has cells in dimensions $0,3,16,19$, so $\cat N\le3$. Suppose $\cat N\le2$. By Lemma \ref{extend} there is a lift $s\colon Q\to G_2(N)$ of the inclusion with $s\circ\psi=0$.
+
+\emph{Step 1: comparing $s$ with $s_0$.} The fibre $F_2(N)$ is $7$-connected, so $s|_{S^3}$ and $i_3$ are homotopic through lifts. We may assume $s|_{S^3}=i_3$. Then $s$ and $s_0$ differ on the $16$-cell by some $\gamma\in\pi_{16}(F_2(N))$, that is, $s=(s_0\vee\gamma)\circ\omega_Q$ with the coaction $\omega_Q\colon Q\to Q\vee S^{16}$. We have
+\[\pi_{18}(Q\vee S^{16})=\pi_{18}(Q)\oplus\pi_{18}(S^{16})\oplus\pi_{19}(Q\times S^{16},Q\vee S^{16}).\]
+The last group is $\Z$, generated by the class with boundary $[\iota_3,\iota_{16}]$, since $Q\wedge S^{16}$ has bottom cell $S^{19}$. The first component of $\omega_Q\circ\psi$ is $\psi$. The second is $\pi|_Q\circ\psi$, where $\pi\colon N\to S^{16}$ is the bundle projection, because $\pi|_Q$ is the pinch map of $Q$. It is zero, because $\psi$ is null-homotopic in $N$. So $\omega_Q\circ\psi=\psi+\ell[\iota_3,\iota_{16}]$ for some $\ell\in\Z$, and
+\begin{equation}\label{indet}
+0=s\circ\psi=s_0\circ\psi+\ell[i_3,\gamma]=J\circ o+\ell[i_3,\gamma]\quad\text{in }\pi_{18}(G_2(N)).
+\end{equation}
+
+\emph{Step 2: moving to $G_2(S^3)$.} Up to homotopy $N$ is $S^3$ with cells of dimension at least $16$ attached. So $\Omega N$ is $\Omega S^3$ with cells of dimension at least $15$, and $F_2(N)$ is $F_2(S^3)$ with cells of dimension at least $21$. Hence $\pi_i(F_2(S^3))\to\pi_i(F_2(N))$ is an isomorphism for $i\le19$. In particular $\gamma$ comes from a unique $\gamma'\in\pi_{16}(F_2(S^3))$. The element
+\[J\circ o+\ell[i_3,\gamma']\in\pi_{18}(G_2(S^3))\]
+projects to $0$ in $\pi_{18}(S^3)$, so it lies in $\pi_{18}(F_2(S^3))$. Its image in $\pi_{18}(F_2(N))\subset\pi_{18}(G_2(N))$ is zero by \eqref{indet}. So it is zero.
+
+\emph{Step 3: the contradiction.} Apply the map $q$ of Lemma \ref{q}. Since $q\circ i_3=0$, we get $q\circ[i_3,\gamma']=[0,q\circ\gamma']=0$. Since $q\circ J=d\,\iota_8$, and $o$ is a suspension with $2o=0$, and $d$ is odd by Lemma \ref{degree}, we get $q\circ J\circ o=d\,o=o$. So $o=0$, which contradicts Proposition \ref{input}(b).
+\end{proof}
+
+\begin{remark}
+Proposition \ref{lb} is a case of \cite[Theorem 2.7]{Iw}: for an $S^r$-bundle over $S^{t+1}$ with $t>r>1$ and $H_1(\alpha)\neq0$, the category is $3$ if and only if $\Sigma^rH_1(\alpha)\ne0$. Here $r=3$, $t=15$ and $\Sigma^3H_1(\alpha)=o$ on the bottom sphere $S^8$. Iwase's Example 3.5 uses the similar element $\eta_2\circ\eta_3^2\circ\eps_5$.
+\end{remark}
+
+\begin{proof}[Proof of Theorem \ref{main} and Corollary \ref{cor}]
+A principal $S^3$-bundle over $S^{16}$ has a smooth structure, and its total space $N$ is a closed $2$-connected manifold of dimension $19$. The collapse $M=N\#X\to N$ has degree one. The values of $\cat$ are Propositions \ref{ub} and \ref{lb}. This proves the theorem and part (a). For part (b), $\cat(N\#X)=2<3=\cat N$.
+\end{proof}
+
+\section{The connected sum formula}\label{gap}
+
+\subsection{The step that fails}\label{fails} The formula is \cite[Theorem 1]{DS1} for orientable manifolds and \cite[Theorem 24]{DS2} for all closed manifolds. Theorem numbers and quotations refer to the arXiv versions of both papers. We did not compare them with the journal versions, and we know of no published correction. The upper bound in \eqref{newton} is not affected. The problem is in the lower bound $\cat(M_1\#M_2)\ge\cat M_1$. It is the same point in both cases: the role of the map $\lambda$ in \eqref{balance}.
+
+\emph{The first proof} \cite[Lemma 10]{DS1} starts from a section $s_\#$ over $M_\#=M_1\#M_2$ and pushes it to $G_k(M_1)$ along the collapse $\varrho\colon M_\#\to M_1$. Let $\kappa_1$ (their notation, not related to our $\kappa$) be the obstruction to extending the resulting section $s_1$ over the $(n-1)$-skeleton of $M_1$ to all of $M_1$. The proof says that $\varrho^*\kappa_1$ is the obstruction to a lift of $\varrho$, that $s_\#$ defines such a lift, and hence that $\varrho^*\kappa_1=0$. But $\varrho^*\kappa_1$ is the obstruction for one particular partial lift, namely $s_1\circ\varrho$, which is constant on $M_2^\circ$. The lift that $s_\#$ defines restricts to a map $\lambda\colon M_2^\circ\to F_k(M_1)$, which need not be constant. By \eqref{balance}, the class $\kappa_1$ is $-\lambda\circ\partial_2$. In our example $\lambda$ is $J\circ\kappa$ on $S^{17}$ and trivial on $S^2$, and $\kappa_1=J\circ o\ne0$.
+
+\emph{The second proof} rests on \cite[Proposition 7]{DS2}. Let $(\rho_E,\rho_B)$ be a retraction of a fibration $p\colon E\to B$ onto $p'\colon E'\to B'$, let $\sigma$ be a section of $p$, and let $\sigma'=\rho_E\circ\sigma|_{B'}$ be the projected section. The proof of Proposition 7 uses the equality $\rho_E\circ\sigma=\sigma'\circ\rho_B$ on homotopy groups. This equality can fail. For example, let $B=A\vee S^m$ and $E=B\times S^m$, retracted to $B'=A$ and $E'=A\times S^m$, and let $\sigma(b)=(b,\mathrm{pr}(b))$ with $\mathrm{pr}\colon B\to S^m$ the pinch map. On the generator of $\pi_m(S^m)\subset\pi_m(B)$ the map $\sigma'\circ\rho_B$ is zero and $\rho_E\circ\sigma$ is not. In \cite[Lemma 9]{DS2} the proposition is applied to $B=A\vee B_1$, retracted to $A$. There $\rho_E\circ\sigma$ restricted to $B_1$ is a map to the fibre, and it is again the map $\lambda$. Lemma 9 is used for one direction of \cite[Theorem 14]{DS2}, and through it for \cite[Theorem 24]{DS2}.
+
+The lower bound for the topological complexity of a connected sum \cite[Theorem 2 and Proposition 18]{DS1} is proved with the same step as \cite[Lemma 10]{DS1}. That proof therefore has the same gap. Our example does not decide whether the bound itself is true.
+
+\subsection{A corrected statement} The argument does prove the following.
+
+\begin{proposition}\label{fix}
+Let $M_1$ and $M_2$ be closed simply connected $n$-manifolds, $n\ge3$, and let $k=\cat(M_1\#M_2)$. Suppose that $\lambda\circ\partial_2=0$ in $\pi_{n-1}(F_k(M_1))$ for every map $\lambda\colon M_2^\circ\to F_k(M_1)$. Then $\cat M_1\le\cat(M_1\#M_2)$.
+\end{proposition}
+\begin{proof}
+If $k=0$, then $n=0$, so $k\ge1$. Push a section over $M_1\#M_2$ to $G_k(M_1)$. We get a lift $s_1$ of $M_1^\circ\subset M_1$ and a map $\lambda\colon M_2^\circ\to F_k(M_1)$ with \eqref{balance}. By hypothesis $\lambda\circ\partial_2=0$, so $s_1\circ\partial_1=0$. Lemma \ref{extend} gives $\cat M_1\le k$.
+\end{proof}
+
+The hypothesis holds, for example, if $M_2^\circ$ has the homotopy type of a complex of dimension at most the connectivity of $F_k(M_1)$. If $M_1$ is $(r-1)$-connected with $r\ge2$, then $F_k(M_1)$ is $((k+1)r-2)$-connected.
+
+\section{Computer checks}\label{comp}
+
+The proof above is by hand and does not depend on a computation. The script \texttt{verify.py} checks the finite claims. It uses only the Python standard library and runs in under a second. The script is in the public folder that is released with this paper,
+\begin{center}\footnotesize\url{\codeurl}\end{center}
+The command is \texttt{python3 verify.py}. The script checks the following.
+\begin{enumerate}
+\item The basis statement in the proof of Lemma \ref{q}, as a determinant $\pm1$ over $\Z$, for total exponent $a+b+c\leq 13$.
+\item The shuffle identity in the remark after Lemma \ref{degree}.
+\item The identity $[i_2,[J,J]]=\pm2[[i_2,J],J]$ of Lemma \ref{cross}, in the graded tensor algebra.
+\item The arithmetic in $\pi_{18}(S^8)$ in Proposition \ref{input} and Remark \ref{second}, for both signs and all odd $x$ modulo $8$. The relations of Table \ref{todatable} are inputs here; the script does not prove them.
+\item The connectivity bounds in Lemma \ref{two} and Proposition \ref{lb}.
+\end{enumerate}
+
+Items (2), (4) and (5) only repeat arithmetic and signs from the text, with inputs that are typed into the script. Items (1) and (3) are computations.
+
+The script also tests the coincidence \eqref{coincidence} in a way that does not use Table \ref{todatable}. It computes the homology of the unstable Lambda algebra $\Lambda(n)$, which is the $E_2$-term of the unstable Adams spectral sequence of $S^n$. In stem $10$ the total ranks on $S^5,S^8,S^9$ are $4,7,4$, which matches the $2$-primary orders $16,128,16$. On $S^8$ the group in stem $10$ and filtration $5$ has rank one. The product cycle for $\eta_8\circ\eta_9\circ\eps_{10}$ and the cycle for $[\iota_8,\iota_8]\circ\eta_{15}^3$ are both nonzero there, so their classes are equal. Both classes vanish on $S^9$. This is evidence at the level of $E_2$ only. It says nothing about terms of higher filtration, and the relation $\eta_8^2\circ\eps_{10}=4\,\nu_8\circ\sigma_{11}$ is not visible at $E_2$, because the product cycle for $4\,\nu_8\circ\sigma_{11}$ is zero. The proof relies on Table \ref{todatable}.
+
+\section{Further remarks}\label{remarks}
+
+\subsection{What the method does not do} The map $M\to N$ is not a normal map, because $w_2(M)\ne0$ and $w_2(N)=0$. So the conjecture remains open for normal maps, and we have no example with $M$ and $N$ both spin. Replacing $S^2$ and $\eta$ by $S^4$ and a multiple of $\nu$ makes $X$ spin, but then the cross term of Lemma \ref{cross} is a multiple of $[[i_4,J],J]$ with no $\eta^2$ to kill it, and we do not know how to remove it. By \eqref{newton}, connected sums cannot lower the category by more than one. We do not know whether $\cat N-\cat M$ can exceed one for some degree-one map $M\to N$. We make no claim that dimension $19$ is minimal.
+
+\subsection{Critical points} Rudyak also asked whether the least number of critical points of a smooth function can increase under a degree-one map \cite[Section 6]{Ru2}. Theorem \ref{main} does not answer this. It gives only the lower bounds $3$ for $M$ and $4$ for $N$.
+
+\subsection{Results that use the connected sum formula}\label{later} We looked at how the formula is used in the later papers cited here.
+
+The conditional counterexamples in \cite{D1} and \cite{D2} use only the upper bound, so they are not affected. The main theorem of \cite{DK} does not use the formula. A remark in \cite[Section 1]{DK} deduces the conjecture for the blow-up of a manifold at a point from the lower bound; this deduction is no longer available in general.
+
+The theorem of Dranishnikov and Scott on normal maps \cite[Theorem 3.3]{DSc} uses the lower bound $\cat(N\#\bar N)\ge\cat N$ in its last step. For simply connected $N$ this step can be replaced, as follows. Let $f\colon M\to N$ be a normal map of degree one that satisfies the dimension condition of that theorem, let $n=\dim N\ge5$, and let $\theta(f)\in L_n(1)$ be its surgery obstruction. We may assume $\cat M\ge2$, since otherwise $M$ and $N$ are homotopy spheres. If $n$ is odd, then $L_n(1)=0$ and \cite[Lemma 3.2]{DSc} applies to $f$. If $n$ is even, plumbing gives a parallelizable manifold $P$ whose boundary is a homotopy sphere, such that $K=P\cup D^n$ is a closed $(n/2-1)$-connected PL manifold and the collapse $g\colon K\to K/P=S^n$ is a normal map of degree one with $\theta(g)=-\theta(f)$. The map $g$ is bijective over the interior of $D^n$. To form a connected sum of maps, we need $f$ to be bijective over an open ball of $N$. The construction in \cite[Lemma 3.1]{DSc} gives this. It replaces $f$ by a map $f'\colon M'\to N$ with $M'=M\#\ell(S^{n-1}\times S^1)$ for some $\ell\ge0$. The two maps are related by $1$-handles attached to $M\times[0,1]$. Each handle joins two balls on which $f$ has opposite local degrees, so the result is oriented. The bundle data extend over the handles because the stable group $SO$ is connected. So $f'$ is a normal map of degree one with $\theta(f')=\theta(f)$. By \cite[Theorem 1.7]{D1}, which is stated for all closed manifolds, $\cat M'\le\max\{\cat M,2\}=\cat M$; this is the upper bound only. Now $f'\#g\colon M'\#K\to N\#S^n=N$ is a normal map of degree one of PL manifolds, and its surgery obstruction is zero. The proof of \cite[Lemma 3.2]{DSc} does not use the connected sum formula, and it also works for PL manifolds; the introduction of \cite{DSc} notes this for the main theorem there. It gives $\cat N\le\cat(M'\#K)$. By \cite[Theorem 1.7]{D1} again, $\cat(M'\#K)\le\max\{\cat M',\cat K\}\le\max\{\cat M,2\}=\cat M$. For other fundamental groups we do not know a replacement when $\theta(f)\ne0$. This applies to \cite[Corollary 3.4]{DSc}, on the maps $f\times\mathrm{id}\colon M\times V\to N\times V$ with $V$ essential, because that corollary is deduced from \cite[Theorem 3.3]{DSc} and $N\times V$ is not simply connected.
+
+\section*{Acknowledgments}
+This work was produced with material assistance from Beyond, a research system operated by Nth Research Collective. Beyond assisted with the search for the example, the development and checking of the proofs, the script and the text. The author, Ian D'Ambrosio, accepts full responsibility for all mathematical claims, proofs and code. This preprint has not been peer reviewed.
+
+\begin{thebibliography}{YHLMMO}
+\bibitem[D1]{D1} A. Dranishnikov, \emph{The LS category of the product of lens spaces}, Algebr. Geom. Topol. 15 (2015), 2985--3010; arXiv:1409.8316.
+\bibitem[D2]{D2} A. Dranishnikov, \emph{On Iwase's manifolds}, arXiv:2011.04819.
+\bibitem[DK]{DK} A. Dranishnikov, D. Kundu, \emph{Rudyak's conjecture for lower dimensional 1-connected manifolds}, arXiv:2508.18534.
+\bibitem[DS1]{DS1} A. Dranishnikov, R. Sadykov, \emph{On the LS-category and topological complexity of a connected sum}, Proc. Amer. Math. Soc. 147 (2019), 2235--2244; arXiv:1707.07088.
+\bibitem[DS2]{DS2} A. Dranishnikov, R. Sadykov, \emph{The Lusternik--Schnirelmann category of a connected sum}, Fund. Math. 251 (2020), 317--328; arXiv:1909.12976.
+\bibitem[DSc]{DSc} A. Dranishnikov, J. Scott, \emph{Surgery approach to Rudyak's conjecture}, Topology Appl. 311 (2022), 107956; arXiv:2008.06002.
+\bibitem[FGST]{FGST} L. Fern\'andez-Su\'arez, A. G\'omez-Tato, J. Strom, D. Tanr\'e, \emph{The Lusternik--Schnirelmann category of $\Sp(3)$}, Proc. Amer. Math. Soc. 132 (2004), 587--595; arXiv:math/0111263.
+\bibitem[IM]{IM} T. Inoue, J. Mukai, \emph{The 2-components of the 31-stem homotopy groups of the 9 and 10-spheres}, arXiv:1210.0995.
+\bibitem[Iw]{Iw} N. Iwase, \emph{Lusternik--Schnirelmann category of a sphere-bundle over a sphere}, Topology 42 (2003), 701--713; arXiv:math/0202120.
+\bibitem[Ne]{Ne} R. J. Newton, \emph{On Lusternik--Schnirelmann category of connected sums}, arXiv:1205.0216.
+\bibitem[Ru1]{Ru1} Yu. B. Rudyak, \emph{On category weight and its applications}, Topology 38 (1999), 37--55.
+\bibitem[Ru2]{Ru2} Yu. B. Rudyak, \emph{Maps of degree 1 and Lusternik--Schnirelmann category}, Topology Appl. 221 (2017), 225--230; arXiv:1605.07093.
+\bibitem[Sch]{Sch} P. A. Schweitzer, \emph{Secondary cohomology operations induced by the diagonal mapping}, Topology 3 (1965), 337--355.
+\bibitem[To]{To} H. Toda, \emph{Composition methods in homotopy groups of spheres}, Ann. of Math. Stud. 49, Princeton Univ. Press, 1962.
+\bibitem[YHLMMO]{Art} J. Yang, Y. Hirato, J. Lee, T. Miyauchi, J. Mukai, M. Ohara, \emph{The art of Toda brackets: a journey through the homotopy groups of $SO(n)$ in degrees 23--29}, arXiv:2610.28447.
+\end{thebibliography}
+\end{document}

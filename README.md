@@ -45,6 +45,7 @@ Read the papers. Run the checks. Challenge the results.
 | [Collisionless radiation from every direction excludes imprisoned Cauchy horizon generators](projects/radiation-chronology-protection/) | General relativity; differential geometry | Preprint | [Publication](https://doi.org/10.5281/zenodo.25536098) · [Verification](projects/radiation-chronology-protection/lean/) |
 | [Schwarzschild maximizes black-hole temperature at fixed area under energy conditions](projects/hottest-black-hole/) | General relativity; differential geometry | Preprint | [Publication](https://doi.org/10.5281/zenodo.25540810) · [Verification](projects/hottest-black-hole/paper/checks/) |
 | [At two-server half load, a cx⁻² service tail gives a 3c²x⁻² log x waiting-time tail](projects/foss-half-load-asymptotics/) | Queueing theory; probability | Preprint | [Publication](https://doi.org/10.5281/zenodo.25571699) · [Verification](projects/foss-half-load-asymptotics/lean/) |
+| [Degree-one maps can raise the Lusternik-Schnirelmann category](projects/rudyak-degree-one/) | Algebraic topology; geometric topology | Preprint | [Publication](https://doi.org/10.5281/zenodo.25580902) · [Verification](projects/rudyak-degree-one/verify.py) |
 
 ## Beyond
 
