@@ -1,0 +1,141 @@
+\section{Summation over the age ranges}\label{sec:sum}
+Write $B_0=H(x)^{m+1}$ and $B_1=H(T)^m$. At integer load $B_0$ is the scale for bounded ages.
+We first estimate $S_L(h)$, then use the long-age bounds and the fluid limit to recover the delay probability.
+
+\subsection{Critical ages and the power error}
+For fixed $0<r<1$, the part of $S_L(h)$ with $n\ge rT$, divided by $B_1$, converges to
+\begin{equation}\label{eq:kr}
+ K_r(h)=\int_r^\infty t^{-p-1}\PP(t^{1/d}M>kh)\,dt.
+\end{equation}
+Use step functions on a mesh of width $1/T$. For $n/T\to t$, the tail ratio factor tends to $t^{-p}$,
+and the probability factor converges by Lemma~\ref{lem:critical} at all but countably many $t$ giving threshold atoms.
+The ratio bounds give an integrable majorant $Ct^{-p-1+\zeta}$ at infinity for $0<\zeta<p$.
+They give a bounded majorant on compact subsets of $[r,\infty)$.
+
+If $p<1$, then $\alpha<2$ and $TF(x)=1$. Apply \eqref{eq:power} along $n/T\to t$ to bound the limiting probability at zero by $O_h(t)$.
+The bound applies even at a threshold atom since the event $\{t^{1/d}M>kh\}$ is open.
+Thus $K_0(h)$ is finite in this case. If $\alpha\ge2$, Brownian reflection gives $M$ the law of an absolute standard normal,
+and $K_0(h)$ is finite for every $p>0$. In these cases nonnegative integration gives
+\begin{equation}\label{eq:kzero}
+ K_0(h)=\frac{1}{p}\E[(M/(kh))^{dp}].
+\end{equation}
+For each realized $M>0$, the inner integral is over $t>(kh/M)^d$. If $M=0$, it contributes zero.
+Both suprema have positive probability of being positive. For the stable process use the integrable centered nonconstant terminal variable.
+
+For $Lx<n<rT$, \eqref{eq:power} bounds the sum by
+\begin{equation}\label{eq:bandbound}
+ C_hF(x)\sum_{Lx<n<rT}H(n)^m+C_h B_1r^{q-p-\zeta},\qquad q>p+1,\quad 0<\zeta<1.
+\end{equation}
+For the second term use $H(n)^m/H(T)^m\le C(n/T)^{-p-\zeta}$ and sum with mesh $1/T$.
+In the first term we can use the integral with endpoints extended by one unit.
+Indeed $H(u)/H(\lfloor u\rfloor)\to1$ uniformly as $u\to\infty$ by the compact ratio bound.
+
+\subsection{The age sums in the three regimes}
+\paragraph{Below the transition.}
+If $p<1$, then $B_0=o(B_1)$ because $(p+\beta)-\alpha p=\beta(1-p)>0$.
+Take $0<\zeta<1-p$ in \eqref{eq:bandbound}. The service term there is at most
+$C_h F(x)T H(T)^m r^{1-p-\zeta}=C_hB_1r^{1-p-\zeta}$ by the small-ratio bound.
+Thus \eqref{eq:kr} gives $S_L(h)/B_1\to K_0(h)$ by taking $r\downarrow0$.
+
+\paragraph{Above the transition.}
+For $p>1$, the service term in \eqref{eq:bandbound} is at most $C_hB_0 L^{1-p+\zeta}$ for $0<\zeta<p-1$.
+We first use this bound to prove finiteness of $C_{m+1}$. Fix $\eps,K$ and $L_0$ large enough for \eqref{eq:long-upper}.
+Apply its termwise proof to $L_0x<n\le Lx$ for fixed $L>L_0$.
+The service term is bounded by $C B_0 L_0^{1-p+\zeta}$ independently of $L$.
+On this bounded band the power term is $O_L(H(x)^m(x/T)^q)=o(B_0)$ if $q(d-1)>\beta$.
+The other additive errors are $O(B_0)$ independently of $L$ since they can be summed from $L_0x$.
+Divide by $B_0$ and let $x\to\infty$. By \eqref{eq:bounded} this bounds $C(L)-C(L_0)$ independently of $L$.
+Therefore $C(L)\uparrow C_{m+1}<\infty$. Positivity was proved in Section~\ref{sec:bounded}.
+
+For the final sum, \eqref{eq:bandbound} gives an error at most $C_h B_0L^{1-p+\zeta}+C_h B_1r^{q-p-\zeta}$ below $rT$.
+If $m>1$, then $B_1=o(B_0)$ because $dp>p+\beta$. For $d=\alpha$ the difference is $\beta(p-1)$.
+For $d=2$ it is $(m-1)\beta$. The part above $rT$ is negligible relative to $B_0$ for each fixed $r$ by \eqref{eq:kr}.
+This does not use a stable moment of order $dp$.
+If $m=1$, then $\alpha>2$ and the part above $rT$ contributes $B_1 K_r(h)+o(B_1)$.
+In units of $B_0+B_1$, let $L\to\infty$ and $r\downarrow0$. The two error terms vanish and $K_r(h)\to K_0(h)$.
+
+\paragraph{At the transition.}
+For $p=1$, put $G=\int_x^T H(u)^m\,du$. Both $xH(x)^m$ and $TH(T)^m$ are $o(G)$.
+To prove this, fix $A>1$. The integrals over $[x,Ax]$ and $[T/A,T]$ divided by their respective endpoint scales tend to $\log A$.
+The intervals lie in $[x,T]$ for large $x$ because $T/x\to\infty$. Use the uniform ratio limit for $H^m$, of index $-1$.
+Let $A\to\infty$. This proves the two endpoint bounds. In particular $B_0=o(F(x)G)$.
+If $m>1$, then $\alpha<2$ and $B_1=F(x)TH(T)^m=o(F(x)G)$.
+
+For fixed $L,r$, the integral over $[x,Lx]$ is $O_L(xH(x)^m)$.
+The integral over $[rT,T]$ is $O_r(TH(T)^m)$.
+The intermediate band still integrates to $(1+o(1))G$.
+For a fixed squeeze $0<\gamma<h$ and loss tolerance $\eta>0$, choose $L$ large and $r$ small as in Lemma~\ref{lem:critical}.
+Then take $x\to\infty$. The lower bound for the intermediate contribution is
+\[
+ (1-\eta)F(k(h+\gamma)x)(1+o(1))G.
+\]
+The upper bound is
+\[
+ \big(F(k(h-\gamma)x)+\eta F(x)\big)(1+o(1))G+O(B_1r^{q-1-\zeta}).
+\]
+The power error remains separate. Normalize by $F(x)G+B_1$.
+For $m>1$ the long end $n\ge rT$ is negligible for fixed $r$.
+For $m=1$ retain $B_1K_r(h)$ and take $r\downarrow0$ to get $K_0(h)$.
+Let $\eta,\gamma\downarrow0$. The intermediate term is $F(khx)G$ up to arbitrarily small normalized error.
+
+\subsection{The final comparison}
+Put $W=F(kx)G$ in the rows that use $G$. Summarize the preceding estimates as follows:
+\begingroup
+\renewcommand{\arraystretch}{1.4}
+\[
+\begin{array}{c|c|c}
+ \text{regime} & A_x & Q_x(h)\\ \hline
+ p<1 & B_1 & K_0(h)B_1\\
+ p=1,\ m>1 & W & h^{-\alpha}W\\
+ p=1,\ m=1 & W+B_1 & h^{-\alpha}W+K_0(h)B_1\\
+ p>1,\ m>1 & B_0 & 0\\
+ p>1,\ m=1 & B_0+B_1 & K_0(h)B_1
+\end{array}
+\]
+\endgroup
+For each row $B_0/A_x$ and $B_1/A_x$ are bounded. For fixed $h>0$ the band estimates give
+\[
+ \lim_{L\to\infty}\limsup_{x\to\infty}\frac{|S_L(h)-Q_x(h)|}{A_x}=0.
+\]
+For the intermediate row with $m=1$ this uses both scales. The limits in $L$ and $r$ use fixed squeeze and loss tolerance first.
+For all larger $L$ and smaller fixed $r$, the same uniform band bound holds. Then remove the power error and the squeeze.
+No ratio of two leading terms needs to converge.
+
+Apply \eqref{eq:long-lower} and \eqref{eq:long-upper} with $\eps,K$ fixed.
+Take $x\to\infty$ first and $L\to\infty$ second. The additive errors, divided by $B_0$, are bounded in the limit by
+$O_{\eps,\delta,K}(L^{-p}+L^{-p-\beta})$, since $H(Lx)/H(x)\to L^{-\beta}$.
+They vanish in units of $A_x$. The bounded-age part gives $C_{m+1}B_0$ when $p>1$.
+For $p\le1$ it is negligible since $C(L)$ is finite for fixed $L$ and $B_0=o(A_x)$.
+The probability of a large delay with fewer than $m$ coarse marks is also negligible by Section~\ref{sec:bounded}.
+
+Now let $K\to\infty$ and $\eps\downarrow0$. The long-age factors $(1\pm\eps)^{-m\alpha}$ tend to one.
+Also $Q_x(1-\eps)-Q_x(1)=o(A_x)$ in this limit since the factors in $Q_x$ are powers of $h$.
+Thus the tail equals $b_mQ_x(1)$ plus the bounded-age term when used, with error $o(A_x)$.
+The used coefficients are positive and finite, so this additive estimate gives \eqref{eq:general-equivalent}.
+
+\section{Evaluation at two-server half load}\label{sec:two}
+Here $m=k=b_m=1$. For $1<\alpha<2$, substitute $p=\beta$ and $d=\alpha$ into $J$.
+For $\alpha>2$, we calculate $C_2$. Let $a>b$ be the ages and $u,v$ the sizes.
+At the younger assignment the older job leaves $w=(u-a+b)_+$ on one server.
+Equation~\eqref{eq:fluid} gives a terminal minimum above one precisely when
+\[
+ (b+1-w)_++(b+1-v)_+<b.
+\]
+This is equivalent to $w>1$, $v>1$, and $b<w+v-2$.
+Integrate over $a-b$ at fixed $w>1$ to get $w^{-\alpha}\,dw$.
+Then integrate over $b$ to obtain
+\[
+ C_2=\int_1^\infty\!\int_1^\infty w^{-\alpha}\alpha v^{-1-\alpha}(w+v-2)\,dv\,dw
+     =\frac{1}{\beta(\beta-1)}+\frac{1}{\beta^2}.
+\]
+The contributions from $w-1$ and $v-1$ give the two fractions. This yields the case $\alpha>2$ in Theorem~\ref{thm:half}.
+
+For $\alpha=2$, $p=1$ and $\E M^2=1$. Hence $J=H(T)$ and the intermediate term is $F(x)\int_x^T uF(u)\,du$.
+If $F(x)\sim cx^{-2}$, the truncated second moment satisfies $V(x)\sim2c\log x$.
+Thus $T\sim x^2/(2c\log x)$, and
+\begin{align*}
+ F(x)\int_x^T uF(u)\,du&\sim c^2x^{-2}\log(T/x)\sim c^2x^{-2}\log x,\\
+ H(T)&\sim c/T\sim 2c^2x^{-2}\log x.
+\end{align*}
+The tail equivalent for $F(u)$ holds uniformly for $u\ge x$ in this calculation.
+Adding the two terms proves \eqref{eq:quadratic} and completes Theorem~\ref{thm:half}.

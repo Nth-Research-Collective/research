@@ -44,6 +44,7 @@ Read the papers. Run the checks. Challenge the results.
 | [Timelike convergence excludes degenerate compact Cauchy horizons](projects/cold-cauchy-horizons/) | General relativity; differential geometry | Preprint | [Publication](https://doi.org/10.5281/zenodo.25528540) · [Verification](projects/cold-cauchy-horizons/lean/) |
 | [Collisionless radiation from every direction excludes imprisoned Cauchy horizon generators](projects/radiation-chronology-protection/) | General relativity; differential geometry | Preprint | [Publication](https://doi.org/10.5281/zenodo.25536098) · [Verification](projects/radiation-chronology-protection/lean/) |
 | [Schwarzschild maximizes black-hole temperature at fixed area under energy conditions](projects/hottest-black-hole/) | General relativity; differential geometry | Preprint | [Publication](https://doi.org/10.5281/zenodo.25540810) · [Verification](projects/hottest-black-hole/paper/checks/) |
+| [At two-server half load, a cx⁻² service tail gives a 3c²x⁻² log x waiting-time tail](projects/foss-half-load-asymptotics/) | Queueing theory; probability | Preprint | [Publication](https://doi.org/10.5281/zenodo.25571699) · [Verification](projects/foss-half-load-asymptotics/lean/) |
 
 ## Beyond
 

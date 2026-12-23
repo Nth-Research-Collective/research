@@ -1,0 +1,64 @@
+\section{Bounded service ages}\label{sec:bounded}
+Call a job marked at threshold $\delta$ if $B_i>\delta(x+i)$.
+For fixed $\delta>0$, the sum of mark probabilities is $O_\delta(H(x))$ by the tail bounds.
+The count is finite almost surely. The probability of at least $j$ marks is $O_\delta(H(x)^j)$ by independence and a sum over ordered subsets.
+
+Let $m=s-\lfloor\rho\rfloor$. Pick $Q$ large enough that $x^{-Q}=o(H(x)^{s+2})$.
+Use Lemma~\ref{lem:envelope} with $r=s-m+1>\rho$ and $c<1$ to choose a coarse threshold $\delta<1/4$.
+Fewer than $m$ coarse marks contribute only $O(x^{-Q})$ to $\PP(D>x)$.
+Indeed, delete every coarse mark and pad to $m-1$ deletions if necessary. Start empty before the deletions and compare to one $r$-server queue.
+The comparison input has all coarse marks set to zero. The envelope holds for these input-dependent deletions on its simultaneous good event.
+The full minimum is then at most the comparison total $cx$. Pass to the stationary limit. The exclusion also holds at any smaller threshold.
+
+\subsection{Integrating prescribed marks}
+Take a fixed threshold $\delta'>0$. Prescribe $j$ ordered ages and sizes and sum their product laws over ages.
+Scale both ages and sizes by $x$ and divide the measure by $H(x)^j$.
+On bounded rectangles the age mesh has spacing $1/x$, and the service tail differences come from $F(xz)/F(x)\to z^{-\alpha}$.
+Thus the measure converges on those rectangles to $\prod da_i\,\alpha z_i^{-1-\alpha}dz_i$.
+Restrict it to ordered ages and to $z_i>\delta'(1+a_i)$. These restrictions have null boundaries under the limiting measure.
+The mass with an age above $K$ is $O_{\delta'}(K^{-\beta/2})$ by summing the tail bound.
+On bounded ages the mass with a size above $R$ tends to zero as $R\to\infty$.
+This gives convergence of the finite restricted measures. Requiring no additional marks changes the unnormalized mass by
+$O_{\delta'}(H(x)^{j+1})$: sum the product weights over the tuple and one additional age.
+
+Given the pinned sizes alone, the vector before the oldest pin has its proper stationary law and is independent of the pins.
+Its scaled vector tends to zero in probability. Each pinned gap is $o_{\PP}(x)$.
+For any sequence of pinned configurations converging to distinct positive ages and finite positive sizes,
+Lemma~\ref{lem:fluid} applies on each ordinary interval. The scaled terminal minimum converges in probability to $f_j(a,z)$.
+Away from $f_j=1$ and coincident ages, the convergence of the delay test is uniform on compact sets.
+Otherwise there is a sequence of failures with a convergent subsequence, contradicting the preceding sequential convergence.
+The map $f_j$ is continuous and homogeneous of degree one under simultaneous scaling of all ages and sizes.
+Each ray meets $f_j=1$ at most once, so polar integration gives a null level set.
+Remove neighborhoods of the boundary and apply the compact convergence, then use tightness to remove the cutoffs.
+This inserts $\ind_{\{f_j>1\}}$ in the limiting integral. The same argument applies to additional restrictions with null boundaries.
+
+At noninteger load take $j=m$. The exclusion of fewer marks and the bound for more marks make both errors $o(H(x)^m)$.
+Every sufficiently small fixed threshold gives the same probability limit. Let the threshold decrease to zero and use monotone convergence.
+The limit is the finite integral $C_m$ in \eqref{eq:fluid-coeff}.
+
+\subsection{The extra mark at integer load}
+At integer load let $n$ be the age of the $m$th oldest coarse mark, when it exists. Fix $L>1$.
+On $n\le Lx$, a further mark at a finer threshold $\delta_L\le\delta$ is necessary up to $O(x^{-Q})$.
+To see this, suppose that the $m$ oldest coarse marks are the only fine marks. Delete the first $m-1$.
+The stable $(k+1)$-server envelope bounds the retained maximum before the job at $n$ by $c(x+n)$.
+Then delete at $n$, keeping its gap. Compare the remaining $k$ coordinates with an empty critical queue plus at most $c(x+n)$ per coordinate.
+This uses maximum-norm nonexpansion over the remaining $n-1$ inputs. In this interval the service maximum is at most $\delta_L(x+n)$.
+The net input of each suffix is bounded by $(1+k)e(x+n)$ using \eqref{eq:interval}.
+Equation~\eqref{eq:suffix} bounds the total of the empty-start queue by $((k-1)\delta_L+(1+k)e)(x+n)$.
+Choose $c,e,\delta_L$ small enough, with $L$ fixed, for the delay bound to be below $x$.
+
+Apply the integration rule for exactly $m+1$ fine marks, since more marks have negligible mass. This gives
+\begin{equation}\label{eq:bounded}
+ \frac{\PP(D>x,\ n\le Lx)}{H(x)^{m+1}}\longrightarrow C(L).
+\end{equation}
+The integral $C(L)$ is \eqref{eq:fluid-coeff} with $j=m+1$, restricted to configurations with at least $m$ coarse marks and
+with the $m$th oldest coarse mark of age at most $L$. This follows by removing the fine threshold by monotone convergence.
+These extra boundaries are null. Configurations giving $f_{m+1}>1$ with fewer than $m$ coarse marks have zero measure.
+Indeed, at each fine threshold their mass in the integration rule is zero by the coarse exclusion with error $O(x^{-Q})$.
+Remove the fine threshold. Therefore $C(L)\uparrow C_{m+1}$ without yet claiming finiteness of the last integral.
+
+For positivity in either case start with coincident jumps at one positive age and use $\Phi_0$ equal to the identity.
+Make the sizes large enough that the occupied coordinates stay above the others until time zero.
+The number of remaining servers is strictly less than $\rho$. Their fluid workloads grow at a positive rate.
+If no servers remain, all coordinates instead come from the large jumps. Choose the common age and then the sizes so the final minimum exceeds one.
+Split the ages by continuity to get an open set of positive measure. In the integer case take the sizes above the coarse threshold and $L$ larger than the ages.

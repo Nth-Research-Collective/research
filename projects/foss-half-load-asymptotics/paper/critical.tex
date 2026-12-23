@@ -1,0 +1,146 @@
+\section{The critical queue over a finite interval}\label{sec:critical}
+For integer load $k$, start a queue with $k$ servers empty and run it for $N=n-1$ steps.
+The missing step is the last designated arrival in the larger queue. Use $D_j$ and $U_j$ for its minimum and total at epoch $j$.
+Set $X_i=B_i-kA_i$, $S_{i,j}=\sum_{a=i}^{j-1}X_a$, and $R_j=\max_{0\le i\le j}S_{i,j}$.
+Let $P_n(h)=\PP(D_N>hx)$ for $h>0$. This probability depends on $x$ as well as $n$.
+
+\begin{lemma}\label{lem:critical}
+Fix $h>0$ and $q>0$. For $x\le n\le T$, for all large $x$,
+\begin{equation}\label{eq:power}
+ P_n(h)\le C_{h,q}nF(x)+C_{h,q}(n/T)^q.
+\end{equation}
+For $0<\gamma<h$, along $n/x\to\infty$ and $n/T\to0$,
+\begin{equation}\label{eq:single}
+ (1-o(1))nF(k(h+\gamma)x)\le P_n(h)
+ \le nF(k(h-\gamma)x)+o(nF(x))+C_{h,q}(n/T)^q.
+\end{equation}
+For each error tolerance $\eta>0$, there are $L_0$ large and $r_0>0$ small so that the lower loss is at most $\eta$
+and the upper additive error is at most $\eta nF(x)+C_{h,q}(n/T)^q$ throughout $L_0x\le n\le r_0T$ for all large $x$.
+If $n/T\to t\in(0,\infty)$, then $D_N/x$ converges in law to $t^{1/d}M/k$.
+\end{lemma}
+
+\subsection{The small-service error}
+Put $a=n/T<1$. For $0<\xi<1$ and a large fixed $L$, use
+\[
+ Y=\max(-x,\min(X,\xi x)),\qquad \theta=Lx^{-1}\log(1/a).
+\]
+The mean $\E Y$ is at most $\E(-X-x)_+=O(xF(x))$ by tail integration, since $\E X=0$.
+The second moment is at most $V(x)+x^2\PP(|X|>x)$, with $V$ defined in \eqref{eq:time-scale} also for $\alpha<2$.
+For $\alpha<2$, integrate $2u\PP(|X|>u)$ up to $x$ using an exponent error less than $2-\alpha$.
+This gives $\E Y^2=O(x^2 F(x))$. For $\alpha\ge2$, use $x^2F(x)=o(V(x))$.
+Thus in both cases $\E Y^2=O(x^2/T)$ and $TF(x)=O(1)$.
+
+For $-\theta x\le z\le\theta\xi x$, the exponential remainder is at most $z^2 e^{\theta\xi x}/2$.
+For every $l\le N$ this gives
+\[
+ l\log\E e^{\theta Y}\le C_L\big(a\log(1/a)+a^{1-L\xi}\log^2(1/a)\big).
+\]
+When $L\xi<1/2$ the right side is bounded uniformly in $a$.
+Apply the maximal inequality to the exponential martingale of the reversed $Y_i$ increments.
+If a reversed sum exceeds $khx/2$, the martingale exceeds a constant times $\exp(\theta khx/2)$.
+The probability of this event is at most $C_L a^{Lkh/2}$.
+On the event that every $B_i\le\xi x$ we have $X_i\le Y_i$.
+If also $(k-1)\xi<kh/2$, then $D_N>hx$ forces a reversed sum above $khx/2$ by \eqref{eq:suffix}.
+Choose $Lkh/2\ge q$ and then $\xi$ small. The small-service event contributes at most $C_{h,q}(n/T)^q$.
+This includes $n=T$ by enlarging the constant. The union bound on larger services proves \eqref{eq:power}.
+
+\subsection{A single large service on the intermediate band}
+Suppose $n=o(T)$. Removing $|X_i|>x$ has probability cost $O(nF(x))=o(1)$.
+The total removed centering is $O(nxF(x))=o(x)$.
+The centered truncated prefix sums have expected squared maximum $O(nx^2/T)$ by the martingale maximal inequality.
+Thus all ordinary interval sums are $o_{\PP}(x)$ by differences of prefixes.
+The largest ordinary service and gap are $o_{\PP}(x)$, by the union bound at each fixed positive multiple of $x$.
+All these estimates hold uniformly after excluding one service at a deterministic position, retaining its independent gap.
+
+Replace that service by $zx$ for fixed $z>0$. Before the replacement the workload is $o_{\PP}(x)$ by \eqref{eq:suffix}.
+Just after its gap the scaled sorted vector is $(0,\ldots,0,z)+o_{\PP}(1)$.
+If the position leaves at least $\lfloor Cx\rfloor$ ordinary arrivals with $C>z$, apply Lemma~\ref{lem:fluid} over that interval.
+On $k$ servers its root is $C+z/k$, so all scaled coordinates tend to $z/k$.
+The convergence is uniform over eligible positions. The ordinary inputs after each fixed replacement have the same law, and the initial estimates are uniform.
+After the fluid interval the total cannot fall below $zx-o_{\PP}(x)$ by the lower bound on input sums.
+The spread stays $o_{\PP}(x)$. In one update it increases at most to the larger of its previous value and the new service.
+Therefore all ending minima stay positive with probability tending to one. Conservation then gives total $zx+o_{\PP}(x)$ at $N$.
+In particular, the terminal delay divided by $x$ converges to $z/k$.
+
+For the upper bound use $z=k(h-\gamma)$ and take $\xi<z$ in the small-service bound.
+A service above $zx$ costs at most $nF(zx)$ by the union bound.
+If a service in $(\xi x,zx]$ is eligible for the replacement test, replace it by $zx$ and use monotonicity.
+The test exceeds $hx$ with probability $o(1)$ uniformly in its position, independently of the original service there.
+Summing these bounds costs $nF(\xi x)o(1)$. The last $O(x)$ positions cost $O(xF(\xi x))=o(nF(x))$.
+Add the small-service bound. For the lower bound take $z=k(h+\gamma)$ and replace each designated service above $zx$ by $zx$ in its own test.
+Away from the last $O(x)$ positions the test succeeds with probability $1-o(1)$, independently of the original service.
+Pair intersections cost $O((nF(zx))^2)=o(nF(x))$. This proves \eqref{eq:single}.
+
+For fixed $h,\gamma,q,\eta$, failure of the uniform band claim would give a sequence with $n/x\to\infty$ and $n/T\to0$.
+Indeed choose the factor $L_0$ tending to infinity, the factor $r_0$ tending to zero, and a failing $x$ tending to infinity.
+This contradicts \eqref{eq:single}. The constant on the power term does not depend on either band endpoint.
+That term stays separate from the error on the one-service probability.
+
+\subsection{Input maxima at the critical time scale}
+Now let $n/T\to t>0$. For $\alpha\ge2$, truncate at absolute increment size $x$ and center.
+The chance of any removed increment and the total removed mean divided by $x$ are $O(nF(x))=o(1)$.
+The centered increments divided by $x$ have total variance tending to $t$ and sum of fourth moments tending to zero.
+Below $\eta x$ the normalized fourth moments are bounded by $\eta^2$ times the second moments.
+Between $\eta x$ and $x$ the sum is bounded by $n\PP(|X|>\eta x)=o(1)$. Centering adds a vanishing term by the tail-mean bound.
+
+On a fixed mesh, the block sums converge to independent centered normal increments with the corresponding time variances.
+Expand characteristic functions to second order. The sum of third absolute moments vanishes by Cauchy--Schwarz.
+For $b$ equal blocks, the sum of fourth moments of the block sums is $O(1/b)+o(1)$ by independence.
+Apply the fourth-moment maximal inequality within each block and sum these bounds over blocks.
+Let $b\to\infty$. Brownian continuity gives the input maximum limit on $[0,t]$.
+
+For $1<\alpha<2$, retain only $|X|>\eta x$ and center.
+The count of positive retained jumps is binomial with limiting mean $t\eta^{-\alpha}$, so it converges to a Poisson variable.
+Given the count, positions are uniform without replacement and independent of the sizes.
+The scaled sizes have limiting tail $(z/\eta)^{-\alpha}$ for $z>\eta$.
+The probability of any retained negative jump tends to zero.
+The subtracted mean per unit time converges to $\int_\eta^\infty z\alpha z^{-1-\alpha}dz$ by tail integration.
+The negative tail contributes zero to this limit. The maximum and minimum converge for the retained process because its limiting jump times are distinct and interior almost surely.
+
+The omitted centered sum has normalized squared maximal expectation with limsup $O_t(\eta^{2-\alpha-\zeta})$ for $0<\zeta<2-\alpha$.
+This follows by integrating the truncated second moment up to $\eta x$ and applying the maximal inequality.
+The limiting compensated Poisson processes have the same type of bound between two cutoffs, with second moment
+$t\int_0^\eta z^2\alpha z^{-1-\alpha}dz$. Thus they converge uniformly in probability on compact intervals as $\eta\downarrow0$.
+Choose a sequence of summable maximal errors to obtain a right-continuous version with left limits.
+The limit is centered and integrable by $L^2$ convergence of the small-jump differences.
+It is not constant because the jumps above one have a nondegenerate compound Poisson law independent of the remaining increments.
+The jump intensity and compensation show that time scaling by $t$ has the law of size scaling by $t^{1/\alpha}$.
+This constructs the stable process in the theorem and gives the maximum limit and tightness of the range of the input sums.
+
+Reversed increments have the same law as forward increments. In both cases $R_N/x\Rightarrow t^{1/d}M$.
+
+\subsection{From total work to the minimum}
+If $\alpha\ge2$, the largest service is $o_{\PP}(x)$ since $nF(x)=o(1)$.
+The suffix bound and the spread bound then give $kD_N=R_N+o_{\PP}(x)$.
+For $\alpha<2$, the largest service is only $O_{\PP}(x)$.
+The maximum total over every epoch is also $O_{\PP}(x)$ by \eqref{eq:suffix} and tightness of the input range.
+Fix $K$ and restrict to totals at most $Kx$ throughout. The probability of violating this restriction can be made arbitrarily small.
+
+Fix $C>2K+2$, put $l=\lfloor Cx\rfloor$, and call services above $\eta x$ large. For each fixed $\eta>0$ the following conditions hold with probability tending to one.
+\begin{enumerate}
+ \item Each interval of $l$ gaps lasts more than $Kx$. A negative exponential bound and a union bound give failure probability $O(ne^{-c_0x})$ for $c_0>0$.
+ \item No two large services are within $2l$ arrivals, and none is in the last $2l$ arrivals. The failure probabilities are $O(nlF(\eta x)^2)$ and $O(lF(\eta x))$.
+ \item At each large service $i$, all sums $S_{i,j}$ with $1\le j-i\le l$ equal $B_i+o_{\PP}(x)$ uniformly over these positions.
+\end{enumerate}
+The bounds in item 2 vanish since $n=O(T)$, $x/T\to0$, and $TF(\eta x)\to\eta^{-\alpha}$.
+For item 3 and any fixed error tolerance, use the union bound over positions weighted by $F(\eta x)$.
+The gap $A_i$ and the next $l$ ordinary prefix sums are independent of $B_i$.
+Their maximum divided by $x$ tends to zero in probability by integrability and the uniform law of large numbers.
+Since $nF(\eta x)$ stays bounded, this proves the uniform assertion without conditioning on the other good events.
+
+On the restricted event, a coordinate positive at epoch $j$ whose last assignment was at $i<j$ must have $j-i\le l$.
+Otherwise at least $l$ gaps after epoch $i+1$ have elapsed without a new assignment.
+At $i+1$, after the assigned job's own gap, the coordinate was at most $Kx$, so item 1 makes it empty at $j$.
+At the last zero minimum $j\le N$, we have $U_N=U_j+S_{j,N}$.
+Every coordinate that last received an ordinary service is at most $\eta x$ at that zero.
+At most one positive coordinate last received a large service, by item 2 and the age bound.
+If there is no such coordinate, then $U_N\le R_N+k\eta x$.
+If there is one from position $i$, its residual at $j$ is at most $B_i$ by the last-assignment bound.
+Item 3 supplies $S_{i,j}=B_i+o_{\PP}(x)$. Use the suffix from $i$ rather than the suffix from $j$ to obtain
+\[
+ U_N\le B_i+k\eta x+S_{j,N}\le R_N+k\eta x+o_{\PP}(x).
+\]
+At $N$ no positive coordinate has a large last assignment by items 1 and 2.
+Its spread is therefore at most $\eta x$. Combining the two comparisons gives $|kD_N-R_N|\le 2k\eta x+o_{\PP}(x)$ on the restricted event.
+Choose $K$ large and then $\eta$ small to make the normalized error arbitrarily small in probability.
+This proves the last assertion of Lemma~\ref{lem:critical}.

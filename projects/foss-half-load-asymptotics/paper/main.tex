@@ -1,0 +1,285 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,array,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\theoremstyle{remark}
+\newtheorem{example}{Example}[section]
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\codeurl}{https://github.com/Nth-Research-Collective/research/tree/main/projects/foss-half-load-asymptotics}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks[2]
+
+\title{At two-server half load, a \texorpdfstring{$cx^{-2}$}{cx^-2} service tail gives a
+\texorpdfstring{$3c^2x^{-2}\log x$}{3c^2 x^-2 log x} waiting-time tail}
+\author{Ian D'Ambrosio\\Nth Research Collective\thanks{\texttt{ian@nthresearch.org}}}
+\date{December 2026}
+\hypersetup{pdftitle={At two-server half load, a cx^-2 service tail gives a 3c^2 x^-2 log x waiting-time tail},pdfauthor={Ian D'Ambrosio}}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+In a half-loaded two-server FCFS queue with unit mean interarrival gaps, unit mean service times, service tail $cx^{-2}(1+o(1))$, and a lighter gap tail, the stationary waiting-time tail satisfies $\PP(D>x)\sim 3c^2x^{-2}\log x$.
+More generally, we derive exact stationary waiting-time tail equivalents for every fixed server count $s\ge 1$, every stable offered load $\rho\in(0,s)$, and every regularly varying service tail of index $-\alpha$ with $\alpha>1$ and arbitrary slow variation (assuming a lighter gap tail at integer loads).
+Of these, the single-server case is classical (Pakes, Veraverbeke) and the noninteger-load two-server cases are known (Foss and Korshunov).
+At integer load $\rho=k$, a transition occurs at $\alpha=1+1/(s-k)$: critical-queue excursions alone determine the tail below it, bounded-age fluid blockages determine it above when $s-k\ge2$, and for $s-k=1$ the equivalent above it keeps both their term and the critical-queue term.
+At the transition two distinct age ranges can both contribute to the leading constant (yielding $c^2$ and $2c^2$ in the quadratic two-server case).
+This covers the half-loaded two-server setting posed by Foss in 2009, for regularly varying service tails with every $\alpha>1$, under an added condition that Foss does not impose: the gap tail is lighter than the service tail.
+The proof separates services with ages comparable to the delay from older services that leave a critical queue behind them, and the full main theorem is formalized in Lean~4.
+\end{abstract}
+
+\section{The half-load result and its extension}
+In a first-come, first-served (FCFS) queue with two unit-speed servers, half load means that one server can
+handle the average input but has no spare capacity. Foss \cite[Section 1.3(i)]{Foss} asked in 2009 for an exact
+stationary waiting-time tail in this setting, at least for one subexponential service law. Every answer given here
+assumes in addition that the gap tail is lighter than the service tail; Foss does not impose this condition. Foss and Korshunov
+\cite{FK06} found exact equivalents away from half load, and \cite{FK12} established order bounds for general
+server counts at noninteger load. Blanchet and Murthy \cite[Theorem 1]{BM} proved order bounds at half load for
+exponents above two and for pure powers below two; their theorem omits exponent two, general slow variation
+below two, explicit constants, and larger server counts. Here we evaluate the exact waiting-time tail equivalent across all
+fixed server counts $s\ge 1$, all stable loads $\rho\in(0,s)$, and all regularly varying service tails with
+$\alpha>1$, including the $\alpha=2$ boundary where two age ranges contribute to the constant. At integer loads we
+assume that the gap tail is lighter than the service tail. The single-server case $s=1$ is classical
+\cite{Pakes,Veraverbeke}, and the noninteger two-server cases are known \cite[Theorems~1 and~2]{FK06}.
+
+Use the mean interarrival time as the time unit. There are $s\ge1$ identical unit-speed servers.
+The interarrival gaps and service times form independent i.i.d. sequences of nonnegative random variables.
+Let $A$ be a generic gap and $B$ a generic service time, with
+\[
+ \E A=1,\qquad \rho=\E B\in(0,s),\qquad
+ F(x)=\PP(B>x)=x^{-\alpha}\ell(x),\qquad \alpha>1.
+\]
+Here $\ell$ is slowly varying. At integer load $\rho=k$ assume $\PP(A>x)=o(F(x))$.
+No gap-tail assumption is required at noninteger load. Let $D$ be the stationary waiting time at an arrival.
+Put $\beta=\alpha-1$ and $H(x)=xF(x)$.
+
+At integer load write $d=\min(\alpha,2)$ and set
+\begin{equation}\label{eq:time-scale}
+ V(x)=\E[(B-kA)^2\ind_{\{|B-kA|\le x\}}],\qquad
+ T=T(x)=\begin{cases}1/F(x),&\alpha<2,\\ x^2/V(x),&\alpha\ge2.\end{cases}
+\end{equation}
+Let $M$ be the supremum on $[0,1]$ of standard Brownian motion if $\alpha\ge2$.
+Otherwise let $M$ be the supremum of the mean-zero spectrally positive $\alpha$-stable process
+with L\'evy measure $\alpha z^{-1-\alpha}\,dz$ on $z>0$.
+
+\begin{theorem}[Half load]\label{thm:half}
+Suppose $s=2$ and $\rho=1$. Then
+\[
+ \PP(D>x)\sim
+ \begin{cases}
+  \dfrac{\E M^{\alpha\beta}}{\beta}H(T), &1<\alpha<2,\\[4pt]
+  F(x)\displaystyle\int_x^T uF(u)\,du+H(T), &\alpha=2,\\[5pt]
+  \left(\dfrac{1}{\beta(\beta-1)}+\dfrac{1}{\beta^2}\right)H(x)^2
+  +\dfrac{\E M^{2\beta}}{\beta}H(T), &\alpha>2.
+ \end{cases}
+\]
+In particular, if $F(x)\sim cx^{-2}$ for $0<c<\infty$, then
+\begin{equation}\label{eq:quadratic}
+ \PP(D>x)\sim 3c^2x^{-2}\log x.
+\end{equation}
+\end{theorem}
+
+The two terms at exponent two give $c^2$ and $2c^2$ in units of $x^{-2}\log x$.
+The first comes from service ages between $x$ and the critical time scale $T$.
+The second comes from service ages of order $T$. The boundary does not require a finite service variance.
+
+\subsection{The fluid coefficient}
+For $t>0$ and a sorted nonnegative vector $w=(w_1,\ldots,w_s)$, solve
+\begin{equation}\label{eq:fluid}
+ \sum_{i=1}^s(y-w_i)_+=\rho t,\qquad
+ \Phi_t(w)_i=\max(w_i,y,t)-t.
+\end{equation}
+The positive right side gives a unique $y$. Time consumes $t$ units from each coordinate, with a floor at zero.
+Ordinary input raises the smaller coordinates together until it supplies $\rho t$ units of work.
+For example, if $s=3$, $\rho=5/2$, $w=(0,0,4)$ and $t=2$, then $y=5/2$ and $\Phi_t(w)=(1/2,1/2,2)$.
+
+At a specified jump, add the job size to a least coordinate and sort. For $a_1>\cdots>a_j>0$ and $z_i>0$,
+start empty at time $-a_1$ and add jobs of size $z_i$ at time $-a_i$. Use $\Phi_t$ between jumps and from the last jump to time zero.
+Let $f_j(a,z)$ be the final minimum. Define
+\begin{equation}\label{eq:fluid-coeff}
+ C_j=\int_{a_1>\cdots>a_j>0,\ z_i>0}
+       \ind_{\{f_j(a,z)>1\}}\prod_{i=1}^j da_i\,\alpha z_i^{-1-\alpha}dz_i .
+\end{equation}
+There is no factorial in this integral because the ages are ordered.
+
+\begin{theorem}[All fixed server counts]\label{thm:general}
+At noninteger load put $m=s-\lfloor\rho\rfloor$. Then $\PP(D>x)\sim C_m H(x)^m$.
+
+At integer load $\rho=k$, put $m=s-k$, $p=m\beta$ and $b_m=1/((m-1)!\beta^{m-1})$.
+For the terms that are used, define
+\begin{equation}\label{eq:critical-coeff}
+ J=\frac{b_m}{p}\E[(M/k)^{dp}]H(T)^m,
+ \qquad I=b_mF(kx)\int_x^T H(u)^m\,du.
+\end{equation}
+Then
+\begin{equation}\label{eq:general-equivalent}
+ \PP(D>x)\sim
+ \begin{cases}
+   J, & p<1,\\
+   I+\ind_{\{m=1\}}J, & p=1,\\
+   C_{m+1}H(x)^{m+1}+\ind_{\{m=1\}}J, & p>1.
+ \end{cases}
+\end{equation}
+Every constant used is positive and finite. Omit unused terms before evaluating their constants.
+\end{theorem}
+
+At noninteger load, Foss and Korshunov \cite[Remark after Theorem~7.2]{FK12} had already written that, for a
+regularly varying service tail, an exact equivalent of this form (a positive finite constant times $H(x)^m$)
+``seems to be correct''. They did not prove it and gave a hint for a plausible proof.
+Theorem~\ref{thm:general} proves this equivalent and gives the constant $C_m$.
+
+For a family of examples, take $A$ uniform on $[1/2,3/2]$ and $B=\rho(\alpha-1)Y/\alpha$ independently.
+Here $\PP(Y>u)=u^{-\alpha}$ for $u\ge1$, with $Y\ge1$.
+Then $\E B=\rho$, and the gap tail is eventually zero for every load in the theorem.
+
+\paragraph{Related results.}
+The noninteger two-server cases recover the equivalents in \cite[Theorems~1 and~2]{FK06}, and the general noninteger theorem
+evaluates the exact constant on the scale bounded in \cite{FK12}. Delay moment conditions for FIFO multiserver
+queues are studied in \cite{SV} (see also \cite{SW} on multiserver/single-server duality).
+Henriksson \cite{Henriksson} gives finite-history formulas and moment criteria for Poisson arrivals, not an
+evaluation of the large-delay tail.
+Sample-path large deviations for multiple heavy-tailed jumps are developed by Rhee, Blanchet, and Zwart
+\cite{RBZ} for scaled random walks and L\'evy processes, rather than stationary multiserver FCFS delay
+equivalents at integer load.
+We do not claim priority for answering Foss's question, which is answered here only under the gap condition that
+Foss does not impose. We also claim no priority for the single-server case \cite{Pakes,Veraverbeke}, the
+noninteger two-server cases \cite[Theorems~1 and~2]{FK06}, or the two-server, integer-load-$1$, pure-power case with
+$1<\alpha<2$. Our new exact equivalents are as follows. At integer load, under the gap condition, they cover two
+servers at $\alpha\ge2$ (including the $3c^2x^{-2}\log x$ law) and at $1<\alpha<2$ beyond the pure-power case,
+and all server counts $s\ge 3$. At noninteger load with $s\ge 3$, the remark after \cite[Theorem~7.2]{FK12}
+already expected the equivalent. Our new part there is its proof and the constants $C_m$.
+
+\paragraph{Proof structure.}
+The full-past bound in Section~\ref{sec:foundation} shows that a large delay needs several exceptional services;
+deleting one coordinate per exceptional service leaves a stable or critical queue.
+Section~\ref{sec:bounded} evaluates ages of order $x$ by the fluid map.
+Section~\ref{sec:critical} controls the finite critical queue, establishing a uniform intermediate-band bound
+with separated power error and, for $\alpha<2$ where the largest service is $\Theta_{\PP}(x)$, a spacing and
+prefix-sum reduction showing $|kD_N-R_N|=o_{\PP}(x)$.
+Section~\ref{sec:long} deletes older jobs and combines rank deletion with a uniform stable envelope to clear
+undersized blockers below $(1-\eps)i_j$ by age $\lfloor\eps n/4\rfloor$ while accounting for start delay.
+Section~\ref{sec:sum} proves finiteness of $C_{m+1}$ for $p>1$ from prelimit bounded-band bounds (without
+circularity) and sums all age ranges without assuming converging scale ratios.
+Section~\ref{sec:two} evaluates the two-server constants; there is no appendix, and Section~\ref{sec:verify}
+covers the Lean~4 formalization and finite replay.
+
+\input{foundations}
+\input{bounded}
+\input{critical}
+\input{long-ages}
+\input{summation}
+
+\section{Verification, code, and disclosure}\label{sec:verify}
+The Lean 4 formalization and finite-control replay accompany this paper at
+\begin{center}\vspace{-4pt}\small\url{\codeurl}.\vspace{-4pt}\end{center}
+
+\subsection{Lean 4 formalization}
+The standalone Lake project in the \texttt{lean/} subdirectory pins Lean~4.32.2 and Mathlib.
+Four specification files (\texttt{QueueInput.lean}, \texttt{Fluid.lean}, \texttt{Critical.lean}, and
+\texttt{Challenge.lean}) freeze all definitions and the joint statement \texttt{Challenge.frozen} covering
+Theorems~\ref{thm:half} and \ref{thm:general} before any proof file is imported.
+Thirty-five proof modules assemble \texttt{Solution.answer} of type \texttt{Challenge.frozen}, and
+\texttt{InputWitness.lean} exhibits concrete nondegenerate product probability spaces (using
+$\mathrm{Uniform}[0,2]$ gaps and Pareto services, a unit-mean variant of the bounded-gap family in Section~1)
+satisfying all hypotheses simultaneously. Table~\ref{tab:lean} maps the paper statements to the main Lean
+modules and declarations.
+
+\begin{table}[!ht]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{0.92}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l@{\hspace{4pt}}l@{}}
+\toprule
+Paper statement & Module and declaration \\
+\midrule
+Full theorem (Thms.~\ref{thm:half}--\ref{thm:general}) & \texttt{Challenge.frozen}, \texttt{Solution.answer} \\
+Empty-past finiteness (Sec.~\ref{sec:foundation}) & \texttt{StationaryLimit.wait\_lt\_top\_ae} \\
+Queue recursion (Sec.~\ref{sec:foundation}) & \texttt{StationaryLimit.emptyLimit\_shift\_ae} \\
+Shift-invariant delay law (Sec.~\ref{sec:foundation}) & \texttt{StationaryLimit.wait\_shift\_identDistrib} \\
+Pathwise step of Lem.~\ref{lem:fluid} & \texttt{FluidPath.runFrom\_fluid\_tendsto} \\
+Coarse-mark exclusion (Sec.~\ref{sec:bounded}) & \texttt{CoarseMarks.coarse\_marks\_exclusion\_prob} \\
+Noninteger tail (Thm.~\ref{thm:general}) & \texttt{NonintegerTails.nonintegerTails\_proved} \\
+Bounded-age limit (Sec.~\ref{sec:bounded}) & \texttt{BoundedAges.integer\_bounded\_ages\_limit} \\
+Critical power bound (Lem.~\ref{lem:critical}) & \texttt{CriticalQueue.critical\_power\_bound} \\
+Critical band bound (Lem.~\ref{lem:critical}) & \texttt{CriticalQueueBand.critical\_band\_uniform} \\
+Critical weak limit (Lem.~\ref{lem:critical}) & \texttt{CriticalQueueLimit.critical\_weak\_limit\_at\_cont} \\
+Critical law existence (Sec.~\ref{sec:critical}) & \texttt{CriticalLawStableExist.exists\_criticalLaw\_all} \\
+Long-age lower bound (Sec.~\ref{sec:long}) & \texttt{LongAgesLower.long\_ages\_lower} \\
+Long-age upper bound (Sec.~\ref{sec:long}) & \texttt{LongAgesUpper.long\_ages\_upper} \\
+Finiteness of $C_{m+1}$ (Sec.~\ref{sec:sum}) & \texttt{Summation.fluidCoefficient\_lt\_top\_of\_p\_gt\_one} \\
+Integer-load tails (Thm.~\ref{thm:general}) & \texttt{Summation.integerTails\_proved} \\
+Thm.~\ref{thm:half} from \ref{thm:general} (Sec.~\ref{sec:two}), & \texttt{HalfLoadBridge.halfLoadTails\_of\_integerTails} \\
+\quad given $\E M^2=1$ at $\alpha=2$ & \texttt{CriticalMoments.criticalMoment\_gaussian\_one\_two} \\
+Half-load witness at $\alpha=2$ & \texttt{InputWitness.halfLoad\_alpha2\_witness} \\
+Witness: $s=2$, $\rho=3/2$, $\alpha=2$ & \texttt{InputWitness.noninteger\_witness} \\
+\bottomrule
+\end{tabular}
+\caption{Paper statements and Lean 4 entries in \texttt{lean/}, formatted as \texttt{Module.declaration}; apart from \texttt{Challenge.frozen} and \texttt{Solution.answer}, declarations live in namespace \texttt{FossHalfLoad}.}
+\label{tab:lean}
+\end{table}
+
+To check the formalization from the \texttt{lean/} directory, run:
+\begin{verbatim}
+lake build Challenge Verify InputWitness
+\end{verbatim}
+Each target can also be built separately in order (\texttt{lake build Challenge} first builds the
+frozen specification before any proof file). The target \texttt{Verify} compiles \texttt{Verify.lean},
+which checks
+\begin{verbatim}
+example : Challenge.frozen.{u} := @Solution.answer.{u}
+\end{verbatim}
+and prints the transitive axioms of \texttt{Solution.answer}; only the standard Lean axioms
+\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound} are used, with no \texttt{sorry},
+custom axioms, or overrides. The third target checks the nondegenerate witnesses for half load and
+noninteger load.
+
+Two modeling conventions in the formalization should be noted.
+First, \texttt{QueueInput.wait} defines the delay as the empty-past supremum. In \texttt{StationaryLimit.lean},
+\texttt{wait\_lt\_top\_ae}, \texttt{emptyLimit\_shift\_ae}, and \texttt{wait\_shift\_identDistrib} prove that
+this limit is almost surely finite, obeys the Kiefer--Wolfowitz recursion, and is shift-invariant in law,
+whereas uniqueness among causal stationary laws is proved analytically in Section~\ref{sec:foundation} and is
+not part of \texttt{Challenge.frozen}.
+Second, in \texttt{Critical.lean}, the critical limit process is indexed by rational times in $[0,1]$;
+for right-continuous paths its supremum has the same law as the continuous-time supremum in Theorem~\ref{thm:half}.
+
+\subsection{Finite replay and research-system disclosure}
+The accompanying finite-control package in \texttt{replay/} (also bundled as the archive
+\texttt{queue-delay-replay.zip}) uses only the Python standard library. Run
+\texttt{python3 -I -B verify.py} in that directory. It tests exact finite path comparisons, forcing
+blocks, fluid examples, and closed-form coefficient identities, not the asymptotic probability limits.
+
+Beyond, operated by Nth Research Collective, assisted in developing and checking the proof, formalizing it in
+Lean~4, and preparing the manuscript and replay. The author accepts responsibility for the paper.
+
+\begin{thebibliography}{10}
+\small\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{Foss} S. Foss. Some open problems related to stability. 2009.
+  \href{https://arxiv.org/abs/0909.0462}{arXiv:0909.0462}.
+\bibitem{FK06} S. Foss and D. Korshunov. Heavy tails in multi-server queue.
+  \emph{Queueing Systems} 52 (2006), 31--48. \href{https://arxiv.org/abs/1303.4705}{Author version}.
+\bibitem{FK12} S. Foss and D. Korshunov. On large delays in multi-server queues with heavy tails.
+  \emph{Mathematics of Operations Research} 37 (2012), 201--218.
+  \href{https://arxiv.org/abs/1104.3192}{Author version}.
+\bibitem{BM} J. Blanchet and K. Murthy. Tail asymptotics for delay in a half-loaded GI/GI/2 queue with heavy-tailed job sizes.
+  \emph{Queueing Systems} 81 (2015), 301--340. \href{https://arxiv.org/abs/1502.04431}{Author version}.
+\bibitem{Pakes} A. G. Pakes. On the tails of waiting-time distributions.
+  \emph{Journal of Applied Probability} 12 (1975), 555--564. \href{https://doi.org/10.2307/3212870}{doi:10.2307/3212870}.
+\bibitem{Veraverbeke} N. Veraverbeke. Asymptotic behaviour of Wiener-Hopf factors of a random walk.
+  \emph{Stochastic Processes and their Applications} 5 (1977), 27--37.
+  \href{https://doi.org/10.1016/0304-4149(77)90047-3}{doi:10.1016/0304-4149(77)90047-3}.
+\bibitem{SV} A. Scheller-Wolf and R. Vesilo. Structural interpretation and derivation of necessary and sufficient conditions for delay moments in FIFO multiserver queues.
+  \emph{Queueing Systems}, 2006. \href{https://doi.org/10.1007/s11134-006-0068-1}{DOI}.
+\bibitem{SW} A. Scheller-Wolf. A multi-server/single-server duality.
+  \emph{Queueing Systems}, 2022. \href{https://doi.org/10.1007/s11134-022-09822-2}{DOI}.
+\bibitem{Henriksson} A. Henriksson. Exact performance and delay moments in the M/G/k queue
+  (Zenodo deposit \emph{Queue-delay-v1-revised}). 2026.
+  \href{https://doi.org/10.5281/zenodo.25361241}{doi:10.5281/zenodo.25361241}. Not peer reviewed.
+\bibitem{RBZ} C.-H. Rhee, J. Blanchet, and B. Zwart. Sample path large deviations for L\'evy processes and random walks with regularly varying increments.
+  \emph{The Annals of Probability} 47 (2019), 3551--3605.
+  \href{https://arxiv.org/abs/1606.02795}{Author version}.
+\end{thebibliography}
+\end{document}

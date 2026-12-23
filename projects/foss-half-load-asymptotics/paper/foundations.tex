@@ -1,0 +1,165 @@
+\section{Comparisons for the full past}\label{sec:foundation}
+At arrival $i$ of age $i$ (that is, $i$ arrivals before observation), pair service $B_i$ with the following gap $A_i$.
+The next workload vector in forward time is
+\begin{equation}\label{eq:update}
+ w\longmapsto\operatorname{sort}\big((w+B_i e_1-A_i\ind)_+\big),
+\end{equation}
+where $e_1$ is the first unit vector and $\ind$ is the all-ones vector.
+The entries are the times from the observation epoch until each server can start another job.
+Sorting preserves coordinatewise inequalities between lists of labeled entries.
+Applying this fact to \eqref{eq:update}, with the same inputs in each queue, proves monotonicity and nonexpansion in maximum norm.
+
+\subsection{Rank deletion and total work}
+Suppose the full queue has $s$ coordinates and the comparison queue has $r\le s$.
+After $s-v$ designated deletions, track the largest $r$ of the lowest $v$ coordinates of the full queue.
+Initially $v=s$. At an ordinary arrival, the lowest $v$ updated entries are bounded by the sorted subset
+$(w_1+B_i,w_2,\ldots,w_v)$ before subtracting the gap. Write $j=v-r$.
+If $j=0$, the subset gives the usual update of the tracked entries.
+If $j>0$ and $w_1+B_i<w_{j+1}$, the top $r$ in the subset do not change.
+Otherwise these $r$ are $(w_1+B_i,w_{j+2},\ldots,w_v)$ in sorted order.
+In either case they lie below the comparison update, which adds $B_i$ to $w_{j+1}$.
+At a designated arrival with $v>r$, use the subset $(w_2,\ldots,w_v)$ and decrease $v$ by one.
+Its top $r$ are the old comparison list. Apply the gap in both queues.
+Thus the single $r$-server queue bounds the tracked entries at every step if it skips designated services.
+The same subset argument also permits a comparison queue that drops one coordinate at each deletion.
+
+For another bound, label servers and let $g_j$ be elapsed time at epoch $j$ in forward order.
+Each absolute availability, defined as workload plus $g_j$, is nondecreasing.
+In particular the least absolute availability is nondecreasing.
+If a coordinate was last assigned a job at epoch $i<j$, its workload exceeds the minimum at $j$ by at most that job's size.
+Its start time was the minimum absolute availability at $i$, which is no larger than the minimum at $j$.
+An unassigned coordinate only runs down, with a floor at zero.
+Thus for an empty start, the spread at any epoch is at most the largest service so far.
+
+Let $U_N$ be the total work after $N$ steps on $r$ servers from empty, in forward order with indices $0,\ldots,N-1$.
+Put $B_N^*=\max_{i<N} B_i$ and $R_N=\max_{0\le j\le N}\sum_{i=j}^{N-1}(B_i-rA_i)$, including the empty maximum at $N=0$.
+The total changes by $B_i-rA_i$ plus a nonnegative floor correction. The correction vanishes if the ending minimum is positive.
+At the last zero minimum the total is bounded by $(r-1)B_N^*$, by the last-assignment bound.
+Summing from there, or from any suffix for the lower bound, gives
+\begin{equation}\label{eq:suffix}
+  R_N\le U_N\le R_N+(r-1)B_N^*.
+\end{equation}
+These comparisons allow zero gaps, zero services, and ties.
+
+\subsection{A uniform envelope for stable queues}
+\begin{lemma}\label{lem:envelope}
+Fix an integer $r>\rho$, $Q>0$, and $0<c<\min(1,r-\rho)$.
+For sufficiently small $\delta>0$, replace $B_i>\delta(x+i)$ by zero.
+Outside one event of probability $O(x^{-Q})$, the total work at every age $j\ge0$ is at most $c(x+j)$.
+This holds for all empty starts, and for any start at age $h$ with maximum at most $c(x+h)/(2r)$.
+The same event permits further replacements by zero. With the original input and $Q>\beta+1$, the error is $O(H(x))$.
+\end{lemma}
+\begin{proof}
+Write $Y_a=B_a\ind_{\{B_a\le\delta(x+a)\}}$ for the truncated service.
+For a fixed small $e>0$, we first obtain, for every $i>j\ge0$,
+\begin{equation}\label{eq:interval}
+ \sum_{a=j+1}^i Y_a\le \rho(i-j)+e(x+i),\qquad
+ \sum_{a=j+1}^i A_a\ge i-j-e(x+i).
+\end{equation}
+For services choose $1<b<\min(2,\alpha)$, so that $\E B^b<\infty$.
+With $u=x+i$ and $\theta=L\log(u)/u$, the inequality $e^z-1-z\le C_b z^b e^z$ for $z\ge0$ gives
+\[
+ \log\E e^{\theta Y_a}\le\theta\rho+C\theta^b u^{L\delta}.
+\]
+Choose $Le>Q+2$, then $L\delta<b-1$. There are at most $u$ terms, so the sum of remainders is $o(1)$.
+The first bound fails on a given interval with probability at most $C u^{-Le}$.
+For gaps choose $\lambda>0$ with $\log\E e^{-\lambda A}+\lambda\le e\lambda/2$ using $\E A=1$.
+The second bound has failure probability at most $e^{-e\lambda u/2}$ per interval.
+Sum each bound over $i>j\ge0$. The result is $O(x^{-Q})$ simultaneously for all intervals.
+The service bound still holds after further services are set to zero.
+
+Until the first failure of the work bound, a service at age $i$ starts with delay at most $c(x+i)/r$.
+Let $a_0=c/r+\delta+e<1$. At age $j$, any coordinate last assigned such a service is bounded by
+\[
+ \big(a_0(x+i)-(i-j)\big)_+\le a_0(x+j).
+\]
+Use the same bound for unassigned initial coordinates, with $i=h$, since $c/(2r)\le c/r+\delta$.
+This bound holds through the first alleged failure. If the minimum at that age is zero,
+the total is at most $c'(x+j)$ where $c'=\max(c/2,(r-1)a_0)$.
+If it is positive, start from the last zero at age $i$ or the initial age if none.
+The work there is at most $c'(x+i)$. No step ending afterwards has a floor correction.
+Using \eqref{eq:interval}, the total at $j$ is at most
+\[
+ (c'+(1+r)e)(x+i)-(r-\rho)(i-j)\le c(x+j)
+\]
+when $e,\delta$ are small enough that $c'+(1+r)e<c$.
+This excludes any first failure. With the original input, an additional error is the probability of at least one replacement.
+It is at most $\sum_{i\ge1}F(\delta(x+i))=O(H(x))$ by regular variation, as quantified below.
+\end{proof}
+
+\paragraph{Stationary law.}
+Empty starts at earlier ages give an increasing sequence of vectors at age zero.
+Lemma~\ref{lem:envelope} gives an $O(H(x))$ bound for the probability that their supremum exceeds $cx$ in maximum norm.
+As $H(x)\to0$, the limit is finite almost surely. Shifting the inputs defines the same limit at each epoch.
+Continuity of \eqref{eq:update} gives the stationary recursion.
+
+For uniqueness among causal finite stationary laws on $r>\rho$ servers, choose $a,b>0$ with $b<ra$ and
+$\PP(A\ge a)\PP(B\le b)>0$. Such a pair exists since $\E(B-rA)<0$.
+On any block with these bounds, the system with gaps $a$, services $b$, and initial coordinates all $K$
+dominates every initial vector bounded by $K$. Use raw absolute completion times in that deterministic system.
+Its new completion times are nondecreasing. Break ties between equal entries by insertion order.
+Replacing the least raw entry and then taking residuals gives \eqref{eq:update}.
+All initial entries are removed in the first $r$ steps since each new entry exceeds $K$.
+The least raw entry subsequently belongs to the job $r$ steps earlier. Hence the deterministic delays obey
+$D_j=(D_{j-r}-(ra-b))_+$. All delays vanish after a finite epoch.
+After that epoch, wait until elapsed time exceeds the deterministic maximum at that epoch.
+Every later live job in an actual queue started at its own arrival, and all earlier work has ended.
+The surviving jobs determine the final sorted workloads, independent of the initial vector.
+
+Drive two causal stationary solutions by the same future input. The probability of disagreement cannot increase.
+If it has a positive limit $u$, choose $K$ so that the probability of either maximum exceeding $K$ is less than $u/2$.
+At each block start the probability of disagreement with both maxima bounded is at least $u/2$.
+The favorable block is independent of that event and couples the pair with a fixed positive probability.
+The disagreement probability would decrease by a fixed positive amount at every block, which is impossible.
+This proves uniqueness of the stationary law. For this law the maximum has tail $O(H(x))$.
+
+\subsection{The fluid interval}
+\begin{lemma}\label{lem:fluid}
+For $t>0$, over $tx+o(x)$ ordinary arrivals with initial vector $xw+o_{\PP}(x)$, the terminal vector
+divided by $x$ converges in probability to $\Phi_t(w)$. This holds along deterministic converging interval lengths and starting parameters.
+Use the number of coordinates of $w$ in \eqref{eq:fluid}. The lemma does not require stability.
+\end{lemma}
+\begin{proof}
+In units of $x$, elapsed time tends to $t$ and the service sum tends to $\rho t$ by the law of large numbers.
+The corresponding errors are $o_{\PP}(1)$ uniformly over all prefixes. The largest service is also $o_{\PP}(1)$.
+Let $v_x$ be the terminal minimum absolute availability in these units.
+For a server with initial value $w_i^{(x)}$, its terminal availability lies between $\max(w_i^{(x)},v_x)$
+and that value plus the largest service. The lower bound uses monotonicity. The upper bound uses its last assignment.
+If there is no assignment, its availability is just its initial value raised to elapsed time if necessary.
+These bounds apply also to every intermediate epoch.
+
+On a subsequence where the input estimates hold and $v_x\to v$, write $G(y)=\sum_i(y-w_i)_+$.
+We have $v\ge t$. The service sum and nonnegative floor corrections give $G(v)\ge\rho t$.
+If there was no zero minimum after the start, work conservation gives equality.
+Otherwise take a further subsequence on which the elapsed time at the last zero minimum tends to $u\in[0,t]$.
+The same bounds at that epoch give $G(u)\ge\rho u$, and conservation afterwards gives $G(v)-G(u)=\rho(t-u)$.
+If $v>t$ and $u>0$, convexity with $G(0)=0$ gives $G(v)-G(u)\ge \rho(v-u)>\rho(t-u)$, a contradiction.
+If $v>t$ and $u=0$, then $G(v)=\rho t$. If $v=t$, then $G(t)\ge\rho t$.
+Consequently $v=\max(t,y)$ for the $y$ in \eqref{eq:fluid}. Subtract $t$ from the limiting absolute availabilities.
+All subsequences give the same sorted vector. Boundedness of the availabilities follows from the bounds on input and elapsed time.
+This proves convergence in probability and does not require independence of the initial vector from the input estimates.
+\end{proof}
+
+\subsection{Tail bounds and the critical scale}
+For $u$ on compact positive intervals, $F(ux)/F(x)\to u^{-\alpha}$ uniformly by monotonicity and a finite mesh.
+At ratio two, iterate the bounds from regular variation. For any $\zeta>0$, the ratio for $u\ge1$
+then lies between constant multiples of $u^{-\alpha-\zeta}$ and $u^{-\alpha+\zeta}$ for large $x$.
+Inversion gives the bounds for $u\le1$ when $ux$ is large. We use these bounds also for powers of $H$.
+In particular, a Riemann sum with the integrable upper bound gives $\sum_{i>n}F(i)\sim H(n)/\beta$.
+
+At integer load put $X=B-kA$. Its mean is zero. By independence, for any $z>0$,
+\begin{align*}
+ F((1+z)x)\PP(kA\le zx)&\le\PP(X>x)\le F(x),\\
+ \PP(X<-x)&\le\PP(A>x/k)=o(F(x)).
+\end{align*}
+Let $z\downarrow0$ after $x\to\infty$ to get $\PP(X>x)\sim F(x)$.
+For $\alpha=2$, the identity
+\[
+ V(x)=\int_0^x 2u\PP(|X|>u)\,du - x^2\PP(|X|>x)
+\]
+implies $\liminf V(x)/(x^2F(x))\ge 2\log C-1$ by integrating on $[x/C,x]$ for fixed $C>1$.
+Also $V(tx)-V(x)=O_t(x^2F(x))$ for fixed $t>0$, by bounding the truncated second moment between the two endpoints.
+It follows that $x^2F(x)=o(V(x))$ and $V$ is slowly varying.
+For $\alpha>2$, $V$ increases to the finite positive variance and the same relations hold.
+The denominator in \eqref{eq:time-scale} is positive for large $x$ since $X$ has positive unbounded tail.
+In all cases $T$ varies regularly with exponent $d$ and $T/x\to\infty$.

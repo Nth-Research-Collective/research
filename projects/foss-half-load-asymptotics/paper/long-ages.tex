@@ -1,0 +1,105 @@
+\section{Long blockages and their converse}\label{sec:long}
+For $h>0$ define
+\[
+ S_L(h)=\sum_{n>Lx}\frac{H(n)^m}{n}P_n(h).
+\]
+Let $\mathcal D_L$ be the event $\{D>x,\ n>Lx\}$, where $n$ is the age of the $m$th oldest coarse mark.
+For fixed $0<\eps<1/4$ and $K>2$, take $L$ large enough depending on $\eps$. As $x\to\infty$,
+\begin{align}
+ \PP(\mathcal D_L)&\ge
+  (b_m(1+\eps)^{-m\alpha}+o(1))S_L(1)
+   -O_{\eps,\delta}(H(Lx)^{m+1}),\tag{L}\label{eq:long-lower}\\
+ \PP(\mathcal D_L)&\le
+  (b_m(1-\eps)^{-m\alpha}+O_\delta(K^{-\beta/2})+o(1))S_L(1-\eps)\nonumber\\
+ &\quad+O_{\eps,\delta,K}\big(H(Lx)^mH(x)+H(Lx)^{m+1}\big).\tag{U}\label{eq:long-upper}
+\end{align}
+The constants in the additive errors are independent of $L$ above its fixed lower bound.
+
+\subsection{Weights of ordered ages}
+Fix ages $i_1>\cdots>i_m=n$. Prescribe the services at these ages and leave all other inputs ordinary.
+For a fixed $a>0$, the total mass at $n$ with each prescribed size greater than $ai_j$ is
+\begin{equation}\label{eq:weight}
+ F(an)\sum_{i_1>\cdots>i_{m-1}>n}\prod_{j<m}F(ai_j)
+  =(b_ma^{-m\alpha}+o(1))\frac{H(n)^m}{n}.
+\end{equation}
+The sum is one if $m=1$. Otherwise expand the $(m-1)$st power of $\sum_{i>n}F(ai)$.
+Repeated indices lose at most a constant times the ratio of the largest summand to the sum, which is $O(1/n)$.
+Distinct indices count each ordered subset $(m-1)!$ times.
+Use $\sum_{i>n}F(ai)\sim a^{-\alpha}H(n)/\beta$ and $F(an)\sim a^{-\alpha}F(n)$.
+The error tends to zero uniformly for $n>Lx$.
+For the coarse threshold the mass is $O_\delta(H(n)^m/n)$, since $F(\delta(x+i))\le F(\delta i)$.
+If $i_1>Kn$, bound one tail sum by its part above $Kn$. This gains $O(K^{-\beta/2})$ by the tail bounds.
+For $m=1$ this part is empty. The same bounds give $\sum_{n>y}H(n)^j/n=O(H(y)^j)$ for each fixed $j>0$.
+
+\subsection{Lower bound for services that persist}
+Require $B_{i_j}>(1+\eps)i_j$ at each prescribed age. These jobs are coarse marks for $L>1$.
+The elapsed gap sum from age $i_j$ to observation exceeds $(1+\eps/2)i_j$ with probability $O_\eps(H(i_j))$.
+For this upper deviation, first truncate gaps above a small fixed multiple of $i_j$ at cost $O(H(i_j))$.
+The gap tail has a finite moment of order $b$ for $1<b<\min(2,\alpha)$.
+Use the positive exponential argument of Lemma~\ref{lem:envelope} with horizon $i_j$ and a truncation small enough to make the power error $o(H(i_j))$.
+The union of bad gap events costs $O_\eps(H(n))$ conditional on the prescribed services.
+Outside these events all prescribed services last beyond observation by more than $x$ if $L>2/\eps$.
+
+For the comparison, start empty before the oldest prescribed job and erase ordinary services through the last prescribed job.
+The prescribed jobs start at once on distinct servers because the earlier ones remain positive and there is a free server.
+Just after the gap at $n$, start the critical queue empty on the $k$ free servers.
+The free servers follow this queue until an assignment first reuses one of the occupied servers.
+At such a reuse the least absolute availability is already beyond observation time plus $x$.
+It does not decrease. Thus if the critical queue ends with minimum above $x$, the full minimum also exceeds $x$.
+Monotonicity restores the erased services and the initial state.
+
+The critical suffix uses ages $n-1,\ldots,1$, with its ordinary distribution conditional only on the prescribed sizes.
+Do not condition it on the good gap event. Subtract the bad gap probability instead.
+An extra coarse mark older than $n$ and outside the tuple costs another $O_\delta(H(n))$ conditionally.
+Remove those events to make the prescribed tuple the oldest one, so that distinct tuples describe disjoint events.
+Keep all younger inputs, including younger marks. Use \eqref{eq:weight} and sum over $n>Lx$ to obtain \eqref{eq:long-lower}.
+
+\subsection{Upper bound and the undersized service}
+For every tuple, delete the oldest $m-1$ jobs before age $n$.
+The resulting comparison uses $k+1$ servers. Restore the deleted services with independent ordinary copies for an upper bound.
+Their gaps retain their ordinary law. This comparison passes to the stationary limit from empty starts before the tuple.
+The maximum of the smallest $k+1$ full coordinates at $n$ exceeds $\eps x$ with conditional probability $O_\eps(H(x))$ by Lemma~\ref{lem:envelope}.
+Delete once more at $n$, retaining the gap. On the good initial event the retained $k$ coordinates are at most $\eps x$ each at age $n-1$.
+By nonexpansion the conditional chance of $D>x$ is at most $P_n(1-\eps)+O_\eps(H(x))$.
+Use this bound if $i_1>Kn$ or if every prescribed service exceeds $(1-\eps)i_j$.
+For an upper bound we can drop the condition that the tuple lists the oldest coarse marks.
+
+It remains to consider $i_1\le Kn$ with some size at most $(1-\eps)i_j$.
+Set $h_0=\lfloor\eps n/4\rfloor$ and fix small $\eta>0$.
+The following estimates hold except on an event of conditional probability $O_{\eps,K,\eta}(H(n))$:
+\begin{itemize}
+ \item The maximum before the oldest prescribed job and all ordinary services up to observation are at most $\eta n$.
+ \item Over every subinterval of length $l$, the gap sum is at least $l-\eta n$ and the ordinary service sum is at most $kl+\eta n$.
+\end{itemize}
+The initial maximum bound uses stationarity and the past's independence from the prescribed services.
+For the interval bounds, first exclude ordinary services above $\delta'n$ with $\delta'\le\eta$. This costs $O_{K,\delta'}(H(n))$.
+Apply the service exponential bound with parameter $L'\log(n)/n$.
+There are at most $Kn$ terms in each interval, so the remainder in its exponent is $o(1)$ if $L'\delta'<b-1$.
+Choose $L'\eta>Q+2$ and sum over $O_K(n^2)$ intervals. The failure probability is $O(n^{-Q})$.
+Zero services at prescribed positions satisfy the same bound. For gaps take $\lambda>0$ with
+$\log\E e^{-\lambda A}+\lambda<\lambda\eta/(2K)$ and sum the negative exponential bound over intervals.
+Take $Q>\beta+1$ to absorb the two power and exponential errors.
+
+Compare throughout to $k$ servers, deleting one coordinate at every prescribed job.
+The comparison from empty has total work at most $2k\eta n$ by \eqref{eq:suffix}:
+the service maximum is $\eta n$, and the net input over each interval is at most $(1+k)\eta n$.
+The initial offset is at most $\eta n$ per coordinate. Thus the full minimum before each assignment is at most $3\eta n$.
+
+At age $h_0$, a coordinate last assigned an ordinary job is at most $4\eta n$.
+An unassigned coordinate is at most $\eta n$. If the undersized prescribed job is still the last assignment on its coordinate, its residual is at most
+\[
+ \big(3\eta n+(1-\eps)i_j-(i_j-h_0-\eta n)\big)_+
+ \le (4\eta n-3\eps n/4)_+=0
+\]
+for small enough $\eta$. The first term includes the start delay, which cannot be neglected.
+Only the other $m-1$ prescribed jobs can leave coordinates above $4\eta n$.
+The smallest $k+1$ coordinates therefore have maximum at most $4\eta n$.
+For large $n$ we have $h_0\ge\eps n/8$. Fix $c<1$ allowed in Lemma~\ref{lem:envelope}, and take $\eta$ small enough that
+$4\eta n\le c(x+h_0)/(2(k+1))$. Compare the smallest $k+1$ coordinates to a stable queue for the remaining ordinary interval.
+The untruncated envelope bounds the chance of a delay above $x$ by an additional $O(H(x))$.
+Its good event is valid for all initial vectors in this bound. Thus we use a union of bad events, with no conditional statement about the later inputs.
+
+The conditional probability for the undersized case is $O_{\eps,K}(H(n)+H(x))$, uniformly in the other sizes.
+Multiply by its coarse weight and sum over $n>Lx$.
+For the other two cases use the preceding bound by $P_n(1-\eps)$ and the weights from \eqref{eq:weight}.
+This gives \eqref{eq:long-upper}. Each estimate is termwise in $n$, so it also bounds the contribution on any sub-band of $n>Lx$.
