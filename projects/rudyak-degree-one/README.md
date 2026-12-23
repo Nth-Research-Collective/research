@@ -1,4 +1,4 @@
-# Degree-one maps can raise the Lusternik-Schnirelmann category
+# Rudyak's conjecture on degree-one maps is false
 
 ## Result
 
@@ -14,7 +14,7 @@ This paper is not peer reviewed.
 
 ## Paper and archive
 
-- Publication and permanent archive: [doi:10.5281/zenodo.25580902](https://doi.org/10.5281/zenodo.25580902)
+- Publication and permanent archive: [doi:10.5281/zenodo.25581375](https://doi.org/10.5281/zenodo.25581375)
 - All versions: [doi:10.5281/zenodo.25580901](https://doi.org/10.5281/zenodo.25580901)
 
 ## Files
