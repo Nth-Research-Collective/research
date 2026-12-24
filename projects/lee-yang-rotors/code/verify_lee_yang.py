@@ -424,6 +424,9 @@ def part2():
                 row.append(val)
             ev.append(row)
         assert rank(ev) == dim
+        # parameter counts in Lemma 3.2 (real dimensions)
+        assert 1 + 2 * d + 2 * dim - 2 * (d + 1) == 2 * dim - 1
+        assert 1 + d + (d - 2) + 2 + 2 * dim - 2 * (d + 1) == 2 * dim - 1
     return f"{n1} dilation identities, {n2} exact ranks of the 1-jet map, dimensions of P_N"
 
 
