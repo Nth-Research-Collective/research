@@ -99,27 +99,14 @@ theorem two_lap (P : MvPolynomial (Option (Fin (m + 2))) ℂ) :
   simp only [smul_eq_C_mul, C_add, map_ofNat, C_1]
   ring
 
-/-- Rotations preserve vanishing on the null cone. -/
-theorem pull_rot {P : MvPolynomial (Option (Fin (m + 2))) ℂ} {N : ℕ} (hP : P.IsHomogeneous N)
-    (h : pull P = 0) (i j : Fin (m + 2)) : pull (rot i j P) = 0 := by
+/-- If `P` vanishes at the points of the null cone near `x`, then so does `rot i j P` at `x`. -/
+theorem rot_cone_near {P : MvPolynomial (Option (Fin (m + 2))) ℂ} (i j : Fin (m + 2))
+    {x : Option (Fin (m + 2)) → ℂ} (hx0 : ∑ k : Fin (m + 2), x (some k) ^ 2 = x none ^ 2)
+    (hv : ∀ᶠ y in 𝓝 x, ∑ k : Fin (m + 2), y (some k) ^ 2 = y none ^ 2 → eval y P = 0) :
+    eval x (rot i j P) = 0 := by
   classical
   by_cases hij : i = j
-  · subst hij; simp [rot, pull]
-  -- vanishing at cone points off a hyperplane
-  have hv : ∀ x : Option (Fin (m + 2)) → ℂ,
-      ∑ k : Fin (m + 2), x (some k) ^ 2 = x none ^ 2 → x none + x (some 0) ≠ 0 →
-      eval x P = 0 := by
-    intro x hx hne
-    rw [Fin.sum_univ_succ] at hx
-    rw [lift_cone x hx hne, eval_smul_homog hP, ← eval_pull, h]; simp
-  apply MvPolynomial.funext
-  intro q
-  rw [map_zero, eval_pull]
-  set x := Xq q with hx
-  have hx0 : ∑ k : Fin (m + 2), x (some k) ^ 2 = x none ^ 2 := by
-    rw [Fin.sum_univ_succ]; simp only [hx, Xq_none, Xq_zero, Xq_succ, mul_pow, ← mul_sum]; ring
-  have hxne : x none + x (some 0) ≠ 0 := by
-    simp only [hx, Xq_none, Xq_zero]; ring_nf; norm_num
+  · subst hij; simp [rot]
   let y : ℝ → Option (Fin (m + 2)) → ℂ := fun θ o => o.elim (x none) fun k =>
     if k = j then Real.cos θ * x (some j) + Real.sin θ * x (some i)
     else if k = i then Real.cos θ * x (some i) - Real.sin θ * x (some j) else x (some k)
@@ -174,11 +161,10 @@ theorem pull_rot {P : MvPolynomial (Option (Fin (m + 2))) ℂ} {N : ℕ} (hP : P
     rw [e1, e2, e3]
     linear_combination (x (some i) ^ 2 + x (some j) ^ 2) * hsc
   have hz : (fun θ => eval (y θ) P) =ᶠ[𝓝 0] fun _ => 0 := by
-    have hcts : ContinuousAt (fun θ => y θ none + y θ (some 0)) 0 :=
-      ((hyd none).continuousAt).add (hyd (some 0)).continuousAt
-    have : y 0 none + y 0 (some 0) ≠ 0 := by rw [hy0]; exact hxne
-    filter_upwards [hcts.eventually_ne this] with θ hθ
-    exact hv _ (hcone θ) hθ
+    have hcts : ContinuousAt y 0 := continuousAt_pi.2 fun o => (hyd o).continuousAt
+    rw [← hy0] at hv
+    filter_upwards [hcts.eventually hv] with θ hθ
+    exact hθ (hcone θ)
   have h0 := hd.unique ((hasDerivAt_const (0 : ℝ) (0 : ℂ)).congr_of_eventuallyEq hz)
   rw [hy0] at h0
   rw [← h0]
@@ -194,6 +180,38 @@ theorem pull_rot {P : MvPolynomial (Option (Fin (m + 2))) ℂ} {N : ℕ} (hP : P
     simp only [mem_erase, mem_univ, and_true] at hk
     have : y' (some k) = 0 := (if_neg hk.2).trans (if_neg hk.1)
     rw [this, zero_mul]
+
+/-- Rotations preserve vanishing on the null cone. -/
+theorem pull_rot {P : MvPolynomial (Option (Fin (m + 2))) ℂ} {N : ℕ} (hP : P.IsHomogeneous N)
+    (h : pull P = 0) (i j : Fin (m + 2)) : pull (rot i j P) = 0 := by
+  apply MvPolynomial.funext
+  intro q
+  rw [map_zero, eval_pull]
+  have hc := Xq_cone q
+  rw [← Fin.sum_univ_succ (f := fun k : Fin (m + 2) => Xq q (some k) ^ 2)] at hc
+  refine rot_cone_near i j hc ?_
+  have hne : Xq q none + Xq q (some 0) ≠ 0 := by
+    simp only [Xq_none, Xq_zero]; ring_nf; norm_num
+  have hcts : Continuous fun y : Option (Fin (m + 2)) → ℂ => y none + y (some 0) := by fun_prop
+  filter_upwards [hcts.continuousAt.eventually_ne hne] with y hy hcy
+  rw [Fin.sum_univ_succ] at hcy
+  rw [lift_cone y hcy hy, eval_smul_homog hP, ← eval_pull, h]; simp
+
+/-- **Lemma 2.5(a)**: `lap` preserves vanishing on the whole null cone. -/
+theorem lap_cone {P : MvPolynomial (Option (Fin (m + 2))) ℂ}
+    (h : ∀ x : Option (Fin (m + 2)) → ℂ, ∑ k, x (some k) ^ 2 = x none ^ 2 → eval x P = 0)
+    (x : Option (Fin (m + 2)) → ℂ) (hx : ∑ k, x (some k) ^ 2 = x none ^ 2) : eval x (lap P) = 0 := by
+  have hr : ∀ Q : MvPolynomial (Option (Fin (m + 2))) ℂ,
+      (∀ x : Option (Fin (m + 2)) → ℂ, ∑ k, x (some k) ^ 2 = x none ^ 2 → eval x Q = 0) → ∀ i j,
+      ∀ x : Option (Fin (m + 2)) → ℂ, ∑ k, x (some k) ^ 2 = x none ^ 2 → eval x (rot i j Q) = 0 :=
+    fun Q hQ i j x hx => rot_cone_near i j hx (Eventually.of_forall hQ)
+  have h1 : eval x ((2 : ℂ) • lap P) = 0 := by
+    rw [two_lap, map_add, map_sum, smul_eval, map_mul]
+    simp only [map_sub, map_pow, eval_X, map_sum]
+    rw [hx, sub_self, zero_mul, mul_zero, add_zero]
+    exact sum_eq_zero fun i _ => sum_eq_zero fun j _ => hr _ (hr P h i j) i j x hx
+  rw [smul_eval] at h1
+  exact (mul_eq_zero.1 h1).resolve_left two_ne_zero
 
 /-- `lap` preserves vanishing on the null cone. -/
 theorem pull_lap {P : MvPolynomial (Option (Fin (m + 2))) ℂ} {N : ℕ} (hP : P.IsHomogeneous N)

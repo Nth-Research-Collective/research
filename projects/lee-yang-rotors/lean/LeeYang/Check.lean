@@ -1,10 +1,12 @@
 import LeeYang.Solution
 import LeeYang.LieBall
 
-/-! The final check: the frozen statement, the axioms, and examples that satisfy the
+/-! The final check: the statements, the axioms, and examples that satisfy the
 hypotheses of Theorem 1.1 and of Theorems 3.1 and 4.1. -/
 
-example : Challenge.frozen := @Solution.answer
+example : Challenge.theoremStatements := @Solution.answer
+example : Challenge.lemmaStatements := Solution.lemmas
+example : Challenge.remarkStatements := @Solution.remarks
 
 /-- The hypotheses of the main theorems hold for two coupled spins with `D = 4`, `J = 1`, `h = e₁`. -/
 example : ∃ (J : Fin 2 → Fin 2 → ℝ) (h : Fin 2 → Fin 4 → ℂ), (∀ x y, J x y = J y x) ∧ (∀ x y, 0 ≤ J x y) ∧
@@ -43,4 +45,6 @@ example : ∃ P : MvPolynomial (Option (Fin 4)) ℂ, P.IsHomogeneous 1 ∧
     norm_num
 
 #print axioms Solution.answer
+#print axioms Solution.lemmas
+#print axioms Solution.remarks
 #print axioms LeeYang.lie_ball_tube

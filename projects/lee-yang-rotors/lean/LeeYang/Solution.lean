@@ -9,8 +9,16 @@ import LeeYang.Cor15a
 import LeeYang.Cor15b
 import LeeYang.Cor15c
 import LeeYang.Pressure
+import LeeYang.LemFlow
+import LeeYang.LemLap
+import LeeYang.LemTube
+import LeeYang.Lorentz
+import LeeYang.PNSpace
+import LeeYang.Rem71
+import LeeYang.Rem72
+import LeeYang.Rem73
 
-/-! Proofs of the frozen statements of `LeeYang/Challenge.lean`. -/
+/-! Proofs of the statements of `LeeYang/Challenge.lean`. -/
 
 open MvPolynomial MeasureTheory Filter Topology
 
@@ -133,8 +141,28 @@ theorem thm_5_1 : Challenge.Thm_5_1.{u} := by
 theorem cor_5_2 : Challenge.Cor_5_2.{u} := fun _ _ _ _ _ _ a b ε h0 h1 k c hc l z hz =>
   LeeYang.finite_zeros a b ε h0 h1 k c hc l z hz
 
-theorem answer : Challenge.frozen.{u} :=
+theorem answer : Challenge.theoremStatements.{u} :=
   ⟨thm_1_1_a, thm_1_1_b, thm_1_2_a, thm_1_2_b, thm_1_2_c, thm_1_3, cor_1_4_a, cor_1_4_b, cor_1_4_c, cor_1_5_a,
     cor_1_5_b, cor_1_5_c, thm_3_1, thm_4_1, thm_5_1, cor_5_2⟩
+
+theorem lemmas : Challenge.lemmaStatements :=
+  ⟨LeeYang.lem_2_1, LeeYang.lem_2_2, LeeYang.lem_2_3, LeeYang.lem_2_4, LeeYang.lem_2_5, LeeYang.generator,
+    LeeYang.lem_3_2, LeeYang.lem_3_3, LeeYang.lem_3_4, LeeYang.lem_3_5⟩
+
+theorem cor_1_5_c_dist : Challenge.Cor_1_5_c_dist.{u} := by
+  intro m K C hC hCU
+  obtain ⟨A, μ, hA, hμ, H⟩ := cor_1_5_c.{u} m K C hC hCU
+  refine ⟨A, μ, hA, hμ, fun V _ _ J hJs hJ hK z hz x y i j => ⟨fun h => ?_, fun h => ?_⟩⟩
+  · exact H V J hJs hJ hK z hz x y i j _ h.coe_dist_eq_edist.le
+  · have h1 : ∀ n : ℕ, _ ≤ A * Real.exp (-μ * n) := fun n =>
+      H V J hJs hJ hK z hz x y i j n (by rw [SimpleGraph.edist_eq_top_of_not_reachable h]; exact le_top)
+    have h2 : Tendsto (fun n : ℕ => A * Real.exp (-μ * n)) atTop (𝓝 0) := by
+      have h3 := Real.tendsto_exp_neg_atTop_nhds_zero.comp
+        ((tendsto_natCast_atTop_atTop (R := ℝ)).const_mul_atTop hμ)
+      simpa [Function.comp_def] using h3.const_mul A
+    exact norm_le_zero_iff.1 (ge_of_tendsto' h2 h1)
+
+theorem remarks : Challenge.remarkStatements.{u} :=
+  ⟨cor_1_5_c_dist, LeeYang.rem_7_1_three, LeeYang.rem_7_1_two, LeeYang.rem_7_2, LeeYang.rem_7_3⟩
 
 end Solution

@@ -5,6 +5,7 @@
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{microtype}
 \usepackage{booktabs}
+\usepackage{placeins}
 \usepackage{array}
 \usepackage{enumitem}
 \usepackage{xurl}
@@ -36,9 +37,10 @@
 \newcommand{\codeurl}{https://github.com/Nth-Research-Collective/research/tree/main/projects/lee-yang-rotors}
 
 \title{\bfseries Partition function zeros of ferromagnetic\\ classical rotors with any number of components\\ are purely imaginary}
-\author{Ian D'Ambrosio\thanks{Corresponding author: \texttt{ian@nthresearch.org}}\\ \normalsize Nth Research Collective}
+\author{Ian D'Ambrosio\\ \normalsize Nth Research Collective\\ \normalsize \texttt{ian@nthresearch.org}}
 \date{December 2026}
 
+\usepackage{needspace}
 \begin{document}
 \maketitle
 
@@ -50,12 +52,14 @@ function does not vanish when the field $h_x\in\C^D$ at every site satisfies
 $\Re h_{x,1}>|\Im h_{x,\perp}|$. This was known on general graphs for at most three components. The case
 $D\ge4$ is among the major open problems in Simon's 2026 book on phase transitions. The proof rests on a Grace-type theorem for spheres of all dimensions: if a polynomial on the
 sphere, written as a polynomial in the coordinates of the Lie ball, has no zeros in the closed Lie ball, then its
-mean over the real sphere is not zero. We deduce it from a statement about the heat equation: the heat flow on
-the sphere never creates zeros in the open Lie ball. The theorem also holds under the anisotropic
+mean over the real sphere is not zero. We deduce it from a statement about the heat equation: if a polynomial
+has no zeros in the closed Lie ball, then the heat flow on the sphere creates none in the open Lie ball. The theorem also holds under the anisotropic
 condition $J^1\ge\max_{i\ge2}|J^i|$ and for $D$-component lattice $\varphi^4$ fields. As consequences, for
-every $D$ the pressure is analytic in the field away from zero field, truncated two-spin correlations decay
-exponentially with distance in every non-zero uniform field, truncated correlations are bounded by transverse ones, and the
-even cumulants of the magnetization alternate in sign. All theorems and corollaries are verified in Lean~4.
+every $D$ and translation-invariant summable ferromagnetic couplings on $\Z^\nu$ the pressure is real analytic in the real
+uniform field away from zero field. In every non-zero real uniform field truncated two-spin correlations decay exponentially in
+the distance in the coupling graph when the total coupling at each site is bounded, and they are bounded by those
+orthogonal to the field. In zero field the even cumulants of the magnetization alternate in sign. All theorems, corollaries and
+lemmas are verified in Lean~4.
 \end{abstract}
 
 \section{Introduction and results}\label{sec:intro}
@@ -132,7 +136,7 @@ only occur at $h=0$.
 \end{enumerate}
 \end{corollary}
 
-Part (b) is a result of Newman \cite[Theorems~3 and~5]{New}, applied to the new models.
+Part (b) follows Newman \cite{New}, who derived inequalities of this kind from the Lee--Yang theorem.
 The theorem also controls correlations. For $h\in\Omega^V$ put
 $\lan s_x\ran_h=\nabla_{h_x}\log Z(h)\in\C^D$. For real fields this is the mean of $s_x$. We write
 $\lan A;B\ran=\lan AB\ran-\lan A\ran\lan B\ran$.
@@ -159,11 +163,11 @@ If $x$ and $y$ are not connected, then $d(x,y)=\infty$ and the left side is zero
 
 By (b), in a uniform field the truncated longitudinal correlation of two spins is at most their transverse
 correlation. For three and four components, comparisons of parallel and transverse correlations are due to
-Dunlop \cite{Dun}. By (c), a non-zero field opens a mass gap at every temperature, uniformly in the volume.
+Dunlop \cite{Dun}. By (c), for nearest-neighbour couplings on a lattice a non-zero field opens a mass gap at every temperature, uniformly in the volume.
 Lebowitz and Penrose \cite{LP} proved this for Ising ferromagnets, and Fr\"ohlich and Rodriguez \cite{FR2} for
-models with a Lee--Yang theorem. For transverse correlations, exponential decay in a non-zero field was already known
-for every number of components: Lees and Taggi \cite{LT} proved it without a Lee--Yang theorem. To our knowledge, what (c) adds for
-$D\ge4$ is the decay of truncated longitudinal correlations and the extension to complex fields.
+models with a Lee--Yang theorem. For transverse correlations in a non-zero real
+field, exponential decay was already known for every number of components: Lees and Taggi \cite{LT} proved it without a Lee--Yang
+theorem. For the rotor models that they treat, their result and (b) also give the decay of longitudinal correlations. Part (c) also covers complex fields.
 
 \subsection{Status of the problem}\label{ss:status}
 
@@ -174,7 +178,7 @@ Dunlop \cite{Dun79} used it to study the pressure. Lieb and
 Sokal \cite{LS} gave a general theory. For $D=2$ it includes the isotropic model. For $D\ge3$ it
 requires $J^1_{xy}\ge\sum_{i\ge2}|J^i_{xy}|$, which excludes isotropic couplings; see
 \cite[Theorem~4 and the discussion after it]{FR}. For all $D$, Kurtze \cite{Kurtze} studied the zeros of
-chains numerically, and Kozitsky \cite{Koz88,Koz90,Koz97} treated hierarchical couplings. The class in
+chains, and Kozitsky \cite{Koz88,Koz90,Koz97} treated hierarchical couplings. The class in
 \cite{Koz90} includes a single bond and equal couplings on a complete graph.
 
 Simon's book \cite{Simon} discusses the general case in Section~9.2.8, ``Lee--Yang for $D$-Rotors'', of its
@@ -182,12 +186,12 @@ Section~9.2, ``Major Open Problems''. These titles are in the published table of
 the text of the section. According to \cite{Koz26}, Conjecture~9.2.27 on page~570 reads ``Prove a Lee--Yang theorem for
 isotropic classical $D$-rotors for $D\ge4$''. We quote this wording second-hand.
 
-Nearest-neighbour chains with even $D$ are the subject of \cite{Koz90,Koz26}. A comment on these papers is in order.
+Nearest-neighbour chains with even $D$ are the subject of \cite{Koz90,Koz26}.
 Lemma~3.1 of \cite{Koz26}, which corresponds to Lemma~4.3 ($D=2$) and Lemma~4.5 (even $D$) of \cite{Koz90}, concerns the generating function of a chain in
 two fields, written as an entire function $\Psi(\zeta_1,\zeta_2,\zeta_{12})$ of $\zeta_i=z_i\cdot z_i$ and
 $\zeta_{12}=z_1\cdot z_2$. It asserts that $\Psi\ne0$ as soon as $\zeta_1,\zeta_2\notin(-\infty,0]$,
-whatever $\zeta_{12}$ is. This cannot hold as stated: for two plane rotors with $J=1$ one has
-$\Psi(1,1,-6)>0>\Psi(1,1,-8)$, see Part~15 of Table~\ref{tab:checks}. So the proofs of the chain theorems in
+whatever $\zeta_{12}$ is. This cannot hold as stated, see
+Remark~\ref{rem:chain}. So the proofs of the chain theorems in
 \cite{Koz90,Koz26} have a gap at this point. For uniform spins on spheres the chain theorems themselves are contained in
 Theorem~\ref{thm:main}. We found no earlier result for $D\ge4$
 on general graphs.
@@ -242,7 +246,7 @@ Lemma~\ref{lem:generic}, the first-zero Lemma~\ref{lem:first}, the chart Lemma~\
 Lemma~\ref{lem:flat}. Section~\ref{sec:grace} deduces Theorem~\ref{thm:grace}. Section~\ref{sec:proofs} deduces
 Theorem~\ref{thm:poly} for polynomial weights, and from it Theorems~\ref{thm:main} and~\ref{thm:aniso}.
 Section~\ref{sec:conseq} contains the consequences. Section~\ref{sec:remarks} explains why the sphere and the sign of the
-couplings matter. Section~\ref{sec:verify} describes the formal verification and an independent script. It also lists the
+couplings matter. Section~\ref{sec:verify} describes the formal verification and lists the
 Lean declarations for every theorem, corollary and lemma.
 
 \medskip
@@ -968,7 +972,7 @@ of all polynomials $p=\sum_{a,b\le N}p_{ab}u^av^b$. On the real sphere $v=\bar u
 So for $D=3$ Theorem~\ref{thm:grace} is Grace's theorem in the form of a contraction: if $p$ has no zeros
 for $|u|,|v|\le1$, then the sum in \eqref{eq:D3} is not zero. For $N=1$ this is Asano's contraction. For
 $D=2$ the Lie ball is a disc, $\Pn$ is the space of polynomials in $q$ of degree at most $2N$, and
-Theorem~\ref{thm:grace} is again a case of the classical theorem: the mean is the apolar pairing of $p$ with $(1+q^2)^N$, whose zeros
+Theorem~\ref{thm:grace} is again a case of the classical theorem: the mean is $4^{-N}\binom{2N}{N}$ times the apolar pairing of $p$ with $(1+q^2)^N$, whose zeros
 $\pm i$ lie in the closed disc.
 \end{remark}
 
@@ -989,35 +993,60 @@ $(1+\Delta)\delta_0$ and not from a positive measure.)
 
 \begin{remark}[The sign matters]\label{rem:anti}
 The assumption $\eps\ge0$ is needed in Corollary~\ref{cor:finite}: for three rotors with $D=4$ the integral of
-$\prod_{x<y}(1-\frac12s_x\cdot s_y)^2\prod_x(1+zs_{x,1})$ equals $\frac{3493}{3072}-\frac{163}{1024}z^2$, which has two real zeros. The
-assumption $J\ge0$ is needed in Theorem~\ref{thm:main}. Here our example is numerical and not certified: for two rotors with $D=4$, $J=-2$ and the field
-$ze_1$ at both sites, a quadrature in 30-digit arithmetic gives zeros of $Z$ with $z^2\approx-17.3632\pm20.6481\,i$, so these $z$ are not imaginary.
+$\prod_{x<y}(1-\frac12s_x\cdot s_y)^2\prod_x(1+zs_{x,1})$ equals $\frac{3493}{3072}-\frac{163}{1024}z^2$, which has two real zeros. 
+
+The assumption $J\ge0$ is needed in Theorem~\ref{thm:main} for every $D\ge2$. Take two rotors with coupling $J<0$ and the field $ze_1$
+at both sites. If $|J|$ is large, then not all zeros of $Z$ are imaginary. Otherwise the proof of Corollary~\ref{cor:thermo}(b) would
+apply to $S=s_{1,1}+s_{2,1}$ and give $\lan S^4\ran\le3\lan S^2\ran^2$ in zero field. Let $a=1+s_1\cdot s_2$. Then $|s_1+s_2|^2=2a$, and by rotation invariance
+the direction of $s_1+s_2$ is uniform and independent of $a$. Since $\int u_1^2\,d\sigma(u)=\frac1D$ and $\int u_1^4\,d\sigma(u)=\frac3{D(D+2)}$, we get
+\[
+ \lan S^2\ran=\frac{2\lan a\ran}D,\qquad \lan S^4\ran=\frac{12\lan a^2\ran}{D(D+2)},
+\]
+so the inequality says $\lan a^2\ran/\lan a\ran^2\le\frac{D+2}D$. The density of $a$ on $(0,2)$ is proportional to
+$e^{-|J|a}\bigl(a(2-a)\bigr)^{(D-3)/2}$. As $J\to-\infty$, the first two moments of $|J|a$ converge to those of the gamma distribution with shape parameter
+$\frac{D-1}2$. Hence $\lan a^2\ran/\lan a\ran^2\to\frac{D+1}{D-1}>\frac{D+2}D$, a contradiction.
 \end{remark}
 
-\section{Formal verification and exact checks}\label{sec:verify}
+\begin{remark}[The lemma on chains]\label{rem:chain}
+The assertion of Lemma~3.1 of \cite{Koz26} that we quoted in Section~\ref{ss:status} fails already for a chain of two rotors, for all $D\ge2$ and $J>0$. Let $\Psi$ be its generating function and $\psi(w)=\Psi(1,1,w)$. We claim that
+the entire function $\psi$ has a zero $w$. The assertion excludes this, since $\zeta_1=\zeta_2=1$.
 
-\subsection{The Lean proof}
+Given $w\in\C$, choose $a,b\in\C$ with $a^2=\frac{1+w}2$ and $b^2=\frac{1-w}2$. The vectors $z_1=(a,b,0,\dots,0)$ and $z_2=(a,-b,0,\dots,0)$ satisfy $z_1\cdot z_1=z_2\cdot z_2=1$,
+$z_1\cdot z_2=w$ and $|z_1|^2=|z_2|^2\le1+|w|$. So $|\psi(w)|\le e^{J+2(1+|w|)^{1/2}}$, and $\psi$ has order at most $\frac12$. It is not constant: with $z_1=e_1$ and $z_2=\pm e_1$ we get
+\[
+ \psi(1)-\psi(-1)=2\int\!\!\int e^{J s\cdot s'}\sinh(s_1)\sinh(s'_1)\,d\sigma(s)\,d\sigma(s')
+ \ge2J\,\Bigl|\int s\,\sinh(s_1)\,d\sigma(s)\Bigr|^2>0 .
+\]
+For the first inequality expand $e^{Js\cdot s'}$ in powers of $J$. All terms are non-negative, because $(s\cdot s')^k$ is a positive semidefinite kernel, and the term with $k=1$ is the
+right side. By Hadamard's theorem an entire function of order less than $1$ without zeros is constant. So $\psi$ has a zero.
+\end{remark}
 
-All theorems and corollaries of this paper are proved in Lean~4 with Mathlib. The code is at
-\begin{center}\small\url{\codeurl}\end{center}
-The file \texttt{lean/LeeYang/Challenge.lean} imports only Mathlib. It contains the definitions and the statements of all
-theorems and corollaries, and no proofs. A reader who wants to know what has been verified needs to read only this file. The
-file \texttt{lean/LeeYang/Solution.lean} proves the statements, and \texttt{lean/LeeYang/Check.lean} checks that the
-proof matches the frozen statement \texttt{Challenge.frozen} and prints the axioms. It also gives examples that satisfy the
-hypotheses. To replay the verification, run in the folder \texttt{lean}
+\needspace{8\baselineskip}
+\section{Formal verification}\label{sec:verify}
+
+All theorems, corollaries and lemmas of this paper are proved in Lean~4 with Mathlib. The code is at
+\[
+\text{\small\url{\codeurl}}
+\]
+The file \texttt{lean/LeeYang/Challenge.lean} contains the definitions and the statements of all theorems, corollaries and
+lemmas, and of the claims of Section~\ref{sec:remarks} that Table~\ref{tab:lean} lists. It imports only Mathlib and contains no
+proofs, so a reader who wants to know what has been verified needs to read only this file. The proofs are in
+\texttt{lean/LeeYang/Solution.lean} and the files that it imports. The file \texttt{lean/LeeYang/Check.lean} checks them against
+the statements, prints the axioms, and gives examples that satisfy the hypotheses of Theorems~\ref{thm:main}, \ref{thm:heat}
+and~\ref{thm:grace}. To replay the verification, run in the folder \texttt{lean}
 \begin{center}
 \texttt{lake exe cache get}\qquad\texttt{lake build}
 \end{center}
 The versions of Lean and Mathlib are fixed by the files \texttt{lean-toolchain} and \texttt{lake-manifest.json}. The only
 axioms are the standard ones of Mathlib: \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The code contains no
-\texttt{sorry} and no \texttt{native\_decide}. Table~\ref{tab:lean} gives the Lean declarations for every theorem, corollary and lemma.
+\texttt{sorry} and no \texttt{native\_decide}.
 
 \begin{table}[!htbp]
 \centering\small
 \renewcommand{\arraystretch}{1.1}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}p{8.2cm}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{4.9cm}>{\raggedright\arraybackslash}p{6.5cm}@{}}
 \toprule
-Statement & Frozen statement & Proof\\
+Paper & Lean statement & Lean proof\\
 \midrule
 Theorem \ref{thm:main} & \mbox{\texttt{Challenge.Thm\_1\_1\_a}}, \mbox{\texttt{Challenge.Thm\_1\_1\_b}} & \mbox{\texttt{MainThm.main\_ne\_zero}}, \mbox{\texttt{MainThm.main\_zeros}}\\
 Theorem \ref{thm:aniso} & \mbox{\texttt{Challenge.Thm\_1\_2\_a}}, \mbox{\texttt{Challenge.Thm\_1\_2\_b}}, \mbox{\texttt{Challenge.Thm\_1\_2\_c}} & \mbox{\texttt{MainThm.aniso\_ne\_zero}}, \mbox{\texttt{MainThm.aniso\_zeros}}, \mbox{\texttt{Solution.thm\_1\_2\_c}}\\
@@ -1027,87 +1056,56 @@ Corollary \ref{cor:thermo}(b) & \mbox{\texttt{Challenge.Cor\_1\_4\_b}} & \mbox{\
 Corollary \ref{cor:thermo}(c) & \mbox{\texttt{Challenge.Cor\_1\_4\_c}} & \mbox{\texttt{Pressure.pressure}}\\
 Corollary \ref{cor:corr}(a) & \mbox{\texttt{Challenge.Cor\_1\_5\_a}} & \mbox{\texttt{Cor15a.mag\_closure}}, \mbox{\texttt{Cor15a.mvec\_grad}}\\
 Corollary \ref{cor:corr}(b) & \mbox{\texttt{Challenge.Cor\_1\_5\_b}} & \mbox{\texttt{Cor15b.trunc\_le}}\\
-Corollary \ref{cor:corr}(c) & \mbox{\texttt{Challenge.Cor\_1\_5\_c}} & \mbox{\texttt{Cor15c.mass\_gap}}\\
+Corollary \ref{cor:corr}(c) & \mbox{\texttt{Challenge.Cor\_1\_5\_c}}, \mbox{\texttt{Challenge.Cor\_1\_5\_c\_dist}} & \mbox{\texttt{Cor15c.mass\_gap}}, \mbox{\texttt{Solution.cor\_1\_5\_c\_dist}}\\
 Theorem \ref{thm:heat} & \mbox{\texttt{Challenge.Thm\_3\_1}} & \mbox{\texttt{HeatThm.heat\_flow}}\\
 Theorem \ref{thm:grace} & \mbox{\texttt{Challenge.Thm\_4\_1}} & \mbox{\texttt{GraceThm.grace}}\\
 Theorem \ref{thm:poly} & \mbox{\texttt{Challenge.Thm\_5\_1}} & \mbox{\texttt{PolyThm.poly\_ne\_zero}}\\
 Corollary \ref{cor:finite} & \mbox{\texttt{Challenge.Cor\_5\_2}} & \mbox{\texttt{MainThm.finite\_zeros}}\\
 \midrule
-Lemma \ref{lem:tube} & supporting lemma & \mbox{\texttt{Phi4.isOpen\_Omega}}, \mbox{\texttt{Phi4.convex\_Omega}}, \mbox{\texttt{TubeLemmas.actT\_Omega}}, \mbox{\texttt{TubeLemmas.Omega\_pair}}, \mbox{\texttt{TubeLemmas.Omega\_sq}}, \mbox{\texttt{Decomp.tube\_decomp}}\\
-Lemma \ref{lem:factors} & supporting lemma & \mbox{\texttt{TubeLemmas.factor\_pair}}, \mbox{\texttt{TubeLemmas.factor\_field}}\\
-Lemma \ref{lem:lie} & supporting lemma & \mbox{\texttt{LieBall.lie\_ball\_tube}}, \mbox{\texttt{LieBall.lie\_sphere\_boundary}}\\
-Lemma \ref{lem:PN} & supporting lemma & \mbox{\texttt{HeatOps.exists\_one}}, \mbox{\texttt{HeatOps.exists\_co}}, \mbox{\texttt{HeatOps.eval\_dil}}, \mbox{\texttt{FlowCalc.dilation}}\\
-Lemma \ref{lem:lap} & supporting lemma & \mbox{\texttt{Rotations.two\_lap}}, \mbox{\texttt{Rotations.pull\_lap}}, \mbox{\texttt{Spectral.decomp}}, \mbox{\texttt{GraceThm.mean\_high}}\\
-Lemma \ref{lem:generic} & supporting lemma & \mbox{\texttt{Generic.generic\_dense}}\\
-Lemma \ref{lem:first} & supporting lemma & \mbox{\texttt{FirstZero.exists\_first}}, \mbox{\texttt{FirstZero.step\_back}}, \mbox{\texttt{NoFirstZero.no\_first\_zero}}\\
-Lemma \ref{lem:chart} & supporting lemma & \mbox{\texttt{ChartBox.zero\_free}}, \mbox{\texttt{FrameExists.exists\_chart}}, \mbox{\texttt{ChartBox.box\_eq}}\\
-Lemma \ref{lem:flat} & supporting lemma & \mbox{\texttt{FlatNull.flat\_null}}, \mbox{\texttt{FlatVertex.flat\_vertex}}, \mbox{\texttt{LorentzTrace.lorentz\_trace}}\\
-End of Section \ref{sec:heat} & supporting lemma & \mbox{\texttt{Static.static}}, \mbox{\texttt{HeatLimit.heat\_abstract}}\\
-The case $X_0(q^*)=0$ & supporting lemma & \mbox{\texttt{Static.lap\_at\_infinity}}\\
+Lemma \ref{lem:tube} & \mbox{\texttt{Challenge.Lem\_2\_1}} & \mbox{\texttt{LemTube.lem\_2\_1}}\\
+Lemma \ref{lem:factors} & \mbox{\texttt{Challenge.Lem\_2\_2}} & \mbox{\texttt{LemTube.lem\_2\_2}}\\
+Lemma \ref{lem:lie} & \mbox{\texttt{Challenge.Lem\_2\_3}} & \mbox{\texttt{LemTube.lem\_2\_3}}\\
+Lemma \ref{lem:PN} & \mbox{\texttt{Challenge.Lem\_2\_4}} & \mbox{\texttt{PNSpace.lem\_2\_4}}\\
+Lemma \ref{lem:lap} & \mbox{\texttt{Challenge.Lem\_2\_5}} & \mbox{\texttt{LemLap.lem\_2\_5}}\\
+The generator $\Theta$ & \mbox{\texttt{Challenge.Generator}} & \mbox{\texttt{PNSpace.generator}}\\
+Lemma \ref{lem:generic} & \mbox{\texttt{Challenge.Lem\_3\_2}} & \mbox{\texttt{LemFlow.lem\_3\_2}}\\
+Lemma \ref{lem:first} & \mbox{\texttt{Challenge.Lem\_3\_3}} & \mbox{\texttt{LemFlow.lem\_3\_3}}\\
+Lemma \ref{lem:chart} & \mbox{\texttt{Challenge.Lem\_3\_4}} & \mbox{\texttt{Lorentz.lem\_3\_4}}\\
+Lemma \ref{lem:flat} & \mbox{\texttt{Challenge.Lem\_3\_5}} & \mbox{\texttt{Lorentz.lem\_3\_5}}\\
+\midrule
+Remark \ref{rem:D3}, $D=3$ & \mbox{\texttt{Challenge.Rem\_7\_1\_three}} & \mbox{\texttt{Rem71.rem\_7\_1\_three}}\\
+Remark \ref{rem:D3}, $D=2$ & \mbox{\texttt{Challenge.Rem\_7\_1\_two}} & \mbox{\texttt{Rem71.rem\_7\_1\_two}}\\
+Remark \ref{rem:sphere} & \mbox{\texttt{Challenge.Rem\_7\_2}} & \mbox{\texttt{Rem72.rem\_7\_2}}\\
+Remark \ref{rem:anti}, $D=4$ & \mbox{\texttt{Challenge.Rem\_7\_3}} & \mbox{\texttt{Rem73.rem\_7\_3}}\\
 \bottomrule
 \end{tabular}
 \caption{Paper statements and Lean declarations, written as \texttt{Module.declaration}. The module
-\texttt{Name} is the file \texttt{lean/LeeYang/Name.lean}. Namespaces are omitted: they are \texttt{Challenge} and \texttt{Solution} in the files with these names, \texttt{LeeYang} in all others, and the two names in \texttt{ChartBox} have the further prefix \texttt{Frame}. The supporting lemmas are not part of the frozen statement.}
+\texttt{Name} is the file \texttt{lean/LeeYang/Name.lean}. Namespaces are omitted: they are \texttt{Challenge} and \texttt{Solution} in the files with these names, and \texttt{LeeYang} in all others.}
 \label{tab:lean}
 \end{table}
 
 \paragraph{Conventions in the code.} The number of components is $D=m+2$ with a natural number $m$, so all $D\ge2$ are covered. The
 components are numbered from $0$. A sum over pairs $\{x,y\}$ is one half of the sum over the ordered pairs $x\ne y$. A polynomial $p\in\Pn$ is given
 by a homogeneous polynomial $\Ph(X_0,X)$, and $e^{t\Delta}p$ by the exponential series of \eqref{eq:lap}. In
-Corollary~\ref{cor:corr}(c) the bound is stated for every integer $n\le d(x,y)$, which includes $d(x,y)=\infty$.
+Corollary~\ref{cor:corr}(c) the bound is stated for every integer $n\le d(x,y)$, which includes $d(x,y)=\infty$, and
+\texttt{Cor\_1\_5\_c\_dist} states it with $d(x,y)$ itself. In the lemmas $\Pn$ is a space of functions on $\C^d$, as in
+Section~\ref{sec:prelim}, and $\Delta$ and $\Theta$ are characterized by \eqref{eq:lap} and by $(e^{\tau\Theta}p)(q)=p(e^{-\tau}q)$. In
+Lemma~\ref{lem:generic} the measure is Lebesgue measure in the coordinates of any basis of $\Pn$. In Lemma~\ref{lem:flat} the polynomial $g$ is the
+restriction of a polynomial on $\C^D$, and the conclusion is proved for every admissible $e_0$ and every orthonormal basis that contains it.
 
 \paragraph{Where the two proofs differ.} The Lean proofs of Theorems~\ref{thm:main}, \ref{thm:aniso}, \ref{thm:heat},
-\ref{thm:grace} and~\ref{thm:poly} follow Sections~\ref{sec:prelim}--\ref{sec:proofs}. In four places the Lean proof takes
-another route to the same statement. The transverse susceptibility in Corollary~\ref{cor:thermo}(a) is computed from an
-infinitesimal rotation of the spins. In Corollary~\ref{cor:thermo}(c) and in Step~3 of Corollary~\ref{cor:corr}(c) the
+\ref{thm:grace} and~\ref{thm:poly} follow Sections~\ref{sec:prelim}--\ref{sec:proofs}. Elsewhere some steps
+take another route. In Corollary~\ref{cor:thermo}(a) and~(b) limits of even polynomials with imaginary zeros replace the product
+\eqref{eq:prod} from Hadamard's theorem, and the transverse susceptibility is computed from an infinitesimal rotation of the spins. In Corollary~\ref{cor:thermo}(c) and in Step~3 of Corollary~\ref{cor:corr}(c) the
 theorems of Vitali and of harmonic measure are replaced by the three-lines theorem. In Step~2 of
 Corollary~\ref{cor:corr}(c) the contraction bound uses cruder constants that depend on $D$. In Theorem~\ref{thm:phi4} each block has $n=k^4$
 rotors, and one Gaussian integral is used for each site and each pair. The formal verification covers the
-statements. It does not cover the sentences of this text, the remarks of Section~\ref{sec:remarks}, or the historical claims.
+statements in Table~\ref{tab:lean}. It does not cover the other sentences of this text. In particular, the statement on
+$J<0$ in Remark~\ref{rem:anti}, Remark~\ref{rem:chain}, the comparisons with the literature and the historical claims are not formalized.
 
-\subsection{The script}
-
-Independently of the formal proof, the script \texttt{code/verify\_lee\_yang.py} in the same folder checks the exact
-identities and many finite instances. It uses only the Python standard library and rational
-arithmetic. Table~\ref{tab:checks} lists its parts. Run \texttt{python3 verify\_lee\_yang.py}; single
-parts can be run by number.
-
-\begin{table}[!htbp]
-\centering\small
-\renewcommand{\arraystretch}{1.15}
-\begin{tabular}{@{}r>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{9.2cm}@{}}
-\toprule
-Part & Statement & Check\\
-\midrule
-1 & Lemmas \ref{lem:tube}--\ref{lem:lie}, \eqref{eq:decomp}, \eqref{eq:chart}, \eqref{eq:im} &
-300 decompositions, 600 rational points of $\C^d$ on both sides of $\partial\B$ and on it, 300 pairs in $\Dom$\\
-2 & Lemma \ref{lem:PN}, counts in Lemma \ref{lem:generic} & dilation identities, exact ranks of the map
-$p\mapsto(p(q),\nabla p(q))$, $\dim\Pn$\\
-3 & Lemma \ref{lem:lap} & random polynomials in complex orthonormal frames, eigenvalues\\
-4 & Lemma \ref{lem:chart}(c) & 120 exact second-order jets of $g$ at null vectors\\
-5 & Lemma \ref{lem:chart}(a), (b) & 400 points of flat tubes with \eqref{eq:herm}, 300 boundary points\\
-6 & Lemma \ref{lem:flat} & 600 exact products with a boundary zero, half of them with $y\ne0$\\
-7 & Theorem \ref{thm:heat} & 1200 zonal polynomials, exact Schur--Cohn test; the backward flow is a control\\
-8--10 & Corollary \ref{cor:finite} & 49 fixed and 5000 random weighted graphs with up to five sites,
-$2\le D\le50$, exact Sturm certificates; the sphere integrals are computed by two independent routines\\
-11 & Remark \ref{rem:anti} & the exact example; negative couplings and $\eps>1$ violate the certificate\\
-12 & Remark \ref{rem:D3} & the bidisc, \eqref{eq:D3} for $N\le5$\\
-13 & Remark \ref{rem:sphere} & \eqref{eq:example} and its discriminant for $2\le D\le7$\\
-14 & Section \ref{ss:phi4} & \eqref{eq:phiD}, the expansion of $\log\Phi$, the constants in \eqref{eq:limitS}\\
-15 & Section \ref{ss:status} & $\Psi(1,1,-6)=0.2004\ldots$ and $\Psi(1,1,-8)=-0.2662\ldots$ with rigorous error bounds\\
-16 & Theorem \ref{thm:poly} & 600 models with complex transverse fields and rotated couplings, $D\le4$,
-exact Schur--Cohn test; $|v|>1$ in $g=(1,iv)$ is a control\\
-17 & Corollary \ref{cor:corr}(a), (b) & the models of Theorem \ref{thm:poly}: 300 with complex fields, 150 with
-real fields, $D\le4$; $|v|>1$ and $J<0$ are controls\\
-\bottomrule
-\end{tabular}
-\caption{The parts of \texttt{verify\_lee\_yang.py}. All parts pass; a full run takes about fifteen seconds on a
-laptop.}
-\label{tab:checks}
-\end{table}
-
+\FloatBarrier
 \paragraph{Acknowledgments.} This work was produced with material assistance from Beyond, a research system operated by Nth
-Research Collective, which assisted with the development of the proofs, the formal verification, the script and the text. The author accepts full
+Research Collective, which assisted with the development of the proofs, the formal verification and the text. The author accepts full
 responsibility for all mathematical claims, proofs and verification artifacts.
 
 \begin{thebibliography}{99}\itemsep2pt

@@ -2,7 +2,7 @@ import LeeYang.FlowCalc
 
 /-! Generic initial data: along the flow no polynomial has a degenerate zero. -/
 
-open MvPolynomial Finset Filter Topology Module
+open MvPolynomial Finset Filter Topology Module MeasureTheory
 
 set_option linter.unusedSimpArgs false
 
@@ -20,11 +20,24 @@ noncomputable def jet0 (Φ : Co n →ₗ[ℂ] MvPolynomial (Fin d) ℂ) : Co n �
       map_add' := by intro x y; funext i; simp
       map_smul' := by intro c x; funext i; simp [smul_eval, Derivation.map_smul] }
 
-theorem generic_dense (Φ : Co n →ₗ[ℂ] MvPolynomial (Fin d) ℂ) (A : Co n →L[ℂ] Co n)
+/-- The range of a `C¹` map from a space of smaller dimension has measure zero. -/
+theorem volume_range_eq_zero {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E] {f : E → Co n} (hf : ContDiff ℝ 1 f)
+    (h : finrank ℝ E < finrank ℝ (Co n)) : volume (Set.range f) = 0 := by
+  have h1 : dimH (Set.range f) < ((finrank ℝ (Co n) : NNReal) : ENNReal) :=
+    hf.dimH_range_le.trans_lt (by exact_mod_cast h)
+  have h2 := hausdorffMeasure_of_dimH_lt h1
+  rw [NNReal.coe_natCast] at h2
+  exact Measure.absolutelyContinuous_isAddHaarMeasure volume
+    (Measure.hausdorffMeasure (finrank ℝ (Co n))) h2
+
+/-- **Lemma 3.2** in coordinates: outside a set of Lebesgue measure zero no polynomial of the flow
+has a degenerate zero. -/
+theorem generic_ae (Φ : Co n →ₗ[ℂ] MvPolynomial (Fin d) ℂ) (A : Co n →L[ℂ] Co n)
     (one : Co n) (hone : Φ one = 1) (co : Fin d → Co n) (hco : ∀ i, Φ (co i) = X i) :
-    Dense {w : Co n | ∀ (t : ℝ) (q : Fin d → ℂ),
+    ∀ᵐ w : Co n, ∀ (t : ℝ) (q : Fin d → ℂ),
       eval q (Φ (NormedSpace.exp (t • A) w)) = 0 →
-        ∃ i, eval q (pderiv i (Φ (NormedSpace.exp (t • A) w))) ≠ 0} := by
+        ∃ i, eval q (pderiv i (Φ (NormedSpace.exp (t • A) w))) ≠ 0 := by
   classical
   -- subtract the 1-jet at `q`
   let J : (Fin d → ℂ) → Co n → Co n := fun q w =>
@@ -82,7 +95,7 @@ theorem generic_dense (Φ : Co n →ₗ[ℂ] MvPolynomial (Fin d) ℂ) (A : Co n
       finrank_real_of_complex (Fin d → ℂ), finrank_real_of_complex (Co n)]
     simp only [finrank_fintype_fun_eq_card, Fintype.card_fin]
     omega
-  refine (hf.dense_compl_range_of_finrank_lt_finrank hdim).mono ?_
+  filter_upwards [compl_mem_ae_iff.2 (volume_range_eq_zero hf hdim)]
   intro w hw t q h0
   by_contra hcon
   push Not at hcon
@@ -127,5 +140,13 @@ theorem generic_dense (Φ : Co n →ₗ[ℂ] MvPolynomial (Fin d) ℂ) (A : Co n
     rw [← exp_add_comm ((Commute.refl (t • A)).neg_left), neg_add_cancel,
       NormedSpace.exp_zero]
   exact congrArg (fun T : Co n →L[ℂ] Co n => T w) this
+
+/-- The good initial data are dense. -/
+theorem generic_dense (Φ : Co n →ₗ[ℂ] MvPolynomial (Fin d) ℂ) (A : Co n →L[ℂ] Co n)
+    (one : Co n) (hone : Φ one = 1) (co : Fin d → Co n) (hco : ∀ i, Φ (co i) = X i) :
+    Dense {w : Co n | ∀ (t : ℝ) (q : Fin d → ℂ),
+      eval q (Φ (NormedSpace.exp (t • A) w)) = 0 →
+        ∃ i, eval q (pderiv i (Φ (NormedSpace.exp (t • A) w))) ≠ 0} :=
+  Measure.dense_of_ae (generic_ae Φ A one hone co hco)
 
 end LeeYang
