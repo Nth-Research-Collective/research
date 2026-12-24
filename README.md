@@ -48,6 +48,7 @@ Read the papers. Run the checks. Challenge the results.
 | [Black-hole horizons in four spacetime dimensions have at most two long arms, and time-symmetric horizons obey the hoop bound β < 121 M](projects/horizon-arms-hoop/) | Differential geometry; general relativity | Preprint | [Publication](https://doi.org/10.5281/zenodo.25583787) · [Verification](projects/horizon-arms-hoop/#run-the-checks) |
 | [Rotating or charged black holes can have complete interiors of positive energy if closed timelike curves are allowed](projects/black-hole-interiors/) | Mathematical physics; general relativity | Preprint | [Publication](https://doi.org/10.5281/zenodo.25583034) · [Verification](projects/black-hole-interiors/#run-the-checks) |
 | [Rudyak's conjecture on degree-one maps is false](projects/rudyak-degree-one/) | Algebraic topology; geometric topology | Preprint | [Publication](https://doi.org/10.5281/zenodo.25581375) · [Verification](projects/rudyak-degree-one/verify.py) |
+| [Marked length spectrum rigidity holds outside a set of infinite codimension](projects/marked-length-spectrum-rigidity/) | Differential geometry; dynamical systems | Preprint | [Publication](https://doi.org/10.5281/zenodo.25591651) · [Paper](projects/marked-length-spectrum-rigidity/paper/paper.pdf) |
 
 ## Beyond
 

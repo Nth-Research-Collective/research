@@ -1,0 +1,857 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amssymb,mathtools,microtype,booktabs,tikz}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Mt}{\widetilde M}
+\newcommand{\Geo}{\mathcal G}
+\newcommand{\Hd}{\mathcal H}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\Met}{\mathrm{Met}^-}
+\newcommand{\Sym}{\mathrm{Sym}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\WF}{\operatorname{WF}}
+\newcommand{\Var}{\mathcal V}
+\newcommand{\Psb}{\overline\Psi}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\Deg}{\mathcal D}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\ver}{\mathcal V\!er}
+
+\title[Marked length spectrum rigidity and infinite codimension]{Marked length spectrum rigidity holds\\ outside a set of infinite codimension}
+\author{Ian D'Ambrosio}
+\address{Nth Research Collective}
+\email{ian@nthresearch.org}
+\date{23 December 2026}
+\subjclass[2020]{53C24, 37D40, 53C22, 37C20, 58J40}
+\keywords{marked length spectrum, negative curvature, geodesic flow, conjugacy rigidity, generic family}
+
+\emergencystretch=1em
+\begin{document}
+\begin{abstract}
+Let $M$ be a closed manifold of dimension at least three. The marked length spectrum of a negatively curved metric on $M$ sends each free homotopy class to the length of its closed geodesic. In 1985 Burns and Katok conjectured that it determines the metric up to isometry. Otal and Croke proved the conjecture for surfaces in 1990. We prove that in dimension three and higher the exceptions have infinite codimension, in the following sense. In a generic family of negatively curved metrics on $M$ with any finite number of parameters, every metric is determined by its marked length spectrum among all closed negatively curved manifolds. In particular, a generic metric is determined by its marked length spectrum, and any two metrics in one component of the space of negatively curved metrics are joined by a path whose interior points all have this property. The same statements hold if the geodesic flow, up to time-preserving conjugacy, replaces the marked length spectrum. The full conjecture stays open, and our proof does not give an explicit metric with this property. In the proof we ask which first-order changes of a metric can be matched by changes of a second metric with the same marked length spectrum. If the first metric satisfies two generic conditions and the space of these changes has finite codimension, then the conjugacy of the two geodesic flows sends geodesics through a point to geodesics through a point, and the metrics are isometric.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{intro}
+
+\subsection{The results}
+All manifolds are smooth, closed and connected unless we say otherwise. Let $\Met(M)$ be the set of smooth Riemannian metrics on $M$ with negative sectional curvature, with the $C^\infty$ topology. It is an open subset of a separable Fr\'echet space. A subset of a Baire space is \emph{residual} if it contains a countable intersection of dense open sets.
+
+For $g\in\Met(M)$, each nontrivial free homotopy class $c$ of loops in $M$ contains exactly one closed geodesic. Let $\ell_g(c)$ be its length, and put $\ell_g=0$ on the trivial class. The function $\ell_g$ is the \emph{marked length spectrum} of $g$. An isomorphism $\psi\colon\pi_1(M)\to\pi_1(M')$ acts on free homotopy classes. We say that $(M,g)$ and $(M',g')$ have \emph{equal marked length spectra via} $\psi$ if
+\[\ell_{g'}(\psi(c))=\ell_g(c)\qquad\text{for every free homotopy class }c.\]
+An isometry $F\colon M\to M'$ \emph{induces} $\psi$ if $F_*=\psi$ up to an inner automorphism.
+
+\begin{definition}
+A metric $g\in\Met(M)$ is \emph{rigid} if the following holds for every closed connected Riemannian manifold $(M',g')$ of negative sectional curvature and every isomorphism $\psi\colon\pi_1(M)\to\pi_1(M')$. If $(M,g)$ and $(M',g')$ have equal marked length spectra via $\psi$, then an isometry $(M,g)\to(M',g')$ induces $\psi$. Otherwise $g$ is \emph{exceptional}.
+\end{definition}
+
+The conjecture of Burns and Katok says that there are no exceptional metrics. Let $\Omega$ be a compact manifold, possibly with boundary. A \emph{smooth family} over $\Omega$ is a map $G\colon\Omega\to\Met(M)$ that is smooth as a tensor on $\Omega\times M$. We use the $C^\infty$ topology on the space of smooth families.
+
+\begin{theorem}\label{main}
+Let $M$ be a closed connected manifold of dimension $n\ge3$. Let $\Omega$ be a compact manifold of any finite dimension, $\Omega_0\subset\Omega$ a closed subset, possibly empty, and $G_0$ a smooth family over $\Omega$. The space of smooth families $G$ over $\Omega$ with $G=G_0$ on $\Omega_0$ contains a residual set of families for which $G(p)$ is rigid for every $p\in\Omega\setminus\Omega_0$.
+\end{theorem}
+
+Nothing is assumed about the second metric $g'$ except negative curvature. The next theorem describes the exceptional metrics. Let $\mathcal S\subset\Met(M)$. We call $\mathcal S$ a \emph{Lipschitz graph of codimension} $N$ if there are a splitting $C^\infty(M;S^2T^*M)=\mathsf Y\oplus\mathsf Z$ with $\dim\mathsf Y=N$, with projections $\mathrm{pr}_{\mathsf Y},\mathrm{pr}_{\mathsf Z}$ that are continuous in the $C^3$ norm, and a constant $C$ such that
+\begin{equation}\label{graph}
+|\mathrm{pr}_{\mathsf Y}(g_2-g_1)|\le C\,|\mathrm{pr}_{\mathsf Z}(g_2-g_1)|_{C^3}\qquad\text{for all }g_1,g_2\in\mathcal S .
+\end{equation}
+Here $|\cdot|$ is any norm on $\mathsf Y$.
+In Section \ref{genericsection} we define two conditions (G1) and (G2) on a metric, and the resonant closed geodesics. Let $\Deg_N$ be the set of metrics in $\Met(M)$ that do not satisfy (G2) or have at least $N$ primitive resonant closed geodesics.
+
+\begin{theorem}\label{structure}
+Let $n\ge3$ and $N\ge1$. There are countably many closed sets $\mathcal S_1,\mathcal S_2,\dots\subset\Met(M)$, each a Lipschitz graph of codimension $N$, such that every exceptional metric on $M$ lies in $\Deg_N$ or in some $\mathcal S_i$.
+\end{theorem}
+
+A generic family with fewer than $N$ parameters does not meet $\Deg_N$ (Lemma \ref{generic}). It does not meet the sets $\mathcal S_i$ either, and this gives Theorem \ref{main}. The two theorems are the precise form of the statement that the exceptional metrics have infinite codimension.
+
+\begin{corollary}\label{cors}
+Let $M$ be a closed connected manifold of dimension $n\ge3$.
+\begin{itemize}
+\item[\textup{(a)}] The rigid metrics contain a residual subset of $\Met(M)$.
+\item[\textup{(b)}] Let $g_0,g_1$ lie in one connected component of $\Met(M)$. Then there is a smooth path in $\Met(M)$ from $g_0$ to $g_1$ whose interior points are all rigid.
+\item[\textup{(c)}] Let $U\subset\Met(M)$ be open, let $F\colon U\to\R^k$ be a continuous map, and let $g_0\in U$ with $F(g_0)=0$. Suppose that there are smooth tensors $h_1,\dots,h_k$ such that $p\mapsto F(g_0+\sum p_ih_i)$ is differentiable at $0\in\R^k$ with invertible derivative. Then $\{F=0\}$ contains rigid metrics arbitrarily close to $g_0$.
+\item[\textup{(d)}] Let $g$ be a rigid metric on $M$ and let $(M',g')$ be a closed connected Riemannian manifold of negative sectional curvature. If a homeomorphism of the unit tangent bundles conjugates the geodesic flow of $(M,g)$ to that of $(M',g')$, preserving time, then $(M,g)$ and $(M',g')$ are isometric.
+\end{itemize}
+\end{corollary}
+
+So no finite number of independent conditions on $g$ forces $g$ to be exceptional. Parts (b) and (c) do not follow from (a): the complement of a residual set can contain a hypersurface, and a hypersurface can separate two metrics.
+
+\begin{proof}
+(a) Take a point for $\Omega$ and the empty set for $\Omega_0$ in Theorem \ref{main}.
+
+(b) The component is open in a Fr\'echet space, so there is a smooth path $G_0$ from $g_0$ to $g_1$. Take $\Omega=[0,1]$ and $\Omega_0=\{0,1\}$.
+
+(c) Let $\Omega$ be a small closed ball around $0$ in $\R^k$ and $G_0(p)=g_0+\sum p_ih_i$. If the ball is small, $F\circ G_0$ has no zero on $\partial\Omega$ and has degree $\pm1$ there. If a family $G$ is close enough to $G_0$, then $F\circ G$ is uniformly close to $F\circ G_0$, so it has a zero $p\in\Omega$. By Theorem \ref{main} we can choose $G$ such that all $G(p)$ are rigid.
+
+(d) The unit tangent bundles have dimensions $2n-1$ and $2\dim M'-1$, so $\dim M'=n$. The fibres are spheres of dimension $n-1\ge2$, so $\pi_1(SM)=\pi_1(M)$ and $\pi_1(SM')=\pi_1(M')$. The homeomorphism therefore induces an isomorphism $\psi$. It maps the closed orbit in the class $c$ to the closed orbit in the class $\psi(c)$ and keeps its period. So the marked length spectra are equal via $\psi$.
+\end{proof}
+
+\subsection{Context}
+Burns and Katok conjectured in 1985 that two negatively curved metrics on a compact manifold with the same marked length spectrum are isometric \cite[Conjecture 3.1]{BK}. In the same paper they posed the corresponding problem for conjugate geodesic flows of surfaces \cite[Problem 10.1]{BK}, and they asked what such a conjugacy implies in higher dimensions \cite[Question 10.4]{BK}. The following cases are known.
+\begin{itemize}
+\item Surfaces: Otal \cite{Ot} and Croke \cite{Cr} proved the conjecture in dimension $2$. Croke, Fathi and Feldman \cite{CFF} treated nonpositive curvature, and Guillarmou, Lefeuvre and Paternain \cite{GLP} treated Anosov surfaces.
+\item Conformal metrics: Katok \cite{Ka} treated two metrics in one conformal class on a surface. His argument extends to all dimensions (see \cite[Section 1]{GL}).
+\item Locally symmetric spaces: if one metric is locally symmetric, the conjecture follows from work of Hamenst\"adt \cite{Ha2} and Besson, Courtois and Gallot \cite{BCG}.
+\item Deformations: a negatively curved metric has no nontrivial smooth deformation with constant marked length spectrum. This follows from work of Guillemin and Kazhdan \cite{GK} for surfaces and of Croke and Sharafutdinov \cite{CS} in all dimensions (see \cite[Section 1]{GL}).
+\item Local rigidity: Guillarmou and Lefeuvre \cite{GL} proved that a negatively curved metric $g$ is isometric to each metric with the same marked length spectrum in a neighbourhood of $g$. Guillarmou, Knieper and Lefeuvre \cite{GKL} gave a second proof with stability estimates. In dimension at least three, Ceki\'c and Lefeuvre \cite{CL} proved local rigidity near a generic metric with Anosov geodesic flow, without a curvature assumption.
+\item Smooth conjugacy: Hamenst\"adt \cite{Ha3} and Gogolev and Rodriguez Hertz \cite{GRH} proved that a time-preserving conjugacy between contact Anosov flows is more regular than continuous if the Anosov splitting is $C^1$ or the flows satisfy a bunching condition.
+\item Recovery of multipliers from lengths: Huang, Kaloshin and Sorrentino \cite{HKS} did this for generic convex billiards. Florio and Leguil \cite{FL} proved it for contact Axiom A flows in dimension three: if two such flows are orbit equivalent on basic sets and corresponding periodic orbits have equal periods, then the conjugacy is smooth. Our Lemmas \ref{expansion} and \ref{leafsmooth} use the same principle in higher dimension.
+\end{itemize}
+In Theorem \ref{main} the second metric does not have to be close to the first. The price is genericity of the family of first metrics. For the \emph{unmarked} length spectrum the analogous conjecture is false: there are isospectral hyperbolic manifolds that are not isometric. Vign\'eras \cite{Vi} found the first examples, and Sunada \cite{Su} gave a general construction. DeWitt, Durham, Marshall Reber and O'Hare \cite{DDRO} proved local rigidity for the unmarked spectrum of metrics whose lengths are exponentially separated, and Drach and Kaloshin \cite{DK} proved that such metrics are prevalent. A recent preprint of Oksanen, Salo and Ylinen \cite{OSY} states that the Laplace spectrum determines a generic metric in dimension at least three. Its proof also uses limits of pairs of metrics with equal spectra. Neither theorem is known to imply the other.
+
+\subsection{The idea}
+Let $(M,g)$ and $(M',g')$ have equal marked length spectra. Then there is a H\"older homeomorphism $\Psi\colon SM\to SM'$ that conjugates the geodesic flows. We must show that $\Psi$ sends the unit sphere at each point $x$ to the unit sphere at some point $x'$, up to a time shift. In dimension two Otal and Croke use that geodesics intersect. In higher dimension two geodesics in general position do not meet, and one equality of spectra gives no direct information on points.
+
+We study the space $\TT$ of all symmetric $2$-tensors $h$ on $M$ that have a \emph{linearized partner}: a symmetric $2$-tensor $h'$ on $M'$ such that $h$ and $h'$ have, in a weak sense, the same integrals over corresponding geodesics. If pairs $(g_i,g_i')$ with equal spectra converge to $(g,g')$, then the limits of the directions $(g_i-g)/|g_i-g|$ lie in $\TT$ (Lemma \ref{limitdirection}). The main step is Theorem \ref{finitecodim}: \emph{if $\TT$ has finite codimension and $g$ satisfies \textup{(G1)} and \textup{(G2)}, then $g$ and $g'$ are isometric.} So if $g$ satisfies (G1) and (G2), all pairs near an exceptional pair lie in directions close to a space of infinite codimension. This gives the Lipschitz graphs of Theorem \ref{structure}, and a generic finite-dimensional family avoids them.
+
+To prove Theorem \ref{finitecodim} we use that a tensor on $M'$ has only frequencies that vanish on the fibres of $SM'\to M'$. If $\TT$ has codimension $m$, then a combination of $m+1$ tensors that are concentrated near $m+1$ points of $M$ lies in $\TT$. This restricts the derivative of $\Psi$: it sends each Jacobi field that vanishes at a point to a Jacobi field that vanishes somewhere (Proposition \ref{focus}). The rest of the proof upgrades this infinitesimal statement. Jacobi fields that vanish at a common time go to Jacobi fields that vanish at a common time (Lemma \ref{common}). The conjugacy is $C^1$ on the space of geodesics (Proposition \ref{Conesmooth}). Spheres of geodesics through a point go to such spheres (Proposition \ref{points}). The resulting map $\Mt\to\Mt'$ is an isometry by a convexity argument (Section \ref{end}).
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lll}
+\toprule
+Step & Uses & Gives\\
+\midrule
+Lemma \ref{generic} & Sard's theorem & generic families satisfy (G1), (G2)\\
+Lemmas \ref{flat}, \ref{normalform} & deformation method & normal form at closed geodesics\\
+Lemma \ref{leafsmooth} & (G1), \ref{normalform}, \ref{expansion} & $\Psb$ smooth on a dense set of leaves\\
+Lemma \ref{diffH} & \ref{livsicfinite}, \ref{leafsmooth} & derivative $D_\gamma$ of $\Psb$ on a dense set\\
+Lemmas \ref{closedT}, \ref{limitdirection} & \ref{diffH}, \ref{variance}, \ref{smoothing} & $\TT$ is closed and contains limit directions\\
+Proposition \ref{focus} & \ref{diffH}, \ref{closedT}, \ref{returns}, \ref{smoothing} & $D_\gamma V_t\subset\Z'$ if $\operatorname{codim}\TT<\infty$\\
+Lemma \ref{common} & \ref{focus} & $D_\gamma V_t=V'_{\tau(t)}$\\
+Lemmas \ref{ode}, \ref{bounds} & \ref{common} & equation and bounds for $y=\dot\tau^{-1/2}$\\
+Lemma \ref{wcont} & \ref{livsicfinite}, \ref{common}--\ref{bounds}, (G2) & $\tau_v(0)$ is continuous in $v$\\
+Proposition \ref{Conesmooth} & \ref{diffH}, \ref{ode}, \ref{wcont}, (G2) & $\Psb$ is $C^1$ on the space of geodesics\\
+Proposition \ref{points} & \ref{Conesmooth}, $n\ge3$ & point spheres go to point spheres\\
+Theorem \ref{finitecodim} & \ref{points}, Section \ref{end} & isometry if $\operatorname{codim}\TT<\infty$\\
+Theorems \ref{structure}, \ref{main} & \ref{finitecodim}, \ref{closedT}, \ref{limitdirection}, \ref{generic} & exceptional metrics are rare\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{Logical dependence of the main steps.}\label{deps}
+\end{table}
+
+\subsection{Limits of the method}
+The proof compares a pair $(g,g')$ with nearby pairs that have equal marked length spectra. It does not exclude a pair of metrics that are not isometric and whose only such neighbours come from diffeomorphisms and from scaling both metrics. It also gives no information on metrics that do not satisfy (G1) and (G2). Real hyperbolic metrics do not satisfy (G2). They are rigid by the results quoted above. The conjecture of Burns and Katok for all metrics stays open for $n\ge3$. Section \ref{remarks} lists where the hypotheses are used.
+
+\section{Setting}\label{setting}
+
+\subsection{Geodesics and Jacobi fields}
+Let $n=\dim M\ge3$ and $d=n-1\ge2$. Fix $g\in\Met(M)$ with sectional curvatures in $[-B^2,-a^2]$, $a>0$. Let $\Mt$ be the universal cover, $\partial\Mt$ its boundary at infinity, and $\Gamma=\pi_1(M)$. Let $\pi\colon SM\to M$ be the unit tangent bundle, $\varphi_t$ the geodesic flow, $X$ its generator, $\lambda$ the canonical contact form and $m$ the Liouville measure, normalized to be a probability measure. We use the same letters on $S\Mt$. Objects that belong to $(M',g')$ carry a prime. For Jacobi fields and for matrices along a geodesic, a prime is the derivative in time, as in $J'$. A dot is also a derivative in a parameter.
+
+Let $\Geo$ be the space of oriented geodesics of $\Mt$. It is the quotient of $S\Mt$ by the flow, a smooth manifold of dimension $2d$, and $d\lambda$ descends to a symplectic form $\omega$ on $\Geo$. A geodesic $\gamma$ is determined by its backward end point $\xi$ and its forward end point $\eta$, and we write $\gamma=(\xi,\eta)$. The tangent space $T_\gamma\Geo$ is the space of normal Jacobi fields along $\gamma$, with
+\[\omega(J,K)=\ip{J(t)}{K'(t)}-\ip{J'(t)}{K(t)}\quad\text{for any }t.\]
+We use the following notation for $\gamma\in\Geo$, $v\in S\Mt$ tangent to $\gamma$ at time $0$, and $t\in\R$.
+\begin{itemize}
+\item $V_t(\gamma)=\{J\in T_\gamma\Geo: J(t)=0\}$. We write $V_t(v)$ if we need to fix the parametrization by $v$.
+\item $E^s(\gamma)$ and $E^u(\gamma)$: the Jacobi fields that are bounded for $t\ge0$ and for $t\le0$.
+\item $L^+_\eta=\{(\cdot,\eta)\}$ and $L^-_\xi=\{(\xi,\cdot)\}$: the geodesics with a given forward or backward end point.
+\item $S_x\subset\Geo$ for $x\in\Mt$: the geodesics through $x$, identified with the unit sphere of $T_x\Mt$.
+\end{itemize}
+The sets $L^\pm$ are smooth submanifolds diffeomorphic to $\R^d$, because they are quotients of weak stable and weak unstable leaves by the flow. Their tangent spaces are $E^s$ and $E^u$. If $\gamma(t)=x$ then $T_\gamma S_x=V_t(\gamma)$. All of $V_t$, $E^s$, $E^u$ are Lagrangian, so $L^\pm$ and $S_x$ are Lagrangian submanifolds. If $\ver_v\subset T_vSM$ is the tangent space of the fibre of $\pi$, then the projection $T_{\varphi_tv}S\Mt\to T_\gamma\Geo$ maps $\ver_{\varphi_tv}$ isomorphically to $V_t(v)$.
+
+In negative curvature a nonzero Jacobi field has at most one zero. The map $(\gamma,t)\mapsto V_t(\gamma)$ extends continuously to $t\in[-\infty,\infty]$ with $V_{+\infty}=E^s$ and $V_{-\infty}=E^u$. The spaces $V_t(\gamma)$, $-\infty\le t\le\infty$, are pairwise transverse. The subbundles $E^s$ and $E^u$ are H\"older.
+
+For $v\in SM$ let $R_v(t)$ be the operator $R(\cdot,\dot\gamma)\dot\gamma$ on the normal space of $\gamma(t)$, written in a parallel frame, so $R_v(t)\in\Sym(d)$ and Jacobi fields solve $J''+R_vJ=0$. Let $R^\circ_v(t)=R_v(t)-\tfrac1d\tr R_v(t)\,I$.
+
+\subsection{The conjugacy}\label{conjsection}
+Suppose that $\psi$ is an isomorphism with $\ell_{g'}\circ\psi=\ell_g$. Then $\Mt$ and $\Mt'$ are contractible with cocompact actions of isomorphic groups, so $\dim M'=n$. We recall why there is a H\"older homeomorphism $\Psi\colon SM\to SM'$ with $\Psi\varphi_t=\varphi'_t\Psi$ whose lift $S\Mt\to S\Mt'$ is $\psi$-equivariant (see \cite{Ha1} and \cite[Section 2]{GKL}). There is a $\psi$-equivariant smooth map $\Mt\to\Mt'$. It is a quasi-isometry and extends to a $\psi$-equivariant bi-H\"older homeomorphism $f\colon\partial\Mt\to\partial\Mt'$. For $v\in S\Mt$ on $(\xi,\eta)$ let $\Phi(v)$ be the unit vector on $(f\xi,f\eta)$ at the orthogonal projection of the image of $\pi(v)$. Then $\Phi(\varphi_tv)=\varphi'_{b(t,v)}\Phi(v)$, where $b$ is a cocycle whose $t$-derivative is H\"older. On the closed orbit in the class $c$ the total increase of $b$ is $\ell_{g'}(\psi c)=\ell_g(c)$. By Liv\v sic's theorem (F1) below, $b(t,v)-t=u(\varphi_tv)-u(v)$ with $u$ H\"older, and $\Psi(v)=\varphi'_{-u(v)}\Phi(v)$ has the required properties. The same construction for $\psi^{-1}$ gives a H\"older conjugacy $\Psi_1$ in the other direction. The map $\Psi_1\Psi$ preserves every orbit and commutes with the flow, and the flow has a dense orbit. So $\Psi_1\Psi=\varphi_s$ for a constant $s$, and $\Psi^{-1}$ is H\"older too.
+
+The lift of $\Psi$ induces the homeomorphism
+\[\Psb\colon\Geo\to\Geo',\qquad\Psb(\xi,\eta)=(f\xi,f\eta).\]
+So $\Psb$ maps $L^+_\eta$ to $L'^+_{f\eta}$ and $L^-_\xi$ to $L'^-_{f\xi}$. Two vectors lie on one strong stable leaf if and only if their orbits are asymptotic for $t\to+\infty$ without time shift. Since $\Psi$ is uniformly continuous and preserves time, it maps strong stable leaves to strong stable leaves, and strong unstable leaves to strong unstable leaves.
+
+\subsection{Facts from the literature}
+Let $(\mathfrak N,\mathfrak g)$ be a closed negatively curved manifold. We write $\int_cf$ for the integral of a function on $S\mathfrak N$ over the closed orbit in the class $c$.
+
+\begin{itemize}
+\item[(F1)] \cite{Li}. If $f$ is H\"older on $S\mathfrak N$ and $\int_cf=0$ for all $c$, then there is a H\"older function $u$ with $\int_0^Tf(\varphi_tv)\,dt=u(\varphi_Tv)-u(v)$ for all $v,T$.
+\item[(F2)] \cite[Theorem 1]{LT}, in the form \cite[Proposition 4.5]{GL}. For $\alpha\in(0,1]$ there are $C$ and $\beta\in(0,1)$ with the following property. Let $f\in C^\alpha(S\mathfrak N)$ and $\int_cf\ge0$ for all $c$. Then $f=F+Xu$ with $u,F\in C^\beta$, $F\ge0$ and $|F|_{C^\beta}\le C|f|_{C^\alpha}$.
+\item[(F3)] \cite[Corollary 2.5]{Lv}. For $\alpha\in(0,1)$ there are $C,\sigma>0$ with
+\[\Bigl|\int f_1\circ\varphi_t\,f_2\,dm-\int f_1\,dm\int f_2\,dm\Bigr|\le Ce^{-\sigma|t|}|f_1|_{C^\alpha}|f_2|_{C^\alpha}\qquad(t\in\R).\]
+\item[(F4)] \cite{BR}. H\"older functions have unique equilibrium states. Let $J^u=\frac d{dt}\big|_0\log|\det d\varphi_t|_{E^u}|$. The equilibrium state of $-J^u$ is $m$.
+\end{itemize}
+
+By (F3) the following symmetric form on H\"older functions converges:
+\[\Var(f_1,f_2)=\int_\R\Bigl(\int f_1\circ\varphi_t\,f_2\,dm-\int f_1\,dm\int f_2\,dm\Bigr)dt.\]
+For real $f$ we have $\Var(f,f)=\lim_{T\to\infty}\frac1T\int\bigl(\int_0^T(f\circ\varphi_t-\int f\,dm)dt\bigr)^2dm\ge0$. So $\Var(f,\cdot)=0$ if $f$ is constant or $f=Xu$ with $u$ and $Xu$ H\"older. We extend $\Var$ to complex functions as a bilinear form.
+
+Let $\Pi w=\int_\R(w\circ\varphi_t-\int w\,dm)\,dt$, as an operator $C^\infty(S\mathfrak N)\to\mathcal D'(S\mathfrak N)$, so $\Var(f,w)=\ip{f}{\Pi w}$ for smooth $f$. For a symmetric $2$-tensor $h$ on $\mathfrak N$ let $\pi^*h(v)=h(v,v)$, and let $\pi_*$ be the adjoint of $\pi^*$. Up to a constant, $\pi_*w(x)=\int_{S_x\mathfrak N}w(v)\,v^\flat\otimes v^\flat\,dv$.
+
+\begin{itemize}
+\item[(F5)] \cite[Theorem 3.5]{Gu}, \cite[Lemma 2.1]{GKL}. The form $\Var(\pi^*h,\pi^*h)+(\int\pi^*h\,dm)^2$ equals $\ip{\Pi_2h}{h}$, where $\Pi_2$ is a pseudodifferential operator of order $-1$. There is $C$ with $C^{-1}\|h\|^2_{H^{-1/2}}\le\ip{\Pi_2h}{h}$ if $h$ is divergence-free, and $\ip{\Pi_2h}{h}\le C\|h\|^2_{H^{-1/2}}$ for all $h$. The lower bound uses the injectivity of the geodesic X-ray transform on divergence-free $2$-tensors, proved by Croke and Sharafutdinov \cite{CS} in negative curvature.
+\item[(F6)] \cite[Proposition 2.1]{GL}. There are a $C^3$-neighbourhood of $\mathfrak g$ and $C$ with
+\[\Bigl|\ell_{\mathfrak g+h}(c)-\ell_{\mathfrak g}(c)-\tfrac12\int_c\pi^*h\Bigr|\le C|h|^2_{C^3}\,\ell_{\mathfrak g}(c)\quad\text{for all }c\text{ and all small }h.\]
+\item[(F7)] \cite[Lemma 2.4]{GKL}, after Ebin. For $k\ge2$ and $\alpha\in(0,1)$, each metric $g_1$ in a $C^{k,\alpha}$-neighbourhood of $\mathfrak g$ has a pullback $\chi^*g_1$ such that $\chi^*g_1-\mathfrak g$ is divergence-free for $\mathfrak g$. The diffeomorphism $\chi$ is isotopic to the identity, of class $C^{k+1,\alpha}$, and tends to the identity as $g_1\to \mathfrak g$ in $C^{k,\alpha}$.
+\end{itemize}
+
+Let $E_s^*,E_u^*\subset T^*S\mathfrak N$ be the annihilators of $\R X\oplus E^s$ and $\R X\oplus E^u$. For $\zeta\in T^*_vS\mathfrak N$ let $\varphi_{t*}\zeta=\zeta\circ d\varphi_{-t}\in T^*_{\varphi_tv}S\mathfrak N$.
+\begin{itemize}
+\item[(F8)] \cite[Proposition 3.3]{DZ}, \cite[Proposition 2.3 and (2.11)--(2.13)]{Gu}. The wave front relation of the Schwartz kernel of $\Pi$ satisfies
+\[\WF'(\Pi)\subset\Delta\cup\bigl\{(\varphi_tv,\varphi_{t*}\zeta;v,\zeta):t\in\R,\ \zeta(X)=0\bigr\}\cup(E^*_u\times E^*_s)\cup(E^*_s\times E^*_u),\]
+where $\Delta$ is the diagonal.
+\end{itemize}
+
+\section{Two generic conditions}\label{genericsection}
+
+For a closed geodesic $c$ let $\mu_1,\dots,\mu_d$ be its \emph{stable multipliers}: the eigenvalues of the return map on $E^s$. So $|\mu_j|<1$. We call $c$ \emph{nonresonant} if $\mu_1,\dots,\mu_d$ are multiplicatively independent: if $k_1,\dots,k_d$ are integers and $\prod_j\mu_j^{k_j}=1$, then $k_1=\dots=k_d=0$. Otherwise $c$ is \emph{resonant}. The reversed geodesic has the same stable multipliers, and an iterate of $c$ is nonresonant if and only if $c$ is. So we count primitive closed geodesics without orientation. We use the following conditions on $g$.
+\begin{itemize}
+\item[(G1)] At most finitely many primitive closed geodesics are resonant.
+\item[(G2)] For every $v\in SM$ and every nonempty open interval $I\subset\R$, each $d\times d$ matrix that commutes with $R_v(t)$ for all $t\in I$ is a scalar matrix.
+\end{itemize}
+Condition (G2) implies that $R_v^\circ$ does not vanish identically on any interval, because $d\ge2$.
+
+\begin{lemma}\label{generic}
+Let $\Omega,\Omega_0,G_0$ be as in Theorem \ref{main} and $k=\dim\Omega$. For a residual set of families $G$ with $G=G_0$ on $\Omega_0$, every metric $G(p)$ with $p\in\Omega\setminus\Omega_0$ satisfies \textup{(G2)} and has at most $k$ primitive resonant closed geodesics. So $G(p)\notin\Deg_{k+1}$.
+\end{lemma}
+
+\begin{proof}
+\emph{Set-up.} The families with $G=G_0$ on $\Omega_0$ form an open subset $\mathfrak F$ of a closed affine subspace of a separable Fr\'echet space. So $\mathfrak F$ is a Baire space. Let $\chi_0\colon\Omega\to[0,1]$ be a smooth function that vanishes exactly on $\Omega_0$, and let $\Omega_j=\{\chi_0\ge1/j\}$ for $j\ge1$. The compact sets $\Omega_j$ exhaust $\Omega\setminus\Omega_0$. For a closed set $\mathcal B\subset\Met(M)$ the families $G\in\mathfrak F$ with $G(\Omega_j)\cap\mathcal B=\emptyset$ form an open set. We show for countably many closed sets $\mathcal B$ that this set is also dense. Given $G\in\mathfrak F$ we use the families
+\[G_s(p)=G(p)+\chi_0(p)\sum_{i\le L}s_ih_i\in\mathfrak F,\qquad s\in\R^L\text{ small},\]
+with suitable tensors $h_1,\dots,h_L$. If $\Omega$ has a boundary, the dimension counts below are done on the interior and on the boundary of $\Omega$ separately. They are done on small open neighbourhoods of $\Omega_j$ in $\Omega\setminus\Omega_0$, where $\chi_0$ is still positive.
+
+\emph{Perturbations.} Let $I$ be a compact arc of a geodesic $\gamma_v$ of $g$ without self-intersection, and let $(t,q)$, $q\in\R^d$, be Fermi coordinates near $I$. For $S\in C_c^\infty(I;\Sym(d))$ let $h_S=-\ip{S(t)q}{q}\,\chi(q)\,dt^2$ with a cut-off $\chi$ that equals $1$ near $0$. In Fermi coordinates $g_{tt}=1-\ip{R_v(t)q}{q}+O(|q|^3)$. The tensor $h_S$ vanishes to second order on $I$. So for the metric $g+\delta h_S$ the arc $I$ is still a unit speed geodesic with the same parallel frames, and $R_v$ is replaced by $R_v+\delta S$.
+
+\emph{Condition \textup{(G2)}.} Let $R_v^{(i)}$ be the $i$-th derivative of $R_v(t)$ at $t=0$, an operator on $v^\perp$. Put $k_0=k+2n+d^2$. Let $\mathcal U$ be the set of metrics such that, for every $v$, only scalars commute with all of $R_v^{(0)},\dots,R_v^{(k_0)}$. If a matrix commutes with $R_v(t)$ on an interval $I$, it commutes with all derivatives at each point of $I$. So metrics in $\mathcal U$ satisfy (G2). The complement of $\mathcal U$ is closed: normalize a trace-free commuting matrix $Y$ by $|Y|=1$ and use compactness.
+
+Fix $j$ and $G\in\mathfrak F$. Let $\mathcal K$ be the compact bundle over $\Omega_j\times SM$ whose fibre at $(p,v)$ is the unit sphere in the trace-free endomorphisms of $v^\perp$. Its dimension is $k+2n-1+d^2-2$. For metrics near $G(p)$ we identify the unit tangent bundles and the spaces $v^\perp$ with those of $G(p)$. Let $(p_0,v_0,Y_0)\in\mathcal K$. Only scalars commute with all symmetric matrices, so there are $S_0\in\Sym(d)$ and a linear functional $\Lambda$ on matrices with $\Lambda([S_0,Y_0])\ne0$. We use the $k_0+1$ perturbations $h_{S}$ of $G(p_0)$ with $S(t)=\frac{t^i}{i!}S_0$ near $t=0$, $0\le i\le k_0$. They change $R_{v_0}^{(i')}$ at first order by $\delta_{ii'}S_0$, and $\chi_0(p_0)\ne0$. So the derivative with respect to the parameters $s$ of the map
+\[(s;p,v,Y)\mapsto\bigl(\Lambda([R_v^{(i)},Y])\bigr)_{0\le i\le k_0}\in\R^{k_0+1}\qquad\text{(for the metric }G_s(p))\]
+is onto at $(0;p_0,v_0,Y_0)$, hence also at all points near it. By compactness there are tensors $h_1,\dots,h_L$ and finitely many such maps $\Phi_1,\dots,\Phi_a$, defined on open sets that cover $\{0\}\times\mathcal K$, whose derivatives in $s$ are onto. The set $\Phi_i^{-1}(0)$ is a submanifold of dimension $L+(k+2n+d^2-3)-(k_0+1)<L$. So its projection to $\R^L$ has measure zero by Sard's theorem. For arbitrarily small $s$ outside these projections, $G_s(\Omega_j)\subset\mathcal U$.
+
+\emph{Resonant geodesics.} Let $c_1,\dots,c_{k+1}$ be free homotopy classes of primitive closed geodesics, pairwise different also up to orientation, and let $a_1,\dots,a_{k+1}\in\mathbb Z^d$ be nonzero vectors. Let $\mathcal B$ be the set of metrics such that, for every $i$, the stable multipliers of $c_i$ satisfy $\prod_j\mu_{j}^{a_{i,j}}=1$ in some order. The set $\mathcal B$ is closed, because closed geodesics and their return maps depend continuously on the metric. There are countably many such sets. If a metric has $k+1$ primitive resonant closed geodesics, it lies in one of them. So it is enough to show density for $\mathcal B$. By the first part we can start from a family $G$ with $G(\Omega_j)\subset\mathcal U$.
+
+Let $g=G(p_0)$, $p_0\in\Omega_j$. The closed geodesics $c_1,\dots,c_{k+1}$ of $g$ have finitely many intersections and self-intersections. Choose an arc $I_i$ on each $c_i$ that does not meet the rest of $c_i$ and does not meet the other $c_{i'}$. Perturb by tensors $h_S$ with support near one $I_i$. Then all $c_{i'}$ stay the closed geodesics of their classes, and only the return map of $c_i$ changes.
+
+Let $P$ be the return map of $c=c_i$ on the space $\mathcal J\cong\R^{2d}$ of Jacobi fields along $c$, and $I=I_i$. By variation of constants the return map for $g+\delta h_S$ is $P(\mathrm{id}+\delta\mathcal A_S)+O(\delta^2)$ with $\omega(\mathcal A_SJ,J)=\int\ip{S(t)J(t)}{J(t)}dt$. The map $\mathcal A\mapsto\omega(\mathcal A\,\cdot,\cdot)$ is an isomorphism from the Lie algebra of $\mathrm{Sp}(\mathcal J)$ to the quadratic forms on $\mathcal J$. We claim that the span $\mathcal Q$ of the forms $J\mapsto\ip{SJ(t)}{J(t)}$, $t\in I$, $S\in\Sym(d)$, is the space of all quadratic forms. The space $\mathcal Q$ is finite-dimensional, so it contains the $t$-derivatives of its elements that depend smoothly on $t$. For constant $S$ we get, one after the other,
+\[\ip{SJ}{J'},\qquad\ip{SJ'}{J'},\qquad\ip{SRJ}{J'},\qquad\ip{[S,R]J}{J'}\qquad\text{at each }t\in I.\]
+In the second and the fourth step we subtract forms with symmetric matrices, which are already in $\mathcal Q$. Let $T$ be antisymmetric and constant. The derivative of $\ip{TJ}{J'}$ is $-\ip{TJ}{RJ}$, a form of the first type. So modulo $\mathcal Q$ the form $\ip{TJ(t)}{J'(t)}$ does not depend on $t\in I$, and $\mathcal Q$ contains it, at each $t$, for every $T$ in the span $\mathcal L$ of all $[S,R_v(t_1)]$, $S\in\Sym(d)$, $t_1\in I$. If an antisymmetric $Y$ is orthogonal to $\mathcal L$, then $\tr(S[R_v(t_1),Y])=0$ for all symmetric $S$. The matrix $[R_v(t_1),Y]$ is symmetric, so it is $0$. By (G2) $Y$ is scalar, so $Y=0$. So $\mathcal L$ contains all antisymmetric matrices, and $\mathcal Q$ contains $\ip{AJ}{J}+\ip{A_1J}{J'}+\ip{A_2J'}{J'}$ at a fixed $t$ for all $A,A_2\in\Sym(d)$ and all matrices $A_1$. These are all quadratic forms.
+
+By this claim and compactness of $\Omega_j$ there are $h_1,\dots,h_L$ such that, for $p\in\Omega_j$ and small $s$, the map that sends $(s,p)$ to the return maps of $c_1,\dots,c_{k+1}$ for $G_s(p)$, in local symplectic frames, has an onto derivative in $s$. Its values lie in $\mathrm{Sp}(2d,\R)^{k+1}$. For $a\in\mathbb Z^d\setminus0$ consider the function
+\[P\mapsto\prod_{\varsigma,e}\Bigl(\prod_j\mu_{\varsigma(j)}^{e_ja_j}-1\Bigr)\]
+of a matrix $P\in\mathrm{Sp}(2d,\R)$ with eigenvalues $\mu_1^{\pm1},\dots,\mu_d^{\pm1}$, where $\varsigma$ runs over the permutations and $e$ over $\{1,-1\}^d$. It is invariant under permutations of the $\mu_j$ and under $\mu_j\mapsto\mu_j^{-1}$, so it is a polynomial in the coefficients of the characteristic polynomial of $P$. It is not identically zero because $a\ne0$. The group $\mathrm{Sp}(2d,\R)$ is connected, so the zero set of this function is a finite union of submanifolds of codimension at least $1$. The return maps of a metric in $\mathcal B$ lie in a product of $k+1$ such zero sets, for $a=a_1,\dots,a_{k+1}$. This is a finite union of submanifolds of codimension at least $k+1$. Their preimages in the space of $(s,p)$ have dimension at most $L+k-(k+1)<L$. By Sard's theorem $G_s(\Omega_j)\cap\mathcal B=\emptyset$ for almost every small $s$.
+\end{proof}
+
+By (F1), a H\"older function whose integrals over all closed orbits vanish is a coboundary. The next lemma allows finitely many exceptions.
+
+\begin{lemma}\label{livsicfinite}
+Let $f$ be a H\"older function on $SM$ with $\int_af=0$ for all closed orbits $a$ except possibly the iterates of finitely many primitive ones. Then $\int_cf=0$ for every closed orbit $c$.
+\end{lemma}
+
+\begin{proof}
+Let $C\in\Gamma$ represent $c$, and let $c^-,c^+$ be the backward and forward end points of its axis. The group $\Gamma$ is not elementary. So there is $B\in\Gamma$ such that $B\{c^-,c^+\}$ and $\{c^-,c^+\}$ are disjoint: take a high power of an element whose axis has no end point in $\{c^-,c^+\}$. For $j\to\infty$ the axis $\alpha_j$ of $C^jB$ converges to the geodesic $\alpha=(B^{-1}c^-,c^+)$.
+
+Suppose that infinitely many $\alpha_j$ project to iterates of the exceptional closed geodesics. The lifts of finitely many closed geodesics form a closed discrete set in $\Geo$. So $\alpha$ is one of them, and it is an axis with end point $c^+$. Two axes with a common end point coincide. So $B^{-1}c^-=c^-$, a contradiction. Hence $\int_{c_j}f=0$ for large $j$, where $c_j$ is the closed orbit in the class of $C^jB$.
+
+Choose $x_j\in\alpha_j$ with $x_j\to x\in\alpha$. The orbit $c_j$ is the projection of the segment $\beta_j$ of $\alpha_j$ from $x_j$ to $C^jBx_j$. Both end points of $\beta_j$ have bounded distance from the axis of $C$, since $C$ preserves this axis. So the length of $\beta_j$ is $L_j=j\,\ell_g(c)+O(1)$. By comparison with constant curvature, and after a suitable choice of the parameter on the axis $\alpha_C$ of $C$, the unit tangent vectors of $\beta_j$ and $\alpha_C$ at time $t\in[0,L_j]$ have distance at most $C_1(e^{-at}+e^{-a(L_j-t)})$. Since $f$ is H\"older,
+\[\int_{c_j}f=\int_{\beta_j}f=j\int_cf+O(1).\]
+The left side is $0$ for large $j$. So $\int_cf=0$.
+\end{proof}
+
+\section{Smoothness on the leaves of closed geodesics}\label{leaves}
+
+\subsection{The temporal function}
+Let $x=(\xi_0,\eta_0)\in\Geo$, $p=(\xi,\eta_0)\in L^+_{\eta_0}$ and $q=(\xi_0,\eta)\in L^-_{\xi_0}$ with $\xi\ne\eta$, and let $z=(\xi,\eta)$. Start at a vector $v\in S\Mt$ on $x$. Move in its strong stable leaf to a vector on $p$, then in a strong unstable leaf to $z$, in a strong stable leaf to $q$, and in a strong unstable leaf back to $x$ (Figure \ref{quad}). We arrive at $\varphi_Tv$ for some $T\in\R$ that does not depend on the choice of $v$ on $x$. Put $T_x(p,q)=T$. The map $\Psi$ preserves the strong leaves and time, so
+\begin{equation}\label{Tinv}
+T'_{\Psb x}(\Psb p,\Psb q)=T_x(p,q).
+\end{equation}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=1.05]
+\draw[thick] (0,0) -- (4.6,0);
+\draw[thick] (0,0) -- (0,2.9);
+\draw[thick] (3.7,0) .. controls (3.75,0.9) and (3.95,1.6) .. (4.05,2.45);
+\draw[thick] (0,2.2) .. controls (1.3,2.25) and (2.8,2.4) .. (4.05,2.45);
+\foreach \x/\y in {0/0,3.7/0,0/2.2,4.05/2.45} \fill (\x,\y) circle (1.6pt);
+\node[below left] at (0,0) {$x$};
+\node[below] at (3.7,-0.08) {$p$};
+\node[left] at (-0.08,2.2) {$q$};
+\node[above right] at (4.05,2.45) {$z$};
+\end{tikzpicture}
+\caption{The quadrilateral in $\Geo$ whose $\omega$-area is $T_x(p,q)$ up to sign. The lower side lies in $L^+_{\eta_0}$, the upper side in $L^+_\eta$, the left side in $L^-_{\xi_0}$ and the right side in $L^-_\xi$.}\label{quad}
+\end{figure}
+
+The projection $S\Mt\to\Geo$ is a principal $\R$-bundle with connection form $\lambda$ and curvature $\omega$. Strong leaves are horizontal, because $\lambda$ vanishes on them. So $T_x(p,q)=\eps_0\int_Q\omega$, where $Q$ is a disc whose boundary runs through $x,p,z,q$ along the four leaves. The sign $\eps_0=\pm1$ depends only on conventions. The choice of $Q$ does not matter because $\omega$ is exact on $\Geo$. The choice of the paths does not matter because the leaves are Lagrangian and simply connected.
+
+\subsection{An expansion at a closed geodesic}
+Let $c\in\Gamma$ be a nontrivial element, let $c^-$ and $c^+$ be the backward and forward end points of its axis, and let $\gamma_c=(c^-,c^+)\in\Geo$. The map $P=c^{-1}$ acts on $\Geo$ as a symplectic diffeomorphism that fixes $\gamma_c$. It contracts $L^+_{c^+}$ to $\gamma_c$ and expands $L^-_{c^-}$. The eigenvalues of $dP$ on $E^s(\gamma_c)$ are the stable multipliers $\mu_1,\dots,\mu_d$ of $c$, and those on $E^u(\gamma_c)$ are $\mu_1^{-1},\dots,\mu_d^{-1}$. For a multi-index $\alpha\in\N_0^d$ write $\mu^\alpha=\prod\mu_j^{\alpha_j}$. Let $\Sigma$ be the multiplicative semigroup generated by $\mu_1,\dots,\mu_d$.
+
+We use complex linear coordinates $(s,u)=(s_1,\dots,s_d,u_1,\dots,u_d)$ on the complexification of $\R^{2d}$ in which the semisimple part of $dP$ is diagonal. For $r\in\N$, \emph{$C^r$ symplectic coordinates} $(s,u)$ near $\gamma_c$ means a $C^r$ symplectic chart to $\R^{2d}$ followed by such linear coordinates, with $\omega=\sum ds_j\wedge du_j$. If $\mu_j$ is not real, let $\bar\jmath$ be the index of the conjugate multiplier. The points of $\R^{2d}$ are then the points with $s_{\bar\jmath}=\overline{s_j}$ and $u_{\bar\jmath}=\overline{u_j}$. All maps below preserve this set, and the derivatives $\partial/\partial s_j$, $\partial/\partial u_j$ of functions on it are taken in the complex coordinates.
+
+\begin{lemma}[Flat perturbations]\label{flat}
+Let $A\in\mathrm{Sp}(2d,\R)$ have no eigenvalue of modulus $1$, and let $r\in\N$. There is $K\in\N$ with this property. Let $P_0,P_1$ be smooth symplectic diffeomorphisms defined near $0\in\R^{2d}$ with $P_i(0)=0$, $dP_i(0)=A$ and the same $K$-jet at $0$. Then there is a $C^r$ symplectic diffeomorphism $\Upsilon$ defined near $0$ with $\Upsilon(0)=0$ and $P_1\circ\Upsilon=\Upsilon\circ P_0$ near $0$.
+\end{lemma}
+
+This is a theorem of Banyaga, de la Llave and Wayne \cite{BLW}, who also give an explicit $K$. The matrix $A$ can have multiple and complex eigenvalues, resonances and Jordan blocks. We include a short proof.
+
+\begin{proof}
+\emph{Deformation.} The $K$-jet of $P_0^{-1}P_1$ is the identity. By a generating function there is a smooth path of symplectic diffeomorphisms $E_t$ near $0$, $0\le t\le1$, with $E_0=\mathrm{id}$, $E_1=P_0^{-1}P_1$ and $K$-jet the identity. Put $P_t=P_0E_t$. For a function $F$ let $X_F$ be its Hamiltonian vector field. Then $\partial_tP_t=X_{F_t}\circ P_t$ with functions $F_t$ that depend smoothly on $t$ and vanish at $0$ with all derivatives of order at most $K$. Suppose that there are functions $a_t$ near $0$, of class $C^{r+1}$ and continuous in $t$ in this class, with $da_t(0)=0$ and
+\begin{equation}\label{cohom}
+a_t-a_t\circ P_t^{-1}=F_t\qquad\text{near }0 .
+\end{equation}
+Let $\Upsilon_t$ be the flow of the time-dependent field $X_{a_t}$ with $\Upsilon_0=\mathrm{id}$. It is defined near $0$ for $0\le t\le1$, because $X_{a_t}(0)=0$. Let $\Upsilon'_t=P_t\Upsilon_tP_0^{-1}$. Since $P_t$ is symplectic,
+\[\partial_t\Upsilon'_t=\bigl(X_{F_t}+X_{a_t\circ P_t^{-1}}\bigr)\circ\Upsilon'_t=X_{a_t}\circ\Upsilon'_t .\]
+So $\Upsilon'_t=\Upsilon_t$, and $\Upsilon=\Upsilon_1$ has the required properties.
+
+\emph{Global coordinates.} The local stable and unstable manifolds of $P_t$ at $0$ depend smoothly on $t$. So there are charts $\kappa_t$ near $0$ with values in $\R^d\times\R^d\ni(s,u)$, smooth in $t$, not necessarily symplectic, that map them to $\{u=0\}$ and $\{s=0\}$, such that $\kappa_t(0)=0$ and $d\kappa_t(0)$ does not depend on $t$. Let $A'=d\kappa_t(0)\,A\,d\kappa_t(0)^{-1}$. With a cut-off function on a small ball we change $\kappa_tP_t\kappa_t^{-1}$ away from $0$ to a diffeomorphism $Q_t$ of $\R^{2d}$ that is $C^1$-close to $A'$, equals $A'$ outside a compact set, and preserves $\{u=0\}$ and $\{s=0\}$. For suitable norms there are constants $\lambda_0<1<\Lambda_0$ that depend only on $A$ with
+\[|u(Q_t^{-1}z)|\le\lambda_0|u(z)|,\qquad|s(Q_tz)|\le\lambda_0|s(z)|,\qquad\|dQ_t^{\pm1}\|\le\Lambda_0 .\]
+By induction on $i$ the derivatives of order $i\ge1$ of $Q_t^{\pm j}$ are at most $C_i\Lambda_0^{ij}$ for all $j\ge0$. Let $\widetilde F_t$ be a smooth function with compact support that equals $F_t\circ\kappa_t^{-1}$ near $0$. It vanishes at $0$ with its derivatives of order at most $K$. We solve $b_t-b_t\circ Q_t^{-1}=\widetilde F_t$. Then $a_t=b_t\circ\kappa_t$ solves \eqref{cohom} near $0$.
+
+\emph{The cohomological equation.} Let $L=\lfloor K/2\rfloor$ and let $F^-(s,u)=\chi(u)\sum_{|\beta|<L}\partial_u^\beta\widetilde F_t(s,0)\,u^\beta/\beta!$ with a cut-off $\chi$ that equals $1$ near $0$ and for all $u$ in the projection of the support of $\widetilde F_t$. Let $F^+=\widetilde F_t-F^-$. The derivatives of $F^+$ of order less than $L$ vanish on $\{u=0\}$. The derivatives of $F^-$ of order less than $L$ vanish on $\{s=0\}$, because $\partial_u^\beta\widetilde F_t(s,0)$ vanishes to order $K-|\beta|\ge L$ at $s=0$. Put
+\[b_t=\sum_{j\ge0}F^+\circ Q_t^{-j}-\sum_{j\ge1}F^-\circ Q_t^{j}.\]
+On a bounded set the derivatives of order $i\le r+1$ of the $j$-th terms are at most $C\Lambda_0^{ij}\lambda_0^{j(L-i)}$. If $K$ is large, depending on $r$, $\lambda_0$ and $\Lambda_0$, then $\Lambda_0^{r+1}\lambda_0^{L-r-1}<1$ and $L\ge2$. So the series converge in $C^{r+1}$, uniformly in $t$, and $b_t$ is continuous in $t$. The sums telescope and give $b_t-b_t\circ Q_t^{-1}=F^++F^-=\widetilde F_t$. All terms vanish to second order at $0$, so $db_t(0)=0$.
+\end{proof}
+
+\begin{lemma}[Normal form]\label{normalform}
+Let $r\in\N$. There are $C^r$ symplectic coordinates $(s,u)$ near $\gamma_c$ in which $P=\mathbf S\circ\Phi^1$. Here $\mathbf S(s,u)=(\mu_js_j,\mu_j^{-1}u_j)$, and $\Phi^\tau$ is the flow of $\dot s_j=\partial H/\partial u_j$, $\dot u_j=-\partial H/\partial s_j$ for a polynomial $H$ that contains only monomials $s^\alpha u^\beta$ with $\mu^\alpha=\mu^\beta$ and $|\alpha|,|\beta|\ge1$. The quadratic part of $H$ generates a unipotent linear flow. The maps $\mathbf S$ and $\Phi^\tau$ commute, $L^+_{c^+}=\{u=0\}$ and $L^-_{c^-}=\{s=0\}$ near $\gamma_c$.
+\end{lemma}
+
+\begin{proof}
+Take smooth symplectic coordinates at $\gamma_c$ and let $A=dP(0)=A_sA_u$ be the Jordan decomposition in $\mathrm{Sp}(2d,\R)$: $A_s$ is diagonalizable over $\C$, $A_u$ is unipotent, and they commute. Let $K$ be the number of Lemma \ref{flat} for $A$ and $r$.
+
+\emph{Formal normal form.} We change the coordinates by polynomial Hamiltonians so that the $K$-jet of $P$ commutes with $A_s$. Write $A^{-1}P$, as a jet, as a composition of time one maps of $X_{G_3},X_{G_4},\dots$ with homogeneous polynomials $G_i$ of degree $i$. Suppose that $G_3,\dots,G_{i-1}$ are invariant under $A_s$. Let $F$ be homogeneous of degree $i$. Conjugation of $P$ by the time one map of $X_F$ does not change $G_3,\dots,G_{i-1}$, and it replaces $G_i$ by $G_i+F-F\circ A$. The linear map $F\mapsto F\circ A$ on homogeneous polynomials of degree $i$ has semisimple part $F\mapsto F\circ A_s$. So $F\mapsto F-F\circ A$ is invertible on the sum of the eigenspaces of $F\mapsto F\circ A_s$ with eigenvalue different from $1$. So we can choose $F$ such that the new $G_i$ is invariant under $A_s$. We do this for $i=3,\dots,K+1$.
+
+Now the $K$-jet of $A_s^{-1}P$ commutes with $A_s$ and has linear part $A_u$. So it is a unipotent element of the algebraic group of $K$-jets of symplectic maps, and it is the $K$-jet of the time one map $\Phi^1$ of $X_H$ for a unique polynomial $H$ with terms of degree $2,\dots,K+1$ and nilpotent quadratic part. By uniqueness $H\circ A_s=H$. In linear symplectic coordinates in which $A_s$ is diagonal, $A_s=\mathbf S$, and $H$ contains only monomials with $\mu^\alpha=\mu^\beta$. If $\alpha=0$ then $\mu^\beta=1$, so $\beta=0$ because $|\mu_j|<1$. So $|\alpha|,|\beta|\ge1$.
+
+\emph{Conjugacy.} The maps $P$ and $\mathbf S\circ\Phi^1$ have the same $K$-jet. By Lemma \ref{flat} they are conjugate near $0$ by a $C^r$ symplectic diffeomorphism. Finally $\{u=0\}$ and $\{s=0\}$ are invariant under $\mathbf S\circ\Phi^1$, because each monomial of $H$ contains some $s_j$ and some $u_j$. So they are the local stable and unstable manifolds of $P$.
+\end{proof}
+
+Let $Y$ be the polynomial vector field on $\{u=0\}$ with components $Y_j(s)=\partial H/\partial u_j(s,0)$. It contains the monomials $s^\alpha$ with $\mu^\alpha=\mu_j$. If $|\alpha|\ge2$, all $s_i$ that occur in $s^\alpha$ have $|\mu_i|>|\mu_j|$. The linear part of $Y$ is nilpotent and couples only coordinates with equal multipliers. So we can solve $\dot s=Y(s)$ in the order of decreasing $|\mu_j|$, and the flow $e^{\tau Y}(s)$ is polynomial in $(\tau,s)$. The same is true for the field $Z_j(u)=-\partial H/\partial s_j(0,u)$ on $\{s=0\}$.
+
+\begin{lemma}[Expansion]\label{expansion}
+Let $N\in\N$ and take the coordinates of Lemma \ref{normalform} with $r\ge N+3$. Let $\vartheta=\max_j|\mu_j|$. If $p=(s^0,0)$ and $q=(0,u^0)$ are close to $\gamma_c$, then there are polynomials $Q_\kappa$ and a constant $C$, depending on $p$ and $q$, such that for all large $k\in\N$
+\[\Bigl|\eps_0T_{\gamma_c}(P^kp,q)-\sum_{j=1}^d\mu_j^k\,u^0_j\,\bigl[e^{kY}(s^0)\bigr]_j-\sum_{2\le|\kappa|<N}\mu^{k\kappa}Q_\kappa(k)\Bigr|\le Ck^C\vartheta^{Nk}.\]
+\end{lemma}
+
+\begin{proof}
+Let $p=(\xi,c^+)$ and $q=(c^-,\eta)$. Near $\gamma_c$ write $L^-_\xi=\{s=\nabla F(u)\}$ and $L^+_\eta=\{u=\nabla G(s)\}$, with $\nabla F(0)=s^0$ and $\nabla G(0)=u^0$. This is possible because the leaves are Lagrangian and transverse to the axes. We need the point $z_0\in L^-_\xi$ with $P^kz_0\in L^+_\eta$. It exists and is unique, because $P^kL^-_\xi=L^-_{P^k\xi}$ and $L^+_\eta$ meet in exactly one point.
+
+\emph{A boundary value problem.} Put $\delta_j=\mu_j^k$ and $\delta u=(\delta_ju_j)_j$. Write $\Phi^\tau(z_0)=(S(\tau),\delta U(\tau))$ for $0\le\tau\le k$. Since $\mu^\alpha=\mu^\beta$ for the monomials $h_{\alpha\beta}s^\alpha u^\beta$ of $H$, we have $\delta^\alpha=\delta^\beta$. So the flow equations are
+\begin{equation}\label{bvp}
+\dot S_j=\sum h_{\alpha\beta}\beta_jS^\alpha\delta^{\beta-e_j}U^{\beta-e_j},\qquad\dot U_j=-\sum h_{\alpha\beta}\alpha_j\delta^{\alpha-e_j}S^{\alpha-e_j}U^\beta .
+\end{equation}
+The terms without a factor $\delta$ are $Y_j(S)$ and $Z_j(U)$. We have $P^kz_0=\mathbf S^k\Phi^k(z_0)=(\delta S(k),U(k))$. So the conditions on $z_0$ are
+\begin{equation}\label{bc}
+S(0)=\nabla F(\delta U(0)),\qquad U(k)=\nabla G(\delta S(k)).
+\end{equation}
+Write $S(\tau)=e^{\tau Y}(\sigma(\tau))$ and $U(\tau)=e^{(\tau-k)Z}(\upsilon(\tau))$. Let $A_j$ be the sum of the terms with $|\beta|\ge2$ in the first equation of \eqref{bvp}, and $B_j$ the sum of the terms with $|\alpha|\ge2$ in the second. Then $\dot S=Y(S)+A$ and $\dot U=Z(U)+B$, and \eqref{bvp} with \eqref{bc} is equivalent to
+\begin{equation}\label{fixedpoint}
+\begin{aligned}
+\sigma(\tau)&=\nabla F(\delta U(0))+\int_0^\tau\bigl(de^{\rho Y}\bigr)^{-1}_{\sigma(\rho)}A(\rho)\,d\rho,\\
+\upsilon(\tau)&=\nabla G(\delta S(k))-\int_\tau^k\bigl(de^{(\rho-k)Z}\bigr)^{-1}_{\upsilon(\rho)}B(\rho)\,d\rho .
+\end{aligned}
+\end{equation}
+The inverse matrices are polynomial, because $e^{-\rho Y}$ and $e^{(k-\rho)Z}$ are polynomial. If $|\beta|\ge2$ and $\beta_j\ge1$, then $\beta-e_j\ne0$, so each term of $A$ contains a factor $\delta_i$. For example, if $\mu_1=\mu_2\mu_3$, the monomial $s_1u_2u_3$ of $H$ gives the term $S_1\delta_3U_3$ in $\dot S_2$. The same holds for $B$. So on the ball of radius $1$ around the constant $(s^0,u^0)$ in $C([0,k])$, the right side of \eqref{fixedpoint} differs from $(s^0,u^0)$ by at most $Ck^C\vartheta^k$ and has Lipschitz constant at most $Ck^C\vartheta^k$. So for large $k$ the right side is a contraction. After $N$ iterations that start with $(s^0,u^0)$ the error is $O(k^C\vartheta^{Nk})$. We replace $\nabla F$ and $\nabla G$ by their Taylor polynomials of degree $N$. It follows that, up to $O(k^C\vartheta^{Nk})$, the functions $\sigma,\upsilon$ are sums of monomials $\delta^\kappa$, $|\kappa|<N$, with coefficients that are polynomial in $\tau$ and $k$. The term with $\kappa=0$ is $(s^0,u^0)$.
+
+The points $P^jz_0=(\mu_i^jS_i(j),\mu_i^{k-j}U_i(j))_i$, $0\le j\le k$, stay in the chart if $s^0$ and $u^0$ are small, because $|S(j)|\le C(1+j)^C|s^0|+Ck^C\vartheta^k$, and similarly for $U$. We solve the same problem with $G$ replaced by $tG$, $0\le t\le1$. This gives a path in $L^-_\xi$ from $p$ (for $t=0$, where $U=0$) to $z_0$ (for $t=1$) along which the first $k$ iterates stay in the chart.
+
+\emph{The area.} Let $\Lambda=-\sum u_jds_j$. Then $d\Lambda=\omega$, and $\Lambda$ vanishes on $\{u=0\}$ and on $\{s=0\}$. So $\eps_0T_{\gamma_c}(P^kp,q)$ is the integral of $\Lambda$ from $P^kp$ to $P^kz_0$ in $P^kL^-_\xi$ plus the integral from $P^kz_0$ to $q$ in $L^+_\eta$. The map $\mathbf S$ preserves $\Lambda$. The Hamiltonian vector field $X_H$ satisfies $\iota_{X_H}\omega=dH$, so $\mathcal L_{X_H}\Lambda=d(H-\sum u_j\partial H/\partial u_j)$ and
+\[(P^k)^*\Lambda=\Lambda+dK_k,\qquad K_k=\int_0^k\Bigl(H-\sum u_j\frac{\partial H}{\partial u_j}\Bigr)\circ\Phi^\tau\,d\tau .\]
+On $L^-_\xi$ we have $\Lambda=-\sum u_jd(\partial_jF)(u)=-d(u\cdot\nabla F(u)-F(u))$, and on $L^+_\eta$ we have $\Lambda=-dG(s)$. With $u_0=\delta U(0)$ and $s_1=\delta S(k)$ we get
+\begin{equation}\label{area}
+\eps_0T_{\gamma_c}(P^kp,q)=G(s_1)-G(0)+K_k(z_0)-\bigl(u_0\cdot\nabla F(u_0)-F(u_0)+F(0)\bigr),
+\end{equation}
+because $K_k(p)=0$. The last bracket vanishes to second order at $u_0=0$. In $K_k(z_0)=\int_0^k\sum h_{\alpha\beta}(1-|\beta|)S^\alpha\delta^\beta U^\beta d\tau$ the terms with $|\beta|=1$ cancel. So both contribute only monomials $\delta^\kappa$ with $|\kappa|\ge2$. Finally $G(s_1)-G(0)=u^0\cdot s_1+O(|s_1|^2)$, and the part of $s_1=\delta S(k)$ that is linear in $\delta$ is $\bigl(\mu_j^k[e^{kY}(s^0)]_j\bigr)_j$.
+\end{proof}
+
+\begin{lemma}\label{leafsmooth}
+Let $c\in\Gamma$ be nontrivial and nonresonant. The stable multipliers of $\psi(c)$ for $g'$ are $\mu_1,\dots,\mu_d$ in some order. The maps $\Psb\colon L^+_{c^+}\to L'^+_{f(c^+)}$ and $\Psb\colon L^-_{c^-}\to L'^-_{f(c^-)}$ are $C^\infty$ diffeomorphisms.
+\end{lemma}
+
+\begin{proof}
+Let $\mu_j'$ and $\Sigma'$ be the multipliers and the semigroup for $\psi(c)$ and $g'$. Let $\vartheta<1$ be the largest of all $|\mu_j|$, $|\mu'_j|$, and choose $N$ with $\vartheta^N<\min_j\{|\mu_j|,|\mu'_j|\}$. Let $p\in L^+_{c^+}$ and $q\in L^-_{c^-}$ be close to $\gamma_c$, and $p'=\Psb p$, $q'=\Psb q$. Since $\Psb P=P'\Psb$, \eqref{Tinv} gives
+\begin{equation}\label{TT}
+T'_{\gamma'_{\psi(c)}}(P'^kp',q')=T_{\gamma_c}(P^kp,q)\qquad(k\in\N).
+\end{equation}
+We expand both sides by Lemma \ref{expansion}. We use the elementary fact that if $\sum_bQ_b(k)b^k=O(k^C\vartheta^{Nk})$ with finitely many distinct $b\in\C$, $|b|>\vartheta^N$, and polynomials $Q_b$, then all $Q_b$ vanish. So the coefficient of $b^k$ is the same on both sides of \eqref{TT} for every $b$ with $|b|>\vartheta^N$. On the left only $b\in\Sigma'$ occur, on the right only $b\in\Sigma$.
+
+Call an element of a semigroup irreducible if it is not a product of two elements of the semigroup. Let $b\in\Sigma'$ be irreducible. Then $b$ is one of the $\mu'_j$. A product $\mu'^\kappa$ with $|\kappa|\ge2$ is never equal to $b$, so terms with $|\kappa|\ge2$ do not contribute to the coefficient of $b^k$, and neither do nonlinear terms of $Y'_j$ for $\mu'_j=b$. So this coefficient is $\sum_{\mu'_j=b}u'_j(q')[e^{kY'_{\mathrm{lin}}}s'(p')]_j$, where $Y'_{\mathrm{lin}}$ is the linear part of $Y'$. At $k=0$ it equals $\sum_{\mu'_j=b}u'_j(q')s'_j(p')$, which is not zero for an open dense set of pairs $(p',q')$. So $b\in\Sigma$. Hence $\Sigma'\subset\Sigma$, because every element of $\Sigma'$ is a product of irreducible elements.
+
+Since $c$ is nonresonant, the semigroup $\Sigma$ is free on $\mu_1,\dots,\mu_d$. So the $\mu_j$ are distinct and irreducible, and $Y=0$ since $\mu^\alpha=\mu_j$ only for $\alpha=e_j$. The coefficient of $\mu_j^k$ on the right side is $s_j(p)u_j(q)$, which is not zero for an open dense set of $(p,q)$. So $\mu_j\in\Sigma'$, and $\Sigma=\Sigma'$. The set of generators $\{\mu'_j\}$ contains all irreducible elements $\mu_1,\dots,\mu_d$ of $\Sigma'$. So the two lists agree after reordering, and $\psi(c)$ is nonresonant too. In particular $Y'=0$. Comparison of the coefficients gives
+\[s'_j(\Psb p)\,u'_j(\Psb q)=s_j(p)\,u_j(q)\qquad(1\le j\le d)\]
+for all $p,q$ near $\gamma_c$. Fix $q$ with $u_j(q)\ne0$ for all $j$. Then also $u_j'(\Psb q)\ne0$, and $s'_j\circ\Psb=d_js_j$ on $L^+_{c^+}$ near $\gamma_c$ with constants $d_j\ne0$. Similarly $u'_j\circ\Psb=d_j^{-1}u_j$ on $L^-_{c^-}$. So $\Psb$ is a linear isomorphism in the $C^r$ coordinates of the leaves, and hence a $C^r$ diffeomorphism near $\gamma_c$ on both leaves. Since $\Psb P=P'\Psb$, and $P$ or $P^{-1}$ contracts the leaf to $\gamma_c$, it is a $C^r$ diffeomorphism on the whole leaves. Here $r$ is arbitrary.
+\end{proof}
+
+\subsection{The derivative on a dense set}
+From now on $g$ satisfies (G1) and (G2). Let $\mathrm{Fix}\subset\partial\Mt$ be the set of end points of axes of nonresonant elements of $\Gamma$. By (G1) it is not empty. It is $\Gamma$-invariant, and every orbit of $\Gamma$ in $\partial\Mt$ is dense. So it is dense. Put
+\[\Hd=\{(\xi,\eta)\in\Geo:\ \xi,\eta\in\mathrm{Fix}\}.\]
+This is a dense subset of $\Geo$, and it contains $\gamma_c$ for every nonresonant $c$. By Lemma \ref{leafsmooth}, $\Psb$ is smooth on $L^+_\eta$ and on $L^-_\xi$ if $\xi,\eta\in\mathrm{Fix}$. For $\gamma=(\xi,\eta)\in\Hd$ let
+\[D_\gamma\colon T_\gamma\Geo=E^s(\gamma)\oplus E^u(\gamma)\to T_{\Psb\gamma}\Geo'\]
+be the linear map that is $d(\Psb|_{L^+_\eta})$ on $E^s(\gamma)$ and $d(\Psb|_{L^-_\xi})$ on $E^u(\gamma)$.
+
+\begin{lemma}\label{diffH}
+\textup{(a)} $\Psi_*m=m'$.
+
+\textup{(b)} For $\gamma\in\Hd$ the map $\Psb$ is differentiable at $\gamma$ with derivative $D_\gamma$, and $\Psb^{-1}$ is differentiable at $\Psb\gamma$ with derivative $D_\gamma^{-1}$. The map $D_\gamma$ is symplectic and maps $E^s,E^u$ to $E'^s,E'^u$.
+
+\textup{(c)} Let $\eta\in\mathrm{Fix}$. The map $\gamma\mapsto D_\gamma$, defined on $L^+_\eta\cap\Hd$, extends continuously to $L^+_\eta$. The same holds for $L^-_\xi$ if $\xi\in\mathrm{Fix}$.
+\end{lemma}
+
+\begin{proof}
+(a) By Lemma \ref{leafsmooth} the H\"older functions $J^u$ and $J'^u\circ\Psi$ have equal integrals $-\sum_j\log|\mu_j|$ over every nonresonant closed orbit. By (G1) and Lemma \ref{livsicfinite} they have equal integrals over all closed orbits. By (F1) they differ by a coboundary. By (F4), $m$ is the unique equilibrium state of $-J^u$ and $m'$ is that of $-J'^u$. A conjugacy maps equilibrium states to equilibrium states, so $\Psi_*m=m'$.
+
+(b) Let $\gamma=(\xi_0,\eta_0)$. Choose symplectic coordinates $(s,u)$ near $\gamma$ with $L^+_{\eta_0}=\{u=0\}$ and $L^-_{\xi_0}=\{s=0\}$, and similar coordinates near $\Psb\gamma$. Let $z=(\xi,\eta)$ be close to $\gamma$, $e=|z|$, $p=(\xi,\eta_0)$ and $q=(\xi_0,\eta)$. The leaf $L^-_\xi$ contains $p$ and $z$. Its tangent planes at distance $O(e)$ from $\gamma$ differ from $\{s=0\}$ by $O(e^\beta)$, where $\beta$ is a H\"older exponent of $E^s$ and $E^u$. So $|s(z)-s(p)|\le Ce^{1+\beta}$, and similarly $|u(z)-u(q)|\le Ce^{1+\beta}$. So $z=p+q+O(e^{1+\beta})$ in coordinates. The points $\Psb z,\Psb p,\Psb q$ have the same relation with respect to $\Psb\gamma$: with $e'=|\Psb z|$ we have $\Psb z=\Psb p+\Psb q+O(e'^{1+\beta'})$. By continuity $e'$ is small, so $e'\le2(|\Psb p|+|\Psb q|)$. Since $\Psb$ is smooth on the two leaves through $\gamma$, this is $O(e)$. Since $\Psb p=D_\gamma p+o(e)$ and $\Psb q=D_\gamma q+o(e)$, we get $\Psb z=D_\gamma z+o(e)$.
+
+The same estimate of the tangent planes gives $\eps_0T_\gamma(p,q)=\omega(p,q)+O(e^{2+\beta})$ up to a sign that is the same for $g$ and $g'$. Apply this to $p=eJ+o(e)$ and $q=eK+o(e)$ with $J\in E^s(\gamma)$, $K\in E^u(\gamma)$, use \eqref{Tinv}, and let $e\to0$. This gives $\omega'(D_\gamma J,D_\gamma K)=\omega(J,K)$. Since $E^s$, $E^u$, $E'^s$, $E'^u$ are Lagrangian, $D_\gamma$ is symplectic. In particular it is invertible. The argument applies to $\Psb^{-1}$ too.
+
+(c) On $E^s(\gamma)=T_\gamma L^+_\eta$ the map $D_\gamma$ is the derivative of a smooth map on $L^+_\eta$, so it is defined and continuous on all of $L^+_\eta$. The restriction of $D_\gamma$ to $E^u(\gamma)$ is the symplectic dual of its restriction to $E^s(\gamma)$, and $E^u$ is a continuous bundle.
+\end{proof}
+
+Let $\gamma=(c_1^-,c_2^+)\in\Hd$ with nonresonant $c_1,c_2\in\Gamma$. The translates $c_2^{-k}\gamma$ converge to $\gamma_{c_2}$ in $L^+_{c_2^+}$ as $k\to\infty$. By (c) and equivariance, $D_\gamma$, seen along $\gamma$ at time $t\to+\infty$, is asymptotic to $D_{\gamma_{c_2}}$. Similarly it is asymptotic to $D_{\gamma_{c_1}}$ for $t\to-\infty$. We refer to this as \emph{asymptotic periodicity}.
+
+\section{Directions with a linearized partner}\label{linsection}
+
+In this section $g$ satisfies (G1) and (G2), and $(M,g)$ and $(M',g')$ have equal marked length spectra via $\psi$. The metric $g'$ can be any metric in $\Met(M')$ with this property. For symmetric tensors in $H^{-1/2}$ on $M'$ the pairing with smooth tensors is defined. In particular $\int\pi'^*h'\,dm':=\ip{h'}{\pi'_*1}$ is defined.
+
+\begin{definition}
+Let $\TT=\TT(g,g',\psi)$ be the set of all $h\in C^\infty(M;S^2T^*M)$ for which there is $h'\in H^{-1/2}(M';S^2T^*M')$ that is divergence-free for $g'$, with $\int\pi'^*h'\,dm'=\int\pi^*h\,dm$ and
+\begin{equation}\label{key}
+\ip{h'}{\pi'_*\Pi'w}=\Var(\pi^*h,\,w\circ\Psi)\qquad\text{for all }w\in C^\infty(SM').
+\end{equation}
+We call $h'$ a \emph{linearized partner} of $h$.
+\end{definition}
+
+The distribution $\pi'_*\Pi'w$ is smooth for smooth $w$. This is Lemma \ref{smoothing}(b) below. By Lemma \ref{diffH}(a) and invariance of $\Var$ under conjugacy,
+\begin{equation}\label{varinv}
+\Var(f_1\circ\Psi,f_2\circ\Psi)=\Var'(f_1,f_2)\qquad\text{for H\"older functions }f_1,f_2\text{ on }SM'.
+\end{equation}
+
+\begin{lemma}\label{closedT}
+The set $\TT$ is a linear subspace of $C^\infty(M;S^2T^*M)$, and it is closed in this space for the norm of $H^{-1/2}$. There is $C_0$ such that every linearized partner $h'$ of every $h\in\TT$ satisfies $\|h'\|_{H^{-1/2}}\le C_0\|h\|_{H^{-1/2}}$.
+\end{lemma}
+
+\begin{proof}
+Linearity is clear. Let $h'$ be a linearized partner of $h$. The projection to divergence-free tensors is a pseudodifferential operator of order $0$. So there are smooth divergence-free tensors $k_j\to h'$ in $H^{-1/2}$. Let $\mathcal B(f_1,f_2)=\Var(f_1,f_2)+\int f_1\,dm\int f_2\,dm$. This is a nonnegative symmetric form. By (F5) for $g'$, by \eqref{key} with $w=\pi'^*k_j$ and by the condition on the means,
+\[\ip{h'}{\Pi_2'k_j}=\ip{h'}{\pi'_*\Pi'\pi'^*k_j}+\ip{h'}{\pi'_*1}\int\pi'^*k_j\,dm'=\mathcal B\bigl(\pi^*h,(\pi'^*k_j)\circ\Psi\bigr).\]
+By the Cauchy--Schwarz inequality for $\mathcal B$, by \eqref{varinv} and (F5), the right side is at most
+\[\ip{\Pi_2h}{h}^{1/2}\,\ip{\Pi_2'k_j}{k_j}^{1/2}\le C\,\|h\|_{H^{-1/2}}\,\|k_j\|_{H^{-1/2}} .\]
+Since $\Pi_2'$ maps $H^{-1/2}$ to $H^{1/2}$, we can let $j\to\infty$. With the lower bound in (F5),
+\[C^{-1}\|h'\|^2_{H^{-1/2}}\le\ip{h'}{\Pi'_2h'}\le C\|h\|_{H^{-1/2}}\|h'\|_{H^{-1/2}} .\]
+This is the bound for $h'$.
+
+Let $h_j\in\TT$ converge in $H^{-1/2}$ to a smooth tensor $h$, and let $h'_j$ be linearized partners. By linearity $h'_i-h'_j$ is a linearized partner of $h_i-h_j$. So $h'_j$ is a Cauchy sequence. Its limit $h'$ is divergence-free. The means converge, and
+\[|\Var(\pi^*(h_j-h),w\circ\Psi)|\le\ip{\Pi_2(h_j-h)}{h_j-h}^{1/2}\,\Var(w\circ\Psi,w\circ\Psi)^{1/2}\to0 .\]
+So $h'$ is a linearized partner of $h$.
+\end{proof}
+
+\begin{lemma}\label{variance}
+Let $\alpha\in(0,1]$. There is $C$ with this property. Let $e>0$, let $f\in C^\alpha(SM')$ be real, $|\int_cf|\le e\,\ell_{g'}(c)$ for all $c$, and $b\ge|f|_{C^\alpha}+e$. Then $|\int f\,dm'|\le e$ and $\Var'(f,f)\le Cbe\,(1+\log(b/e))$.
+\end{lemma}
+
+\begin{proof}
+First let $F\in C^\beta$ be real, $x=\|F\|_{L^2}$ and $A\ge\max\{|F|_{C^\beta},x\}$. The integrand of $\Var'(F,F)$ is at most $2x^2$, and at most $Ce^{-\sigma|t|}A^2$ by (F3). Splitting the integral at $|t|=\frac2\sigma\log(A/x)$ gives
+\begin{equation}\label{split}
+\Var'(F,F)\le C x^2(1+\log(A/x)).
+\end{equation}
+By (F2) applied to $f+e$ we have $f+e=F+X'u$ with $F\ge0$ and $|F|_{C^\beta}\le Cb$. So $\int f\,dm'+e=\int F\,dm'\ge0$. The same argument for $-f$ gives $|\int f\,dm'|\le e$, and hence $\int F\,dm'\le2e$. So $x^2=\|F\|_{L^2}^2\le\sup F\int F\,dm'\le Cbe$. Also $\Var'(f,f)=\Var'(F,F)$. The function $x\mapsto x^2(1+\log(A/x))$ is increasing for $0<x\le A$. So \eqref{split} with $A=C'b$ gives the claim.
+\end{proof}
+
+\begin{lemma}[Limit directions]\label{limitdirection}
+Let $(g_i,g_i')\in\Met(M)\times\Met(M')$ be pairs with equal marked length spectra via $\psi$ that converge to $(g,g')$ in $C^\infty$. Suppose that $g_i-g=r_ih_i$ with $r_i>0$, $r_i\to0$, and that $h_i$ converges in $C^3$ to a smooth tensor $h$. Then $h\in\TT(g,g',\psi)$.
+\end{lemma}
+
+\begin{proof}
+Let $\delta=\frac18$. Fix a large integer $K$. By (F7) there are diffeomorphisms $\chi_i\to\mathrm{id}$, isotopic to the identity, such that $k_i=\chi_i^*g'_i-g'$ is divergence-free for $g'$ and $k_i\to0$ in $C^{K}$. The maps $\chi_i$ are of class $C^{K+1}$, and this is enough for the proof. The metrics $\chi_i^*g_i'$ and $g_i'$ have the same marked length spectrum. Put $\rho_i=|k_i|_{C^3}$. By (F6) for $g$ and for $g'$, since $\chi_i^*g_i'$ and $g+r_ih_i$ have equal marked length spectra via $\psi$,
+\begin{equation}\label{avg}
+\Bigl|\int_{\psi(c)}\pi'^*k_i-r_i\int_c\pi^*h_i\Bigr|\le C(\rho_i^2+r_i^2)\,\ell_g(c)\qquad\text{for all }c.
+\end{equation}
+
+\emph{Claim: $\rho_i\le r_i^{1-\delta}$ for all large $i$.} Suppose that $\rho_i>r_i^{1-\delta}$ for infinitely many $i$. For these $i$ we have $r_i<\rho_i^{1+\delta}$. By \eqref{avg} the averages of $f=\pi'^*k_i$ over closed orbits are at most $e=C(r_i+\rho_i^2)\le C\rho_i^{1+\delta}$, and we can take $b=C\rho_i$ in Lemma \ref{variance}. By (F5),
+\[\|k_i\|^2_{H^{-1/2}}\le C\Bigl(\Var'(f,f)+\bigl(\textstyle\int f\,dm'\bigr)^2\Bigr)\le C\rho_i^{2+\delta}\log(1/\rho_i)+C\rho_i^{2+2\delta}\le C\rho_i^{2+2\delta/3}.\]
+We interpolate between $H^{-1/2}$ and $H^K$, where $k_i$ is bounded. By Sobolev embedding, $\rho_i\le C\|k_i\|_{H^{-1/2}}^{1-\theta}$, where $\theta\to0$ as $K\to\infty$. Choose $K$ with $(1+\delta/3)(1-\theta)\ge1+\delta/6$. Then $\rho_i\le C\rho_i^{1+\delta/6}$, which is impossible for large $i$ since $\rho_i\to0$ and $\rho_i>0$.
+
+\emph{Passage to the limit.} Let $f_i=r_i^{-1}\pi'^*k_i-(\pi^*h_i)\circ\Psi^{-1}$. By \eqref{avg} and the claim, its averages over closed orbits are at most $Cr_i^{1-2\delta}$, and its norm in some fixed H\"older space is at most $Cr_i^{-\delta}$. By Lemma \ref{variance}, $\Var'(f_i,f_i)\le Cr_i^{1-3\delta}\log(1/r_i)\to0$ and $\int f_i\,dm'\to0$. By (F5), \eqref{varinv} and the triangle inequality for the seminorm $\Var'(\cdot,\cdot)^{1/2}$, the tensors $r_i^{-1}k_i$ are bounded in $H^{-1/2}$. Let $h'$ be a weak limit of a subsequence. It is divergence-free. Since $\Psi_*m=m'$,
+\[\int\pi'^*h'\,dm'=\lim\Bigl(\int f_i\,dm'+\int\pi^*h_i\,dm\Bigr)=\int\pi^*h\,dm .\]
+For $w\in C^\infty(SM')$ we have
+\[\ip{r_i^{-1}k_i}{\pi'_*\Pi'w}=\Var'(r_i^{-1}\pi'^*k_i,w)=\Var'(f_i,w)+\Var(\pi^*h_i,w\circ\Psi).\]
+The first term tends to $0$ by the Cauchy--Schwarz inequality for $\Var'$. The limit is \eqref{key}.
+\end{proof}
+
+The proof uses that the second metric is Riemannian: the difference $k_i$ is a tensor on $M'$, so $h'$ is a tensor on $M'$.
+
+\begin{theorem}\label{finitecodim}
+Let $g$ satisfy \textup{(G1)} and \textup{(G2)}, and let $(M,g)$ and $(M',g')$ have equal marked length spectra via $\psi$. If $\TT(g,g',\psi)$ has finite codimension in $C^\infty(M;S^2T^*M)$, then an isometry $(M,g)\to(M',g')$ induces $\psi$.
+\end{theorem}
+
+The proof takes Sections \ref{tools} to \ref{end}.
+
+\section{Two lemmas for localized tensors}\label{tools}
+
+\subsection{Returns to a small ball}
+Let $x_0\in M$, and let $B(x_0,\eps)$ be the ball of radius $\eps$. For $v\in SM$ let $B_\eps(v)$ be the ball in $SM$. Its measure is comparable to $\eps^{2d+1}$.
+
+\begin{lemma}\label{returns}
+There are $C,\eps_1>0$ such that for all $v\in SM$, $0<\eps<\eps_1$ and $t\ge2$,
+\[m\bigl\{w\in B_\eps(v):\ \pi(\varphi_sw)\in B(x_0,\eps)\text{ for some }s\in[t,t+1]\bigr\}\le C\eps^{2d+1}\bigl(\eps^d+e^{-adt}\bigr).\]
+The same holds for $s\in[-t-1,-t]$.
+\end{lemma}
+
+\begin{proof}
+It is enough to treat $t\ge2$, because $w\mapsto-w$ exchanges the two cases. For $x\ne y$ in $\Mt$ let $\mathcal I(x,y)$ be the density of $\exp_x$ at $y$: the volume element at $\exp_x(su)$, $s>0$, $u\in S_x\Mt$, is $\mathcal I(x,\exp_x(su))\,ds\,du$. It is well known that $\mathcal I(x,y)=\mathcal I(y,x)$.
+
+\emph{Claim: there is $C$ with $|\log\mathcal I(x,y)-\log\mathcal I(x,y_1)|\le C$ if $d(y,y_1)\le1$ and both points have distance at least $1$ from $x$.} We estimate the derivative of $\log\mathcal I(x,\cdot)$ at $y=\exp_x(ru)$. Let $U(s)$ be the second fundamental form of the sphere of radius $s$ around $x$ at $\exp_x(su)$. Then $U'+U^2+R=0$, $a\le U\le C$ for $s\ge1$, and $\log\mathcal I(x,y)=\log\mathcal I(x,\exp_x(u))+\int_1^r\tr U(s)\,ds$. So the radial derivative is bounded. For a unit vector orthogonal to the radial direction, let $W(s)$ be the Jacobi field along the radial geodesic with $W(0)=0$ and $W(r)$ equal to this vector. Then $|W(s)|\le Ce^{-a(r-s)}$. We extend $U$ by $0$ to the radial direction. On the orthogonal complement of this direction the derivative $\dot U=\nabla_WU$ satisfies $\dot U'+U\dot U+\dot UU=F$ with $|F(s)|\le C|W(s)|$, because $R$, $\nabla R$ and $U$ are bounded, and $|\dot U(1)|\le C|W(1)|$. Since $U\ge a$, we get $|\dot U(s)|\le Ce^{-a(r-s)}$, whose integral over $[1,r]$ is bounded. This proves the claim, because two points as in the claim are joined by a path of bounded length that stays at distance at least $1$ from $x$: if the geodesic between them enters the unit ball around $x$, we replace this part by a path on the unit sphere around $x$. By symmetry the same estimate holds in the first variable.
+
+Lift $v$ to $S\Mt$ and let $x_1=\pi(v)$. Let $i_0>0$ be such that the balls $B(y,i_0)$ around the lifts $y$ of $x_0$ are disjoint, and take $\eps_1\le i_0\le\frac14$. Let $\mathcal Y$ be the set of lifts $y$ of $x_0$ such that $\pi(\varphi_sw)\in B(y,\eps)$ for some $w\in B_\eps(v)$ and $s\in[t,t+1]$.
+
+\emph{Step 1. For $y\in\mathcal Y$ the measure of the set of these $w$ is at most $C\eps^{2d+1}/\mathcal I(x_1,y)$.} Let $w=(x,u)$ with $x\in B(x_1,\eps)$. For fixed $x$ let $\Xi_x\subset S_x\Mt$ be the set of directions $u$ that occur. If $u\in\Xi_x$, then $\exp_x(su)\in B(y,2\eps)$ for all $s$ in an interval of length $\eps$. So
+\[\eps\,|\Xi_x|\le\int_{B(y,2\eps)}\frac{dy_1}{\mathcal I(x,y_1)}\le\frac{C\eps^{d+1}}{\mathcal I(x_1,y)}\]
+by the claim. So $|\Xi_x|\le C\eps^d/\mathcal I(x_1,y)$, and we integrate over $x\in B(x_1,\eps)$, a set of volume at most $C\eps^{d+1}$.
+
+\emph{Step 2. $\sum_{y\in\mathcal Y}\mathcal I(x_1,y)^{-1}\le C(\eps^d+e^{-adt})$.} By the claim and the choice of $i_0$ the sum is at most
+\[C\int_{\bigcup_{y\in\mathcal Y}B(y,i_0)}\frac{dy_1}{\mathcal I(x_1,y_1)}\le C\,\bigl|\{u\in S_{x_1}\Mt:\ \exp_{x_1}(su)\in B(y,i_0)\text{ for some }y\in\mathcal Y,\ s>0\}\bigr|,\]
+because all points in these balls have distance in $[t-1,t+3]$ from $x_1$. We show that all directions $u$ in the last set have angle at most $C(\eps+e^{-at})$ with $v$. Let $y\in\mathcal Y$, $w=(x,u_w)$ and $s$ be as in the definition of $\mathcal Y$, and let $z=\exp_x(su_w)$. The direction at $x_1$ of the geodesic to $z$ differs from $v$ by at most $C\eps$: the initial vectors at $x$ and $x_1$ of the geodesics to $z$ depend in a Lipschitz way on the initial point, uniformly in $z$, because a Jacobi field that vanishes at distance at least $1$ satisfies $|J'|\le C|J|$. A point of $B(y,i_0)$ has distance at most $1$ from $z$ and distance at least $t-1$ from $x_1$. By comparison with curvature $-a^2$, the angle at $x_1$ between the two is at most $Ce^{-at}$. So the set of directions has measure at most $C(\eps+e^{-at})^d$.
+
+The lemma follows from the two steps.
+\end{proof}
+
+\subsection{Smoothing}
+The next lemma makes precise that a tensor on $M'$ sees only covectors that vanish on the fibres.
+
+\begin{lemma}\label{smoothing}
+\textup{(a)} Let $\mathcal C\subset T^*SM'\setminus0$ be a closed conic set such that for every $(v,\zeta)\in\mathcal C$
+\begin{itemize}
+\item[(i)] $\zeta\notin E'^*_s\cup E'^*_u$,
+\item[(ii)] $\zeta$ does not vanish on $\ver'_v$,
+\item[(iii)] if $\zeta(X')=0$, then $\varphi'_{t*}\zeta$ does not vanish on $\ver'_{\varphi'_tv}$ for any $t\in\R$.
+\end{itemize}
+Let $A$ be a pseudodifferential operator of order $0$ on $SM'$ whose wave front set lies in $\mathcal C$. Then $\pi'_*\Pi'A$ has a smooth Schwartz kernel.
+
+\textup{(b)} $\pi'_*\Pi'$ maps $C^\infty(SM')$ continuously to $C^\infty(M';S^2T^*M')$.
+\end{lemma}
+
+\begin{proof}
+A covector in $E'^*_s\setminus0$ or $E'^*_u\setminus0$ does not vanish on $\ver'$, because $\ver'$ is a complement of $\R X'\oplus E'^s$ and of $\R X'\oplus E'^u$. We use the calculus of wave front sets \cite[Theorems 8.2.13 and 8.2.14]{Ho}. By (F8), points $(w,\varsigma;v,\zeta)$ of $\WF'(\Pi'A)$ with $\zeta\ne0$ satisfy $(v,\zeta)\in\mathcal C$, and one of three cases holds: $(w,\varsigma)=(v,\zeta)$; or $(w,\varsigma)=(\varphi'_tv,\varphi'_{t*}\zeta)$ and $\zeta(X')=0$; or $\zeta\in E'^*_s\cup E'^*_u$. The third case contradicts (i). In the first two cases $\varsigma$ does not vanish on $\ver'_w$, by (ii) and (iii). Points with $\zeta=0$ have $\varsigma\in(E'^*_s\cup E'^*_u)\setminus0$, so again $\varsigma$ does not vanish on $\ver'_w$. The operator $\pi'_*$ integrates over the fibres of $\pi'$ after multiplication with a smooth tensor. So a point $(y,\varrho;v,\zeta)$ can lie in $\WF'(\pi'_*\Pi'A)$ only if there is $w\in S_yM'$ with $(w,\varrho\circ d\pi';v,\zeta)\in\WF'(\Pi'A)$. The covector $\varrho\circ d\pi'$ vanishes on $\ver'_w$. So there is no such point. This proves (a).
+
+For (b), the same argument with $\zeta=0$ shows $\WF(\Pi'w)\subset E'^*_s\cup E'^*_u$ for smooth $w$, so $\pi'_*\Pi'w$ is smooth. Continuity follows from the closed graph theorem.
+\end{proof}
+
+\section{Jacobi fields that vanish at a point}\label{focussection}
+
+From here to the end of Section \ref{end} we make the assumptions of Theorem \ref{finitecodim}. Let $m_0$ be the codimension of $\TT=\TT(g,g',\psi)$. For $\gamma'\in\Geo'$ let
+\[\Z'(\gamma')=\bigcup_{-\infty\le t\le\infty}V'_t(\gamma')\subset T_{\gamma'}\Geo'.\]
+This is the set of Jacobi fields that vanish at some time, together with $E'^s(\gamma')$ and $E'^u(\gamma')$. Since $(\gamma',t)\mapsto V'_t(\gamma')$ is continuous on $\Geo'\times[-\infty,\infty]$, the set $\{(\gamma',J):J\in\Z'(\gamma')\}$ is closed.
+
+\begin{proposition}\label{focus}
+Let $\gamma\in\Hd$ and $t_0\in\R$. Then $D_\gamma V_{t_0}(\gamma)\subset\Z'(\Psb\gamma)$.
+\end{proposition}
+
+\begin{proof}
+Suppose that this is false for some $\gamma=(\xi_*,\eta_0)\in\Hd$ and $t_0\in\R$. We use $m_0+1$ geodesics near $\gamma$ and tensors that are concentrated at one point on each of them.
+
+\emph{Choice of the geodesics.} We parametrize the geodesics $(\xi,\eta_0)$ with $\xi$ near $\xi_*$ by unit vectors that depend continuously on $\xi$. By Lemma \ref{diffH}(c) and the closedness of $\Z'$, the inclusion $D_{(\xi,\eta_0)}V_t\subset\Z'(\Psb(\xi,\eta_0))$ is false for all $(\xi,t)$ in a neighbourhood $\mathcal W\times\mathcal I_0$ of $(\xi_*,t_0)$ with $\xi\in\mathrm{Fix}$. Let $c_0\in\Gamma$ be a primitive element whose axis has the end point $\eta_0$. By (G1) there is a nonresonant closed geodesic that is not an iterate of the closed geodesic of $c_0$ or of its reversal. Let $\zeta_0$ be an end point of one of its lifts. The orbit $\Gamma\zeta_0\subset\mathrm{Fix}$ is dense in $\partial\Mt$. It contains no end point of the axis of $c_0$ and it does not meet $\Gamma\eta_0$, because two axes with a common end point coincide. The stabilizer of $\eta_0$ in $\Gamma$ is the cyclic group generated by $c_0$, and its orbits in $\partial\Mt$ accumulate only at the end points of the axis of $c_0$. We replace $\mathcal W$ by a nonempty open subset whose closure contains neither of these end points. (The point $\xi_*$ can be one of them.) Then each of these orbits has at most finitely many points in $\mathcal W$. So there are points $\xi_0,\dots,\xi_{m_0}\in\Gamma\zeta_0\cap\mathcal W$ in different orbits of this group. Let $\gamma_j=(\xi_j,\eta_0)\in\Hd$.
+
+We claim that no element $b\in\Gamma$ maps $\gamma_i$ to $\gamma_j$ or to the reversed geodesic $(\eta_0,\xi_j)$, except for $b=1$ and $i=j$. If $b\gamma_i=\gamma_j$, then $b\eta_0=\eta_0$, so $b$ is a power of $c_0$ and $\xi_j=b\xi_i$. By the choice of the $\xi_j$ this gives $i=j$ and, since $\xi_i$ is not a fixed point of $c_0$, $b=1$. If $b\gamma_i=(\eta_0,\xi_j)$, then $\xi_j=b\eta_0\in\Gamma\eta_0$, which is excluded.
+
+So each translate $b\gamma_i$ meets $\gamma_j$ in at most one point, unless $b=1$ and $i=j$. There are countably many translates. So we can choose times $t_j\in\mathcal I_0$ such that the projection $x_j\in M$ of $\gamma_j(t_j)$ has these properties: the projection of $\gamma_j$ to $M$ passes through $x_j$ only at time $t_j$, and the projection of $\gamma_i$ does not pass through $x_j$ for $i\ne j$. We shift the parameters so that $t_j=0$. Put $v_j=\dot\gamma_j(0)$ and $W_j=D_{\gamma_j}V_0(\gamma_j)$, a Lagrangian subspace. Choose $J_j\in W_j\setminus\Z'(\Psb\gamma_j)$.
+
+\emph{Test tensors.} Let $\kappa=\kappa_0*\kappa_0$ with $\kappa_0\in C_c^\infty(\R^n)$ radial, nonnegative and not zero. The Fourier transform $\mathcal F\kappa=(\mathcal F\kappa_0)^2$ is nonnegative, since $\mathcal F\kappa_0$ is real, and it is positive near $0$, because $\int\kappa_0>0$. The sets $W_j$ and $\Z'(\Psb\gamma_j)$ are invariant under multiplication by nonzero real numbers. So we can replace $J_j$ by a small multiple such that $\mathcal F\kappa(\mathbf y)>0$ for the vector $\mathbf y\in v_j^\perp$ with $J_j=-D_{\gamma_j}\nu$, where $\nu\in V_0(\gamma_j)$ and $\nu'(0)=-\mathbf y$. Put
+\[h_{j,\eps}=\eps^{-1}\kappa\bigl(\exp_{x_j}^{-1}(\cdot)/\eps\bigr)\,g ,\qquad 0\le j\le m_0.\]
+Then $\|h_{j,\eps}\|_{H^{-1/2}}\le\|h_{j,\eps}\|_{L^2}\le C\eps^{n/2-1}\le C$. Since $\TT$ has codimension $m_0$, for each $\eps$ there are real numbers $a_j(\eps)$ with
+\[h_\eps=\sum_{j=0}^{m_0}a_j(\eps)\,h_{j,\eps}\in\TT,\qquad\max_j|a_j(\eps)|=1 .\]
+We choose a sequence $\eps\to0$ and an index $j_*$ such that $|a_{j_*}(\eps)|=1$ on the sequence. After a change of sign $a_{j_*}(\eps)=1$. From now on $\eps$ runs through this sequence. We write $v_*,\gamma_*,W,J_*$ for $v_{j_*},\gamma_{j_*},W_{j_*},J_{j_*}$. Let $h'_\eps$ be a linearized partner of $h_\eps$. By Lemma \ref{closedT}, $\|h'_\eps\|_{H^{-1/2}}\le C$.
+
+\emph{Test functions.} Take Darboux coordinates $z\in\R^{2d}$ on $\Geo'$ near $\Psb\gamma_*=0$ and a smooth local section $z\mapsto\iota'(z)\in S\Mt'$ with $\iota'(0)=\Psi(v_*)$. For small $\delta>0$ the map $(z,t)\mapsto\varphi'_t\iota'(z)$, $|z|<\delta$, $|t|<\delta$, gives coordinates on an open subset of $SM'$, in which $dm'$ is a constant multiple of $dz\,dt$. We identify $T_z\Geo'$ with $\R^{2d}$. Since $J_*\notin\Z'(0)$ and by closedness, there are $\delta>0$ and a closed ball $\mathcal O$ around $J_*$ with
+\begin{equation}\label{away}
+\mathcal O\cap\Z'(z)=\emptyset\qquad\text{for }|z|\le\delta .
+\end{equation}
+Let $\rho\in C_c^\infty(\mathcal O)$ with $\rho\ge0$ and $\rho(J_*)>0$. Put $\theta(\zeta)=\int e^{i\omega'(\nu,\zeta)}\rho(\nu)\,d\nu$, a Schwartz function on $\R^{2d}$, and
+\[w_\eps(\varphi'_t\iota'(z))=\eps^{-2d}\chi(t)\,\chi_1(z)\,\theta(z/\eps),\]
+where $\chi\in C_c^\infty((-\delta/2,\delta/2))$ has integral $1$, and $\chi_1\in C^\infty_c(\{|z|<\delta/2\})$ equals $1$ near $0$. We extend $w_\eps$ by $0$ to $SM'$. Since $h_\eps\in\TT$,
+\begin{equation}\label{keyeps}
+\ip{h'_\eps}{\pi'_*\Pi'w_\eps}=\Var(\pi^*h_\eps,w_\eps\circ\Psi)=\sum_{j=0}^{m_0}a_j(\eps)\Var(\pi^*h_{j,\eps},w_\eps\circ\Psi).
+\end{equation}
+
+\emph{The left side of \eqref{keyeps} is $O(\eps^K)$ for every $K$.} In the coordinates $(z,t)$,
+\begin{equation}\label{waves}
+w_\eps=\eps^{-2d}\int\rho(\nu)\,\chi(t)\,\chi_1(z)\,e^{i\omega'(\nu,z)/\eps}\,d\nu .
+\end{equation}
+So $w_\eps$ is a superposition of waves with frequencies $\eps^{-1}\omega'(\nu,dz)$, $\nu\in\mathcal O$. Let
+\[\mathcal C=\bigl\{(\varphi'_t\iota'(z),\ \varrho(\omega'(\nu,dz)+\varsigma\,dt)):\ |z|\le\delta,\ |t|\le\delta,\ \nu\in\mathcal O,\ |\varsigma|\le\delta_1,\ \varrho>0\bigr\}.\]
+We check the conditions of Lemma \ref{smoothing} for small $\delta_1$, after replacing $\delta$ by a smaller number. Here $dz$ annihilates $X'$ and $dt(X')=1$. The covector $\omega'(\nu,dz)$ is the pullback of a covector on $\Geo'$, so it is invariant under the flow. The image of $\ver'_{\varphi'_s\iota'(z)}$ in $T_z\Geo'$ is the Lagrangian space $V'_s(z)$, with $s=0$ at $\iota'(z)$. So $\omega'(\nu,dz)$ vanishes on $\ver'_{\varphi_s'\iota'(z)}$ if and only if $\nu\in V'_s(z)$. By \eqref{away} this never happens for $s\in\R$, $|z|\le\delta$, $\nu\in\mathcal O$. This gives (iii). For $|s|\le\delta$ and small $\delta_1$ it gives (ii) by compactness. A covector in $E'^*_s$ or $E'^*_u$ annihilates $X'$, so $\varsigma=0$, and then $\nu\in E'^s(z)$ or $\nu\in E'^u(z)$, which contradicts \eqref{away}. This gives (i).
+
+Let $A$ be a pseudodifferential operator of order $0$ with wave front set in $\mathcal C$ whose full symbol equals $1$ at the covectors of $\mathcal C$ with $|z|,|t|\le\delta/2$, $\nu\in\operatorname{supp}\rho$, $|\varsigma|\le\delta_1/2$ and $\varrho\ge1$. By \eqref{waves} and nonstationary phase, $w_\eps-Aw_\eps=O(\eps^K)$ in $C^\infty(SM')$ for every $K$. Also $\|w_\eps\|_{H^{-K}}\le C_K\eps^{K-2d}$ for every $K$, because all frequencies in \eqref{waves} have size comparable to $\eps^{-1}$. By Lemma \ref{smoothing}, $\pi'_*\Pi'w_\eps=\pi'_*\Pi'A\,w_\eps+\pi'_*\Pi'(w_\eps-Aw_\eps)$ is $O(\eps^K)$ in $C^\infty$ for every $K$. Since $\|h'_\eps\|_{H^{-1/2}}\le C$, the claim follows.
+
+\emph{The right side of \eqref{keyeps} converges.} Let $\iota$ be a smooth local section of $S\Mt\to\Geo$ near $\gamma_*$ with $\iota(\gamma_*)=v_*$, and let $\zeta\in T_{\gamma_*}\Geo$ denote also the corresponding point in a Darboux chart of $\Geo$ at $\gamma_*$. If $\delta$ is small, the support of $w_\eps\circ\Psi$ lies in the flow box of $\iota$, and there $\Psi(\varphi_s\iota(z))=\varphi'_{s+\sigma(z)}\iota'(\Psb(z))$ with $\sigma$ continuous and $\sigma(0)=0$. We show that
+\begin{equation}\label{limit}
+\begin{gathered}
+\Var(\pi^*h_{j,\eps},w_\eps\circ\Psi)\longrightarrow0\quad(j\ne j_*),\qquad\Var(\pi^*h_{j_*,\eps},w_\eps\circ\Psi)\longrightarrow I,\\
+I:=C_1\int_{T_{\gamma_*}\Geo}\theta(D_{\gamma_*}\zeta)\,\widehat\kappa(J_\zeta(0))\,d\zeta,\qquad\widehat\kappa(\mathbf y)=\int_\R\kappa(\tau v_*+\mathbf y)\,d\tau,
+\end{gathered}
+\end{equation}
+where $C_1>0$ and $J_\zeta$ is the Jacobi field $\zeta$. By Lemma \ref{diffH}(b) for $\Psb^{-1}$, $|\Psb(z)|\ge c|z|$ near $0$, so
+\begin{equation}\label{tail}
+|w_\eps\circ\Psi(\varphi_s\iota(z))|\le C_N\eps^{-2d}(1+|z|/\eps)^{-N}\qquad\text{for every }N .
+\end{equation}
+In particular $\int|w_\eps\circ\Psi|\,dm\le C$. We split the integral over $t\in\R$ in the definition of $\Var$. The first two parts are the same for all $j$.
+
+\emph{Long times.} The H\"older norms of $\pi^*h_{j,\eps}$ and $w_\eps\circ\Psi$ are at most $\eps^{-C}$. By (F3) the part $|t|\ge T_2:=C_2\log(1/\eps)$ tends to $0$ if $C_2$ is large. For $|t|\le T_2$ the products of the means contribute at most $CT_2\eps^{n-1}\to0$.
+
+\emph{Intermediate times.} Fix an integer $T_1\ge3$. A passage of an orbit through the support of $\pi^*h_{j,\eps}$ within time $1$ contributes at most $C$ to the integral of $\pi^*h_{j,\eps}$, because $|\pi^*h_{j,\eps}|\le C\eps^{-1}$ and the support projects to a ball of radius $C\eps$. We can apply Lemma \ref{returns} with $C\eps$ in place of $\eps$. We cover the support of $w_\eps\circ\Psi$ by balls $B_\eps(v_i)$ of bounded multiplicity. The number of balls with $|z|\sim2^k\eps$ is at most $C2^{2dk}\eps^{-1}$. By \eqref{tail} with $N=2d+1$ and Lemma \ref{returns},
+\[\int_b^{b+1}\!\!\int|\pi^*h_{j,\eps}\circ\varphi_t|\,|w_\eps\circ\Psi|\,dm\,dt\le C\sum_{k\ge0}2^{2dk}\eps^{-1}\cdot\eps^{-2d}2^{-(2d+1)k}\cdot\eps^{2d+1}(\eps^d+e^{-adb})\le C(\eps^d+e^{-adb}).\]
+The sum over the integers $b$ with $T_1-1\le b\le T_2$ is at most $C(\eps^d\log(1/\eps)+e^{-adT_1})$. Negative times are the same.
+
+\emph{Short times.} The part $|t|\le T_1$ without the products of the means is
+\[C_1\int\eps^{-2d}\theta\Bigl(\frac{\Psb(z)}\eps\Bigr)\chi_1(\Psb(z))\int\chi(s+\sigma(z))\int_{|t|\le T_1}\pi^*h_{j,\eps}(\varphi_{t+s}\iota(z))\,dt\,ds\,dz .\]
+Substitute $z=\eps\zeta$. By \eqref{tail} and since the integral over $|t|\le T_1$ is at most $C(T_1)$, we can use dominated convergence in $\zeta$. Let first $j\ne j_*$. The projection of $\gamma_*$ to $M$ does not pass through $x_j$. So for fixed $\zeta$ and small $\eps$ the geodesic $\eps\zeta$ does not meet the support of $h_{j,\eps}$ for $|t|\le T_1+1$, and the short time part tends to $0$. Let now $j=j_*$. Since $\Psb$ is differentiable at $\gamma_*$, $\theta(\Psb(\eps\zeta)/\eps)\to\theta(D_{\gamma_*}\zeta)$ for each $\zeta$. The projection of $\gamma_*$ passes through $x_{j_*}$ only at time $0$. So for fixed $\zeta$ and small $\eps$ the geodesic $\eps\zeta$ meets the support of $h_{j_*,\eps}$ for $|t|\le T_1+1$ only near time $0$. There $\exp_{x_{j_*}}^{-1}$ of its point at time $\eps\tau$ is $\eps(\tau'v_*+J_\zeta(0))+o(\eps)$, where $\tau'-\tau$ does not depend on $\tau$. So the integral over $t$ tends to $\widehat\kappa(J_\zeta(0))$, and the short time part tends to $I$. Let first $\eps\to0$ and then $T_1\to\infty$. This proves \eqref{limit}.
+
+\emph{The limit is not zero.} The Fourier transform of $\widehat\kappa$ on $v_*^\perp\cong\R^d$ is the restriction of $\mathcal F\kappa$ to $v_*^\perp$. For $\mathbf y\in v_*^\perp$ let $\nu_{\mathbf y}\in V_0(\gamma_*)$ be the Jacobi field with $\nu_{\mathbf y}(0)=0$ and $\nu_{\mathbf y}'(0)=-\mathbf y$. Then $\omega(\nu_{\mathbf y},\zeta)=\ip{\mathbf y}{J_\zeta(0)}$, so
+\[\widehat\kappa(J_\zeta(0))=(2\pi)^{-d}\int_{v_*^\perp}\mathcal F\kappa(\mathbf y)\,e^{i\omega(\nu_{\mathbf y},\zeta)}\,d\mathbf y .\]
+Insert this in $I$ and substitute $\zeta=D_{\gamma_*}^{-1}\zeta'$. The map $D_{\gamma_*}$ is symplectic, so it preserves volume and $\omega(\nu_{\mathbf y},D_{\gamma_*}^{-1}\zeta')=\omega'(D_{\gamma_*}\nu_{\mathbf y},\zeta')$. By Fourier inversion
+\[\int\theta(\zeta')\,e^{i\omega'(D_{\gamma_*}\nu_{\mathbf y},\zeta')}\,d\zeta'=(2\pi)^{2d}\rho(-D_{\gamma_*}\nu_{\mathbf y}).\]
+So
+\[I=C_3\int_{v_*^\perp}\mathcal F\kappa(\mathbf y)\,\rho(-D_{\gamma_*}\nu_{\mathbf y})\,d\mathbf y,\qquad C_3>0 .\]
+The map $\mathbf y\mapsto-D_{\gamma_*}\nu_{\mathbf y}$ is a linear isomorphism from $v_*^\perp$ to $W$. So $J_*=-D_{\gamma_*}\nu_{\mathbf y_*}$ for some $\mathbf y_*$, and $\mathcal F\kappa(\mathbf y_*)>0$ by the choice of $J_*$. Both factors are nonnegative and continuous, and both are positive at $\mathbf y_*$. So $I>0$. By \eqref{limit}, and since $a_{j_*}(\eps)=1$ and $|a_j(\eps)|\le1$, the right side of \eqref{keyeps} tends to $I$. This is a contradiction, because the left side tends to $0$.
+\end{proof}
+
+\section{A common focal time}\label{odesection}
+
+\begin{lemma}\label{common}
+Let $\gamma\in\Hd$ and let $v\in S\Mt$ be tangent to $\gamma$. There is an increasing diffeomorphism $\tau=\tau_v$ of $\R$ with $D_\gamma V_t(v)=V'_{\tau(t)}(\Psi v)$ for all $t$. For $J\in V_t(v)$,
+\begin{equation}\label{speed}
+|J'(t)|^2=\dot\tau(t)\,|(D_\gamma J)'(\tau(t))|^2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $W=D_\gamma V_t(v)$. Since $D_\gamma$ maps $E^s,E^u$ to $E'^s,E'^u$, the space $W$ meets $E'^s\cup E'^u$ only in $0$. By Proposition \ref{focus} each nonzero $J\in W$ has a zero, and it has only one. Call it $s(J)$. If $J_i\to J\ne0$ in $W$ and $s(J_i)$ is unbounded, then $J\in E'^s\cup E'^u$, which is impossible. So $s$ is a continuous function on the projective space $\mathbb P(W)\cong\mathbb{RP}^{d-1}$. Its level sets are the projective subspaces $\mathbb P(W\cap V'_{s_*})$. Suppose that $s$ is not constant. Choose $s_*$ strictly between its minimum and its maximum. Then $\{s<s_*\}$ and $\{s>s_*\}$ are nonempty, open and disjoint, and their union is the complement of a proper (possibly empty) projective subspace. But this complement is connected. So $s$ is constant, and $W=V'_{s}(\Psi v)$. Define $\tau(t)=s$.
+
+For $J\in V_t$ let $J_\delta\in V_{t+\delta}$ be a smooth curve with $J_0=J$, and $\dot J=\frac{d}{d\delta}|_0J_\delta$. Then $\dot J(t)=-J'(t)$ and $\omega(J,\dot J)=|J'(t)|^2$. So $t\mapsto V_t$ is an immersed curve of Lagrangian subspaces with definite velocity. The linear symplectic map $D_\gamma$ maps this curve into the corresponding curve of $\Psb\gamma$. So $\tau$ is smooth, \eqref{speed} holds, and $\dot\tau>0$. Since $V_t\to E^s,E^u$ for $t\to\pm\infty$, $\tau$ is onto.
+\end{proof}
+
+Let $\gamma,v,\tau$ be as in the lemma and put $y=\dot\tau^{-1/2}$. We write $D$ for $D_\gamma$, $R(t)$ for $R_v(t)$ and $R'(s)$ for $R'_{\Psi v}(s)$. So $R'$ is the curvature operator of $g'$, never the derivative of $R$.
+
+\begin{lemma}\label{ode}
+There is a constant linear isometry $O$ between the normal spaces, in parallel frames, such that for all Jacobi fields $J$ along $\gamma$
+\begin{equation}\label{DJ}
+(DJ)(\tau)=y^{-1}OJ,\qquad(DJ)'(\tau)=-\dot y\,OJ+y\,OJ',
+\end{equation}
+where $\tau,y,\dot y,J,J'$ are taken at $t$, and
+\begin{equation}\label{yode}
+\ddot y\,I=y^{-3}\,O^{-1}R'(\tau(t))\,O-y\,R(t).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By \eqref{speed} there is a linear isometry $O_t$ with $(DJ)'(\tau(t))=y(t)O_tJ'(t)$ for $J\in V_t$. Let $K$ be any Jacobi field and $J\in V_t$. Since $D$ is symplectic,
+\[-\ip{J'(t)}{K(t)}=\omega(J,K)=\omega'(DJ,DK)=-y\ip{O_tJ'(t)}{(DK)(\tau(t))}.\]
+So $(DK)(\tau(t))=y^{-1}O_tK(t)$. Differentiate with respect to $t$ and use $\dot\tau=y^{-2}$. This gives $(DK)'(\tau)=(-\dot yO_t+y\dot O_t)K+yO_tK'$. Differentiate again and use the two Jacobi equations:
+\[-y^{-3}R'(\tau)O_tK=\bigl(-\ddot yO_t+y\ddot O_t-yO_tR\bigr)K+2y\dot O_tK'.\]
+The values $K(t)$ and $K'(t)$ are arbitrary. So $\dot O_t=0$, and the coefficient of $K$ gives \eqref{yode}.
+\end{proof}
+
+\begin{lemma}\label{bounds}
+There is $C$ such that $C^{-1}\le y\le C$ and $|\dot y|\le C$ for all $\gamma\in\Hd$ and all $t$.
+\end{lemma}
+
+\begin{proof}
+Let $\bar r=-\frac1d\tr R$ and $\bar r'=-\frac1d\tr R'$. These functions lie between two positive constants. The trace of \eqref{yode} is
+\begin{equation}\label{trace}
+\ddot y=\bar r(t)\,y-\bar r'(\tau(t))\,y^{-3}.
+\end{equation}
+Let first $\gamma=\gamma_c$ with $c$ nonresonant. The map $D_{\gamma_c}$ commutes with the return maps, and corresponding closed orbits have the same period $\ell$. So $\tau(t+\ell)=\tau(t)+\ell$, and $y$ is periodic. At a maximum of $y$ we have $\ddot y\le0$, so $y^4\le\bar r'/\bar r$. At a minimum $y^4\ge\bar r'/\bar r$. So $y$ lies between two positive constants that do not depend on $c$. Let now $\gamma=(c_1^-,c_2^+)\in\Hd$. By asymptotic periodicity, $y$ is asymptotic to the function $y$ of $\gamma_{c_2}$ for $t\to+\infty$ and to that of $\gamma_{c_1}$ for $t\to-\infty$. So the supremum of $y$ either is attained, and the same argument bounds it, or it is at most the supremum for $\gamma_{c_1}$ or $\gamma_{c_2}$. The infimum is similar. By \eqref{trace} $\ddot y$ is bounded, and so is $\dot y$.
+\end{proof}
+
+\section{The conjugacy is \texorpdfstring{$C^1$}{C1} on the space of geodesics}\label{C1section}
+
+For $v$ tangent to a geodesic in $\Hd$ let $\mathsf w(v)=\tau_v(0)$. From $V_t(\varphi_sv)=V_{t+s}(v)$ we get $\tau_{\varphi_sv}(t)=\tau_v(t+s)-s$, so
+\begin{equation}\label{tauw}
+\tau_v(t)=t+\mathsf w(\varphi_tv).
+\end{equation}
+
+\begin{lemma}\label{wcont}
+The function $\mathsf w$ is bounded and extends to a continuous function on $SM$.
+\end{lemma}
+
+\begin{proof}
+Let $\mathsf q(v)=|R^\circ_v(0)|^{1/2}$ on $SM$ and $\mathsf q'$ the same function on $SM'$. Both are H\"older. The trace-free part of \eqref{yode} is $y^4R^\circ(t)=O^{-1}R'^\circ(\tau(t))O$. So $\mathsf q(\varphi_tv)=\dot\tau(t)\,\mathsf q'(\varphi'_{\tau(t)}\Psi v)$, and
+\begin{equation}\label{qint}
+\int_{t_1}^{t_2}\mathsf q(\varphi_tv)\,dt=\int_{\tau(t_1)}^{\tau(t_2)}\mathsf q'(\varphi'_s\Psi v)\,ds .
+\end{equation}
+For $\gamma=\gamma_c$ this shows that $\mathsf q-\mathsf q'\circ\Psi$ has integral $0$ over the closed orbit $c$, if $c$ is nonresonant. By (G1) and Lemma \ref{livsicfinite} the integral is $0$ for all closed orbits. By (F1) there is a continuous function $u$ on $SM$ with
+\begin{equation}\label{cob}
+\int_0^T(\mathsf q-\mathsf q'\circ\Psi)(\varphi_tv)\,dt=u(\varphi_Tv)-u(v).
+\end{equation}
+For $v$ on a geodesic of $\Hd$ let $\mathsf N(v)=\int_0^{\mathsf w(v)}\mathsf q'(\varphi'_s\Psi v)\,ds$. By \eqref{tauw}, $\mathsf N(\varphi_Tv)=\int_T^{\tau_v(T)}\mathsf q'(\varphi'_s\Psi v)\,ds$. With \eqref{qint} and \eqref{cob} we get
+\[\mathsf N(\varphi_Tv)-\mathsf N(v)=\int_{\tau_v(0)}^{\tau_v(T)}\mathsf q'(\varphi'_s\Psi v)\,ds-\int_0^T\mathsf q'(\varphi'_s\Psi v)\,ds=u(\varphi_Tv)-u(v).\]
+So $\mathsf N-u$ is constant along each geodesic of $\Hd$. Let $\gamma=(c_1^-,c_2^+)$ with $v$ tangent to it. The translates $c_2^{-k}\gamma$ converge to $\gamma_{c_2}$, and by Lemma \ref{diffH}(c) their maps $D$ converge to $D_{\gamma_{c_2}}$. The map $t\mapsto V'_t$ is continuous and injective on $[-\infty,\infty]$, and $D_{\gamma_{c_2}}V_0$ is transverse to $E'^s$ and $E'^u$. So $\mathsf w$ converges too: the values of $\mathsf w$, and so of $\mathsf N-u$, at $\varphi_tv$ and at the asymptotic vector of $\gamma_{c_2}$ have difference tending to $0$ as $t\to+\infty$. So the constants for $\gamma$ and $\gamma_{c_2}$ are equal. In the same way those for $\gamma$ and $\gamma_{c_1}$ are equal. This compares $\gamma_{c_1}$ and $\gamma_{c_2}$ if $c_1^-\ne c_2^+$. If $c_1^-=c_2^+$, we compare both with the axis of a third nonresonant element that has other end points. So there is one constant $C_4$ with $\mathsf N=u+C_4$ on all geodesics of $\Hd$. In particular $\mathsf N$ is bounded.
+
+By (G2), $\mathsf q(\varphi_tv)$ does not vanish for all $t\in[0,1]$, for any $v\in SM$. By compactness $\int_0^1\mathsf q(\varphi_tv)\,dt\ge c_0>0$. If $\mathsf w(v)>0$, choose $t_1<0$ with $\tau_v(t_1)=0$. By Lemma \ref{bounds}, $|t_1|\ge \mathsf w(v)/C^2$. By \eqref{qint}, $\mathsf N(v)=\int_{t_1}^0\mathsf q(\varphi_tv)\,dt\ge c_0\lfloor \mathsf w(v)/C^2\rfloor$. The case $\mathsf w(v)<0$ is similar. So $\mathsf w$ is bounded.
+
+By Lemma \ref{bounds}, \eqref{DJ} and the bound on $\mathsf w$, the maps $D_\gamma$ and $D_\gamma^{-1}$, expressed through $(J(0),J'(0))$ at $v$ and at $\Psi v$, are uniformly bounded. Let $v\in S\Mt$ be arbitrary, and let $v_i\to v$ with $v_i$ on geodesics $\gamma_i\in\Hd$. After passing to a subsequence, $D_{\gamma_i}$ converges to a symplectic map $D$, $\mathsf w(v_i)$ converges to a number $\mathsf w_*$, and $\tau_{v_i}$ converges in $C^1_{\mathrm{loc}}$ to a function $\tau$ with $D V_t(v)=V'_{\tau(t)}(\Psi v)$ and $\tau(0)=\mathsf w_*$. Here we use that $\tau_{v_i}$ and its first two derivatives are bounded on compact sets and $\dot\tau_{v_i}\ge C^{-2}$, by Lemma \ref{bounds}. So $\dot\tau>0$. Since $D$ is symplectic and maps $V_t(v)$ to $V'_{\tau(t)}(\Psi v)$, the second part of the proof of Lemma \ref{common} shows that $\tau$ is smooth and that \eqref{speed} holds for $D$. The proof of Lemma \ref{ode} uses only these facts. So \eqref{DJ}, \eqref{yode} and \eqref{qint} hold for $D$ and $\tau$. Also $\int_0^{\mathsf w_*}\mathsf q'(\varphi'_s\Psi v)\,ds=u(v)+C_4$. Suppose that two subsequences give limits $\mathsf w_1<\mathsf w_2$. Then $\mathsf q'(\varphi'_s\Psi v)=0$ for $\mathsf w_1\le s\le \mathsf w_2$. By \eqref{qint} for the first limit $\tau$, where $\tau(0)=\mathsf w_1$, $\mathsf q(\varphi_tv)=0$ for all $t$ in an interval of positive length. This contradicts (G2). So $\lim \mathsf w(v_i)$ exists for every such sequence and depends only on $v$. This gives the continuous extension. It is $\Gamma$-invariant.
+\end{proof}
+
+\begin{proposition}\label{Conesmooth}
+$\Psb\colon\Geo\to\Geo'$ is a $C^1$ diffeomorphism. For every $\gamma\in\Geo$ and $v$ tangent to $\gamma$, its derivative $D_\gamma$ is symplectic and satisfies $D_\gamma V_t(v)=V'_{\tau_v(t)}(\Psi v)$ with $\tau_v(t)=t+\mathsf w(\varphi_tv)$. Equation \eqref{speed} holds, and $y(v)=\dot\tau_v(0)^{-1/2}$ is a continuous positive function on $SM$.
+\end{proposition}
+
+\begin{proof}
+Let $D$ and $\widetilde D$ be two limits at $v$ as in the proof of Lemma \ref{wcont}. By \eqref{tauw} and the continuity of $\mathsf w$ they have the same function $\tau$. So $E=\widetilde D^{-1}D$ is symplectic and maps each $V_t(v)$ to itself. Lemma \ref{ode} for $E$ in place of $D$, with $\tau(t)=t$ and $y=1$, gives $EJ=OJ$ and $O^{-1}R_v(t)O=R_v(t)$ for all $t$. By (G2) $O$ is scalar, so $E=\pm\mathrm{id}$. So the limits at $v$ are $\pm D_0$ for one map $D_0$.
+
+Let $\gamma\in\Geo$, let $D_0$ be as above for $\gamma$, and let $Q=Q^-\times Q^+$ be a small product neighbourhood of $\gamma$ in $\partial\Mt\times\partial\Mt$ with connected factors. If $Q$ is small, then $D_{\gamma_1}$ is close to $D_0$ or to $-D_0$ for every $\gamma_1\in Q\cap\Hd$. Let $\gamma_i=(\xi_i,\eta_i)\in Q\cap\Hd$, $i=1,2$. The geodesic $\gamma_{3}=(\xi_1,\eta_2)$ lies in $Q\cap\Hd$. By Lemma \ref{diffH}(c), $D$ is continuous along $\{\xi_1\}\times Q^+\subset L^-_{\xi_1}$, and the points of $\Hd$ are dense there. So $D$ is close to $\pm D_0$ on this connected set, and the sign does not change from $\gamma_1$ to $\gamma_3$. In the same way it does not change from $\gamma_3$ to $\gamma_2$ along $L^+_{\eta_2}$. So after a choice of the sign of $D_0$ we have $D_{\gamma_1}\to D_0$ as $\gamma_1\to\gamma$ in $\Hd$.
+
+The leaves $L^-_{\xi_1}$ and $L^+_{\eta_2}$ are uniformly transverse, so in a chart they contain paths from $\gamma_1$ to $\gamma_3$ and from $\gamma_3$ to $\gamma_2$ of length at most $C|\gamma_1-\gamma_2|$. The map $\Psb$ is smooth on these leaves, with derivative the restriction of $D$. We integrate along the paths and get
+\[\Psb(\gamma_2)-\Psb(\gamma_1)=D_0(\gamma_2-\gamma_1)+o(|\gamma_2-\gamma_1|)\qquad(\gamma_1,\gamma_2\to\gamma\text{ in }\Hd).\]
+By density of $\Hd$ and continuity of $\Psb$ this holds for all $\gamma_1,\gamma_2\to\gamma$ in $\Geo$. So $\Psb$ is $C^1$ with derivative $D_0$ at $\gamma$, and $D_0$ is invertible. The other statements pass to the limit.
+\end{proof}
+
+\section{Geodesics through a point}\label{pointsection}
+
+\begin{proposition}\label{points}
+For every $x\in\Mt$ there is a point $\Theta(x)\in\Mt'$ with $\Psb(S_x)=S_{\Theta(x)}$. If $\gamma(t)=x$ and $v=\dot\gamma(0)$, then $\Theta(x)$ is the point of $\Psb\gamma$ at time $\tau_v(t)$, where time is measured from $\Psi v$.
+\end{proposition}
+
+\begin{proof}
+The set $\mathcal N=\Psb(S_x)$ is a compact connected $C^1$ submanifold of $\Geo'$ of dimension $d$. By Proposition \ref{Conesmooth} its tangent space at $\gamma'$ is $V'_{\mathsf c}(\gamma')$, where $\mathsf c=\mathsf c(\gamma')$ is a time that depends continuously on $\gamma'\in\mathcal N$. In particular $\mathcal N$ is Lagrangian. Let $\mathsf F(\gamma')=\gamma'(\mathsf c(\gamma'))\in\Mt'$ be the focal point. We show that the continuous map $\mathsf F\colon\mathcal N\to\Mt'$ is locally constant.
+
+\emph{Step 1: $\mathsf c\in W^{1,r}_{\mathrm{loc}}$ for all $r<\infty$.} Near a given point of $\mathcal N$ take Darboux coordinates $(q,p)\in\R^d\times\R^d$ on $\Geo'$ such that the spaces $V'_{\mathsf c}$ that occur are graphs over the $q$-space. Then $\mathcal N=\{p=\nabla S(q)\}$ with $S\in C^2$, and $V'_s(q,p)$ is the graph of a symmetric matrix $\mathsf B(q,p,s)$ that is smooth in $(q,p,s)$. By the proof of Lemma \ref{common}, $\partial_s\mathsf B$ is definite. So $\tr\mathsf B$ is a strictly monotone function of $s$, and we can use $b=\tr\mathsf B$ as a parameter instead of $s$. Write $\mathsf B(q,p,s)=\mathsf B_1(q,p,b)$. The tangent space condition becomes
+\[\Hess S=\mathsf B_1(q,\nabla S,\Delta S),\qquad\mathsf M:=\partial_b\mathsf B_1\text{ is positive definite with }\tr\mathsf M=1 .\]
+Let $e$ be a coordinate direction and $S_h(q)=(S(q+he)-S(q))/h$. The functions $S_h$ are bounded in $C^1$, uniformly in $h$. Taking the difference quotient of the equation gives
+\begin{equation}\label{ellip}
+\Hess S_h=\mathsf M_h\,\Delta S_h+O(1),
+\end{equation}
+where $\mathsf M_h\to\mathsf M(q,\nabla S(q),\Delta S(q))$ uniformly as $h\to0$, because $\Delta S$ is continuous. Let $\mathsf M_0$ be a constant positive definite matrix. For $\xi\ne0$ the matrix $\xi\xi^T-|\xi|^2\mathsf M_0$ is not zero, because $\mathsf M_0$ has rank $d\ge2$. So the second derivatives of $\phi\in W^{2,r}$ with compact support are obtained from $\Hess\phi-\mathsf M_0\Delta\phi$ by Fourier multipliers that are homogeneous of degree $0$ and smooth outside $0$. By the Calder\'on--Zygmund theorem $\|\Hess\phi\|_{L^r}\le C\|\Hess\phi-\mathsf M_0\Delta\phi\|_{L^r}$ for $1<r<\infty$, with $C$ uniform for $\mathsf M_0$ in a compact set. Apply this to $\phi=\chi S_h$ with a cut-off $\chi$ supported in a small ball, and let $\mathsf M_0$ be the value of $\mathsf M$ at its centre. By \eqref{ellip},
+\[\|\Hess(\chi S_h)\|_{L^r}\le C\bigl(\sup_{\operatorname{supp}\chi}|\mathsf M_h-\mathsf M_0|\,\|\Hess(\chi S_h)\|_{L^r}+1\bigr).\]
+For a small ball and small $h$ we absorb the first term on the right. So $\Hess S_h$ is bounded in $L^r_{\mathrm{loc}}$, uniformly in $h$. So $S\in W^{3,r}_{\mathrm{loc}}$. Then $\Delta S\in W^{1,r}_{\mathrm{loc}}$, and $\mathsf c$, a smooth function of $(q,\nabla S,\Delta S)$, is in $W^{1,r}_{\mathrm{loc}}$.
+
+\emph{Step 2: $\mathsf F$ is locally constant.} Let $r>2d$. For $q$ in the chart let $\gamma'_q$ be the corresponding geodesic and $\mathsf e(q)=\dot\gamma'_q(\mathsf c)$ the unit tangent vector at $\mathsf F(q)$. Both $\mathsf F$ and $\mathsf e$ are in $W^{1,r}_{\mathrm{loc}}\cap C^0$. Let $J_j$ be the normal Jacobi field of the variation in the direction $q_j$. The fields $J_1,\dots,J_d$ are a basis of $V'_{\mathsf c}$, so $J_j(\mathsf c)=0$, and the vectors $J_1'(\mathsf c),\dots,J_d'(\mathsf c)$ are linearly independent. The normal part of $\partial_j\mathsf F$ is $J_j(\mathsf c)=0$. So
+\[\partial_j\mathsf F=\varpi_j\,\mathsf e\quad\text{with }\varpi_j\in L^r_{\mathrm{loc}},\qquad\nabla_j\mathsf e=J_j'(\mathsf c),\]
+where $\nabla$ is the Levi-Civita connection of $g'$ along $\mathsf F$. The second equation holds because $\nabla_{\mathsf e}\mathsf e=0$ along $\gamma_q'$. In local coordinates of $\Mt'$ with Christoffel symbols $\Gamma$ we have $\partial_j\mathsf e=J_j'(\mathsf c)-\varpi_j\Gamma(\mathsf e,\mathsf e)$. Take the exterior derivative of $d\mathsf F=\varpi\otimes\mathsf e$ in the sense of distributions:
+\[0=d\varpi\otimes\mathsf e-\varpi\wedge d\mathsf e=d\varpi\otimes\mathsf e-\sum_{i<j}\bigl(\varpi_iJ_j'(\mathsf c)-\varpi_jJ_i'(\mathsf c)\bigr)dq_i\wedge dq_j .\]
+The Christoffel terms cancel because $\varpi\wedge\varpi=0$. The last sum is in $L^{r/2}_{\mathrm{loc}}$ and orthogonal to $\mathsf e$. To take the product with $\mathsf e$, we use the test functions $\beta\,\mathsf e_\alpha$ in the equations $d(d\mathsf F^\alpha)=0$ and sum over $\alpha$. Here $\beta\in C_c^\infty$, and $\mathsf e_\alpha$ are the covariant components of $\mathsf e$. This is allowed because $\mathsf e\in W^{1,r}_{\mathrm{loc}}$ and $r>4$. The terms without a derivative of $\beta$ cancel, because $J_j'(\mathsf c)$ is orthogonal to $\mathsf e$ and $\varpi\wedge\varpi=0$. This gives $d\varpi=0$, and then $\varpi_iJ'_j(\mathsf c)=\varpi_jJ'_i(\mathsf c)$ almost everywhere for $i\ne j$. Since $d\ge2$ and the vectors $J_i'(\mathsf c)$ are linearly independent, $\varpi=0$. So $d\mathsf F=0$, and $\mathsf F$ is locally constant.
+
+\emph{Conclusion.} Since $\mathcal N$ is connected, $\mathsf F$ is equal to one point $\Theta(x)$. So $\mathcal N\subset S_{\Theta(x)}$. Both are compact connected manifolds of dimension $d$ without boundary, so $\mathcal N=S_{\Theta(x)}$ by invariance of domain. The last statement of the proposition follows from the definition of $\mathsf c$.
+\end{proof}
+
+\section{End of the proof of Theorem \ref{finitecodim}}\label{end}
+
+The map $\Theta\colon\Mt\to\Mt'$ of Proposition \ref{points} is $\psi$-equivariant, because $\Psb$ is. Let $\gamma\in\Geo$ and $v=\dot\gamma(0)$. By Proposition \ref{points}, $\Theta(\gamma(t))$ is the point of $\Psb\gamma$ at time $\tau_v(t)$. We show that $\dot\tau=1$. Consider the continuous function $y=\dot\tau^{-1/2}$ on $SM$ from Proposition \ref{Conesmooth}.
+
+\emph{First identity.} For $T>0$ we have, by \eqref{tauw}, $\int_0^Ty(\varphi_tv)^{-2}dt=\tau_v(T)-\tau_v(0)=T+\mathsf w(\varphi_Tv)-\mathsf w(v)$. We integrate over $SM$ and use that $m$ is invariant. This gives
+\begin{equation}\label{id1}
+\int_{SM}y^{-2}\,dm=1 .
+\end{equation}
+
+\emph{Second identity.} Let $x\in\Mt$. The tangent vector of the unit sphere $S_x$ at $\gamma$, $\gamma(t)=x$, that corresponds to $J\in V_t(\gamma)$ is $J'(t)$. By \eqref{speed} the map $\Psb\colon S_x\to S_{\Theta(x)}$ is a $C^1$ diffeomorphism between unit spheres of dimension $d$ that multiplies the length of every tangent vector at $v$ by $y(v)$. So its Jacobian is $y^d$, and $\int_{S_x}y^d\,dv=\vol(S^d)$. We integrate over $x\in M$ and get
+\begin{equation}\label{id2}
+\int_{SM}y^d\,dm=1 .
+\end{equation}
+
+The function $r\mapsto r^{-2/d}$ is strictly convex on $(0,\infty)$. By Jensen's inequality, applied to $y^d$, and \eqref{id2},
+\[\int_{SM}y^{-2}\,dm\ \ge\ \Bigl(\int_{SM}y^d\,dm\Bigr)^{-2/d}=1,\]
+with equality only if $y$ is constant $m$-almost everywhere. By \eqref{id1} equality holds. Since $y$ is continuous, $y=1$, and so $\dot\tau_v(t)=y(\varphi_tv)^{-2}=1$.
+
+So $\Theta$ maps every geodesic of $\Mt$ to a geodesic of $\Mt'$ and preserves the arc length parameter. Any two points of $\Mt$ lie on a geodesic, and geodesics in $\Mt$ and $\Mt'$ are minimizing. So $\Theta$ preserves distances. It is onto: for $x'\in\Mt'$ choose $x\in\Mt$ with $\Theta(x)\neq x'$ and the geodesic $\gamma'\in S_{\Theta(x)}=\Psb(S_x)$ through $x'$. Then $\gamma'=\Psb\gamma$ with $\gamma\in S_x$, and $x'$ lies on $\Theta(\gamma)$. A distance-preserving bijection of Riemannian manifolds is a smooth isometry by the theorem of Myers and Steenrod. Since $\Theta$ is $\psi$-equivariant, it descends to an isometry $(M,g)\to(M',g')$ that induces $\psi$. This proves Theorem \ref{finitecodim}.\qed
+
+\section{Proof of Theorems \ref{structure} and \ref{main}}\label{mainproof}
+
+\subsection{Exceptional metrics lie in Lipschitz graphs}
+Up to diffeomorphism there are countably many closed manifolds \cite{Ch}. For each closed manifold $M'$ there are countably many isomorphisms $\psi\colon\pi_1(M)\to\pi_1(M')$, because $\pi_1(M)$ is finitely generated. So it is enough to prove the following for a fixed pair $(M',\psi)$ and a fixed $N\ge1$. Let $\mathfrak E$ be the set of pairs $(g,g')\in\Met(M)\times\Met(M')$ with equal marked length spectra via $\psi$. Let $\mathfrak E_*$ be the set of all $(g,g')\in\mathfrak E$ such that $g\notin\Deg_N$ and no isometry $(M,g)\to(M',g')$ induces $\psi$.
+
+\begin{proposition}\label{cover}
+There are countably many closed sets $\mathcal S_i\subset\Met(M)$, each a Lipschitz graph of codimension $N$, such that for every $(g,g')\in\mathfrak E_*$ the metric $g$ lies in some $\mathcal S_i$.
+\end{proposition}
+
+\begin{proof}
+\emph{Choice of $\mathsf Y$.} Let $(g,g')\in\mathfrak E_*$. Since $g\notin\Deg_N$, $g$ satisfies (G1) and (G2). By Theorem \ref{finitecodim} the space $\TT(g,g',\psi)$ has infinite codimension. By Lemma \ref{closedT} it is a closed subspace of $C^\infty(M;S^2T^*M)$. So the quotient by it is a Hausdorff topological vector space of infinite dimension. The $N$-tuples in $C^\infty(M;S^2T^*M)$ whose images in the quotient are linearly independent form a nonempty open set. We fix once and for all a countable dense set of $N$-tuples. It contains an element of this open set. Its span $\mathsf Y$ satisfies
+\begin{equation}\label{Ytrans}
+\dim\mathsf Y=N,\qquad\mathsf Y\cap\TT(g,g',\psi)=0 .
+\end{equation}
+Only countably many spaces $\mathsf Y$ occur here. For each of them let $\mathsf Z$ be the orthogonal complement of $\mathsf Y$ in $C^\infty(M;S^2T^*M)$ for the $L^2$ product of a fixed metric. Then $C^\infty(M;S^2T^*M)=\mathsf Y\oplus\mathsf Z$, and both projections are continuous in the $C^3$ norm.
+
+\emph{A cone condition.} Fix a metric that induces the $C^\infty$ topology on $\Met(M)\times\Met(M')$. We claim that for $(g,g')$ and $\mathsf Y$ as in \eqref{Ytrans} there is $l\in\N$ with
+\begin{equation}\label{cone}
+|\mathrm{pr}_{\mathsf Y}(g_1-g)|\le l\,|\mathrm{pr}_{\mathsf Z}(g_1-g)|_{C^3}
+\end{equation}
+for all $(g_1,g_1')\in\mathfrak E$ at distance less than $1/l$ from $(g,g')$. If not, there are $(g_i,g_i')\in\mathfrak E$ that converge to $(g,g')$ with $r_i:=|\mathrm{pr}_{\mathsf Y}(g_i-g)|>i\,|\mathrm{pr}_{\mathsf Z}(g_i-g)|_{C^3}$. Then $r_i>0$ and $r_i\to0$. Let $h_i=r_i^{-1}(g_i-g)$. We have $|\mathrm{pr}_{\mathsf Y}h_i|=1$ and $\mathrm{pr}_{\mathsf Z}h_i\to0$ in $C^3$. After passing to a subsequence, $h_i$ converges in $C^3$ to some $h\in\mathsf Y$ with $|h|=1$. By Lemma \ref{limitdirection}, $h\in\TT(g,g',\psi)$. This contradicts \eqref{Ytrans}.
+
+\emph{The countable cover.} For each of the countably many spaces $\mathsf Y$ and each $l\in\N$ let $\mathfrak E_{\mathsf Y,l}$ be the set of all $(g,g')\in\mathfrak E_*$ such that \eqref{cone} holds for all $(g_1,g_1')\in\mathfrak E$ at distance less than $1/l$ from $(g,g')$. These sets cover $\mathfrak E_*$. The space $\Met(M)\times\Met(M')$ is separable, so it is a countable union of sets $\mathfrak Q$ of diameter less than $1/l$. If $(g_1,g_1')$ and $(g_2,g_2')$ lie in $\mathfrak E_{\mathsf Y,l}\cap\mathfrak Q$, then
+\[|\mathrm{pr}_{\mathsf Y}(g_2-g_1)|\le l\,|\mathrm{pr}_{\mathsf Z}(g_2-g_1)|_{C^3} .\]
+The set of all $g$ with $(g,g')\in\mathfrak E_{\mathsf Y,l}\cap\mathfrak Q$ for some $g'$ has the same property, and so does its closure in $\Met(M)$, by continuity. These closures are the sets $\mathcal S_i$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{structure}]
+Let $g\notin\Deg_N$ be exceptional. By definition there are $M'$, $\psi$ and $g'$ such that $(M,g)$ and $(M',g')$ have equal marked length spectra via $\psi$ and no isometry induces $\psi$. We can replace $M'$ by a diffeomorphic manifold from the countable list. Then $(g,g')\in\mathfrak E_*$, and Proposition \ref{cover} applies.
+\end{proof}
+
+\subsection{Generic families avoid Lipschitz graphs}
+
+\begin{proof}[Proof of Theorem \ref{main}]
+Let $k=\dim\Omega$ and $N=k+1$. Let $\mathcal S_1,\mathcal S_2,\dots$ be the sets of Theorem \ref{structure}. Let $\mathfrak F$, $\chi_0$ and $\Omega_j$ be as in the proof of Lemma \ref{generic}. By Lemma \ref{generic}, for a residual set of families $G\in\mathfrak F$ no metric $G(p)$, $p\in\Omega\setminus\Omega_0$, lies in $\Deg_{k+1}$. By Theorem \ref{structure} it is enough to show for all $i,j$ that
+\[\{G\in\mathfrak F:\ G(\Omega_j)\cap\mathcal S_i=\emptyset\}\]
+is open and dense in $\mathfrak F$. Then the intersection of all these sets is residual. The set is open because $\mathcal S_i$ is closed and $\Omega_j$ is compact.
+
+To prove density, let $G\in\mathfrak F$, and let $\mathsf Y\oplus\mathsf Z$ be the splitting for $\mathcal S_i$, with $\dim\mathsf Y=k+1$. There is $r_0>0$ such that for $y\in\mathsf Y$ with $|y|\le r_0$ the family $G_y(p)=G(p)+\chi_0(p)\,y$ lies in $\mathfrak F$. We have $G_y\to G$ for $y\to0$. Suppose that $G_{y_1}(p_1)$ and $G_{y_2}(p_2)$ lie in $\mathcal S_i$ with $p_1,p_2\in\Omega_j$ and $|y_1|,|y_2|\le r_0$. The difference of these metrics is
+\[G(p_2)-G(p_1)+\bigl(\chi_0(p_2)-\chi_0(p_1)\bigr)y_1+\chi_0(p_2)(y_2-y_1).\]
+Its $\mathsf Z$-component is that of $G(p_2)-G(p_1)$. The maps $G$ and $\chi_0$ are smooth on the compact manifold $\Omega$, so they are Lipschitz, $G$ as a map to $C^3$. By \eqref{graph} and $\chi_0(p_2)\ge1/j$,
+\[|y_2-y_1|\le C\,\mathrm{dist}(p_1,p_2)\]
+with a constant that depends on $G,i,j$. For $p_1=p_2$ this gives $y_1=y_2$. So the set of all $y$ with $|y|\le r_0$ and $G_y(\Omega_j)\cap\mathcal S_i\ne\emptyset$ is the image of a subset of $\Omega_j$ under a Lipschitz map. A Lipschitz image of a subset of a $k$-dimensional manifold has measure zero in $\mathsf Y\cong\R^{k+1}$. So there are arbitrarily small $y$ with $G_y(\Omega_j)\cap\mathcal S_i=\emptyset$.
+\end{proof}
+
+\section{Further remarks}\label{remarks}
+
+\subsection{Where the hypotheses are used}
+\begin{itemize}
+\item \emph{Finite codimension of $\TT$} is used only in Proposition \ref{focus}. For a pair $(g,g')$ whose only neighbours with equal spectra come from diffeomorphisms and from scaling both metrics, we know no other elements of $\TT$ than the corresponding directions.
+\item \emph{Condition \textup{(G1)}} is used through the set $\mathrm{Fix}$. Lemma \ref{leafsmooth} needs a nonresonant closed geodesic. Lemma \ref{livsicfinite} removes the resonant ones, if they are finite in number. No condition on $g'$ is needed, because the proof of Lemma \ref{leafsmooth} shows that $g'$ has the same multipliers.
+\item \emph{Condition \textup{(G2)}} is used in Lemma \ref{generic}, in Lemma \ref{wcont} to bound the time shift $\mathsf w$, and in Proposition \ref{Conesmooth} to fix the derivative up to sign. It fails for real hyperbolic metrics, where $R^\circ_v=0$.
+\item \emph{Dimension $n\ge3$} is used in Lemma \ref{wcont}, where $R^\circ_v\ne0$ is needed and $R^\circ_v=0$ for $d=1$, and in Proposition \ref{points}, where \eqref{ellip} is elliptic only for $d\ge2$ and where $d\ge2$ gives $\varpi=0$. It is also used in Corollary \ref{cors}(d), to identify the fundamental group of $M$ with that of its unit tangent bundle.
+\item \emph{The second metric is Riemannian.} This is used in Lemma \ref{limitdirection}, where $h'$ is a tensor on $M'$, in Lemma \ref{smoothing}, and in Sections \ref{odesection} to \ref{end}, which use the Jacobi equation and the unit spheres of $g'$. For Finsler metrics $g'$ the conclusion is false: composition of the cogeodesic Hamiltonian of $g$ with a homogeneous symplectic diffeomorphism close to the identity gives Finsler metrics whose geodesic flow is conjugate to that of $g$, and in general they are not Riemannian.
+\end{itemize}
+
+\subsection{What stays open}
+The conjecture of Burns and Katok is open for $n\ge3$. By Theorem \ref{structure} a counterexample $g$ would satisfy one of two conditions: $g$ does not satisfy (G1) and (G2), or $g$ lies for every large $N$ in one of the Lipschitz graphs of codimension $N$. Our proof gives no test that decides whether a given metric is rigid. It is natural to ask whether (G1) and (G2) alone imply that $g$ is rigid. For this our proof would need a version of Proposition \ref{focus} without the assumption that $\TT$ has finite codimension.
+
+\section*{Acknowledgments}
+This work was produced with material assistance from Beyond, a research system operated by Nth Research Collective. Beyond assisted with the search for the argument, the development and checking of the proofs, the literature search and the text. The author accepts full responsibility for all mathematical claims and proofs. This preprint has not been peer reviewed.
+
+\begin{thebibliography}{DDRO}
+\bibitem[BLW]{BLW} A. Banyaga, R. de la Llave, C. E. Wayne, \emph{Cohomology equations near hyperbolic points and geometric versions of Sternberg linearization theorem}, J. Geom. Anal. 6 (1996), no. 4, 613--649.
+\bibitem[BCG]{BCG} G. Besson, G. Courtois, S. Gallot, \emph{Entropies et rigidit\'es des espaces localement sym\'etriques de courbure strictement n\'egative}, Geom. Funct. Anal. 5 (1995), no. 5, 731--799.
+\bibitem[BR]{BR} R. Bowen, D. Ruelle, \emph{The ergodic theory of Axiom A flows}, Invent. Math. 29 (1975), 181--202.
+\bibitem[BK]{BK} K. Burns, A. Katok, \emph{Manifolds with non-positive curvature} (in collaboration with W. Ballmann, M. Brin, P. Eberlein and R. Osserman), Ergodic Theory Dynam. Systems 5 (1985), no. 2, 307--317.
+\bibitem[Ch]{Ch} J. Cheeger, \emph{Finiteness theorems for Riemannian manifolds}, Amer. J. Math. 92 (1970), no. 1, 61--74.
+\bibitem[Cr]{Cr} C. B. Croke, \emph{Rigidity for surfaces of non-positive curvature}, Comment. Math. Helv. 65 (1990), no. 1, 150--169.
+\bibitem[CL]{CL} M. Ceki\'c, T. Lefeuvre, \emph{Generic injectivity of the X-ray transform}, J. Differential Geom. 129 (2025), no. 2, 261--334; arXiv:2107.05119.
+\bibitem[CFF]{CFF} C. Croke, A. Fathi, J. Feldman, \emph{The marked length-spectrum of a surface of nonpositive curvature}, Topology 31 (1992), no. 4, 847--855.
+\bibitem[CS]{CS} C. B. Croke, V. A. Sharafutdinov, \emph{Spectral rigidity of a compact negatively curved manifold}, Topology 37 (1998), no. 6, 1265--1273.
+\bibitem[DDRO]{DDRO} J. DeWitt, S. Durham, J. Marshall Reber, T. A. O'Hare, \emph{A finite Livshits theorem and local length spectrum rigidity}, preprint (2026), arXiv:2609.23762. (The second version has the title \emph{An approximate Livshits theorem and local length spectrum rigidity}.)
+\bibitem[DK]{DK} K. Drach, V. Kaloshin, \emph{Prevalence of sparsity for negatively curved metrics}, preprint (2026), arXiv:2610.12351.
+\bibitem[DZ]{DZ} S. Dyatlov, M. Zworski, \emph{Dynamical zeta functions for Anosov flows via microlocal analysis}, Ann. Sci. \'Ec. Norm. Sup\'er. (4) 49 (2016), no. 3, 543--577; arXiv:1306.4203.
+\bibitem[FL]{FL} A. Florio, M. Leguil, \emph{Smooth conjugacy classes of 3D Axiom A flows}, preprint (2020), arXiv:2010.04120.
+\bibitem[GRH]{GRH} A. Gogolev, F. Rodriguez Hertz, \emph{Smooth rigidity for higher-dimensional contact Anosov flows}, Ukrainian Math. J. 75 (2024), no. 9, 1361--1370; arXiv:2206.06449.
+\bibitem[GK]{GK} V. Guillemin, D. Kazhdan, \emph{Some inverse spectral results for negatively curved 2-manifolds}, Topology 19 (1980), no. 3, 301--312.
+\bibitem[Gu]{Gu} C. Guillarmou, \emph{Invariant distributions and X-ray transform for Anosov flows}, J. Differential Geom. 105 (2017), no. 2, 177--208; arXiv:1408.4732.
+\bibitem[GKL]{GKL} C. Guillarmou, G. Knieper, T. Lefeuvre, \emph{Geodesic stretch, pressure metric and marked length spectrum rigidity}, Ergodic Theory Dynam. Systems 42 (2022), no. 3, 974--1022; arXiv:1909.08666.
+\bibitem[GL]{GL} C. Guillarmou, T. Lefeuvre, \emph{The marked length spectrum of Anosov manifolds}, Ann. of Math. (2) 190 (2019), no. 1, 321--344; arXiv:1806.04218.
+\bibitem[GLP]{GLP} C. Guillarmou, T. Lefeuvre, G. P. Paternain, \emph{Marked length spectrum rigidity for Anosov surfaces}, Duke Math. J. 174 (2025), no. 1, 131--157; arXiv:2303.12007.
+\bibitem[Ha1]{Ha1} U. Hamenst\"adt, \emph{Time-preserving conjugacies of geodesic flows}, Ergodic Theory Dynam. Systems 12 (1992), no. 1, 67--74.
+\bibitem[Ha2]{Ha2} U. Hamenst\"adt, \emph{Cocycles, symplectic structures and intersection}, Geom. Funct. Anal. 9 (1999), no. 1, 90--140; arXiv:dg-ga/9710009.
+\bibitem[Ha3]{Ha3} U. Hamenst\"adt, \emph{Regularity of time-preserving conjugacies for contact Anosov flows with $C^1$-Anosov splitting}, Ergodic Theory Dynam. Systems 13 (1993), no. 1, 65--72.
+\bibitem[Ho]{Ho} L. H\"ormander, \emph{The analysis of linear partial differential operators I}, 2nd ed., Springer, Berlin, 1990.
+\bibitem[HKS]{HKS} G. Huang, V. Kaloshin, A. Sorrentino, \emph{On the marked length spectrum of generic strictly convex billiard tables}, Duke Math. J. 167 (2018), no. 1, 175--209; arXiv:1603.08838.
+\bibitem[Ka]{Ka} A. Katok, \emph{Four applications of conformal equivalence to geometry and dynamics}, Ergodic Theory Dynam. Systems 8* (1988), 139--152.
+\bibitem[Lv]{Lv} C. Liverani, \emph{On contact Anosov flows}, Ann. of Math. (2) 159 (2004), no. 3, 1275--1312.
+\bibitem[Li]{Li} A. N. Liv\v sic, \emph{Cohomology of dynamical systems}, Math. USSR-Izv. 6 (1972), no. 6, 1278--1301.
+\bibitem[LT]{LT} A. O. Lopes, P. Thieullen, \emph{Sub-actions for Anosov flows}, Ergodic Theory Dynam. Systems 25 (2005), no. 2, 605--628.
+\bibitem[OSY]{OSY} L. Oksanen, M. Salo, L. Ylinen, \emph{One can hear the shape of a generic closed manifold}, Hexagon 2612.06871 (2026), \url{https://hexagonmath.org/abs/2612.06871v1}.
+\bibitem[Ot]{Ot} J.-P. Otal, \emph{Le spectre marqu\'e des longueurs des surfaces \`a courbure n\'egative}, Ann. of Math. (2) 131 (1990), no. 1, 151--162.
+\bibitem[Su]{Su} T. Sunada, \emph{Riemannian coverings and isospectral manifolds}, Ann. of Math. (2) 121 (1985), no. 1, 169--186.
+\bibitem[Vi]{Vi} M.-F. Vign\'eras, \emph{Vari\'et\'es riemanniennes isospectrales et non isom\'etriques}, Ann. of Math. (2) 112 (1980), no. 1, 21--32.
+\end{thebibliography}
+\end{document}
