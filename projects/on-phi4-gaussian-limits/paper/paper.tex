@@ -1,0 +1,971 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{tikz}
+\usepackage{needspace}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\numberwithin{equation}{section}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ph}{\varphi}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\bla}{\bigl\langle}
+\newcommand{\bra}{\bigr\rangle}
+\newcommand{\Lam}{\Lambda}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\hG}{\widehat G}
+\newcommand{\E}{\mathsf E}
+\newcommand{\Pp}{\mathsf P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\psib}{\overline{\psi}}
+\newcommand{\Sb}{\overline{S}}
+\newcommand{\defe}{\Xi}
+\newcommand{\wick}{\mathcal W}
+\DeclareMathOperator{\Real}{Re}
+\DeclareMathOperator{\Imag}{Im}
+\DeclareMathOperator{\dist}{dist}
+
+\title{\bfseries Every scaling limit of a critical state of the\\ four-dimensional XY and two-component $\varphi^4$ models\\ is Gaussian}
+\author{Ian D'Ambrosio\\ \normalsize Nth Research Collective\\ \normalsize \texttt{ian@nthresearch.org}}
+\date{24 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent We consider the nearest-neighbour ferromagnetic $\varphi^4$ model on $\Z^d$ with $N$ spin components at arbitrary coupling $\lambda>0$, and the corresponding model of spins of fixed length. We fix a critical state in dimension $d=4$ with $N=2$, obtained from periodic boxes below the critical coupling, and prove that every scaling limit of this state is Gaussian. For $N=1$ this is part of a theorem of Aizenman and Duminil-Copin (2021). Lammers wrote in a 2024 report that he, Dario, Gunaratnam and Panis aim to adapt that proof to the XY model, the case of two components and fixed length, and that this was not completed. Our argument is different and does not cover limits in which the temperature approaches its critical value together with the scale. It rests on a dichotomy. If the field strength vanishes, the tree diagram bound of Aizenman and Fr\"ohlich suffices. If it is positive, reflection positivity in coordinate and diagonal planes forces the two-point function to be Newtonian, the error in Wick's rule is harmonic in each variable, and it vanishes because a line segment has capacity zero. The second half holds for $N\le4$ and all $d\ge3$. We construct critical states with infinite susceptibility for $N=2,3,4$ and $d\ge3$ without a uniqueness assumption. For $d\ge6$ and every $N\ge2$ we prove Gaussian limits with a power bound on the error in Wick's rule. If $N\ge5$, the states are limits of unique Gibbs states, and we do not know whether such a state can be critical. Only for $N\ge5$ do we use a Lee--Yang theorem, which is taken from another preprint of the author. The cases $N\ge3$ in dimensions four and five remain open in general.
+\end{abstract}
+
+\noindent{\small\textbf{Mathematics Subject Classification (2020).} 82B20, 82B27, 60K35, 81T08.\\
+\textbf{Keywords.} XY model, $\varphi^4$ model, triviality, scaling limit, Gaussian field, reflection positivity, infrared bound.}
+
+\section{Introduction}
+
+\subsection{The model and the question}
+Let $d\ge3$ and $N\ge2$. At each site $x$ of a graph sits a spin $\ph_x=(\ph^1_x,\dots,\ph^N_x)\in\R^N$. On a finite graph with edge set $E$ the model is the probability measure
+\begin{equation}\label{model}
+\frac1Z\,\exp\Bigl(J\sum_{\{x,y\}\in E}\ph_x\cdot\ph_y\Bigr)\prod_x\varrho(\dd\ph_x),\qquad J>0,
+\end{equation}
+where the single-spin measure $\varrho$ is one of the following:
+\begin{align}
+&\varrho(\dd\ph)=e^{-\lambda|\ph|^4-b|\ph|^2}\dd\ph\quad\text{with }\lambda>0\text{ and }b\in\R,\label{phi4}\\
+&\varrho=\text{the uniform probability measure on the sphere }\{|\ph|=\ell\},\ \ell>0.\label{rotor}
+\end{align}
+The choice \eqref{phi4} gives the $O(N)$ $\ph^4$ model, and \eqref{rotor} gives spins of fixed length. For fixed length and $N=2$ this is the XY model, for $N=3$ the classical Heisenberg model. The measure \eqref{rotor} is the limit of \eqref{phi4} for $\lambda\to\infty$, $b=-2\lambda \ell^2$. On $\Z^d$ and on its quotients the edges join nearest neighbours.
+
+A \emph{scaling limit} of an infinite-volume state is a limit in law of the fields
+\[\Phi_n(f)=\sigma_n^{-1}\sum_{x\in\Z^d}\ph_x\cdot f(x/L_n),\qquad f\in C_c(\R^d;\R^N),\]
+where $L_n\to\infty$ and $\sigma_n>0$. Away from a critical point one expects white noise. At a critical point the question is whether the limit can be a non-Gaussian field. Aizenman \cite{A} and Fr\"ohlich \cite{Fr} proved in 1982 that it cannot in dimension $d\ge5$, for $N=1$ and for $N=1,2$ respectively. In dimension $d=4$ Aizenman and Duminil-Copin \cite{ADC} proved the same for $N=1$ in 2021, and Panis \cite{Pa} extended this to reflection positive interactions of long range with effective dimension at least four. For $N=2$ in dimension four, Bauerschmidt, Brydges and Slade \cite{BBS} obtained Gaussian limits at weak coupling, on tori near the critical point and for all $N$. Park \cite{Pk} extended this to all $d\ge4$, and to the critical point itself, where the field on the torus without its spatial average has a massless Gaussian limit. At arbitrary coupling the question remained open. Lammers \cite{OWR} described the extension of \cite{ADC} to the XY model as an aim of joint work with Dario, Gunaratnam and Panis, not completed at that time. For $N\ge3$ there was no result at arbitrary coupling in any dimension that we know of, because the correlation inequalities used for $N\le2$ are not available, see \cite[pp.~124, 144]{BFS} and the remark after Lemma 11.4 in \cite{FFS}.
+
+\subsection{States}
+We need states with good symmetry. Write $\la\cdot\ra$ for expectations, $\Lam_L=[-L,L]^d\cap\Z^d$, and
+\begin{equation}\label{YL}
+\ph^a(F)=\sum_xF(x)\ph^a_x,\qquad Y_L=\bla\ph^1(\one_{\Lam_L})^2\bra .
+\end{equation}
+Let $T_n=\Z^d/(2n\Z)^d$ be the torus, and let $\chi_n(J)=\sum_{x\in T_n}\la\ph^1_0\ph^1_x\ra$ be the susceptibility of the model on $T_n$. For fixed $\varrho$ put
+\begin{equation}\label{Jc}
+J_c=\inf\bigl\{J>0:\ \sup_n\chi_n(J)=\infty\bigr\}.
+\end{equation}
+A \emph{torus state} at $J<J_c$ is a limit, along a subsequence $n\to\infty$, of the moments $\la\prod_i\ph^{a_i}_{x_i}\ra$ of the model on $T_n$. A \emph{critical torus state} is a limit of the moments of torus states at $J_k$, where $J_k$ increases to $J_c$ and $\varrho$ is fixed.
+
+\begin{definition}\label{defS}
+Let $\cS(d,N)$ be the set of all families of moments on $\Z^d$ that are limits of moments of the following \emph{basic states}, whose parameters $(J,\varrho)$ may vary along the sequence. We always normalise $J=1$ by the substitution $\ph\to J^{-1/2}\ph$, and we exclude the state $\ph=0$.
+\begin{enumerate}
+\item[(U)] The unique Gibbs state, for parameters $(J,\varrho)$ at which exactly one probability measure satisfies the DLR equations and $\sup_x\la|\ph_x|^2\ra<\infty$.
+\item[(T)] For $2\le N\le4$: the torus states at $J<J_c$.
+\end{enumerate}
+\end{definition}
+
+So $\cS(d,N)$ contains the critical torus states, for $2\le N\le 4$. It also contains the critical states that are limits of unique Gibbs states, but for $N\ge3$ we do not know whether such states exist. For $J>J_c$ nothing is claimed, unless the Gibbs state is unique. Lemma \ref{gauss} below shows that the moments of a state in $\cS(d,N)$ determine the law of the field.
+
+\subsection{Results}
+
+\begin{theorem}[dimension four, two components]\label{main}
+Let $d=4$ and $N=2$, and let $\la\cdot\ra$ be a state in $\cS(4,2)$, for example a critical torus state of the $\ph^4$ model at any $\lambda>0$ and $b\in\R$, or of the XY model. If $L_n\to\infty$ and $\sigma_n>0$ are such that $\Phi_n(f)$ converges in law for every $f\in C_c(\R^4;\R^2)$, then the limit is a centred Gaussian field with two independent, identically distributed components.
+
+More precisely, let $J=1$ as in Definition \ref{defS}. The limit $Y_*=\lim_{L\to\infty}L^{-6}Y_L$ exists and is finite. If $Y_*>0$, the scaling limit is a multiple, possibly zero, of the two-component massless Gaussian free field. If $Y_*=0$, the error in Wick's rule tends to zero: for every $m\ge2$ there is an absolute constant $C_m$ with
+\begin{equation}\label{wickmain}
+\Bigl|\bla\prod_{i=1}^{2m}\ph^{a_i}(F_i)\bra-\sum_{P}\prod_{\{i,j\}\in P}\la\ph^{a_i}(F_i)\ph^{a_j}(F_j)\ra\Bigr|\le C_m\bigl(L^{-4}+(L^{-6}Y_L)^2\bigr)Y_L^m
+\end{equation}
+for all $L\ge1$, all $a_i\in\{1,2\}$ and all $F_i\colon\Lam_L\to[-1,1]$. The sum is over the pairings $P$ of $\{1,\dots,2m\}$.
+\end{theorem}
+
+The number $Y_*$ is, up to a constant factor, the square of the field strength at large distances. The next theorem shows that Theorem \ref{main} applies to critical states with infinite susceptibility. No assumption on the number of Gibbs states is made.
+
+\begin{theorem}[critical torus states]\label{crit}
+Let $d\ge3$ and $2\le N\le4$, and fix $\varrho$ as in \eqref{phi4} or \eqref{rotor}. Then $0<J_c<\infty$, and the following holds.
+\begin{enumerate}
+\item[(i)] For $0<J<J_c$ the two-point function $\la\ph_0^1\ph_x^1\ra$ on $T_n$ converges, as $n\to\infty$, to a function $G_J(x)$ that decays exponentially, and $1/(2d(J_c-J))\le\sum_xG_J(x)<\infty$.
+\item[(ii)] $G_J$ is reflection positive in the coordinate planes $x_i=k$, $x_i=k+\frac12$ and in the diagonal planes $x_i\pm x_j=k$, for all integers $k$, and it satisfies the infrared bound.
+\item[(iii)] Critical torus states exist. The two-point function $G_c(x)$ of each of them has the properties in \textup{(ii)}. It tends to $0$ as $|x|\to\infty$, and $\sum_xG_c(x)=\infty$.
+\end{enumerate}
+\end{theorem}
+
+The difficulty in Theorem \ref{crit} is the pair of diagonal planes in (ii). The torus $T_n$ is not reflection positive in these planes. We compare it with a torus that is tilted by $45$ degrees.
+
+The case $Y_*>0$ of Theorem \ref{main} is an instance of the following result. For $f\in C_c^\infty(\R^d)$ put $\Phi^a_L(f)=L^{-(d+2)/2}\sum_x\ph^a_xf(x/L)$.
+
+\begin{theorem}[positive field strength]\label{free}
+Let $d\ge3$, $2\le N\le4$, and let $\la\cdot\ra$ be a state in $\cS(d,N)$. Then $Y_*=\lim_{L\to\infty}L^{-(d+2)}Y_L$ exists. If $Y_*>0$, there is $c>0$ such that, as $L\to\infty$, all moments of the variables $\Phi^a_L(f)$ converge to the moments of $N$ independent Gaussian fields with covariance $c(-\Delta)^{-1}$ on $\R^d$.
+\end{theorem}
+
+\begin{theorem}[dimension at least six]\label{six}
+Let $d\ge6$ and $N\ge2$. For every $m\ge1$ there is a constant $C$ that depends only on $d$, $N$, $m$ such that, for every state in $\cS(d,N)$, all $L\ge1$, all $a_i\in\{1,\dots,N\}$ and all $F_i\colon\Lam_L\to[-1,1]$,
+\begin{equation}\label{wicksix}
+\Bigl|\bla\prod_{i=1}^{2m}\ph^{a_i}(F_i)\bra-\sum_{P}\prod_{\{i,j\}\in P}\la\ph^{a_i}(F_i)\ph^{a_j}(F_j)\ra\Bigr|\le C\,L^{-1/200}\,Y_L^m .
+\end{equation}
+Consequently, if $\la\cdot\ra_n$ are states in $\cS(d,N)$, $L_n\to\infty$ and $\sigma_n>0$, and if $\sigma_n^{-1}\sum_x\ph_x\cdot f(x/L_n)$ under $\la\cdot\ra_n$ converges in law for every $f\in C_c(\R^d;\R^N)$, then the limit is a centred Gaussian field with independent, identically distributed components.
+
+For $N\ge5$ the proof uses a Lee--Yang theorem from the author's preprint \cite[Theorem 1.3]{LY}, which is not peer reviewed. For $N=2,3,4$ it does not.
+\end{theorem}
+
+The constant in \eqref{wicksix} does not depend on the coupling $\lambda$, on $b$ or on the state, and the exponent $1/200$ is not optimised. For $N=2,3,4$ the theorem covers the critical torus states of Theorem \ref{crit}. For $N\ge5$ we do not know whether $\cS(d,N)$ contains a critical state. For $N=2$ and $d\ge5$ Gaussian limits are due to Fr\"ohlich \cite{Fr}, and Proposition \ref{tree} below gives a better error. For weak coupling and all $N$, Gaussian limits on tori near the critical point are in \cite{Pk}. The new part of Theorem \ref{six} is $N\ge3$ at arbitrary coupling.
+
+\subsection{What is not proved}\label{limits}
+In Theorem \ref{main} the state is fixed. Limits in which $J_n\to J_c$ and $L_n\to\infty$ at the same time are not covered, except where the right side of \eqref{wickmain} tends to zero. For $N=1$ such limits are part of the theorem of \cite{ADC}. Theorem \ref{main} gives no rate if $Y_*>0$. If $Y_*=0$, it does not identify the covariance of the limit. We do not decide whether $Y_*>0$ or $Y_*=0$ for a given critical state. We do not prove that $J_c$ is the threshold for spontaneous magnetisation. For $N=3,4$ in $d=4$, Theorem \ref{free} covers $Y_*>0$ only, and the case $Y_*=0$ is open. For $N\geq3$ in $d=5$ the same holds: only the case $Y_*>0$, $N\le4$ is covered.
+
+\subsection{The idea}\label{idea}
+Let $G(x)=\la\ph^1_0\ph^1_x\ra=\int e^{ip\cdot x}\hG(p)\dd p$. For the states in $\cS(d,N)$ the infrared bound $\hG(p)\le\bigl(2\sum_i(1-\cos p_i)\bigr)^{-1}$ holds, and reflection positivity implies that
+\[\kappa(t)=(1-\cos t)\,\hG(t,0,\dots,0)\]
+is non-decreasing on $(0,\pi)$. So $\kappa_0=\lim_{t\to0}\kappa(t)$ exists for each fixed state. It is positive if and only if $Y_*>0$.
+
+\begin{example}
+For the lattice Gaussian field with mass $\mathsf m\ge0$ we have $\hG(p)=(\mathsf m^2+2\sum_i(1-\cos p_i))^{-1}$. If $\mathsf m=0$, then $\kappa(t)=\frac12$ for all $t$ and $Y_L$ grows like $L^{d+2}$. If $\mathsf m>0$, then $\kappa(t)=(1-\cos t)/(\mathsf m^2+2(1-\cos t))$ tends to $0$, and $Y_L$ grows like $L^d$. If $\mathsf m_n=1/L_n$ varies with the scale, then $\kappa_n(t/L_n)\to t^2/(2+2t^2)$. This function of $t$ is neither zero nor constant. That is the regime which a fixed state cannot reach and which our proof does not cover.
+\end{example}
+
+\emph{Vanishing field strength.} In a model with two components the random walk representation of Brydges, Fr\"ohlich and Spencer \cite{BFS} bounds the error in Wick's rule by the weight of pairs of walks that meet. This is the argument of \cite{A,Fr} for $d\ge5$. In $d=4$ this weight, divided by the square of $Y_L$, is at most of order $L^{-4}+(L^{-6}Y_L)^2$, and so it tends to zero if $Y_*=0$. To see this we bound $\sum_z\bigl(\sum_{x\in\Lam_L}G(x-z)\bigr)^4$ by the Hausdorff--Young inequality, without a logarithmic loss.
+
+\emph{Positive field strength.} Reflection positivity makes $1/\hG$ a concave function of $1-\cos p_i$, and of $1-\cos\frac{p_i+p_j}2$ up to a bounded error. The only function on $\R^d$ that has both properties in the limit and equals $r^2/c$ on the axes is $|p|^2/c$. So the rescaled two-point function converges to the Newtonian kernel $G_0=c(-\Delta)^{-1}$. Let $\defe(x_1,\dots,x_{2m})$ be a limit of the error in Wick's rule for $2m$ points, and suppose that Wick's rule holds in the limit for $2m-2$ points. If a lattice plane separates $x_1$ from the other points, then $\defe$ is harmonic in $x_1$: this follows from reflection positivity and Schwarz's inequality, since $G_0$ is harmonic. Correlation inequalities give $\defe\ge0$, and $\defe$ stays bounded near coinciding points. Let $x_2,\dots,x_{2m}$ lie on a line parallel to an axis. Then $\defe$ is a bounded harmonic function of $x_1$ outside a segment. A segment has capacity zero in dimension $d\ge3$, so $\defe=0$. To pass to general points we move one point at a time around a box that contains the others, and use Harnack's inequality. This gives all moments by induction on $m$, without a Lee--Yang theorem.
+
+\emph{Three and more components.} For $N\ge3$ we fix all components except two. The two remaining components form a two-component model in a random environment. If two walks meet, we cut one of them at the first common site $z$. The piece before the cut is disjoint from the other walk, so the two weights combine into one, and its average over the environment obeys Gaussian bounds. The piece after the cut gives a factor $g_z$ that depends on the environment and stands outside this average. This is the main difficulty. We show that $g_z\le\delta Y_L^{1/2}$ with a small $\delta$, except on an event of small probability. The estimate of the probability uses an inequality between correlations of charge $k$ and $2k$ (Lemma \ref{double}). The resulting error is of order $\delta L^{3-d/2}$, and for this reason we need $d\ge6$.
+
+\subsection{Relation to earlier work}\label{credit}
+The case $Y_*=0$ of Theorem \ref{main} is close to known results. Fr\"ohlich \cite{Fr} proved triviality for $N=1,2$ in $d\ge5$, and in $d=4$ under the assumption that the field strength renormalisation is infinite, see \cite[Theorem 15.16]{FFS} for $N=1$. The division into a case with vanishing field strength and a scale-invariant case is in \cite[Section 15.2]{FFS}. There the second case uses the Jost--Schroer--Pohlmeyer theorem \cite{Po}, and so assumes the Osterwalder--Schrader axioms and exact scale invariance of the limit. The authors ask for a Euclidean proof of that theorem \cite[Remark 3 after Proposition 15.13]{FFS}. Section \ref{secfree} contains a Euclidean argument for the lattice models considered here.
+
+The method for $Y_*>0$ is not new. Shmalo \cite{Sh} shows for the Ising model in $d=3$ that a slowly varying amplitude $\kappa$ forces the Newtonian kernel, by reflections in axis and diagonal planes, and that this kernel forces Wick's rule for four points, by reflection positivity and removability of lines. Our proof of Proposition \ref{newton}(a) follows \cite[Lemma 5]{Sh}. Two parallel preprints on the same model also derive the Newtonian kernel from reflection positivity. Wang \cite[Section 4]{Wa} uses reflections in axis and diagonal planes, and shows that the truncated four-point function vanishes in the limit if three of the points are fixed on a line. H\"ubner \cite[Sections 6 and 7]{Hu} uses reflections of two parallel layers. For $N=1$, $d=4$ and a fixed single-spin measure, Christie \cite{Ch} proves more than the analogue of Theorem \ref{main}. At $J=J_c$ the rescaled field converges to the massless free field along all scales outside a set of density zero, without an assumption on the field strength, and along all scales if the field strength has a positive limit. The kernel is identified there by a similar argument, and the Gaussian property is taken from \cite{ADC}. We know of no such input for $N\ge2$ at arbitrary coupling. We extend the method to $N=2,3,4$ and to all $d\ge3$, and we derive Wick's rule for all moments in a different way, by induction on the number of points. The sliding-scale form of the infrared bound and its proof by reflections in diagonal planes are from \cite{ADC}.
+
+The comparison of the straight torus with the tilted torus is due to Qiu \cite{Qi,Qi2}, who used it for spins of fixed length in $d=3$ to prove rotation invariance of scaling limits. In \cite[Proposition 7.2]{Qi2} he shows that every stationary, cubically invariant Gibbs state of these models is reflection positive in diagonal planes. So Theorem \ref{crit}(ii) is not new for $d=3$ and \eqref{rotor}. Goel \cite{Go} claims, for fixed length, $N=2,3$ and every $d\ge3$, uniqueness of the translation invariant Gibbs state up to the critical point. In \cite[Section 12]{Go} he derives from it that this state is reflection positive in diagonal planes, with the same tilted torus. So for these models part (ii) is not new in any $d\ge3$, if his uniqueness theorem holds. We do not use these results. Theorem \ref{crit} adds to them the $\ph^4$ model, spins of fixed length with $N=4$ in $d\ge4$, a critical state with infinite susceptibility, and a proof without a uniqueness theorem. The preprints \cite{Ch,Go,Hu,LY,Qi,Qi2,Sh,Wa} are not peer reviewed as far as we know.
+
+The inequalities in Section \ref{seccorr} are of a classical type. The upper bound in \eqref{four1} is contained in a theorem of Dunlop \cite[Theorem 1]{Du}, which covers $\ph^4$ weights and arbitrary ferromagnetic couplings for $N\le4$. See also \cite{KPV}, and \cite{Br} for Gaussian inequalities. Lemma \ref{simon} is due to Aizenman and Simon \cite[Theorem 4.1]{AS} for unit spins and $N\le4$. We include proofs to keep the paper self-contained.
+
+We do not treat $N=1$, where \cite{ADC} contains more than the analogue of Theorem \ref{main}.
+
+\subsection{Organisation} Section \ref{sectwo} derives from reflection positivity the bounds on the two-point function and its limit for $Y_*>0$. Section \ref{seccorr} contains the correlation inequalities, for general finite graphs. Section \ref{sectree} bounds the error in Wick's rule by intersections of walks and proves \eqref{wickmain}. Section \ref{secfree} treats positive field strength and proves Theorems \ref{free} and \ref{main}. Section \ref{seccrit} proves Theorem \ref{crit}. It uses only Section \ref{seccorr}, Lemma \ref{moments} and a limit argument from the proof of Proposition \ref{properties}. Section \ref{secsix} proves Theorem \ref{six}. Section \ref{secrem} contains remarks on what the method does not reach.
+
+\subsection*{Conventions} $C$ and $c$ denote positive constants that depend only on $d$, $N$ and on what is displayed. They may change from line to line. They never depend on $\varrho$ or on the state, unless this is stated. We write $|p|_\infty=\max_i|p_i|$. On the torus $\T^d=(-\pi,\pi]^d$, $\dd p$ is the normalised Lebesgue measure. Whenever a statement for spins of fixed length on a finite graph has the form of an inequality between correlations with constants independent of $\varrho$, it follows from the statement for \eqref{phi4} by the limit $\lambda\to\infty$, $b=-2\lambda\ell^2$, in which all moments on a finite graph converge. We call this \emph{the fixed-length limit}.
+
+\section{The two-point function}\label{sectwo}
+
+In this section $J=1$. We collect the properties of the states in $\cS(d,N)$ and derive estimates that hold for all of them. The main results are Lemma \ref{scales}, which bounds block sums of $G$, and Proposition \ref{newton}, which identifies the limit of $\hG$ for positive field strength.
+
+\begin{lemma}[moments]\label{moments}
+Consider \eqref{model} with $\varrho$ as in \eqref{phi4} on a finite graph in which every site has at most $D$ neighbours, with a coupling $J_e\in[0,\bar J]$ on each edge $e$. Then $\max_x\la|\ph_x|^{2k}\ra\le C(\lambda,b,N,D,\bar J,k)$ for all $k$.
+\end{lemma}
+\begin{proof}
+Integration by parts gives, for $k\ge0$,
+\begin{equation}\label{ibp}
+\bla|\ph_x|^{2k}\bigl(4\lambda|\ph_x|^4+2b|\ph_x|^2-\textstyle\sum_{y\sim x}J_{xy}\ph_x\cdot\ph_y\bigr)\bra=(N+2k)\la|\ph_x|^{2k}\ra .
+\end{equation}
+Let $x$ maximise $M=\la|\ph_x|^{2k+2}\ra$. By H\"older's inequality $4\lambda\la|\ph_x|^{2k+4}\ra\le(2|b|+D\bar J)M+(N+2k)M^{k/(k+1)}$, and the left side is at least $4\lambda M^{(k+2)/(k+1)}$. So $M$ is bounded.
+\end{proof}
+
+\begin{proposition}\label{properties}
+Every state in $\cS(d,N)$, $d\ge3$, has the following properties.
+\begin{enumerate}
+\item[(S1)] It is invariant under translations and symmetries of $\Z^d$ and under $O(N)$.
+\item[(S2)] It is reflection positive in the coordinate planes $x_i=k$ and $x_i=k+\frac12$, $k\in\Z$: if $\theta$ is the reflection in such a plane and $H$ is a polynomial in the spins on one closed side, then $\la H\,\theta H\ra\ge0$.
+\item[(S3)] $G(x)=\la\ph^1_0\ph^1_x\ra=\int_{\T^d}e^{ip\cdot x}\hG(p)\dd p$ with a measurable function $\hG$ that is not a.e.\ zero and satisfies
+\begin{equation}\label{IR}
+0\le\hG(p)\le\frac1{\eps(p)},\qquad \eps(p)=2\sum_{i=1}^d(1-\cos p_i).
+\end{equation}
+\item[(S4)] If $\theta$ is the reflection in a plane $x_i+x_j=k$ or $x_i-x_j=k$, $i\ne j$, $k\in\Z$, and $v\colon\Z^d\to\R$ is finitely supported on one closed side, then $\sum_{x,y}v(x)v(y)G(x-\theta y)\ge0$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\emph{Unique Gibbs states.} By Lemma \ref{moments} (or trivially, for fixed length) the states of the tori $T_n$ and of all boxes with free boundary conditions have uniformly bounded moments. Every limit satisfies the DLR equations and has bounded second moments, so it is the unique state $\mu$. Hence all these states converge to $\mu$ with all moments, for every sequence of boxes. This gives (S1). A tail event $A$ with $0<\mu(A)<1$ would give a second state $\mu(\,\cdot\,|A)$. So $\mu$ is trivial on the tail field, hence mixing, and $G(x)\to\la\ph^1_0\ra^2=0$ as $|x|\to\infty$.
+
+For each plane in (S2) and (S4) choose free boxes that are symmetric under $\theta$. For planes that contain sites we take cubes of side $2n$ centred at a site of the plane. For $x_i=k+\frac12$ we take translates of $[-n+1,n]\times[-n,n]^{d-1}$, up to a permutation of the coordinates. No edge crosses a plane $x_i=k$ or $x_i\pm x_j=k$: a site on one open side has no neighbour on the other. The edges that cross a plane $x_i=k+\frac12$ join mirror images and have ferromagnetic coupling. So the box states are reflection positive \cite{FILS}, and so is $\mu$. In \cite{FILS} the spins take values in a compact set. For \eqref{phi4} we restrict $\varrho$ to $\{|\ph|\le R\}$ and let $R\to\infty$. The infrared bound \cite{FSS} on $T_n$ says that the Fourier transform of the two-point function is at most $1/\eps(p)$ for $p\ne0$. Since $1/\eps$ is integrable for $d\ge3$, the limit $n\to\infty$ gives $G(x)=c_0+\int e^{ip\cdot x}\hG(p)\dd p$ with $c_0\ge0$ and $0\le\hG\le1/\eps$. By the Riemann--Lebesgue lemma and $G(x)\to0$ we have $c_0=0$.
+
+\emph{Torus states.} (S1) and (S2) hold because $T_n$ has these symmetries and is reflection positive in the pairs of planes $x_i=k,k+n$ and $x_i=k+\frac12,k+n+\frac12$ \cite{FILS}. (S3) and (S4) are Theorem \ref{crit}(i),(ii), with $J=1$ after scaling. The proof in Section \ref{seccrit} uses from the present section only Lemma \ref{moments} and the limit argument that we just gave for (S3).
+
+\emph{Limits.} (S1), (S2) and (S4) pass to limits. For (S3), let $\hG_k$ belong to the basic states. The functions $\eps\hG_k$ take values in $[0,1]$. Along a subsequence they converge weak-$*$ in $L^\infty$ to a function $g$ with values in $[0,1]$. Since $e^{ip\cdot x}/\eps(p)$ is integrable, $G(x)=\int e^{ip\cdot x}g(p)/\eps(p)\dd p$. If $\hG=0$ a.e., then $\la|\ph_0|^2\ra=0$, and all moments vanish. This state is excluded.
+\end{proof}
+
+By (S3), $0<G(0)\le C$.
+
+\subsection{Slices of the two-point function}
+For $a\in(-1,1)$ let $P_a(u)=\sum_{k\in\Z}a^{|k|}e^{iku}=(1-a^2)/(1-2a\cos u+a^2)$.
+
+\begin{lemma}\label{slices}
+Let $\la\cdot\ra\in\cS(d,N)$. After a change on a null set, $\hG$ is continuous and positive on $\{p\in(-\pi,\pi)^d:p_i\ne0\text{ for all }i\}$, even in each $p_i$, symmetric under permutations of the $p_i$, and satisfies \eqref{IR} there. Moreover, at points of this set:
+\begin{enumerate}
+\item[(M1)] $\hG$ is non-increasing in each $|p_i|$.
+\item[(M2)] $(1-\cos p_i)\hG(p)$ is non-decreasing in each $|p_i|$.
+\item[(M3)] Let $i\neq j$, and let $p_i=s+t$, $p_j=s-t$ with $s>0$ and $s+|t|<\pi$. If $t$ and the other coordinates are fixed, $(1-\cos s)\hG(p)$ is non-decreasing in $s$.
+\item[(M4)] $1/\hG(p)$ is a concave, non-decreasing function of $y=2(1-\cos p_i)\in(0,4)$, for each $i$ and fixed other coordinates.
+\item[(M5)] Let $i\ne j$. For a.e.\ $t\in(0,\frac12)$ and a.e.\ value of the coordinates other than $p_i,p_j$ there is a function $\Psi\ge0$ on $(0,\frac\pi2)$ such that
+\[\Psi(s)\le\hG(p)\le\Psi(s)+\tfrac12\quad\text{for }p_i=s+t,\ p_j=s-t,\ 0<s<\tfrac\pi2,\ s\ne t,\]
+$\Psi$ is continuous, and either $\Psi=0$ or $1/\Psi$ is a concave, non-decreasing function of $y=2(1-\cos s)\in(0,2)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\emph{Coordinate planes.} Let $i=1$. By (S2) for the planes $x_1=0$ and $x_1=\frac12$, for every finitely supported $v\colon\Z^{d-1}\to\C$ the bounded sequence $u_k=\sum_{x,y}v(x)\overline{v(y)}G(k,x-y)$, $k\ge0$, satisfies $\sum_{j,k}c_j\bar c_ku_{j+k}\ge0$ and $\sum_{j,k}c_j\bar c_ku_{j+k+1}\ge0$. So $u_k=\int_{[0,1]}a^k\nu_v(\dd a)$ with a finite positive measure $\nu_v$ (Hausdorff's moment problem). By polarisation there are real measures $\nu_x$ with $G(k,x)=\int a^k\nu_x(\dd a)$ and $\sum v(x)\overline{v(y)}\nu_{x-y}=\nu_v\ge0$. For every Borel set $B$ the function $x\mapsto\nu_x(B)$ is positive definite. By Bochner's theorem there is a finite positive measure $\rho$ on $[0,1]\times\T^{d-1}$ with
+\[G(k,x)=\int a^{|k|}e^{iq\cdot x}\rho(\dd a,\dd q),\qquad k\in\Z,\ x\in\Z^{d-1}.\]
+Since $G(k,x)\to0$ as $k\to\infty$, $\rho$ has no mass at $a=1$. So \[\hG(p_1,q)\dd p_1\dd q=\dd p_1\int_{a\in[0,1)}P_a(p_1)\,\rho(\dd a,\dd q).\] Integration over $p_1$ shows that the $q$-marginal of $\rho$ is absolutely continuous. Hence for a.e.\ $q$ there is a finite positive measure $\rho_q$ on $[0,1)$ with
+\begin{equation}\label{axis}
+\hG(p_1,q)=\int_{[0,1)}P_a(p_1)\rho_q(\dd a)\qquad\text{for a.e.\ }p_1.
+\end{equation}
+For $a\in[0,1)$ the function $P_a(u)$ is non-increasing on $(0,\pi)$. The derivative of $(1-\xi)/(1+a^2-2a\xi)$ in $\xi$ is $-(1-a)^2/(1+a^2-2a\xi)^2$, so $(1-\cos u)P_a(u)$ is non-decreasing on $(0,\pi)$, for all $a\in(-1,1)$.
+
+\emph{The continuous version.} For $p\in(0,\pi)^d$ let $\hG^*(p)$ be the limit, as $\delta\downarrow0$, of the averages of $\hG$ over $p+[0,\delta]^d$. By \eqref{axis} these averages are non-increasing in each $p_i$ and increase as $\delta\downarrow0$. So the limit exists, it equals $\hG$ a.e.\ by Lebesgue's theorem, and it is non-increasing in each $p_i$. The monotonicity of $(1-\cos p_i)\hG$ passes to $\hG^*$ in the same way, and so does \eqref{IR}. If $\hG^*$ vanished at one point, the two monotonicities would give $\hG^*=0$ on $(0,\pi)^d$, which is excluded. So $\hG^*>0$, and for $0<p_i<p_i'<\pi$, with the other coordinates fixed,
+\begin{equation}\label{lip}
+0\le\log\hG^*(p)-\log\hG^*(p')\le\log\frac{1-\cos p_i'}{1-\cos p_i}\le2\log\frac{p_i'}{p_i}.
+\end{equation}
+So $\hG^*$ is continuous. We extend it evenly and write $\hG$ for it. This proves (M1) and (M2).
+
+(M4). For $a\in(0,1)$ and $y=2(1-\cos u)$ we have $P_a(u)=\frac{1-a^2}a\bigl(y+\frac{(1-a)^2}a\bigr)^{-1}$, and $P_0=1$. So by \eqref{axis} and continuity, for a.e.\ value of the other coordinates and all $p_i\in(0,\pi)$, $\hG(p)=c_0+\int(y+M)^{-1}\nu(\dd M)=:\mathcal F(y)$ with $c_0\ge0$ and $\nu\ge0$. By Schwarz's inequality
+\[\mathcal F'(y)^2=\Bigl(\int\frac{\nu(\dd M)}{(y+M)^2}\Bigr)^2\le\int\frac{\nu(\dd M)}{y+M}\int\frac{\nu(\dd M)}{(y+M)^3}\le\tfrac12\mathcal F(y)\mathcal F''(y),\]
+and $(1/\mathcal F)''=(2\mathcal F'^2-\mathcal F\mathcal F'')/\mathcal F^3\le0$. Since $\hG$ is continuous, concavity holds for all values of the other coordinates.
+
+\emph{Diagonal planes.} Let $i=1$, $j=2$. The sites on the side $x_1-x_2\ge0$ are $ke_1+w$ with $k\ge0$ and $w\in W=\{w_1=w_2\}$, and the reflection in $x_1=x_2$ maps $le_1+w'$ to $le_2+w'$. Write $p_1=\tau+u$, $p_2=\tau-u$. For $(\tau,u)\in(-\frac\pi2,\frac\pi2]\times(-\pi,\pi]$ this parametrises $\T^2$ once. We have $p\cdot(ke_1-le_2)=(k-l)\tau+(k+l)u$, and $p\cdot w$ depends only on $2\tau$ and $p'=(p_3,\dots,p_d)$. Hence (S4), extended to complex $v$, says that for all trigonometric polynomials $c_k$ in $(2\tau,p')$, only finitely many of them non-zero,
+\[\int\dd\tau\dd p'\sum_{k,l\ge0}c_ke^{ik\tau}\,\overline{c_le^{il\tau}}\,\gamma_{k+l}(\tau,p')\ge0,\qquad \gamma_m(\tau,p')=\int\hG(\tau+u,\tau-u,p')e^{imu}\dd u .\]
+Trigonometric polynomials are dense, so for a.e.\ $(\tau,p')$ the matrix $(\gamma_{k+l})_{k,l\ge0}$ is positive semidefinite. It is real, since $\hG$ is symmetric under $u\to-u$, and bounded by $\gamma_0<\infty$. So $\gamma_m=\int_{[-1,1]}a^m\rho(\dd a)$ with a finite positive measure $\rho=\rho_{\tau,p'}$ (Hamburger's moment problem). As functions of $u$, the measure $\hG(\tau+u,\tau-u,p')\dd u$ and $\int P_a(u)\rho(\dd a)\dd u$ (with the obvious measures supported on $u=0$ and $u=\pi$ for $a=\pm1$) have the same Fourier coefficients. The first has no atoms. So $\rho$ is supported on $(-1,1)$, and the two functions agree for a.e.\ $u$. The reflections in $x_1+x_2=k$ give the same with $u$ and $\tau$ exchanged, because $\hG$ is even in $p_2$. So for a.e.\ $(t,p')$ there is a finite positive measure $\rho$ on $(-1,1)$ with
+\begin{equation}\label{diag}
+\hG(s+t,s-t,p')=\int_{(-1,1)}P_a(s)\rho(\dd a)
+\end{equation}
+for a.e.\ $s$. Both sides are continuous in $s$ where the coordinates $s\pm t$ are in $(-\pi,\pi)\setminus\{0\}$, so \eqref{diag} holds at all such $s$. We showed above that $(1-\cos s)P_a(s)$ is non-decreasing on $(0,\pi)$ for $a\in(-1,1)$. This and continuity in $(t,p')$ give (M3). The case $|t|>\frac\pi2$ is included: a shift of $s$ and $t$ by $\pi$ does not change the point of $\T^d$, and $P_a(s+\pi)=P_{-a}(s)$.
+
+(M5). Let $\Psi$ and $e$ be the parts of \eqref{diag} from $a\ge0$ and from $a<0$. For $a<0$ the function $P_a(s)$ is non-decreasing on $(0,\pi)$. Let $0<t<\frac12$ and $s_1\in(\frac\pi2,2)$. Then $s_1\pm t\in(1,\pi)$ and $s_1+t>\frac\pi2$, so $e(s)\le e(s_1)\le\hG(s_1+t,s_1-t,p')\le\frac12$ for $s\le\frac\pi2$, by \eqref{IR}. The proof of (M4) applies to $\Psi$ and gives concavity of $1/\Psi$ in $y$, unless $\Psi=0$.
+\end{proof}
+
+\subsection{Comparison of momenta at different scales}
+The next lemma is the sliding-scale form of the infrared bound. For $N=1$ it is in \cite[Theorem 5.6]{ADC}, in the form of a bound on block sums.
+
+\begin{lemma}\label{sliding}
+There are $\rho_0>0$ and $C$, depending only on $d$, such that for every state in $\cS(d,N)$, every $R\in(0,\rho_0]$, every $p\in(0,R]^d$ and every $q\in[R/4,R]^d$,
+\[\hG(p)\le C\,\Bigl(\frac R{|p|_\infty}\Bigr)^2\,\hG(q).\]
+\end{lemma}
+\begin{proof}
+Let $r=|p|_\infty$. By symmetry $p_1=r$. We change the coordinates of $p$ in steps and record the cost, that is, the factor by which $\hG$ can decrease. First, write $p_1=s+t$, $p_2=s-t$, so $s\in[\frac r2,r]$ and $|t|\le\frac r2$. Replace $s$ by $s'=2R$. By (M3) the cost is at most $(1-\cos s')/(1-\cos s)\le C(R/r)^2$. The new first two coordinates lie in $[R,3R]$.
+
+Suppose that $p_1,\dots,p_{j-1}$ are in $[c_jR,C_jR]$ with $C_j\ge1\ge c_j$, and that $0<p_j\le R$, where $3\le j\le d$. Write $p_1=s+t$, $p_j=s-t$. Then $s\in[\frac12c_jR,C_jR]$ and $|t|\le\frac12C_jR$. Replace $s$ by $s'=C_jR\geq s$. The cost is at most $C$, and the new $p_1,p_j$ lie in $[\frac12C_jR,\frac32C_jR]$. After the step $j=d$ all coordinates lie in $[cR,C'R]$. Now change them to $q_1,\dots,q_d$ one by one. By (M1) and (M2) the cost is at most $C$. We choose $\rho_0$ so small that all numbers in the proof are at most $1$. All intermediate points have positive coordinates, so Lemma \ref{slices} applies to them.
+\end{proof}
+
+\begin{lemma}[block sums]\label{scales}
+Let $d\ge3$. For a state in $\cS(d,N)$ and $L\ge1$ put
+\[X_z=\sum_{x\in\Lam_L}G(x-z)\quad(z\in\Z^d),\qquad A_L=L^{-d}Y_L=L^{-d}\sum_{z\in\Lam_L}X_z.\]
+Then, with constants that depend only on $d$,
+\begin{enumerate}
+\item[(i)] $G(0)\le A_L\le CL^2$;
+\item[(ii)] $0\le X_z\le CA_L$ for all $z$;
+\item[(iii)] $\sum_{z\in\Z^d}X_z^4\le CL^dA_L^4$, and $\sum_{z\in\Z^d}X_z^2\le CL^dA_L^2$ if $d\ge5$;
+\item[(iv)] $Y_{2L}\le CY_L$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+We use $G\ge0$, which is proved in Lemma \ref{gauss} and does not depend on this section. The terms $x=z$ give $Y_L\ge L^dG(0)$. Let $R=c_1/L$ with $c_1=\min(\rho_0,1)$ and
+\[\alpha_L=L^d\int_{|p|_\infty\le R}\hG(p)\dd p .\]
+By \eqref{IR}, $\alpha_L\le CL^2$. Since $|\sum_{x\in\Lam_L}e^{ip\cdot x}|\ge cL^d$ for $|p|_\infty\le R$, we get $Y_L\ge c L^{2d}\int_{|p|_\infty\le R}\hG=cL^d\alpha_L$, that is, $\alpha_L\le CA_L$.
+
+\emph{Pointwise bounds on $\hG$.} The average of the bound in Lemma \ref{sliding} over $q\in[R/4,R]^d$ gives
+\[\hG(p)\le C\,\Bigl(\frac R{|p|_\infty}\Bigr)^2\alpha_L\qquad\text{for }|p|_\infty\le R.\] If $|p|_\infty>R$, we replace each $|p_i|$ by $\min(|p_i|,R)$. By (M1) this does not decrease $\hG$. So $\hG(p)\le C\alpha_L$ for $|p|_\infty>R$.
+
+\emph{Block sums.} Let $h(x)=\prod_i\bigl(1-\frac{|x_i|}{4L+4}\bigr)_+$. Then $h\ge c$ on $\Lam_L$, so $0\le X_z\le C(h*G)(z)$. Its Fourier transform $\widehat h(p)=\sum_xh(x)e^{-ip\cdot x}$ is a product of Fej\'er kernels. So $0\le\widehat h\le CL^d$ and $\int\widehat h=h(0)=1$. Hence
+\[X_z\le C\int\widehat h\,\hG\le CL^d\int_{|p|_\infty\le R}\hG+C\alpha_L\int\widehat h\le C\alpha_L .\]
+So $A_L\le C\alpha_L\le CL^2$ and $X_z\le CA_L$, which gives (i) and (ii). Since $\alpha_{2L}\le2^d\alpha_L$, we get (iv): $Y_{2L}\le CL^d\alpha_{2L}\le CL^d\alpha_L\le CY_L$.
+
+(iii) By the Hausdorff--Young inequality $\sum_z(h*G)(z)^4\le\bigl(\int(\widehat h\,\hG)^{4/3}\dd p\bigr)^3$. On $|p|_\infty\le R$ the integrand is at most $C(L^d\alpha_L)^{4/3}(R/|p|_\infty)^{8/3}$, and $\int_{|p|_\infty\le R}(R/|p|_\infty)^{8/3}\dd p\le CL^{-d}$ because $\frac83<3\le d$. On $|p|_\infty>R$ it is at most $C\alpha_L^{4/3}\widehat h^{4/3}$, and $\int\widehat h^{4/3}\le(\sup\widehat h)^{1/3}\int\widehat h\le CL^{d/3}$. Both parts are at most $C(L^d\alpha_L)^{4/3}L^{-d}$. The third power of this is $CL^d\alpha_L^4$. For $d\ge5$ Plancherel's identity gives in the same way
+\[\sum_z(h*G)(z)^2=\int\widehat h^2\,\hG^2\le CL^{2d}\alpha_L^2\int_{|p|_\infty\le R}\Bigl(\frac R{|p|_\infty}\Bigr)^4\dd p+C\alpha_L^2L^d\le CL^d\alpha_L^2.\qedhere\]
+\end{proof}
+
+\subsection{Field strength and the Newtonian limit}\label{secnewton}
+By (M1) the limit $\hG(t,0+)=\lim_{q\downarrow0}\hG(t,q)$, $q\in(0,\pi)^{d-1}$, exists for $0<t<\pi$. Here $q\downarrow0$ means that all coordinates tend to zero, in any order. Put
+\[\kappa(t)=(1-\cos t)\,\hG(t,0+),\qquad\kappa_0=\lim_{t\downarrow0}\kappa(t).\]
+By (M2) $\kappa$ is non-decreasing, and $0\le\kappa\le\frac12$ by \eqref{IR}. So $\kappa_0\in[0,\frac12]$ exists.
+
+\begin{proposition}\label{newton}
+Let $d\ge3$, $\la\cdot\ra\in\cS(d,N)$, and put $\hG_L(p)=L^{-2}\hG(p/L)$.
+\begin{enumerate}
+\item[(a)] If $\kappa_0>0$, then $\hG_L(p)\to 2\kappa_0/|p|^2$ as $L\to\infty$, locally uniformly on $\{p\in\R^d:p_i\ne0\text{ for all }i\}$.
+\item[(b)] The limit $Y_*=\lim_{L\to\infty}L^{-(d+2)}Y_L$ exists, and $Y_*>0$ if and only if $\kappa_0>0$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}[Proof of \textup{(a)}]
+The proof follows that of \cite[Lemma 5]{Sh}, which treats the Ising model in $d=3$. A similar proof for $N=1$ and $d=4$ is in \cite{Ch}. Put $c=2\kappa_0$ and $f_L=1/\hG_L$. So $f_L(p)=L^2/\hG(p/L)$. We show that every subsequence has a further subsequence along which $f_L\to|p|^2/c$. Constants in this proof may depend on the state.
+
+\emph{Bounds.} By \eqref{IR}, $f_L(p)\ge c'|p|^2$ for $|p|_\infty\le\pi L$. For an upper bound apply Lemma \ref{sliding} to $p=(r,p_2,\dots,p_d)$, let $p_2,\dots,p_d\downarrow0$ and then $r\downarrow0$. Since $\hG(r,0+)=\kappa(r)/(1-\cos r)\ge2\kappa_0/r^2$, this gives $\hG(q)\ge c'\kappa_0R^{-2}$ for $q\in[R/4,R]^d$, $R\le\rho_0$, and by (M1) for all $q\in(0,R]^d$. So
+\begin{equation}\label{fupper}
+f_L(p)\le C|p|_\infty^2\qquad\text{for }|p|_\infty\le\rho_0L .
+\end{equation}
+By \eqref{lip} the functions $\log f_L$ are locally Lipschitz on $(0,\infty)^d$, uniformly in $L$. Let $f$ be the locally uniform limit of $f_L$ on $(0,\infty)^d$ along a subsequence. It is non-decreasing in each $p_i$. We extend $f$ to $[0,\infty)^d$ by monotone limits, and to $\R^d$ evenly in each coordinate. From Lemma \ref{slices} we get two properties of $f$.
+\begin{enumerate}
+\item[(i)] $f$ is a concave function of $p_i^2\in[0,\infty)$ for fixed other coordinates in $[0,\infty)$.
+\item[(ii)] For $t>0$ and fixed $p'=(p_3,\dots,p_d)$, the function $s\mapsto f(s+t,s-t,p')$ is a concave function of $s^2\in(0,\infty)$.
+\end{enumerate}
+Property (i) follows from (M4), because $2L^2(1-\cos(p_i/L))\to p_i^2$. For (ii) use (M5) at the point $(s/L,t/L,p'/L)$ and put $h_L=L^2/\Psi$. Then \[\frac1{h_L}\le\frac1{f_L}\le\frac1{h_L}+\frac1{2L^2}.\] By \eqref{fupper} $f_L$ is bounded on compact sets, so $\Psi\ne0$ and $0\le h_L-f_L\le CL^{-2}$ there, for large $L$. For three values $s_1<s_2<s_3$ different from $t$, the concavity inequality for $h_L$ gives the one for $f_L$ with an error $O(L^{-2})$, for a.e.\ $(t,p')$ and by continuity for all $t>0$, $p'\in(0,\infty)^{d-2}$. In the limit $f(s+t,s-t,p')$ satisfies the concavity inequality in $s^2$ at all triples that avoid $t$. It is continuous at $s=t$, where its value is $f(2t,0,p')$: this follows from \eqref{lip} for the first coordinate and from the definition of $f$ for $p_2=0$ as a monotone limit. So (ii) holds for $p'\in(0,\infty)^{d-2}$, and by monotone limits for all $p'\in[0,\infty)^{d-2}$.
+
+\emph{The axis.} We show that $f(r,0,\dots,0)=r^2/c$. For $q\in(0,\infty)^{d-1}$ monotonicity gives
+\[f(r,q)=\lim_Lf_L(r,q)\ge\lim_Lf_L(r,0+)=\lim_L\frac{L^2(1-\cos(r/L))}{\kappa(r/L)}=\frac{r^2}{2\kappa_0}=\frac{r^2}c .\]
+So $f(r,0)\ge r^2/c$. For the converse let $p_1>2p_2>0$ and let all coordinates of $p'$ be in $(0,p_1]$. Put $t=\frac12(p_1-p_2)$ and $s=\frac12(p_1+p_2)$. Then $t\ge\frac14p_1$ and $s^2-t^2=p_1p_2$. For a.e.\ $(t,p')$ we can use $h_L$, which is a concave function of $y$. Let $y_s=2L^2(1-\cos(s/L))$ and $y_t=2L^2(1-\cos(t/L))$. We claim that
+\begin{equation}\label{chain}
+f_L(p_1,p_2,p')\le h_L(y_s)\le\Bigl(1+\frac{y_s-y_t}{y_t}\Bigr)h_L(y_t)\le\Bigl(1+\frac{Cp_1p_2}{t^2}\Bigr)\bigl(f_L(2t,0+,p')+O(L^{-2})\bigr).
+\end{equation}
+The first inequality is $f_L\le h_L$. The second holds for every non-negative concave function on $(0,\infty)$. For the third we use $0\le y_s-y_t\le s^2-t^2$ and $y_t\ge ct^2$, and we let $s\to t$ in (M5) to compare $h_L(y_t)$ with $f_L(2t,0+,p')$. By \eqref{fupper}, $f_L(2t,0+,p')\le Ct^2$. So \eqref{chain} gives
+\begin{equation}\label{shift}
+f_L(p_1,p_2,p')\le f_L(p_1-p_2,0+,p')+C\,p_1p_2+O(L^{-2}),
+\end{equation}
+where the last term is uniform for $p_1$ in a compact subset of $(0,\infty)$. By \eqref{lip} both sides are continuous in $(p_1,p_2,p')$, so \eqref{shift} holds for all these points and not only almost everywhere. By (M1) both sides are monotone in $p'$, so \eqref{shift} also holds with some coordinates of $p'$ replaced by $0+$. We use it for $p_2$, then for $p_3$, and so on. For fixed $r$ and small $q\in(0,\infty)^{d-1}$ this gives $f_L(r,q)\le f_L(r-\sum_jq_j,0+)+Cr\sum_jq_j+O(L^{-2})$. Let $L\to\infty$ and then $q\downarrow0$. This gives $f(r,0)\le r^2/c$.
+
+\emph{Induction.} Let $C_k$ be the statement that $f(p)=|p|^2/c$ if at most $k$ coordinates of $p$ are non-zero. We proved $C_1$. Assume $C_k$ for some $k$ with $1\le k<d$. Let $p'\in[0,\infty)^{d-2}$ have at most $k-1$ non-zero coordinates, and put $g(p_1,p_2)=f(p_1,p_2,p')$. By $C_k$ and symmetry $g(r,0)=g(0,r)=(r^2+|p'|^2)/c$.
+
+Lower bound: by (i) and monotonicity $u\mapsto g(\sqrt u,p_2)$ is concave on $[0,\infty)$ and at least $g(\sqrt u,0)=(u+|p'|^2)/c$. A concave function on $[0,\infty)$ that lies above a line of slope $1/c$ has all its slopes at least $1/c$. So $g(p_1,p_2)\ge g(0,p_2)+p_1^2/c=(p_1^2+p_2^2+|p'|^2)/c$.
+
+Upper bound: let $p_1>p_2>0$ and $t=\frac12(p_1-p_2)$. By (ii) the function
+\[H(u)=g(\sqrt u+t,\sqrt u-t)-\tfrac1c\bigl(2u+2t^2+|p'|^2\bigr)\]
+is concave on $(0,\infty)$. By the lower bound $H\ge0$, since $(\sqrt u+t)^2+(\sqrt u-t)^2=2u+2t^2$. Moreover $H(t^2)=g(2t,0)-(4t^2+|p'|^2)/c=0$. A non-negative concave function on an open interval that vanishes at one point is zero. At $u=\frac14(p_1+p_2)^2$ this gives $g(p_1,p_2)=(p_1^2+p_2^2+|p'|^2)/c$. The case $p_1=p_2$ follows by monotonicity. So $C_{k+1}$ holds, and $C_d$ is the claim.
+\end{proof}
+
+For $u\in C_c^\infty(\R^d)$, and also for $u=\one_{[-1,1]^d}$, put $\widehat u_L(p)=L^{-d}\sum_{x\in\Z^d}u(x/L)e^{-ip\cdot x/L}$. Then $\widehat u_L\to\widehat u$ pointwise, and for $|p|_\infty\le\pi L$
+\begin{equation}\label{uhat}
+|\widehat u_L(p)|\le C_u\prod_{i=1}^d\min(1,|p_i|^{-1}).
+\end{equation}
+For smooth $u$ this follows by summation by parts, for the indicator function from the sum of a geometric series. The substitution $p\to p/L$ gives
+\begin{equation}\label{riemann}
+L^{-(d+2)}\sum_{x,y}u(x/L)v(y/L)G(x-y)=\int_{[-\pi L,\pi L]^d}\widehat u_L(p)\overline{\widehat v_L(p)}\,\hG_L(p)\frac{\dd p}{(2\pi)^d}.
+\end{equation}
+
+\begin{proof}[Proof of Proposition \ref{newton}\textup{(b)}]
+Let $\kappa_0>0$ and take $u=v=\one_{[-1,1]^d}$ in \eqref{riemann}. The left side is $L^{-(d+2)}Y_L$. By \eqref{IR}, $\hG_L\le C/|p|^2$, and $|p|^{-2}\prod_i\min(1,p_i^{-2})$ is integrable for $d\ge3$. By (a) and dominated convergence the limit is $Y_*=\int|\widehat u(p)|^2\,2\kappa_0|p|^{-2}\dd p/(2\pi)^d>0$.
+
+Let $\kappa_0=0$. By (M1), $\hG(p)\le\hG(|p|_\infty,0+)=\kappa(|p|_\infty)/(1-\cos|p|_\infty)$. So the number $\alpha_L$ in the proof of Lemma \ref{scales} satisfies $\alpha_L\le CL^d\kappa(c_1/L)\int_{|p|_\infty\le c_1/L}|p|^{-2}\dd p\le C\kappa(c_1/L)L^2$, and $L^{-(d+2)}Y_L=L^{-2}A_L\le CL^{-2}\alpha_L\le C\kappa(c_1/L)\to0$.
+\end{proof}
+
+The same computation with smooth $u,v$ proves the following.
+
+\begin{corollary}\label{twopoint}
+If $Y_*>0$, then for $u,v\in C_c^\infty(\R^d)$ and $L\to\infty$
+\[L^{-(d+2)}\sum_{x,y}u(x/L)v(y/L)G(x-y)\to\iint u(x)v(y)G_0(x-y)\dd x\dd y,\qquad G_0=2\kappa_0(-\Delta)^{-1}.\]
+Here $G_0(x)=c_0|x|^{2-d}$ with $c_0>0$.
+\end{corollary}
+
+\section{Correlation inequalities}\label{seccorr}
+
+In this section $(V,E)$ is a finite graph with couplings $J_e\ge0$ on the edges. We prove inequalities for the model \eqref{model} with $J\sum\ph_x\cdot\ph_y$ replaced by $\sum_{e=\{x,y\}}J_e\ph_x\cdot\ph_y$. All constants are independent of $\varrho$ and of the couplings. In the proofs $\varrho$ is given by \eqref{phi4}. The statements for spins of fixed length follow by the fixed-length limit, unless we say otherwise. We write $G(x,y)=\la\ph^1_x\ph^1_y\ra$.
+
+\subsection{Two components in a fixed environment}
+Put $\psi=\ph^1+i\ph^2\in\C$ and $\chi=(\ph^3,\dots,\ph^N)$. Given $\chi$, the field $\psi$ has the law
+\begin{equation}\label{quenched}
+\frac1{Z_\chi}\exp\Bigl(\sum_{e=\{x,y\}}J_e\Real\psi_x\psib_y-\sum_xV_x(|\psi_x|^2)\Bigr)\prod_x\dd\psi_x,\quad V_x(s)=\lambda s^2+b_xs,\ \ b_x=b+2\lambda|\chi_x|^2 .
+\end{equation}
+Let $\la\cdot\ra_\chi$ be its expectation and $\E$ the expectation over $\chi$, so that $\la\cdot\ra=\E\la\cdot\ra_\chi$. For $N=2$ there is no $\chi$ and $\la\cdot\ra_\chi=\la\cdot\ra$. The environment $\chi$ has no relation to the susceptibility $\chi_n$. For any expectation let $\la A;B\ra=\la AB\ra-\la A\ra\la B\ra$. Write $\psi_x=r_xe^{i\theta_x}$ and $r=(r_x)_{x\in V}$. Let $\la\cdot\ra_r$ be the conditional expectation given $\chi$ and $r$. A \emph{monomial} is a function $B=\prod_i\psi_{x_i}\prod_j\psib_{y_j}$.
+
+\begin{lemma}\label{ginibre}
+Fix $\chi$.
+\begin{enumerate}
+\item[(a)] For fixed $r$ and integer vectors $m,m'$ we have $\la\cos(m\cdot\theta)\ra_r\ge0$ and $\la\cos(m\cdot\theta);\cos(m'\cdot\theta)\ra_r\ge0$. The first expectation is non-decreasing in each $r_x$.
+\item[(b)] Non-decreasing functions of $r$ with finite second moments are positively correlated.
+\item[(c)] If $h(r)\ge0$ is non-decreasing and $B$ is a monomial, then $\la hB\ra_\chi\ge\la h\ra_\chi\la B\ra_\chi\ge0$.
+\end{enumerate}
+All this remains true if some further sites carry a spin of fixed length instead.
+\end{lemma}
+\begin{proof}
+Given $r$, the angles form a plane rotator model with couplings $J_er_xr_y\ge0$. So (a) is Ginibre's inequality \cite{Gi}. Let $Z(r)$ be the partition function of that model. Then the function $\partial_{r_x}\log Z(r)=\sum_yJ_{xy}r_y\la\cos(\theta_x-\theta_y)\ra_r$ is non-decreasing in $r_y$ for every $y\ne x$. The density of $r$ is $\prod_xr_xe^{-V_x(r_x^2)}Z(r)$, so it is log-supermodular, and (b) is the FKG inequality for such densities \cite[Theorem 3]{Pr}. It holds for bounded functions first, and then by truncation for all non-decreasing functions with finite second moments. The angular mean of $B$ given $r$ is a product of radii and a factor $\la\cos(m\cdot\theta)\ra_r$. By (a) it is non-negative and non-decreasing, and (c) follows from (b).
+\end{proof}
+
+\subsection{Random walk representation} This is due to Brydges, Fr\"ohlich and Spencer \cite{BFS}. We use it for unit couplings $J_e=1$. For $t\in[0,\infty)^V$ let $Z(t)$ be the partition function of \eqref{quenched} with $V_x(s)$ replaced by $V_x(s+2t_x)$, and let $\la\cdot\ra_t$ be the corresponding expectation. A walk $\omega=(\omega_0,\dots,\omega_k)$ is a sequence of sites, consecutive ones being neighbours. Let $n_x(\omega)$ be its number of visits to $x$, end points included. Let $\dd\nu_\omega(t)=\prod_x\dd\nu_{n_x(\omega)}(t_x)$, where $\nu_0=\delta_0$ and $\dd\nu_n(t)=\frac{t^{n-1}}{(n-1)!}\dd t$ on $(0,\infty)$ for $n\ge1$. Put
+\begin{equation}\label{weights}
+w(\omega_1,\dots,\omega_m)=\int\prod_i\dd\nu_{\omega_i}(t_i)\,\frac{Z(t_1+\dots+t_m)}{Z(0)}\ \ge0 .
+\end{equation}
+
+\begin{lemma}\label{walks}
+Fix $\chi$ and let $\varrho$ be given by \eqref{phi4}. Sums over $\omega\colon x\to y$ run over all walks from $x$ to $y$.
+\begin{enumerate}
+\item[(a)] $g(x,y):=\la\psi^1_x\psi^1_y\ra_\chi=\sum_{\omega\colon x\to y}w(\omega)$, and
+\begin{equation}\label{walkreal}
+\bla\prod_{i\in I}\psi^1_{x_i}\prod_{j\in I'}\psi^2_{x_j}\bra_\chi=\sum_{\text{pairings of }I\text{ and of }I'}\ \sum_{\text{walks joining the pairs}}w(\omega_1,\dots,\omega_m),
+\end{equation}
+\begin{equation}\label{walkcomplex}
+\bla\prod_{i=1}^m\psi_{x_i}\prod_{j=1}^m\psib_{y_j}\bra_\chi=2^m\sum_{\pi\in S_m}\ \sum_{\omega_i\colon x_i\to y_{\pi(i)}}w(\omega_1,\dots,\omega_m).
+\end{equation}
+\item[(b)] $\sum_{\omega_m\colon x\to y}w(\omega_1,\dots,\omega_m)\le w(\omega_1,\dots,\omega_{m-1})\,g(x,y)$.
+\item[(c)] If no site is visited both by a walk in $\{\omega_1,\dots,\omega_k\}$ and by a walk in $\{\omega_{k+1},\dots,\omega_m\}$, then $w(\omega_1,\dots,\omega_k)\,w(\omega_{k+1},\dots,\omega_m)\le w(\omega_1,\dots,\omega_m)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Let $g_x(s)=e^{-V_x(s)}$. We have $\psi^ag_x(|\psi|^2)=-\partial_{\psi^a}\int_0^\infty g_x(|\psi|^2+2t)\dd t$. Integration by parts at the site $x_1$, with the other factors and $\exp(\sum\psi_x\cdot\psi_y)$ in the remaining integrand, moves the derivative to these factors. Either it contracts $\psi^a_{x_1}$ with another factor $\psi^a_{x_1}$, or it gives $\sum_{y\sim x_1}\psi^a_y$, a step of the walk. We iterate this. Repeated visits to a site give the convolution powers $\nu_n*\nu_{n'}=\nu_{n+n'}$ of Lebesgue measure on $(0,\infty)$, which explains \eqref{weights}. After $k$ steps of one walk the remainder is a sum over at most $C^k$ walks. Since $V_x(s+2t)\ge V_x(s)+4\lambda t^2-2|b_x|t$, a site with $n$ visits contributes at most a constant times $\int t^{n-1}e^{-4\lambda t^2+2|b_x|t}\dd t/(n-1)!$, which decays faster than exponentially in $n$. Some site has at least $k/|V|$ visits, so the remainder tends to $0$. For \eqref{walkcomplex} use $\psi g_x(|\psi|^2)=-2\partial_{\psib}\int_0^\infty g_x(|\psi|^2+2t)\dd t$ together with $2\partial_{\psib}\psib=2$, $2\partial_{\psib}\psi=0$ and $2\partial_{\psib_x}\Real\psi_x\psib_y=\psi_y$.
+
+(b) We have $V_x(s+2t)=V_x(s)+4\lambda ts+\text{const}(t)$. So $\partial_{t_x}\la B\ra_t=-4\lambda\la B;|\psi_x|^2\ra_t\le0$ for every monomial $B$, by Lemma \ref{ginibre}(c), and $\la B\ra_t\le\la B\ra_0$. By (a) for the expectation $\la\cdot\ra_t$ with $t=t_1+\dots+t_{m-1}$, the sum over $\omega_m$ in \eqref{weights} gives the additional factor $\la\psi_x^1\psi^1_y\ra_t\le g(x,y)$.
+
+(c) We have $Z(t)/Z(0)=e^{-c(t)}\la\exp(-4\lambda\sum_xt_x|\psi_x|^2)\ra_0$, where $c(t)=\sum_x(4\lambda t_x^2+2b_xt_x)$. If $t$ and $t'$ have disjoint supports, then $c(t+t')=c(t)+c(t')$, and Lemma \ref{ginibre}(b) for two non-increasing functions gives $Z(t+t')Z(0)\ge Z(t)Z(t')$. Insert this in \eqref{weights}.
+\end{proof}
+
+\subsection{Four points}
+For $2\le N\le4$ we split the components in a different way, as Dunlop does in \cite{Du}. According to \cite[p.~256]{Du}, the use of the FKG inequality for such a splitting is due to Kunz, Pfister and Vuillermot, see \cite{KPV}. By $O(N)$ invariance, for sites $x_1,\dots,x_4$, not necessarily distinct,
+\begin{equation}\label{tensor}
+\la\ph^i_{x_1}\ph^j_{x_2}\ph^k_{x_3}\ph^l_{x_4}\ra=A_{12|34}\,\delta_{ij}\delta_{kl}+A_{13|24}\,\delta_{ik}\delta_{jl}+A_{14|23}\,\delta_{il}\delta_{jk},
+\end{equation}
+where $A_{12|34}=\la\ph^1_{x_1}\ph^1_{x_2}\ph^2_{x_3}\ph^2_{x_4}\ra$, and so on. Write $G_{12}=G(x_1,x_2)$ etc.
+
+\begin{lemma}\label{fourpoint}
+Let $2\le N\le4$ and let $J_e\ge0$ be arbitrary. For all sites $x_1,\dots,x_4$
+\begin{gather}
+0\le A_{12|34}\le G_{12}G_{34},\label{four1}\\
+0\le G_{12}G_{34}-A_{12|34}\le\tfrac12\bigl(A_{13|24}+A_{14|23}\bigr)\le\tfrac12\bigl(G_{13}G_{24}+G_{14}G_{23}\bigr),\label{four2}\\
+\bigl|\la\ph^1_{x_1}\ph^1_{x_2};\,\ph_{x_3}\cdot\ph_{x_4}\ra\bigr|\le G_{13}G_{24}+G_{14}G_{23}.\label{four3}
+\end{gather}
+Moreover $\la\ph_{x_1}\cdot\ph_{x_2};\ph_{x_3}\cdot\ph_{x_4}\ra\ge0$ if $N=2$.
+\end{lemma}
+\begin{proof}
+Write $\ph=(\eta,\zeta)$, where $\eta$ has $1,2,2$ and $\zeta$ has $1,1,2$ components for $N=2,3,4$. Let $r_x=|\eta_x|$ and $R_x=|\zeta_x|$. Given $(r,R)$, the directions of $\eta$ and of $\zeta$ are independent. They form Ising or plane rotator models with couplings $J_er_xr_y$ and $J_eR_xR_y$. Let $Z_1(r)$ and $Z_2(R)$ be the partition functions. The density of $(r,R)$ is a product of one-variable functions, of $Z_1(r)Z_2(R)$ and of $\exp(-2\lambda\sum_xr_x^2R_x^2)$. By Griffiths' or Ginibre's inequality $\partial_{r_x}\partial_{r_y}\log Z_1\ge0$ for $x\ne y$, and likewise for $Z_2$. The mixed derivative of $-2\lambda r_x^2R_x^2$ is negative. So the density of $(r,-R)$ is log-supermodular, and the FKG inequality holds for it.
+
+The conditional expectation of $\eta^1_{x_1}\eta^1_{x_2}$ given $(r,R)$ is non-negative and non-decreasing in $r$. That of $\zeta^1_{x_3}\zeta^1_{x_4}$ is non-negative and non-decreasing in $R$, hence non-increasing in $-R$. So $0\le\la\eta^1_{x_1}\eta^1_{x_2}\zeta^1_{x_3}\zeta^1_{x_4}\ra\le G_{12}G_{34}$. By $O(N)$ invariance this is \eqref{four1}.
+
+For \eqref{four2} let $\psi=(\ph^1,\ph^2)$ and $r=|\psi|$, for every $N\in\{2,3,4\}$. Non-decreasing functions of $r$ are positively correlated: for $N=2$ by Lemma \ref{ginibre}(b), and for $N=3,4$ because $r$ is part of the vector $(r,-R)$ above. Given $r$ and the other components, $\psi$ is a plane rotator model. By Lemma \ref{ginibre}(a) the conditional means of $\psi_{x_1}\cdot\psi_{x_2}$ and $\psi_{x_3}\cdot\psi_{x_4}$ are non-decreasing in $r$ and depend only on $r$, and their conditional covariance is non-negative. So $\la\psi_{x_1}\cdot\psi_{x_2};\psi_{x_3}\cdot\psi_{x_4}\ra\ge0$, which is the last claim for $N=2$. By \eqref{tensor} this covariance is
+\[4A_{12|34}+2A_{13|24}+2A_{14|23}-4G_{12}G_{34}.\]
+This gives the second inequality in \eqref{four2}. The others are \eqref{four1}.
+
+Finally let $D=A_{12|34}-G_{12}G_{34}$ and $D'=A_{13|24}+A_{14|23}$. By \eqref{tensor} the covariance in \eqref{four3} is $ND+D'$, and $-\frac12D'\le D\le0$. So it lies between $(1-\frac N2)D'$ and $D'$. Since $N\le4$, its modulus is at most $D'\le G_{13}G_{24}+G_{14}G_{23}$.
+\end{proof}
+
+\subsection{Gaussian upper bounds}
+
+For $N\ge5$ we use the following theorem of \cite[Theorem 1.3]{LY}. Let $V$ be finite, and let $J_{xy}\ge0$, $\lambda_x>0$, $b_x\in\R$ and $h_x\in\C^N$ satisfy $\Real h^1_x>|\Imag(h^2_x,\dots,h^N_x)|$ for all $x\in V$. Then
+\begin{equation}\label{leeyang}
+\int_{(\R^N)^V}\exp\Bigl(\sum_{\{x,y\}}J_{xy}\,\ph_x\cdot\ph_y-\sum_x\bigl(\lambda_x|\ph_x|^4+b_x|\ph_x|^2\bigr)+\sum_xh_x\cdot\ph_x\Bigr)\prod_x\dd\ph_x\ne0 .
+\end{equation}
+
+\begin{lemma}\label{gauss}
+Let $N\ge2$ and $J_e=1$ for all edges. Then $G(x,y)\ge0$, all moments $\la\prod_i\psi_{x_i}\prod_j\psib_{y_j}\ra$ are non-negative, and
+\begin{equation}\label{gaussmoments}
+\bla\prod_{i=1}^m\psi_{x_i}\prod_{j=1}^m\psib_{y_j}\bra\le\sum_{\pi\in S_m}\prod_{i=1}^m2G(x_i,y_{\pi(i)})\qquad\text{for }N=2,3,4 .
+\end{equation}
+For all $N\ge2$ and all $\alpha_x,\beta_x\ge0$
+\begin{equation}\label{gaussexp}
+\bla\exp\sum_x(\alpha_x\psi_x+\beta_x\psib_x)\bra\le\exp\Bigl(2\sum_{x,y}\alpha_x\beta_yG(x,y)\Bigr).
+\end{equation}
+Consequently, for $F\colon V\to[0,1]$, $Y=\la\ph^1(F)^2\ra$, all $|F_i|\le F$ and all $a_i$,
+\begin{equation}\label{moment}
+\Bigl|\bla\prod_{i=1}^{2k}\ph^{a_i}(F_i)\bra\Bigr|\le C_kY^k,\qquad C_k=e^2k!^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Non-negativity follows from Lemma \ref{ginibre}(c). For $N=2$, \eqref{gaussmoments} follows from \eqref{walkcomplex} and Lemma \ref{walks}(b).
+
+Let $N=3,4$. By the proof of Lemma \ref{fourpoint}, with $\eta=\psi$ and $\zeta=\chi$, a non-negative non-decreasing function of $r$ and one of $R$ are negatively correlated. So, for a monomial $B$,
+\begin{equation}\label{peel}
+\la B\,\ph^3_x\ph^3_y\ra\le\la B\ra\,G(x,y).
+\end{equation}
+By $O(N)$ invariance the tensor of the $2m$-point functions at $x_1,\dots,x_m,y_1,\dots,y_m$ is a sum $\sum_Pc_P\delta_P$ over pairings $P$ of the $2m$ points. Contract it with $\mathbf e=(1,i,0,\dots)$ at the points $x_i$ and with $\overline{\mathbf e}$ at the points $y_j$. Since $\mathbf e\cdot\mathbf e=0$ and $\mathbf e\cdot\overline{\mathbf e}=2$, the left side of \eqref{gaussmoments} is $2^m\sum_{P}c_P$, with the sum over pairings that match each $x_i$ with some $y_j$. If we put the third unit vector at $x_1$ and $y_j$ instead, we get in the same way
+\[\bla\ph^3_{x_1}\ph^3_{y_j}\prod_{i>1}\psi_{x_i}\prod_{l\ne j}\psib_{y_l}\bra=2^{m-1}\sum_{P\ni\{x_1,y_j\}}c_P ,\]
+with the sum over those of the same pairings that contain $\{x_1,y_j\}$.
+Sum over $j$ and use \eqref{peel}. The left side of \eqref{gaussmoments} is at most $\sum_j2G(x_1,y_j)\la\prod_{i>1}\psi_{x_i}\prod_{l\ne j}\psib_{y_l}\ra$, and \eqref{gaussmoments} follows by induction on $m$. Expansion of the exponential gives \eqref{gaussexp} for $N=2,3,4$.
+
+For $N\ge5$ assume first that $\alpha_x,\beta_x>0$. For $\xi\in\C$ we have $\xi(\alpha_x\psi_x+\beta_x\psib_x)=h_x\cdot\ph_x$ with $h_x=\xi(\alpha_x+\beta_x,i(\alpha_x-\beta_x),0,\dots,0)$. If $\Real\xi>0$, then $\Real h^1_x>|\Imag(h^2_x,\dots,h_x^N)|$, because $|\alpha_x-\beta_x|<\alpha_x+\beta_x$. By \eqref{leeyang} with $\lambda_x=\lambda$ and $b_x=b$ the function $F(\xi)=\la\exp\xi\sum(\alpha_x\psi_x+\beta_x\psib_x)\ra$ has no zero with $\Real\xi>0$. It is even, entire and of order at most $\frac43$, because of the quartic weight, and $F(0)=1$. So all its zeros are purely imaginary, and by Hadamard's theorem $F(\xi)=\prod_j(1+c_j\xi^2)$ with $c_j>0$, $\sum_jc_j<\infty$. Hence $F(1)\le\exp\sum_jc_j$, and $\sum_jc_j$ is the coefficient of $\xi^2$, which is $\frac12\la(\sum(\alpha_x\psi_x+\beta_x\psib_x))^2\ra=2\sum\alpha_x\beta_yG(x,y)$. For $\alpha_x,\beta_x\ge0$ take limits.
+
+For \eqref{moment} let $S=\sum_xF(x)\psi_x$. Take $\alpha=\beta=Y^{-1/2}F$ in \eqref{gaussexp}. All Taylor coefficients of the left side are non-negative, so $Y^{-k}\la|S|^{2k}\ra/k!^2\le e^2$. All correlations of one component are non-negative by \eqref{walkreal}, so $\la\ph^1(F_i)^{2k}\ra\le\la\ph^1(F)^{2k}\ra\le\la|S|^{2k}\ra$. Now use H\"older's inequality and $O(N)$ invariance.
+\end{proof}
+
+\subsection{One component and separate components} The next inequalities are used in Section \ref{secfree}. The sum in (a) runs over the pairings $P$ of $\{1,\dots,2m\}$.
+
+\begin{lemma}\label{split}
+Let $2\le N\le4$ and $J_e=1$ for all edges.
+\begin{enumerate}
+\item[(a)] $\la\prod_{i=1}^{2m}\ph^1_{x_i}\ra\le\sum_P\prod_{\{i,j\}\in P}G(x_i,x_j)$.
+\item[(b)] Let $\xi=\ph^3$ if $N=3$ and $\xi=\ph^3+i\ph^4$ if $N=4$. Let $B$ be a monomial in the variables $\psi_x,\psib_x$ and $B'$ a monomial in the variables $\xi_x,\overline\xi_x$. Then $0\le\la BB'\ra\le\la B\ra\la B'\ra$.
+\item[(c)] $\la\ph^1_x\ph^1_y\prod_i\ph^1_{z_i}\ra\ge G(x,y)\,\la\prod_i\ph^1_{z_i}\ra$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Insert $\ph^1=\frac12(\psi+\psib)$ and expand. By invariance under rotations of $\psi$ only the terms with $m$ factors $\psi$ and $m$ factors $\psib$ contribute. By \eqref{gaussmoments} each of them is at most the value that Wick's rule gives for it. The sum of these values is the right side of (a).
+
+(b) In the proof of Lemma \ref{fourpoint} let $\eta=\psi$, and let $\zeta$ consist of the other components. Given $(r,R)$, $B$ and $B'$ are independent. The conditional expectation of $B$ is a product of radii $r_x$ and a factor $\la\cos(m\cdot\theta)\ra_r$. By Lemma \ref{ginibre}(a) it is non-negative and non-decreasing in $r$. In the same way that of $B'$ is non-negative and non-decreasing in $R$. For $N=3$ this follows from Griffiths' inequalities. The FKG inequality for $(r,-R)$ gives (b).
+
+(c) Let $r=|\psi|$, as in the proof of \eqref{four2}. A product of factors $\ph^1_x=r_x\cos\theta_x$ is a combination with non-negative coefficients of functions $\prod r_x\cdot\cos(m\cdot\theta)$. So by Lemma \ref{ginibre}(a), given $r$ and the other components, the means of $\ph^1_x\ph^1_y$ and of $\prod_i\ph^1_{z_i}$ are non-negative, depend only on $r$ and are non-decreasing in $r$, and the covariance is non-negative. Non-decreasing functions of $r$ are positively correlated. This gives (c).
+\end{proof}
+
+All statements of Lemmas \ref{fourpoint}, \ref{gauss} and \ref{split} pass to the states in $\cS(d,N)$, which are limits of finite-volume states. By \eqref{moment} the moment $\la\ph^a(F)^{2k}\ra$ is at most $C^kk^{2k}Y^k$, so Carleman's condition holds, and the moments determine the joint law of finitely many variables $\ph^a(F)$. For $N=2,3,4$ none of this uses \cite{LY}.
+
+\section{Intersections of walks and vanishing field strength}\label{sectree}
+
+We bound the error in Wick's rule by the weight of pairs of walks with a common site. Lemma \ref{cut} is stated for a fixed environment $\chi$, because Section \ref{secsix} needs this case. For $N=2$ it gives Proposition \ref{tree}, which contains \eqref{wickmain}.
+
+Let $(V,E)$ be a finite graph with unit couplings and maximal degree at most $2d$, and let $\varrho$ be given by \eqref{phi4}. Fix $\chi$. Let $F\colon V\to\{0,1\}$, and put
+\[S=\sum_xF(x)\psi_x,\qquad g_z=\sum_xF(x)g(x,z),\qquad g_F=\sum_zF(z)g_z=\la(\Real S)^2\ra_\chi .\]
+A walk $F\to F$ is a walk with both end points in $\{F=1\}$, and a walk $F\to y$ starts in $\{F=1\}$ and ends at $y$. Let
+\[\Pi=\Pi(\chi)=\sum\bigl\{w(\omega)w(\omega'):\ \omega,\omega'\text{ walks }F\to F\text{ with a common site}\bigr\}.\]
+
+\subsection{Cutting at the first common site}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=1,line cap=round,line join=round]
+\draw[gray!70] (0,-0.2) rectangle (3.2,2.9);
+\node[gray!50!black] at (2.35,0.1) {$\{F=1\}$};
+\draw[thick,blue!70!black] (0.8,2.3) -- (1.7,2.3) -- (1.7,1.75) -- (3.9,1.75) -- (3.9,1.35);
+\draw[thick,blue!70!black,dashed] (3.9,1.35) -- (5.6,1.35) -- (5.6,2.35) -- (2.6,2.35);
+\draw[thick,red!75!black] (0.8,0.65) -- (4.9,0.65) -- (4.9,1.35);
+\draw[thick,red!75!black] (3.9,1.35) -- (3.9,1.0) -- (1.2,1.0);
+\draw[thick,red!75!black] (3.9,1.31) -- (4.9,1.31);
+\fill (3.9,1.35) circle (2pt);
+\node at (3.62,1.36) {$z$};
+\node[blue!70!black] at (2.5,2.0) {$\omega_1$};
+\node[blue!70!black] at (6.0,1.85) {$\omega_2$};
+\node[red!75!black] at (5.25,0.75) {$\omega'$};
+\end{tikzpicture}
+\caption{The first common site $z$. The piece $\omega_1$ of the first walk (solid blue) does not meet the second walk (red), so their two weights combine into one. The sum over the remaining piece $\omega_2$ (dashed) gives the factor $g_z$.}
+\label{figcut}
+\end{figure}
+
+\begin{lemma}\label{cut}
+Let $W\subset V$ contain $\{F=1\}$, and let $\partial W$ be the set of sites outside $W$ with a neighbour in $W$. Then
+\begin{equation}\label{cutineq}
+\Pi\le\sum_{z\in W}g_z\Bigl[F(z)g_z+2F(z)\sum_{y\sim z}\tau_2(y,z)+\sum_{y,y'\sim z}\tau_3(y,y',z)\Bigr]+g_F\sum_{z\in\partial W}\sum_{y\sim z}\tau_2(y,z),
+\end{equation}
+where $\tau_2(y,z)=\frac18\la S^2\psib_y\psib_z\ra_\chi$ and $\tau_3(y,y',z)=\frac1{48}\la S^3\psib_y\psib_{y'}\psib_z\ra_\chi$.
+\end{lemma}
+\begin{proof}
+By \eqref{walkcomplex}, $\tau_2(y,z)=\sum w(\omega_1,\omega_2)$ over walks $\omega_1\colon F\to y$ and $\omega_2\colon F\to z$: there are two permutations, and $2^2\cdot2=8$. Likewise $\tau_3(y,y',z)$ is the sum of $w(\omega_1,\omega_2,\omega_3)$ over walks from $F$ to $y$, $y'$ and $z$, since $2^3\cdot3!=48$. The weight of a walk does not change if the walk is reversed.
+
+\emph{Walks through a given site.} Let $\omega'\colon F\to F$ visit $z$, and cut it at its first visit. Either $\omega'$ starts at $z$, or $\omega'=\omega_1'\circ(y',z)\circ\omega_2'$ with a neighbour $y'$ of $z$ and walks $\omega_1'\colon F\to y'$, $\omega_2'\colon z\to F$. The visit numbers add up, so $w(\omega')=w(\omega'_1,\omega'_2)$ by $\nu_n*\nu_{n'}=\nu_{n+n'}$. We may drop the restriction that $\omega_1'$ avoids $z$. So
+\begin{equation}\label{through}
+\sum_{\omega'\ni z}w(\omega')\le F(z)g_z+\sum_{y'\sim z}\tau_2(y',z).
+\end{equation}
+
+\emph{Pairs whose first common site is in $W$.} Let $z\in W$ be the first site of $\omega$, in the order of $\omega$, that belongs to $\omega'$ (Figure \ref{figcut}). Either $\omega$ starts at $z$, or $\omega=\omega_1\circ(y,z)\circ\omega_2$, where $\omega_1\colon F\to y$ is disjoint from $\omega'$. We fix $\omega_1$ and $\omega'$ and sum over all $\omega_2\colon z\to F$. By Lemma \ref{walks}(b) and (c),
+\[\sum_{\omega_2}w(\omega_1,\omega_2)\,w(\omega')\le g_z\,w(\omega_1)w(\omega')\le g_z\,w(\omega_1,\omega').\]
+So these pairs contribute at most
+\[\sum_{z\in W}g_z\Bigl[F(z)\sum_{\omega'\ni z}w(\omega')+\sum_{y\sim z}\ \sum_{\omega_1\colon F\to y}\ \sum_{\omega'\ni z}w(\omega_1,\omega')\Bigr].\]
+We bound the first sum by \eqref{through}. In the second we cut $\omega'$ at its first visit to $z$ as before. This gives at most $\sum_{y\sim z}\bigl[F(z)\tau_2(y,z)+\sum_{y'\sim z}\tau_3(y,y',z)\bigr]$.
+
+\emph{Other pairs.} Here $\omega$ leaves $W$. Since it starts in $\{F=1\}\subset W$, it visits a site $z\in\partial W$, where $F(z)=0$. By \eqref{through} for $\omega$, and since $\sum_{\omega'}w(\omega')=g_F$, these pairs contribute at most the last term of \eqref{cutineq}.
+\end{proof}
+
+\begin{lemma}\label{frompi}
+Let $m\ge2$, let $I,I'$ be disjoint index sets with $|I|+|I'|=2m$, let $0\le F_i\le F$ for $i\in I\cup I'$, and put $g(F_i,F_j)=\sum_{x,y}F_i(x)F_j(y)g(x,y)$. Then
+\begin{equation}\label{wickpi}
+0\le\sum_{\text{pairings of }I\text{ and of }I'}\ \prod_{\{i,j\}}g(F_i,F_j)-\bla\prod_{i\in I}\psi^1(F_i)\prod_{j\in I'}\psi^2(F_j)\bra_\chi\le C_mg_F^{m-2}\,\Pi,
+\end{equation}
+and $\Pi\le g_F^2$.
+\end{lemma}
+\begin{proof}
+By \eqref{walkreal} the difference is a sum over pairings and over $m$-tuples of walks of the products of the $F_i$ with $\prod_iw(\omega_i)-w(\omega_1,\dots,\omega_m)$. The sum over all $m$-tuples is non-negative by Lemma \ref{walks}(b). For mutually disjoint walks the bracket is at most $0$ by Lemma \ref{walks}(c), and it is always at most $\prod_iw(\omega_i)$. So only $m$-tuples in which some pair of walks has a common site contribute to the upper bound. For each pair the sum over the other $m-2$ walks gives $g_F^{m-2}$. The last claim is clear.
+\end{proof}
+
+\subsection{Two components}
+
+\begin{proposition}\label{tree}
+Let $d\ge3$ and let $\la\cdot\ra$ be a state in $\cS(d,2)$. For $m\ge2$, $L\ge1$, $a_i\in\{1,2\}$ and $F_i\colon\Lam_L\to[-1,1]$
+\begin{equation}\label{treebound}
+\Bigl|\bla\prod_{i=1}^{2m}\ph^{a_i}(F_i)\bra-\sum_P\prod_{\{i,j\}\in P}\la\ph^{a_i}(F_i)\ph^{a_j}(F_j)\ra\Bigr|\le C_m\,Y_L^m\bigl(L^{-d}+L^{4-d}(L^{-(d+2)}Y_L)^2\bigr),
+\end{equation}
+where $C_m$ depends only on $d$ and $m$.
+\end{proposition}
+\begin{proof}
+Writing $F_i=F_i^+-F_i^-$ we may assume $F_i\ge0$. Let $F=\one_{\Lam_L}$.
+
+\emph{Finite volume.} Let $V$ be a free box that contains $\Lam_L$, or a torus $T_n$ with $n>L$, and let $\varrho$ be given by \eqref{phi4}. There is no environment, so $g(x,y)=G(x,y)$, $g_z=X_z:=\sum_xF(x)G(x,z)$ and $g_F=Y:=\sum_zF(z)X_z$. By \eqref{gaussmoments} we have $\tau_2(y,z)\le X_yX_z$ and $\tau_3(y,y',z)\le X_yX_{y'}X_z$. Let $X^*_z$ be the maximum of $X$ over $z$ and its neighbours. Lemma \ref{cut} with $W=V$ and Lemma \ref{frompi} show that the left side of \eqref{treebound} is at most
+\begin{equation}\label{finitetree}
+C_mY^{m-2}\sum_{z\in V}\bigl(F(z)X_z^2+F(z)(X^*_z)^3+(X^*_z)^4\bigr).
+\end{equation}
+This is an inequality between correlations. By the fixed-length limit it holds for \eqref{rotor} too.
+
+\emph{Infinite volume.} We show that \eqref{finitetree}, with $V$ replaced by $\Z^d$, holds for the basic states. For the unique Gibbs state take the boxes $V_n=[-n,n]^d$. By the last claim of Lemma \ref{fourpoint} the function $G$ of $V_n$ is non-decreasing in all couplings, so it increases in $n$ to the infinite-volume function $G$. Hence the bound with the infinite-volume $X$ holds for all $n$. For a torus state at $J<J_c$ the functions $X$ on $T_n$ decay exponentially, uniformly in $n$, by \eqref{decay} below. So the sums in \eqref{finitetree} converge to the sums over $\Z^d$.
+
+By Lemma \ref{scales}, $\sum_zF(z)X_z^2\le CL^dA_L^2$, $\sum_zF(z)(X_z^*)^3\le CL^dA_L^3$ and $\sum_z(X^*_z)^4\le(2d+1)\sum_zX_z^4\le CL^dA_L^4$. Since $Y_L=L^dA_L$, the left side of \eqref{treebound} is at most
+\[C_mY_L^m\,L^{-d}(1+A_L+A_L^2)\le C_mY_L^m\,L^{-d}(1+A_L^2)=C_mY_L^m\bigl(L^{-d}+L^{4-d}(L^{-(d+2)}Y_L)^2\bigr).\]
+At fixed $L$ both sides are continuous functions of finitely many moments. So \eqref{treebound} passes to all states in $\cS(d,2)$.
+\end{proof}
+
+For $d=4$ this is \eqref{wickmain}. For $d\ge5$ the error is $O(L^{4-d})Y_L^m$, by Lemma \ref{scales}(i), which gives Fr\"ohlich's result \cite{Fr} for these states.
+
+\subsection{From Wick's rule to scaling limits}
+
+\begin{lemma}\label{towick}
+Let $\la\cdot\ra_n$ be states in $\cS(d,N)$, $d\ge3$, with block sums $Y_L^{(n)}$, let $L_n\to\infty$ and $\sigma_n>0$. Suppose that for every $m\ge2$ and every $R\ge1$ the error in Wick's rule for $\la\prod_{i\le2m}\ph^{a_i}(F_i)\ra_n$ is $o(1)\,(Y^{(n)}_L)^m$ with $L=\lceil RL_n\rceil$, uniformly in $a_i$ and in $F_i\colon\Lam_L\to[-1,1]$. If $\sigma_n^{-1}\sum_x\ph_x\cdot f(x/L_n)$ converges in law for all $f\in C_c(\R^d;\R^N)$, then the limit is a centred Gaussian field with independent, identically distributed components.
+\end{lemma}
+\begin{proof}
+Let $f_1,\dots,f_k\in C_c(\R^d;\R^N)$ have support in $[-R,R]^d$, with an integer $R\geq1$, and let $h\in C_c(\R^d)$ satisfy $0\le h\le1$, $h=1$ on $[-R,R]^d$ and $h=0$ outside $[-2R,2R]^d$. Let $v_n$ be the variance of $\ph^1(h(\cdot/L_n))$ under $\la\cdot\ra_n$. Two-point functions are non-negative, so $Y_{\lfloor RL_n\rfloor}\le v_n\le Y_{\lceil2RL_n\rceil}$, and by Lemma \ref{scales}(iv) both bounds are comparable, with constants independent of $n$. They are positive by Lemma \ref{scales}(i). By the hypothesis and the method of moments $v_n^{-1/2}\ph^1(h(\cdot/L_n))$ converges in law to a standard normal variable. Since $\sigma_n^{-1}\ph^1(h(\cdot/L_n))$ converges in law, $v_n/\sigma_n^2$ is bounded, and so is $Y_{\lceil 2RL_n\rceil}/\sigma_n^2$. By the hypothesis all joint moments of the variables $\sigma_n^{-1}\sum_x\ph_x\cdot f_i(x/L_n)$ are bounded, and along any subsequence on which the second moments converge, all moments converge to those given by Wick's rule. By $O(N)$ invariance different components are uncorrelated and have the same covariance. Gaussian laws are determined by their moments.
+\end{proof}
+
+\section{Positive field strength}\label{secfree}
+
+In this section $\la\cdot\ra$ is a state in $\cS(d,N)$ with $d\ge3$, $2\le N\le4$ and $Y_*>0$, and $G_0$ is the function in Corollary \ref{twopoint}. We show by induction on $m$ that the $2m$-point function of one component obeys Wick's rule in the limit (Proposition \ref{wickall}). Then we prove Theorems \ref{free} and \ref{main}.
+
+\subsection{The defect in Wick's rule} For $u\in C_c^\infty(\R^d)$ let $\Phi^a_L(u)=L^{-(d+2)/2}\sum_x\ph^a_xu(x/L)$. For $m\ge1$ and $x=(x_1,\dots,x_{2m})\in(\R^d)^{2m}$ let
+\[\wick_m(x)=\sum_P\prod_{\{i,j\}\in P}G_0(x_i-x_j),\]
+where $P$ runs over the pairings of $\{1,\dots,2m\}$. For $u_1,\dots,u_{2m}\in C_c^\infty(\R^d)$ consider
+\[\bla\prod_{i=1}^{2m}\Phi^1_L(u_i)\bra=L^{-m(d+2)}\sum_{x_1,\dots,x_{2m}\in\Z^d}\prod_iu_i(x_i/L)\,\bla\prod_i\ph^1_{x_i}\bra.\]
+This is the integral of $u_1\otimes\dots\otimes u_{2m}$ with respect to a positive measure on $(\R^d)^{2m}$. By Lemma \ref{split}(a) this measure is at most the one with $\sum_P\prod G(x_i,x_j)$ instead of the moment, which converges vaguely to $\wick_m(x)\dd x$ by Corollary \ref{twopoint}. So every sequence $L\to\infty$ has a subsequence along which the measures converge vaguely to a measure with a density $M_m\le\wick_m$. The function
+\[\defe_m=\wick_m-M_m\ge0\]
+is the defect in Wick's rule. It is locally integrable and symmetric in the $2m$ points, and $\defe_1=0$ by Corollary \ref{twopoint}.
+
+\begin{proposition}\label{wickall}
+For every $m\ge1$ and every such subsequence $\defe_m=0$ a.e. Hence, as $L\to\infty$, $\la\prod_{i\le2m}\Phi^1_L(u_i)\ra$ converges to the value given by Wick's rule with the covariance $G_0$.
+\end{proposition}
+
+We prove this by induction. Until the end of the proof let $m\ge2$, assume that the proposition holds for $m-1$, and write $\defe=\defe_m$. Let $x^{(1j)}$ be the vector $x$ without the points $x_1$ and $x_j$. By Lemma \ref{split}(c) and the assumption, $M_m(x)\ge G_0(x_1-x_j)\wick_{m-1}(x^{(1j)})$ for a.e.\ $x$ and $j=2,\dots,2m$. Since $\wick_m(x)=\sum_{k\ge2}G_0(x_1-x_k)\wick_{m-1}(x^{(1k)})$, we get
+\begin{equation}\label{defbound}
+0\le\defe(x)\le\sum_{k\ne1,j}G_0(x_1-x_k)\,\wick_{m-1}(x^{(1k)}),\qquad j=2,\dots,2m.
+\end{equation}
+The right side does not contain $G_0(x_1-x_j)$. So $\defe$ stays bounded when $x_1$ approaches one of the other points. For the Ising model in $d=3$ and $m=2$, Shmalo \cite[Lemma 6]{Sh} uses such a bound, proves harmonicity as in the next lemma, and removes the exceptional lines.
+
+\begin{lemma}\label{harmonic}
+Let $\mathsf e$ be a coordinate direction or its negative, and $\tau\in\R$. On the set where $\mathsf e\cdot x_1>\tau>\mathsf e\cdot x_j$ for $j=2,\dots,2m$, $\defe$ is harmonic in $x_1$: if $g\in C_c^\infty(\{\mathsf e\cdot x>\tau\})$ and $u_2,\dots,u_{2m}\in C_c^\infty(\{\mathsf e\cdot x<\tau\})$, then $\int\defe(x)\,\Delta g(x_1)\prod_{j\ge2}u_j(x_j)\dd x=0$. The same holds for each of the other points.
+\end{lemma}
+\begin{proof}
+The function $\wick_m$ has this property, because $G_0$ is harmonic outside $0$. For $M_m$ put $T=\Phi^1_L(\Delta g)$ and $U=\prod_{j\ge2}\Phi^1_L(u_j)$. Let $\theta$ be the reflection in a lattice plane $\mathsf e\cdot x=k$ with $k/L\to\tau$. For large $L$ the variables $T$ and $U$ depend on spins on different sides of the plane. By (S2) and Schwarz's inequality $\la TU\ra^2\le\la T\,\theta T\ra\,\la U\,\theta U\ra$. By \eqref{moment} and $Y_L\le CL^{d+2}$ the second factor is bounded as $L\to\infty$. By Corollary \ref{twopoint}, with $\bar x$ the reflection of $x$ in $\{\mathsf e\cdot x=\tau\}$,
+\[\la T\,\theta T\ra\to\iint\Delta g(x)\,\Delta g(\bar y)\,G_0(x-y)\dd x\dd y=\iint g(x)\,g(\bar y)\,\Delta^2G_0(x-y)\dd x\dd y=0,\]
+since $x$ and $y$ stay on different sides of the plane. So $\la TU\ra\to0$. By symmetry the same holds for the other points.
+\end{proof}
+
+\subsection{Collinear points} Let $l$ be a line parallel to the first coordinate axis, and let $b_2,\dots,b_{2m}\in l$ be distinct. Let $B_\eps(b)$ be the ball of radius $\eps$. For small $\eps>0$ let
+\[H_\eps(x_1)=\text{average of }\defe(x_1,x_2,\dots,x_{2m})\text{ over }x_j\in B_\eps(b_j),\ j=2,\dots,2m .\]
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=1]
+\draw[gray] (-0.4,0) -- (5.6,0) node[right,black] {$l$};
+\fill[blue!12] (0.3,-0.25) rectangle (4.7,0.25);
+\draw[blue!60!black] (0.3,-0.25) rectangle (4.7,0.25);
+\node[blue!60!black] at (1.6,-0.52) {$\mathcal T_\eps$};
+\foreach \x/\t in {0.7/b_2,2.5/b_3,4.3/b_4}{\draw[fill=white] (\x,0) circle (0.14); \fill (\x,0) circle (1pt);}
+\node at (0.7,-0.52) {$b_2$}; \node at (2.5,-0.52) {$b_3$}; \node at (4.3,-0.52) {$b_4$};
+\draw[fill=gray!15] (6.6,1.35) circle (0.42); \node at (6.6,1.35) {$A_1$};
+\draw[fill=gray!15] (8.1,0.75) circle (0.42); \node at (8.1,0.75) {$A_2$};
+\draw[fill=gray!6] (9.4,1.5) circle (0.42); \node at (9.4,1.5) {$A_3$};
+\draw[fill=gray!6] (10.7,0.3) circle (0.42); \node at (10.7,0.3) {$A_4$};
+\draw[dashed,gray] (2.1,-0.85) rectangle (7.2,1.95); \node[gray] at (3.0,1.6) {$R_2$};
+\draw[->,thick] (0.7,0.32) .. controls (0.9,3.0) and (7.7,3.1) .. (8.05,1.27);
+\end{tikzpicture}
+\caption{The proof of Proposition \ref{wickall} for four points. As a function of $x_1$, the averaged defect is harmonic outside the thin cylinder $\mathcal T_\eps$. So it is small on $A_1$. As a function of $x_2$ it is harmonic outside the box $R_2$ that contains the other points. Harnack's inequality carries the bound from $b_2$ to $A_2$. Then $x_3$ is moved from $b_3$ to $A_3$, and $x_4$ from $b_4$ to $A_4$.}
+\label{figline}
+\end{figure}
+
+\begin{lemma}\label{line}
+Let $\delta_0>0$ be such that $|b_i-b_j|\ge4\delta_0$ for $i\ne j$. There are $\omega(\eps)\to0$ and $C$, depending on $d$, $m$, $\kappa_0$, $\delta_0$ and the $b_j$, such that $0\le H_\eps(x_1)\le C\omega(\eps)$ for all small $\eps$ and a.e.\ $x_1$ with $\dist(x_1,l)\ge\delta_0$.
+\end{lemma}
+\begin{proof}
+Let $\mathcal T_\eps$ be the closed cylinder with axis on $l$ and radius $\sqrt d\,\eps$ that contains the balls $B_\eps(b_j)$ and extends beyond them by $\eps$ on both ends (Figure \ref{figline}). If $x_1\notin\mathcal T_\eps$, then a plane orthogonal to a coordinate axis separates $x_1$ from all these balls. So $H_\eps$ is harmonic outside $\mathcal T_\eps$, by Lemma \ref{harmonic} and Weyl's lemma.
+
+\emph{$H_\eps$ is bounded by a constant $C$ that does not depend on $\eps$.} Let $\eps<\delta_0$. At most one of the points $b_j$ has distance less than $2\delta_0$ from $x_1$. We use \eqref{defbound} with this $j$, and with $j=2$ if there is no such point. For $k\ne1,j$ and $x_k\in B_\eps(b_k)$ we have $|x_1-x_k|\ge\delta_0$, and the points $x_2,\dots,x_{2m}$ have mutual distances at least $2\delta_0$. So the right side of \eqref{defbound} is bounded, and it is $O(|x_1|^{2-d})$ as $|x_1|\to\infty$.
+
+By the maximum principle, outside $\mathcal T_{2\eps}$ the function $H_\eps$ is at most $C$ times the probability that a Brownian motion started at $x_1$ hits $\mathcal T_{2\eps}$. For $\dist(x_1,l)\ge\delta_0$ this probability is at most $C\eps^{d-3}$ if $d\ge4$ and $C/\log(1/\eps)$ if $d=3$. To see this, compare it with $h(x)=\int_{l\cap\mathcal T_{2\eps}}|x-y|^{2-d}\dd y$. The function $h$ is harmonic off $l$, tends to zero at infinity, is at most $C$ if $\dist(x,l)\ge\delta_0$, and is at least $c\eps^{3-d}$ on $\mathcal T_{2\eps}$ if $d\ge4$, and at least $c\log(1/\eps)$ if $d=3$. So a segment has capacity zero.
+\end{proof}
+
+\subsection{From collinear points to all points}
+\begin{proof}[Proof of Proposition \ref{wickall}]
+Let $A_1,\dots,A_{2m}$ be closed balls whose projections to the first axis are disjoint and ordered from left to right. We show that $\defe=0$ a.e.\ on $A_1\times\dots\times A_{2m}$. Since $\defe$ is symmetric, countably many such products cover almost all $x$ up to a permutation of the points.
+
+Choose a line $l$ parallel to the first axis that does not meet $A_1$, and points $b_2,\dots,b_{2m}$ on $l$, ordered from left to right, whose first coordinates are smaller than those of all points of $A_1$. Let $\delta_0$ be as in Lemma \ref{line} and at most $\dist(A_1,l)$. All constants may depend on these choices, but not on $\eps$, and $\eps<\eps_0$ with a small $\eps_0$. We move the points one after the other from the line to the balls. For $2\le j\le2m$ let
+\[k_j(y)=\text{average of }\defe\text{ over }x_i\in A_i\ (i<j),\ x_j=y,\ x_i\in B_\eps(b_i)\ (i>j).\]
+Let $R_j$ be the smallest closed box with sides parallel to the axes that contains $A_i$ for $i<j$ and $B_{\eps_0}(b_i)$ for $i>j$. A point outside $R_j$ is separated from $R_j$ by a plane orthogonal to a coordinate axis. So $k_j$ is non-negative and harmonic outside $R_j$, by Lemma \ref{harmonic}. The complement of $R_j$ is connected. It contains $B_{\eps_0}(b_j)$, which lies to the left of $R_j$, and $A_j$, which lies to the right. By the mean value property and Harnack's inequality
+\[\sup_{A_j}k_j\le C\,k_j(b_j)=C\cdot\text{average of }k_j\text{ over }B_\eps(b_j).\]
+For $j=2$ the last average is the average of $H_\eps$ over $A_1$, which is at most $C\omega(\eps)$ by Lemma \ref{line}. For $j>2$ it is the average of $k_{j-1}$ over $A_{j-1}$. So $\sup_{A_j}k_j\le C\omega(\eps)$ for all $j$, by induction on $j$. For $j=2m$ this says that the average of $\defe$ over $A_1\times\dots\times A_{2m}$ is at most $C\omega(\eps)$. This average does not depend on $\eps$, so it is zero. Since $\defe\ge0$, the claim follows.
+
+So the limit does not depend on the subsequence. This completes the induction on $m$.
+\end{proof}
+
+\subsection{Proof of Theorem \ref{free}} By Proposition \ref{newton}(b), $Y_*$ exists. Let $Y_*>0$ and $c=2\kappa_0$. For one component the claim is Proposition \ref{wickall}. Odd moments vanish.
+
+For several components let $\xi$ be as in Lemma \ref{split}(b). Consider products $\prod_i\beta^i_{x_i}$ in which each $\beta^i$ is one of the fields $\psi,\psib$ if $N=2$, one of $\psi,\psib,\xi$ if $N=3$, and one of $\psi,\psib,\xi,\overline\xi$ if $N=4$. Every such moment is non-negative and at most the value given by Wick's rule with the covariance $\delta_{ab}G$. This follows from \eqref{gaussmoments} and Lemma \ref{split}(a),(b), since by $O(N)$ invariance the moments vanish that change under a rotation of $\psi$ or $\xi$, or under $\ph^3\to-\ph^3$ if $N=3$. Let $\ph\cdot v$ be the component of $\ph$ in the direction $v=(1,0)$, $\frac1{\sqrt2}(1,0,1)$, $\frac1{\sqrt2}(1,0,1,0)$ for $N=2,3,4$. It is a combination of the fields $\beta$ with positive coefficients:
+\[\ph\cdot v=\tfrac12(\psi+\psib),\qquad\tfrac1{2\sqrt2}(\psi+\psib+2\xi),\qquad\tfrac1{2\sqrt2}(\psi+\psib+\xi+\overline\xi).\]
+Expand $\la\prod_{i\le2m}\ph_{x_i}\cdot v\ra$, sum against non-negative functions $u_i(x_i/L)$, $u_i\in C_c^\infty(\R^d)$, and compare with Wick's rule. The difference between the value of Wick's rule and the moment is a sum of such differences for the products of fields $\beta$, with positive coefficients. All these differences are non-negative. By $O(N)$ invariance and Proposition \ref{wickall} the total tends to zero after multiplication by $L^{-m(d+2)}$. So every single difference tends to zero. Each component of $\ph$ is a linear combination of the fields $\beta$, and every function in $C_c^\infty(\R^d)$ is a difference of two non-negative ones. Hence all moments of the variables $\Phi^a_L(f)$ converge to the values given by Wick's rule with the covariance $\delta_{ab}G_0$. \qed
+
+\subsection{Proof of Theorem \ref{main}} The limit $Y_*$ exists by Proposition \ref{newton}(b), and \eqref{wickmain} is Proposition \ref{tree} for $d=4$.
+
+Let $Y_*=0$. Then $L^{-4}+(L^{-6}Y_L)^2\to0$ as $L\to\infty$. By \eqref{wickmain} the hypothesis of Lemma \ref{towick} holds, so the scaling limit is Gaussian with independent, identically distributed components.
+
+Let $Y_*>0$, and let $\Phi_n(f)=\sigma_n^{-1}\sum_x\ph_x\cdot f(x/L_n)$ converge in law for all $f\in C_c(\R^4;\R^2)$. Theorem \ref{free} is stated for integers $L$. Its proof holds for real $L\to\infty$. So for $f\in C_c^\infty$ the variable $L_n^{-3}\sum_x\ph_x\cdot f(x/L_n)$ converges in law to a Gaussian variable, and its limit variance is positive if $f\geq0$ has one non-zero component. Since $\Phi_n(f)$ converges in law for such an $f$, the numbers $L_n^3/\sigma_n$ converge to some $s\in[0,\infty)$. Hence for all $f\in C_c^\infty$ the limit of $\Phi_n(f)$ is $s$ times the Gaussian free field with covariance $2\kappa_0(-\Delta)^{-1}$, evaluated at $f$. For $f\in C_c$ choose $f_k\in C_c^\infty$ with supports in a fixed cube $[-R,R]^4$ and $f_k\to f$ uniformly. By \eqref{moment} the second moment of $\Phi_n(f)-\Phi_n(f_k)$ is at most $C\sup|f-f_k|^2\,\sigma_n^{-2}Y_{\lceil RL_n\rceil}\le C\sup|f-f_k|^2$, uniformly in $n$. So the limit is Gaussian for all $f$, with the same covariance. \qed
+
+\section{Critical torus states}\label{seccrit}
+
+We prove Theorem \ref{crit}. Let $2\le N\le4$ and $d\ge3$, and fix $\varrho$ as in \eqref{phi4} or \eqref{rotor}. The coupling $J>0$ varies. In this section constants may depend on $\varrho$ and on an upper bound for $J$. Let $\Gamma_n\subset\Z^d$ be generated by $(n,n,0,\dots,0)$, $(n,-n,0,\dots,0)$, $2ne_3,\dots,2ne_d$, and let
+\[T_n=\Z^d/(2n\Z)^d,\qquad T_n'=\Z^d/\Gamma_n\qquad(\text{the \emph{straight} and the \emph{tilted} torus}).\]
+We write $\chi_n(J)=\sum_xG(0,x)$ on $T_n$ and $\chi_n'(J)$ on $T_n'$. The plan is as follows. The second derivative of the pressure in the direction of a ferromagnetic perturbation is bounded by $\chi_n^2$, so the pressure is smooth, uniformly in $n$, as long as $\chi_n$ is bounded. The pressure does not depend on the shape of the torus, and its first derivative is the two-point function. So below $J_c$ the two tori have the same two-point function in the limit. The straight torus gives the infrared bound, and the tilted torus gives the diagonal reflections.
+
+\subsection{A local Ward identity} The next lemma is a version of the inequality of Simon \cite{Si}. Aizenman and Simon \cite{AS} proved it for unit spins with $N\le4$ by local Ward identities. The same proof works here.
+
+\begin{lemma}\label{simon}
+On a finite graph with couplings $J_e\ge0$ let $B$ be a set of sites with $0\in B$ and $X\notin B$. Then
+\[G(0,X)\le\sum_{e=\{y,y'\},\,y\in B,\,y'\notin B}J_e\,G(0,y)\,G(y',X).\]
+\end{lemma}
+\begin{proof}
+The measure is invariant if we rotate the spins in $B$, and only these, in the plane of the first two components and change the action accordingly. All terms of the action are invariant, except for the edges between $B$ and its complement. The derivative at angle $0$ of $\la\ph^1_0\ph^2_X\ra$ gives
+\[G(0,X)=\sum_{e=\{y,y'\},\,y\in B,\,y'\notin B}J_e\bigl[\la\ph^1_0\ph^1_y\ph^2_{y'}\ph^2_X\ra-\la\ph^1_0\ph^1_{y'}\ph^2_y\ph^2_X\ra\bigr].\]
+By \eqref{four1} the second term in the bracket is non-negative and the first is at most $G(0,y)G(y',X)$.
+\end{proof}
+
+\subsection{The critical coupling}
+By \eqref{four3} and translation invariance,
+\begin{equation}\label{dchi}
+\Bigl|\frac{\dd\chi_n}{\dd J}\Bigr|\le\sum_x\sum_{\substack{(y,y')\\y\sim y'}}G(0,y)G(y',x)=2d\,\chi_n^2,\qquad\text{so}\qquad\Bigl|\frac{\dd}{\dd J}\frac1{\chi_n}\Bigr|\le2d .
+\end{equation}
+The sum is over ordered pairs of neighbours. There is $g_0>0$, depending only on $\varrho$ and $N$, with
+\begin{equation}\label{lowerg}
+\chi_n(J)\ge G(0,0)\ge g_0\qquad\text{for all }J>0\text{ and }n.
+\end{equation}
+For fixed length $G(0,0)=\ell^2/N$. For \eqref{phi4}, \eqref{ibp} with $k=0$ gives $4\lambda\la|\ph_0|^4\ra+2b\la|\ph_0|^2\ra=N+J\sum_{y\sim0}\la\ph_0\cdot\ph_y\ra\ge N$. By \eqref{tensor} and \eqref{four1}, $\la|\ph_0|^4\ra\le(N^2+2N)G(0,0)^2$. So $G(0,0)$ is bounded below.
+
+The functions $1/\chi_n$ are thus bounded by $1/g_0$ and Lipschitz with constant $2d$. So $a(J)=\liminf_n1/\chi_n(J)$ is Lipschitz with constant $2d$ on $[0,\infty)$. At $J=0$ the sites are independent, so $a(0)=1/G(0,0)|_{J=0}>0$. For large $J$ the infrared bound on $T_n$ \cite{FSS} gives $g_0\le G(0,0)\le\chi_n/|T_n|+C_d/J$. So $\chi_n\ge\frac12g_0|T_n|$ and $a(J)=0$ if $J\ge2C_d/g_0$. Each $\chi_n(J)$ is finite, so $a(J)=0$ if and only if $\sup_n\chi_n(J)=\infty$. Hence $J_c=\min\{J:a(J)=0\}$, $0<J_c<\infty$, and
+\begin{equation}\label{meanfield}
+0<a(J)\le2d(J_c-J)\qquad\text{for }0\leq J<J_c .
+\end{equation}
+On $T_n'$ the estimates \eqref{dchi} and \eqref{lowerg} hold with the same proof. We define $a'$ and $J_c'\in(0,\infty]$ in the same way. For $J<\min(J_c,J_c')$ let $K=K(J)<\infty$ be a common upper bound for all $\chi_n(J)$ and $\chi_n'(J)$.
+
+\begin{lemma}[decay]\label{lemdecay}
+Let $J<J_c$. There are $C,c>0$, independent of $n$, with
+\begin{equation}\label{decay}
+G(0,x)\le C\,e^{-c\dist(0,x)}\qquad\text{on }T_n .
+\end{equation}
+The same holds on $T_n'$ for $J<J_c'$.
+\end{lemma}
+\begin{proof}
+Let $K$ be a bound for $\chi_n(J)$, and let $\rho\ge2dJK$ be an integer. For $n>2(\rho+1)$ the balls $\{|y|_\infty\le r\}$, $r\le\rho+1$, embed in the torus. Since $\sum_{r=1}^\rho\sum_{|y|_\infty=r}G(0,y)\le K$, some $r\le\rho$ satisfies $\sum_{|y|_\infty=r}G(0,y)\le K/\rho$. A site with $|y|_\infty=r$ has at most $d$ neighbours of larger norm. So $\sum J\,G(0,y)\le dJK/\rho\le\frac12$, with the sum over the edges $\{y,y'\}$ from the ball of radius $r$ to its complement. By Lemma \ref{simon} for this ball, $G(0,x)\le\frac12\max G(y',x)$ if $x$ is outside the ball, with the maximum over sites $y'$ of norm $r+1$. We iterate this with translates of the ball, about $\dist(0,x)/(\rho+1)$ times, and use $G\le K$. For the finitely many smaller $n$ the bound is trivial.
+\end{proof}
+
+\subsection{The two tori have the same two-point function}
+Let $J<\min(J_c,J_c')$ and $x\in\Z^d$, $x\ne0$. For $\epsilon\ge0$ add to the exponent of the model, on $T_n$ and on $T_n'$, the ferromagnetic term $\epsilon\sum_y\ph_y\cdot\ph_{y+x}$. Let $p_n(\epsilon)=|T_n|^{-1}\log Z$, and let $p'_n(\epsilon)$ be the same quantity on $T_n'$.
+
+\begin{lemma}\label{pressure}
+$p_n$ and $p'_n$ converge on $[0,1]$, as $n\to\infty$, to the same function.
+\end{lemma}
+\begin{proof}
+By Lemma \ref{moments}, and trivially for fixed length, all second moments are bounded, uniformly in $n$, in $\epsilon\in[0,1]$ and under a decrease of the couplings of any edges. So if we remove $M$ edges, $\log Z$ changes by at most $CM$. Let $q\ge1$. By removal of at most $C_x|T_n|/q$ edges we cut $T_n$ into translates of the free box $\{1,\dots,q\}^d$ and $o(|T_n|)$ further sites, as $n\to\infty$. The same is possible for $T'_n$. Isolated sites contribute a bounded amount to $\log Z$. So $|p_n(\epsilon)-p_q^{\mathrm{box}}(\epsilon)|\le C_x/q+o(1)$ and $|p'_n(\epsilon)-p_q^{\mathrm{box}}(\epsilon)|\le C_x/q+o(1)$, where $p_q^{\mathrm{box}}$ is the pressure of the free box. Hence $p_n$ and $p'_n$ are Cauchy sequences with the same limit.
+\end{proof}
+
+\begin{lemma}\label{same}
+For $J<\min(J_c,J_c')$ and all $x\in\Z^d$ the functions $G(0,x)$ on $T_n$ and on $T_n'$ converge to the same limit $G_J(x)$.
+\end{lemma}
+\begin{proof}
+Let $x\ne0$. As in \eqref{dchi}, \eqref{four3} gives $|\partial_\epsilon\chi_n|\le2\chi_n^2$ for the model with the additional term. So $\chi_n(\epsilon)\le2K$ for $0\le\epsilon\le\epsilon_0:=\min(1,1/(4K))$, for all $n$ and for both tori. We have $\partial_\epsilon p_n=N\la\ph^1_0\ph^1_x\ra_\epsilon$ and, by \eqref{four3},
+\begin{equation}\label{second}
+\begin{aligned}
+0\le\partial_\epsilon^2p_n&=\sum_y\la\ph_0\cdot\ph_x;\ph_y\cdot\ph_{y+x}\ra_\epsilon\\
+&\le N\sum_y\bigl[G(0,y)G(x,y+x)+G(0,y+x)G(x,y)\bigr]\le2N\chi_n(\epsilon)^2\le8NK^2 .
+\end{aligned}
+\end{equation}
+So the derivatives $\partial_\epsilon p_n$ are uniformly bounded and uniformly Lipschitz on $[0,\epsilon_0]$. Since $p_n$ converges to a function $p$, $p$ is continuously differentiable on $[0,\epsilon_0]$, and $\partial_\epsilon p_n(0)\to\partial_\epsilon p(0+)$. The same holds for $p_n'$ with the same $p$. This is the claim for $x\ne0$. For $x=0$ use the term $\epsilon\sum_y|\ph_y|^2$. In the case \eqref{phi4} it replaces $b$ by $b-\epsilon$, \eqref{four3} holds for $x_3=x_4$, and the same proof applies. For fixed length $G(0,0)=\ell^2/N$ is constant.
+\end{proof}
+
+\begin{lemma}
+$J_c=J_c'$.
+\end{lemma}
+\begin{proof}
+Let $J<\min(J_c,J'_c)$. By Lemmas \ref{lemdecay} and \ref{same}, $\lim_n\chi_n(J)=\sum_xG_J(x)=\lim_n\chi_n'(J)$. So $a(J)=a'(J)=1/\sum_xG_J(x)$. If $J_c<J_c'$, then $a(J)\to a(J_c)=0$ as $J\uparrow J_c$, while $a'(J)\to a'(J_c)>0$. This is a contradiction. The case $J_c'<J_c$ is excluded in the same way.
+\end{proof}
+
+\subsection{Proof of Theorem \ref{crit}}
+(i) The convergence is Lemma \ref{same}, the decay is \eqref{decay}, and the lower bound on $\sum_xG_J(x)=1/a(J)$ is \eqref{meanfield}.
+
+(ii) The straight torus is reflection positive in the pairs of planes $x_i=k,k+n$ and $x_i=k+\frac12,k+n+\frac12$, and it satisfies the infrared bound $\hG_n(p)\le1/(J\eps(p))$, $p\ne0$ \cite{FILS,FSS}. Since $G_J(x)\to0$, the limit gives \eqref{IR} with $J\eps(p)$ instead of $\eps(p)$, as in the proof of Proposition \ref{properties}.
+
+On the tilted torus the number $\delta=x_1-x_2$ is well defined modulo $2n$. The exchange $\theta$ of $x_1$ and $x_2$ maps $\Gamma_n$ to itself and $\delta$ to $-\delta$. It fixes every site with $\delta=0$. It also fixes every site with $\delta=n$: such a site has a representative with $x_1=x_2+n$, and
+\[(x_2,x_2+n)=(x_1,x_2)-(n,-n).\]
+The sites with $0<\delta<n$ are exchanged with those with $-n<\delta<0$. No edge joins these two sets, because $\delta$ changes by at most $1$ along an edge. Given the spins on the fixed sites, the two sets are therefore independent, and $\theta$ maps one conditional law to the other. So $T_n'$ is reflection positive under $\theta$. The torus $T_n'$ is invariant under translations and under $x_2\to-x_2$. In the limit $n\to\infty$ we get (S4) for $G_J$ and the planes $x_1\pm x_2=k$. The function $G_J$ is invariant under permutations of the coordinates, because it is the limit on $T_n$. So (S4) holds for all pairs $i,j$.
+
+(iii) By Lemma \ref{moments}, and trivially for fixed length, the moments of the torus states are bounded, uniformly for $J\le J_c$. So critical torus states exist by compactness. Let $G_c$ be the limit of $G_{J_k}$, $J_k\uparrow J_c$. The properties in (ii) pass to the limit, as in the proof of Proposition \ref{properties}. In particular $G_c(x)=\int e^{ip\cdot x}\hG_c(p)\dd p$ with $0\le\hG_c\le1/(J_c\eps)$, so $G_c(x)\to0$ by the Riemann--Lebesgue lemma.
+
+Suppose that $\sum_xG_c(x)<\infty$. Then $\sum_{|y|_\infty=r}G_c(y)\to0$ as $r\to\infty$. So there is an $r$ with $dJ_c\sum_{|y|_\infty=r}G_c(y)\le\frac14$. This is a finite sum, so $dJ_k\sum_{|y|_\infty=r}G_{J_k}(y)\le\frac12$ for large $k$. Lemma \ref{simon} passes to the limit $n\to\infty$ and holds for $G_{J_k}$. As in the proof of Lemma \ref{lemdecay}, $G_{J_k}(x)\le C2^{-|x|_\infty/(r+1)}$ with $C$ independent of $k$. So $\sum_xG_{J_k}(x)$ is bounded in $k$. This contradicts $\sum_xG_{J_k}(x)\ge1/(2d(J_c-J_k))\to\infty$. \qed
+
+\section{Dimension at least six}\label{secsix}
+
+We prove Theorem \ref{six}. For $N\ge3$ the inequalities of Section \ref{sectree} hold for a fixed environment $\chi=(\ph^3,\dots,\ph^N)$, and we have to average over $\chi$. The product $g_z\tau_3$ in \eqref{cutineq} contains one factor $g_z(\chi)$ that is not under the same expectation as the rest. We bound it by a constant, except on an event of small probability. The probability is bounded with the help of the following inequality.
+
+\subsection{Doubling the charge}
+
+\begin{lemma}\label{double}
+Let $\la\cdot\ra_\chi$ be the law \eqref{quenched}, where some further sites may carry a spin of length $1$, and let $\vartheta=\theta_x-\theta_y$ for two sites $x,y$. For $k\in\{1,2\}$ and every function $h(r)\ge0$ with finite moments
+\begin{equation}\label{doubling}
+\la h\cos k\vartheta\ra_\chi^4\le\la h^2\ra_\chi\,\la h^2\cos2k\vartheta\ra_\chi .
+\end{equation}
+\end{lemma}
+\begin{proof}
+First fix $r$. Let $\theta,\theta'$ be independent copies of the angles, and write $\theta=u+v$, $\theta'=u-v$. The map $(u,v)\mapsto(\theta,\theta')$ on the torus is a surjective homomorphism and preserves the uniform measure. So the joint law of $(u,v)$ has the density proportional to $\exp\bigl(2\sum_eJ_er_xr_y\cos(u_x-u_y)\cos(v_x-v_y)\bigr)$ with respect to the uniform measure. Expand it as $\sum_nc_nM_n(u)M_n(v)$ with $c_n\ge0$, where $M_n$ is a product of factors $\cos(u_x-u_y)$. Let $\alpha_n=\int M_n(u)\dd u$ and $\alpha_n'=\int M_n(u)\cos(2k(u_x-u_y))\dd u$. With $\vartheta=\theta_x-\theta_y$ and $\vartheta'=\theta'_x-\theta'_y$,
+\begin{align*}
+\la\cos k\vartheta\ra_r^2&=\la\cos k\vartheta\cos k\vartheta'\ra=\tfrac12\la\cos k(\vartheta+\vartheta')+\cos k(\vartheta-\vartheta')\ra=\frac{\sum_nc_n\alpha_n\alpha_n'}{\sum_nc_n\alpha_n^2},\\
+\la\cos2k\vartheta\ra_r&=\tfrac12\la\cos2k\vartheta+\cos2k\vartheta'\ra=\la\cos k(\vartheta+\vartheta')\cos k(\vartheta-\vartheta')\ra=\frac{\sum_nc_n\alpha_n'^2}{\sum_nc_n\alpha_n^2},
+\end{align*}
+since $\vartheta+\vartheta'=2(u_x-u_y)$ and $\vartheta-\vartheta'=2(v_x-v_y)$. By Schwarz's inequality $\la\cos k\vartheta\ra_r^4\le\la\cos2k\vartheta\ra_r$.
+
+Now average over $r$. With $\gamma=\la\cos k\vartheta\ra_r$, H\"older's inequality with exponents $\frac43$ and $4$ gives $\la h^{1/2}\cdot h^{1/2}\gamma\ra^4\le\la h^{2/3}\ra^3\la h^2\gamma^4\ra\le\la h^2\ra\la h^2\cos2k\vartheta\ra$.
+\end{proof}
+
+\subsection{Moments with several charges} Let $V$ be a free box or a torus $T_n$ that contains $\Lam_{M+1}$, where $M>L$, with unit couplings, and let $\varrho$ be given by \eqref{phi4}. Let $F=\one_{\Lam_L}$, $S=\sum_xF(x)\psi_x$, $X_z=\sum_xF(x)G(x,z)$, $Y=\sum_zF(z)X_z=\la(\Real S)^2\ra$. For $z\in\Lam_M\cup\partial\Lam_M$ let $X_z^*$ be the maximum of $X$ over $z$ and its neighbours, and let $G^*$ be the maximum of $G(u,u)$ over all sites $u$ at distance at most $1$ from $\Lam_M\cup\partial\Lam_M$. Here $V$ is so large that all these sites are in $V$.
+
+\begin{lemma}\label{charges}
+Let $y_1,y_2,y_3$ be equal to $z$ or neighbours of $z$. With constants that depend only on $k$,
+\begin{enumerate}
+\item[(a)] $\la S^k\,\psib_{y_1}\cdots\psib_{y_k}\ra\le C(X_z^*)^k$ and $\la S^k\,\psib_{y_1}\cdots\psib_{y_k}|\psi_z|^2\ra\le C(X^*_z)^kG^*$ for $k\le3$;
+\item[(b)] $\la S^{4+k}\Sb^k\,\psi_z^6\,\psib_z^{10}\ra\le C\,(4+k)!\,k!\,(2Y)^k\,X_z^4\,G(z,z)^6$ for all $k\ge0$, with $C$ independent of $k$;
+\item[(c)] $\la(\Real S)^2(\Imag S)^2\ra\le Y^2$, and the same with $F$ replaced by any $f\colon V\to[0,1]$ in $S$ and $Y$;
+\item[(d)] $\E[g_F^k]\le e^kk!\,Y^k$ for all $k\ge1$, hence $\E[e^{g_F/(4Y)}]\le C$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+All Taylor coefficients of the left side of \eqref{gaussexp} are non-negative. So each term of the Taylor series is at most the right side, for every choice of non-negative sources.
+
+(a) Take the source $\alpha F$ for $\psi$, an additional source $\gamma$ at $z$ for $\psi$, and the source $1$ at the points $y_i$ and $z$ for $\psib$. Since $G(u,v)\le(G(u,u)G(v,v))^{1/2}\le G^*$, the exponent in \eqref{gaussexp} is at most $C(\alpha X^*_z+\gamma G^*)$. Take $\alpha=1/X^*_z$ and $\gamma=1/G^*$.
+
+(b) Take the sources $\alpha F+\gamma\one_z$ for $\psi$ and $\beta F+\delta\one_z$ for $\psib$. The exponent is $2(\alpha\beta Y+\alpha\delta X_z+\gamma\beta X_z+\gamma\delta G(z,z))$. For any $\alpha>0$ take $\beta=1/(2\alpha Y)$, $\delta=1/(2\alpha X_z)$, $\gamma=\alpha X_z/G(z,z)$. The exponent is $1+1+X_z^2/(YG(z,z))+1\le4$, because $X_z^2\le Y\,G(z,z)$ by Schwarz's inequality. The term in question is $\alpha^{4+k}\beta^k\gamma^6\delta^{10}/((4+k)!\,k!\,6!\,10!)$ times the moment. The powers of $\alpha$ cancel, and $\alpha^{4+k}\beta^k\gamma^6\delta^{10}=2^{-10}(2Y)^{-k}X_z^{-4}G(z,z)^{-6}$.
+
+(c) With $\alpha=\beta=\xi F$, \eqref{gaussexp} is $\la e^{2\xi\Real S}\ra\le e^{2\xi^2Y}$. The terms of order $\xi^2$ are equal, so the terms of order $\xi^4$ give $\la(\Real S)^4\ra\le3Y^2$. By invariance under rotations of $\psi$, $\la(\Real S)^4\ra=3\la(\Real S)^2(\Imag S)^2\ra$.
+
+(d) By Jensen's inequality $g_F^k=\la(\Real S)^2\ra_\chi^k\le\la(\Real S)^{2k}\ra_\chi$. The term of order $2k$ in $\la e^{2\xi\Real S}\ra\le e^{2\xi^2Y}$ gives $\la(\Real S)^{2k}\ra\le(2k)!\,(4\xi^2)^{-k}e^{2\xi^2Y}$. For $\xi^2=k/(2Y)$ this is $(2k)!\,(2k)^{-k}e^kY^k\le e^kk!\,Y^k$. The last claim follows from $e/4<1$.
+\end{proof}
+
+\Needspace{9\baselineskip}
+\subsection{The average weight of intersecting pairs}
+
+\begin{proposition}\label{average}
+In the setting above, for all $K\ge1$ and $\delta\in(0,1]$, $\E[\Pi]\le C\,Y^2(\Theta_1+\dots+\Theta_5)$ with a constant $C$ that depends only on $d$ and $N$ and
+\begin{align*}
+\Theta_1&=e^{-K/5},&\Theta_2&=K\,Y^{-1}\sum_{z\in\partial\Lam_M}(X^*_z)^2,\\
+\Theta_3&=(KG^*)^{1/2}\,Y^{-3/2}\sum_{z\in\Lam_L}\bigl(X_z^*+(X_z^*)^2\bigr),&\Theta_4&=\delta\,Y^{-3/2}\sum_{z\in\Lam_M}(X_z^*)^3,\\
+\Theta_5&=K^2e^{8K}\delta^{-16}\,(G^*)^6\,Y^{-2}\sum_{z\in\Lam_M}X_z^4 .&&
+\end{align*}
+\end{proposition}
+\begin{proof}
+Let $\mathcal G$ be the event $\{g_F\le KY\}$ in the space of environments.
+
+\emph{Outside $\mathcal G$} we use $\Pi\le g_F^2$. By Lemma \ref{charges}(d), $\E[\Pi;\mathcal G^c]\le e^{-K/5}\,\E[g_F^2e^{g_F/(5Y)}]\le Ce^{-K/5}Y^2$.
+
+On $\mathcal G$ we use Lemma \ref{cut} with $W=\Lam_M$, and we take expectations of $\tau_2$ and $\tau_3$ by Lemma \ref{charges}(a).
+
+\emph{The last term of \eqref{cutineq}} is at most $KY\sum_{z\in\partial\Lam_M}\sum_{y\sim z}\tau_2(y,z)$, and its expectation is at most $CY^2\Theta_2$.
+
+\emph{The first two terms.} On $\mathcal G$ Schwarz's inequality gives $g_z\le(g_Fg(z,z))^{1/2}\le(KY)^{1/2}g(z,z)^{1/2}$, and $g(z,z)^{1/2}\le\frac12\bigl((G^*)^{1/2}+(G^*)^{-1/2}g(z,z)\bigr)$. By Lemma \ref{ginibre}(c) with $h=|\psi_z|^2$,
+\[g(z,z)\,g_z=\tfrac14\la|\psi_z|^2\ra_\chi\la S\psib_z\ra_\chi\le\tfrac14\la|\psi_z|^2S\psib_z\ra_\chi,\qquad g(z,z)\,\tau_2(y,z)\le\tfrac1{16}\la|\psi_z|^2S^2\psib_y\psib_z\ra_\chi .\]
+So $\E[g_z^2;\mathcal G]\le C(KYG^*)^{1/2}X_z^*$ and $\E[g_z\tau_2(y,z);\mathcal G]\le C(KYG^*)^{1/2}(X_z^*)^2$. The sum over $z\in\Lam_L$ is at most $CY^2\Theta_3$.
+
+\emph{The third term if $g_z\le\delta Y^{1/2}$ for all $z\in\Lam_M$.} It contributes at most $C\delta Y^{1/2}\sum_{z\in\Lam_M}(X^*_z)^3=CY^2\Theta_4$.
+
+\emph{The remaining event} is that $\mathcal G$ occurs and $g_z>\delta Y^{1/2}$ for some $z\in\Lam_M$. There $\Pi\le g_F^2\le K^2Y^2$. We show that
+\begin{equation}\label{rare}
+\Pp\bigl(\mathcal G,\ g_z>\delta Y^{1/2}\bigr)\le C\,e^{8K}\delta^{-16}\,Y^{-2}X_z^4\,G(z,z)^6 .
+\end{equation}
+The sum over $z\in\Lam_M$ then gives $CY^2\Theta_5$.
+
+\emph{Proof of \eqref{rare}.} Fix $\chi\in\mathcal G$. Add one site $o$ with a spin $\psi_o=e^{i\alpha}$ of length $1$, and the ferromagnetic term $\epsilon\Real(S\psib_o)$ with $\epsilon=Y^{-1/2}$ in the exponent. Let $\la\cdot\ra_*$ be the expectation in the enlarged two-component system. Integration over $\alpha$ gives, with the modified Bessel functions $I_k$,
+\begin{align*}
+\la\psi_o\psib_z\ra_*&=\Bigl\la I_1(\epsilon|S|)\frac S{|S|}\psib_z\Bigr\ra_\chi\Big/\la I_0(\epsilon|S|)\ra_\chi,\\
+\la\psi_o^4\,\psib_z^4\,|\psi_z|^{12}\ra_*&=\Bigl\la I_4(\epsilon|S|)\frac{S^4}{|S|^4}\,\psib_z^4\,|\psi_z|^{12}\Bigr\ra_\chi\Big/\la I_0(\epsilon|S|)\ra_\chi .
+\end{align*}
+In the power series of $I_1(\epsilon|S|)S/|S|$ all terms lead to non-negative correlations. So the first numerator is at least $\frac\epsilon2\la S\psib_z\ra_\chi=\epsilon g_z$. By \eqref{walkcomplex} and Lemma \ref{walks}(b), $\la|S|^{2k}\ra_\chi\le k!\,(2g_F)^k$, so $\la I_0(\epsilon|S|)\ra_\chi\le\sum_k(\epsilon^2/4)^k(2g_F)^k/k!=e^{\epsilon^2g_F/2}\le e^{K/2}$. Let $\vartheta=\arg\psi_o-\arg\psi_z$. Then
+\[\mathsf m_z:=\la|\psi_z|\cos\vartheta\ra_*=\Real\la\psi_o\psib_z\ra_*\ge e^{-K/2}\,g_z\,Y^{-1/2}.\]
+Apply Lemma \ref{double} with $k=1$, $h=|\psi_z|$, and then with $k=2$, $h=|\psi_z|^2$:
+\[\mathsf m_z^{16}\le\la|\psi_z|^2\ra_*^4\,\la|\psi_z|^2\cos2\vartheta\ra_*^4\le\la|\psi_z|^2\ra_*^4\,\la|\psi_z|^4\ra_*\,\la|\psi_z|^4\cos4\vartheta\ra_*\le\la|\psi_z|^{16}\cos4\vartheta\ra_* .\]
+The last step is Lemma \ref{ginibre}(c), used five times. The right side is $\la\psi_o^4\psib_z^4|\psi_z|^{12}\ra_*$. Since $I_0\ge1$ and $I_4(\epsilon|S|)S^4/|S|^4=S^4\sum_k(\epsilon/2)^{4+2k}|S|^{2k}/(k!\,(k+4)!)$, Lemma \ref{charges}(b) gives
+\[\E[\mathsf m_z^{16};\mathcal G]\le\sum_{k\ge0}\frac{(\epsilon/2)^{4+2k}}{k!\,(k+4)!}\la S^{4+k}\Sb^k\psi_z^6\psib_z^{10}\ra\le C\epsilon^4X_z^4G(z,z)^6\sum_{k\ge0}\Bigl(\frac{\epsilon^2Y}2\Bigr)^k=2C\,Y^{-2}X_z^4\,G(z,z)^6 .\]
+On the event in \eqref{rare} we have $\mathsf m_z^{16}\ge e^{-8K}\delta^{16}$. Markov's inequality gives \eqref{rare}.
+\end{proof}
+
+\subsection{From the average to Wick's rule}
+
+\begin{proposition}\label{averagewick}
+In the setting above let $\eta=\E[\Pi]/Y^2$. For all $m\ge2$, $a_i\in\{1,\dots,N\}$ and $|F_i|\le\one_{\Lam_L}$ the error in Wick's rule for $\la\prod_{i=1}^{2m}\ph^{a_i}(F_i)\ra$ is at most $C\,\eta^{1/4}\,Y^m$ with $C$ depending only on $N$ and $m$.
+\end{proposition}
+\begin{proof}
+By linearity we may assume $0\le F_i\le F=\one_{\Lam_L}$. Constants depend on $N$ and $m$ only. Note that $\eta\le C$, since $\Pi\le g_F^2$.
+
+\emph{(1) Fluctuation of the environment.} For $0\le f\le F$ let $g_f=\sum f(x)f(y)g(x,y)$ and $S_f=\sum f(x)\psi_x$. By Lemma \ref{charges}(c) and \eqref{wickpi} with two factors $\psi^1(f)$ and two factors $\psi^2(f)$,
+\[\operatorname{Var}(g_f)=\E[g_f^2]-(\E g_f)^2\le\E\bigl[g_f^2-\la(\Real S_f)^2(\Imag S_f)^2\ra_\chi\bigr]\le C\,\E[\Pi]=C\eta Y^2 .\]
+Let $0\le f,f'\le F$. Since $2g(f,f')=4g_{(f+f')/2}-g_f-g_{f'}$, also $\operatorname{Var}g(f,f')\le C\eta Y^2$. Moreover $\E g(f,f')=\la\ph^1(f)\ph^1(f')\ra$, and $0\le g(f,f')\le g_F$.
+
+\emph{(2) Two components.} Let $I,I'$ be as in Lemma \ref{frompi}, with $|I|+|I'|=2l$, $1\le l\le m$. Let $\mathcal D(\chi)$ be the difference between $\la\prod_I\psi^1(F_i)\prod_{I'}\psi^2(F_j)\ra_\chi$ and $\sum\prod\la\ph^1(F_i)\ph^1(F_j)\ra$, with the sum over the pairings of $I$ and of $I'$. We show that $\E[\mathcal D^2]\le C\eta^{1/2}Y^{2l}$. By \eqref{wickpi}, $|\mathcal D|\le C_lg_F^{l-2}\Pi+|\mathcal D'|$, where the first term is absent for $l=1$, and $\mathcal D'$ is the difference of $\sum\prod g(F_i,F_j)$ and $\sum\prod\E g(F_i,F_j)$. Since $\Pi^2\le g_F^3\,\Pi^{1/2}$,
+\[\E[g_F^{2l-4}\Pi^2]\le\E[g_F^{2l-1}\Pi^{1/2}]\le\E[g_F^{4l-2}]^{1/2}\,\E[\Pi]^{1/2}\le C\eta^{1/2}Y^{2l}.\]
+The difference $\mathcal D'$ is a sum of terms $(g(f,f')-\E g(f,f'))\,\mathcal R$, where $\mathcal R$ is a product of $l-1$ factors, each bounded by $g_F$ or by $\E g_F$. Let $\mathcal D_1=g(f,f')-\E g(f,f')$. By H\"older's inequality and Lemma \ref{charges}(d),
+\[\E[\mathcal D_1^2\mathcal R^2]\le\E[|\mathcal D_1|\cdot|\mathcal D_1|\mathcal R^2]\le\E[\mathcal D_1^2]^{1/2}\,\E[\mathcal D_1^2\mathcal R^4]^{1/2}\le C\eta^{1/2}Y^{2l}.\]
+This proves the claim, since $\eta\le C$ covers the case $l=1$.
+
+\emph{(3) All components.} Write $\prod_i\ph^{a_i}(F_i)=Q\,Q'$, where $Q$ contains the factors with $a_i\in\{1,2\}$ and $Q'$ the others. If the number of factors with $a_i=1$ or with $a_i=2$ is odd, then both sides of Wick's rule vanish. Otherwise $\la QQ'\ra=\E[Q'\la Q\ra_\chi]$, and by (2), Schwarz's inequality and \eqref{moment} this differs from $\la Q'\ra\sum\prod\la\ph^1(F_i)\ph^1(F_j)\ra$ by at most $C\eta^{1/4}Y^m$. By $O(N)$ invariance we may rename the components $3,4$ in $Q'$ as $1,2$ and repeat the argument. After at most $\lceil N/2\rceil$ steps we obtain Wick's rule with an error of at most $C\eta^{1/4}Y^m$.
+\end{proof}
+
+\subsection{Proof of Theorem \ref{six}}
+For $m=1$ there is nothing to prove, since $\la\ph^a(F_1)\ph^b(F_2)\ra=0$ for $a\ne b$. Let $m\ge2$. Fix $L\ge2$. By Propositions \ref{average} and \ref{averagewick}, for every finite volume $V$ as above, all $M>L$, $K\ge1$ and $\delta\in(0,1]$, the error in Wick's rule is at most
+\begin{equation}\label{finitesix}
+C\,(\Theta_1+\dots+\Theta_5)^{1/4}\,Y^m .
+\end{equation}
+Both the error and \eqref{finitesix} are continuous functions of finitely many moments, and $C$ does not depend on $\varrho$. So by the fixed-length limit the bound holds for \eqref{rotor} too.
+
+Consider a basic state in $\cS(d,N)$, and let $V$ run through the boxes $[-n,n]^d$ or the tori $T_n$ that define it. As $n\to\infty$, at fixed $L,M,K,\delta$, all quantities in \eqref{finitesix} converge to those of the infinite-volume state, and $G^*\to G(0)\le C$. We estimate them by Lemma \ref{scales}. We have $Y=L^dA_L$ and $G(0)\le A_L\le CL^2$.
+\begin{itemize}
+\item $\Theta_2\to0$ as $M\to\infty$, because $\sum_{z\in\Z^d}X_z^2<\infty$ by Lemma \ref{scales}(iii).
+\item $\Theta_3\le CK^{1/2}G(0)^{1/2}Y^{-3/2}L^d(A_L+A_L^2)=CK^{1/2}L^{-d/2}G(0)^{1/2}(A_L^{-1/2}+A_L^{1/2})$, which is at most $CK^{1/2}L^{1-d/2}$.
+\item $\Theta_4\le C\delta Y^{-3/2}\cdot A_L\cdot L^dA_L^2=C\delta L^{-d/2}A_L^{3/2}\le C\delta L^{3-d/2}\le C\delta$, because $d\ge6$.
+\item $\Theta_5\le CK^2e^{8K}\delta^{-16}Y^{-2}\cdot L^dA_L^4=CK^2e^{8K}\delta^{-16}L^{-d}A_L^2$, which is at most $CK^2e^{8K}\delta^{-16}L^{-2}$, because $A_L\le CL^2$ and $d\ge6$.
+\end{itemize}
+Take $K=1+\frac1{10}\log L$ and $\delta=L^{-1/32}$. Then $\Theta_1\le CL^{-1/50}$, $\Theta_3\le CL^{-1}$, $\Theta_4\le CL^{-1/32}$ and $\Theta_5\le C(\log L+1)^2L^{4/5+1/2-2}\le CL^{-1/2}$. So the error is at most $C(L^{-1/50})^{1/4}Y_L^m=CL^{-1/200}Y_L^m$. This is \eqref{wicksix} for basic states and $L\ge2$. At fixed $L$ it passes to limits of states. For $L=1$ it follows from \eqref{moment}. The statement on scaling limits is Lemma \ref{towick}.
+
+For $N=2,3,4$ all inputs hold without a Lee--Yang theorem: \eqref{gaussexp} follows from \eqref{gaussmoments}. For $N\ge5$, \eqref{gaussexp} uses \eqref{leeyang}. \qed
+
+\section{Further remarks}\label{secrem}
+
+\subsection{Limits with varying parameters} Proposition \ref{tree} holds for every state in $\cS(4,2)$ with the same constants. So the scaling limits of a sequence of states $\la\cdot\ra_n\in\cS(4,2)$ along $L_n\to\infty$ are Gaussian whenever $L_n^{-6}Y^{(n)}_{L_n}\to0$. By Lemma \ref{scales}(iv) this condition is unchanged if $L_n$ is replaced by a fixed multiple. What remains for $N=2$ is the regime in which $L_n^{-6}Y_{L_n}^{(n)}$ stays bounded below and the state varies, for example when $J_n\uparrow J_c$ and the correlation length is comparable to $L_n$. In that regime the tree diagram bound gives an error of order one. For $N=1$ it was treated in \cite{ADC} by an improvement of the tree diagram bound by a power of a logarithm. We do not have such an improvement for $N=2$.
+
+\subsection{Which case occurs} We expect $Y_*>0$ for critical states in $d=4$. For the $\ph^4$ model with small $\lambda$, Slade and Tomberg \cite{ST} proved that the critical two-point function is asymptotic to a multiple of $|x|^{-2}$. So in dimension four the case that needs the argument of Section \ref{secfree} is the main one. In $d=3$ one expects $Y_*=0$ at criticality. Then Theorem \ref{free} is empty and \eqref{treebound} gives nothing, in accordance with the expected non-Gaussian limit.
+
+\subsection{Three and four components in dimensions four and five} The method of Section \ref{secsix} stops at $d=6$ because of the bound for $\Theta_4$. The following would suffice to go further. Let $N\in\{3,4\}$, and suppose that in finite volume
+\begin{equation}\label{missing}
+\E\bigl[g_z\,\tau_3(y,y',z)\bigr]\le C\,(X_z^*)^4\qquad\text{for all }z\text{ and }y,y'\sim z .
+\end{equation}
+For $N=2$ this is trivial, because $\tau_3\le X_yX_{y'}X_z$. If \eqref{missing} holds with a constant that depends only on $d$ and $N$, then Lemma \ref{cut} with $W=V$ bounds the third term of \eqref{cutineq} by $C\sum_z(X_z^*)^4$, as in Section \ref{sectree}. The other terms are bounded by $\Theta_1$ and $\Theta_3$. Then $\E[\Pi]/Y^2\le C(e^{-K/5}+K^{1/2}L^{1-d/2}+L^{4-d}(L^{-(d+2)}Y_L)^2)$ for torus states, and Proposition \ref{averagewick} would give Gaussian limits for $d=5$, and for $d=4$ with $Y_*=0$. We do not know whether \eqref{missing} is true. For $d=4$ and $Y_*>0$ no further input is needed.
+
+\subsection{The critical coupling} We defined $J_c$ by the susceptibility of the torus. We do not know whether the critical torus state is the only Gibbs state at $J_c$ with bounded second moments, nor whether spontaneous magnetisation appears immediately above $J_c$. For the XY model in $d\ge5$ the second statement is claimed in the preprint \cite{Gr}, for the threshold defined there.
+
+\subsection{Where the number of components enters} The restriction $N\le4$ is used in Lemma \ref{fourpoint}, for the FKG inequality for $(r,-R)$ and for the coefficient $1-\frac N2\ge-1$. So it enters Theorem \ref{crit}, \eqref{gaussmoments} and Lemma \ref{split}, and with them Theorem \ref{free}. The results of Section \ref{sectwo} hold for all $N$, for states with the properties (S1)--(S4) and $G\geq0$.
+
+\section*{Acknowledgments}
+This work was produced with material assistance from Beyond, a research system operated by Nth Research Collective. Beyond assisted with the search for the arguments, the development and checking of the proofs, the literature search and the text. The author accepts full responsibility for all mathematical claims and proofs. This preprint has not been peer reviewed.
+
+\begin{thebibliography}{FILS}\raggedright
+\bibitem[A]{A} M. Aizenman, \emph{Geometric analysis of $\varphi^4$ fields and Ising models. Parts I and II}, Comm. Math. Phys. 86 (1982), 1--48.
+\bibitem[ADC]{ADC} M. Aizenman, H. Duminil-Copin, \emph{Marginal triviality of the scaling limits of critical 4D Ising and $\lambda\phi^4_4$ models}, Ann. of Math. 194 (2021), 163--235; corrigendum: Ann. of Math. 199 (2024), 479; arXiv:1912.07973.
+\bibitem[AS]{AS} M. Aizenman, B. Simon, \emph{Local Ward identities and the decay of correlations in ferromagnets}, Comm. Math. Phys. 77 (1980), 137--143.
+\bibitem[BBS]{BBS} R. Bauerschmidt, D. C. Brydges, G. Slade, \emph{Scaling limits and critical behaviour of the 4-dimensional $n$-component $|\varphi|^4$ spin model}, J. Stat. Phys. 157 (2014), 692--742; arXiv:1403.7424.
+\bibitem[BFS]{BFS} D. Brydges, J. Fr\"ohlich, T. Spencer, \emph{The random walk representation of classical spin systems and correlation inequalities}, Comm. Math. Phys. 83 (1982), 123--150.
+\bibitem[Br]{Br} J. Bricmont, \emph{The Gaussian inequality for multicomponent rotators}, J. Stat. Phys. 17 (1977), 289--300.
+\bibitem[Ch]{Ch} R. Christie, \emph{Triviality of four-dimensional $\varphi^4$ and Ising scaling limits in Minkowski, de Sitter and anti-de Sitter space}, preprint, 24 December 2026, \url{https://github.com/rchristie95/phi4-triviality-in-desitter-and-minkowski}.
+
+\bibitem[Du]{Du} F. Dunlop, \emph{Correlation inequalities for multicomponent rotators}, Comm. Math. Phys. 49 (1976), 247--256.
+\bibitem[FFS]{FFS} R. Fern\'andez, J. Fr\"ohlich, A. D. Sokal, \emph{Random walks, critical phenomena, and triviality in quantum field theory}, Springer, Berlin, 1992.
+\bibitem[FILS]{FILS} J. Fr\"ohlich, R. Israel, E. H. Lieb, B. Simon, \emph{Phase transitions and reflection positivity. I. General theory and long range lattice models}, Comm. Math. Phys. 62 (1978), 1--34.
+\bibitem[Fr]{Fr} J. Fr\"ohlich, \emph{On the triviality of $\lambda\varphi^4_d$ theories and the approach to the critical point in $d\ge4$ dimensions}, Nuclear Phys. B 200 (1982), 281--296.
+\bibitem[FSS]{FSS} J. Fr\"ohlich, B. Simon, T. Spencer, \emph{Infrared bounds, phase transitions and continuous symmetry breaking}, Comm. Math. Phys. 50 (1976), 79--95.
+\bibitem[Gi]{Gi} J. Ginibre, \emph{General formulation of Griffiths' inequalities}, Comm. Math. Phys. 16 (1970), 310--328.
+\bibitem[Go]{Go} D. Goel, \emph{Continuous phase transition proven for classical XY and Heisenberg magnets in 3D and higher}, preprint, Zenodo, 21 December 2026, doi:10.5281/zenodo.25484460.
+\bibitem[Gr]{Gr} P. Graham, \emph{Sharpness for the XY model in dimensions five and higher}, preprint, Zenodo, 16 December 2026, doi:10.5281/zenodo.25305585.
+\bibitem[Hu]{Hu} K. H\"ubner, \emph{Strict relative bubble growth and spin decay in the three-dimensional Ising model}, preprint, 16 December 2026, \url{https://hexagonmath.org/abs/2612.02410v2}.
+\bibitem[KPV]{KPV} H. Kunz, C.-E. Pfister, P.-A. Vuillermot, \emph{Inequalities for some classical spin vector models}, J. Phys. A 9 (1976), 1673--1683.
+\bibitem[La]{OWR} P. Lammers, \emph{Mini course on mixing and triviality in the XY model}, in: Mini-Workshop: Critical phenomena of the XY model, organised by C. Garban, T. S. Gunaratnam, E. Peltola and D. van Engelenburg, Oberwolfach Rep. 21 (2024), 3036--3037, doi:10.4171/OWR/2024/52.
+
+\bibitem[LY]{LY} I. D'Ambrosio, \emph{Partition function zeros of ferromagnetic classical rotors with any number of components are purely imaginary}, preprint, Zenodo, 2026, doi:10.5281/zenodo.25588600.
+
+\bibitem[Pa]{Pa} R. Panis, \emph{Triviality of the scaling limits of critical Ising and $\varphi^4$ models with effective dimension at least four}, Ann. Probab. 54 (2026), 892--972; arXiv:2309.05797.
+\bibitem[Pk]{Pk} J. Park, \emph{Torus scaling limits and the plateau of the critical weakly coupled $|\varphi|^4$ model in $d\ge4$}, preprint, arXiv:2511.06321, 2025.
+\bibitem[Po]{Po} K. Pohlmeyer, \emph{The Jost--Schroer theorem for zero-mass fields}, Comm. Math. Phys. 12 (1969), 204--211.
+\bibitem[Pr]{Pr} C. J. Preston, \emph{A generalization of the FKG inequalities}, Comm. Math. Phys. 36 (1974), 233--241.
+\bibitem[Qi1]{Qi} Z. Qiu, \emph{Universal rotational invariance of two-point functions in cubic lattice models: Ising, Potts and $O(N)$}, preprint, arXiv:2611.35889, 26 November 2026.
+\bibitem[Qi2]{Qi2} Z. Qiu, \emph{Universal rotational invariance of three-dimensional spin models}, preprint, arXiv:2612.26587, 16 December 2026.
+\bibitem[Sh]{Sh} Y. Shmalo, \emph{Strict power decay of critical Ising correlations in three dimensions}, preprint, Zenodo, 14 December 2026, doi:10.5281/zenodo.25190341.
+\bibitem[Si]{Si} B. Simon, \emph{Correlation inequalities and the decay of correlations in ferromagnets}, Comm. Math. Phys. 77 (1980), 111--126.
+\bibitem[ST]{ST} G. Slade, A. Tomberg, \emph{Critical correlation functions for the 4-dimensional weakly self-avoiding walk and $n$-component $|\varphi|^4$ model}, Comm. Math. Phys. 342 (2016), 675--737; arXiv:1412.2668.
+\bibitem[Wa]{Wa} G. Wang, \emph{Strict infrared decay, non-Gaussianity and rotational invariance in the critical three-dimensional Ising model}, preprint, 16 December 2026, \url{https://hexagonmath.org/abs/2612.02303v2}.
+\end{thebibliography}
+\end{document}
