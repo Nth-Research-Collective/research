@@ -50,6 +50,7 @@ Read the papers. Run the checks. Challenge the results.
 | [Rudyak's conjecture on degree-one maps is false](projects/rudyak-degree-one/) | Algebraic topology; geometric topology | Preprint | [Publication](https://doi.org/10.5281/zenodo.25581375) · [Verification](projects/rudyak-degree-one/verify.py) |
 | [Marked length spectrum rigidity holds outside a set of infinite codimension](projects/marked-length-spectrum-rigidity/) | Differential geometry; dynamical systems | Preprint | [Publication](https://doi.org/10.5281/zenodo.25591651) · [Paper](projects/marked-length-spectrum-rigidity/paper/paper.pdf) |
 | [Every scaling limit of a critical state of the four-dimensional XY and two-component φ⁴ models is Gaussian](projects/on-phi4-gaussian-limits/) | Mathematical physics | Preprint | [Publication](https://doi.org/10.5281/zenodo.25617752) · [Paper](projects/on-phi4-gaussian-limits/paper/paper.pdf) |
+| [Time-symmetric horizons satisfy the hoop inequality β < 25M, and no constant below 13.94 suffices](projects/horizon-hoop-limits/) | General relativity; differential geometry | Preprint | [Publication](https://doi.org/10.5281/zenodo.25621809) · [Verification](projects/horizon-hoop-limits/) |
 
 ## Beyond
 

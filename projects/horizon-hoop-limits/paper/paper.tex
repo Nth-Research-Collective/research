@@ -1,0 +1,869 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amssymb,mathtools,microtype,booktabs,tikz}
+\usetikzlibrary{calc,angles,quotes}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\DeclareMathOperator{\Area}{Area}
+\DeclareMathOperator{\Cut}{Cut}
+\DeclareMathOperator{\diam}{diam}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Cs}{C_*}
+\newcommand{\Pb}{\bar P}
+\newcommand{\bb}{\bar b}
+\newcommand{\Qb}{\bar Q}
+\newcommand{\kz}{k_0}
+\newcommand{\V}{\mathcal V}
+\newcommand{\codeurl}{https://github.com/Nth-Research-Collective/research/tree/main/projects/horizon-hoop-limits}
+
+\title[Hoop bounds for time-symmetric horizons]{Time-symmetric black hole horizons satisfy\\ the hoop inequality $\beta<25M$,\\ and no constant below $13.94$ suffices}
+\author{Ian D'Ambrosio}
+\address{Nth Research Collective}
+\email{ian@nthresearch.org}
+\date{24 December 2026}
+\subjclass[2020]{53C21, 53C22, 83C57, 53C20, 65G30}
+\keywords{hoop conjecture, Birkhoff invariant, apparent horizon, minimal surface, sweepout, distance function}
+
+\begin{document}
+\begin{abstract}
+Gibbons conjectured in 2009 that a horizon in asymptotically flat data of mass $M$ can be swept out by disjoint circles of length at most $4\pi M$. This is a precise form of one half of Thorne's hoop conjecture of 1972. Mantoulidis and Schoen showed in 2014 that the constant $4\pi$ is too small, already for time-symmetric data with nonnegative scalar curvature. Let $\Cs$ be the best constant for the components of the outermost minimal surface in such data. We prove
+\[13.940<\Cs<24.9991 .\]
+The earlier bounds that we know are $13.195$ and $121$. The exact value of $\Cs$ remains unknown. The new bounds come from one question about the two-sphere: how large can $\beta(g)^2/\Area(g)$ be if the first eigenvalue of $-\Delta_g+K_g$ is nonnegative? Here $\beta$ is Birkhoff's invariant. We show that the supremum lies between $3.866$ and $12.433$. For the upper bound we use the level curves of the difference of the distances to two points, measured in a conformal metric of nonnegative curvature. If the two points at maximal distance give a level curve that is too long, then two opposite points of this curve give a better pair. For the lower bound we construct a metric with the symmetries of the doubled equilateral triangle. The proofs are computer-assisted: finitely many inequalities between explicit functions are proved with exact rational arithmetic and with interval arithmetic.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+\subsection{The question}
+Thorne's hoop conjecture \cite{Thorne} says that a horizon forms if and only if a mass $M$ is compacted into a region whose circumference in every direction is at most about $4\pi M$. Gibbons \cite{Gibbons} gave the ``only if'' half a precise form. Let $g$ be a smooth metric on the sphere $S^2$. \emph{Birkhoff's invariant} is
+\begin{equation}\label{beta}
+\beta(g)=\inf_f\ \max_c\ \text{length}_g\,(f^{-1}(c)),
+\end{equation}
+where $f$ runs through the smooth functions on $S^2$ with exactly two critical points. The levels of such a function, other than the two critical points, are disjoint smooth circles. So $\beta(g)$ is the length of the shortest hoop that can be slipped over the sphere. Gibbons conjectured $\beta\le 4\pi M$ for the outermost marginally trapped surface in data of mass $M$ that obey the dominant energy condition.
+
+In the time-symmetric case the data are an asymptotically flat Riemannian three-manifold $(N,\gamma)$ with scalar curvature $R\ge0$, and the horizon is the outermost minimal surface (see Section \ref{sec:reduction}). Let $\Cs$ be the supremum of $\beta(S)/M$ over all such data with mass $M>0$ and all components $S$ of their outermost minimal surface. The Schwarzschild metric has $\beta=4\pi M$. Mantoulidis and Schoen \cite{MS} found data in which the shortest closed geodesic of the horizon is longer than $4\pi M$. So Gibbons' inequality is false even in this case, and their example gives $\Cs\ge 13.195$. Barrow and Gibbons \cite[Section 6]{BG} then proposed a bound by the Brown--York mass of the horizon in place of $M$. Here we keep the mass $M$ and ask for the constant. In the other direction, $\Cs<121$ was proved in \cite{DA}.
+
+\begin{theorem}\label{thm:main}
+Every component $S$ of the outermost minimal surface of time-symmetric asymptotically flat data with nonnegative scalar curvature and mass $M$ satisfies
+\[\beta(S)<24.9991\,M .\]
+There are such data, with connected horizon $S$, for which $\beta(S)>13.940\,M$. So $13.940<\Cs<24.9991$.
+\end{theorem}
+
+Both halves are statements about spheres. Let $\lambda(g)$ be the first eigenvalue of $-\Delta_g+K_g$, where $K_g$ is the Gauss curvature.
+
+\begin{theorem}\label{thm:sphere}
+\textup{(a)} Every smooth metric $g$ on $S^2$ with $\lambda(g)\ge0$ satisfies $\beta(g)^2\le 12.433\,\Area(g)$.
+
+\textup{(b)} There are smooth metrics $g$ on $S^2$ with $\lambda(g)>0$ and $\beta(g)^2>3.866\,\Area(g)$.
+\end{theorem}
+
+Section \ref{sec:reduction} derives Theorem \ref{thm:main} from Theorem \ref{thm:sphere} and known theorems: horizons are stable, their area is at most $16\pi M^2$, and by \cite{MS} each metric with $\lambda(g)>0$ is the metric of a horizon with $16\pi M^2$ as close to its area as we like. This gives the factor $4\sqrt\pi$ between $\beta/\sqrt{\Area}$ and $\beta/M$.
+
+\subsection{Known bounds}
+Table \ref{tab:known} lists the bounds that we know.
+\begin{table}[ht]
+\caption{Bounds for $\beta/M$ on time-symmetric horizons. Lower bounds are values of examples.}\label{tab:known}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Bound & Class & Source\\
+\midrule
+$\Cs\ge13.195$ & all & from the example of \cite{MS}, 2014\\
+$\Cs>13.940$ & all & this paper\\
+$\beta\le 8\pi M\approx25.133M$ & axisymmetric & \cite[Prop.~1]{RGC}, 2013\\
+$\beta\le15.75M$ & $K\ge0$ & from \cite[Thm.~1]{Tre}, 1985\\
+$\beta<121M$ & all & \cite{DA}, 2026\\
+$\beta<24.9991M$ & all & this paper\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Reiris and Gabach Clement \cite{RGC} prove $\beta^2\le4\pi\Area$ for axisymmetric stable horizons. They consider maximal data, which need not be time-symmetric. For a convex surface in $\R^3$, Treibergs \cite{Tre} finds a direction in which all plane sections have length at most $(\pi^2/2)^{1/2}\Area^{1/2}$. Each metric with $K>0$ on $S^2$ is the metric of such a surface, and metrics with $K\ge0$ are limits of these. With the Riemannian Penrose inequality this gives the bound for $K\ge0$. A stable minimal sphere can have regions of negative curvature, and then this argument is not available. We found no earlier bound between $121M$ and ours without a condition of symmetry or curvature.
+
+The present paper replaces two bounds of \cite{DA}: $\beta<121M$, and $\beta(g)<16.98\Area(g)^{1/2}$ for $\lambda(g)\ge0$. By Theorem \ref{thm:sphere}(a) the second one becomes $\beta(g)<3.527\Area(g)^{1/2}$. The theorem of \cite{DA} on the arms of horizons is not replaced.
+
+For $K>0$, Birkhoff's invariant is the length of the shortest closed geodesic (Calabi and Cao, see \cite[Section 1]{AMM}). The Calabi--Croke conjecture says that this length is at most $(2\sqrt3)^{1/2}\Area^{1/2}$, the value in the limit of the doubled equilateral triangle. The metrics of Theorem \ref{thm:sphere}(b) have $\beta^2/\Area>3.866>2\sqrt3$. This does not touch the conjecture, because we do not control closed geodesics and do not have $K>0$.
+
+\subsection{The idea of the lower bound}
+Let $A,B,C$ be three points of a sphere. The circles of a sweepout are ordered, so one circle meets one of the points and separates the other two, up to a small error. If $A,B,C$ are the corners of a sphere that looks like a doubled triangle, this circle runs from a corner to the opposite side and back. So $\beta$ is at least twice the distance from a corner to the opposite side. This estimate is contained in work of Ambrozio, Miranda and Montezuma \cite{AMM}. For the flat doubled triangle it gives $\beta^2/\Area\ge2\sqrt3$.
+
+The condition $\lambda(g)\ge0$ is weaker than $K_g\ge0$. It holds if $g=e^{-2v}h$ for a metric $h$ whose curvature satisfies $K_h\ge|\nabla v|^2_h$. So a varying factor $e^{-v}$ costs curvature in $h$. We look for $h$ and $v$ such that all shortest paths from a corner to the opposite side have nearly the same length. A numerical search finds such a pair. We then replace it by piecewise polynomial functions with rational coefficients, and a function with gradient at most $\kappa$ proves the lower bound for the distance. The program checks the conditions of Proposition \ref{prop:lower} exactly.
+
+\subsection{The idea of the upper bound}
+If $\lambda(g)\ge0$, there is a conformal metric $h=e^{2v}g$ with $K_h\ge|\nabla v|_h^2\ge0$. Take two points $x_1,x_2$ and let $a,b$ be their distance functions for $h$. We sweep out $S^2$ by the curves $\{a-b=t\,d(x_1,x_2)\}$. For the round sphere and antipodal points these are the parallels. For the flat doubled triangle and two corners, the curve $t=0$ is the doubled altitude, with $\text{length}^2=2\sqrt3\Area$.
+\begin{enumerate}
+\item Because $K_h\ge0$, each curve is a single circle, and it is a graph in polar coordinates around $x_1$ and around $x_2$ (Section \ref{sec:levels}).
+\item On each shortest path from $x_1$ or $x_2$ to the curve, the inequality $K_h\ge|\nabla v|^2$ bounds the length element of the curve for $g$ by the area element for $g$. We prove an explicit bound (Section \ref{sec:ray}).
+\item The curve closes up. So the integral of $dU$ along the curve vanishes for each function $U$ of the distances and the angles. This gives one free function in the estimate, and a linear program chooses it (Section \ref{sec:level}).
+\item The part of the sphere on each side of the curve can be mapped onto a flat cone without increasing distances. So a long curve must stay close to both points (Section \ref{sec:flat}).
+\end{enumerate}
+For a pair at maximal distance these curves cannot give a constant below $8\pi\approx25.133$ (Proposition \ref{prop:limit}). The obstacle is a sphere that looks like a doubled round disc, with $x_1$ and $x_2$ at the two centres. Then the flat cone shows that opposite points $z,z'$ of the long curve are almost as far apart as $x_1$ and $x_2$. All the curvature is near the curve, so there is much curvature near $z$ and $z'$. This makes the estimate for the new pair $z,z'$ better (Section \ref{sec:opposite}). Section \ref{sec:proof} joins the levels of the pairs into one sweepout.
+
+\subsection{What the computer proves}\label{ss:computer}
+The geometry is proved by hand. The computer proves five statements (C1)--(C5) about explicit functions and numbers:
+\begin{itemize}
+\item (C1), (C2), (C3) in Section \ref{sec:ray}: inequalities for explicit functions of one or two variables, and a finite list of points that dominates all rays;
+\item (C4) in Section \ref{sec:proof}: for each level $t$ and each value of one integral $T$, a choice of the function $U$ that gives the constant $12.433$;
+\item (C5) in Section \ref{sec:lower}: the conditions on the metric of the lower bound.
+\end{itemize}
+Section \ref{sec:programs} describes the programs, the arithmetic, the run times and the tests that must fail. The programs and certificates are at
+\begin{center}\footnotesize\url{\codeurl}.\end{center}
+Theorem \ref{thm:sphere}(a) uses (C1)--(C4). Theorem \ref{thm:sphere}(b) uses only (C5).
+
+\section{From horizons to spheres}\label{sec:reduction}
+
+\subsection{Horizons}\label{ss:horizon}
+Let $(N,\gamma)$ be a smooth, complete, asymptotically flat three-manifold with $R\ge0$. It may have a compact boundary that consists of minimal surfaces. We choose one end, and $M$ is its ADM mass. By \cite[Lemma 4.1]{HI} the region outside of all compact minimal surfaces is an \emph{exterior region}: it is connected and asymptotically flat, its boundary $\Sigma$ is a finite union of smooth embedded minimal two-spheres, it contains no other compact minimal surface, and $\Sigma$ minimizes area in its homology class in this region. The surface $\Sigma$ is the \emph{outermost minimal surface}. If it is not empty, then the Riemannian Penrose inequality, in the form for a boundary with several components \cite[Thms.~1 and 19]{Bray}, says
+\begin{equation}\label{penrose}
+\Area(\Sigma)\le16\pi M^2 .
+\end{equation}
+
+\begin{lemma}\label{lem:reduction}
+\textup{(a)} If $S$ is a component of $\Sigma$ with induced metric $g$, then $\lambda(g)\ge0$ and $\Area(g)\le16\pi M^2$.
+
+\textup{(b)} If $g$ is a smooth metric on $S^2$ with $\lambda(g)>0$, then $\Cs\ge4\sqrt\pi\,\beta(g)/\sqrt{\Area(g)}$. More precisely, for each $m>0$ with $16\pi m^2>\Area(g)$ there are data as above of mass $m$ whose outermost minimal surface is connected and isometric to $(S^2,g)$.
+\end{lemma}
+\begin{proof}
+(a) Let $\varphi\ge0$ be a smooth function on $S$, and move $S$ with normal speed $\varphi$ into the exterior region. The area does not decrease, because $\Sigma$ is minimizing. So the second variation gives $\int_S|\nabla\varphi|^2\ge\int_S(\operatorname{Ric}(\nu,\nu)+|A|^2)\varphi^2$, where $\nu$ is the unit normal and $A$ is the second fundamental form. By the Gauss equation for a minimal surface, $\operatorname{Ric}(\nu,\nu)+|A|^2=\frac12(R+|A|^2)-K$. So $\int_S|\nabla\varphi|^2+K\varphi^2\ge0$ for all $\varphi\ge0$. The first eigenfunction of $-\Delta+K$ is positive, so $\lambda(g)\ge0$. The area bound is \eqref{penrose}.
+
+(b) This is \cite[Theorem 2.1]{MS}. It gives data with $R\ge0$ that are the Schwarzschild metric of mass $m$ outside of a compact set, with minimal boundary isometric to $(S^2,g)$, and foliated by mean convex spheres. By the maximum principle there is no other closed minimal surface \cite[remark after Theorem 2.1]{MS}. So the boundary is the outermost minimal surface. Let $16\pi m^2$ tend to $\Area(g)$.
+\end{proof}
+
+As in \cite{MS}, the data in (b) have the horizon as boundary.
+
+\begin{remark}\label{rem:mots}
+Theorem \ref{thm:sphere}(a) also applies to data that are not time-symmetric. Let $S$ be a spherical stable marginally outer trapped surface in data that satisfy the dominant energy condition. Then $\lambda(g)\ge0$ by the argument of Galloway and Schoen \cite[(2.12) and Remark 1 of the last section]{GS}. So $\beta(S)^2\le12.433\Area(S)$. This is not a bound by the mass, because \eqref{penrose} is about minimal surfaces.
+\end{remark}
+
+\begin{proof}[Proof of Theorem \ref{thm:main} from Theorem \ref{thm:sphere}]
+For the upper bound, $\beta(S)\le\sqrt{12.433\,\Area(S)}\le4\sqrt{12.433\pi}\,M<24.99902\,M$. For the lower bound take $g$ as in Theorem \ref{thm:sphere}(b), in the sharper form \eqref{ratio} below. Then $4\sqrt\pi\,\beta(g)/\sqrt{\Area(g)}>13.9405$, and Lemma \ref{lem:reduction}(b) gives data with $\beta(S)>13.940\,M$.
+\end{proof}
+
+\subsection{Sweepouts}
+In Section \ref{sec:proof} we construct a family of curves that is only continuous and whose members can cross. The next lemma turns it into the disjoint circles in \eqref{beta}. The length of a continuous curve is its total variation.
+
+\begin{lemma}\label{lem:sweep}
+Let $g$ be a smooth metric on $S^2$ and let $F\colon S^1\times[0,1]\to S^2$ be continuous. Suppose that $F(\cdot,0)$ and $F(\cdot,1)$ are constant, that the induced map from the two-sphere $S^1\times[0,1]/\!\sim$ to $S^2$ has degree $\pm1$, and that each curve $F(\cdot,\sigma)$ has $g$-length at most $L$. Then $\beta(g)\le L$.
+\end{lemma}
+\begin{proof}
+Embed $(S^2,g)$ isometrically in some $\R^k$. Extend $F$ to $S^1\times\R$ by the constant curves, and let $F_\delta$ be the convolution of $F$ with a smooth probability density on $S^1\times\R$ with support of size $\delta$. The total variation of an average of curves is at most the average of the total variations. So each curve of $F_\delta$ has length at most $L$ in $\R^k$. For small $\delta$ the map $F_\delta$ is uniformly close to $F$, and we compose it with the nearest point projection to $S^2$. This changes lengths by a factor at most $1+\eps$, where $\eps\to0$ for $\delta\to0$. We get a smooth family of curves of length less than $L+2\eps L$, constant near both ends, of degree $\pm1$. Join the two constant curves by a path of constant curves. This gives a map $S^1\times S^1\to S^2$ of degree $\pm1$. By a theorem of Chambers, Chambers, de Mesmay, Ophelders and Rotman \cite[Theorem 1.3]{CCMOR} there is a diffeomorphism $\Phi$ from the round sphere to $S^2$ such that the image of each parallel has $g$-length less than $L+2\eps L$. Let $z$ be the height function of the round sphere. Then $z\circ\Phi^{-1}$ has exactly two critical points, and its levels are the images of the parallels. So $\beta(g)\le L+2\eps L$ for every $\eps>0$.
+\end{proof}
+
+\section{The lower bound}\label{sec:lower}
+
+\subsection{Three points}
+\begin{lemma}\label{lem:three}
+Let $A,B,C$ be distinct points of $(S^2,g)$. Let $l_A$ be the infimum of the lengths of the simple loops through $A$ that separate $B$ from $C$, and define $l_B,l_C$ in the same way. Then $\beta(g)\ge\min(l_A,l_B,l_C)$.
+\end{lemma}
+\begin{proof}
+Let $f$ have exactly two critical points. Suppose first that $f(A),f(B),f(C)$ are distinct, and that $f(A)$ is the middle one. Then $\{f=f(A)\}$ is a simple loop through $A$, and it separates $\{f<f(A)\}$ from $\{f>f(A)\}$. So its length is at least $l_A$. Now suppose that a level contains two or three of the points. This level is a circle. Keep one of its points, say $A$, and push the circle a little off the others, such that $B$ and $C$ are on different sides afterwards. This changes the length by less than any given $\delta>0$. So every $f$ has a level of length at least $\min(l_A,l_B,l_C)-\delta$.
+\end{proof}
+Loops through a corner that separate the two other corners were used by Sabourau \cite[Section 6]{Sab} for the area of spheres near the doubled triangle. We use Lemma \ref{lem:three} only through its corollary: if $A,B,C$ are the corners of an embedded triangle, then $\beta$ is at least twice the least distance from a corner to the opposite side, because a loop through $A$ that separates $B$ from $C$ meets the side $BC$. This corollary also follows from \cite[Theorem A and Proposition 2.5]{AMM}. We do not claim it as new.
+
+\subsection{The surface and the data}
+Let $\mathcal D$ be the flat triangle with corners $A=(0,0)$, $B=(1,0)$, $C=(\frac12,\frac{\sqrt3}2)$, and let $X$ be its double, a sphere with three cone points of angle $2\pi/3$. It is a Riemann surface: $z=x+iy$ and its reflections are charts away from the corners, and $\zeta=z^3$ is a chart at $A$, and similarly at $B$ and $C$. The group $G$ of order $12$, generated by the symmetries of $\mathcal D$ and the exchange of the two faces, acts on $X$. Let $\mathcal F$ be the triangle with corners $A$, $E=(\frac12,0)$ and $O=(\frac12,\frac1{2\sqrt3})$. The twelve images of $\mathcal F$ cover $X$ (Figure \ref{fig:triangle}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=6.2]
+\coordinate (A) at (0,0);\coordinate (B) at (1,0);\coordinate (C) at (0.5,0.8660);
+\coordinate (E) at (0.5,0);\coordinate (O) at (0.5,0.2887);\coordinate (H) at (0.75,0.4330);\coordinate (K) at (0.25,0.4330);
+\fill[gray!35] (A)--(E)--(O)--cycle;
+\fill[gray!14] (E)--(B)--(O)--cycle;
+\fill[gray!14] (B)--(H)--(O)--cycle;
+\draw[thick] (A)--(B)--(C)--cycle;
+\draw[thin] (A)--(H) (B)--(K) (C)--(E);
+\draw[dashed] (0.13,0)--(0.13,0.0751);
+\node[left] at (A) {$A$};\node[right] at (B) {$B$};\node[above] at (C) {$C$};
+\node[below] at (E) {$E$};\node[above left] at (O) {$O$};\node[right=2pt] at (H) {$H$};
+\node at (0.36,0.085) {$\mathcal F_1=\mathcal F$};\node at (0.64,0.085) {$\mathcal F_2$};\node at (0.72,0.27) {$\mathcal F_3$};
+\node[below] at (0.13,0) {$x_0$};
+\end{tikzpicture}
+\caption{One face of $X$. The metric is given on $\mathcal F=\mathcal F_1$ and continued by reflections. The half triangle $ABH$ is $\mathcal F_1\cup\mathcal F_2\cup\mathcal F_3$. The dashed line is the tip line $x=x_0$, not to scale.}\label{fig:triangle}
+\end{figure}
+
+On $\mathcal F\setminus\{A\}$ we use the coordinates $t=\log(2x)\le0$ and $s=\sqrt3\,y/x\in[0,1]$. The edge $AE$ is $s=0$, the edge $AO$ is $s=1$, and the edge $EO$ is $t=0$. With $r=|z|$ we have $r^2=x^2(1+s^2/3)$, and
+\begin{equation}\label{coords}
+x f_x=f_t-sf_s,\quad xf_y=\sqrt3f_s,\quad x^2\Delta f=f_{tt}-2sf_{ts}+(3+s^2)f_{ss}+2sf_s-f_t .
+\end{equation}
+
+\emph{Data.} Let $t_0\le-1$ and $x_0=\frac12e^{t_0}$, so $x_0<\frac14$. Divide the rectangle $[t_0,0]\times[0,1]$ into cells by a grid. Let $Z$ and $v$ be $C^1$ functions on the rectangle that are polynomials in each cell. Let $d_1,d_2,d_3$ be continuous functions on the rectangle that are polynomials in each cell. For $x<x_0$ let $Z=Z_0$ be constant and $v=0$. On $\mathcal F$ define
+\begin{equation}\label{gdef}
+h=r^4e^{2Z}(dx^2+dy^2),\qquad g=e^{-2v}h,
+\end{equation}
+and continue $Z,v,h,g$ to $X$ by the group $G$.
+
+\emph{Conditions.} Let $\kappa,\tau>0$.
+\begin{itemize}
+\item[(S)] In each cell, $-x^2\Delta Z\ge(v_t-sv_s)^2+3v_s^2$, that is $-\Delta Z\ge|\nabla v|^2$. The inequality is strict on at least one cell.
+\item[(M)] $Z_s\le0$ on $s=0$, and $4Z_s-Z_t\ge0$ on $s=1$, and $(1+\frac{s^2}3)(Z_t-sZ_s)+2\ge0$ on $t=0$.
+\item[(T)] On $t=t_0$: $Z=Z_0$, $Z_t\le0$ and $v=0$.
+\item[(D)] In each cell and for $c=1,2,3$: $|\nabla d_c|_g\le\kappa$, that is
+\[(\partial_td_c-s\,\partial_sd_c)^2+3(\partial_sd_c)^2\le\kappa^2\,\tfrac1{64}e^{6t}(1+\tfrac{s^2}3)^2e^{2(Z-v)}.\]
+\item[(G)] $d_1=0$ on $t=t_0$, $d_1=d_2$ on $t=0$, $d_2=d_3$ on $s=1$, $d_3\ge\tau$ on $s=0$, and $d_2,d_3\ge\tau$ on $t=t_0$.
+\end{itemize}
+
+\begin{proposition}\label{prop:lower}
+If these conditions hold, then for every $\eps>0$ there is a smooth metric $g'$ on $S^2$ with $\lambda(g')>0$ and
+\[\frac{\beta(g')^2}{\Area(g')}\ge\frac{4\tau^2}{\kappa^2\Area(X,g)}-\eps .\]
+\end{proposition}
+
+\subsection{Proof of Proposition \ref{prop:lower}}
+\emph{Step 1: the corners.} In the chart $\zeta=z^3$ we have $|dz|^2=|d\zeta|^2/(9r^4)$. So $h=\frac19e^{2Z}|d\zeta|^2$. The four images of $\{x<x_0\}$ around $A$ form, with $A$, an open neighbourhood $U_A$ on which $h=g=\frac19e^{2Z_0}|d\zeta|^2$ is smooth and flat. The same holds at $B$ and $C$. Because $x_0<\frac14$, the closures of $U_A,U_B,U_C$ are disjoint, and the closure of $U_A$ does not meet the side $BC$. The functions $Z$ and $v$ are Lipschitz on $X$.
+
+\emph{Step 2: the curvature inequality in the weak sense.} Let $\hat g$ be a metric of curvature $1$ in the conformal class of $X$, and write $h=e^{2\psi}\hat g$. Then $\psi$ and $v$ are Lipschitz functions on the round sphere. We claim: for every Lipschitz function $\eta\ge0$,
+\begin{equation}\label{weak}
+\int\bigl(\eta+\langle\nabla\psi,\nabla\eta\rangle-|\nabla v|^2\eta\bigr)\,dA_{\hat g}\ \ge0 ,
+\end{equation}
+and for $\eta=1$ the inequality is strict. For smooth functions \eqref{weak} says $K_h\ge|\nabla v|^2_h$.
+
+By a partition of unity we may assume that the support of $\eta$ lies in one chart domain $U$. Either $U$ is $U_A$, $U_B$ or $U_C$, or $U$ is an open set without corners with the chart $z$. In the chart $h=e^{2\omega}|dw|^2$, and the left side of \eqref{weak} is $\int_U(\langle\nabla\omega,\nabla\eta\rangle-|\nabla v|^2\eta)\,dw$ with flat gradients, because $\hat g$ has curvature $1$ and $\eta$ has compact support in $U$. In $U_A$ the function $\omega$ is constant and $v=0$, so the integral is $0$. In a chart $z$ we have $\omega=2\log r+Z$, where $r$ is the distance to the corner that belongs to the image of $\mathcal F$. The images of the cells cut $U$ into pieces. By Green's formula, and because $\log r$ is harmonic,
+\[\int_U\langle\nabla\omega,\nabla\eta\rangle=\sum_{\text{pieces}}\Bigl(\int(-\Delta Z)\,\eta+\int_{\partial}\partial_n\omega\,\eta\Bigr),\]
+with the outward normal $n$ of each piece. Inside the pieces $-\Delta Z\ge|\nabla v|^2$ by (S). At an edge between two cells of one image of $\mathcal F$ the two boundary terms cancel, because $Z$ is $C^1$. At an image of an edge of $\mathcal F$ the two sides are mirror images, so the two terms are equal. By \eqref{coords} the outward derivative of $\omega$ is
+\[-\frac{\sqrt3Z_s}x\ \text{ on }s=0,\qquad\frac{4Z_s-Z_t}{2x}\ \text{ on }s=1,\qquad\frac1x\Bigl(\frac2{1+s^2/3}+Z_t-sZ_s\Bigr)\ \text{ on }t=0,\]
+and all three are $\ge0$ by (M). At a tip line the contributions of $2\log r$ from the two sides cancel, because $\log r$ is smooth there. The function $Z$ is constant on the side $x<x_0$, and from the side $x>x_0$ it contributes $-Z_t/x\ge0$ by (T). This proves \eqref{weak}. For $\eta=1$ it is strict, because (S) is strict on one cell. So $\int|\nabla v|^2dA_{\hat g}<4\pi$.
+
+\emph{Step 3: smooth metrics.} Let $\chi$ be a smooth probability density on $SO(3)$ with support near the identity, and put
+\[\psi'(p)=\int\psi(\rho p)\chi(\rho)\,d\rho,\qquad v'(p)=\int v(\rho p)\chi(\rho)\,d\rho .\]
+These functions are smooth. Each pair $(\psi\circ\rho,v\circ\rho)$ satisfies \eqref{weak}, because $\rho$ is an isometry of $\hat g$. We integrate over $\rho$. By the Cauchy--Schwarz inequality $|\nabla v'|^2\le\int|\nabla(v\circ\rho)|^2\chi\,d\rho$. So $1-\hat\Delta\psi'\ge|\nabla v'|^2$ at every point, and the integral of the difference is at least $4\pi-\int|\nabla v|^2dA_{\hat g}>0$. Let $h'=e^{2\psi'}\hat g$ and $g'=e^{-2v'}h'$. Then $K_{h'}\ge|\nabla v'|^2_{h'}$, with strict inequality somewhere. For $u=e^{v'}$ the conformal change formulas give
+\[(-\Delta_{g'}+K_{g'})u=e^{3v'}\bigl(K_{h'}-|\nabla v'|_{h'}^2\bigr)\ge0 ,\]
+and the left side is not identically $0$. Multiply by the positive first eigenfunction and integrate: $\lambda(g')>0$.
+
+The functions $\psi$ and $v$ are continuous. So for each $\delta>0$ we can choose $\chi$ such that $g'$-lengths are at least $e^{-\delta}$ times $g$-lengths, and $\Area(g')\le e^{2\delta}\Area(X,g)$.
+
+\emph{Step 4: the distance from $A$ to $BC$.} We claim that every curve from $A$ to a point of the side $BC$ has $g$-length at least $\tau/\kappa$. Let $H$ be the midpoint of $BC$. The triangle $ABH$ is the union of $\mathcal F_1=\mathcal F$, its mirror image $\mathcal F_2$ in the line $EO$, and the mirror image $\mathcal F_3$ of $\mathcal F_2$ in the line $BO$. We carry the coordinates $(t,s)$ along. Define $d=d_c$ on the part $t\ge t_0$ of $\mathcal F_c$. By (G) it is continuous on $ABH$ outside of $U_A$ and $U_B$. Continue $d$ to $\Omega=X\setminus(U_A\cup U_B\cup U_C)$ by the exchange of the faces and by the reflection in the line $AH$. Both are isometries of $g$. Then $d=0$ on $\partial U_A$, and $d\ge\tau$ on $\partial U_B$, on $\partial U_C$ and on $BC\cap\Omega$. On the image of each cell $d$ is a $C^1$ function with $|\nabla d|_g\le\kappa$. So $d$ is Lipschitz with constant $\kappa$ along curves in $\Omega$. (Let $\alpha$ be a Lipschitz curve in $\Omega$. For almost every parameter $\sigma$ both $\alpha'(\sigma)$ and $(d\circ\alpha)'(\sigma)$ exist, and $\alpha(\sigma_k)$ lies in one fixed cell for a sequence $\sigma_k\to\sigma$. In this cell $d$ is a polynomial, so $|(d\circ\alpha)'(\sigma)|\le\kappa|\alpha'(\sigma)|_g$.)
+
+Let $\alpha$ be a curve from $A$ to a point of $BC$. Let $\sigma_1$ be the first parameter at which $\alpha$ meets $BC\cup\overline{U_B}\cup\overline{U_C}$, and let $\sigma_0<\sigma_1$ be the last parameter before it in $\overline{U_A}$. Between them $\alpha$ lies in $\Omega$, and $d$ grows from $0$ to at least $\tau$. So the length is at least $\tau/\kappa$.
+
+\emph{Step 5: conclusion.} Let $c$ be a simple loop through $A$ that separates $B$ from $C$. It meets the side $BC$. By Step 4 its $g$-length is at least $2\tau/\kappa$. The rotations of the triangle are isometries of $g$, so the same holds at $B$ and $C$. By Step 3 and Lemma \ref{lem:three}, $\beta(g')\ge2e^{-\delta}\tau/\kappa$ and $\beta(g')^2/\Area(g')\ge4e^{-4\delta}\tau^2/(\kappa^2\Area(X,g))$. Let $\delta\to0$. \qed
+
+\subsection{The certificate}\label{ss:cert}
+The area of $X$ is twelve times the area of $\mathcal F$. As $dx\,dy=\frac{x^2}{\sqrt3}\,dt\,ds$,
+\begin{equation}\label{area}
+\Area(X,g)=12\Bigl[\int_{t_0}^0\!\!\int_0^1\frac{e^{6t}}{64\sqrt3}\Bigl(1+\frac{s^2}3\Bigr)^2e^{2(Z-v)}\,ds\,dt+\frac{56}{45}\,\frac{x_0^6\,e^{2Z_0}}{6\sqrt3}\Bigr].
+\end{equation}
+
+\medskip
+\noindent\textbf{(C5)} \emph{There are data as above that satisfy \textup{(S), (M), (T), (D), (G)} with}
+\begin{equation}\label{ratio}
+\begin{gathered}
+\tau\ge0.99999939,\qquad\kappa\le1.000031,\qquad\Area(X,g)\le1.03452652,\\
+\frac{4\tau^2}{\kappa^2\Area(X,g)}>3.86625 .
+\end{gathered}
+\end{equation}
+
+\medskip
+The data are $64\times16$ cells with $t_0=-\frac{398}{64}$. The functions $Z,v$ are bicubic Hermite functions, and $d_1,d_2,d_3$ have degree $(2,2)$ in each cell. All coefficients are rational numbers, stored as integers. They were found by a floating-point optimisation, which is not part of the proof. The program \texttt{check\_metric.py} proves (C5) as follows.
+\begin{itemize}
+\item It writes each polynomial on a cell in the Bernstein basis: $p=\sum p_kB_k$ with $B_k\ge0$ and $\sum B_k=1$. So $\min p_k\le p\le\max p_k$, and the mean of the $p_k$ is the mean value of $p$.
+\item For (S) let $L_k,q_{1,k},q_{2,k}$ be the coefficients of $-x^2\Delta Z$, $v_t-sv_s$ and $v_s$, all in degree $(3,3)$. The program checks $L_k\ge q_{1,k}^2+3q_{2,k}^2$ in rational arithmetic. By Jensen's inequality this gives (S). The least difference is about $3.8\cdot10^{-6}$. It is positive, so (S) is strict.
+\item (M), (T) and (G) are sign conditions and equalities for coefficients on edges, checked in rational arithmetic.
+\item For (D) and the area it cuts a cell until $E=6t+2(Z-v)$ varies by at most $\frac18$. With $x=E-E_c$ it uses
+\[1+x+\tfrac{x^2}2+\tfrac{x^3}6\ \le\ e^x\ \le\ 1+x+\tfrac{x^2}2+\tfrac{x^3}6+\tfrac{x^4}{24}e^{\max(x,0)},\]
+and bounds the quotient of the two sides of (D) by the largest quotient of coefficients. Exponentials are computed in ball arithmetic.
+\end{itemize}
+
+\begin{proof}[Proof of Theorem \ref{thm:sphere}\textup{(b)}]
+Proposition \ref{prop:lower} and (C5) give smooth metrics $g'$ with $\lambda(g')>0$ and $\beta(g')^2/\Area(g')>3.86625$. Then $4\sqrt\pi\,\beta(g')/\sqrt{\Area(g')}>13.9405$.
+\end{proof}
+
+\section{The level curves of a difference of distances}\label{sec:levels}
+
+\subsection{The metric $h$}\label{ss:h}
+Sections \ref{sec:levels} to \ref{sec:proof} prove the upper bound. They do not use Section \ref{sec:lower}, and the letters $t,s,r,Z,\tau$ get new meanings. Table \ref{tab:symbols} lists the main symbols. From here on $g$ is a smooth metric on $S^2$ with $\lambda=\lambda(g)\ge0$. Let $u>0$ be the first eigenfunction, $-\Delta_gu+K_gu=\lambda u$. Put $v=\log u$ and $h=u^2g$. Then
+\begin{equation}\label{Kh}
+K_h=u^{-2}(K_g-\Delta_g\log u)=u^{-2}(\lambda+|\nabla v|_g^2)\ \ge\ |\nabla v|_h^2\ \ge0 .
+\end{equation}
+This conformal metric is a standard tool, see \cite[(1.7)]{Xu}. We write $K$, $dA$, $d(\cdot,\cdot)$, gradients and lengths for $h$. Quantities of $g$ carry an index. So
+\begin{equation}\label{gfromh}
+L_g(c)=\int_ce^{-v}ds,\qquad\Area(g)=\int e^{-2v}dA .
+\end{equation}
+We may multiply $u$ by a constant. This scales $h$ and changes neither $g$ nor \eqref{Kh}. We write $dK=K\,dA$. By Gauss--Bonnet the total mass of $dK$ is $4\pi$. A \emph{shortest path} is a minimizing geodesic for $h$.
+
+\begin{table}[ht]
+\caption{Symbols in Sections \ref{sec:levels} to \ref{sec:proof}.}\label{tab:symbols}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Symbol & meaning & defined in\\
+\midrule
+$h=u^2g$, $v=\log u$ & conformal metric with $K_h\ge|\nabla v|_h^2$ & \eqref{Kh}\\
+$a,b$; $c_t$ & distances to $x_1,x_2$; level curve $\{a-b=t\}$ & Section \ref{ss:pair}\\
+$I$, $\Lambda$ & angle and size of the triangle $x_1,x_2,x$ at a point $x\in c_t$ & \eqref{I}, \eqref{PQM}\\
+$J$; $P,Q,y$ & Jacobi function; state of a shortest path at its end & \eqref{jacobi}, \eqref{state}\\
+$Z,X,Y$ & $1/P,\ Q/P,\ y/P$ & \eqref{XYZ}\\
+$w$; $\zeta$ & $\sqrt{1-X}$; $-v'J$ & Lemma \ref{lem:cone}, \eqref{ode}\\
+$e,k$; $\kz$, $L$ & $y-1$, $e^2/(1-P)$; data of the body barrier & \eqref{bars}, Lemma \ref{lem:body}\\
+$c$ & $1/\cos^2I$ & Section \ref{sec:level}\\
+$U$; $q_1,\dots,q_4$ & free function; multipliers in the bound for one level & \eqref{U}, \eqref{price}\\
+$T_1,T_2$ & integrals of $\cos I\,ds/a$ and $\cos I\,ds/b$ over $c_t$ & \eqref{T}\\
+$\bar b_D(t,T)$ & upper bound for $b$ on $c_t$ if the diameter is at most $D$ & Corollary \ref{cor:cap}\\
+$u_x(R)$ & mean of $K(B_x(r))$ over $0<r<R$ & \eqref{ux}\\
+$D_i,R_i,S_i$; $D_*,S_*$ & numbers for the second pair; their maxima & \eqref{DRS}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{A pair of points}\label{ss:pair}
+Let $x_1\ne x_2$ be two points. In this section and in Sections \ref{sec:ray} to \ref{sec:flat} we scale $h$ such that $d(x_1,x_2)=1$. Put
+\[a=d(x_1,\cdot),\quad b=d(x_2,\cdot),\quad f=a-b,\quad c_t=\{f=t\}\quad(-1<t<1).\]
+So $|f|\le1$ and $a+b\ge1$. We do not assume that $x_1,x_2$ is a pair at maximal distance. If it is one, we say \emph{farthest pair}. Then $a,b\le1$, and so on $c_t$
+\begin{equation}\label{far}
+b=a-t\le1-t,\qquad a=b+t\le1+t .
+\end{equation}
+
+Let $|f(x)|<1$ and let $\varphi\in[0,\pi]$ be the angle at $x$ between a shortest path to $x_1$ and one to $x_2$. By Toponogov's theorem \cite[Theorem 8.14]{AKP}, $\varphi$ is at least the angle of the plane triangle with sides $a,b,1$. By the law of cosines
+\begin{equation}\label{angle}
+\sin^2\frac\varphi2\ \ge\ \frac{1-(a-b)^2}{4ab}\ >0 .
+\end{equation}
+
+\begin{lemma}\label{lem:circles}
+For $-1<t<1$ the set $c_t$ is a rectifiable Jordan curve. It separates $\{f<t\}$ from $\{f>t\}$, and locally it is a Lipschitz graph. There is a homeomorphism $S^1\times(-1,1)\to\{|f|<1\}$ that maps $S^1\times\{t\}$ onto $c_t$.
+\end{lemma}
+For a sphere and $t=0$ this is known \cite[Proposition 12]{HPV}.
+\begin{proof}
+Let $|f(x)|<1$. Let $\mathcal A,\mathcal B$ be the closed sets of unit directions at $x$ of the shortest paths to $x_1$ and to $x_2$. By \eqref{angle} they are disjoint.
+
+\emph{They do not interlace.} Suppose that $\alpha_1,\beta_1,\alpha_2,\beta_2$ are in cyclic order with $\alpha_i\in\mathcal A$ and $\beta_i\in\mathcal B$. The shortest paths to $x_1$ in the directions $\alpha_1,\alpha_2$ meet only at $x$ and $x_1$. So they form a Jordan curve $\mathcal J$, and $\beta_1,\beta_2$ point to different sides of it. The point $x_2$ is not on $\mathcal J$, because otherwise $a=b+1$. So one of the paths to $x_2$ starts on the side that does not contain $x_2$, and it meets $\mathcal J$ at a point $y\ne x$. If $y\ne x_1$, then $y$ is an inner point of a shortest path to $x_1$, and also of the path to $x_2$. A shortest path from $x$ is the only shortest path from $x$ to each of its inner points. So the two paths agree near $x$, which is impossible. If $y=x_1$, then $b=a+1$, which is excluded.
+
+So $\mathcal B$ lies in one component of $S^1\setminus\mathcal A$. Let $I_{\mathcal B}$ be the shortest closed arc in this component that contains $\mathcal B$. Let $e$ be its midpoint and $l<\pi$ its half-length. Then $\langle e,\beta\rangle\ge\cos l>\max_{\mathcal A}\langle e,\cdot\rangle$ for $\beta\in\mathcal B$. Limits of shortest paths are shortest paths. So there are a smooth vector field $E$ near $x$ and $\delta>0$ with $\langle E,\beta\rangle\ge\langle E,\alpha\rangle+\delta$ for all directions $\alpha,\beta$ of shortest paths to $x_1$ and $x_2$ at all points near $x$. This condition is convex in $E$. So a partition of unity gives a smooth field $E$ on $\{|f|<1\}$ and a positive continuous function $\delta$ with the same property. By the first variation formula, the one-sided derivative of $f$ along $E$ is
+\begin{equation}\label{fgrowth}
+-\max_{\alpha\in\mathcal A}\langle E,\alpha\rangle+\max_{\beta\in\mathcal B}\langle E,\beta\rangle\ \ge\delta>0 .
+\end{equation}
+As $f$ is Lipschitz, $c_t$ is locally a Lipschitz graph over a line transversal to $E$, and it is a compact one-manifold. Multiply $E$ by a function such that the derivative in \eqref{fgrowth} is at least $1$. The sets $\{|f|\le1-\eps\}$ are compact. So $f$ takes each value in $(-1,1)$ exactly once on each flow line of $E$. This gives a homeomorphism of $c_0\times(-1,1)$ with $\{|f|<1\}$ that maps $c_0\times\{t\}$ onto $c_t$.
+
+It remains to show that $c_t$ is connected. Let $f(y)<t$, and let $y'$ lie on a shortest path from $x_1$ to $y$. Then $f(y')\le(a(y)-d(y,y'))-(b(y)-d(y,y'))<t$. So $\{f<t\}$ is connected, and in the same way $\{f>t\}$ is connected. If $c_t$ consists of $k\ge1$ Jordan curves, its complement has $k+1$ components. So $k=1$.
+\end{proof}
+
+\begin{lemma}\label{lem:family}
+Let $x_1(\sigma)\ne x_2(\sigma)$ and $t(\sigma)\in(-1,1)$ depend continuously on $\sigma\in[0,1]$. Let $f_\sigma=(d(x_1(\sigma),\cdot)-d(x_2(\sigma),\cdot))/d(x_1(\sigma),x_2(\sigma))$, without scaling $h$. Then there is a continuous map $F\colon S^1\times[0,1]\to S^2$ such that $F(\cdot,\sigma)$ is a homeomorphism onto $\{f_\sigma=t(\sigma)\}$. If $L_g(\{f_{\sigma_k}=t(\sigma_k)\})\le L$ for a sequence $\sigma_k\to\sigma$, then also $L_g(\{f_\sigma=t(\sigma)\})\le L$. The same holds for $\sigma$ fixed and $t_k\to t(\sigma)$.
+\end{lemma}
+\begin{proof}
+Fix $\sigma_0$ and take the field $E$ of the last proof for this pair. The set of triples ($\sigma$, point, direction of a shortest path to $x_i(\sigma)$) is closed. So on a compact neighbourhood of the curve for $\sigma_0$, and for $\sigma$ near $\sigma_0$, the function $f_\sigma$ grows along the flow lines of $E$ at least at the rate $\delta/2$ for some $\delta>0$. As $f_\sigma\to f_{\sigma_0}$ uniformly, the curve for $\sigma$ lies in this neighbourhood, and each flow line through the curve for $\sigma_0$ meets the curve for $\sigma$ exactly once, at a point that depends continuously on $\sigma$. So the curves form a fibre bundle over $[0,1]$ with fibre $S^1$. It is trivial, which gives $F$. Length is lower semicontinuous under uniform convergence.
+\end{proof}
+
+\subsection{Polar coordinates}
+Let $\theta_1$ be the angle at $x_1$, and write $dA=J\,dr\,d\theta_1$ in polar coordinates. On each shortest path from $x_1$,
+\begin{equation}\label{jacobi}
+J(0)=0,\quad J'(0)=1,\quad J''=-KJ\le0,\quad J>0\text{ before the cut point},\quad K\ge(v')^2 .
+\end{equation}
+The last inequality is \eqref{Kh}, with $v'$ the derivative of $v$ along the path. The same holds at $x_2$ with the angle $\theta_2$. Along a shortest path from $x_1$ the function $a$ grows at the rate $1$, and $b$ grows at a rate less than $1$ where $|f|<1$, because $\varphi\ne0$. So each shortest path from $x_1$ meets $c_t$ at most once, and before that it runs in $\{f<t\}$. In the same way the shortest paths from $x_2$ reach $c_t$ through $\{f>t\}$.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=1.15,>=stealth]
+\draw[gray] (0,0) ellipse (3.6 and 1.95);
+\draw[thick] (0,1.95) .. controls (0.75,1.1) and (0.75,-1.1) .. (0,-1.95);
+\draw[thick,dashed,gray] (0,1.95) .. controls (-0.75,1.1) and (-0.75,-1.1) .. (0,-1.95);
+\coordinate (p) at (-2.7,0);\coordinate (q) at (2.9,0);
+\coordinate (x) at (0.45,0.95);\coordinate (z) at (0.45,-0.95);
+\fill[gray!30] (q) .. controls (2.1,-0.35) and (1.2,-0.65) .. (z) .. controls (1.3,-1.25) and (2.2,-0.9) .. (q);
+\draw (q) .. controls (2.1,-0.35) and (1.2,-0.65) .. (z) .. controls (1.3,-1.25) and (2.2,-0.9) .. (q);
+\draw (p) .. controls (-1.7,0.55) and (-0.6,0.95) .. (x);
+\draw (q) .. controls (2.1,0.5) and (1.3,0.9) .. (x);
+\draw (p) .. controls (-1.7,-0.55) and (-0.6,-0.95) .. (z);
+\fill (p) circle (1.3pt) (q) circle (1.3pt) (x) circle (1.3pt) (z) circle (1.3pt);
+\node[left] at (p) {$x_1$};\node[right] at (q) {$x_2$};
+\node[above right] at (x) {$x$};\node[below left] at (z) {$z$};
+\node at (-1.35,1.0) {$a$};\node at (1.85,0.9) {$b$};
+\node at (1.65,-0.72) {$\Delta_2(z)$};
+\node[right] at (0.55,0.1) {$c_t$};
+\node at (-1.3,0.05) {$f<t$};\node at (1.75,0.1) {$f>t$};
+\end{tikzpicture}
+\caption{A level curve $c_t$. The angle at $x$ between the paths to $x_1$ and $x_2$ is $\varphi=\pi-2|I|$. At the point $z\in F_t$ two shortest paths from $x_2$ bound a digon $\Delta_2(z)$, which no shortest path from $x_2$ to $c_t\setminus\{z\}$ enters.}\label{fig:level}
+\end{figure}
+
+\begin{definition}
+A level $t\in(-1,1)$ is \emph{good} if $c_t$ meets the union of the cut loci of $x_1$ and $x_2$ in a finite set $F_t$.
+\end{definition}
+Almost every level is good. Indeed the distance to the cut point is a Lipschitz function of the direction \cite{IT}, see also \cite[Theorem 4.1]{CR}. So the cut loci have finite length, and the coarea inequality applies to the Lipschitz function $f$.
+
+Let $t$ be good. Outside of $F_t$ the curve $c_t$ consists of finitely many smooth arcs, on which $a$ and $b$ are smooth. Let $n=\nabla f/|\nabla f|$ and let $\mathbf t$ be $n$ turned by $+90$ degrees. Because $|\nabla a|=|\nabla b|=1$, there is a function $I$ with values in $(-\frac\pi2,\frac\pi2)$ (Figure \ref{fig:level}) and
+\begin{equation}\label{I}
+\nabla a=\cos I\,n+\sin I\,\mathbf t,\qquad\nabla b=-\cos I\,n+\sin I\,\mathbf t,\qquad\varphi=\pi-2|I|,\quad\cos I=\sin\tfrac\varphi2 .
+\end{equation}
+Let $s$ be the arclength of $c_t$ in the direction $\mathbf t$. Count $\theta_1$ counterclockwise and $\theta_2$ clockwise. Let $J_i$ be the function $J$ of the shortest path from $x_i$ at its end on $c_t$, and
+\begin{equation}\label{PQM}
+P_1=\frac{J_1}a,\quad Q_1=J_1',\quad P_2=\frac{J_2}b,\quad Q_2=J_2',\qquad \Lambda=\frac12\log\frac{4ab}{1-t^2} .
+\end{equation}
+
+\begin{lemma}\label{lem:along}
+On each arc of $c_t\setminus F_t$,
+\begin{align}
+d\nu:={}&\cos I\,ds=J_1\,d\theta_1=J_2\,d\theta_2,\label{nu}\\
+2\,d\Lambda={}&\tan I\,(P_1\,d\theta_1+P_2\,d\theta_2),\qquad2\,dI=Q_1\,d\theta_1+Q_2\,d\theta_2 .\label{dMI}
+\end{align}
+Moreover $\cos I\ge e^{-\Lambda}$. So $\Lambda\ge0$ and $|I|\le\arccos e^{-\Lambda}$.
+\end{lemma}
+\begin{proof}
+The first line is \eqref{I} in polar coordinates. By \eqref{I}, $da/ds=db/ds=\sin I$, and $\sin I\,ds/a=\tan I\,P_1d\theta_1$. The same holds at $x_2$, which gives $d\Lambda$. The Hessian of $a$ is $J_1'/J_1$ times the square of the unit covector orthogonal to $\nabla a$. So $\nabla a$ turns counterclockwise at the rate $(J_1'/J_1)\cos I=Q_1\,d\theta_1/ds$ along the arc. In the same way $\nabla b$ turns clockwise at the rate $Q_2\,d\theta_2/ds$. Let $n$ turn counterclockwise at the rate $k$. The angle from $n$ to $\nabla a$ is $I$, and the angle from $n$ to $\nabla b$ is $\pi-I$. So $I'=Q_1\theta_1'-k$ and $-I'=-Q_2\theta_2'-k$. Subtract. The last statement is \eqref{angle}.
+\end{proof}
+
+\begin{lemma}\label{lem:jump}
+At each point $x\in F_t$ the function $I$ has one-sided limits $I^-$ before $x$ and $I^+$ after $x$, both with $|I^\pm|\le\arccos e^{-\Lambda}$, and $I^+\le I^-$. The shortest paths from $x_1$ to $x$ that are limits from the two sides of $x$ on $c_t$ form an angle $\omega_1\ge0$ at $x$, those from $x_2$ form an angle $\omega_2\ge0$, and
+\begin{equation}\label{digonangles}
+\omega_1+\omega_2=2(I^--I^+) .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $\mathcal A,\mathcal B$ be the sets of directions at $x$ from the proof of Lemma \ref{lem:circles}. They do not interlace, so exactly two components of $S^1\setminus(\mathcal A\cup\mathcal B)$ have one end in $\mathcal A$ and one end in $\mathcal B$. We call them mixed arcs. Let $y_k\to x$ on $c_t$ such that the directions from $x$ to $y_k$ converge to $w$. By the first variation formula $\max_{\mathcal A}\langle w,\cdot\rangle=\max_{\mathcal B}\langle w,\cdot\rangle$. So $w$ has the same angular distance to $\mathcal A$ and to $\mathcal B$, and it is the midpoint of a mixed arc. As $c_t$ is a Lipschitz graph near $x$, the limits $w$ from the two sides of $x$ are different. So there is one limit for each side. It is the midpoint of one mixed arc for the forward side and of the other mixed arc for the backward side. The function $a$ is semiconcave. So the direction of the shortest path from $y_k$ to $x_1$ converges to the maximum point of $\langle w,\cdot\rangle$ on $\mathcal A$, which is the end of the mixed arc in $\mathcal A$. The same holds for $\mathcal B$. So $I^\pm$ exist. By \eqref{I} the angle between $\mathbf t$ and $-\nabla a$ is $\frac\pi2+I$, and also between $\mathbf t$ and $-\nabla b$. So the forward mixed arc has length $\pi+2I^+$. The backward mixed arc has length $\pi-2I^-$. The rest of $S^1$ consists of an arc that contains $\mathcal A$, of length $\omega_1$, and an arc that contains $\mathcal B$, of length $\omega_2$. The sum of the four lengths is $2\pi$. The bound for $I^\pm$ is \eqref{angle}.
+\end{proof}
+
+\section{One shortest path}\label{sec:ray}
+
+This section studies a single solution of \eqref{jacobi} on $(0,r]$ with $J>0$. We call it a \emph{ray}. Put
+\begin{equation}\label{state}
+P=\frac{J(r)}r,\quad Q=J'(r),\quad\ell=e^{-v(r)}J(r),\quad\alpha=\int_0^re^{-2v}J\,d\rho,\quad y=\frac{\ell^2}{2\alpha} .
+\end{equation}
+The length element of $c_t$ for $g$ is controlled by $\ell$, and $\alpha\,d\theta$ is the $g$-area of the sector of the ray. So we want an upper bound for $y$ in terms of $P$ and $Q$. As $J$ is concave, $Q\le P\le1$. We use the coordinates
+\begin{equation}\label{XYZ}
+Z=\frac1P\ge1,\qquad X=\frac QP\le1,\qquad Y=\frac yP .
+\end{equation}
+
+\begin{lemma}\label{lem:sector}
+$(y-1)^2\le1-Q$.
+\end{lemma}
+\begin{proof}
+Let $A(\rho)=\int_0^\rho e^{-2v}J$, $c=(y-1)/\alpha$ and $\psi=1+c(\alpha-A)$ on $[0,r]$. So $\psi(0)=y$, $\psi(r)=1$ and $\psi'=-ce^{-2v}J$. By \eqref{jacobi},
+\[\int\psi^2(v')^2J\le\int\psi^2KJ=-\int\psi^2J''=y^2-Q+2\int\psi\psi'J' .\]
+Put $m=e^{-2v}J^2$. Then $2e^{-2v}JJ'=m'+2v'm$, so $2\psi\psi'J'=-c\psi(m'+2v'm)$. As $m(0)=0$ and $m(r)=\ell^2$, integration by parts gives
+\[2\int\psi\psi'J'=-c\ell^2-\int\bigl(c^2e^{-4v}J^3+2c\psi v'e^{-2v}J^2\bigr).\]
+Together $y^2-Q-c\ell^2\ge\int J(\psi v'+ce^{-2v}J)^2\ge0$. As $c\ell^2=2y(y-1)$, this is the claim.
+\end{proof}
+
+With $\zeta=-v'J$ the quantities in \eqref{state}, as functions of the end point $r$, satisfy
+\begin{equation}\label{ode}
+JP'=P(Q-P),\qquad JQ'=-KJ^2\le-\zeta^2,\qquad Jy'=2y(Q-y+\zeta) .
+\end{equation}
+
+\begin{lemma}[cone barrier]\label{lem:cone}
+Let $\Gamma$ be a $C^1$ and piecewise $C^2$ function on $[0,\infty)$ with $\Gamma(0)=1$, $\Gamma'>0$ and
+\begin{equation}\label{F}
+F(w):=2\Gamma\Gamma'(2\Gamma-2+w^2)-(1-w^2)\,w\,\Gamma'^2-4w\,\Gamma^2\ \ge0 .
+\end{equation}
+Then every ray satisfies $Y\le\Gamma(\sqrt{1-X})$.
+\end{lemma}
+\begin{proof}
+Let $w=\sqrt{1-Q/P}$, $N=\Gamma'(w)/(2w)$ and $y_*=P\,\Gamma(w)$. As a function of $P$ and $Q$, $y_*$ has the derivatives $\partial_Qy_*=-N$ and $\partial_Py_*=\Gamma+(1-w^2)N$. Let $[0,r_0]$ be the largest interval on which $K=0$. There $v'=0$ and $P=Q=y=1$, so $y=y_*$. For $r>r_0$ we have $Q<P$ and $w>0$. Let $\delta=y-y_*$. By \eqref{ode}, and because $2y\zeta-N\zeta^2\le y^2/N$,
+\[J\delta'\le\chi(y):=2y(Q-y)+\frac{y^2}N-P(Q-P)\bigl(\Gamma+(1-w^2)N\bigr).\]
+A computation gives $4wN\chi(y_*)=-P^2F(w)\le0$. And $\chi(y)-\chi(y_*)=\delta\bigl(2Q-2(y+y_*)+(y+y_*)/N\bigr)$. So where $\delta>0$,
+\[J\delta'\le\delta\Bigl(2Q-2(y+y_*)+\frac{y+y_*}N\Bigr).\]
+For $r\to r_0$ we have $Q,y,y_*\to1$ and $N\to\infty$. So the bracket tends to $-2$, and $\delta\to0$. So $\delta\le0$ near $r_0$. After that the bracket divided by $J$ is bounded, and Gronwall's inequality gives $\delta\le0$ up to the end.
+\end{proof}
+
+We use the following function. Let $w_1=2.4$ and
+\begin{equation}\label{Gamma}
+\begin{gathered}
+\Gamma(w)=1+\frac{2w}{\sqrt3}+\frac{w^2}{D_\Gamma(w)}\qquad(w\le w_1),\\
+D_\Gamma(w)=12+1.7145w+0.3066w^2-0.2185w^3+0.0387w^4 .
+\end{gathered}
+\end{equation}
+For $w\ge w_1$ let $\Gamma$ be the quadratic polynomial with the same value and slope at $w_1$ and with $w^2$-coefficient $0.04$.
+
+\medskip
+\noindent\textbf{(C1)} \emph{$\Gamma'(w)>0$ and $F(w)>0$ for all $w>0$. For $w\le w_1$ the function $F\cdot D_\Gamma^4$ is $w^3$ times a polynomial, and this is an exact computation in $\mathbb Q(\sqrt3)$.}
+\medskip
+
+Lemmas \ref{lem:sector} and \ref{lem:cone} are not sharp together. The next lemma is sharper in the middle range. Put
+\begin{equation}\label{bars}
+\Pb=1-P,\quad\Qb=1-Q,\quad e=y-1,\quad k=\frac{e^2}{\Pb} .
+\end{equation}
+In these variables Lemma \ref{lem:sector} says $\Qb\ge e^2$ if $e\ge0$, and \eqref{ode} becomes
+\begin{equation}\label{ode2}
+J\Pb'=(1-\Pb)(\Qb-\Pb),\qquad J\Qb'\ge\zeta^2,\qquad Je'=2(1+e)(\zeta-\Qb-e) .
+\end{equation}
+
+\begin{lemma}[body barrier]\label{lem:body}
+Let $\kz(e)>0$ be a polynomial with $\kz(0)>\frac83$. Let $L(k,e)$ be a continuous function on $\{0\le e\le2,\ k\ge\kz(e)\}$ that is $C^1$ on both sides of a curve $k=k_1(e)$, up to the curve. Put $\mathcal E=e^L$, $q_*=e^2\mathcal E$, $\mathcal H=k L_k$ and $\mathcal G=2+2\mathcal H+e\,L_e$. Suppose:
+\begin{itemize}
+\item[(i)] at all points with $e>0$, $L\ge0$ and $q_*\le4$, and on the curve for both sides,
+\begin{equation}\label{R}
+(1-\Pb)\,\mathcal H\Bigl(k-\frac1{\mathcal E}\Bigr)+2(1+e)\,\mathcal G\Bigl(e+\frac1{\mathcal E}\Bigr)-(1+e)^2\mathcal G^2>0,\qquad\Pb=\frac{e^2}k ;
+\end{equation}
+\item[(ii)] each ray with $k=\kz(e)$ and $0<e\le2$ satisfies $\Qb>\min(q_*,4)$.
+\end{itemize}
+Then each ray with $0<e<2$ and $k\ge\kz(e)$ satisfies $\Qb\ge\min(q_*,4)$.
+\end{lemma}
+\begin{proof}
+\emph{Reduction.} It is enough to treat rays with $v'(0)\ne0$ and $K(0)>v'(0)^2$. For a general ray and small $\delta>0$ replace $v'$ by $v'+\delta$ and $K$ by $K+2\delta|v'|+2\delta^2$. This is a ray of the special kind, because $(v'+\delta)^2\le(v')^2+2\delta|v'|+\delta^2$. Its $P,Q,y$ converge for $\delta\to0$. Suppose that the claim fails for the general ray. If $k>\kz(e)$, it fails for the approximating rays too. If $k=\kz(e)$, it cannot fail, by (ii).
+
+For a ray of the special kind, $\Pb>0$ for $r>0$. As $r\to0$ we have $\Pb\sim K(0)r^2/6$ and $e\sim-\frac23v'(0)r$. So $k\to\frac83v'(0)^2/K(0)<\frac83$.
+
+\emph{First contact.} Call $r$ bad if $0<e<2$, $k\ge\kz(e)$ and $\Qb<\min(q_*,4)$ at $r$. Small $r$ are not bad, because $k<\frac83$ there and $\kz(e)\to\kz(0)>\frac83$. Suppose that there are bad $r$, and let $r_1$ be their infimum. By continuity $0\le e\le2$, $k\ge\kz(e)$ and $\Qb\le\min(q_*,4)$ at $r_1$, and $e>0$ because $k>0$. By \eqref{ode2} $\Qb$ does not decrease along the ray. So if $\Qb\ge4$ at $r_1$, then no later $r$ is bad, a contradiction. This excludes $e=2$, by Lemma \ref{lem:sector}. By (ii), $k>\kz(e)$ at $r_1$. The $r$ just before $r_1$ are not bad, so $\Qb=q_*<4$ at $r_1$. By Lemma \ref{lem:sector}, $\mathcal E\ge1$ there, so $L\ge0$.
+
+The derivatives of $q_*$ are $\partial q_*/\partial\Pb=-q_*\mathcal H/\Pb$ for fixed $e$ and $\partial q_*/\partial e=e\,\mathcal E\,\mathcal G$ for fixed $\Pb$. By \eqref{ode2}, $J(\Qb-q_*)'$ at $r_1$, taken to the right, is at least
+\[\zeta^2+\frac{q_*\mathcal H}{\Pb}(1-\Pb)(q_*-\Pb)-2(1+e)\,e\,\mathcal E\,\mathcal G\,(\zeta-q_*-e).\]
+The minimum over $\zeta$ is at $\zeta=(1+e)e\mathcal E\mathcal G$. With $q_*/\Pb=k\mathcal E$ it equals $e^2\mathcal E^2$ times the left side of \eqref{R}. This is positive. On the curve $k=k_1(e)$ the same bound holds with the derivatives from either side. So $\Qb>q_*$ just after $r_1$, and these $r$ are not bad. This is a contradiction.
+\end{proof}
+
+We use $\kz(e)=2.667+3.003e+1.144e^2-0.023e^3+0.003e^4$ and a function $L$ of the following form. With $\bar u=k/\kz(e)$, $L$ is an explicit polynomial of degree $10$ in $\bar u$ and $5$ in $e$ for $1\le\bar u\le7.5$. For $\bar u\ge7.5$, $L=L|_{\bar u=7.5}+0.05\,(k-7.5\,\kz(e))$. The coefficients are in the file \texttt{ray\_barrier.json}. We found them as a fit to the solutions of \eqref{ode} for which $Y/2+pX-qZ$ is maximal.
+
+\medskip
+\noindent\textbf{(C2)} \emph{This $L$ satisfies {\rm(i)}. If $k=\kz(e)$ and $0<e\le2$, then the inequality $Y\le\Gamma(\sqrt{1-X})$ implies $\Qb>\min(q_*,4)$. And $\kz(0)>\frac83$.}
+\medskip
+
+So Lemma \ref{lem:body} applies, with (ii) from Lemma \ref{lem:cone}. The next lemma puts the three bounds into the form that Section \ref{sec:level} needs.
+
+\begin{lemma}[finite list]\label{lem:list}
+There is an explicit set $\V$ of $1971$ points $(Z,X,Y)$ such that for each ray, each $p\ge0.08$ and each $q\ge0$
+\begin{equation}\label{list}
+\frac Y2+pX-qZ\ \le\ \max_{(Z',X',Y')\in\V}\Bigl(\frac{Y'}2+pX'-qZ'\Bigr).
+\end{equation}
+\end{lemma}
+\begin{proof}
+If $Y\le1$, the left side is at most its value at $(1,1,1)$, because $X\le1\le Z$. Let $Y>1$ and write $Y=\Gamma(w)$. By Lemma \ref{lem:cone}, $X\le1-w^2$. If $w\ge8$, then $\frac12\Gamma(w)+p\,(1-w^2)$ decreases in $w$, because $\Gamma'(w)/(4w)$ decreases and is less than $0.08$ at $w=8$. So the left side of \eqref{list} is at most its value at $(1,1-64,\Gamma(8))$.
+
+Let $w\le8$. We have three bounds for $X$ as a function of $(w,Z)$: $X\le1-w^2$; by Lemma \ref{lem:sector}, $X\le2Y-Y^2/Z$; and by Lemma \ref{lem:body}, $X\le Z(1-\min(q_*,4))$ if $0<e<2$ and $k\ge\kz(e)$, where $e=Y/Z-1$ and $\Pb=1-1/Z$. If $e\ge2$, then $\Qb\ge4$ and $X\le-3Z$. Cover the region $1\le Z\le Z_{\max}(w)$, for a chosen function $Z_{\max}$, by boxes in $(w,Z)$. The program takes $Z_{\max}(w)$ near the solution of $k=\kz(e)$, but any choice is allowed. On each box replace $\Gamma(w)$ and the best bound for $X$ by linear functions that are larger. Then the left side of \eqref{list} is at most its maximum over the four corners of the box. For $Z\ge Z_{\max}(w)$ it is at most its value at $(Z_{\max}(w),1-w^2,\Gamma(w))$. So \eqref{list} follows from (C3).
+\end{proof}
+
+\noindent\textbf{(C3)} \emph{For each point $(Z,X,Y)$ that occurs in this proof there are points $(Z_i,X_i,Y_i)\in\V$ and $\mu_i\ge0$ with $\sum\mu_i=1$, $\sum\mu_iZ_i\le Z$, $\sum\mu_iX_i\ge X$ and $\sum\mu_iY_i\ge Y$.}
+
+\section{The inequality for one level}\label{sec:level}
+
+Let $c=1/\cos^2I$. We choose a function
+\begin{equation}\label{U}
+U(\Lambda,I)=\sum_{j,k=0}^3c_{jk}\Lambda^jf_k(I),\qquad(f_0,f_1,f_2,f_3)=(\tan I,I,I^3,I^5).
+\end{equation}
+It is odd in $I$. So $U_I$ and $U_\Lambda\tan I$ are even in $I$. For a number $q$ put
+\begin{equation}\label{H}
+H_q(\Lambda,I)=\max_{(Z,X,Y)\in\V}\Bigl(\frac{c\,Y+U_I\,X}2-q\,Z\Bigr).
+\end{equation}
+On a good level $c_t$ define
+\begin{equation}\label{T}
+T_1=\int_{c_t}\frac{d\nu}a=\int P_1\,d\theta_1,\qquad T_2=\int_{c_t}\frac{d\nu}b=\int P_2\,d\theta_2 .
+\end{equation}
+The integrals over $\theta_1,\theta_2$ run over the directions whose shortest path reaches $c_t$. So $T_1,T_2\le2\pi$, because $P_i\le1$.
+
+\begin{proposition}\label{prop:level}
+Let $d(x_1,x_2)=1$, let $0\le t<1$ be a good level, and let $q_1,q_2,q_4\ge0$ and $q_3\in\R$. Suppose that at all points of $c_t\setminus F_t$, and for all $I$ between $I^+$ and $I^-$ at the points of $F_t$, we have $U_I\ge0.16\,c$, and that on $c_t\setminus F_t$
+\begin{equation}\label{price}
+\frac{U_\Lambda\tan I}2+\frac{b\,(H_{q_1}-q_4)+a\,(H_{q_2}-q_3-q_4)}{a+b}<0 .
+\end{equation}
+Then
+\begin{equation}\label{levelbound}
+\frac{L_g(c_t)^2}{\Area(g)}\le2\pi(q_1+q_2)+q_3T_2+q_4(T_1+T_2).
+\end{equation}
+\end{proposition}
+\begin{proof}
+\emph{Length and area.} Let $\ell_i,\alpha_i,y_i$ be the quantities \eqref{state} of the shortest path from $x_i$ to a point of $c_t$. By \eqref{nu}, $e^{-v}ds=\ell_1d\theta_1/\cos I=\ell_2d\theta_2/\cos I$. We take the mean of the two expressions, use $\ell_i^2=2y_i\alpha_i$ and the Cauchy--Schwarz inequality:
+\begin{align*}
+L_g(c_t)^2&=\frac14\Bigl(\int\frac{\ell_1}{\cos I}d\theta_1+\int\frac{\ell_2}{\cos I}d\theta_2\Bigr)^2\\
+&\le\frac12\Bigl(\int c\,y_1d\theta_1+\int c\,y_2d\theta_2\Bigr)\Bigl(\int\alpha_1d\theta_1+\int\alpha_2d\theta_2\Bigr).
+\end{align*}
+The last bracket is at most $\Area(g)$, because the paths from $x_1$ run in $\{f<t\}$ and those from $x_2$ run in $\{f>t\}$.
+
+\emph{The curve closes up.} The integral of $dU$ over the arcs of $c_t\setminus F_t$ plus the sum of the jumps of $U$ at $F_t$ is $0$. At a jump $\Lambda$ does not change and $I$ does not increase (Lemma \ref{lem:jump}). As $U_I>0$, the jumps of $U$ are $\le0$. So the integral over the arcs is $\ge0$, and by \eqref{dMI}
+\begin{equation}\label{closed}
+0\le\frac12\int(U_\Lambda\tan I\,P_1+U_IQ_1)\,d\theta_1+\frac12\int(U_\Lambda\tan I\,P_2+U_IQ_2)\,d\theta_2 .
+\end{equation}
+
+\emph{The sum.} Add \eqref{closed} times $\Area(g)$ to the first estimate, and use $d\theta_1=d\nu/(aP_1)$ and $d\theta_2=d\nu/(bP_2)$. With the coordinates \eqref{XYZ} of the two paths,
+\[\frac{L_g(c_t)^2}{\Area(g)}\le\int_{c_t}\Bigl\{\frac1a\Bigl[\frac{cY_1+U_IX_1}2+\frac{U_\Lambda\tan I}2\Bigr]+\frac1b\Bigl[\frac{cY_2+U_IX_2}2+\frac{U_\Lambda\tan I}2\Bigr]\Bigr\}d\nu .\]
+Lemma \ref{lem:list} with $p=U_I/(2c)\ge0.08$ and $q=q_i/c$ gives $\frac12(cY_i+U_IX_i)\le H_{q_i}+q_iZ_i$. Multiply \eqref{price} by $(a+b)/(ab)=\frac1a+\frac1b$ and use it to estimate the integrand:
+\[\frac{L_g(c_t)^2}{\Area(g)}\le\int_{c_t}\Bigl(\frac{q_1Z_1}a+\frac{q_2Z_2}b+\frac{q_4}a+\frac{q_3+q_4}b\Bigr)d\nu .\]
+As $Z_1d\nu/a=d\theta_1$ and $Z_2d\nu/b=d\theta_2$, and the total angle at each point is $2\pi$, this is \eqref{levelbound}.
+\end{proof}
+
+\begin{remark}
+The numbers $q_1,q_2,q_3,q_4$ are the dual variables of a linear program. For fixed $t$ and fixed bounds on $T_1,T_2$ the best constant in \eqref{levelbound} is its value. For the proof only \eqref{price} matters, not how the numbers were found.
+\end{remark}
+
+\section{The flattening map}\label{sec:flat}
+
+The left side of \eqref{price} must be negative on the whole range of $(\Lambda,I)$ that can occur on $c_t$. By Lemma \ref{lem:along} this range is given by an upper bound for $\Lambda$, that is, for $b$. This section gives a bound from $T_2$.
+
+\begin{theorem}\label{thm:flat}
+Let $d(x_1,x_2)=1$, let $0\le\tau<1$ be a good level, $T=T_2=\int_{c_\tau}d\nu/b$, and let $\mathcal C$ be the flat cone of total angle $T$ with polar coordinates $(\varrho,\phi)$, $\phi\in\R/T\Z$. For $z\in c_\tau$ let $\phi(z)$ be the integral of $d\nu/b$ along $c_\tau$ from a base point to $z$. Then there is a map $\Psi\colon S^2\to\mathcal C$ with
+\[\Psi(z)=(b(z),\phi(z))\quad(z\in c_\tau),\qquad d_{\mathcal C}(\Psi(x),\Psi(y))\le d(x,y)\quad(x,y\in S^2).\]
+\end{theorem}
+\begin{proof}
+\emph{The pieces.} The function $\phi$ is continuous and strictly increasing along $c_\tau$, because $d\nu=\cos I\,ds>0$. Let $z\in F_\tau$. The limits of the shortest paths from $x_2$ to points of $c_\tau$ on the two sides of $z$ are two shortest paths from $x_2$ to $z$, which can coincide. They bound a closed set $\Delta_2(z)$ in the disc $\{f\ge\tau\}$, the \emph{digon} of $z$ at $x_2$. Two shortest paths from $x_2$ to points of $c_\tau$ meet only at $x_2$ or at a common end point. So these pairs of paths cut the closed disc $\{f\ge\tau\}$ into the digons and one piece for each arc of $c_\tau\setminus F_\tau$. The shortest path to a point of an arc is unique. So it depends continuously on the point, and it moves from one side of the piece to the other. It stays in the piece, and its end runs along the arc. So these paths cover the whole piece. We call the piece the \emph{sector} of the arc at $x_2$. In the same way $\{f\le\tau\}$ is the union of the sectors and digons at $x_1$.
+
+\emph{The map.}
+\begin{itemize}
+\item A point $y$ in a sector at $x_2$, on the shortest path to $z\in c_\tau$, goes to $(b(y),\phi(z))$.
+\item A point $y$ in a sector at $x_1$, on the shortest path to $z\in c_\tau$, goes to $((a(y)-\tau)_+,\phi(z))$.
+\item A point $y$ in the digon of $z$ at $x_2$ goes to $(\min(b(y),b(z)),\phi(z))$. A point $y$ in the digon of $z$ at $x_1$ goes to $(\min((a(y)-\tau)_+,b(z)),\phi(z))$.
+\end{itemize}
+On common boundaries the definitions agree, because $a-\tau=b$ on $c_\tau$. So $\Psi$ is continuous.
+
+\emph{Sectors at $x_2$.} Here $h=dr^2+J^2d\theta_2^2$, and the image has the metric $dr^2+r^2d\phi^2$ with $d\phi=d\nu/b(z)=\frac{J(b(z))}{b(z)}d\theta_2$. As $J$ is concave with $J(0)=0$, $J(r)\ge rJ(b(z))/b(z)$ for $r\le b(z)$. So $\Psi$ does not increase lengths.
+
+\emph{Sectors at $x_1$.} Here $d\phi=\frac{J(a(z))}{b(z)}d\theta_1$. We need $(r-\tau)_+J(a(z))/b(z)\le J(r)$ for $r\le a(z)$. As $J(r)\ge rJ(a(z))/a(z)$, it is enough that $(r-\tau)\,a(z)\le r\,(a(z)-\tau)$. This holds because $r\le a(z)$.
+
+\emph{Digons.} The image of a digon lies on one ray $\phi=\phi(z)$, and the radius is a function of $y$ with Lipschitz constant $1$.
+
+\emph{All pieces.} Let $E$ be the finite set $F_\tau\cup\{x_1,x_2\}$. Each point outside of $E$ has a neighbourhood in which at most two pieces meet, along one smooth arc: a side of a digon or an arc of $c_\tau$. So $\Psi$ does not increase the length of curves outside of $E$. Two points $x,y$ can be joined by curves that avoid $E$, except at their ends, and whose lengths tend to $d(x,y)$. The claim follows by continuity.
+\end{proof}
+
+\begin{corollary}\label{cor:cap}
+In the setting of Theorem \ref{thm:flat} let $T\ge\pi$ and $m=\frac{1-\tau}2$.
+\begin{enumerate}
+\item[(a)] Let $\diam(h)\le D$, and let $\bb=\bb_D(\tau,T)>0$ be the solution of $\bb^2+m^2-2m\bb\cos\frac T2=D^2$. Then $b\le\bb$ on $c_\tau$.
+\item[(b)] For $z\in c_\tau$ let $z'\in c_\tau$ be the point with $\phi(z')=\phi(z)+\frac T2$. Then $d(z,z')\ge(1-\tau)\sin\frac T4$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+On $c_\tau$ we have $a+b\ge1$ and $a-b=\tau$, so $b\ge m$. As $T\le2\pi$, the points $\Psi(z)$ and $\Psi(z')$ are seen from the vertex of the cone under the angle $\frac T2\le\pi$. So Theorem \ref{thm:flat} gives
+\[d(z,z')^2\ge b(z)^2+b(z')^2-2b(z)b(z')\cos\tfrac T2 .\]
+Here $\cos\frac T2\le0$, so the right side increases in $b(z)$ and in $b(z')$. For (a) use $b(z')\ge m$ and $d(z,z')\le D$. For (b) use $b(z),b(z')\ge m$: the right side is at least $2m^2(1-\cos\frac T2)=(2m\sin\frac T4)^2$.
+\end{proof}
+
+\section{Curvature near two opposite points}\label{sec:opposite}
+
+For a point $x$ and $R>0$ let
+\begin{equation}\label{ux}
+u_x(R)=\int\Bigl(1-\frac{d(x,y)}R\Bigr)_+dK(y),\qquad\text{so}\quad R\,u_x(R)=\int_0^RK(B_x(r))\,dr .
+\end{equation}
+Here $B_x(r)$ is the open ball and $K(B)=\int_BdK$.
+
+\begin{lemma}\label{lem:fiala}
+Let $x,z$ be two points and $0<R\le d(x,z)$. Let $W$ be the whole sphere and $\Omega=2\pi$, or let $W$ be a digon with vertices $x$ and $z$, that is, a closed disc bounded by two shortest paths from $x$ to $z$, and $\Omega$ its angle at $x$. Let $\ell_W(r)$ be the length of $\{d(x,\cdot)=r\}\cap W$ outside of the cut locus of $x$. Then
+\begin{equation}\label{fiala}
+0\le\ell_W(R)\le\Omega R-\int_W(R-d(x,y))_+\,dK(y).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For the whole sphere this follows from classical facts of Fiala and Hartman, see \cite[Section 2.1]{BC} and \cite[Lemma 2.1]{Xu}. We repeat the argument, because we need it for digons too. Let $\theta$ be the angle at $x$, $\rho(\theta)$ the distance to the cut point, and $\Theta$ the set of directions that point into $W$. Shortest paths from $x$ with directions in $\Theta$ stay in $W$ up to the distance $R$. So
+\[\ell_W(r)=\int_{\Theta\cap\{\rho>r\}}J(r,\theta)\,d\theta=\int_\Theta\int_0^{\min(r,\rho)}J'\,d\sigma\,d\theta-\int_{\Theta\cap\{\rho\le r\}}J(\rho(\theta),\theta)\,d\theta .\]
+The first term is absolutely continuous in $r$, and the second integral does not decrease. So $\ell_W(R)\le\int_0^R\ell_W'(r)\,dr$. For almost every $r$ the set $\{d(x,\cdot)=r\}$ consists of finitely many piecewise smooth closed curves. Their corners are points with exactly two shortest paths from $x$, and they are not conjugate to $x$ along these paths. This goes back to Hartman, see \cite[Section 3]{SST}. Let $r<R$ be such a number. A side of a digon meets the circle at one point. This point is not a cut point, and the side is orthogonal to the circle there. So the part of the circle in $W$ has the same structure. Let $\epsilon_j\in(0,\pi)$ be the angle between the two paths at the $j$-th corner in $W$. The ball $B_x(r)$ has the interior angle $\pi+\epsilon_j$ there. When $r$ grows, the length lost at this corner has the rate $2\tan(\epsilon_j/2)$. So $\ell_W'(r)=\int_{\Theta\cap\{\rho>r\}}J'd\theta-\sum_j2\tan(\epsilon_j/2)$. The geodesic curvature of the arcs is $J'/J$. The Gauss--Bonnet formula for $W\cap B_x(r)$, with the angle $\Omega$ at $x$ and two right angles at the sides if $W$ is a digon, gives
+\[\int_{\Theta\cap\{\rho>r\}}J'\,d\theta=2\pi\chi-2\pi+\Omega-K(W\cap B_x(r))+\sum_j\epsilon_j ,\]
+where $\chi$ is the Euler characteristic of $W\cap B_x(r)$. This set is connected, and it does not contain $z$, so it is not the whole sphere and $\chi\le1$. As $2\tan(\epsilon/2)\ge\epsilon$, we get $\ell_W'(r)\le\Omega-K(W\cap B_x(r))$. Integrate from $0$ to $R$.
+\end{proof}
+
+\begin{lemma}\label{lem:sumT}
+Let $x_1,x_2$ be two points at distance $d_0$, without scaling $h$. Let $0<R\le\frac{d_0}2$ and $S=4\pi-u_{x_1}(R)-u_{x_2}(R)$. Let $c_t=\{d(x_1,\cdot)-d(x_2,\cdot)=t\,d_0\}$ be a good level, $|t|<1$. Then
+\[T_1+T_2\le S\,\max\Bigl(1,\frac{2R}{(1-|t|)\,d_0}\Bigr).\]
+\end{lemma}
+\begin{proof}
+Let $t\ge0$. On $c_t$ we have $b\ge(1-t)\frac{d_0}2$ and $a\ge(1+t)\frac{d_0}2\ge R$. Along a shortest path $J/r$ does not increase. So for $0<\varrho\le\min_{c_t}b$ the integral $T_2=\int P_2d\theta_2$ is at most $\ell_{S^2}(\varrho)/\varrho$ for the distance circle at $x_2$. As $\varrho,R\le d_0$, Lemma \ref{lem:fiala} gives $T_2\le2\pi-u_{x_2}(\varrho)$, and in the same way $T_1\le2\pi-u_{x_1}(R)$. If $R\le(1-t)\frac{d_0}2$, take $\varrho=R$.
+
+Otherwise let $\varrho=(1-t)\frac{d_0}2<R$ and $\mu=R/\varrho$. By \eqref{ux}, $\varrho\,u_{x_2}(\varrho)\ge R\,u_{x_2}(R)-(R-\varrho)K(B_{x_2}(R))$. The balls $B_{x_1}(R)$ and $B_{x_2}(R)$ are disjoint, so $K(B_{x_2}(R))\le4\pi-K(B_{x_1}(R))\le4\pi-u_{x_1}(R)$. Together
+\[T_1+T_2\le4\pi-u_{x_1}(R)-\mu\,u_{x_2}(R)+(\mu-1)(4\pi-u_{x_1}(R))=\mu\,S .\qedhere\]
+\end{proof}
+
+Now let $x_1,x_2$ be a farthest pair, scaled to $\diam(h)=d(x_1,x_2)=1$. Let $0\le\tau\le0.06$ be a good level with $T=T_2\ge5.5$. Let $\bb=\bb_1(\tau,T)$ be as in Corollary \ref{cor:cap}, and put
+\begin{gather}
+\cos I_m=\Bigl(\frac{1-\tau^2}{4\bb(\bb+\tau)}\Bigr)^{1/2},\qquad \xi(\Omega)=\frac{2x}{1-x},\quad x=\tan\frac\Omega4\tan I_m,\label{Im}\\
+\Omega_2=2\pi-T,\qquad\Omega_1=2\pi-T\,\frac{1-\tau}{1+\tau},\notag\\
+\Delta=\bb\bigl(\Omega_2+\xi(\Omega_2)(\Omega_2+4I_m)\bigr)+(\bb+\tau)\bigl(\Omega_1+\xi(\Omega_1)(\Omega_1+4I_m)\bigr).\label{Delta}
+\end{gather}
+We suppose $x<1$ for $\Omega=\Omega_1$ and $\Omega=\Omega_2$. In our cases the program checks it.
+
+\begin{proposition}\label{prop:opposite}
+For each $0<R<\frac12$ there is a point $z\in c_\tau$ with
+\begin{equation}\label{ub}
+u_z(R)+u_{z'}(R)\ge2\,\underline u(R),\qquad\underline u(R)=\frac{\cos I_m\,R}{\bb\,T}\,4\pi\Bigl(1-\frac\Delta{4\pi R}\Bigr)_+^2 ,
+\end{equation}
+where $z'$ is the opposite point of Corollary \ref{cor:cap}\textup{(b)}.
+\end{proposition}
+\begin{proof}
+Let $\delta(y)$ be the distance of $y$ from $c_\tau$.
+
+\emph{Step 1: it is enough to show $\int\delta\,dK\le\Delta$.} On $c_\tau$ we have $b\le\bb$, so $\cos I\ge\cos I_m$ by \eqref{angle}, and $d\phi/ds=\cos I/b\ge\cos I_m/\bb$. Let $y\in S^2$, and let $y^*\in c_\tau$ be a nearest point. A point $z\in c_\tau$ at arclength $\sigma$ from $y^*$ has $d(z,y)\le\delta(y)+\sigma$. The length of $c_\tau$ is at least $\int d\nu=\int b\,d\phi\ge T\frac{1-\tau}2>1>2R$. So
+\[\frac1T\int_{c_\tau}\Bigl(1-\frac{d(z,y)}R\Bigr)_+d\phi(z)\ge\frac{2\cos I_m}{\bb T}\int_0^{(R-\delta)_+}\Bigl(1-\frac{\delta+\sigma}R\Bigr)d\sigma=\frac{\cos I_m\,R}{\bb T}\Bigl(1-\frac{\delta(y)}R\Bigr)_+^2 .\]
+Integrate over $dK(y)$, which has total mass $4\pi$. The function $(1-x)_+^2$ is convex and does not increase. So by Jensen's inequality the mean of $u_z(R)$ over $c_\tau$ with respect to $d\phi$ is at least $\underline u(R)$ if $\int\delta\,dK\le\Delta$. The map $z\mapsto z'$ preserves $d\phi$. So the mean of $u_z(R)+u_{z'}(R)$ is at least $2\underline u(R)$, and \eqref{ub} holds for some $z$.
+
+\emph{Step 2: sectors.} By the proof of Theorem \ref{thm:flat} the sphere is covered by sectors and digons. In a sector at $x_2$ a point at distance $r$ on the shortest path to $z$ has $\delta\le b-r$, $b=b(z)$. And
+\[\int_0^b(b-r)KJ\,dr=-\int_0^b(b-r)J''\,dr=b-J(b)=b\,(1-P_2).\]
+Let $\Theta_2$ be the total angle of the sectors at $x_2$. They contribute at most $\int b(1-P_2)d\theta_2\le\bb(\Theta_2-T)$. At $x_1$ we have $a\le\bb+\tau$, and $\int P_1d\theta_1=\int d\nu/a\ge T\frac{1-\tau}{1+\tau}$, because $b/a\ge\frac{1-\tau}{1+\tau}$ on $c_\tau$. So the sectors at $x_1$, with total angle $\Theta_1$, contribute at most $(\bb+\tau)(\Theta_1-T\frac{1-\tau}{1+\tau})$.
+
+\emph{Step 3: one digon.} Let $W$ be the digon of $z\in F_\tau$ at $x_2$, with the angles $\Omega$ at $x_2$ and $\omega$ at $z$, and let $b=b(z)$. By Gauss--Bonnet $K(W)=\Omega+\omega$. By \eqref{digonangles}, $\omega\le2(I^--I^+)\le4I_m$. Lemma \ref{lem:fiala} with $R=b$ gives
+\[\int_Wd(x_2,y)\,dK(y)\ \ge\ b\,K(W)-\int_W(b-d(x_2,y))_+dK(y)\ \ge\ b\,(\Omega+\omega)-b\,\Omega=b\,\omega .\]
+Let $y\in W$. There are shortest paths from $x_2$ to $y$ and from $z$ to $y$ in $W$, because the sides of $W$ are shortest paths. They form two geodesic triangles with the two sides of $W$. By Toponogov's theorem the plane triangle with the sides $b$, $d(x_2,y)$, $d(z,y)$ has the angles $\alpha'\le\frac\Omega2$ at $x_2$ and $\beta'\le\frac\omega2$ at $z$. So
+\[d(x_2,y)+d(z,y)=b\,\frac{\cos\frac{\alpha'-\beta'}2}{\cos\frac{\alpha'+\beta'}2}=b\Bigl(1+\frac{2x'}{1-x'}\Bigr),\quad x'=\tan\frac{\alpha'}2\tan\frac{\beta'}2\le\tan\frac\Omega4\tan I_m .\]
+So the left side is at most $b(1+\xi(\Omega))$. As $\delta(y)\le d(z,y)$,
+\[\int_W\delta\,dK\le(1+\xi(\Omega))\,b\,(\Omega+\omega)-b\,\omega\le\bb\bigl(\Omega+\xi(\Omega)(\Omega+4I_m)\bigr).\]
+For a digon at $x_1$ the same holds with $\bb+\tau$ in place of $\bb$.
+
+\emph{Step 4: the sum.} The function $\Omega\mapsto \xi(\Omega)(\Omega+4I_m)$ is convex and vanishes at $0$. So its sum over the digons at $x_2$ is at most its value at the sum of their angles, $2\pi-\Theta_2\le2\pi-T=\Omega_2$. With Step 2 the sectors and digons at $x_2$ contribute at most $\bb\bigl((\Theta_2-T)+(2\pi-\Theta_2)+\xi(\Omega_2)(\Omega_2+4I_m)\bigr)$. This is the first term of \eqref{Delta}. In the same way $x_1$ gives the second term.
+\end{proof}
+
+\section{Proof of Theorem \ref{thm:sphere}(a)}\label{sec:proof}
+
+\subsection{The numbers}
+For $D\ge1$ and $(t,T)\in[0,1)\times(0,2\pi]$ let $b_D(t,T)$ be the smaller of $D-t$ and, if $T\ge3.15$, the number $\bb_D(t,T)$ of Corollary \ref{cor:cap}. Put $\Lambda_D(t,T)=\frac12\log\frac{4b(b+t)}{1-t^2}$ with $b=b_D(t,T)$. Let $0=\tau_0<\dots<\tau_{11}=0.052$ and $T^{(1)},\dots,T^{(11)}$ be the numbers of Table \ref{tab:steps}, and let
+\begin{equation}\label{bad}
+\mathcal B=\{(t,T):\tau_{i-1}\le t\le\tau_i\text{ and }T>T^{(i)}\text{ for some }i\} .
+\end{equation}
+For each $i$ put
+\begin{equation}\label{DRS}
+D_i=\frac1{(1-\tau_i)\sin(T^{(i)}/4)},\qquad R_i=\frac{0.885}{2D_i},\qquad S_i=4\pi-2\min\underline u(R_i),
+\end{equation}
+with the minimum over $[\tau_{i-1},\tau_i]\times[T^{(i)},2\pi]$. Let $D_*=\max D_i$ and $S_*=\max S_i$. The program proves $D_*<1.0590$ and $S_*<10.8281$.
+
+\begin{table}[ht]
+\caption{The levels on which the farthest pair can fail, and the numbers for the second pair. $D_i$ and $S_i$ are rounded up.}\label{tab:steps}
+\small\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}lccccccccccc@{}}
+\toprule
+$i$&1&2&3&4&5&6&7&8&9&10&11\\
+\midrule
+$\tau_i$&.010&.020&.030&.035&.040&.044&.047&.049&.050&.051&.052\\
+$T^{(i)}$&5.580&5.630&5.685&5.745&5.775&5.820&5.855&5.885&5.902&5.918&5.932\\
+$D_i$&1.026&1.035&1.043&1.046&1.051&1.054&1.056&1.057&1.058&1.059&1.059\\
+$S_i$&10.30&10.50&10.68&10.70&10.79&10.81&10.83&10.83&10.83&10.83&10.83\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent\textbf{(C4)} \emph{Consider the following sets of $(t,T)$, each with an upper bound $\Lambda_{\max}$ for $\Lambda$ and a bound $S$.}
+\begin{itemize}
+\item \emph{First: $0\le t<1$ and $(t,T)\notin\mathcal B$, with $\Lambda_{\max}=\min\bigl(\Lambda_1(t,T),\frac12\log\frac4{1+t}\bigr)$ and $q_4=0$.}
+\item \emph{Second: $0\le t\le0.15$ and $T\le\frac{1+t}2S(t)$, with $\Lambda_{\max}=\Lambda_{D_*}(t,T)$ and $S=S(t)=S_*\max\bigl(1,\frac{0.885}{1-t}\bigr)$. Also $0.15\le t\le0.6$, with $\Lambda_{\max}=\Lambda_{D_*}(t,T)$ and $q_4=0$.}
+\item \emph{Ends: $0.6\le t<1$, with $\Lambda_{\max}=\min\bigl(\Lambda_{1.1}(t,T),\frac12\log\frac{8(2-t)}{1+t}\bigr)$ and $q_4=0$.}
+\end{itemize}
+\emph{For each $(t,T)$ in these sets there are $U$ as in \eqref{U} and numbers $q_1,q_2,q_4\ge0$, $q_3\in\R$ such that $U_I\ge0.16c$ and \eqref{price} hold for all $0\le \Lambda\le \Lambda_{\max}$, $|I|\le\arccos e^{-\Lambda}$, and}
+\[2\pi(q_1+q_2)+q_3T+q_4S<12.433 .\]
+
+In \eqref{price} the weights $\frac a{a+b}$ and $\frac b{a+b}$ are functions of $t$ and $\Lambda$, because $a-b=t$ and $(a+b)^2=t^2+e^{2\Lambda}(1-t^2)$.
+
+\begin{lemma}\label{lem:use}
+Let $x_1,x_2$ be a pair of points, scaled to $d(x_1,x_2)=1$, and let $0\le t<1$ be a good level with $T_2=T$. In each of the following cases $L_g(c_t)^2<12.433\,\Area(g)$.
+\begin{enumerate}
+\item[(a)] $x_1,x_2$ is a farthest pair and $(t,T)\notin\mathcal B$.
+\item[(b)] $\diam(h)\le D_*$, $t\le0.6$, and if $t\le0.15$ also $T_1+T_2\le S(t)$.
+\item[(c)] $\diam(h)\le1.1$, $t\ge0.6$, and $b\le2(1-t)$ on $c_t$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+On $c_t$ we have $b=a-t\le\diam(h)-t$. With Corollary \ref{cor:cap}(a) this gives $b\le b_D(t,T)$ and $\Lambda\le \Lambda_D(t,T)$ for the $D$ of each case. In case (a) also $\Lambda\le\frac12\log\frac4{1+t}$, because $a\le1$ and $b\le1-t$ by \eqref{far}. In case (c) $a=b+t\le2-t$ gives $\Lambda\le\frac12\log\frac{8(2-t)}{1+t}$. In case (b) with $t\le0.15$ we have $b\ge\frac{1-t}2$, so $\frac ba\ge\frac{1-t}{1+t}$ and $T_1\ge\frac{1-t}{1+t}T_2$. So $T\le\frac{1+t}2(T_1+T_2)\le\frac{1+t}2S(t)$. So (C4) and Lemma \ref{lem:along} give the hypotheses of Proposition \ref{prop:level}, and its bound is less than $12.433$.
+\end{proof}
+
+By the symmetry between $x_1$ and $x_2$ the lemma also holds for $t<0$, with $|t|$ in place of $t$ and with $x_1$ as the nearer point.
+
+\subsection{Case 1: one pair}
+Scale $h$ such that $\diam(h)=1$ and let $x_1,x_2$ be a farthest pair. Let $T(t)$ be the integral of $d\nu$ over the distance to the nearer point on $c_t$, that is $T_2$ for $t\ge0$ and $T_1$ for $t<0$. Suppose that $(|t|,T(t))\notin\mathcal B$ for all good levels $t$. By Lemma \ref{lem:use}(a), $L_g(c_t)^2\le12.433\Area(g)$ for almost all $t$, and by Lemma \ref{lem:family} for all $t\in(-1,1)$.
+
+For $t$ near $-1$ the curve $c_t$ is short: by \eqref{far} it lies in the ball of radius $1+t$ around $x_1$. By \eqref{nu}, and because $\cos I\ge e^{-\Lambda}\ge\frac12$, its $h$-length is at most $2\int J_1d\theta_1\le4\pi(1+t)$ for good $t$, and so for all $t$. So it can be contracted to a point through short curves in a small disc. The same holds for $t$ near $1$. We get a family $F$ as in Lemma \ref{lem:sweep} with $L^2=12.433\Area(g)$. Its degree is $\pm1$: the curves are the boundaries of the discs $\{f<t\}$, which grow from a small disc to the complement of a small disc. So $\beta(g)^2\le12.433\Area(g)$.
+
+\subsection{Case 2: a second pair}
+Now suppose that there is a good level $\tau$ with $(|\tau|,T(\tau))\in\mathcal B$. By symmetry let $\tau\ge0$. So $\tau_{i-1}\le\tau\le\tau_i$ and $T=T_2>T^{(i)}$ for some $i$. Let $z$ be the point of Proposition \ref{prop:opposite} for $R=R_i<\frac12$, let $z'$ be its opposite point, and $d_0=d(z,z')$. By Corollary \ref{cor:cap}(b),
+\begin{equation}\label{d0}
+d_0\ge(1-\tau)\sin\tfrac T4\ge\frac1{D_i}\ge\frac1{D_*} .
+\end{equation}
+
+\emph{The middle levels.} First keep the scale $\diam(h)=1$. By \eqref{ub}, $4\pi-u_z(R_i)-u_{z'}(R_i)\le S_i\le S_*$. By \eqref{d0}, $2R_i=0.885/D_i\le0.885\,d_0$. So Lemma \ref{lem:sumT} for the pair $z,z'$ gives $T_1+T_2\le S(|t|)$ on each good level $t$ of this pair with $|t|\le0.15$. The numbers $T_1,T_2$ do not depend on the scale. Now take the scale $d_0=1$. The diameter is at most $D_*$. By Lemma \ref{lem:use}(b) and Lemma \ref{lem:family} all levels $|t|\le0.6$ of the pair $z,z'$ satisfy $L_g^2\le12.433\Area(g)$.
+
+\emph{The ends.} The pair $z,z'$ is not a farthest pair. So for $t\to1$ its levels need not shrink to a point. We move the second point. Let $x^*$ be a maximum point of the function $x\mapsto d(z,x)-\frac12d(x,z')$, and $\eta=d(z',x^*)$. Then $1\ge d(z,x^*)\ge d_0+\frac\eta2$, so $\eta\le2(1-d_0)$. For $0\le\sigma\le\eta$ let $x_\sigma$ be the point at distance $\sigma$ from $z'$ on a shortest path from $z'$ to $x^*$. Then $d(z,x_\sigma)$ is at least $d_0-\sigma$ and at least $d_0+\frac\eta2-(\eta-\sigma)$. The larger one of these is at least their mean, so
+\begin{equation}\label{slide}
+d(z,x_\sigma)\ \ge\ d_0-\frac\eta4\ \ge\ d_0-\frac{1-d_0}2\ >\ \frac1{1.1} .
+\end{equation}
+The last step uses $d_0\ge1/D_*$ and $D_*<1.0590$.
+\begin{itemize}
+\item[(i)] \emph{The pairs $z,x_\sigma$ at the level $0.6$.} In the scale of the pair the diameter is at most $1.1$. On the levels $0.6\le t\le0.9$ we have $b\le1.1-t\le0.5$, and for $t$ near $0.6$ this is less than $2(1-t)$. By Lemma \ref{lem:use}(c) almost all levels $t>0.6$ near $0.6$ satisfy the bound. By Lemma \ref{lem:family} the level $0.6$ satisfies it too.
+\item[(ii)] \emph{The pair $z,x^*$ for $0.6\le t<1$.} The maximum property gives, for all $x$,
+\[d(z,x)\le d(z,x^*)+\tfrac12\bigl(d(x,z')-d(x^*,z')\bigr)\le d(z,x^*)+\tfrac12d(x,x^*).\]
+In the scale of the pair this is $a\le1+\frac b2$. With $a=b+t$ we get $b\le2(1-t)$ on $c_t$. So Lemma \ref{lem:use}(c) gives the bound for almost all $t\in[0.6,1)$, and Lemma \ref{lem:family} gives it for all of them. For $t\to1$ the curve $c_t$ shrinks to $x^*$. There $\Lambda\le\frac12\log\frac{8(2-t)}{1+t}$ is bounded, so $\cos I$ is bounded below, and as in Case 1 the length of $c_t$ tends to $0$.
+\end{itemize}
+Exchange the roles of $z$ and $z'$. This gives a maximum point $z^*$ of $x\mapsto d(z',x)-\frac12d(x,z)$, and points $z_\sigma$ on a shortest path from $z$ to $z^*$.
+
+\emph{The sweepout.} Write $[x,x';t]$ for the level $t$ of the pair $x,x'$. Take the curves in this order:
+\begin{equation}\label{order}
+\begin{aligned}
+&[z^*,z';t],\ -1<t\le-0.6;\qquad[z_\sigma,z';-0.6],\ z_\sigma\text{ from }z^*\text{ to }z;\qquad[z,z';t],\ -0.6\le t\le0.6;\\
+&[z,x_\sigma;0.6],\ x_\sigma\text{ from }z'\text{ to }x^*;\qquad[z,x^*;t],\ 0.6\le t<1 .
+\end{aligned}
+\end{equation}
+All of them satisfy $L_g^2\le12.433\Area(g)$. By Lemma \ref{lem:family} they form a continuous family of Jordan curves $c(\sigma)$, $0<\sigma<1$. Near both ends the curves are short, and we contract them as in Case 1.
+
+\emph{The degree.} Let $\mathcal D(\sigma)$ be the disc $\{f_\sigma<t(\sigma)\}$ bounded by $c(\sigma)$. It is near a point for $\sigma\to0$ and near the complement of a point for $\sigma\to1$, and its area depends continuously on $\sigma$. For $\sigma_0<\sigma_1$ the family sweeps a two-chain with boundary $c(\sigma_1)-c(\sigma_0)$. So this chain is $\mathcal D(\sigma_1)-\mathcal D(\sigma_0)+k[S^2]$ with an integer $k$. The integer depends continuously on $\sigma_1$ and is $0$ for $\sigma_1=\sigma_0$. So $k=0$ for all $\sigma_0<\sigma_1$, and the closed-up family has degree $1$ up to the orientation.
+
+Lemma \ref{lem:sweep} gives $\beta(g)^2\le12.433\Area(g)$. This proves Theorem \ref{thm:sphere}(a). \qed
+
+\section{The programs}\label{sec:programs}
+
+Table \ref{tab:programs} lists the programs, in Python, that prove (C1)--(C5). They are at the address in Section \ref{ss:computer}. The folder \texttt{upper} contains the function $L$ (\texttt{ray\_barrier.json}), the $1971$ points of $\V$ (\texttt{ray\_points.json}) and the certificate for (C4) (\texttt{level\_certificate.json}). The folder \texttt{lower} contains the data of the metric (\texttt{certificate.json}). The SHA-256 checksums of these four files begin with \texttt{66bde72eb9b1}, \texttt{0996b526c090}, \texttt{8c06b9193a62} and \texttt{ebc4ed721587}. A program prints lines that begin with \texttt{proved}, or it stops with \texttt{NOT PROVED}.
+
+\begin{table}[ht]
+\caption{Programs. Times are wall-clock times on a laptop with ten cores that was shared with other work, with the number of worker processes in brackets.}\label{tab:programs}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Program & proves & size of the check & time\\
+\midrule
+\texttt{upper/ray\_bound.py} & (C1), (C2), (C3) & $579\,765$ boxes & 24 s (1)\\
+\texttt{upper/level\_bound.py first} & (C4), first set & 169 cells, $1\,435\,528$ boxes & 3.5 min (2)\\
+\texttt{upper/level\_bound.py second} & (C4), second set, $D_*$, $S_*$ & 474 cells, $13\,867\,555$ boxes & 15 min (4)\\
+\texttt{upper/level\_bound.py ends} & (C4), third set, \eqref{slide} & 5 cells, $113\,923$ boxes & 35 s (1)\\
+\texttt{lower/check\_metric.py} & (C5) & $1024$ cells & 21 s (4)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Arithmetic.} The polynomial identities in (C1) and all conditions of (C5) except (D) and the area are proved in exact rational arithmetic. (D) and the area use the ball arithmetic of the library FLINT. The rest of (C1)--(C4) uses interval arithmetic in double precision (\texttt{intervals.py}). Sums, products, quotients and square roots are rounded outward by one unit in the last place. For $\exp,\log,\tan,\cos$ and $\arccos$ we assume that the library functions have a relative error below $10^{-14}$, and we enlarge the intervals by this amount. This is the only assumption about floating-point functions. The file contains a test of the operations against ball arithmetic on random inputs. There is one exception to the outward rounding. The maximum \eqref{H} is computed in ordinary double precision, with an error term of $10^{-15}$ times the sum of the sizes of its terms. This is more than the rounding errors. The coefficients of $\Gamma$ are exact decimal numbers. The other decimal constants, for example the coefficients of $\kz$ and $L$ and the numbers of Table \ref{tab:steps}, are read as the nearest double precision numbers.
+
+\emph{Method.} On a box the programs bound a function by an enclosure of its values, or by its value at the centre and enclosures of its first derivatives. Boxes are split until the inequality is proved. For (C4) the certificate consists of cells in the $(t,T)$ plane, and for each cell the $16$ coefficients of $U$ and the four numbers $q_i$. The program proves that the cells cover the three sets, and it proves $U_I\ge0.16c$, \eqref{price} and the bound $12.433$ on each cell. On a cell it uses the largest value of $\Lambda_{\max}$. It is enough to check \eqref{price} at the two ends of the $t$-interval. Indeed, for fixed $(\Lambda,I)$ the left side is an affine function of $\frac a{a+b}=\frac12\bigl(1+t\,(t^2+e^{2\Lambda}(1-t^2))^{-1/2}\bigr)$, and this number increases with $t$. The coefficients were found by linear programming in floating point. This search is not part of the proof.
+
+\emph{An example.} For $0.8\le t<1$ and all $T$ the certificate of the first set has $q_1=q_3=q_4=0$, $q_2=1.9787416$ and, with the rows $j=0,\dots,3$,
+\[(c_{jk})=\begin{pmatrix}6.1286914&-4.7967726&0.0473808&0.5889824\\-12&6.8634061&-7.7063219&-5.0323883\\12&3.966376&12&12\\-12&-12&5.6975831&-12\end{pmatrix}.\]
+So the bound is $2\pi q_2<12.4329$. In floating point the largest value of the left side of \eqref{price} on this cell is about $-0.53$. The slack is much smaller near the boundary of the set $\mathcal B$ in \eqref{bad}.
+
+\emph{Tests that must not succeed.} Each program has a control in which one input is made wrong. If $L$ is raised by $0.02$, the program does not prove (C2). If $q_1$ and $q_2$ are lowered by two percent, it does not prove \eqref{price} for the first and the second set of (C4). For the third set it still proves \eqref{price}, because the slack there is large. If one value of $Z$ or one slope of $v$ is changed, it does not prove (S), and if $d_2$ is changed at one point of the edge $EO$, it does not prove (G). In all these cases the program stops with the message \texttt{NOT PROVED}. This does not show that the changed statement is false. If one coefficient of $d_1$ is raised by $\frac1{10}$, the conditions are still proved, but with $\kappa\approx70$, and the certified ratio drops to $0.0008$.
+
+\emph{What the programs do not check.} They do not check the geometric arguments in Sections \ref{sec:reduction} to \ref{sec:proof}, and they do not check that the statements (C1)--(C5) are what these arguments need. This is the task of the reader.
+
+\section{Limits of the two methods}\label{sec:limits}
+
+We do not know the exact value of $\Cs$, and we have no conjecture that we can support with a proof. The next statement shows that the curves $c_t$ of one farthest pair cannot give a constant below $4\pi$ in Theorem \ref{thm:sphere}(a). This is the constant $8\pi$ in Theorem \ref{thm:main}.
+
+\begin{proposition}\label{prop:limit}
+For each $\eps>0$ there is a smooth metric $g$ on $S^2$ with $\lambda(g)=0$ and a farthest pair for the metric $h$ of Section \ref{ss:h} such that $L_g(c_0)^2\ge(4\pi-\eps)\Area(g)$.
+\end{proposition}
+\begin{proof}
+For $0\le\sigma\le\frac\pi2$ let
+\begin{equation}\label{extreme}
+g=(1+\cos\sigma)^2d\sigma^2+16\tan^2\tfrac\sigma2\,d\theta^2,\qquad u=1+\cos\sigma,\qquad h=u^2g .
+\end{equation}
+This is a rotationally symmetric disc, and $-\Delta_gu+K_gu=0$. The function $J$ of $h$ is $4\sin\sigma$. Its derivative with respect to the $h$-distance $r$ from the centre is $1$ at $\sigma=0$ and $0$ at $\sigma=\frac\pi2$. The boundary has the $g$-length $8\pi$, and the disc has the $g$-area $8\pi$. The double of the disc has the area $16\pi$. So its equator $c$ satisfies $L_g(c)^2=4\pi\Area(g)$.
+
+The function $v=\log u$ has a corner at the equator. We change it in a small neighbourhood and keep the equations $K_h=(v')^2$ and $J''=-(v')^2J$: multiply $v'$ by a smooth function that falls from $1$ to $0$ in a short interval near the equator and is $0$ after it. If this interval lies before the equator, then $J'>0$ after it, and if it lies after the equator, then $J'<0$ after it. So for a suitable position $J'=0$ after the interval. There $v$ and $J$ are constant, so the double of this disc is smooth. By \eqref{Kh} the function $u=e^v$ satisfies $-\Delta_gu+K_gu=0$, and $u>0$. So $\lambda(g)=0$, and $h$ is the metric of Section \ref{ss:h}. The ratio $L_g(c)^2/\Area(g)$ is as close to $4\pi$ as we like.
+
+Let $\ell$ be the $h$-distance of the two poles. For each two points the sum of their distances to one pole or to the other pole is at most $\ell$. So the poles are a farthest pair, and the equator is $c_0$.
+\end{proof}
+The metric \eqref{extreme} is the case of equality in Lemma \ref{lem:sector}, with $Q=0$ and $y=2$ at the equator.
+
+Two observations from floating-point computations show how far the present methods reach. They are not theorems.
+
+\emph{Below.} The largest value of $4\sqrt\pi\cdot2\operatorname{dist}(A,BC)/\sqrt{\Area}$ that we computed, over metrics with $\lambda\ge0$ and the symmetry of the triangle, extrapolates to about $13.945$. So the estimate with three points appears to be nearly used up by Theorem \ref{thm:main}. This number is computed evidence and not a bound for $\Cs$.
+
+\emph{Above.} With the ray bound of Section \ref{sec:ray} and the pairs of Section \ref{sec:proof}, the constant $12.433$ appears to be close to the best one for functions $U$ of the form \eqref{U}. With the numbers of Table \ref{tab:steps} and coefficients $|c_{jk}|\le300$, the linear program at $t=0.0505$, $T=5.918$ has no solution for a constant below about $12.415$. More terms in $U$ or larger coefficients can lower this number. We expect that a much better upper bound needs a better choice of the pair or another family of curves.
+
+The question remains open: \emph{what is $\Cs$?}
+
+\section*{Acknowledgments}
+This work was produced with material assistance from Beyond, a research system operated by Nth Research Collective. Beyond assisted with the search for the metric and for the certificates, the development and checking of the proofs, the programs and the text. The author accepts full responsibility for all mathematical claims, proofs and code. This preprint has not been peer reviewed.
+
+\begin{thebibliography}{CCMOR}
+\bibitem[AKP]{AKP} S. Alexander, V. Kapovitch, A. Petrunin, \emph{Alexandrov geometry: foundations}, arXiv:1903.08539.
+\bibitem[AMM]{AMM} L. Ambrozio, I. Miranda, R. Montezuma, \emph{Ambient geometry via min-max widths of embedded circles}, arXiv:2607.12979.
+\bibitem[BG]{BG} J. D. Barrow, G. W. Gibbons, \emph{A maximum magnetic moment to angular momentum conjecture}, arXiv:1701.06343.
+\bibitem[BC]{BC} P. B\'erard, P. Castillon, \emph{Inverse spectral positivity for surfaces}, Rev. Mat. Iberoam. 30 (2014), 1237--1264; arXiv:1111.5928.
+\bibitem[Br]{Bray} H. L. Bray, \emph{Proof of the Riemannian Penrose inequality using the positive mass theorem}, J. Differential Geom. 59 (2001), 177--267; arXiv:math/9911173.
+\bibitem[CR]{CR} M. Castelpietra, L. Rifford, \emph{Regularity properties of the distance functions to conjugate and cut loci for viscosity solutions of Hamilton--Jacobi equations and applications in Riemannian geometry}, ESAIM Control Optim. Calc. Var. 16 (2010), 695--718; arXiv:0812.4107.
+\bibitem[CCMOR]{CCMOR} E. W. Chambers, G. R. Chambers, A. de Mesmay, T. Ophelders, R. Rotman, \emph{Constructing monotone homotopies and sweepouts}, J. Differential Geom. 119 (2021), 383--401; arXiv:1704.06175.
+\bibitem[DA]{DA} I. D'Ambrosio, \emph{Black-hole horizons in four spacetime dimensions have at most two long arms, and time-symmetric horizons obey the hoop bound $\beta<121\,M$}, preprint (2026), doi:10.5281/zenodo.25583787.
+\bibitem[GS]{GS} G. J. Galloway, R. Schoen, \emph{A generalization of Hawking's black hole topology theorem to higher dimensions}, Comm. Math. Phys. 266 (2006), 571--576; arXiv:gr-qc/0509107.
+\bibitem[Gi]{Gibbons} G. W. Gibbons, \emph{Birkhoff's invariant and Thorne's hoop conjecture}, arXiv:0903.1580.
+\bibitem[HPV]{HPV} P. Herreros, M. Ponce, J. J. P. Veerman, \emph{Regularity of mediatrices in surfaces}, arXiv:1411.1803.
+\bibitem[HI]{HI} G. Huisken, T. Ilmanen, \emph{The inverse mean curvature flow and the Riemannian Penrose inequality}, J. Differential Geom. 59 (2001), 353--437.
+\bibitem[IT]{IT} J. Itoh, M. Tanaka, \emph{The Lipschitz continuity of the distance function to the cut locus}, Trans. Amer. Math. Soc. 353 (2001), 21--40.
+\bibitem[MS]{MS} C. Mantoulidis, R. Schoen, \emph{On the Bartnik mass of apparent horizons}, Class. Quantum Grav. 32 (2015), 205002; arXiv:1412.0382.
+\bibitem[RGC]{RGC} M. Reiris, M. E. Gabach Clement, \emph{On the shape of rotating black-holes}, Phys. Rev. D 88 (2013), 044031; arXiv:1306.1019.
+\bibitem[Sa]{Sab} S. Sabourau, \emph{Local extremality of the Calabi--Croke sphere for the length of the shortest closed geodesic}, J. London Math. Soc. 82 (2010), 549--562; arXiv:0907.2223.
+\bibitem[SST]{SST} K. Shiohama, T. Shioya, M. Tanaka, \emph{Mass of rays on complete open surfaces}, Pacific J. Math. 143 (1990), 349--358.
+\bibitem[Th]{Thorne} K. S. Thorne, \emph{Nonspherical gravitational collapse---a short review}, in: J. R. Klauder (ed.), Magic Without Magic: John Archibald Wheeler, Freeman, San Francisco, 1972, 231--258.
+\bibitem[Tr]{Tre} A. Treibergs, \emph{Estimates of volume by the length of shortest closed geodesics on a convex hypersurface}, Invent. Math. 80 (1985), 481--488.
+\bibitem[Xu]{Xu} K. Xu, \emph{On closed surfaces with nonnegative curvature in the spectral sense}, J. Geom. Anal. 36 (2026), 379; arXiv:2211.11715.
+\end{thebibliography}
+\end{document}
