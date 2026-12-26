@@ -1,0 +1,885 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,margin=1.1in]{geometry}
+\usepackage{amssymb,mathtools,microtype,booktabs}
+\usepackage{xurl}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[hidelinks,pdftitle={The exponents 3/2 and 5/2 for endpoint probabilities and polygon numbers of self-avoiding walks on the honeycomb lattice},pdfauthor={Ian D'Ambrosio}]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{external}{Theorem}
+\renewcommand{\theexternal}{\Alph{external}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbf E}
+\renewcommand{\P}{\mathbf P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\wt}{w}
+\newcommand{\cZ}{\mathcal Z}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\supp}{supp}
+
+\title[Endpoint probabilities and polygon numbers on the honeycomb lattice]{The exponents $3/2$ and $5/2$ for endpoint probabilities and polygon numbers of self-avoiding walks on the honeycomb lattice}
+\author[Ian D'Ambrosio]{Ian D'Ambrosio\\ Nth Research Collective}
+\thanks{Email: \texttt{ian@nthresearch.org}}
+\date{26 December 2026}
+\subjclass[2020]{60K35, 82B41, 82B27}
+\keywords{self-avoiding walk, self-avoiding polygon, honeycomb lattice, critical exponent, renewal, local limit}
+
+\begin{document}
+\begin{abstract}
+In 1982 Nienhuis predicted the critical exponents of the planar $O(n)$ model, which for $n=0$ describes self-avoiding walks and polygons. We prove two laws that these predictions suggest, on the honeycomb lattice and at every length. First, the most likely endpoint of a uniform $n$-step self-avoiding walk has probability $n^{-3/2+o(1)}$ as $n\to\infty$ through all integers. Second, the number of $n$-step self-avoiding polygons, counted up to translation, is $(2+\sqrt2)^{n/2}\,n^{-5/2+o(1)}$ as $n\to\infty$ through the even integers. Both proofs use estimates for bridges, arches and walks from three OpenAI preprints of September 2026. One of them uses three more preprints of the same series. All of them are recent, and their proofs are not verified here. The theorems of this paper depend on them, and we state which conclusion uses which estimate. The first theorem and a diameter bound from these preprints together imply that the distance between the two ends is $n^{3/4+o(1)}$ in probability at every length. This consequence was already posted by Zhang in December 2026. For polygons, earlier results gave the exponent of the tail sums. The renewal decomposition, the avoidance tests and the averaged cuts in our proofs come from the OpenAI preprints. The new ingredients are a joint local estimate for the height, the horizontal displacement and the length of a bridge, and a power count that combines this estimate with three averaged cuts. The count controls bridges that have very few renewal levels.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+\subsection{Results}
+Let $\mathbb H$ be the regular honeycomb lattice and let $o$ be a vertex. Let $c_n$ be the number of self-avoiding walks with $n$ edges that start at $o$, and let $\P_n$ be the uniform probability measure on these walks. Write $Y_n$ for the endpoint of the walk minus $o$. Let $p_n$ be the number of self-avoiding polygons (simple cycles) with $n$ edges, counted up to translations of $\mathbb H$, without a root and without an orientation. Since $\mathbb H$ is bipartite, $p_n=0$ for odd $n$. Put
+\[
+ \mu=\sqrt{2+\sqrt2},\qquad \rho=\mu^{-1}.
+\]
+Duminil-Copin and Smirnov proved that $c_n^{1/n}\to\mu$ \cite{DCS}. We write $n^{a+o(1)}$ for a quantity that lies between $n^{a-\eps}$ and $n^{a+\eps}$ for every fixed $\eps>0$ and all large $n$. The statement $X_n=n^{a+o(1)}$ in probability means that $\P_n(n^{a-\eps}\le X_n\le n^{a+\eps})\to1$ for every $\eps>0$.
+
+\begin{theorem}\label{thm:endpoint}
+Assume Theorems~\ref{ext:bridge}, \ref{ext:slab}, \ref{ext:avoid}, \ref{ext:local} and~\ref{ext:diam} of Section~\ref{sec:inputs}. For every $\eps>0$ there is $C_\eps$ such that, for all $n\ge1$, all $z\in\R^2$ and all $r\ge0$,
+\begin{equation}\label{eq:ball}
+ \P_n(|Y_n-z|\le r)\le C_\eps(1+r)^2n^{-3/2+\eps}.
+\end{equation}
+Moreover, as $n\to\infty$ through all integers, $\max_y\P_n(Y_n=y)=n^{-3/2+o(1)}$.
+\end{theorem}
+
+The bound \eqref{eq:ball} says that a disk contains the endpoint only with small probability if its radius is smaller than $n^{3/4}$ by a power of $n$. Together with a known upper bound for the diameter this gives the size of $|Y_n|$. Zhang proved this earlier and with fewer external estimates.
+
+\begin{corollary}[{Zhang \cite[Theorem~A and Corollary~B]{Zh}}]\label{cor:distance}
+Under the assumptions of Theorem~\ref{thm:endpoint}, as $n\to\infty$ through all integers, $|Y_n|=n^{3/4+o(1)}$ in probability, and $\E_n|Y_n|^q=n^{3q/4+o(1)}$ for every fixed $q>0$.
+\end{corollary}
+
+\begin{theorem}\label{thm:polygon}
+Assume Theorems~\ref{ext:bridge}--\ref{ext:local} of Section~\ref{sec:inputs}. As $n\to\infty$ through the even integers, $p_n=\mu^n n^{-5/2+o(1)}$. In particular $p_n>0$ for every sufficiently large even $n$.
+\end{theorem}
+
+\begin{corollary}\label{cor:uniform-polygon}
+Assume Theorems~\ref{ext:bridge}--\ref{ext:chord} and~\ref{ext:local} of Section~\ref{sec:inputs}. Let $\delta,A>0$. For every sufficiently large even $n$, the following holds with probability at least $1-n^{-A}$ for a uniform self-avoiding polygon with $n$ edges. Its diameter lies between $n^{3/4-\delta}$ and $n^{3/4+\delta}$, and every arc $\sigma$ of the polygon with $l$ edges satisfies
+\[
+ l\le n^\delta(1+\diam\sigma)^{4/3},\qquad \diam\sigma\le n^\delta(1+l)^{3/4}.
+\]
+\end{corollary}
+
+The assumed Theorems~\ref{ext:bridge}--\ref{ext:diam} are external estimates. They come from the preprints \cite{U}, \cite{R} and \cite{M}, all dated 26 September 2026. We compared the statements and conventions of those estimates with their use here. We did not verify their proofs. Table~\ref{tab:dep} shows which conclusion uses which estimate.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+& & \multicolumn{5}{c}{used in}\\
+\cmidrule(l){3-7}
+external estimate & source & \eqref{eq:ball} & $\max_y\ge$ & $p_n\le$ & $p_n\ge$ & Cor.~\ref{cor:uniform-polygon}\\
+\midrule
+\ref{ext:bridge}. bridge mass, length, diameter & \cite[Thm.\ 1.1]{U} & yes & --- & yes & yes & yes\\
+\ref{ext:slab}. bridges with a given endpoint & \cite[Thm.\ 12.2]{R} & yes & --- & yes & yes & yes\\
+\ref{ext:arch}. arches & \cite[Thm.\ 12.1]{R} & --- & --- & --- & yes & yes\\
+\ref{ext:chord}. length of chords & \cite[Cor.\ 8.1]{U} & --- & --- & --- & yes & yes\\
+\ref{ext:avoid}. two adjacent bridges & \cite[Cor.\ 6.6]{M} & yes & --- & yes & --- & ---\\
+\ref{ext:local}(i). length in a thin strip & \cite[Thm.\ 8.1]{M} & yes & --- & yes & --- & yes\\
+\ref{ext:local}(ii). diameter of subwalks & \cite[Prop.\ 8.7]{M} & --- & --- & --- & --- & yes\\
+\ref{ext:diam}. diameter of a uniform walk & \cite[Thm.\ 1.1]{M} & --- & yes & --- & --- & ---\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{What each conclusion uses. The columns are the bound \eqref{eq:ball}, the lower bound for the largest point probability, the two bounds for $p_n$, and Corollary~\ref{cor:uniform-polygon}. Corollary~\ref{cor:distance} uses \eqref{eq:ball} and Theorem~\ref{ext:diam}. The preprint \cite{M} itself imports results from three companion preprints. As its references show, Theorem~\ref{ext:avoid} rests on \cite{Strip}, and Theorems~\ref{ext:local} and~\ref{ext:diam} rest on \cite{Cyl}, \cite{Marked} and \cite{Strip}. The preprints \cite{U} and \cite{R} cite no other preprint of that family.}
+\label{tab:dep}
+\end{table}
+
+\subsection{What was known}
+Nienhuis obtained the values $\nu=3/4$ for the size of a walk and $\gamma=43/32$ for the number of walks from the $O(n)$ model at $n=0$ \cite{Nienhuis}. The usual scaling relation then gives $p_n\approx\mu^nn^{-1-2\nu}=\mu^nn^{-5/2}$. Enumerations on the honeycomb lattice agree with these values to high precision \cite{Jensen}. On the integer lattices rigorous bounds are much weaker. See \cite{DCGHM} for the endpoint and \cite{Hammond} for the number of polygons. On the honeycomb lattice Krachun and Panagiotis proved a quantitative form of sub-ballisticity \cite{KP}.
+
+The OpenAI preprints of September 2026 changed the situation on the honeycomb lattice. The following results are close to ours. All of them are recent preprints.
+\begin{enumerate}
+\item The diameter of a uniform $n$-step walk is $n^{3/4+o(1)}$ for every $n$ \cite[Theorem~1.1]{M}. That paper states that it does not bound $|Y_n|$ from below. A walk of large diameter can end near its start.
+\item The distance $|Y_n|$ is $n^{3/4+o(1)}$ along a set of integers $n$ of density one \cite[Theorem~8.2]{Ren}. On 17 December 2026 Zhang posted a proof for every $n$, with the moments \cite{Zh}. That proof uses only Theorem~\ref{ext:bridge} below as an external estimate. It also bounds the probability that the height difference of the two ends lies in a given interval of length $r$, by $n^{-1/8+o(1)}(1+r)^{1/6}$ \cite[Theorem~1]{Zh}. For a single endpoint this is much weaker than \eqref{eq:ball}.
+\item The tail sums satisfy $\sum_{j\ge n}p_j\rho^j=n^{-3/2+o(1)}$ \cite[Corollary~1.2]{R}. Such a law does not determine the single terms. A sequence with mass $2^{-3k/2}$ at $j=2^k$ and zero elsewhere has the same tails.
+\item Kavuklu proposes $c_n=\mu^nn^{11/32+o(1)}$ for every $n$ \cite{Ka}, and Chen studies walks and polygons in narrow strips \cite{Ch}. We do not use these results.
+\end{enumerate}
+We found no earlier statement of \eqref{eq:ball}, of the exponent $-3/2$ for the largest endpoint probability, or of Theorem~\ref{thm:polygon}. Our theorems do not give an amplitude, the exponent $\gamma$, or convergence to a continuum curve.
+
+\subsection{The idea}\label{sec:idea}
+We count powers of $R=n^{3/4}$. A \emph{bridge} crosses a horizontal strip from bottom to top. If it crosses some intermediate line only once, it splits there into two independent bridges. A bridge of height $R$ typically splits in this way into about $K=R^{3/4}$ irreducible factors. The factors behave like independent random variables with height tail $r^{-3/4}$.
+
+Take a polygon of height about $R$ and cut it at a lowest and a highest vertex. This gives two bridges. Three effects determine the weight $p_n\rho^n$.
+\begin{enumerate}
+\item The two numbers of factors are free. This gives $K^2$.
+\item The bridges start side by side and must avoid each other. This costs $K^{-1}$ at the bottom and $K^{-1}$ at the top.
+\item The bridges must meet at the top, and their lengths must add up to $n$. So one of them takes a prescribed value of (height, horizontal displacement, length). This costs $R^{-1}\cdot R^{-1}\cdot R^{-4/3}=R^{-10/3}$.
+\end{enumerate}
+The product is $R^{-10/3}=n^{-5/2}$. For an open walk with a prescribed endpoint the same count has one main bridge, no forced avoidance, and the same prescribed triple. It gives $K R^{-10/3}$. The weight $c_n\rho^n$ of all walks prescribes only the length and contains at least $KR^{-4/3}$. The ratio is $R^{-2}=n^{-3/2}$.
+
+This count has two gaps. The first is a bridge with few factors. Suppose that each of the two bridges of the polygon is a single irreducible factor. Such a factor has probability about $K^{-1}$, there are no further factors to smooth the prescribed triple, and the count only gives $K^{-2}=R^{-3/2}$. This is far larger than $R^{-10/3}$. We close this gap in Section~\ref{sec:cuts}. We cut the bridge at three random heights. If the line at one of these heights is crossed several times, the path makes a descent through it. A descent of span $u$ is hit by a random cut with probability at most $C(1+u)/R$, and it creates two new places where neighbouring pieces must avoid each other. If all pieces have few factors, these costs together beat the loss in the prescribed triple. The balance is the inequality $6>40/9$ in the proof of Proposition~\ref{prop:span}.
+
+The second gap concerns the free ends of an open walk. Beyond its lowest and highest points the walk continues in two end pieces whose total weight is unknown and could be large. We do not estimate it. The same pairs of end pieces also occur in a lower bound for $c_n\rho^n$, where they are attached to the outside of a bridge. The unknown weight cancels (Section~\ref{sec:open}).
+
+For the lower bound on $p_n$ we glue two arches and two bridges with prescribed lengths and displacements (Section~\ref{sec:lower}). Each step needs the joint local estimate for height, horizontal displacement and length in Section~\ref{sec:joint}. The joint law of these three coordinates is not known to have a scaling limit, so we argue along subsequences.
+
+Most of the tools are not new. The renewal decomposition, the tails of one factor and the change of a path at a turn are in \cite[Sections~2 and~5]{Ren}. The chain bound with separate blocks of factors is \cite[Proposition~5.10]{Ren}. Averaged cuts are in \cite[Lemma~7.2]{M}, and \cite[Lemma~6]{Zh} combines them with the chain bound to control the diameter. The cancellation of the end pieces is in \cite[Section~6]{Ren} for sums over all lengths, and in \cite[Section~3]{Zh} at a fixed length. Joint local estimates for two coordinates are in \cite[Lemma~5.2 and Proposition~9.4]{Ren} (height and displacement) and in \cite[Lemma~2]{Zh} (height and length). We add three things: the estimate for all three coordinates together, its use in Proposition~\ref{prop:span}, in which three cuts make up for the loss in the prescribed triple, and the control of the exact perimeter in Section~\ref{sec:lower}.
+
+\subsection{Organization and conventions}
+Section~\ref{sec:setup} fixes the lattice, states the external estimates and derives the tails of one irreducible bridge. Section~\ref{sec:joint} proves the joint local estimate. Section~\ref{sec:chains} bounds chains of bridges and introduces the random cuts. Sections~\ref{sec:upper} and~\ref{sec:lower} prove the upper and lower bounds. Section~\ref{sec:remarks} proves Corollary~\ref{cor:uniform-polygon} and records what remains open. Constants $c,C>0$ may change from line to line, and a subscript shows what they depend on. We write $A\asymp B$ if $cB\le A\le CB$. Table~\ref{tab:not} collects the notation.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+symbol & meaning & defined in\\
+\midrule
+$\rho=(2+\sqrt2)^{-1/2}$ & weight per visited center & \S1.1\\
+$\beta=\frac34$, $d=\frac43$, $\alpha=\beta/d=\frac9{16}$ & tail exponent of $H$; $L\approx R^d$; tail exponent of $L$ & \S\ref{sec:renewal}\\
+$\Delta=2+d=\frac{10}3$ & scaling dimension of the triple $(H,X,L)$ & \S\ref{sec:joint}\\
+$V=(H,X,L)$ and $D$ & height, horizontal displacement, length; diameter & \S\ref{sec:renewal}\\
+$p$ & probability law on irreducible bridges & \S\ref{sec:renewal}\\
+$B_h$, $B_h(x)$, $a_j$ & weights of bridges and arches & \S\ref{sec:paths}\\
+$T_R$ and $T$ & scaling map in \S\ref{sec:joint}; the number $n^{3/4}$ in \S\ref{sec:lower} & \S\ref{sec:joint}, \S\ref{sec:lower}\\
+$K_i=R_i^\beta$, $\kappa_i=\min(k_i,K_i)$ & typical and truncated number of factors of a piece & \S\ref{sec:chain-bound}\\
+$\cZ$ & end pieces without a renewal line & \S\ref{sec:open}\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{Notation.}
+\label{tab:not}
+\end{table}
+
+\section{Bridges, external estimates and one irreducible factor}\label{sec:setup}
+This section fixes the paths and weights, and states everything that the proofs take from other papers. It ends with the tails of one irreducible bridge.
+
+
+\subsection{The lattice}\label{sec:lattice}
+Tile the plane by unit equilateral triangles with vertices $ie+jf$, where $e=(1,0)$, $f=(\frac12,\frac{\sqrt3}2)$ and $i,j\in\Z$. The vertices of $\mathbb H$ are the centers of the triangles, and two centers are adjacent if their triangles share an edge. The centers are
+\[
+ P_{ij}=ie+jf+\tfrac13(e+f),\qquad Q_{ij}=ie+jf+\tfrac23(e+f).
+\]
+The neighbours of $P_{ij}$ are $Q_{ij}$, $Q_{i-1,j}$ and $Q_{i,j-1}$. We measure heights in units of $\sqrt3/2$. So $P_{ij}$ has height $j+\frac13$, $Q_{ij}$ has height $j+\frac23$, and the line $y=j$ is a line of the tiling for every integer $j$. Each $P$ has two bonds that go up and one that goes down. Each $Q$ has one bond that goes up and two that go down. The bonds that cross the line $y=j$ are vertical and cross it at the points $(i+\frac12)e+jf$. We call these points \emph{ports}. Neighbouring ports on a line have distance $1$, and two ports whose heights differ by $h$ have a horizontal offset in $\frac h2+\Z$.
+
+We use three symmetries: lattice translations, reflections in vertical lines through ports, which keep the types $P$ and $Q$, and reflections in the lines $y=j$, which exchange them.
+
+\subsection{Paths and weights}\label{sec:paths}
+A \emph{port path} starts at a port, visits distinct centers $z_1,\dots,z_L$ with $L\ge1$ and $z_i$ adjacent to $z_{i+1}$, and ends at a port. Its first and last steps are half-bonds. Its \emph{length} is the number $L$ of visited centers and its weight is $\wt=\rho^L$. If two port paths have disjoint sets of centers and the second starts at the last port of the first, their union has the product weight. A path \emph{crosses} the line $y=j$ each time it uses a bond from one side of this line to the other.
+
+\begin{itemize}
+\item A \emph{strict bridge} of height $h\ge1$ starts at a port on $y=0$, ends at a port on $y=h$, and has all its centers strictly between these lines. Its first center has type $P$ and its last has type $Q$. So its length is even. Let $B_h$ be the total weight of the strict bridges of height $h$ from a fixed port, let $B_h(x)$ be the part with horizontal displacement $x$, and put $B_0=1$.
+\item An \emph{arch} connects two different ports of one line and has all its centers on one side of this line. Its length is odd. Let $a_j$ be the total weight of arches from a fixed port to the port at distance $j\ge1$ on its right, on a fixed side of the line.
+\end{itemize}
+For an event or function in brackets, $B_h[\,\cdot\,]$ and $a_j[\,\cdot\,]$ denote the corresponding restricted or weighted sums. The diameter of a path is Euclidean and includes its end ports. Translates and mirror images of bridges and arches have the same names.
+
+A walk with $n$ edges has $n+1$ centers. The vertex reflection symmetry makes $c_n$ independent of the type of $o$.
+
+\subsection{The external estimates}\label{sec:inputs}
+The preprints use the same tiling, the same critical weight per center, and the same convention that the initial port is fixed.
+
+\begin{external}[{\cite[Theorem~1.1]{U}}]\label{ext:bridge}
+There are $c,C>0$ such that $ch^{-1/4}\le B_h\le Ch^{-1/4}$, $B_h[L]\le Ch^{13/12}$ and $B_h[L\ge ch^{4/3}]\ge ch^{-1/4}$ for all large $h$. For all $h\ge1$ and $x\ge0$, $B_h[\diam>x]\le C(1+x)^{-1/4}$.
+\end{external}
+The first two bounds extend to all $h\ge1$ with other constants. Indeed, we can append a fixed bridge of large height to a bridge of small height.
+
+\begin{external}[{\cite[Theorem~12.2]{R}}]\label{ext:slab}
+$B_h(x)\le Ch^{-5/4}$ for all $h\ge1$ and all $x$.
+\end{external}
+
+\begin{external}[{\cite[Theorem~12.1]{R}}]\label{ext:arch}
+There are $c,C>0$ such that $a_j\le Cj^{-5/4}$ and $a_j[\diam\le Cj]\ge cj^{-5/4}$ for all $j\ge1$.
+\end{external}
+
+\begin{external}[{\cite[Corollary~8.1]{U}}]\label{ext:chord}
+Let $G$ be a finite convex union of tiles whose sides are lines of the tiling, with $\diam G\le g$ and $g\ge1$. Then the sum of $L\rho^L$ over all port paths inside $G$ that start and end at ports on the boundary of $G$ is at most $Cg^{25/12}$.
+\end{external}
+
+\begin{external}[{\cite[Corollary~6.6]{M}}]\label{ext:avoid}
+Concatenate independent irreducible bridges with the law $p$ of Section~\ref{sec:renewal} to an infinite path. Take two independent paths of this kind from two neighbouring ports of one line, and let $S_2(h)$ be the probability that the two paths, each stopped at its first visit to height $h$ above this line, have no common center. For every $\eta>0$, $S_2(h)\le C_\eta h^{-3/4+\eta}$.
+\end{external}
+The preprint \cite{M} contains two proofs of this estimate, Corollary~6.6 and Theorem~A.3. A related estimate is \cite[Lemma~5.4]{Ren}.
+
+\begin{external}[{\cite[Theorem~8.1 and Proposition~8.7]{M}}]\label{ext:local}
+For $n\ge2$ give each self-avoiding walk from $o$ of diameter at most $n$ the weight $\rho^{\#\text{edges}}$. Let $\tau,A>0$. Outside a set of walks of total weight at most $C_{\tau,A}n^{-A}$, every subwalk $\sigma$ with $l$ edges and vertical span $s(\sigma)$, in our units of height, satisfies
+\[
+ \text{\rm(i)}\quad l\le n^\tau(1+s(\sigma))^{4/3},\qquad\qquad
+ \text{\rm(ii)}\quad \diam\sigma\le n^\tau(1+l)^{3/4}.
+\]
+\end{external}
+This is a statement about the weights themselves, without division by a partition function. That is why it also applies to polygons.
+
+\begin{external}[{\cite[Theorem~1.1]{M}}]\label{ext:diam}
+For all $\delta,A>0$ and all large $n$, the diameter of a uniform $n$-step walk is at most $n^{3/4+\delta}$ with probability at least $1-C_{\delta,A}n^{-A}$.
+\end{external}
+
+We also use $c_n\rho^n\ge1$ for all $n\ge0$. This holds because $c_{m+n}\le c_mc_n$ and $c_n^{1/n}\to\mu$ by \cite{DCS}, so that $\mu=\inf_n c_n^{1/n}$.
+
+\subsection{Irreducible bridges and their tails}\label{sec:renewal}
+A line $y=j$ with $0<j<h$ is a \emph{renewal line} of a strict bridge of height $h$ if the bridge crosses it exactly once. The bridge is \emph{irreducible} if it has no renewal line. If we cut a bridge at all its renewal lines, we obtain a list of irreducible bridges, its \emph{factors}. Conversely, every list of irreducible bridges concatenates to a strict bridge, because consecutive factors occupy disjoint open strips. The cuts recover the list. Figure~\ref{fig:lattice} shows an irreducible bridge of height two.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.55]
+\begin{scope}
+\clip (-0.1,-0.02) rectangle (5.6,1.752);
+\foreach \j in {0,1,2} \draw[gray!55] (-1,0.866*\j)--(7,0.866*\j);
+\foreach \i in {-3,...,7} {\draw[gray!55] (\i,0)--(\i+1,1.732); \draw[gray!55] (\i,0)--(\i-1,1.732);}
+\end{scope}
+\draw[very thick] (0.5,0)--(0.5,0.289)--(1,0.577)--(1.5,0.289)--(2,0.577)--(2,1.155)--(2.5,1.443)--(3,1.155)--(3,0.577)--(3.5,0.289)--(4,0.577)--(4,1.155)--(4.5,1.443)--(4.5,1.732);
+\foreach \p in {(0.5,0.289),(1.5,0.289),(3.5,0.289),(2,1.155),(3,1.155),(4,1.155)} \fill \p circle (1.3pt);
+\foreach \p in {(1,0.577),(2,0.577),(3,0.577),(4,0.577),(2.5,1.443),(4.5,1.443)} \filldraw[fill=white] \p circle (1.3pt);
+\foreach \p in {(0.5,0),(4.5,1.732)} \fill \p ++(-0.045,-0.045) rectangle ++(0.09,0.09);
+\node[left] at (-0.15,0) {$y=0$};
+\node[left] at (-0.15,0.866) {$y=1$};
+\node[left] at (-0.15,1.732) {$y=2$};
+\end{tikzpicture}
+\caption{An irreducible bridge with $(H,X,L)=(2,4,12)$. Filled circles are centers of type $P$, open circles are centers of type $Q$, and squares are the two end ports. The path crosses the line $y=1$ three times, so this line is not a renewal line.}
+\label{fig:lattice}
+\end{figure}
+
+For an irreducible bridge $I$ from a fixed port let $H$ be its height, $X$ its signed horizontal displacement, $L$ its length and $D$ its diameter. Put $p(I)=\rho^{L(I)}$ and $V=(H,X,L)$. Put $\beta=\frac34$, $d=\frac43$ and $\alpha=\beta/d=\frac9{16}$. These are the tail exponent of $H$, the exponent in $L\approx R^d$ for a bridge of height $R$, and the tail exponent of $L$.
+
+\begin{lemma}\label{lem:tails}
+The weights $p(I)$ sum to one. Under the probability law $p$ the following hold.
+\begin{enumerate}
+\item[(i)] $1-\E e^{-sH}\asymp s^\beta$ for $0<s\le1$. For $r\ge1$, $p(D>r)\le Cr^{-\beta}$ and $p(L>r)\le Cr^{-\alpha}$.
+\item[(ii)] There are $0<c_0<1<C_0$ such that, for all large $r$, each of the three events
+\[
+ \{H\ge c_0r\},\qquad\{|X|\ge c_0r\},\qquad\{L\ge c_0r^d\}
+\]
+intersected with $G_r=\{H\le C_0r,\ |X|\le C_0r,\ L\le C_0r^d\}$ has probability at least $c_0r^{-\beta}$.
+\item[(iii)] Let $(H_i,D_i)$ be the heights and diameters of independent irreducible bridges. For $k\ge1$ and $u\ge1$,
+\[
+ \P\Bigl(\sum_{i\le k}H_i\ge u\Bigr)+\P\Bigl(\sum_{i\le k}D_i\ge u\Bigr)\le Cku^{-\beta},\qquad
+ \P\Bigl(\sum_{i\le k}H_i\le u\Bigr)\le Ce^{-cku^{-\beta}}.
+\]
+\end{enumerate}
+\end{lemma}
+
+The proofs of (i) and (ii) follow \cite[Section~2 and Lemma~5.1]{Ren}. We include them to show that they use only Theorems~\ref{ext:bridge} and~\ref{ext:slab}.
+
+\begin{proof}
+\emph{Normalization and heights.} Put $b(s)=\sum_{h\ge0}e^{-sh}B_h$ for $s>0$. By unique factorization $b(s)=(1-\sum_Ip(I)e^{-sH(I)})^{-1}$. Theorem~\ref{ext:bridge} gives $b(s)\asymp s^{-3/4}$ for $0<s\le1$. As $s\downarrow0$ this tends to infinity, so $\sum_Ip(I)=1$, and the first estimate of (i) follows. It implies $p(H>r)\le Cr^{-\beta}$.
+
+\emph{Tilted lists.} For $0<s\le1$ give each strict bridge, and the empty one, the probability $\rho^Le^{-sH}/b(s)$. Put $\delta_s=1/b(s)\asymp s^\beta$. Under this law the list of factors has a geometric number of elements with mean $(1-\delta_s)/\delta_s$, and the factors are independent with law $p_s=e^{-sH}p/(1-\delta_s)$.
+
+\emph{Diameter.} Let $s=A/r$ with a large constant $A\le r$, and put $q=\E[e^{-sH};D>r]$. The probability that some factor of the tilted list has $D>r$ is $1-\delta_s/(\delta_s+q)=q/(\delta_s+q)$. Such a factor forces the whole bridge to have diameter larger than $r$. By Theorem~\ref{ext:bridge} this has probability at most $b(s)^{-1}Cr^{-1/4}\sum_{h\ge1}e^{-sh}\le C(rs)^{-1/4}=CA^{-1/4}$. Choose $A$ so that this is at most $\frac12$. Then $q\le\delta_s\le C_Ar^{-\beta}$, and $p(D>r)\le e^Aq+p(H>r)\le Cr^{-\beta}$.
+
+\emph{Length.} Consider a bridge of height at most $x$, then one factor with $H\le x$, then a bridge of height at most $x$. The union is a strict bridge of height at most $3x$, and the lengths of the factors of one bridge add up to its length. Hence
+\[
+ \Bigl(\sum_{h\le x}B_h\Bigr)^2\E[L;H\le x]\le\sum_{h\le3x}B_h[L]\le Cx^{25/12}.
+\]
+Since $\sum_{h\le x}B_h\asymp x^{3/4}$, we get $\E[L;H\le x]\le Cx^{7/12}$. With $x=r^{3/4}$ this gives $p(L>r)\le p(H>r^{3/4})+r^{-1}\E[L;H\le r^{3/4}]\le Cr^{-9/16}$. This completes (i).
+
+\emph{Shells for $H$ and $L$.} We have $\E\min(1,H/r)\ge1-\E e^{-H/r}\ge cr^{-\beta}$. By (i) the part with $H\le\eps r$ contributes at most $r^{-1}\int_0^{\eps r}p(H>t)\,dt\le C\eps^{1-\beta}r^{-\beta}$. For small $\eps$ this leaves $p(H>\eps r)\ge cr^{-\beta}$. For the length, let $s=1/r$, $\delta=\delta_s$ and $e=\E[e^{-sH}(1-e^{-L/r^d})]$. Then
+\[
+ b(s)-\sum_{h\ge0}e^{-sh}B_h[e^{-L/r^d}]=\frac1\delta-\frac1{\delta+e}=b(s)\,\frac e{\delta+e}.
+\]
+By Theorem~\ref{ext:bridge} the heights $h\in[r,2r]$ and lengths $L\ge ch^{4/3}$ contribute at least $cr\cdot r^{-1/4}\ge c\,b(s)$ to the left side. Hence $e\ge c\delta\ge cr^{-\beta}$, and $\E\min(1,L/r^d)\ge cr^{-\beta}$. The part with $L\le\eps r^d$ is at most $C\eps^{1-\alpha}(r^d)^{-\alpha}=C\eps^{1-\alpha}r^{-\beta}$. So $p(L>\eps r^d)\ge cr^{-\beta}$ for small $\eps$.
+
+\emph{Shell for $|X|$.} Use the tilted list with $s=1/r$. The height of the whole bridge lies in $[r,2r]$ with probability at least some $c_1>0$. By Theorem~\ref{ext:slab}, bridges with height in $[r,2r]$ and total displacement at most $\eps r$ in absolute value have weight at most $Cr\cdot(\eps r+1)\cdot r^{-5/4}$. After division by $b(s)\asymp r^{3/4}$ this is at most $c_1/2$ if $\eps$ is small and $r$ is large. So $\sum|X_i|\ge\eps r$ with probability at least $c_1/2$. The expected number of factors is at most $Cr^\beta$ and $p_s\le2p$ for large $r$. Since $|X|\le D$, the factors with $|X_i|\le\eta r$ contribute at most
+\[
+ Cr^\beta\,\E[|X|;|X|\le\eta r]\le Cr^\beta\int_0^{\eta r}p(D>t)\,dt\le C\eta^{1/4}r
+\]
+to the mean of $\sum|X_i|$. By Markov's inequality they alone reach $\eps r$ with probability at most $c_1/4$ if $\eta$ is small. So with probability at least $c_1/4$ some factor has $|X_i|>\eta r$. The expected number of such factors is at least this probability, so $p(|X|>\eta r)\ge cr^{-\beta}$.
+
+By (i), $p(G_r^c)\le C(C_0^{-\beta}+C_0^{-\alpha})r^{-\beta}$. For large $C_0$ and small $c_0$ this proves (ii).
+
+\emph{Sums.} The first bound in (iii) follows from $\P(\sum D_i\ge u)\le kp(D>u)+u^{-1}k\E[\min(D,u)]$ and (i), and $H\le CD$. The second follows from $\P(\sum H_i\le u)\le e(\E e^{-H/u})^k$ and (i).
+\end{proof}
+
+\begin{lemma}\label{lem:adjacent}
+Take two independent lists of $\ell\ge0$ independent irreducible bridges, and let the two concatenated bridges start at neighbouring ports of one line. The probability that these two bridges have no common center is at most $C_\eta(1+\ell)^{-1+\eta}$ for every $\eta\in(0,1)$.
+\end{lemma}
+\begin{proof}
+Let $\ell\ge1$ and $h=\lfloor\ell^{(1-\eta/2)/\beta}\rfloor$. Extend both lists to infinite independent lists. If both given bridges have height larger than $h$, then the paths stopped at their first visit to height $h$ are contained in them. By Theorem~\ref{ext:avoid} and Lemma~\ref{lem:tails}(iii), the probability is at most $S_2(h)+2\P(\sum_{i\le\ell}H_i\le h)\le C_\eta h^{-\beta+\eta\beta/4}+Ce^{-c\ell^{\eta/2}}\le C_\eta\ell^{-1+\eta}$.
+\end{proof}
+
+\section{A joint local estimate for height, displacement and length}\label{sec:joint}
+This section gives the cost of prescribing height, displacement and length together. The upper bound is used in Section~\ref{sec:chains}. The lower bound gives bridges with a prescribed length in Section~\ref{sec:upper}, and with a prescribed triple in Section~\ref{sec:lower}.
+
+
+Let $S_k$ be the sum of $k$ independent copies of $V=(H,X,L)$ under $p$. It takes values in
+\[
+ \Lambda=\{(h,x,l):h\in\Z,\ x-\tfrac h2\in\Z,\ l\in2\Z\},
+\]
+a lattice of covolume $2$. For $R>0$ put $T_R(h,x,l)=(h/R,x/R,l/R^d)$, and put $|(h,x,l)|_*=\max(|h|,|x|,|l|^{1/d})$. This quasi-norm is subadditive since $d>1$. Recall $\Delta=2+d=\frac{10}3$, so that $T_R$ contracts volume by $R^{-\Delta}$.
+
+\begin{proposition}\label{prop:local}
+\begin{enumerate}
+\item[(a)] For all $k\ge1$ and $v\in\Lambda$, $\P(S_k=v)\le Ck^{-\Delta/\beta}=Ck^{-40/9}$.
+\item[(b)] There are $b_0,v_0\in(0,1)$ with the following property. For all $0<a<b\le b_0$ there are $c>0$ and $M<\infty$ such that, for all large $R$, all integers $k\in[R^\beta,2R^\beta]$ and all $(h,x,l)\in\Lambda$ with
+\begin{equation}\label{eq:box}
+ 1\le h/R\le2,\qquad|x|\le v_0R,\qquad a\le l/R^d\le b,
+\end{equation}
+we have $\P\bigl(S_k=(h,x,l),\ \sum_{i\le k}D_i\le MR\bigr)\ge cR^{-\Delta}$.
+\end{enumerate}
+\end{proposition}
+
+The proof of part (a) follows that of \cite[Lemma~5.2]{Ren}, which treats $H$ alone and the pair $(H,X)$. It needs more than separate tail bounds for $H$, $X$ and $L$, because a linear combination of the three could be nearly constant. The shells of Lemma~\ref{lem:tails}(ii) and the reflection symmetry exclude this. Part (b) needs more than convergence in law, because no limit law is known. We prove that every subsequential limit has a positive density at every target in \eqref{eq:box}. This follows the proof of \cite[Proposition~9.4]{Ren} for the pair $(H,X)$. The length changes the argument in Step~4, where we have to find the support of the limit.
+
+\begin{proof}[Proof of (a)]
+Let $\varphi(\theta)=\E e^{i\theta\cdot V}$ for $\theta=(\theta_h,\theta_x,\theta_l)\in\R^3$, and let $\Lambda^*=\{\theta:\theta\cdot v\in2\pi\Z\text{ for all }v\in\Lambda\}$.
+
+\emph{Step 1: $|\varphi(\theta)|<1$ for $\theta\notin\Lambda^*$.} In the coordinates $(h,x-\frac h2,\frac l2)$, which identify $\Lambda$ with $\Z^3$, the bridges with centers
+\[
+ P_{00}Q_{00},\qquad P_{00}Q_{-1,0},\qquad P_{00}Q_{00}P_{10}Q_{10}
+\]
+and the irreducible bridge of Figure~\ref{fig:lattice} have increments $(1,0,1)$, $(1,-1,1)$, $(1,1,2)$ and $(2,3,6)$. The differences to the first one are $(0,-1,0)$, $(0,1,1)$ and $(1,3,5)$. Their determinant is $-1$. So the differences of increments generate $\Lambda$, and $|\varphi(\theta)|=1$ forces $\theta\in\Lambda^*$.
+
+\emph{Step 2: behaviour near zero.} Put $m(\theta)=\max(|\theta_h|,|\theta_x|,|\theta_l|^{1/d})$. We claim that $1-|\varphi(\theta)|\ge c\,m(\theta)^\beta$ if $m(\theta)$ is small. Let $V_0=(1,\frac12,2)$ be the increment of $P_{00}Q_{00}$, which has probability $\rho^2$. An independent copy $V'$ of $V$ gives
+\[
+ 1-|\varphi(\theta)|^2=\E\bigl[1-\cos\theta\cdot(V-V')\bigr]\ge\rho^2\,\E\bigl[1-\cos\theta\cdot(V-V_0)\bigr].
+\]
+Put $r=1/m(\theta)$, so $r|\theta_h|\le1$, $r|\theta_x|\le1$, $r^d|\theta_l|\le1$, with equality in at least one case. On $G_{tr}$ with $t\le t_1:=1/(3C_0)$ we have $|\theta\cdot V|\le3C_0t\le1$. Since $\theta\cdot V_0\to0$ as $\theta\to0$, it suffices to find constants $t\in(0,t_1]$ and $c'>0$ such that $|\theta\cdot V|\ge c'$ with probability at least $c(tr)^{-\beta}$ on $G_{tr}$. Fix, in this order,
+\[
+ \eps=\frac{c_0t_1^{d-1}}{4C_0},\qquad t_2\le t_1\ \text{with}\ t_2^{d-1}\le\frac{\eps c_0}{4C_0},\qquad \eps'=\frac{\eps c_0}{4C_0}.
+\]
+There are three cases, and each uses one shell of Lemma~\ref{lem:tails}(ii).
+\begin{itemize}
+\item If $r|\theta_x|\ge\eps'$, use $\{|X|\ge c_0t_1r\}$. The law $p$ and $G_{t_1r}$ are invariant under $X\mapsto-X$. For at least one of the two signs, $|\theta_hH+\theta_lL\pm\theta_xX|\ge|\theta_xX|\ge\eps'c_0t_1$.
+\item If $r|\theta_x|<\eps'$ and $r|\theta_h|>\eps$, use $\{H\ge c_0t_2r\}$. Then $|\theta_hH|\ge\eps c_0t_2$, while $|\theta_xX|\le\eps'C_0t_2$ and $|\theta_lL|\le C_0t_2^d$ are both at most $\eps c_0t_2/4$.
+\item Otherwise $r|\theta_x|\le\eps$ and $r|\theta_h|\le\eps$, so $r^d|\theta_l|=1$. Use $\{L\ge c_0t_1^dr^d\}$. Then $|\theta_lL|\ge c_0t_1^d$ and $|\theta_hH|+|\theta_xX|\le2\eps C_0t_1=c_0t_1^d/2$.
+\end{itemize}
+This proves the claim.
+
+\emph{Step 3: inversion.} Let $F$ be a bounded fundamental domain of $\Lambda^*$ with $0$ in its interior. By Steps 1 and 2 and compactness, $|\varphi(\theta)|^k\le e^{-ck\,m(\theta)^\beta}$ near $0$ and $|\varphi|^k\le e^{-ck}$ on the rest of $F$. Hence
+\[
+ \P(S_k=v)=\frac2{(2\pi)^3}\int_F\varphi(\theta)^ke^{-i\theta\cdot v}\,d\theta\le C\int_{\R^3}e^{-ck\,m(\theta)^\beta}d\theta+Ce^{-ck}\le Ck^{-\Delta/\beta},
+\]
+by the substitution $\theta_h=\lambda\xi_h$, $\theta_x=\lambda\xi_x$, $\theta_l=\lambda^d\xi_l$ with $\lambda=k^{-1/\beta}$.
+\end{proof}
+
+\begin{proof}[Proof of (b)]
+We first ignore the condition on $\sum D_i$.
+
+\emph{Step 1: subsequential limits.} Let $\nu_R=R^\beta\,\mathrm{Law}(T_RV)$. By Lemma~\ref{lem:tails}(i), $\nu_R(|z|_*>t)\le Ct^{-\beta}$ for all $t>0$. For $t<1/R$ this holds because the total mass is $R^\beta$. Hence every sequence $R\to\infty$ has a subsequence along which $\nu_R$ converges vaguely on $\R^3\setminus\{0\}$ to a measure $\nu$ with $\nu(|z|_*>t)\le Ct^{-\beta}$. In particular
+\begin{equation}\label{eq:small}
+ \int_{|z|_*\le\delta}|z|_*\,d\nu_R+\int_{|z|_*\le\delta}|z|_*\,d\nu\le C\delta^{1-\beta}\qquad(0<\delta\le1).
+\end{equation}
+The measure $\nu$ is invariant under $x\mapsto-x$ and lives on $\{h\ge0,l\ge0\}$. Vague convergence is upper semicontinuous on compact sets. So Lemma~\ref{lem:tails}(ii) with $r=tR$ shows that, for every $t>0$, each of the three compact sets
+\begin{equation}\label{eq:shells}
+ \{h\ge c_0t\}\cap\Gamma_t,\qquad\{|x|\ge c_0t\}\cap\Gamma_t,\qquad\{l\ge c_0t^d\}\cap\Gamma_t,
+\end{equation}
+with $\Gamma_t=\{0\le h\le C_0t,\ |x|\le C_0t,\ 0\le l\le C_0t^d\}$, has positive $\nu$-measure, and hence contains a point of $\supp\nu$.
+
+\emph{Step 2: local limits.} Suppose in addition that $k/R^\beta\to u\in[1,2]$ and $T_Rv_R\to z$ with $v_R\in\Lambda$. For fixed $\xi$ we have $|e^{i\xi\cdot z}-1|\le C_\xi\min(1,|z|_*)$. With the tail bound and \eqref{eq:small} this gives $R^\beta(\varphi(T_R\xi)-1)=\int(e^{i\xi\cdot z}-1)\,d\nu_R\to\psi(\xi):=\int(e^{i\xi\cdot z}-1)\,d\nu$. Therefore $\varphi(T_R\xi)^k\to e^{u\psi(\xi)}$. By Step 2 of the proof of (a), $|\varphi(T_R\xi)|^k\le e^{-c\,m(\xi)^\beta}$ whenever $T_R\xi$ is in a fixed neighbourhood of $0$. Substitute $\theta=T_R\xi$ in the inversion formula of Step~3 of (a) and use dominated convergence on this neighbourhood. On the rest of $F$ we have $|\varphi|^k\le e^{-ck}$ with $k\ge\frac12R^\beta$ for large $R$, so this part contributes at most $CR^\Delta e^{-cR^\beta}\to0$ after multiplication by $R^\Delta$. This gives
+\begin{equation}\label{eq:lll}
+ R^\Delta\,\P(S_k=v_R)\longrightarrow2g_u(z),\qquad g_u(z)=\frac1{(2\pi)^3}\int_{\R^3}e^{u\psi(\xi)-i\xi\cdot z}\,d\xi .
+\end{equation}
+The function $e^{u\psi}$ is the characteristic function of $Z_u=\sum_jz_j$, where $(z_j)$ is a Poisson point process with intensity $u\nu$. The sum converges absolutely by \eqref{eq:small}. Since $e^{u\psi}$ is integrable, $g_u$ is the continuous density of $Z_u$, and $g_u=g_{u/2}*g_{u/2}$.
+
+\emph{Step 3: the support.} Let $\mathcal S$ be the closed additive semigroup generated by $0$ and $\supp\nu$. We claim $\mathcal S\subset\supp Z_u$ for every $u>0$. Take $z_1,\dots,z_m\in\supp\nu$, not necessarily distinct, and a small $\delta$. With positive probability the Poisson process has exactly the prescribed number of points in small disjoint balls around the $z_i$, no other points with $|z|_*>\delta$, and remaining points whose sum has $|\cdot|_*$ at most $C\delta^{(1-\beta)/2}$. For the last event use Markov's inequality and \eqref{eq:small}. These events are independent. So $Z_u$ comes arbitrarily close to $z_1+\dots+z_m$ with positive probability.
+
+\emph{Step 4: $\mathcal S$ contains the targets.} First, with $\lambda_0=c_0/C_0$,
+\begin{equation}\label{eq:cone}
+ (h,x,0)\in \mathcal S\qquad\text{if }h\ge0\text{ and }|x|\le\lambda_0h .
+\end{equation}
+Indeed, let $t\downarrow0$ and take $(h_t,x_t,l_t)\in\supp\nu$ in the first set of \eqref{eq:shells}. Along a subsequence $(h_t,x_t)/t\to(p_1,p_2)$ with $p_1\ge c_0$. For $s>0$ the point $\lfloor s/t\rfloor(h_t,x_t,l_t)$ is in $\mathcal S$, and it converges to $(sp_1,sp_2,0)$ because $\lfloor s/t\rfloor l_t\le sC_0t^{d-1}\to0$. By symmetry $(sp_1,-sp_2,0)\in \mathcal S$. The sum of these two points is $(2sp_1,0,0)$. So $\mathcal S$ contains $(h,0,0)$ for all $h\ge0$. In the same way the second set of \eqref{eq:shells} gives $(sq_1,\pm sq_2,0)\in \mathcal S$ for all $s\ge0$, with $0\le q_1\le C_0$ and $c_0\le q_2\le C_0$. Adding $(h,0,0)$ gives all $(h,x,0)$ with $h\ge(q_1/q_2)|x|$, which includes \eqref{eq:cone}.
+
+Second, for every $l>0$ there is a point $(h',x',l)\in \mathcal S$ with $h'+|x'|\le C_2l^{1/d}$. Start with $w_0=l$. Given $w_i>0$, take a point $(h_i,x_i,l_i)\in\supp\nu$ in the third set of \eqref{eq:shells} with $t_i=(w_i/2C_0)^{1/d}$. Then $\frac{c_0}{2C_0}w_i\le l_i\le\frac12w_i$ and $h_i+|x_i|\le2C_0t_i$. Put $w_{i+1}=w_i-l_i$. The $w_i$ decrease geometrically to zero. So the partial sums converge to a point with third coordinate $l$ and with $h'+|x'|\le C\sum_iw_i^{1/d}\le C_2l^{1/d}$.
+
+Now let $h>\frac12$, $|x|<2v_0$ and $0<l<2b_0$. If $b_0$ and $v_0$ are small, then $h-h'\ge\frac14$ and $|x-x'|\le\frac14\lambda_0$. So $(h-h',x-x',0)\in \mathcal S$ by \eqref{eq:cone}, and $(h,x,l)\in \mathcal S$. We fix such $b_0$ and $v_0$. They depend only on $c_0$ and $C_0$. The interior of $\mathcal S$ then contains the closed box $\mathcal K=\{1\le h\le2,\ |x|\le v_0,\ a\le l\le b\}$.
+
+\emph{Step 5: positivity.} Let $z$ be an interior point of $\mathcal S$ and $u\in[1,2]$. Since $0\in\supp Z_{u/2}$, there are points $y$ arbitrarily close to $0$ with $g_{u/2}(y)>0$. Choose one with $z-y\in \mathcal S$. On a small ball $B$ around $y$ we have $g_{u/2}\ge c>0$, and therefore
+\[
+ g_u(z)\ge\int_Bg_{u/2}(y')\,g_{u/2}(z-y')\,dy'\ge c\,\P(Z_{u/2}\in z-B)>0,
+\]
+because $z-y\in \mathcal S\subset\supp Z_{u/2}$.
+
+\emph{Step 6: uniformity.} If $R^\Delta\P(S_k=v)$ had no positive lower bound for large $R$, $k\in[R^\beta,2R^\beta]$ and $T_Rv\in\mathcal K$, there would be a sequence along which it tends to $0$. By compactness we can pass to a subsequence along which $\nu_R$, $k/R^\beta$ and $T_Rv$ converge. This contradicts \eqref{eq:lll} and Step 5.
+
+\emph{Step 7: diameters.} Split the $k$ factors into two groups of nearly equal size. If $\sum D_i>MR$, one group has diameter sum larger than $MR/2$. By Lemma~\ref{lem:tails}(iii) this has probability at most $CM^{-\beta}$. Given that group, the other one must take a prescribed value, which has probability at most $CR^{-\Delta}$ by (a). So $\P(S_k=v,\sum D_i>MR)\le CM^{-\beta}R^{-\Delta}$. For large $M$ this is at most half of the lower bound.
+\end{proof}
+
+\begin{corollary}\label{cor:exact-length}
+For all large even $m$, the total weight of the strict bridges of length $m$ from a fixed port, with free height and free upper port, is at least $cm^{\alpha-1}$.
+\end{corollary}
+This bound is already in \cite[Theorem~3.2]{Ren}.
+\begin{proof}
+Choose $R$ with $m=\frac12b_0R^d$, and apply Proposition~\ref{prop:local}(b) with $a=b_0/4$ and $b=b_0$. Sum over the order $R^2$ pairs $(h,x)$ and the order $R^\beta$ numbers $k$. Different $k$ give different bridges. The sum is at least $cR^{2+\beta-\Delta}=cR^{\beta-d}=c'm^{\alpha-1}$.
+\end{proof}
+
+\section{Chains of bridges and random cuts}\label{sec:chains}
+This section bounds the total weight of several bridges that avoid each other near their ends and have one prescribed triple. Section~\ref{sec:upper} uses its final result, Proposition~\ref{prop:span}, and the conversion of turns in Lemma~\ref{lem:turn}.
+
+
+\subsection{Turns become pairs of neighbouring ports}\label{sec:turns}
+A \emph{slab piece} is a self-avoiding path whose two ends, each a center or a port, are at its minimal and maximal heights. If an end is a port, we require that all centers lie strictly on the inner side of its line. The \emph{span} is the difference of the end heights. A \emph{turn} is a center $v$ of a self-avoiding path or polygon at which two pieces meet that both leave $v$ upwards, or both downwards, with $v$ extremal in both. We now change pieces near their ends so that they become strict bridges. This change is taken from \cite[Lemmas~5.9 and~6.3]{Ren}, and we give a complete proof. Fix a large constant $s_0$. A piece is \emph{long} if its span is at least $s_0$, and \emph{short} otherwise.
+
+\begin{lemma}\label{lem:turn}
+\begin{enumerate}
+\item[(a)] Let $v$ be the lower end of a slab piece of span at least $2$, and let $v$ be a center. If $v$ has type $P$, add the half-bond below $v$. If $v$ has type $Q$, delete $v$ and start at the midpoint of the first bond. In both cases the piece now starts at a port, and all its centers lie above the line of this port.
+\item[(b)] Let $v$ be an interior center of a self-avoiding path $\gamma$, let $v$ have minimal height in $\gamma$, and let no end of $\gamma$ have this height. Then we can change the two branches of $\gamma$ at $v$ within distance $2$ of $v$ so that they start at two neighbouring ports of one line, have all their centers above this line, and have no common center. Each new branch contains at least one center. The path $\gamma$ is determined by the two new branches and a record with at most four values.
+\end{enumerate}
+The same holds at maxima, by reflection in a horizontal line.
+\end{lemma}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.5]
+\begin{scope}
+\draw[gray!60] (-0.6,0)--(2.6,0);
+\draw[line width=3.2pt,gray!35] (0,1.155)--(0,0.577)--(0.5,0.289)--(1,0.577)--(1,1.155);
+\draw[thick,blue!70!black] (0.5,0)--(0.5,0.289)--(0,0.577)--(0,1.155);
+\draw[thick,red!75!black] (1.5,0)--(1.5,0.289)--(1,0.577)--(1,1.155);
+\foreach \p in {(0.5,0.289),(1.5,0.289)} \fill \p circle (1.4pt);
+\foreach \p in {(0,0.577),(1,0.577)} \filldraw[fill=white] \p circle (1.4pt);
+\foreach \x in {0.5,1.5} \fill (\x-0.05,-0.05) rectangle (\x+0.05,0.05);
+\node at (0.5,0.62) {$v$};
+\node[right] at (1.53,0.33) {$P_{10}$};
+\node at (1.0,-0.35) {Case 1: $P_{10}$ is not visited};
+\end{scope}
+\begin{scope}[xshift=4.6cm]
+\draw[gray!60] (-0.6,0)--(2.6,0);
+\draw[line width=3.2pt,gray!35] (0,1.155)--(0,0.577)--(0.5,0.289)--(1,0.577)--(1.5,0.289)--(2,0.577)--(2,1.155);
+\draw[thick,blue!70!black] (0.5,0)--(0.5,0.289)--(0,0.577)--(0,1.155);
+\draw[thick,red!75!black] (1.5,0)--(1.5,0.289)--(2,0.577)--(2,1.155);
+\foreach \p in {(0.5,0.289),(1.5,0.289)} \fill \p circle (1.4pt);
+\foreach \p in {(0,0.577),(1,0.577),(2,0.577)} \filldraw[fill=white] \p circle (1.4pt);
+\foreach \x in {0.5,1.5} \fill (\x-0.05,-0.05) rectangle (\x+0.05,0.05);
+\node at (0.5,0.62) {$v$};
+\node at (1.5,0.62) {$P_{10}$};
+\node at (1.0,-0.35) {Case 2: $P_{10}$ is visited};
+\end{scope}
+\end{tikzpicture}
+\caption{Lemma~\ref{lem:turn}(b) with $v=P_{00}$. The wide grey path is $\gamma$ near $v$. The thin paths are the two new branches. They start at the neighbouring ports below $P_{00}$ and $P_{10}$.}
+\label{fig:turn}
+\end{figure}
+
+\begin{proof}
+(a) If $v=P_{ij}$, all centers have height at least $j+\frac13$, and the port below $v$ is on the line $y=j$. If $v=Q_{ij}$, the only bond from $v$ to a center that is not lower goes up and crosses the line $y=j+1$ at a port. Any other center at the minimal height $j+\frac23$ has type $Q$. It is not an end, since the upper end is higher. So the path uses two of its bonds and visits a lower center, which is impossible. Hence all centers other than $v$ are above $y=j+1$.
+
+(b) The path uses two bonds at $v$, and both go up. So $v$ has type $P$, and by translation $v=P_{00}$. One branch goes to $Q_{-1,0}$ and the other to $Q_{00}$. All centers of $\gamma$ are above $y=0$. The first branch keeps $v$ and starts at the port below $v$. For the second branch there are two cases (Figure~\ref{fig:turn}).
+
+\emph{Case 1: $\gamma$ does not visit $P_{10}$.} Replace $v$ in the second branch by $P_{10}$, which is adjacent to $Q_{00}$, and start at the port below $P_{10}$.
+
+\emph{Case 2: $\gamma$ visits $P_{10}$.} This center has the minimal height, so it is not an end of $\gamma$. Hence $\gamma$ uses both bonds that go up from it, to $Q_{00}$ and $Q_{10}$. So the second branch starts with $v,Q_{00},P_{10},Q_{10}$. Delete $v$ and $Q_{00}$, and start at the port below $P_{10}$.
+
+In both cases the ports below $P_{00}$ and $P_{10}$ are neighbours, and the new branches are disjoint. The record states the case and which branch of $\gamma$ goes to $Q_{-1,0}$.
+\end{proof}
+
+We apply (b) to two consecutive long slab pieces that meet at a turn. Their union is a path whose ends are far from the height of $v$. If two long pieces form a whole polygon and meet at both of their ends, we apply (b) at the lower turn to the polygon without its upper turn, and conversely. The changes at the two ends of a long piece take place in disjoint ranges of heights. So all long pieces of a path or polygon can be changed at once, and each becomes a strict bridge whose height differs from the span by at most $2$. The new center $P_{10}$ may be visited by a third piece. This does no harm, since we only use disjointness for the two pieces at a turn. At a turn between two long pieces the two new bridges start at neighbouring ports. They have no common center up to height $s-2$ from their line, where $s$ is the smaller of the two spans.
+
+At a turn between a long and a short piece we only apply (a) to the long piece. We extend a short piece outwards at both ends to ports, with at most one additional center at each end. The new centers are lower, respectively higher, than all others. So a short piece becomes a strict bridge of height at most $s_0+2$. The total weight of these bridges from a fixed port is at most $\sum_{h\le s_0+2}B_h<\infty$.
+
+All changes alter lengths and displacements by bounded amounts from a finite set. The original path, up to translation, is determined by the ordered list of new pieces, each up to translation, and a record with boundedly many values per piece. The original weight is at most a constant times the product of the new weights.
+
+\subsection{A bound for chains with avoidance tests}\label{sec:chain-bound}
+Consider $m$ strict bridges $b_1,\dots,b_m$, each up to translation. Let $\mathcal E$ be a set of \emph{tests}. A test $e$ selects an end of some $b_i$ and an end of some $b_j$ with $i\ne j$, and each end occurs in at most one test. Two bridges can be joined by two tests, one at each end. To perform the test, place the two selected ends at neighbouring ports of one line, in a specified order, with the bridges on the same side of the line. The test with depth $r$ requires that the two bridges have no common center at distance at most $r$ (in height) from this line. Let $R_i\ge1$ and let $k_i\ge1$ be an integer. We require
+\begin{equation}\label{eq:bins}
+ R_i\le H(b_i)<2R_i,\qquad k_i\le\#\{\text{factors of }b_i\}<2k_i,
+\end{equation}
+and for each test $e$ between $b_i$ and $b_j$ the depth is $r_e=\frac18\min(R_i,R_j)$. Put
+\[
+ K_i=R_i^\beta,\qquad\kappa_i=\min(k_i,K_i).
+\]
+So $K_i$ is the typical number of factors at height $R_i$. Note that $\kappa_i\ge1$.
+
+\begin{lemma}\label{lem:chain}
+Fix $m$, $C_1$ and $\eps>0$. If all $R_i$ and $k_i$ are at most $C_1n$, the total weight of the $m$-tuples of bridges that satisfy \eqref{eq:bins} and all tests is at most
+\begin{equation}\label{eq:chain}
+ Cn^\eps\prod_{i=1}^m\frac{\kappa_i^2}{K_i}\prod_{e=(b_i,b_j)\in\mathcal E}\frac1{\min(\kappa_i,\kappa_j)} .
+\end{equation}
+Suppose in addition that a vector $\sum_i(\pm H(b_i),\pm X(b_i),L(b_i))$ with fixed signs is prescribed. Then the bound holds with the additional factor $\kappa_i^{-\Delta/\beta}$ for any one index $i$ of our choice. The constant $C$ depends only on $m$, $C_1$ and $\eps$.
+\end{lemma}
+
+This lemma is \cite[Proposition~5.10]{Ren} with the bound of Proposition~\ref{prop:local}(a) for the prescribed triple. The proposition in \cite{Ren} already keeps a block of factors free, and it allows a local bound for any additive quantity on this block. The case of three bridges with a prescribed length and a height in a given interval is \cite[Lemma~4]{Zh}. We give the whole proof, because the power count below depends on its details. Its principle is to use, for each requirement, a separate block of factors. Then the costs multiply, and one block stays free for the prescribed triple. Figure~\ref{fig:slots} shows the blocks.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\draw (0,0) rectangle (12.6,0.7);
+\foreach \x in {0.9,1.9,3.0,4.1,5.2,6.3,7.4,8.5,9.6,10.7,11.7} \draw (\x,0)--(\x,0.7);
+\fill[blue!25] (0.02,0.02) rectangle (0.88,0.68);
+\fill[blue!25] (11.72,0.02) rectangle (12.58,0.68);
+\fill[orange!35] (0.92,0.02) rectangle (1.88,0.68);
+\fill[orange!35] (10.72,0.02) rectangle (11.68,0.68);
+\fill[gray!30] (5.22,0.02) rectangle (6.28,0.68);
+\fill[gray!55] (7.42,0.02) rectangle (8.48,0.68);
+\fill[green!30!gray!30] (3.02,0.02) rectangle (4.08,0.68);
+\node at (0.45,1.05) {history};
+\node at (1.55,-0.35) {rapid block};
+\node at (12.15,1.05) {history};
+\node at (11.05,-0.35) {rapid block};
+\node at (3.55,-0.35) {height};
+\node at (5.75,-0.35) {damping};
+\node at (7.95,-0.35) {free block};
+\draw[->] (4.6,1.05)--(8.0,1.05);
+\node at (6.3,1.35) {order of the factors from bottom to top};
+\end{tikzpicture}
+\caption{The factors of one bridge $b_i$ in the proof of Lemma~\ref{lem:chain}. Histories and rapid blocks pay for the tests at the two ends. One of the middle groups, or a rapid block, pays for the height. Another group pays for a number of factors above $K_i$. The free block takes the prescribed triple.}
+\label{fig:slots}
+\end{figure}
+
+\begin{proof}
+If $n$ is bounded, there are finitely many values of the bins and the total weight is bounded, so let $n$ be large. Fix a small $\eta>0$ and the exact numbers $k$ of factors in \eqref{eq:bins}. By Section~\ref{sec:renewal} the factors of all bridges are then independent with law $p$, and we bound the probability of the required events. The law of a list does not change if we reverse its order and reflect all factors in a horizontal line. So at every tested end we can read the list from this end.
+
+\emph{Labels at a test.} Let $e$ be a test between $b_i$ and $b_j$. Put $r=\min(R_i,R_j)$, $s_e=\min(\kappa_i,\kappa_j)\le r^\beta$. If $r$ is smaller than a constant that depends on $\eta$, we drop the test, since $s_e$ is bounded. Otherwise choose an integer $t_0>2+(1+C_1)/\eta$ and thresholds $h_t=tr/(16t_0)$ for $1\le t\le t_0$. At each of the two ends let $N_t$ be the number of factors, counted from this end, that are needed to reach height at least $h_t$. Since $h_{t_0}<r\le H(b_i)$, we have $1\le N_1\le\dots\le N_{t_0}\le2C_1n$. So there is some $t<t_0$ with $N_{t+1}\le n^\eta N_t$, because otherwise $N_{t_0}>n^{\eta(t_0-1)}>2C_1n$. Choose such $t$ at each of the two ends separately, and let $\bar N_i$, $\bar N_j$ be the powers of two with $\bar N_i\le N_t<2\bar N_i$ and $\bar N_j\le N_t<2\bar N_j$, for the respective choices of $t$. The labels $(t,\bar N_i)$, $(t,\bar N_j)$ take at most $C(\log n)^2$ values, and we sum over them. Put $\bar N=\min(\bar N_i,\bar N_j)$.
+
+\emph{Histories.} Let $\ell=\lfloor n^{-2\eta}\bar N\rfloor$. At both ends the first $\ell$ factors have total height below $h_t\le r/16$. So the test implies that the two bridges formed by these factors, which start at neighbouring ports, have no common center. By Lemma~\ref{lem:adjacent} this has probability at most $C_\eta(1+\ell)^{-1+\eta}\le C_\eta n^{3\eta}/\bar N$, because $1+\ell\ge n^{-2\eta}\bar N$ and $1+\ell\le Cn$.
+
+\emph{Rapid blocks.} If $\bar N\ge n^{-4\eta}s_e$, the histories cost at most $C_\eta n^{7\eta}/s_e$. Suppose $\bar N<n^{-4\eta}s_e$. Take a bridge, say $b_i$, with $\bar N_i=\bar N$. Its factors with numbers $\ell+1,\dots,\lceil2n^\eta \bar N\rceil$, counted from the tested end, reach from a height below $h_t$ to a height of at least $h_{t+1}$, because $N_{t+1}\le n^\eta N_t<2n^\eta \bar N$. So their total height is at least $r/(16t_0)$. There are at most $3n^\eta \bar N$ of them. By Lemma~\ref{lem:tails}(iii) this has probability at most $C_\eta n^\eta \bar N\,r^{-\beta}\le C_\eta n^\eta \bar N/s_e$. Together with the histories the cost is at most $C_\eta n^{4\eta}/s_e$. We call these factors the \emph{rapid block} of $e$.
+
+Histories are nonempty only if $\bar N\ge n^{2\eta}$, and they contain at most $n^{-2\eta}\bar N\le2n^{-2\eta}k_i$ factors of $b_i$. Rapid blocks occur only if $s_e>n^{4\eta}$, and they contain at most $3n^\eta \bar N\le3n^{-3\eta}k_i$ factors of $b_i$. So for large $n$ the histories and rapid blocks at the two ends of $b_i$ are disjoint. They contain at most a tenth of its factors, and they are empty if $k_i<100$.
+
+\emph{Height, damping and the free block.} Let $k_i\ge100$. The two histories have total height at most $r/8\le R_i/8$. Divide the factors of $b_i$ outside the histories and rapid blocks into eight consecutive groups with at least $k_i/10$ elements each. One of the at most ten blocks (eight groups, two rapid blocks) has height at least $R_i/20$. We sum over the choice of this block.
+\begin{itemize}
+\item If it is one of the eight groups, Lemma~\ref{lem:tails}(iii) gives the cost $C\min(1,k_i/K_i)$.
+\item If it is the rapid block of $e$, we replace its cost $C_\eta n^\eta \bar N/s_e$ by $C_\eta n^\eta \bar N/K_i$. Since $s_e\le\kappa_i=K_i\min(1,k_i/K_i)$, we have $\bar N/K_i\le(\bar N/s_e)\min(1,k_i/K_i)$. So this one event pays for the test and also gives the factor $\min(1,k_i/K_i)$.
+\end{itemize}
+Of the remaining groups choose two. The first has height at most $2R_i$, which has probability at most $Ce^{-ck_i/K_i}$ by Lemma~\ref{lem:tails}(iii). We put no condition on the second, the \emph{free block}.
+
+If $k_i<100$, all blocks are empty for large $n$, and we use only that the whole list reaches height $R_i$. This has probability at most $C/K_i$.
+
+\emph{Product and sum.} All events that we kept refer to disjoint blocks of factors with fixed positions. So their probabilities multiply. Finally we sum over the at most $k_i$ exact numbers of factors of each bridge. This gives
+\[
+ Ck_i\min(1,k_i/K_i)e^{-ck_i/K_i}\le C'\kappa_i^2/K_i .
+\]
+The sum over labels costs a power of $\log n$. If $\eta$ is small in terms of $\eps$, $m$ and $C_1$, the total loss is at most $n^\eps$. This proves \eqref{eq:chain}.
+
+\emph{The prescribed triple.} Let $i$ be the chosen index. If $k_i<100$, the additional factor is bounded below and there is nothing to prove. Otherwise condition on all factors outside the free block of $b_i$. The prescribed vector then fixes the value of $(H,X,L)$, up to known signs, for the sum over the free block. This block contains at least $k_i/10$ independent factors, and no other event involves it. By Proposition~\ref{prop:local}(a) the conditional probability is at most $Ck_i^{-\Delta/\beta}\le C\kappa_i^{-\Delta/\beta}$.
+\end{proof}
+
+\subsection{Three random cuts}\label{sec:cuts}
+The bound of Lemma~\ref{lem:chain} is weak if all $\kappa_i$ are small. We now cut a single bridge into a longer chain, as in \cite[Lemma~7.2]{M} and \cite[Lemma~6]{Zh}. Let $b$ be a strict bridge from $y=0$ with height in $[R,2R)$, and let $R$ be large. Choose independent integers $q_1,q_2,q_3$, with $q_j$ uniform among the integers in
+\[
+ \bigl[\tfrac j4R-\tfrac1{20}R,\ \tfrac j4R+\tfrac1{20}R\bigr].
+\]
+Then $q_{j+1}-q_j\ge\frac3{20}R$, $q_1\ge\frac15R$ and $q_3\le\frac45R$. We process $q_3$, then $q_2$, then $q_1$. In each step we divide the first piece of the current decomposition, which is a slab piece $\sigma$ that starts at the bottom port and whose upper end is above the level $q=q_j$.
+
+\emph{One crossing.} If $\sigma$ crosses $y=q$ exactly once, cut it at the crossing port. We say that a \emph{formal} piece $J_j$ of height zero and weight one lies between the two parts.
+
+\emph{Several crossings.} Otherwise $\sigma$ crosses $y=q$ at least three times, and the last crossing goes up. Among the centers of $\sigma$ before the last crossing let $v^+$ be the last one of maximal height. Among the centers of $\sigma$ from $v^+$ to the upper end let $v^-$ be the first one of minimal height. Cut $\sigma$ at $v^+$ and at $v^-$ (Figure~\ref{fig:cut}). The middle part from $v^+$ to $v^-$ is the \emph{descent} $J_j$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=0.72cm,font=\small]
+\draw[gray!70] (0,0)--(10,0); \draw[gray!70] (0,6)--(10,6);
+\draw[dashed] (0,2.9)--(10,2.9);
+\node[left] at (0,0) {$0$}; \node[left] at (0,2.9) {$q$}; \node[left] at (0,6) {top of $\sigma$};
+\draw[very thick,blue!70!black] plot[smooth,tension=0.7] coordinates {(1.6,0) (1.5,0.7) (2.2,1.5) (1.5,2.3) (2.2,3.5) (2.9,2.3) (3.4,3.4) (4.1,4.6)};
+\draw[very thick,orange!85!black,dashed] plot[smooth,tension=0.7] coordinates {(4.1,4.6) (4.8,3.5) (4.4,2.6) (5.4,2.0) (5.9,1.0)};
+\draw[very thick,green!45!black,densely dotted] plot[smooth,tension=0.7] coordinates {(5.9,1.0) (6.7,1.7) (6.4,2.5) (7.2,3.5) (8.0,3.3) (8.2,4.6) (7.8,5.3) (8.3,6)};
+\fill (4.1,4.6) circle (2pt); \fill (5.9,1.0) circle (2pt);
+\node[above] at (4.1,4.7) {$v^+$}; \node[below] at (5.9,0.9) {$v^-$};
+\node at (0.75,1.1) {new $\sigma$}; \node at (3.95,1.7) {descent $J_j$}; \node at (9.05,4.3) {$U_{j+1}$};
+\end{tikzpicture}
+\caption{One cut at level $q$. The path crosses the level several times. Its last crossing lies after $v^-$. The random level $q$ can be any integer between the heights of $v^-$ and $v^+$, and there are at most $1+(\text{span of }J_j)$ of these.}
+\label{fig:cut}
+\end{figure}
+
+\begin{lemma}\label{lem:cut}
+\begin{enumerate}
+\item[(a)] In the second case the height of $v^-$ is below $q$ and the height of $v^+$ is above $q$. The three parts of $\sigma$ are slab pieces, and $v^+$ and $v^-$ are turns.
+\item[(b)] After the three steps, $b$ is divided into $U_1,J_1,U_2,J_2,U_3,J_3,U_4$ in this order along the path. The $U_i$ are upward slab pieces with spans in $[\frac3{20}R,2R)$. Each $J_j$ is a descent or a formal piece.
+\item[(c)] Change the pieces to strict bridges as in Section~\ref{sec:turns}. For each possible output $\omega$ (the list of new pieces and the record), the sum of $\wt(b)\,\P(q_1,q_2,q_3)$ over all $(b,q_1,q_2,q_3)$ with output $\omega$ is at most
+\[
+ C\,\wt(\omega)\prod_{j=1}^3\frac{1+u_j}R,
+\]
+where $\wt(\omega)$ is the product of the weights of the new pieces, and $u_j$ is the height of the new piece $J_j$, with $u_j=0$ if $J_j$ is formal.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) The path $\sigma$ starts below $y=q$ and ends above it. Before its last crossing it was already above $y=q$, so $v^+$ is above $q$. After $v^+$ and before the last crossing it is below $y=q$ at some time. After the last crossing it stays above. So $v^-$ is below $q$ and lies between $v^+$ and the last crossing. The part of $\sigma$ up to $v^+$ has all its heights between that of the bottom port and that of $v^+$. The part from $v^+$ to $v^-$ consists of centers before the last crossing, so it lies below $v^+$, and it lies above $v^-$ by the choice of $v^-$. The part from $v^-$ to the end lies above $v^-$, and below the upper end because $\sigma$ is a slab piece.
+
+(b) The upper end of the first piece is above $q_3$ at the start. After the step with $q_{j+1}$ it is at height at least $q_{j+1}>q_j$. So each step is possible. Later steps divide only the first piece, so they do not change earlier turns. The piece $U_1$ starts at height $0$ and ends at height at least $q_1$. For $j=1,2$ the piece $U_{j+1}$ starts at height at most $q_j$ and ends at height at least $q_{j+1}$. The piece $U_4$ starts at height at most $q_3\le\frac45R$ and ends at height at least $R$.
+
+(c) The output determines $b$ up to translation, up to a bounded number of choices, and $\wt(b)\le C\wt(\omega)$. Hence it determines the heights of all points $v^+$, $v^-$ and of all ports at which we cut. If $J_j$ is formal, $q_j$ is the height of the corresponding port. If $J_j$ is a descent, $q_j$ lies between the heights of its ends, and there are at most $C(1+u_j)$ such integers. So at most $C\prod_j(1+u_j)$ triples $(q_1,q_2,q_3)$ lead to $\omega$, and each has probability at most $(C/R)^3$.
+\end{proof}
+
+For each fixed $b$ the probabilities $\P(q_1,q_2,q_3)$ sum to one. So the total weight of a set of bridges $b$ is at most the sum of the bounds in Lemma~\ref{lem:cut}(c) over all outputs that can arise from this set. This averaging does not need any independence of the pieces.
+
+\begin{proposition}\label{prop:span}
+Fix $C_1\ge1$ and $\eps>0$. Let $R$ be larger than a constant and $R\le C_1n$. Fix signs and a vector $\mathbf v\in\R^3$ with third coordinate at most $C_1n$.
+\begin{enumerate}
+\item[(a)] Consider pairs $(b,b')$ of strict bridges with $R\le H(b)<2R$ and $\frac12R\le H(b')\le4R$, with a test of depth $\frac12R-2$ at the two lower ends and at the two upper ends, and with prescribed value
+\[
+ \bigl(H(b)-H(b'),\ X(b)-X(b'),\ L(b)+L(b')\bigr)=\mathbf v .
+\]
+Their total weight is at most $C_\eps n^\eps R^{-\Delta}$.
+\item[(b)] Consider triples $(b,e_1,e_2)$, where $b$ is a strict bridge with $R\le H(b)<2R$. Each $e_i$ is empty or a strict bridge of height at most $C_1R$ that is tested against $b$, with depth $\min(H(b),H(e_i))-2$, at the lower end of $b$ for $i=1$ and at the upper end of $b$ for $i=2$. Suppose that the sum of the vectors $(\pm H,\pm X,L)$ of the bridges present is $\mathbf v$, with the given signs. The total weight of these triples is at most $C_\eps n^\eps R^{\beta-\Delta}$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Apply the three random cuts to $b$. In case (a) the pieces form a cycle
+\[
+ U_1,J_1,U_2,J_2,U_3,J_3,U_4,b'
+\]
+with $8$ incidences between neighbours. In case (b) they form a chain $(e_1),U_1,J_1,\dots,U_4,(e_2)$, where $e_1$ and $e_2$ can be missing. The chain has $E\ge6$ incidences and one more piece than incidences. We call all these pieces \emph{nodes}. At an incidence between two long nodes there is a test. For the new turns this follows from Section~\ref{sec:turns}. At the lower end of $b$, the piece $U_1$ agrees with $b$ below height $H(U_1)-2$. So the old test holds for $U_1$ up to the smaller of $H(U_1)-2$ and the old depth. This is more than the depth that Lemma~\ref{lem:chain} requires. The same holds for $U_4$ at the upper end.
+
+Divide the heights and the numbers of factors of all long nodes into dyadic classes $R_i$, $k_i$. All of them are at most $Cn$, because the number of factors of a bridge is at most its length. So there are at most $C(\log n)^{18}$ classes. For short and formal nodes put $R_i=k_i=1$, so $K_i=\kappa_i=1$. The total weight of the short pieces is bounded, and we drop the tests next to them. We apply Lemma~\ref{lem:chain} to the long nodes, for fixed records and fixed short pieces, which only shift the prescribed vector, and then sum over the short pieces and records. With the averaging factor of Lemma~\ref{lem:cut}(c) the total weight of one class is at most
+\begin{equation}\label{eq:prod}
+ C_\eps n^{\eps/2}\ \prod_{\text{nodes }i}\frac{\kappa_i^2}{K_i}\ \prod_{\text{incidences }ij}\frac1{\min(\kappa_i,\kappa_j)}\ \prod_{j=1}^3\frac{1+u_j}R\ \cdot\ \kappa_{i_*}^{-\Delta/\beta},
+\end{equation}
+where $i_*$ is any long node. An incidence at a short or formal node contributes $\min(\kappa_i,\kappa_j)=1$.
+
+Put $K=R^\beta$, $t_i=K_i/K$ and $x_i=\kappa_i/K$. Then $K^{-1}\le x_i\le t_i\le C$. The nodes $U_i$ and $b'$ have $t_i\ge c$. If $J_j$ is the node $i$, then
+\[
+ \frac{1+u_j}R\le C\frac{R_i}R=C\,t_i^{1/\beta}\le C'\,t_i,
+\]
+because $1/\beta>1$. This also holds for short and formal nodes, where $t_i=R^{-\beta}$. So the averaging factor of each $J_j$ cancels the factor $K_i^{-1}=(Kt_i)^{-1}$ up to a factor $K^{-1}$.
+
+\emph{Case (a).} Every node has two incidences, so $\prod_i\kappa_i^2=\prod_{ij}\kappa_i\kappa_j$, and $\kappa_i\kappa_j/\min(\kappa_i,\kappa_j)=\max(\kappa_i,\kappa_j)$. The numbers of nodes and incidences are equal, so all powers of $K$ cancel. The three products in \eqref{eq:prod} are together at most
+\[
+ C\prod_{ij}\max(x_i,x_j)\le C\,x_*^8,\qquad x_*=\max_ix_i .
+\]
+\emph{Case (b).} Now $\prod_i\kappa_i^2=\kappa_{\rm first}\kappa_{\rm last}\prod_{ij}\kappa_i\kappa_j$, and there is one more node than there are incidences. The three products in \eqref{eq:prod} are together at most
+\[
+ CK\,\frac{x_{\rm first}}{t_{\rm first}}\,\frac{x_{\rm last}}{t_{\rm last}}\prod_{ij}\max(x_i,x_j)\le CK\,x_*^E,\qquad E\ge6 .
+\]
+Here the first node is $e_1$ or $U_1$, and the last node is $e_2$ or $U_4$. So the denominators $t_{\rm first}$ and $t_{\rm last}$ are the only ones that are not cancelled or bounded below.
+
+Let $i_*$ be a long node with maximal $x_i$ among the long nodes. Then $x_{i_*}=x_*$, because short and formal nodes have $x_i=K^{-1}$ and all nodes have $x_i\ge K^{-1}$. The last factor in \eqref{eq:prod} is
+\[
+ (Kx_*)^{-\Delta/\beta}=R^{-\Delta}x_*^{-40/9} .
+\]
+Since $8>\frac{40}9$ and $6>\frac{40}9$ and $x_*\le C$, the powers of $x_*$ are bounded in both cases. We sum over the classes and records and obtain (a) and (b).
+\end{proof}
+
+\begin{remark}
+The exponents show why cuts are necessary, and how many. With $q$ cuts the same count gives the power $x_*^{2q+2}$ in both cases. In case (a) this is the number of incidences. In case (b) there are $2q$ incidences between the pieces of $b$, and one more for each $e_i$ that is present. If $e_1$ is missing, the first node is $U_1$ with $t_{\rm first}\ge c$, so $x_{\rm first}/t_{\rm first}\le Cx_*$ gives one more power. The same holds at the other end. Without cuts, or with one cut, the power is $2$ or $4$, which is less than $\frac{40}9$, and the bound is useless for small $x_*$. Two cuts would be enough, since $6>\frac{40}9$. We use three, because then the number of incidences alone is enough in case (b).
+\end{remark}
+
+\section{Upper bounds at every length}\label{sec:upper}
+This section proves the upper bound in Theorem~\ref{thm:polygon}, and then Theorem~\ref{thm:endpoint} and Corollary~\ref{cor:distance}. In both cases we cut the path at a lowest and a highest vertex.
+
+
+\subsection{Polygons}
+We prove $p_n\rho^n\le n^{-5/2+o(1)}$ for even $n$. Fix $\delta,\eps>0$. For a polygon with $n$ edges let $s$ be the difference between its maximal and minimal height.
+
+\emph{Low polygons.} Delete one edge at a lowest vertex. This gives a walk with $n-1$ edges, the same set of vertices and the same vertical span. Its endpoints are neighbours, so it determines the polygon. By vertex transitivity we can translate or reflect the walk so that it starts at $o$. Theorem~\ref{ext:local}(i) with $\tau<\delta$ shows that the polygons with $s<n^{3/4-\delta}$ have total weight at most $C_{\delta,A}n^{-A}$ for every $A$.
+
+\emph{High polygons.} Let $s\ge n^{3/4-\delta}$. Choose the leftmost of the lowest vertices and the leftmost of the highest vertices. They divide the polygon into two slab pieces of span $s$, and both chosen vertices are turns. By Section~\ref{sec:turns} we obtain two strict bridges $b$, $b'$ with neighbouring lower ports and neighbouring upper ports, which have no common center up to height $s-2$ from each end. Here $H(b)=H(b')$, and $X(b)-X(b')$ and $L(b)+L(b')-n$ take boundedly many values. The pair and a bounded record determine the polygon up to translation. So no factor $n$ for a root occurs. By Proposition~\ref{prop:span}(a), polygons with $H(b)\in[R,2R)$ have total weight at most $C_\eps n^\eps R^{-\Delta}$. We sum over dyadic $R\ge\frac12n^{3/4-\delta}$ and obtain
+\[
+ p_n\rho^n\le C_An^{-A}+C_{\eps,\delta}\,n^{\eps-(3/4-\delta)\Delta},\qquad\tfrac34\Delta=\tfrac52 .
+\]
+Since $\eps$ and $\delta$ are arbitrary, this is the upper bound in Theorem~\ref{thm:polygon}.
+
+\subsection{Open walks}\label{sec:open}
+Let $N=n+1$ be the number of centers of an $n$-step walk. Let $W_N$ be the total weight $\rho^N$ of the $n$-step walks up to translation, with both types of starting centers. So $W_N=2c_n\rho^{N}\ge2\rho$. Deleting the last $j$ steps of a walk shows
+\begin{equation}\label{eq:W-trunc}
+ W_{N+j}\le(3\rho)^jW_N\qquad(j\ge0).
+\end{equation}
+Let $W_N(y)$ be the weight of the walks with end minus start equal to $y$. Then $\P_n(Y_n=y)\le2W_N(y)/W_N$. We bound $W_N(y)$ from above and $W_N$ from below in terms of the same quantity. This comparison at a fixed length is also in \cite[Section~3]{Zh}.
+
+\begin{definition}
+An \emph{end piece} is a path that starts at a fixed port on $y=0$, ends at a center, has at least one center, and has all its centers above $y=0$. Let $\cZ$ be the set of end pieces $Z$ that cross no line $y=j$ with $j\ge1$ exactly once. The single center above the port belongs to $\cZ$. Let $|Z|$ be the number of centers of $Z$. For a constant $C_0'$ put
+\[
+ \Sigma_N=\sum_{\substack{Z_1,Z_2\in\cZ\\|Z_1|+|Z_2|\le N+C_0'}}\rho^{|Z_1|+|Z_2|}.
+\]
+\end{definition}
+
+\emph{Decomposition.} Let $\gamma$ be an $n$-step walk with vertical span at least $n^{3/4-\delta}$. By Theorem~\ref{ext:local}(i) the others have total weight at most $C_An^{-A}$. By a fixed rule choose a vertex $v_1$ of minimal height and a vertex $v_2$ of maximal height. If an end of $\gamma$ has minimal height, choose such an end as $v_1$, and similarly for $v_2$. Reverse $\gamma$ if necessary so that $v_1$ comes before $v_2$. Let $\sigma$ be the part of $\gamma$ from $v_1$ to $v_2$. It is a long slab piece.
+
+If $v_1$ is an end of $\gamma$, use Lemma~\ref{lem:turn}(a) at $v_1$. Otherwise no end of $\gamma$ has minimal height. Then Lemma~\ref{lem:turn}(b) applies to the part of $\gamma$ up to $v_2$. It turns the part before $v_1$, read backwards, into an end piece $\zeta_1$ that starts at a port next to the lower port of the new bridge. We do the same at $v_2$ and obtain an end piece $\zeta_2$ that points down, or no $\zeta_2$. The result is a strict bridge $b$ made from $\sigma$.
+
+Now factor $\zeta_1$. Consider the last line $y=j$, $j\ge1$, that $\zeta_1$ crosses exactly once. If it exists, $\zeta_1$ consists of a strict bridge $e_1$ of height $j$ and, after this line, a remainder that stays above $y=j$ and crosses no higher line exactly once. The remainder is a translate of some $Z_1\in\cZ$. If there is no such line, $e_1$ is empty and $\zeta_1=Z_1\in\cZ$. If $\zeta_1$ is missing, we let $e_1$ be empty and let $Z_1$ be the single center. This only changes the weight by a constant. We treat $\zeta_2$ in the same way after a reflection.
+
+\emph{Numerator.} Fix $Z_1$, $Z_2$ and the record, which includes the directions and the missing ends. We have $|Z_1|+|Z_2|\le N+C_0'$ for a suitable constant $C_0'$. The endpoint $y$ and the length $N$ then prescribe the sum of the vectors $(\pm H,\pm X,L)$ over $b,e_1,e_2$. The heights of $e_1$ and $e_2$ are at most $H(b)+C$. The pieces that meet at $v_1$ or $v_2$ are disjoint, so $b$ and $e_i$ satisfy the tests in Proposition~\ref{prop:span}(b). We sum this proposition over dyadic $R\ge\frac12n^{3/4-\delta}$. Since $\beta-\Delta<0$,
+\begin{equation}\label{eq:num}
+ W_N(y)\le C_An^{-A}+C_{\eps,\delta}\,n^{\eps+(3/4-\delta)(\beta-\Delta)}\,\Sigma_N,\qquad
+ \tfrac34(\beta-\Delta)=\alpha-1-\tfrac32 .
+\end{equation}
+
+\emph{Denominator.} We claim
+\begin{equation}\label{eq:den}
+ W_N\ge cn^{\alpha-1}\,\Sigma_N .
+\end{equation}
+Let $j_0>C_0'$ be a large constant integer. For each pair $(Z_1,Z_2)$ in $\Sigma_N$ choose $j\in\{j_0,j_0+1\}$ such that
+\[
+ m=N+j-|Z_1|-|Z_2|
+\]
+is even. Then $j_0-C_0'\le m\le N+j_0+1$. If $j_0$ is large, Corollary~\ref{cor:exact-length} shows that the strict bridges of length $m$ from a fixed port have total weight at least $cm^{\alpha-1}\ge c'n^{\alpha-1}$, since $\alpha<1$. To each such bridge $b$ attach the mirror image of $Z_1$ below its lower port, and $Z_2$ above its upper port (Figure~\ref{fig:attach}). The three parts lie in disjoint open regions. We read the result from the free end of $Z_1$ to the free end of $Z_2$ and obtain a self-avoiding walk with $N+j$ centers and weight $\rho^{|Z_1|+m+|Z_2|}$.
+
+This construction is injective. Indeed, the walk crosses the two attachment lines exactly once. It crosses no lower and no higher line exactly once, because $Z_1,Z_2\in\cZ$. So the lowest and the highest line that the walk crosses exactly once are the two attachment lines, and cutting there recovers $Z_1$, $b$ and $Z_2$. Different pairs give different walks, also if they use different $j$. So
+\[
+ W_{N+j_0}+W_{N+j_0+1}\ge c'n^{\alpha-1}\,\Sigma_N,
+\]
+and \eqref{eq:den} follows from \eqref{eq:W-trunc}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=0.62cm,font=\small]
+\draw[gray!70] (-0.5,0)--(9.0,0); \draw[gray!70] (-0.5,3)--(9.0,3);
+\draw[very thick] plot[smooth,tension=0.8] coordinates {(3.2,0) (3.0,0.6) (3.8,1.2) (3.2,1.8) (4.4,2.3) (4.2,3)};
+\draw[very thick,blue!70!black,dashed] plot[smooth,tension=0.8] coordinates {(3.2,0) (3.3,-0.8) (2.4,-1.7) (1.7,-0.7) (1.0,-1.9) (1.9,-2.4)};
+\draw[very thick,red!75!black,densely dotted] plot[smooth,tension=0.8] coordinates {(4.2,3) (4.3,3.7) (5.1,5.0) (5.7,3.7) (6.4,4.7) (7.2,4.0)};
+\fill (1.9,-2.4) circle (2pt); \fill (7.2,4.0) circle (2pt);
+\node at (6.1,1.5) {bridge of length $m$};
+\node at (4.9,-1.4) {mirror image of $Z_1$};
+\node at (8.1,4.6) {$Z_2$};
+\end{tikzpicture}
+\caption{The walks in the lower bound \eqref{eq:den}. The two horizontal lines are the lowest and the highest line that the walk crosses exactly once.}
+\label{fig:attach}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:endpoint}]
+Divide \eqref{eq:num} by $W_N$. For the first term use $W_N\ge2\rho$. For the second use \eqref{eq:den}. The unknown sum $\Sigma_N$ cancels. Since $\eps$ and $\delta$ are arbitrary, for every $\eps>0$ and all $y$,
+\[
+ \P_n(Y_n=y)\le C_\eps n^{-3/2+\eps}.
+\]
+A disk of radius $r$ contains at most $C(1+r)^2$ vertices. This proves \eqref{eq:ball}.
+
+Let $\delta>0$. By Theorem~\ref{ext:diam}, $|Y_n|\le n^{3/4+\delta}$ with probability at least $1-Cn^{-A}$. There are at most $Cn^{3/2+2\delta}$ vertices at this distance, so some $y$ has $\P_n(Y_n=y)\ge cn^{-3/2-2\delta}$. With \eqref{eq:ball} this proves the statement on the maximum.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:distance}]
+Let $\delta>0$. By Theorem~\ref{ext:diam}, $|Y_n|\le n^{3/4+\delta}$ with probability at least $1-C_An^{-A}$ for every $A$. With $r=n^{3/4-\delta}$ and $\eps<2\delta$, \eqref{eq:ball} gives $\P_n(|Y_n|\le n^{3/4-\delta})\to0$. This proves the statement in probability and the lower bound for the moments. For the upper bound use $|Y_n|\le n$ on the exceptional event and $A>q$.
+\end{proof}
+
+\section{A lower bound at every even perimeter}\label{sec:lower}
+Let $n$ be even and $T=n^{1/d}=n^{3/4}$. We build polygons with exactly $n$ edges from two arches and two bridges, as in Figure~\ref{fig:sew}. Two bridges closed by two arches also occur in the proof of \cite[Lemma~5.3]{Ren}. Here the perimeter is prescribed. We need arches whose length is under control, bridges with prescribed endpoint and length in a narrow corridor, and a bound for the number of ways to obtain one polygon.
+
+\begin{lemma}\label{lem:short-arch}
+There are $c,C>0$ such that, for all large $g$, the arches from a fixed port to a port at distance $j\in[g,2g]$ on its right, with diameter at most $Cg$ and length at most $Cg^{4/3}$, have total weight at least $cg^{-1/4}$.
+\end{lemma}
+\begin{proof}
+By Theorem~\ref{ext:arch} the arches with $j\in[g,2g]$ and diameter at most $C_3g$ have total weight at least $c_3g^{-1/4}$. Call this family $\mathcal A$, and let it start at the port $0$ of the line $y=0$. Let $G$ be a regular hexagon whose sides are lines of the tiling, whose lowest side is on $y=0$, and whose diameter is at most $Cg$. We choose it so large that it contains the translates of all arches in $\mathcal A$ by $0,1,\dots,\lfloor g\rfloor$ to the right. These translates start at different ports of the boundary of $G$. So Theorem~\ref{ext:chord} gives $g\sum_{\mathcal A}L\rho^L\le Cg^{25/12}$, that is, $\sum_{\mathcal A}L\rho^L\le Cg^{13/12}$. Hence arches in $\mathcal A$ with $L>C_4g^{4/3}$ have total weight at most $CC_4^{-1}g^{-1/4}$. For large $C_4$ this is at most $\frac12c_3g^{-1/4}$.
+\end{proof}
+
+\begin{lemma}\label{lem:corridor}
+For every $w\in(0,1)$ there are positive constants $c_w<C_w$ such that the following holds for all large $T=n^{3/4}$. There is an interval of heights $h$ in $[c_wT,C_wT]$ of length at least $c_wT$ such that, for every integer $h$ in it, every $x\in\frac h2+\Z$ with $|x|\le wT$ and every even $l\in[\frac n4,\frac{3n}4]$, the strict bridges from the origin to $(x,h)$ of length $l$ whose horizontal coordinates stay between $\min(0,x)-wT$ and $\max(0,x)+wT$ have total weight at least $c_wT^{\beta-\Delta}$.
+\end{lemma}
+\begin{proof}
+Let $b_0,v_0$ be as in Proposition~\ref{prop:local}(b). Fix $B$ with $B^{-d}\le b_0$, and let $M$ and $c$ be the constants of that proposition for $a=\frac18B^{-d}$ and $b=B^{-d}$. Let $J$ be a large integer and $R=BTJ^{-1/d}$, so $R^d=B^dn/J$. As $J\to\infty$, both $R/T=BJ^{-1/d}$ and $(T/J)/R=B^{-1}J^{-1+1/d}$ tend to zero. Fix $J$ with
+\[
+ (M+2)R\le wT,\qquad wT/J\le v_0R/3 .
+\]
+Take $h\in[1.4JR,1.6JR]$. We concatenate $J$ blocks, each with mean increment $(h,x,l)/J$. By the choice of the constants $h/(JR)\in[1.4,1.6]$, $|x|/(JR)\le v_0/3$, and $l/(JR^d)=B^{-d}l/n\in[\frac14B^{-d},\frac34B^{-d}]$. So the mean increment lies in the interior of the box \eqref{eq:box}, with fixed margins.
+
+For the first $J-1$ blocks choose increments in $\Lambda$ that differ from the mean by at most $\delta R/J$, $\delta R/J$ and $\delta R^d/J$ in the three coordinates. Here $\delta<1$ is small and fixed. There are at least $c_JR^\Delta$ choices for each block. The last increment is then determined. It is in $\Lambda$ since $\Lambda$ is a group, and it differs from the mean by at most $\delta R$, $\delta R$ and $\delta R^d$. For small $\delta$ all increments satisfy \eqref{eq:box}. Give each of the first $J-1$ blocks exactly $\lceil R^\beta\rceil$ factors, and give the last block any number of factors in $[R^\beta,2R^\beta]$. In each block require $\sum D_i\le MR$. The horizontal position then stays within $(M+1)R\le wT$ of the segment from $0$ to $x$.
+
+The numbers of factors determine where one block ends and the next begins. So different choices give different bridges. By Proposition~\ref{prop:local}(b) the total weight is at least
+\[
+ (c_JR^\Delta)^{J-1}\cdot(cR^{-\Delta})^J\cdot R^\beta=c'R^{\beta-\Delta}. \qedhere
+\]
+\end{proof}
+
+\begin{lemma}\label{lem:seams}
+For a polygon $\mathcal P$ let $F(\mathcal P)$ be the number of lines $y=j$ that $\mathcal P$ crosses exactly twice. For every $C_1$ and every integer $s\ge1$, the sum over polygons up to translation satisfies
+\[
+ \sum_{\diam\mathcal P\le C_1T}\rho^{|\mathcal P|}F(\mathcal P)^s\le C_sT^{(s-1)/2}\qquad(T\ge1).
+\]
+\end{lemma}
+The proof follows \cite[Lemma~5.3]{Ren}.
+\begin{proof}
+The power $F^s$ counts $s$-tuples of lines that $\mathcal P$ crosses twice. Such a tuple has $r\le s$ distinct lines $j_1<\dots<j_r$, and each set of $r$ lines comes from at most $s^s$ tuples. So it suffices to sum over $\mathcal P$ together with $r$ distinct lines. Translate $\mathcal P$ so that the left crossing on the lowest line is a fixed port. The two crossings on a line divide $\mathcal P$ into one arc below and one arc above this line. So the part of $\mathcal P$ below $j_1$ is an arch, and the part above $j_r$ is an arch. The arc of $\mathcal P$ above $y=j_i$ starts and ends on this line and crosses $y=j_{i+1}$ exactly twice, first upwards and then downwards. So its part between the two lines consists of two arcs that connect them, and these arcs are strict bridges. We drop the condition that different parts avoid each other. The sum over the lower arch is at most $\sum_{j\ge1}a_j\le C$. For the $r-1$ gaps the pairs of bridges with free upper ports contribute at most
+\[
+ \Bigl(\sum_{h\le CT}B_h^2\Bigr)^{r-1}\le\bigl(CT^{1/2}\bigr)^{r-1}.
+\]
+The upper arch has two given ports. Its sum is at most $\max_ja_j\le C$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=0.75cm,font=\small]
+\draw[gray!70] (-1.6,0)--(8.6,0); \draw[gray!70] (-1.6,4)--(8.6,4);
+\draw[gray!60,densely dotted] (-0.9,0) rectangle (1.5,4);
+\draw[gray!60,densely dotted] (5.0,0) rectangle (7.4,4);
+\draw[very thick,blue!70!black] plot[smooth,tension=0.8] coordinates {(0,0) (-0.3,0.7) (0.5,1.4) (0.1,2.1) (0.9,2.9) (0.6,4)};
+\draw[very thick,blue!70!black] plot[smooth,tension=0.8] coordinates {(6.0,0) (6.4,0.8) (5.7,1.6) (6.6,2.4) (6.1,3.1) (6.5,4)};
+\draw[very thick,orange!85!black] plot[smooth,tension=0.8] coordinates {(0,0) (0.4,-0.9) (1.8,-0.5) (3.2,-1.3) (4.7,-0.6) (5.7,-1.0) (6.0,0)};
+\draw[very thick,orange!85!black] plot[smooth,tension=0.8] coordinates {(0.6,4) (0.4,4.8) (2.0,4.6) (3.4,5.3) (4.9,4.6) (6.2,5.0) (6.5,4)};
+\foreach \p in {(0,0),(6.0,0),(0.6,4),(6.5,4)} \fill \p circle (2pt);
+\node at (-0.32,-0.38) {$0$}; \node at (6.35,-0.38) {$j$}; \node at (0.15,4.4) {$x$}; \node at (7.2,4.4) {$x+j'$};
+\node[align=center] at (3.25,2.0) {two bridges,\\ lengths $l$ and $m-l$};
+\node at (3.2,-0.4) {arch}; \node at (3.4,4.4) {arch};
+\end{tikzpicture}
+\caption{A polygon with exactly $n$ edges, made from two arches and two bridges. The bridges stay in disjoint corridors (dotted).}
+\label{fig:sew}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:polygon}]
+The upper bound is in Section~\ref{sec:upper}. For the lower bound choose a small $\lambda>0$ such that the arches of Lemma~\ref{lem:short-arch} with $g=\lambda T$ have length at most $Cg^{4/3}=C\lambda^{4/3}n\le n/8$. Put $w=\lambda/10$ and take the constants of Lemma~\ref{lem:corridor}. Divide $[g,2g]$ into a bounded number of intervals of length at most $\frac14wT$. In one of them, say $\mathcal J$, the arches of Lemma~\ref{lem:short-arch} have total weight at least $cT^{-1/4}$. Now make the following choices.
+\begin{enumerate}
+\item A downward arch from the port $0$ on $y=0$ to the port at distance $j\in\mathcal J$, and an upward arch with distance $j'\in\mathcal J$, both from the family of Lemma~\ref{lem:short-arch}.
+\item An integer $h$ in the interval of Lemma~\ref{lem:corridor} and $x\in\frac h2+\Z$ with $|x|\le\frac14wT$. Place the upward arch on the line $y=h$ with its left port at horizontal coordinate $x$ (measured from the port $0$).
+\item Let $m$ be $n$ minus the lengths of the two arches. Arches have odd length, so $m$ is even, and $\frac34n\le m\le n$. Choose an even $l\in[\frac n3,\frac{5n}{12}]$. Then $l$ and $m-l$ lie in $[\frac n4,\frac{3n}4]$.
+\item A left bridge from the port $0$ to $(x,h)$ of length $l$, and a right bridge from the port $j$ to $(x+j',h)$ of length $m-l$, both as in Lemma~\ref{lem:corridor}. The right bridge has displacement $x+j'-j$, and $|x+j'-j|\le\frac12wT$.
+\end{enumerate}
+The left bridge has horizontal coordinates in $[-\frac54wT,\frac54wT]$. The right bridge has them in $[j-\frac32wT,j+\frac32wT]$, and $j\ge\lambda T=10wT$. So the bridges are disjoint. The arches lie outside the strip $0<y<h$, on different sides. So the union is a polygon with exactly $n$ edges and diameter at most $C_1T$. Its weight is the product of the four weights.
+
+The total weight of all choices is at least
+\begin{equation}\label{eq:reps}
+ c\,(T^{-1/4})^2\cdot T\cdot T\cdot T^d\cdot(T^{\beta-\Delta})^2=c\,T^{1-\Delta}.
+\end{equation}
+Here the factors come from the arches, from $h$, from $x$, from $l$ and from the two bridges, and we used $2\beta=\frac32$ and $2+d=\Delta$.
+
+A polygon $\mathcal P$ arises from at most $F(\mathcal P)^2$ choices. Indeed, $\mathcal P$ crosses the lines $y=0$ and $y=h$ exactly twice, and these two lines, with the left crossing on the lower one, determine all four parts. Let $\eps>0$. By Lemma~\ref{lem:seams} the choices that lead to polygons with $F(\mathcal P)>T^{1/2+\eps}$ have total weight at most
+\[
+ \sum_{\diam\mathcal P\le C_1T}\rho^{|\mathcal P|}F(\mathcal P)^2\Bigl(\frac{F(\mathcal P)}{T^{1/2+\eps}}\Bigr)^{s-2}\le C_sT^{(s-1)/2-(s-2)(1/2+\eps)}=C_sT^{1/2-(s-2)\eps}.
+\]
+For a fixed large $s$ this is smaller than half of \eqref{eq:reps} when $n$ is large. The remaining choices lead to polygons with $n$ edges, and each polygon arises at most $T^{1+2\eps}$ times. Hence
+\[
+ p_n\rho^n\ge c_\eps T^{1-\Delta}\,T^{-1-2\eps}=c_\eps T^{-\Delta-2\eps}=c_\eps n^{-5/2-3\eps/2}. \qedhere
+\]
+\end{proof}
+
+\section{Uniform polygons and open questions}\label{sec:remarks}
+This section proves Corollary~\ref{cor:uniform-polygon}. The remarks discuss the closing probability, known problems in the cited preprints, and what remains open.
+
+
+\begin{proof}[Proof of Corollary~\ref{cor:uniform-polygon}]
+It suffices to show that the polygons with $n$ edges that violate one of the bounds have total weight at most $C_An^{-A}$ for every $A$, before any normalization. By the lower bound in Theorem~\ref{thm:polygon}, which uses only Theorems~\ref{ext:bridge}--\ref{ext:chord}, we have $p_n\rho^n\ge n^{-3}$ for large even $n$, and division preserves arbitrary powers.
+
+Suppose first that some arc $\sigma$ other than the whole polygon violates one of the two bounds. Choose one such arc by a fixed rule, and delete an edge of the polygon that is not in $\sigma$, again by a fixed rule. The result is a walk with $n-1$ edges that contains $\sigma$ as a subwalk. We translate or reflect it so that it starts at $o$. It determines the polygon up to a bounded number of choices, since its endpoints are neighbours. Its vertical span is at most a constant times its diameter. So it violates (i) or (ii) of Theorem~\ref{ext:local} with a smaller $\tau$ if $n$ is large, and the total weight is at most $C_An^{-A}$. Note that the deleted edge must depend on $\sigma$. If we delete a fixed edge, an arc through this edge is not a subwalk of the result.
+
+For the whole polygon delete any edge. The walk has the same vertices, so $\diam\mathcal P\ge n^{3/4-\delta}$ and $\diam\mathcal P\le n^{3/4+\delta}$ outside a set of the same kind, by (i) and (ii).
+\end{proof}
+
+\begin{remark}[Closing probability]
+Each polygon with $n+1$ edges, up to translation, gives $n+1$ walks with $n$ edges from $o$ to a neighbour of $o$, because half of its vertices have the type of $o$ and there are two orientations. So for odd $n\ge3$ the probability that $Y_n$ is a neighbour of the origin is
+\[
+ \frac{(n+1)p_{n+1}}{c_n}=\frac{\mu^n}{c_n}\,n^{-3/2+o(1)} .
+\]
+If $c_n=\mu^nn^{\gamma-1+o(1)}$ with Nienhuis's value $\gamma=\frac{43}{32}$, as proposed in \cite{Ka}, this is $n^{-59/32+o(1)}$. Our results alone do not determine $\gamma$. From Theorem~\ref{thm:endpoint} we only get the upper bound $n^{-3/2+o(1)}$.
+\end{remark}
+
+\begin{remark}[What a gap in a cited estimate would affect]
+Table~\ref{tab:dep} shows the direct uses. The arguments of Sections~\ref{sec:joint}--\ref{sec:lower} use the bridge estimates with constant factors, because the compactness argument in Section~\ref{sec:joint} needs shells of a fixed proportion. The losses $n^{o(1)}$ come from Theorems~\ref{ext:avoid}--\ref{ext:diam}, from the choice of $h$ in Lemma~\ref{lem:adjacent} and of the block lengths in Lemma~\ref{lem:chain}, and from the counting of classes and seams. If only Theorem~\ref{ext:avoid} or~\ref{ext:local} failed, the lower bound $p_n\ge\mu^nn^{-5/2+o(1)}$ would still follow from \cite{U} and \cite{R} alone.
+
+We know of two published problems in the proofs behind the cited estimates.
+
+The first concerns \cite[Theorem~1.1]{U}, which is Theorem~\ref{ext:bridge}. The bound \eqref{eq:ball}, Theorem~\ref{thm:polygon} and Corollary~\ref{cor:uniform-polygon} all depend on it. Zhang lists seven places where its proof is abbreviated and writes out an argument for each \cite[Appendix~A]{Zh}. One of them is a missing step in the bound \cite[(8.4)]{U}. That bound adds the contributions of all paths that lead from one boundary point to a polygon around the cylinder. For this the sign of the contribution must be the same for all these paths. The preprint does not say why, and Zhang gives an example which shows that a bound term by term is not enough. The missing reason is that all these paths reach the polygon from the same side. We checked this one argument, with \cite[(8.1)]{U} as given, and agree. Zhang reports no error that would invalidate the proof. We did not check the other six places or the rest of the proof.
+
+The second concerns \cite[Lemma~3.9]{Cyl}. The report \cite{OSV} calls it a major issue. One sentence in the proof is false as written. It bounds an integral by $C/d(s)$, and the correct bound is $C(1+1/d(s))$. The report also shows that the additional term is harmless there. We checked this single point and agree. We did not check the rest of \cite{Cyl}. This matters for Theorems~\ref{ext:local} and~\ref{ext:diam}, because \cite{M} uses theorems of \cite{Cyl} whose proofs go through this lemma. The same site has reports on \cite{Ren} and on a preprint that we do not use, with one minor point each. When we looked, it had no report on \cite{U}, \cite{R} or \cite{M}. So the absence of a report on these three says nothing about their proofs.
+
+There is a second route to some of the inputs. Zhang derives from Theorem~\ref{ext:bridge} alone an avoidance estimate for renewal lists, the bound (i) of Theorem~\ref{ext:local} for walks with a given number of vertices and an upper bound for the diameter \cite[Theorem~9 and Sections~5 to~9]{Zh}. If these derivations are correct, they can replace Theorems~\ref{ext:avoid}, \ref{ext:local}(i) and~\ref{ext:diam} in the proofs of Theorems~\ref{thm:endpoint} and~\ref{thm:polygon}. The two theorems would then depend only on \cite{U}, \cite{R} and \cite{Zh}. The avoidance estimate in \cite{Zh} has a different form. It concerns two lists that extend to disjoint bridges of equal height. So it replaces Lemma~\ref{lem:adjacent} in the step on histories in the proof of Lemma~\ref{lem:chain}, where the two bridges remain disjoint above the histories. We did not verify the derivations in \cite{Zh}.
+\end{remark}
+
+\begin{remark}[Open questions]
+The method gives no lower bound for $\P_n(Y_n=y)$ at a prescribed $y$, no improvement of the factor $n^{o(1)}$ to a constant, and no scaling limit of the law of $(H,X,L)$. It also uses the exact critical weight and the strip identities of the honeycomb lattice through the cited estimates. So it says nothing about the square lattice.
+\end{remark}
+
+\section*{Acknowledgments}
+This work was produced with material assistance from Beyond, a research system operated by Nth Research Collective. Beyond assisted with the search for the proofs, their development and checking, and the text. The author accepts full responsibility for all mathematical claims and proofs. This preprint has not been peer reviewed.
+
+\begin{thebibliography}{DCGHM}
+\raggedright
+\bibitem[Ch]{Ch} J. Chen, \emph{Compression exponents for honeycomb walks, bridges and polygons}, preprint, December 2026, \url{https://doi.org/10.5281/zenodo.25551120}.
+\bibitem[DCGHM]{DCGHM} H. Duminil-Copin, A. Glazman, A. Hammond, I. Manolescu, \emph{On the probability that self-avoiding walk ends at a given point}, Ann. Probab. 44 (2016), 955--983; arXiv:1305.1257.
+\bibitem[DCS]{DCS} H. Duminil-Copin, S. Smirnov, \emph{The connective constant of the honeycomb lattice equals $\sqrt{2+\sqrt2}$}, Ann. of Math. 175 (2012), 1653--1665; arXiv:1007.0575.
+\bibitem[Ha]{Hammond} A. Hammond, \emph{An upper bound on the number of self-avoiding polygons via joining}, Ann. Probab. 46 (2018), 175--206; arXiv:1808.09032.
+\bibitem[Je]{Jensen} I. Jensen, \emph{Honeycomb lattice polygons and walks as a test of series analysis techniques}, J. Phys. Conf. Ser. 42 (2006), 163--178; arXiv:cond-mat/0510724.
+\bibitem[Ka]{Ka} A. Kavuklu, \emph{The counting exponent for self-avoiding walks on the honeycomb lattice}, preprint, December 2026, \url{https://github.com/arhankavuklu/honeycomb-saw-counting-exponent}.
+\bibitem[KP]{KP} D. Krachun, C. Panagiotis, \emph{Quantitative sub-ballisticity of self-avoiding walk on the hexagonal lattice}, Ann. Probab. 54 (2026), 1109--1125; arXiv:2310.17299.
+\bibitem[Ni]{Nienhuis} B. Nienhuis, \emph{Exact critical point and critical exponents of $O(n)$ models in two dimensions}, Phys. Rev. Lett. 49 (1982), 1062--1065.
+\bibitem[OA1]{U} OpenAI, \emph{Uniform marked-polygon estimates and sharp finite bridge moments}, preprint, 26 September 2026, \url{https://github.com/openai/math/tree/main/preprints/Uniform-marked-polygon-estimates-and-sharp-finite-bridge-moments-September-26-2026}.
+\bibitem[OA2]{R} OpenAI, \emph{Radial transfer estimates and polygon length laws for honeycomb walks}, preprint, 26 September 2026, \url{https://github.com/openai/math/tree/main/preprints/Radial-transfer-estimates-and-polygon-length-laws-for-honeycomb-walks-September-26-2026}.
+\bibitem[OA3]{M} OpenAI, \emph{Mass and covering exponents for fixed-length honeycomb walks}, preprint, 26 September 2026, \url{https://github.com/openai/math/tree/main/preprints/Mass-and-covering-exponents-for-fixed-length-honeycomb-walks-September-26-2026}.
+\bibitem[OA4]{Ren} OpenAI, \emph{Renewal and changes of law for critical honeycomb walks}, preprint, 26 September 2026, \url{https://github.com/openai/math/tree/main/preprints/Renewal-and-changes-of-law-for-critical-honeycomb-walks-September-26-2026}.
+\bibitem[OA5]{Cyl} OpenAI, \emph{Cylinder loop weights and planar nesting}, preprint, 26 September 2026, \url{https://github.com/openai/math/tree/main/preprints/Cylinder-loop-weights-and-planar-nesting-September-26-2026}.
+\bibitem[OA6]{Marked} OpenAI, \emph{Marked polygon correlations and one-arc bounds}, preprint, 26 September 2026, \url{https://github.com/openai/math/tree/main/preprints/Marked-polygon-correlations-and-one-arc-bounds-September-26-2026}.
+\bibitem[OA7]{Strip} OpenAI, \emph{Critical strip-crossing mass on the honeycomb lattice}, preprint, 26 September 2026, \url{https://github.com/openai/math/tree/main/preprints/Critical-strip-crossing-mass-on-the-honeycomb-lattice-September-26-2026}.
+\bibitem[OSV]{OSV} OSVerify, \emph{Cylinder loop weights and planar nesting}, review report, \url{https://osverify.github.io/cases/cylinder-loop-weights-and-planar-nesting.html}, read on 26 December 2026. The same site has the reports on the other two preprints.
+\bibitem[Zh]{Zh} S. Zhang, \emph{Endpoint concentration at every length for honeycomb walks}, preprint, 17 December 2026, \url{https://doi.org/10.5281/zenodo.25332946}.
+\end{thebibliography}
+\end{document}

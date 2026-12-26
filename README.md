@@ -56,6 +56,7 @@ Read the papers. Run the checks. Challenge the results.
 | [A solution to the Gamarnik-Katz conjectures on the stability of reflected Brownian motion](projects/rbm-stability-undecidable/) | Probability; queueing theory; computability | Preprint | [Publication](https://doi.org/10.5281/zenodo.25646710) · [Paper](projects/rbm-stability-undecidable/paper/paper.pdf) · [Verification](projects/rbm-stability-undecidable/lean/) |
 | [Two orbiting bodies in general relativity exist and spiral in](projects/two-body-einstein/) | General relativity; hyperbolic partial differential equations; gravitational waves | Preprint | [Publication](https://doi.org/10.5281/zenodo.25647406) · [Paper](projects/two-body-einstein/paper/paper.pdf) |
 | [Noise-induced instability of a fixed polynomial system is undecidable](projects/noise-instability/) | Probability; stochastic differential equations; computability | Preprint | [Publication](https://doi.org/10.5281/zenodo.25649241) · [Paper](projects/noise-instability/paper/paper.pdf) · [Verification](projects/noise-instability/lean/) |
+| [The exponents 3/2 and 5/2 for endpoint probabilities and polygon numbers of self-avoiding walks on the honeycomb lattice](projects/honeycomb-saw-exponents/) | Probability; statistical mechanics; combinatorics | Preprint | [Publication](https://doi.org/10.5281/zenodo.25650102) · [Paper](projects/honeycomb-saw-exponents/paper/paper.pdf) |
 
 ## Beyond
 
