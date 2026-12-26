@@ -1,0 +1,833 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,margin=1.1in]{geometry}
+\usepackage{amssymb,mathtools,microtype,booktabs,tikz}
+\usepackage[hidelinks,pdftitle={The Liouville property of Cayley graphs is not stable under a change of generators},pdfauthor={Ian D'Ambrosio}]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\rk}{\mathrm{rk}}
+\DeclareMathOperator{\Ent}{H}
+\DeclareMathOperator{\spn}{span}
+\allowdisplaybreaks[2]
+
+\title[The Liouville property of Cayley graphs is not stable]{The Liouville property of Cayley graphs\\ is not stable under a change of generators}
+\author[Ian D'Ambrosio]{Ian D'Ambrosio\\ Nth Research Collective}
+\thanks{Email: \texttt{ian@nthresearch.org}}
+\date{26 December 2026}
+\subjclass[2020]{60G50, 20F65, 60J50, 05C81}
+\keywords{Liouville property, Poisson boundary, random walk on a group, asymptotic entropy, stability problem, change of generators}
+
+\begin{document}
+\begin{abstract}
+A Cayley graph is Liouville if all its bounded harmonic functions are constant. The stability problem asks whether this property depends on the choice of the finite symmetric generating set of the group. The question is attributed to Varopoulos and to Kaimanovich and Vershik, in the early 1980s, and Saloff-Coste recorded it in 2004. We show that the property does depend on the generating set. There is a finitely generated group on which the Liouville property is lost when one involution is added to a finite symmetric generating set, and is gained when one involution is added to another one. More generally, let $B$ be any countable union of relatively closed subsets of $(0,1)$. We construct a group with nine generating involutions such that the random walk with weight $p/32$ on the first one and $(1-p)/32$ on each of the others is non-Liouville exactly for $p\in B$. No other sets of parameters can occur, because asymptotic entropy is upper semicontinuous. The groups are built for this purpose, and one step of the construction is a probabilistic existence argument. The lamps in these groups are vectors, and the question becomes whether a vector lies in the linear span of its future translates along the walk. The main step is a finite-dimensional construction in which a swap of two tensor factors forces subspaces to intersect.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+\subsection{The problem}
+Let $G$ be a group with a finite symmetric generating set $S$. A function $f$ on $G$ is harmonic for the Cayley graph $(G,S)$ if $f(x)$ is the average of the values $f(xs)$, $s\in S$. The Cayley graph is \emph{Liouville} if every bounded harmonic function is constant. By a theorem of Kaimanovich, Vershik and Varopoulos this holds if and only if the simple random walk has speed zero \cite[Theorem 14.1]{LP}. In the same way one defines the Liouville property for a random walk whose step law $\mu$ is symmetric, has finite support, and has a support that generates $G$.
+
+The \emph{stability problem} asks whether the Liouville property depends only on the group. Saloff-Coste recorded it as Question 10 of his survey \cite{SC}: does the Liouville property for one symmetric probability measure with finite generating support imply the same property for another one? He recalled that he learned the question from Varopoulos, twenty years before 2004. Lyons and Peres attribute it to Kaimanovich and Vershik (1983) \cite[Section 14.7]{LP}. Saloff-Coste also asks the question for the strong Liouville property, which concerns positive harmonic functions. We do not consider that property. Erschler and Frisch call it a well-known open problem \cite[p.~6]{EF}. It is also discussed in \cite[p.~2]{BR}, \cite[Section 1.6]{HK} and \cite[p.~2]{Go}. In the last paper, from October 2026, it is ``still open in general''.
+
+For graphs without symmetry the answer has been known for a long time. T. Lyons \cite{TL} constructed quasi-isometric graphs such that one is Liouville and the other is not, and Benjamini \cite{Be} found such graphs of polynomial growth. These graphs are not Cayley graphs. Kaimanovich wrote about them: ``We believe that such counterexamples should exist in the group setup as well'' \cite[Section 1.D]{Ka}.
+
+On the positive side, all groups of subexponential growth and all polycyclic groups are Liouville for every law as above, and non-amenable groups are never Liouville. Erschler and Frisch proved stability for finitely generated linear groups over fields of positive characteristic \cite{EF}. A recent manuscript of Nilsson \cite{Ni} announces stability for virtually nilpotent-by-abelian groups and for linear groups over all fields. Gournay \cite[Theorem C]{Go} proved that adding an element $c$ of finite order to the support does not change the bounded harmonic functions, if the centraliser of $c$ is a recurrent set for the walk.
+
+\subsection{The result}
+We show that the answer to the question is negative.
+
+\begin{theorem}\label{main}
+Let $B\subset(0,1)$ be a countable union of relatively closed subsets of $(0,1)$. There are a group $\Gamma$ and nine distinct involutions $s_1,\dots,s_9$ that generate $\Gamma$, with the following property. For $0<p<1$ let $\nu_p$ be the probability measure
+\[ \nu_p(s_1)=\frac p{32},\qquad\nu_p(s_i)=\frac{1-p}{32}\quad(2\le i\le9),\qquad\nu_p(1)=\frac{24+7p}{32}. \]
+Then the random walk on $\Gamma$ with law $\nu_p$ has positive asymptotic entropy, equivalently $(\Gamma,\nu_p)$ is not Liouville, if and only if $p\in B$. The group $\Gamma$ has a locally finite normal subgroup with virtually abelian quotient.
+\end{theorem}
+
+In particular $\Gamma$ is elementary amenable. Each $\nu_p$ is symmetric, and all $\nu_p$ have the same finite support. For these laws positive entropy is also equivalent to positive speed in any word metric \cite[Theorems 14.9 and 14.20, Proposition 14.22]{LP}. The theorem allows every set of parameters that can occur. Indeed let $h(\mu)=\inf_n\Ent(\mu^{*n})/n$ be the asymptotic entropy. For laws on a fixed finite set each $\Ent(\mu^{*n})$ is a continuous function of $\mu$, so $\{h\ge1/k\}$ is closed and $\{h>0\}=\bigcup_k\{h\ge1/k\}$ is a countable union of closed sets.
+
+The holding probability plays no role. The harmonic functions of $\nu_p$ are those of the walk without holding, in which $s_1$ has weight $t=p/(1-p)$ and the other eight generators have weight $1$. The map $p\mapsto p/(1-p)$ is a homeomorphism from $(0,1)$ to $(0,\infty)$. So the theorem says the following.
+
+\begin{corollary}\label{weights}
+Let $E\subset(0,\infty)$ be a countable union of relatively closed subsets of $(0,\infty)$. There is a group with nine generating involutions such that the walk with weight $t$ on one of them and weight $1$ on the other eight is non-Liouville if and only if $t\in E$.
+\end{corollary}
+
+For example, the walk can have positive speed exactly for rational $t$. For simple random walks we get the following.
+
+\begin{corollary}\label{simple}
+There is a finitely generated group with symmetric generating sets $S_1\subset S_2\subset S_3$, which consist of $96$, $128$ and $192$ involutions, such that the Cayley graphs for $S_1$ and $S_3$ are Liouville and the Cayley graph for $S_2$ is not. In particular the Liouville property of a Cayley graph can change in either direction when one involution is added to a finite symmetric generating set.
+\end{corollary}
+
+So the Liouville property is not invariant under quasi-isometries, even between Cayley graphs of one group.
+
+\subsection{Three consequences}\label{three}
+Take $B=\{1/2\}$. Then $h(\nu_p)=0$ for $p\ne1/2$ and $h(\nu_{1/2})>0$. So the asymptotic entropy of symmetric laws with one fixed finite generating support need not be continuous. This contradicts a sentence of Vershik, who wrote that the entropy depends continuously on the measure in this situation \cite[p.~682]{Ve}. Silva \cite[p.~2]{Si} could not reconstruct a proof and suggested that upper semicontinuity was meant. Upper semicontinuity holds, and it is enough for the lemma that Vershik proves there. An earlier example of Erschler \cite[Lemma 4]{Er}, described in \cite[p.~2]{Si}, shows discontinuity on a fixed finite set for non-symmetric laws that converge to a degenerate law.
+
+The law $\nu_{1/2}$ is a convex combination of the two Liouville laws $\nu_{1/3}$ and $\nu_{2/3}$. Forghani and Frisch \cite{FF} constructed symmetric Liouville laws with non-Liouville convex combinations on a large class of groups. Their laws have infinite support. They write that it is unknown whether a group with a non-Liouville symmetric law of finite support can have a Liouville law of finite entropy whose support generates the group \cite[p.~3]{FF}. The group $\Gamma$ shows that it can, even with the same finite support.
+
+The third consequence concerns finite graphs. Consider the walk in continuous time that crosses each edge at a given rate. Benjamini, R. Lyons and Schramm \cite[Conjecture 4.11]{BLS} conjectured that the mean entropy of the position at a fixed time is monotone in the rates, where the mean is over a uniform starting vertex. R. Lyons and White disproved this. They noted that a lower bound on the factor by which the mean entropy can decrease would suffice for the intended applications, and wrote: ``we do not know whether this weakened statement is true'' \cite[Section 1]{LW}. There is no such bound, even for very simple changes of the rates.
+
+\begin{corollary}\label{finite}
+For all $\eps,\eta>0$ there are a finite group with nine distinct generating involutions and a time $t$ such that the following holds. If the rate of one generator is raised from $1$ to $1+\eps$ and the rates of the other eight remain $1$, then the entropy of the position at time $t$ is multiplied by a factor less than $\eta$.
+\end{corollary}
+
+On a Cayley graph with rates that depend only on the generator, the entropy does not depend on the starting vertex. So it equals the mean entropy.
+
+\subsection{The idea}
+In a lamplighter group $\Z/2\wr G$ over a finitely generated group $G$ the walk moves on $G$ and switches lamps. The entropy is positive if and only if the walk on $G$ visits new places at a positive rate, that is, if and only if it is transient. By a comparison of Dirichlet forms the answer is the same for all symmetric laws with finite generating support. So these groups can not give a counterexample.
+
+We replace the lamps by vectors. Let a group $G$ act linearly on a vector space over $\F_2$, let $v$ be a vector, and let $X_t$ be a walk on $G$. If at many times $t$ we add $X_tv$ or not, according to a fair coin, then the sum is uniform on the span of these vectors. Its entropy is $\log2$ times the dimension of the span. So the question is whether
+\[ v\in\spn\{X_tv:t\ge1\} \]
+almost surely. This is not a question about recurrence, and we show that its answer can change with the law. There are three steps.
+
+\emph{Separation} (Section \ref{separation}). For subspaces $C,C'$ of a space $V$ one always has $(C\otimes V)\cap(V\otimes C')=C\otimes C'$, even if $C\cap C'=0$. So a walk that swaps two tensor factors loses dimensions, and the loss is proportional to the square of the dimension that it has explored. We let the swap depend on a long pattern of random colours, whose probability depends on $p$. If we repeat this construction, we get finite systems in which a span grows at almost full speed for some $p$ and at almost zero speed for other $p$ (Proposition \ref{sep}).
+
+\emph{Many scales with one walk} (Section \ref{tower}). A finite system gives no positive rate for infinite time, and the systems above use more and more generators. We put them on the tips of long teeth of a comb (Figure \ref{figcomb}). The walk on the comb uses a fixed finite set of moves and is recurrent. It meets the label at the end of a long tooth rarely, at a rate that depends on the length of the tooth and on $p$. The systems for different scales form a tower. Each new system copies what the walk has explored so far into a new space. This gives a comb on which the span of $v$ has a positive rate for all $p$ in a given compact set, and rate zero for all other $p$ (Proposition \ref{dich}).
+
+\emph{Removing the acting group} (Section \ref{combs}). If the spans have rate zero, we still have to show that the group $G$ itself carries no entropy. We remove a group element from the problem if its conjugates along a path generate a small group (Lemma \ref{conj}). The same small spans bound these groups. After three applications of the lemma a virtually abelian group remains.
+
+\medskip
+Section \ref{tools} proves the two general lemmas. Section \ref{combs} defines the groups and proves Theorem \ref{main} from Proposition \ref{dich}. Section \ref{separation} proves Proposition \ref{sep}. Section \ref{tower} uses it to prove Proposition \ref{dich}. Section \ref{corollaries} contains the proofs of the corollaries, and Section \ref{remarks} describes limits and open questions.
+
+\emph{Notation.} All vector spaces in Sections \ref{combs} and \ref{tower} are over $\F_2$. We write $\EE_p$ if the steps have the law $\nu_p$. The span of a family of subspaces is written as a sum. The letters $c,C$ denote positive constants.
+\section{Ranks and conjugates along a path}\label{tools}
+
+This section gives the two general tools. Lemma \ref{rank} is about the span of the translates of a vector along a path. Lemma \ref{conj} removes a group element from the Liouville problem if its conjugates along a path generate small groups.
+
+\subsection{Conventions}
+Let $\mu$ be a probability measure of finite support on a countable group $G$. The walk is $X_0=1$, $X_n=g_1g_2\cdots g_n$, with independent steps $g_i$ of law $\mu$. A function $f$ on $G$ is \emph{harmonic} if $f(x)=\sum_g\mu(g)f(xg)$ for all $x$. The pair $(G,\mu)$ is \emph{Liouville} if every bounded harmonic function is constant. Entropies $\Ent$ use natural logarithms, and
+\[ h(\mu)=\lim_{n\to\infty}\frac{\Ent(X_n)}{n}=\inf_{n\ge1}\frac{\Ent(X_n)}{n} \]
+is the asymptotic entropy. We use the entropy criterion.
+
+\begin{theorem}[Kaimanovich--Vershik \cite{KV}, Derriennic \cite{De}]\label{kv}
+Let $\mu$ be a finitely supported probability measure on a group, and let its support generate the group as a semigroup. Then $(G,\mu)$ is Liouville if and only if $h(\mu)=0$.
+\end{theorem}
+
+If $G$ has polynomial growth, then $\Ent(X_n)=O(\log n)$, so $h(\mu)=0$.
+
+\subsection{The rank of a path}
+Let $G$ act linearly on a vector space, and let $S$ be a finite-dimensional subspace. In this subsection $\mu$ can be any probability measure on $G$, also one with infinite support. Put
+\[ \rk_n(S)=\EE\dim\sum_{0\le t<n}X_tS. \]
+For a vector $v$ we write $\rk_n(v)$ for $\rk_n(\spn v)$.
+
+\begin{lemma}\label{rank}
+\textup{(a)} The increments of $\rk_n(S)$ are nonincreasing in $n$. So $\rk_n(S)/n$ is nonincreasing, and it converges to
+\[ \zeta(S)=\EE\dim\Big(S\Big/\Big(S\cap\sum_{t\ge1}X_tS\Big)\Big). \]
+\textup{(b)} Let the support of $\mu$ generate $G$ as a semigroup. If $\zeta(S)=0$, then $\zeta(gS)=0$ for every $g\in G$.
+\end{lemma}
+\begin{proof}
+(a) Let $U_n=\sum_{t=1}^nX_tS$. Then $U_n=g_1\sum_{t=0}^{n-1}X'_tS$, where $X'_t=g_2\cdots g_{t+1}$ is again a walk with law $\mu$. So $\EE\dim U_n=\rk_n(S)$, and
+\[ \rk_{n+1}(S)-\rk_n(S)=\EE\dim(S+U_n)-\EE\dim U_n=\EE\dim\big(S/(S\cap U_n)\big). \]
+The spaces $U_n$ increase with $n$. This gives the monotonicity and the limit.
+
+(b) If $\zeta(S)=0$, then almost surely $S\subset\sum_{t\ge1}X_tS$. We apply this to the walk that starts at time $i$. Almost surely $X_iS\subset\sum_{t>i}X_tS$ for every $i$. So the sums $\sum_{t\ge i}X_tS$ are the same for all $i$, and $S$ is contained in each of them.
+
+Choose $k$ with $\PP(X_k=g^{-1})>0$. On this event $X_t=g^{-1}X'_{t-k}$ for $t\ge k$, where $X'$ is a walk independent of $X_k$. Since $S\subset\sum_{t\ge k}X_tS$, we get $gS\subset\sum_{t\ge0}X'_tS$. The walk $X'$ does not depend on the event, so $gS\subset\sum_{t\ge0}X_tS$ almost surely.
+
+Let $\eps>0$. Choose $k'$ such that $gS\subset\sum_{t<k'}X_tS$ with probability at least $1-\eps$. For each $t<n$ we then have $X_tgS\subset\sum_{t\le s<t+k'}X_sS$ with probability at least $1-\eps$. So
+\[ \rk_n(gS)\le\rk_{n+k'}(S)+\eps n\dim S. \]
+Divide by $n$, let $n\to\infty$, and then let $\eps\to0$.
+\end{proof}
+
+\subsection{Conjugates along a path}
+A bounded harmonic function can depend on a group element $\gamma$ only if the walk can remember $\gamma$. The next lemma says that it can not, if the conjugates $X_t\gamma X_t^{-1}$ along a path of length $n$ generate a group with $e^{o(n)}$ elements. We set $\log|K|=\infty$ for an infinite group $K$.
+
+\begin{lemma}\label{conj}
+Let $\mu$ be a finitely supported law on a group $G$ with $\mu(1)>0$, and let its support generate $G$ as a semigroup. Let $\gamma\in G$, and suppose that
+\begin{equation}\label{test}
+ \EE\log\big|\langle X_t\gamma X_t^{-1}:0\le t<n\rangle\big|=o(n)\qquad(n\to\infty).
+\end{equation}
+Then $f(x\gamma)=f(x)$ for every bounded harmonic function $f$ and every $x\in G$. If \eqref{test} holds for every conjugate of each element of a set $A\subset G$, then every bounded harmonic function on $G$ is the lift of a bounded harmonic function on the quotient of $G$ by the normal closure of $A$.
+\end{lemma}
+\begin{proof}
+The second claim follows from the first. Indeed the elements $\gamma$ with $f(x\gamma)=f(x)$ for all $x$ and all bounded harmonic $f$ form a subgroup. For the first claim, suppose that $|f|\le1$ and $f(x\gamma)\ne f(x)$ for some $x$. The function $y\mapsto f(xy)$ is harmonic too, so we can assume that $x=1$. Put $\Delta=|f(\gamma)-f(1)|>0$.
+
+\emph{Hidden bits.} Since $\mu(1)>0$, there is a $k$ such that $\mu^{*k}$ charges both $1$ and $\gamma$. Write
+\[ \mu^{*k}=\alpha\cdot\tfrac12(\delta_1+\delta_\gamma)+(1-\alpha)\mu',\qquad 0<\alpha\le1, \]
+with a probability measure $\mu'$. Sample the products of $b$ successive blocks of $k$ steps in this way. With probability $\alpha$ a block is \emph{marked}, and its product is $1$ or $\gamma$ according to a fair bit. Let $\mathcal G$ be the information which blocks are marked, together with the products of all other blocks. Given $\mathcal G$, the bits are independent and fair. Let $n=bk$.
+
+\emph{Upper bound.} Fix $\mathcal G$ and one realization of the bits. Let $X^0$ be the final product, and let $x_i$ be the product of the blocks before block $i$. For another realization of the bits, the product of block $i$ is the old one multiplied on the left by some $c_i\in\{1,\gamma,\gamma^{-1}\}$, with $c_i=1$ if block $i$ is not marked. The new final product is
+\[ (x_1c_1x_1^{-1})(x_2c_2x_2^{-1})\cdots(x_bc_bx_b^{-1})\,X^0 . \]
+So all possible final products lie in the coset of $X^0$ for the group in \eqref{test}. This holds for every realization, so
+\[ \Ent(X_n\mid\mathcal G)\le\EE\log\big|\langle X_t\gamma X_t^{-1}:0\le t<n\rangle\big| . \]
+
+\emph{Lower bound.} Given $\mathcal G$, the product $X_n$ is a function of the bits. So $\Ent(X_n\mid\mathcal G)$ is the information that $X_n$ gives about the bits, and by the chain rule it is the sum over the marked blocks $i$ of
+\[ I(u_i;X_n\mid\mathcal G,\ \text{all bits before }u_i), \]
+where $u_i$ is the bit of block $i$. When the past is known, $X_n$ is equivalent to $Y=\gamma^{u_i}X'$, where $X'$ is the product of the later blocks. The part $\mathcal G'$ of $\mathcal G$ that concerns later blocks is independent of $u_i$, so
+\[ I(u_i;Y\mid\mathcal G')=I(u_i;Y,\mathcal G')\ge I(u_i;Y). \]
+Now $X'$ has the law $\mu^{*(b-i)k}$. By harmonicity the mean of $f(Y)$ is $f(1)$ if $u_i=0$, and $f(\gamma)$ if $u_i=1$. So the two conditional laws of $Y$ have total variation distance at least $\Delta/2$, and Pinsker's inequality gives $I(u_i;Y)\ge\Delta^2/8$. Hence $\Ent(X_n\mid\mathcal G)\ge\alpha b\Delta^2/8=\alpha n\Delta^2/(8k)$. For large $n=bk$ this contradicts \eqref{test}.
+\end{proof}
+\section{Labelled combs, and the proof of the theorem from a rank statement}\label{combs}
+
+In this section we define the groups. We then state the rank dichotomy, Proposition \ref{dich}, and deduce Theorem \ref{main} from it. The proof of the dichotomy takes Sections \ref{separation} and \ref{tower}.
+
+\subsection{Labelled combs}
+A \emph{comb} is the graph obtained from the line $\Z$, called the \emph{spine}, by gluing on finitely or countably many finite paths, called \emph{teeth}. The tooth $j$ has a \emph{length} $l_j\ge3$ and an \emph{attachment point} $a_j\ge1$ on the spine, and different teeth have different attachment points. Its vertices are $(j,0)=a_j,(j,1),\dots,(j,l_j)$, and the last one is the \emph{tip}. Each tooth is red or blue. The vertices of the comb are called \emph{sites}. The \emph{root} is the site $0$ of the spine.
+
+Over each site we put a copy of one vector space $D$ over $\F_2$, called the \emph{fibre}. It has the form
+\[ D=\bigoplus_{i\ge0}D_i,\qquad \dim D_i<\infty,\qquad W_i=D_0\oplus\dots\oplus D_i,\qquad D_{>i}=\bigoplus_{h>i}D_h . \]
+Each tooth $j$ has a \emph{label} $L_j\in\GL(D)$. We require that
+\begin{enumerate}
+\item[(L1)] $L_j^2=1$, and $L_j(D_{>i})\subset D_{>i}$ for every $i$;
+\item[(L2)] for some $i=i(j)$, the label $L_j$ maps $W_i$ to itself and is the identity on $D_{>i}$.
+\end{enumerate}
+By (L1) each label acts on every quotient $D/D_{>i}\cong W_i$. We fix a \emph{root vector} $0\ne v\in D_0$. All these data together are a \emph{labelled comb}.
+
+A comb is \emph{$m$-separated} if all lengths $l_j$, all attachment points $a_j$ and all distances $|a_j-a_{k}|$, $j\ne k$, are larger than $m$. It is \emph{sparse} if for each $m$ it becomes $m$-separated after finitely many teeth are removed.
+
+\subsection{Nine involutions}
+Consider the vectors with finite support, that is, the functions from the sites to $D$ that vanish at all but finitely many sites. On these functions we define nine involutions (Figure \ref{figcomb}):
+\begin{itemize}
+\item $s_1$ exchanges the sites $(j,1)\leftrightarrow(j,2)$, $(j,3)\leftrightarrow(j,4)$, \dots{} of every red tooth;
+\item $s_2$ exchanges the sites $(j,2)\leftrightarrow(j,3)$, $(j,4)\leftrightarrow(j,5)$, \dots{} of every red tooth;
+\item $s_3$ and $s_4$ do the same for the blue teeth;
+\item $s_5$ exchanges $a_j\leftrightarrow(j,1)$ for every tooth $j$;
+\item $s_6$ exchanges $2i\leftrightarrow2i+1$ and $s_7$ exchanges $2i-1\leftrightarrow2i$ on the spine, for all $i\in\Z$;
+\item $s_8$ applies the label $L_j$ in the fibre over the tip of tooth $j$, for every tooth $j$;
+\item $s_9$ adds the root vector $v$ in the fibre over the root.
+\end{itemize}
+An exchange of two sites carries the fibres along by the identity of $D$. Everything that is not mentioned stays fixed. So $s_1,\dots,s_8$ are linear, and $s_9$ is a translation.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.74cm,y=.62cm,font=\footnotesize]
+\draw (-1.6,0)--(14.6,0);
+\node[left] at (-1.6,0) {$\cdots$};\node[right] at (14.6,0) {$\cdots$};
+\foreach \x in {-1,...,14} \fill (\x,0) circle (1.4pt);
+\node[below=3pt] at (0,0) {root: $s_9$ adds $v$};
+\draw[fill=white] (0,0) circle (3pt);
+\foreach \x/\h/\c in {4/3/red!75!black,8/4/blue!70!black,13/5/red!75!black}{
+ \draw[densely dotted,thick] (\x,0)--(\x,1);
+ \draw[\c,thick] (\x,1)--(\x,\h);
+ \foreach \y in {1,...,\h} \fill[\c] (\x,\y) circle (1.5pt);
+ \draw[\c,fill=white,thick] (\x,\h) circle (3pt);}
+\node[below=3pt] at (4,0) {$a_1$};\node[below=3pt] at (8,0) {$a_2$};\node[below=3pt] at (13,0) {$a_3$};
+\node[above=4pt] at (4,3) {tip: $s_8$ applies $L_1$};
+\node[right=4pt] at (8,4) {$s_8$ applies $L_2$};
+\node[left=4pt] at (13,5) {$s_8$ applies $L_3$};
+\node[left=2pt] at (4,1.5) {$s_1$};\node[left=2pt] at (4,2.5) {$s_2$};
+\node[left=2pt] at (8,1.5) {$s_3$};\node[left=2pt] at (8,2.5) {$s_4$};\node[left=2pt] at (8,3.5) {$s_3$};
+\node[left=2pt] at (13,.5) {$s_5$};
+\node[above=1pt] at (10.5,0) {$s_6$};\node[above=1pt] at (11.5,0) {$s_7$};
+\end{tikzpicture}
+\caption{A labelled comb. Red teeth use $s_1,s_2$, blue teeth use $s_3,s_4$. Only $s_8$ and $s_9$ change the vectors in the fibres.}\label{figcomb}
+\end{figure}
+
+We also need several combs at the same time. Let $Y^{(1)},Y^{(2)},\dots$ be finitely or countably many labelled combs, each with its own fibre, labels and root vector. The nine involutions act on all combs simultaneously, that is, on the product of the spaces of finitely supported functions on the combs $Y^{(j)}$. Let $\Gamma$ be the group that they generate. For $0<p<1$ let $\nu_p$ be the law
+\begin{equation}\label{law}
+\nu_p(s_1)=\frac p{32},\qquad \nu_p(s_i)=\frac{1-p}{32}\quad(2\le i\le9),\qquad \nu_p(1)=\frac{24+7p}{32}.
+\end{equation}
+If both colours occur in these combs and some label is not the identity, then the nine involutions are distinct and none of them is $1$, because all teeth have length at least $3$ and $v\ne0$.
+
+Every $\gamma\in\Gamma$ acts as follows. It has a permutation $\pi_\gamma$ of the sites, and it maps the fibre over $y$ to the fibre over $\pi_\gamma(y)$ by an affine bijection $\gamma_y$. We write $\gamma y$ for $\pi_\gamma(y)$. Let $\bar\gamma$ be the linear part of $\gamma$. For a subspace $S\subset D$ and a site $y$ let $S^y$ be the copy of $S$ in the fibre over $y$. Then $\bar\gamma S^y$ is again contained in one fibre.
+
+\subsection{The site chain and its excursions}\label{excursions}
+Let $X_t=g_1\cdots g_t$ be the walk on $\Gamma$ with law $\nu_p$. For a site $y$, the sequence $X_t^{-1}y=g_t\cdots g_1y$ is a Markov chain. At each step it moves along an edge of the comb: along an edge of $s_1$ with probability $p/32$, and along any other edge with probability $(1-p)/32$. Otherwise it stays. The transition matrix is symmetric. We call this chain the \emph{site chain}. If we watch it only on the spine, it is a simple random walk on $\Z$ with holding. So it is recurrent.
+
+Fix one comb and let $y=0$ be its root. Let $0=\tau_0<\tau_1<\tau_2<\dots$ be the times $t$ with $X_t^{-1}0=0$, equivalently $X_t0=0$. Then $\bar X_{\tau_s}$ maps the fibre over the root to itself. Let $Z_s\in\GL(D)$ be this map. The part of the site chain between $\tau_{s-1}$ and $\tau_s$ is the \emph{excursion} $s$. An excursion can have length one. The \emph{letters} of an excursion are the labels $L_j$ that $s_8$ applies while the chain is at a tip.
+
+\begin{lemma}\label{word}
+$Z_s$ is the product, from left to right in chronological order, of all letters of the first $s$ excursions. In particular $Z_0,Z_1,\dots$ is a random walk on $\GL(D)$ with independent identically distributed steps. If some teeth are deleted from the comb, and their letters are deleted from the products, then the law of the sequence of words of the excursions is the law for the smaller comb.
+\end{lemma}
+\begin{proof}
+Let $M_t\in\GL(D)$ be the map by which $\bar X_t^{-1}=\bar g_t\cdots\bar g_1$ maps the fibre over the root to the fibre over $X_t^{-1}0$. Then $M_t=L_jM_{t-1}$ if $g_t=s_8$ and $X_{t-1}^{-1}0$ is the tip of $j$, and $M_t=M_{t-1}$ otherwise. So $Z_s=M_{\tau_s}^{-1}$ is the product of the letters in the stated order, since each letter is an involution. The excursions are independent and identically distributed by the Markov property. For the last claim, regard each detour of the chain into a deleted tooth as a holding step at its attachment point. This gives the site chain of the smaller comb. It has the same excursions, because no attachment point is the root.
+\end{proof}
+
+\subsection{The rank dichotomy}
+The next proposition is the main step. It says that one labelled comb can tell the parameters in a compact set from all others. The span of the vectors $Z_sv$ grows linearly for $p\in K$, and all spans grow sublinearly for $p\notin K$.
+
+\begin{proposition}\label{dich}
+Let $K\subset(0,1)$ be nonempty and compact, and let $m\ge1$. There is a sparse, $m$-separated labelled comb with teeth of both colours and with the following two properties.
+\begin{enumerate}
+\item[(a)] There is a $\zeta_K>0$ with $\EE_p\dim\spn\{Z_sv:0\le s<n\}\ge\zeta_Kn$ for all $n\ge1$ and all $p\in K$.
+\item[(b)] For every $p\in(0,1)\setminus K$ and every $i\ge0$, $\EE_p\dim\sum_{0\le s<n}Z_sW_i=o(n)$ as $n\to\infty$.
+\end{enumerate}
+\end{proposition}
+
+\subsection{The group for a given set}\label{thegroup}
+Let $B\subset(0,1)$ be as in Theorem \ref{main}. If $B$ is empty, let $\Gamma=(\Z/2)^9$, and let $s_1,\dots,s_9$ be a basis. Every law on a finite group has $h=0$, so the theorem holds in this case. Let $B\ne\emptyset$. The interval $(0,1)$ is a countable union of compact intervals, so $B=\bigcup_{j\ge1}K_j$ with nonempty compact sets $K_j$. Let $Y^{(j)}$ be the comb of Proposition \ref{dich} for $K=K_j$ and $m=j$. Let $\Gamma$ be the group of all these combs together. By Proposition \ref{dich}(a) the vectors $Z_sv$ are not all equal, so some label is not the identity. So the nine involutions are distinct.
+
+\subsection{Positive entropy for \texorpdfstring{$p\in B$}{p in B}}\label{positive}
+Let $p\in K_j$. Restriction to the comb $Y=Y^{(j)}$ is a homomorphism of $\Gamma$. An image of the walk has at most the entropy of the walk, so it is enough to work on this one comb. Let $v^0$ be the root vector in the fibre over the root.
+
+First we compare the two clocks. The vector $\bar X_tv^0$ lies in the fibre over the root exactly when $t$ is one of the times $\tau_s$, and then it is $(Z_sv)^0$. So
+\[ v^0\in\spn\{\bar X_tv^0:t\ge1\}\iff v\in\spn\{Z_sv:s\ge1\}. \]
+By Lemma \ref{rank}(a), applied to the walk $Z_s$, and by Proposition \ref{dich}(a), the event on the right fails with probability at least $\zeta_K$. So Lemma \ref{rank}(a) for the walk $\bar X_t$ gives $\EE\dim\spn\{\bar X_tv^0:0\le t<n\}\ge\zeta_Kn$.
+
+Now we hide the lamps. Put $\xi=(1-p)/32$. Since $\nu_p(1)\ge\xi$, we can sample a step as follows. With probability $2\xi$ it is a \emph{switch step} $s_9^{u}$ with a fair bit $u\in\{0,1\}$. Otherwise it is one of $1,s_1,\dots,s_8$, with the remaining probabilities. Let $\mathcal G$ be the information which steps are switch steps, together with all other steps. The image of the zero function under $X_n$ is
+\[ X_n(0)=\sum_{t<n:\ g_{t+1}\text{ is a switch step}}u_{t+1}\,\bar X_tv^0 . \]
+Given $\mathcal G$, the positions $\bar X_t$ are known and the bits are fair and independent. So $X_n(0)$ is uniform on the span $U$ of the vectors $\bar X_tv^0$ in this sum, and $\Ent(X_n)\ge\Ent(X_n(0)\mid\mathcal G)=(\log2)\,\EE\dim U$. Whether the step $t+1$ is a switch step does not depend on $\bar X_0,\dots,\bar X_t$. So
+\[ \EE\dim U\ \ge\ \sum_{t<n}2\xi\,\PP\big(\bar X_tv^0\notin\spn\{\bar X_{t'}v^0:t'<t\}\big)=2\xi\,\EE\dim\spn\{\bar X_tv^0:t<n\}\ge2\xi\zeta_Kn. \]
+Hence $h(\nu_p)\ge2\xi\zeta_K\log2>0$. By Theorem \ref{kv}, $(\Gamma,\nu_p)$ is not Liouville.
+
+\subsection{The number of sites on a path}
+The next lemma holds for every graph that is a line or a half-line with at most one path attached at each vertex. The paths can be finite or infinite, and the edges have the transition probabilities of the site chain.
+
+\begin{lemma}\label{range}
+For each $p\in(0,1)$ and each site $y$, $\EE|\{X_ty:0\le t<n\}|=O(n^{3/4})$.
+\end{lemma}
+\begin{proof}
+We count each value of $X_ty$ at its last occurrence. For $t<t'$ we have $X_ty=X_{t'}y$ if and only if $(g_{t+1}\cdots g_{t'})^{-1}y=y$. So
+\[ \EE|\{X_ty:0\le t<n\}|=\sum_{m=0}^{n-1}\PP_y(\tau>m), \]
+where $\tau$ is the first positive time at which the site chain from $y$ returns to $y$. Let $P$ be the transition matrix of the site chain and let $z=1-1/n$, $n\ge2$. Put $\mathbf G=\sum_{t\ge0}z^tP^t(y,y)$. The renewal formula $\mathbf G=1/(1-\EE z^\tau)$ gives
+\[ \sum_{m\ge0}z^m\,\PP_y(\tau>m)=\frac{1-\EE z^\tau}{1-z}=\frac n{\mathbf G},\qquad\text{so}\qquad \sum_{m=0}^{n-1}\PP_y(\tau>m)\le\frac{4n}{\mathbf G}, \]
+because $z^{-n}\le4$. We need a lower bound for $\mathbf G=\langle\delta_y,(1-zP)^{-1}\delta_y\rangle$. The matrix $1-zP$ is symmetric and positive definite. By the Cauchy--Schwarz inequality, for every finitely supported function $f$,
+\[ f(y)^2\le\mathbf G\,\langle f,(1-zP)f\rangle\le\mathbf G\Big(\frac{\|f\|^2}n+\mathcal E(f)\Big),\qquad \mathcal E(f)=\sum_{\text{edges }yy'}P(y,y')\,(f(y)-f(y'))^2 . \]
+Let $r=\lceil n^{1/4}\rceil$. Let $f$ decrease linearly on the line from $1$, at the vertex of the line nearest to $y$, to $0$ at distance $r$. At height $h$ on a path attached at $x$ let $f=f(x)\max(0,1-h/r^2)$. Then $\|f\|^2=O(r^3)$. The line contributes $O(r\cdot r^{-2})$ to $\mathcal E(f)$, and the at most $2r+1$ paths contribute $O(r\cdot r^2\cdot r^{-4})$. So the bracket is $O(r^3/n+1/r)=O(n^{-1/4})$, while $f(y)\to1$. Hence $n/\mathbf G=O(n^{3/4})$.
+\end{proof}
+
+\subsection{The Liouville property for \texorpdfstring{$p\notin B$}{p not in B}}\label{liouville}
+Fix $p\in(0,1)\setminus B$. We remove three kinds of elements from the Liouville problem with Lemma \ref{conj}. The first are the elements that change finitely many fibres and move no site. The second are the elements that move finitely many sites. The third are the generators $s_5,s_8,s_9$. The rest is virtually abelian.
+
+\medskip\noindent\emph{Preparation.} For every site $y$ of every comb and every $i\ge0$ we claim that
+\begin{equation}\label{site}
+\EE\dim\sum_{0\le t<n}\bar X_tW_i^y=o(n).
+\end{equation}
+Let $y=0$ be the root of $Y^{(j)}$. Since $p\notin K_j$, Proposition \ref{dich}(b) and Lemma \ref{rank}(a) for the walk $Z_s$ show that almost surely $W_i\subset\sum_{s\ge1}Z_sW_i$. So $W_i^0\subset\sum_{t\ge1}\bar X_tW_i^0$, and \eqref{site} follows from Lemma \ref{rank}(a) for the walk $\bar X_t$. For another site $y$, choose a path from the root to $y$. The corresponding product $g$ of elements of $\{s_1,\dots,s_7\}$ maps $W_i^0$ to $W_i^y$. Now \eqref{site} follows from Lemma \ref{rank}(b).
+
+We call $\gamma\in\Gamma$ \emph{finitary} if there is a finite set $F$ of sites such that $\gamma$ permutes $F$, fixes all sites outside $F$, and acts as the identity on their fibres. The finitary elements form a normal subgroup $\mathrm{Fin}$. The finitary elements that fix every site form a normal subgroup $\mathrm{Fin}_0$ of $\Gamma$.
+
+\medskip\noindent\emph{Step 1: the group $\mathrm{Fin}_0$.} Let $\gamma\in\mathrm{Fin}_0$, with finite set $F$. For $y\in F$ write $\gamma_y(x)=x+\beta_y(x)+w_y$ with $\beta_y$ linear. If $F$ meets several combs, then $D$, $W_i$ and $D_{>i}$ below are those of the comb of the site, and we take one $i$ for all of them. The map $\gamma_y$ is a product of finitely many labels and translations by $v$. So by (L2) there is an $i$ with
+\[ \beta_y(D_{>i})=0,\qquad \beta_y(D)\subset W_i,\qquad w_y\in W_i\qquad(y\in F). \]
+Consider $X_t\gamma X_t^{-1}$ at the site $z=X_ty$. Let $x\mapsto Ax+w'$ be the map by which $X_t$ carries the fibre over $y$ to the fibre over $z$. Over $\F_2$ the conjugate acts on the fibre over $z$ by
+\begin{equation}\label{conjform}
+x\mapsto x+A\beta_yA^{-1}x+(A\beta_yA^{-1}w'+Aw_y).
+\end{equation}
+By (L1), $A$ maps $D_{>i}$ onto itself. So the linear map $A\beta_yA^{-1}$ vanishes on $D_{>i}$. Its image, and the constant term, lie in $AW_i$, and $(AW_i)^z=\bar X_tW_i^y$. For each site $z$ let $U_z\subset D$ be the sum of these spaces $AW_i$ over all pairs $(t,y)$ with $t<n$, $y\in F$ and $X_ty=z$. Then all conjugates $X_t\gamma X_t^{-1}$ with $t<n$ act on the fibre over $z$ by maps
+\[ x\mapsto x+Cx+u,\qquad C\in\mathrm{Hom}(D/D_{>i},U_z),\quad u\in U_z. \]
+These maps are closed under composition, and there are at most $2^{(\dim W_i+1)\dim U_z}$ of them. So the group that the conjugates generate has order at most $\prod_z2^{(\dim W_i+1)\dim U_z}$. Only the finitely many combs that meet $F$ occur here, so $\dim W_i$ is bounded. Since $\sum_z\dim U_z\le\sum_{y\in F}\dim\sum_{t<n}\bar X_tW_i^y$, the condition \eqref{test} follows from \eqref{site}. By Lemma \ref{conj} it is enough to show that $\Gamma/\mathrm{Fin}_0$ is Liouville.
+
+\medskip\noindent\emph{Step 2: finitary permutations.} Let $\gamma\in\mathrm{Fin}$, with finite set $F$. The class of a finitary element in $\Gamma/\mathrm{Fin}_0$ is determined by its permutation of the sites. The permutation of $X_t\gamma X_t^{-1}$ is supported on $X_tF$. So in $\Gamma/\mathrm{Fin}_0$ the conjugates with $t<n$ generate a group of order at most $k!$, where $k$ is the number of sites in $\bigcup_{t<n}X_tF$. We have $k\le n|F|$ and $\EE k=O(n^{3/4})$ by Lemma \ref{range}, so $\EE\log k!\le\log(n|F|)\,\EE k=o(n)$. By Lemma \ref{conj} it is enough to show that $\Gamma/\mathrm{Fin}$ is Liouville.
+
+The order of these two steps matters. If $\gamma$ moves a site $y$ to $y'$, then the linear part of $X_t\gamma X_t^{-1}$ involves the action of $X_t$ on two different fibres, and it can be nontrivial in many blocks $D_i$. So the bound of Step 1 does not apply to such elements.
+
+\medskip\noindent\emph{Step 3: nine local models.} Far away from finitely many sites, a word of length $n$ sees at most one root, attachment point or tip. We list what it can see. In each model the nine generators act on a graph, and those that are not mentioned act trivially. In the tip models and in the root model there is a copy of $\F_2$ over each site, the fibre, and an exchange of two sites carries the fibres along.
+\begin{itemize}
+\item \emph{Four attachment models.} A line, with one infinite path attached at $0$ or at $1$, which is red or blue. The generators $s_5,s_6,s_7$ and the two generators of the colour act as in a comb. There are no fibres.
+\item \emph{Four tip models.} A half-line with sites $0,1,2,\dots$, which is red or blue. The two generators of the colour act as the two matchings $\{0,1\},\{2,3\},\dots$ and $\{1,2\},\{3,4\},\dots$, in one of the two possible orders. The generator $s_8$ adds $1$ in the fibre over the site $0$.
+\item \emph{One root model.} A line with $s_6$ and $s_7$. The generator $s_9$ adds $1$ in the fibre over the site $0$.
+\end{itemize}
+Let $\widehat\Gamma$ be the group generated by the nine generators in their action on all nine models simultaneously.
+
+We claim that $\Gamma/\mathrm{Fin}$ is a quotient of $\widehat\Gamma$, with generators going to generators. Let $w$ be a word of length $n$ in the generators that is trivial in $\widehat\Gamma$. The combs $Y^{(j)}$ are sparse, and $Y^{(j)}$ is $j$-separated. So for all but finitely many sites $y$ of all combs, the ball of radius $n+1$ about $y$ contains at most one special site, where the special sites are the roots, the attachment points and the tips. Fix such a site $y$. The action of $w$ on the fibre over $y$ is determined by the path $y$, $g_ny$, $g_{n-1}g_ny$, \dots{} that the word $w=g_1\cdots g_n$ prescribes, and by the letters $s_8$ and $s_9$ on this path. The path stays in the ball. The ball, with the names of the generators on its edges, also occurs in one of the models. Here the parity of an attachment point decides between $0$ and $1$, and the parity of a length decides the order of the matchings at a tip. A ball without a special site occurs in a model far away from the site $0$. Since $w$ is trivial in the model, the path returns to $y$. It also meets $s_8$ at the tip an even number of times, and $s_9$ at the root an even number of times. The label at the tip is an involution, and $2v=0$. So $w$ fixes $y$ and acts as the identity on its fibre. This holds for all but finitely many $y$, so $w$ is finitary. This proves the claim.
+
+A bounded harmonic function on $\Gamma/\mathrm{Fin}$ lifts to one on $\widehat\Gamma$. So it is enough to show that $\widehat\Gamma$ is Liouville. Let $X_t$ now be the walk on $\widehat\Gamma$ with law $\nu_p$. We check the condition \eqref{test} for the conjugates of $s_5,s_8,s_9$.
+\begin{itemize}
+\item A conjugate $\gamma$ of $s_5$ acts in each attachment model as a transposition of two sites $y,y'$, and trivially in the other models. Then $X_t\gamma X_t^{-1}$ is the transposition of $X_ty$ and $X_ty'$. So the group in \eqref{test} has order at most $\prod k!$, where the product is over the four attachment models, and $k\le2n$ is the number of sites of the form $X_ty$ or $X_ty'$ with $t<n$. By Lemma \ref{range}, $\EE\log k!\le\log(2n)\,\EE k=o(n)$.
+\item A conjugate $\gamma$ of $s_8$ adds $1$ in the fibre over one site $y$ in each tip model, and acts trivially in the other models. All its conjugates commute. The group in \eqref{test} has order at most $\prod2^k$, where the product is over the four tip models and $k$ is the number of sites $X_ty$ with $t<n$. Again $\EE k=o(n)$ by Lemma \ref{range}. The same argument applies to $s_9$ and the root model.
+\end{itemize}
+By Lemma \ref{conj} it is enough to show that the quotient of $\widehat\Gamma$ by the normal closure of $s_5,s_8,s_9$ is Liouville. This quotient is generated by the images of the three pairs $\{s_1,s_2\}$, $\{s_3,s_4\}$, $\{s_6,s_7\}$. In every model these pairs act on disjoint sets of sites: the red paths, the blue paths and the line. So generators from different pairs commute, and the quotient is a quotient of the product of three infinite dihedral groups. It has polynomial growth, so it is Liouville by Theorem \ref{kv}. Hence $(\Gamma,\nu_p)$ is Liouville, and $h(\nu_p)=0$ by Theorem \ref{kv}.
+
+\subsection{The structure of the group}\label{structure}
+Let $\Lambda$ be the normal closure in $\Gamma$ of $\mathrm{Fin}\cup\{s_5,s_8,s_9\}$. We have seen that $\Gamma/\Lambda$ is a quotient of a product of three infinite dihedral groups. So it is virtually abelian. The group $\Lambda/\mathrm{Fin}$ is the image of the normal closure of $s_5,s_8,s_9$ in $\widehat\Gamma$. In each model this normal closure consists of finitary permutations of the sites, or it is an elementary abelian $2$-group. So $\Lambda/\mathrm{Fin}$ is locally finite. The group $\mathrm{Fin}$ is locally finite too. Indeed finitely many finitary elements have a common finite set $F$ of sites and, by (L2), a common $i$ such that they act on $\bigoplus_{y\in F}W_i^y$ and are determined by this action. An extension of a locally finite group by a locally finite group is locally finite. So $\Lambda$ is locally finite. This completes the proof of Theorem \ref{main}, except for the proof of Proposition \ref{dich}.
+\section{Separation in finite dimension}\label{separation}
+
+This section constructs finite linear systems with two colours. Their spans are almost free over a long time for some probabilities of the colour red, and almost degenerate for others. It is the heart of the paper.
+
+\subsection{Two-coloured systems}
+Let $q$ be a power of $2$. A \emph{system} over $\F_q$ is a finite-dimensional $\F_q$-space $V$ with a subspace $S\ne0$ and two probability measures $\rho_{\mathrm{red}}$, $\rho_{\mathrm{blue}}$ on the set $\{g\in\GL(V):g^2=1\}$. For $0<x<1$ let $X_t=g_1\cdots g_t$ be the walk with step law $x\rho_{\mathrm{red}}+(1-x)\rho_{\mathrm{blue}}$. We think of a step as a colour, red with probability $x$, and then an involution with the law of this colour. The \emph{rate} of the system is
+\[ r_x(n)=\frac{\rk_n(S)}{n\dim S}=\frac1{n\dim S}\,\EE\dim\sum_{0\le t<n}X_tS\ \in[0,1]. \]
+By Lemma \ref{rank}(a) it is nonincreasing in $n$. A system does not know $x$. We want a system with rate close to $1$ for some $x$, and close to $0$ for other $x$.
+
+For $0<\lambda<1$ put $\varphi_\lambda(x)=x^\lambda(1-x)^{1-\lambda}$. If $\lambda\ell$ is an integer, then a prescribed sequence of $\ell$ colours with $\lambda\ell$ reds has probability $\varphi_\lambda(x)^\ell$.
+
+\begin{proposition}\label{sep}
+Let $\lambda\in(0,1)$ be rational, let $0<\theta<\alpha\le1$, and let $\delta>0$. There are integers $m,n_0,N_0$ such that for every $N\ge N_0$ and every power $q\ge N^2$ of $2$ there is a system over $\F_q$ with $\dim S=m$, $\dim V=8Nm$ and
+\begin{align}
+r_x(N)&\ge1-\delta&&\text{for all $x\in(0,1)$ with }\varphi_\lambda(x)\le\theta,\label{retention}\\
+r_x(n)&\le\delta&&\text{for all $x\in(0,1)$ with }\varphi_\lambda(x)\ge\alpha\text{ and all }n_0\le n\le N.\label{loss}
+\end{align}
+\end{proposition}
+
+It matters that $m$ and $n_0$ do not depend on the horizon $N$, and that $\dim V$ is linear in $N$. By monotonicity \eqref{retention} holds for all $n\le N$.
+
+\subsection{The idea: a tensor swap}\label{swapidea}
+Two subspaces $C,C'$ of $V$ of small dimension can have intersection $0$. But in $V\otimes V$ one always has
+\begin{equation}\label{tensor}
+(C\otimes V)\cap(V\otimes C')=C\otimes C'.
+\end{equation}
+Suppose that the walk explores a space $C\otimes V$ for some time, then swaps the two tensor factors, and then explores $C'\otimes V$. Seen from the start, the second space is $V\otimes C'$. So a dimension of $\dim C\dim C'$ is lost, whatever $C$ and $C'$ are. If $\dim C$ is a fraction $u$ of its maximal value, then the lost fraction is proportional to $u^2$. If we repeat such a construction, the rate decreases as long as it is not close to $0$.
+
+We let the swap occur only after a prescribed sequence of $\ell$ colours. Its probability is governed by $\varphi_\lambda(x)^\ell$, so for large $\ell$ it is far more likely when $\varphi_\lambda(x)\ge\alpha$ than when $\varphi_\lambda(x)\le\theta$. Two things have to be prevented. The walk must not undo a part of the sequence by going back, because that would need fewer colours. Auxiliary tensor factors of dimension $2$ and random lines in them take care of this. And unrelated subspaces must not meet by accident. Random maps in a space of large dimension take care of that.
+
+\subsection{Swapping two halves}
+We use involutions of the following form. Let $A$ be a vector space and $M\in\GL(A)$. Then
+\begin{equation}\label{sigma}
+\sigma_M(a,a')=(M^{-1}a',Ma)\qquad\text{on }A\oplus A
+\end{equation}
+is an involution. It exchanges the two \emph{sides} of $A\oplus A$. A vector on side $1$ crosses to side $2$ by $M$, and a vector on side $2$ crosses to side $1$ by $M^{-1}$.
+
+It is convenient to follow the span in the moving frame. For observed space $S$ on side $1$ put
+\begin{equation}\label{frame}
+F_t=X_t^{-1}\sum_{0\le k\le t}X_kS,\qquad F_t=g_tF_{t-1}+S,\qquad F_0=S.
+\end{equation}
+If each step preserves the two sides or exchanges them, then $F_t$ is the direct sum of a part on side $1$ and a part on side $2$. Each part has dimension at most $(t+1)\dim S$.
+
+\begin{lemma}\label{base}
+For every $N\ge1$ and every power $q$ of $2$ there is a system over $\F_q$ with $\dim S=1$, $\dim V=8N$ and $r_x(N)\ge1-q^{-3N}$ for all $x\in(0,1)$.
+\end{lemma}
+\begin{proof}
+Let $A=\F_q^{4N}$ and $V=A\oplus A$. Let $S$ be a line on side $1$. For both colours let the step be $\sigma_M$ with a uniform random $M\in\GL(A)$. Let $1\le t<N$. By \eqref{frame} the dimension of the span grows at time $t$ unless $S\subset M^{-1}F'$, where $F'$ is the part of $F_{t-1}$ on side $2$. Here $F'$ is determined by the past and $\dim F'\le N$. Since $MS$ is a uniform random line in $A$, this has probability at most $(q^N-1)/(q^{4N}-1)\le q^{-3N}$.
+\end{proof}
+
+\subsection{One step of the construction}\label{onestep}
+Fix $\lambda,\theta,\alpha$ as in Proposition \ref{sep}. We call a pair $(a,b)$ of numbers \emph{attained} if there are $m,n_0,N_0$ such that for every $N\ge N_0$ and every power $q\ge N^2$ of $2$ there is a system over $\F_q$ with $\dim S=m$, $\dim V=8Nm$ and
+\[ r_x(N)\ge1-b\ \text{ if }\varphi_\lambda(x)\le\theta,\qquad r_x(n)\le a\ \text{ if }\varphi_\lambda(x)\ge\alpha,\ n_0\le n\le N. \]
+By Lemma \ref{base} the pair $(1,b)$ is attained for every $b>0$. The next lemma improves $a$ at a small cost in $b$. For an integer $\ell$ put
+\[ c_\ell=\frac{(\alpha/4)^\ell}{8\ell^2(\ell+1)},\qquad b_\ell=4(\theta/4)^\ell+2(\ell^2+1)e^{-\ell^2}. \]
+
+\begin{lemma}\label{step}
+Let $(a,b)$ be attained, with $0<a\le1$. Let $\ell\ge4$ be even with $\lambda\ell\in\Z$, and let $\eps>0$. Then the pair $(a-c_\ell a^2+\eps,\ b+b_\ell)$ is attained.
+\end{lemma}
+
+\begin{proof}[Proof of Proposition \ref{sep} from Lemma \ref{step}]
+We can assume that $\delta<1$. We have $\theta<\alpha$, so $b_\ell/c_\ell\to0$ as $\ell\to\infty$. Choose an admissible $\ell$ with $(1+2/(c_\ell\delta^2))b_\ell<\delta/2$. Start with $(1,\delta/2)$. As long as $a>\delta$, apply Lemma \ref{step} with $\eps=c_\ell\delta^2/2$. Each application lowers $a$ by at least $c_\ell\delta^2/2$. So after at most $1+2/(c_\ell\delta^2)$ applications we reach $a\le\delta$, and then $b<\delta$.
+\end{proof}
+
+The rest of this section proves Lemma \ref{step}. Until the end of the section, $m$ is the dimension of the observed space, $L$ is the mean length of a block, $C$ is the span of one block, and $u$ is its normalized mean dimension. These letters have other meanings in other sections. First we describe the new system. Let $m,n_0,N_0$ belong to the attained pair $(a,b)$. We make the choices in the following order. First take an integer $L$ with $n_0/L\le\eps/2$ and $\ell^2L\ge\max(n_0,N_0)$, and put $N_1=\ell^2L$. Then take $n_0'$ with $(\ell+1)L/n_0'\le\eps/2$. Finally let $N$ be large in terms of all these numbers, and let $q\ge N^2$ be a power of $2$. Let $(V,S)$, with colour laws $\rho_{\mathrm{red}},\rho_{\mathrm{blue}}$, be a system for $(a,b)$ with horizon $N_1$ over $\F_q$. We call it the \emph{old system}. So $\dim S=m$ and $\dim V=8N_1m$.
+
+\medskip\noindent\emph{Phases.} Let $Q=(\F_q^2)^{\otimes\ell}$, and number the tensor factors of $Q$ by $0,\dots,\ell-1$. For a line $z\subset\F_q^2$ let $Q_j(z)\subset Q$ be the subspace in which the factor number $j$ is restricted to $z$. Let
+\[ E=\bigoplus_{j\in\Z/\ell}E_j,\qquad\text{each }E_j\text{ a copy of }V\otimes V\otimes Q. \]
+We call $j$ the \emph{phase}. The phases form a cycle (Figure \ref{figcycle}). The edge $j$ of the cycle joins the phases $j$ and $j+1$. We give each edge a colour such that exactly $\lambda\ell$ edges are red. For each edge $j$ let
+\[ \pi_j:E_j\to E_{j+1} \]
+be the identity of $V\otimes V\otimes Q$ if $j<\ell-1$, and the swap $v\otimes v'\otimes w\mapsto v'\otimes v\otimes w$ if $j=\ell-1$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\footnotesize,>=stealth]
+\foreach \j/\x/\y in {0/0/0,1/5.4/0,2/5.4/-1.9,3/0/-1.9}
+ \node[draw,rounded corners,minimum width=2.1cm,minimum height=.75cm] (E\j) at (\x,\y) {$E_{\j}=V\otimes V\otimes Q$};
+\draw[<->,red!75!black,thick] (E0)--node[above]{edge $0$}(E1);
+\draw[<->,blue!70!black,thick] (E1)--node[right]{edge $1$}(E2);
+\draw[<->,red!75!black,thick] (E2)--node[below]{edge $2$}(E3);
+\draw[<->,blue!70!black,thick] (E3)--node[left,align=right]{edge $3$:\\ swaps the two\\ factors $V$}(E0);
+\node[above=2pt] at (E0.north) {old steps act on the first $V$. The space $S\otimes V\otimes Q$ is observed};
+\end{tikzpicture}
+\caption{The cycle of phases for $\ell=4$ and $\lambda=1/2$. A crossing of the edge $j$ needs a switch with the colour of this edge. It keeps only the part whose tensor factor $j$ in $Q$ lies in the random line $z$ of the switch. A vector that crosses all $\ell$ edges in one direction returns to $E_0$ with the two factors $V$ exchanged.}\label{figcycle}
+\end{figure}
+
+\noindent\emph{The new space.} The observed space is
+\[ S'=S\otimes V\otimes Q\subset E_0,\qquad m':=\dim S'=2^\ell m\dim V=2^\ell\cdot8N_1m^2. \]
+The number $m'$ does not depend on $N$ or $q$. We have $\dim E=8\ell N_1m'\le Nm'$ for large $N$. Let $A$ be a space of dimension $4Nm'$ that contains $E$. The new system lives on $V'=A\oplus A$, with $S'\subset E_0$ on side $1$. So $\dim V'=8Nm'$.
+
+\medskip\noindent\emph{The new steps.} Given the colour of the step, we do one of two things.
+\begin{itemize}
+\item With probability $1-1/L$ take an \emph{old step}. Sample an involution $g$ of $V$ from the old law of this colour. Let it act as $g\otimes1\otimes1$ on $E_0$, on both sides, and as the identity on the other $E_j$ and on a fixed complement of $E$ in $A$.
+\item With probability $1/L$ take a \emph{switch} $\sigma_M$. Here $M$ is random. Choose a uniform random line $z\subset\F_q^2$. Let the edges with the colour of the step be \emph{open}. Let
+\[ \mathrm{Dom}=\bigoplus_{j\text{ open}}V\otimes V\otimes Q_j(z)\subset E,\qquad \pi_z:\mathrm{Dom}\to E, \]
+where $\pi_z$ is $\pi_j$ on the summand in $E_j$. The map $\pi_z$ is injective. Let $M_z$ be a uniform random element of $\GL(A)$ that extends $\pi_z$. Let $M$ be $M_z$ or $M_z^{-1}$, with probability $1/2$ each.
+\end{itemize}
+All choices are independent. The colour laws do not depend on $x$, and all steps are involutions.
+
+If $M=M_z$, then a vector on side $1$ crosses by $M_z$. If it lies in the summand of $\mathrm{Dom}$ at an open edge $j$, then it moves from phase $j$ to phase $j+1$. We say that it crosses the edge $j$ \emph{forward}. A vector on side $2$ crosses by $M_z^{-1}$, so on $\pi_z(\mathrm{Dom})$ it crosses an open edge \emph{backward}, from phase $j+1$ to phase $j$. If $M=M_z^{-1}$, the two directions are exchanged. So at each switch, for a given side, the direction is forward or backward with probability $1/2$ each, independently of the colour and the line.
+
+\medskip\noindent\emph{Blocks.} The switches divide the time into \emph{blocks}. The first block starts at time $0$, and each other block starts at the time of a switch. The length of a block is the number of observations $X_tS'$ in it. The lengths are independent geometric variables $G$ with $\PP(G=g)=(1-1/L)^{g-1}/L$ and mean $L$. The steps inside the blocks, the lengths of the blocks, and the switches are independent. Consider a block that starts at time $\tau$ and has length $G$. Let $C\subset V$ be the span of the old system during $G$ observations, $C=\sum_{0\le k<G}Y_kS$, where $Y_k$ is the product of the first $k$ old steps of this block. Then the span of the block is
+\begin{equation}\label{block}
+\sum_{\tau\le t<\tau+G}X_tS'=X_\tau(C\otimes V\otimes Q),\qquad C\otimes V\otimes Q\subset E_0\text{ on side }1.
+\end{equation}
+
+\subsection{Loss}\label{lossproof}
+Let $\varphi_\lambda(x)\ge\alpha$. We show that $r'_x(n)\le a-c_\ell a^2+\eps$ for the rate $r'_x$ of the new system and all large $n$.
+
+Define $u\in[0,1]$ by $\EE\dim C=uLm$. The expected rank $\rk_g(S)$ of the old system is subadditive in $g$. It is at most $agm$ for $n_0\le g\le N_1$. We cut an arbitrary $g$ into pieces of length $n_0$ and a remainder, and obtain $\rk_g(S)\le agm+n_0m$ for every $g\ge0$. So
+\begin{equation}\label{ubound}
+u\le a+n_0/L.
+\end{equation}
+
+Consider $\ell+1$ consecutive blocks, with spans $C_0,\dots,C_\ell$ in $V$ as in \eqref{block}, and the $\ell$ switches $\sigma^{(1)},\dots,\sigma^{(\ell)}$ between them. Let $\tau$ and $\tau'$ be the starting times of the first and of the last of these blocks. Then
+\[ X_\tau^{-1}X_{\tau'}=h_0\,\sigma^{(1)}h_1\,\sigma^{(2)}\cdots h_{\ell-1}\,\sigma^{(\ell)}, \]
+where $h_i$ is the product of the old steps in block $i$. Let $\mathcal P$ be the event that a vector of $E_0$ on side $1$ can use the switches $\sigma^{(\ell)},\sigma^{(\ell-1)},\dots,\sigma^{(1)}$, in this order, to cross the edges $0,1,\dots,\ell-1$ forward. This event prescribes the colour of each switch and the direction of each switch for the side on which the vector is at that time. These sides alternate. So
+\[ \PP(\mathcal P)=(\varphi_\lambda(x)/2)^\ell . \]
+On the event $\mathcal P$ let $z_0,\dots,z_{\ell-1}$ be the lines of these switches, and let $\mathbf z=z_0\otimes\dots\otimes z_{\ell-1}$, a line in $Q$. We follow the subspace $C_\ell\otimes V\otimes\mathbf z$ of $E_0$ on side $1$. It crosses the edge $0$ with $\sigma^{(\ell)}$, then the edge $1$ with $\sigma^{(\ell-1)}$, and so on, because $\mathbf z\subset Q_j(z_j)$ for each $j$. In between, the old steps $h_{\ell-1},\dots,h_1$ act trivially, because the phase is not $0$. After the edge $\ell-1$ it has become $V\otimes C_\ell\otimes\mathbf z$ in $E_0$. It is on side $1$ again, because $\ell$ is even. Finally $h_0$ acts on the first factor $V$ and preserves this subspace. So
+\[ X_\tau^{-1}X_{\tau'}(C_\ell\otimes V\otimes Q)\supset V\otimes C_\ell\otimes\mathbf z . \]
+By \eqref{block} and \eqref{tensor}, on the event $\mathcal P$ the spans of the first and the last block have an intersection of dimension at least $\dim C_0\dim C_\ell$. So the span of all $\ell+1$ blocks has dimension at most
+\[ \mathcal Y:=\sum_{i=0}^\ell2^\ell\dim V\dim C_i-\mathbf 1_{\mathcal P}\dim C_0\dim C_\ell . \]
+The variables $\dim C_0$, $\dim C_\ell$ and $\mathbf1_{\mathcal P}$ are independent. With $m'=2^\ell m\dim V$ and $\dim V=8\ell^2Lm$ we get
+\begin{align*}
+\EE\mathcal Y&=(\ell+1)Lm'u-(\varphi_\lambda(x)/2)^\ell(uLm)^2\\
+&=(\ell+1)Lm'\Big(u-\frac{(\varphi_\lambda(x)/4)^\ell}{8\ell^2(\ell+1)}u^2\Big)\le(\ell+1)Lm'(u-c_\ell u^2).
+\end{align*}
+
+It remains to pass to a fixed time $n$. Divide the blocks into successive groups of $\ell+1$ blocks. Let $\mathcal D_i$ be the length of group $i$ and $\mathcal Y_i$ its upper bound as above. The pairs $(\mathcal D_i,\mathcal Y_i)$ are independent and identically distributed, and $\EE\mathcal D_i=(\ell+1)L$. Let $i_*$ be the first index with $\mathcal D_1+\dots+\mathcal D_{i_*}\ge n$. By Wald's identity
+\[ \rk_n(S')\le\EE\sum_{i\le{i_*}}\mathcal Y_i=\EE\mathcal Y_1\,\EE{i_*}=\frac{\EE\mathcal Y_1}{\EE\mathcal D_1}\,\EE\sum_{i\le{i_*}}\mathcal D_i\le m'(u-c_\ell u^2)\,(n+(\ell+1)L). \]
+In the last step we used that the geometric law has no memory: at time $n$ at most $\ell+1$ blocks of the current group are not finished, and each has expected remaining length at most $L$. Dividing by $nm'$ we get
+\[ r'_x(n)\le u-c_\ell u^2+(\ell+1)L/n . \]
+Since $c_\ell\le1/2$, the function $u-c_\ell u^2$ is increasing on $[0,1]$. So \eqref{ubound} gives $u-c_\ell u^2\le a-c_\ell a^2+n_0/L$. By the choice of $L$ and $n_0'$ we get $r'_x(n)\le a-c_\ell a^2+\eps$ for all $n\ge n_0'$. The numbers $L$, $m'$ and $n_0'$ do not depend on $N$ or $q$.
+
+\subsection{Retention}\label{retentionproof}
+Let $\varphi_\lambda(x)\le\theta$. We show that $r'_x(N)\ge1-b-b_\ell$ for large $N$. We follow the span $F_t$ in the moving frame \eqref{frame}, with $S'$ in place of $S$, for $0\le t<N$. Its parts on the two sides have dimension at most $Nm'$.
+
+\medskip\noindent\emph{The good event.} Let $\mathcal B$ be the event that one of the following accidents happens before time $N$.
+\begin{enumerate}
+\item[(i)] Two consecutive switches have the same line $z$.
+\item[(ii)] At some switch, a vector of $F_{t-1}$ crosses from one side to the other and lands in $E$, although it was not in the prescribed domain. In detail, the vector crosses by $M_z$, does not lie in $\mathrm{Dom}$, and its image lies in $E$. Or it crosses by $M_z^{-1}$, does not lie in $\pi_z(\mathrm{Dom})$, and its image lies in $E$.
+\end{enumerate}
+We claim that $\PP(\mathcal B)\to0$ as $N\to\infty$, uniformly in $q\ge N^2$. There are fewer than $N$ switches, and $\F_q^2$ has $q+1$ lines. So (i) has probability at most $N/q\le1/N$. For (ii), fix the past, the colour and the line $z$, and a vector $w\in A\setminus\mathrm{Dom}$. The law of $M_z$ is invariant under composition from the left with the elements of $\GL(A)$ that fix $\pi_z(\mathrm{Dom})$ pointwise. These elements act transitively on $A\setminus\pi_z(\mathrm{Dom})$. So $M_zw$ is uniform on $A\setminus\pi_z(\mathrm{Dom})$, and it lies in $E$ with probability at most
+\[ \frac{q^{\dim E}}{q^{\dim A}-q^{\dim E}}\le\frac{q^{Nm'}}{q^{4Nm'}-q^{Nm'}}\le2q^{-3Nm'} . \]
+The part of $F_{t-1}$ on one side has at most $q^{Nm'}$ vectors. So the probability that one of them violates (ii) is at most $2q^{-2Nm'}$. The same holds for $M_z^{-1}$, with the roles of $\mathrm{Dom}$ and $\pi_z(\mathrm{Dom})$ exchanged. Altogether (ii) has probability at most $4Nq^{-2Nm'}$. This proves the claim.
+
+\medskip\noindent\emph{Components.} Assume that $\mathcal B$ does not happen. We claim that on each side $F_t\cap E$ is the direct sum of its \emph{components} $F_t\cap E_j$. This holds for $F_0=S'$. Old steps preserve every $E_j$. At a switch, a side of $F_{t-1}$ with $F_{t-1}\cap E=\bigoplus_jF_{t-1}\cap E_j$ crosses by $M_z$, say. By (ii)
+\[ M_zF_{t-1}\cap E=\pi_z(F_{t-1}\cap\mathrm{Dom})=\bigoplus_{j\text{ open}}\pi_j\big(F_{t-1}\cap E_j\cap(V\otimes V\otimes Q_j(z))\big), \]
+and this is again a direct sum of components. The crossing by $M_z^{-1}$ is similar. Finally, adding $S'\subset E_0$ adds $S'$ to the component in $E_0$ and changes nothing else in $E$, because $(F+S')\cap E=(F\cap E)+S'$. This proves the claim. We also see how the components move:
+\begin{itemize}
+\item A component with phase $j\ne0$ changes only at switches. After a switch, the component with phase $j+1$ that has crossed forward is the image under $\pi_j$ of the part of the component with phase $j$ in $V\otimes V\otimes Q_j(z)$, if the edge $j$ is open, and it is $0$ otherwise. For a backward crossing, the component with phase $j$ is the image under $\pi_j^{-1}$ of the part of the component with phase $j+1$ in $V\otimes V\otimes Q_j(z)$, if the edge $j$ is open, and it is $0$ otherwise.
+\item Only the component with phase $0$ on side $1$ receives new vectors from observations.
+\end{itemize}
+
+\begin{lemma}\label{return}
+Assume that $\mathcal B$ does not happen. Consider a switch before time $N$, and the span $F^-=\sigma_MF_{t-1}$ directly after the switch, before the next observation is added. If the component of $F^-$ in $E_0$ on side $1$ is not zero, then the last $\ell$ switches moved it across all $\ell$ edges of the cycle, either all forward in the order $0,1,\dots,\ell-1$ or all backward in the order $\ell-1,\dots,1,0$. In this case the component is contained in $V\otimes V\otimes\mathbf z$ for a line $\mathbf z\subset Q$.
+\end{lemma}
+\begin{proof}
+A nonzero component can not turn around at a phase $j\ne0$. Suppose that it arrives at the phase $j$ across the edge $e$ at a switch with line $z$. Then it is contained in $V\otimes V\otimes Q_e(z)$. Until the next switch it does not change. Suppose that at the next switch, with line $z'$, it goes back across $e$. Then only its part in $V\otimes V\otimes Q_e(z')$ survives. But $z\ne z'$, so $Q_e(z)\cap Q_e(z')=0$.
+
+Now follow the component in $E_0$ on side $1$ backward in time from the given switch. Directly after each switch, a nonzero component is the image of a part of one nonzero component before the switch, whose phase is a neighbour on the cycle. At time $0$ the only nonzero component has phase $0$. So going backward we reach a last earlier time at which the phase was $0$. Since then the component did not turn around, so it crossed all $\ell$ edges in one direction, one at each switch. The crossing of the edge $j$ restricted the tensor factor $j$ of $Q$ to a line. Later crossings do not act on $Q$. So after $\ell$ switches the component is contained in $V\otimes V\otimes\mathbf z$ with a line $\mathbf z\subset Q$.
+\end{proof}
+
+\medskip\noindent\emph{Counting the deficit.} Let $\tau_0=0<\tau_1<\dots$ be the starting times of the blocks, and let $G_i$ be the length of block $i$. Let $C_i\subset V$ be the span of the old system for this block as in \eqref{block}, but only for the observations before time $N$. Let $F_i^-$ be the span of all earlier observations in the frame at the start of block $i$. Then $F_0^-=0$, and $F_i^-$ is the space $F^-$ of Lemma \ref{return} for $i\ge1$. So
+\begin{equation}\label{count}
+\dim\sum_{0\le t<N}X_tS'=\sum_{i:\,\tau_i<N}\Big(2^\ell\dim V\dim C_i-\dim\big(F_i^-\cap(C_i\otimes V\otimes Q)\big)\Big).
+\end{equation}
+The \emph{deficit} is the difference between $Nm'$ and \eqref{count}. It has two parts.
+
+The first part is the loss inside the blocks. The number $gm-\dim\sum_{k<g}Y_kS$ does not decrease when $g$ grows. So we can replace the last block by the full block of length $G_i$ and get an upper bound. The expected number of blocks that start before time $N$ is at most $1+N/L$, and what happens inside a block does not depend on its starting time. For $g\le N_1$ the old system has $\rk_g(S)\ge(1-b)gm$. So the first part is on average at most
+\[ 2^\ell\dim V\,(1+N/L)\big(bLm+m\,\EE[G\mathbf 1_{G>N_1}]\big). \]
+The geometric law gives $\EE[G\mathbf1_{G>N_1}]=(N_1+L)(1-1/L)^{N_1}\le(\ell^2+1)Le^{-\ell^2}$. After division by $Nm'$ we obtain at most
+\[ (1+L/N)\big(b+(\ell^2+1)e^{-\ell^2}\big). \]
+
+The second part comes from the intersections in \eqref{count}. Assume that $\mathcal B$ does not happen. By Lemma \ref{return} the intersection for block $i$ is zero, unless the last $\ell$ switches had one of two prescribed sequences of colours and directions. If it is not zero, it is contained in
+\[ (V\otimes V\otimes\mathbf z)\cap(C_i\otimes V\otimes Q)=C_i\otimes V\otimes\mathbf z , \]
+and so its dimension is at most $\dim V\dim C_i\le\dim V\cdot G_im$. Each of the two sequences has probability $(\varphi_\lambda(x)/2)^\ell\le(\theta/2)^\ell$, independently of $\tau_i$ and $G_i$. So the expected contribution of the second part, on the complement of $\mathcal B$, is at most
+\[ (1+N/L)\cdot2(\theta/2)^\ell\cdot\dim V\cdot Lm . \]
+After division by $Nm'=2^\ell Nm\dim V$ we obtain at most $2(1+L/N)(\theta/4)^\ell$.
+
+On the event $\mathcal B$ the deficit is at most $Nm'$. Altogether
+\[ 1-r'_x(N)\le(1+L/N)\big(b+(\ell^2+1)e^{-\ell^2}+2(\theta/4)^\ell\big)+\PP(\mathcal B) . \]
+For large $N$ the right-hand side is at most $b+b_\ell$. This holds uniformly in $x$ and in $q\ge N^2$. This proves Lemma \ref{step}, and with it Proposition \ref{sep}.\qed
+\section{A tower of finite systems on one comb}\label{tower}
+
+This section proves Proposition \ref{dich}. We fix a nonempty compact set $K\subset(0,1)$ and put
+\[ \kappa=\min_{p\in K}(1-p)>0,\qquad \xi=\frac{1-p}{32}. \]
+The letters $c,C$ denote positive absolute constants, which can change from line to line.
+
+\subsection{Plan}
+We build the comb in stages. At stage $i$ we have a finite comb, a finite fibre $W_{i-1}$ and a time $T=T_{i-1}$, counted in excursions. The span of the root vector has dimension at least $\rho T$ at time $T$, for all $p\in K$. We add a \emph{batch} of new teeth, which are so long that an excursion reaches one of their tips with a small probability of order $u/T$. The new labels act on $W_{i-1}\oplus D_i$. They do two things. They move the space $D_i$ by the steps of a system of Section \ref{separation}. And they add to each vector of $W_{i-1}$ a random image of it in $D_i$. Between two new letters the root vector explores a subspace of $W_{i-1}$, and this subspace is copied into a new place of $D_i$. For $p\in K$ these places are almost independent, so the dimensions add up. Then the rate at the much later time $T_i=\lfloor T^{11/10}\rfloor$ is almost the same as at time $T$. For $p\notin K$ the places overlap so much that, at some intermediate time, the span of all of $W_{i-1}$ has a small rate. This happens at \emph{special} stages, which are inserted between \emph{ordinary} ones. Table \ref{params} lists the parameters of a stage.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lll}
+\toprule
+symbol & meaning & value\\
+\midrule
+$T$, $T^+$ & old and new time, counted in excursions & $T^+=\lfloor T^{11/10}\rfloor$\\
+$T^*$ & intermediate time at which the loss is seen & $\lfloor T^{21/20}\rfloor$\\
+$\eps$ & rate that one stage may cost & $T^{-1/200}$, or fixed\\
+$u$ & new letters per $T$ excursions, up to a factor $\omega(p)$ & $T^{1/100}$, or $8/(\kappa\eps)$\\
+$J$ & number of new teeth of each colour & $\lceil T^{1/3}\rceil$\\
+$l$ & length of the new teeth & nearest integer to $JT/(64u)$\\
+$N$ & horizon of the system on $D_i$, in new letters & $\lceil4uT^+/T\rceil+1$\\
+$\delta$ & defect of this system & $2^{-3N}$, or $\eps/(200u)$\\
+$S_*$ & subspace of $D_i$ into which $W_{i-1}$ is mapped & $2T\le\dim S_*\le4T$\\
+\bottomrule
+\end{tabular}
+\caption{The parameters of one stage. Where two values are given, the first is for ordinary stages and the second for special stages.}\label{params}
+\end{table}
+
+\subsection{Rare letters on long teeth}\label{rare}
+Let $T$ be a large integer and let $1\le u\le T^{1/100}$. We use the abbreviations
+\[ T^+=\lfloor T^{11/10}\rfloor,\qquad T^*=\lfloor T^{21/20}\rfloor,\qquad J=\lceil T^{1/3}\rceil . \]
+A \emph{batch} with parameters $(T,u)$ consists of $J$ red and $J$ blue teeth. Their lengths are all equal to the integer $l$ nearest to $JT/(64u)$. Their attachment points are at most $T^{3/4}$. In this subsection we consider a finite comb that consists of such a batch and of some \emph{old} teeth. A letter is \emph{new} if it comes from the batch, and \emph{old} otherwise. In one excursion the chain usually applies the label at a tip many times in succession. Since the label is an involution, only the parity matters.
+
+\begin{lemma}\label{marks}
+Let $0<p<1$, and put
+\[ \omega(p)=(1-p)(1+2p)\le\tfrac98,\qquad \psi(p)=\frac{2p}{1+2p}. \]
+There is a coupling of the site chain with a sequence of independent \emph{marks}, one for each excursion $s=1,\dots,T^+$, such that:
+\begin{enumerate}
+\item[(a)] excursion $s$ has a mark with probability $\omega(p)u/T$. A mark is red with probability $\psi(p)$. Given its colour, it is a uniform random tooth of the batch with this colour;
+\item[(b)] with probability at least $1-Cu^2T^{-3/20}$ the following holds for all $s\le T^+$. If excursion $s$ has no mark, then the product of its letters equals the product of its old letters. If it has the mark $j$, then the product of its letters is $wL_jw'$, where $ww'$ is the product of its old letters in their order.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The site chain is symmetric and recurrent, and the comb is a tree. We use the electrical network in which an edge has the conductance equal to its transition probability \cite[Chapter 2]{LP}. The chain started at $x$ visits $y$ before it returns to $x$ with probability $1/R(x,y)$, where $R(x,y)$ is the sum of the resistances on the path from $x$ to $y$. Here an immediate holding step counts as a return.
+
+For a new tooth $j$ let $w_j$ be the conductance of the path from the attachment point $a_j$ to the tip. A red tooth has $\lfloor l/2\rfloor$ edges with probability $p/32$, and the other $l-\lfloor l/2\rfloor$ edges have probability $\xi$. All edges of a blue tooth have probability $\xi$. So
+\begin{equation}\label{conductance}
+w_j=\frac{p(1-p)}{16\,l}\,(1+O(1/l))\ \text{ for red teeth},\qquad w_j=\frac{1-p}{32\,l}\ \text{ for blue teeth},
+\end{equation}
+where the constant in $O(1/l)$ is absolute. Moreover $w_j\le2\xi/l$, because at least half of the edges have probability $\xi$. Since $l\ge JT/(128u)$, this gives
+\begin{equation}\label{wbound}
+w_j\le\frac{256u\,\xi}{JT}\le\frac{8u}{JT},\qquad w:=\sum_{j}w_j\le\frac{512u\,\xi}{T}.
+\end{equation}
+
+\emph{Hitting a tip.} An excursion visits the tip of $j$ with probability $(1/w_j+a_j/\xi)^{-1}$. This is at most $w_j$ and at least $w_j(1-w_ja_j/\xi)$. When the chain comes back from the tip to $a_j$, it visits some new tip again before the root with probability at most
+\[ \sum_k\frac{\min(a_j,a_k)/\xi}{1/w_k+a_k/\xi}\le\frac{T^{3/4}w}\xi . \]
+We call an excursion \emph{bad} if this happens. So an excursion is bad with probability at most $w\cdot T^{3/4}w/\xi$.
+
+\emph{Parity.} At the tip of $j$, a step applies the label with probability $\xi$. With probability $w_j$ the chain moves away and reaches $a_j$ before it returns to the tip. So the number of applications before the chain reaches $a_j$ is geometric, and it is odd with probability
+\[ \frac{\xi}{2\xi+w_j}\in\Big[\frac12-\frac{w_j}{4\xi},\,\frac12\Big]. \]
+Say that an excursion that is not bad has the \emph{actual mark} $j$ if it visits the tip of $j$ and applies $L_j$ an odd number of times. Then the products of letters in the excursion are as in (b) with the actual marks. The probability of the actual mark $j$ differs from $w_j/2$ by at most $3w_jT^{3/4}w/\xi$.
+
+\emph{Comparison.} The probabilities in (a) say that a tooth $j$ is the mark of an excursion with probability $q_j=2up(1-p)/(JT)$ for red $j$ and $q_j=u(1-p)/(JT)$ for blue $j$. If we put $l=JT/(64u)$ in the main terms of \eqref{conductance}, then we get exactly $w_j/2=q_j$. The rounding of $l$ and the factor $1+O(1/l)$ change this by at most $Cw_ju/(JT)$. We add all errors and use \eqref{wbound}. The law of the actual mark of an excursion, with bad as one more value, differs from the law in (a) in total variation by at most
+\[ C\Big(\frac{T^{3/4}w^2}\xi+\frac{wu}{JT}\Big)\le Cu^2T^{-5/4}. \]
+For each excursion we take an optimal coupling. The excursions are independent. The sum over $s\le T^+\le T^{11/10}$ of the error probabilities is at most $Cu^2T^{-3/20}$.
+\end{proof}
+
+A mark $j$ that occurs twice would bring the same label twice. This is rare. The expected number of pairs of excursions with the same mark is at most
+\begin{equation}\label{birthday}
+\frac{(T^+)^2}2\sum_jq_j^2\le\frac{(T^+)^2}2\cdot2J\Big(\frac u{JT}\Big)^2\le u^2T^{-2/15}.
+\end{equation}
+
+\subsection{The labels of a batch}\label{labels}
+Let $W$ be the finite fibre on which the old labels act, and let $v\in W$ be the root vector. We choose a system $(V,S)$ of Section \ref{separation} over some $\F_q$ with $\dim V=8N\dim S$ and with a horizon
+\[ N=\lceil4uT^+/T\rceil+1 . \]
+We regard $V$ as a vector space over $\F_2$ and take the direct sum of $k$ copies, with the same step in each copy. Let $D'$ be the sum of the copies of $V$, and let $S_*$ be the sum of the copies of $S$. This does not change the rate. We choose $k$ such that
+\begin{equation}\label{mstar}
+2T\le\dim S_*\le4T .
+\end{equation}
+This is possible if $T\ge\dim_{\F_2}S$. Then $\dim D'=8N\dim S_*\le200uT^+$ for large $T$.
+
+The new labels act on $W\oplus D'$. Let $R$ be an involution of $D'$, and let $\beta:W\to S_*$ be a linear map. Let $U_\beta(w,d)=(w,d+\beta w)$. The label is the involution
+\begin{equation}\label{label}
+L=U_\beta RU_\beta,\qquad L(w,d)=(w,\ Rd+(1+R)\beta w).
+\end{equation}
+For each tooth of the batch we choose $R$ and $\beta$ at random: $R$ with the law $\rho_{\mathrm{red}}$ or $\rho_{\mathrm{blue}}$ of the colour of the tooth, and $\beta$ uniform in $\mathrm{Hom}(W,S_*)$. All choices are independent, and independent of the site chain and the marks. The old labels act on $W\oplus D'$ by the identity on $D'$. So all labels preserve $D'$ and act on the quotient $W$ as before, where the new labels are trivial.
+
+Let $A_s\in\GL(W)$ be the product of the old letters in the first $s$ excursions. By Lemma \ref{word}, this is the walk for the comb without the batch. Let $k(s)$ be the number of marks in the first $s$ excursions, and let $\alpha_k\in\GL(W)$ be the product of all old letters before the new letter that belongs to the mark number $k$. (If the conclusion of Lemma \ref{marks}(b) fails, there can be no such letter. Then we let $\alpha_k$ be the product of all old letters up to the end of this excursion.) We write $R^{(k)},\beta^{(k)}$ for the pair of this mark, and
+\[ R_0=1,\qquad R_k=R^{(1)}R^{(2)}\cdots R^{(k)} . \]
+
+\begin{lemma}\label{blocklemma}
+Suppose that the conclusion of Lemma \ref{marks}(b) holds. Then for $w\in W$ and $s\le T^+$
+\begin{equation}\label{tri}
+Z_s(w,0)=\big(A_sw,\ M_{k(s)}A_sw\big),\qquad M_k=\sum_{i=1}^k(R_{i-1}+R_i)\,\beta^{(i)}\alpha_i^{-1}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write a product of letters as a map $(w,d)\mapsto(Aw,\,MAw+Rd)$. If we multiply it on the right by an old letter $g$, then $A$ is replaced by $Ag$, and $M$ and $R$ do not change. If we multiply it on the right by a new letter $L$ with the pair $(R',\beta)$, then \eqref{label} gives
+\[ (w,d)\mapsto\big(Aw,\ MAw+R(1+R')\beta w+RR'd\big). \]
+So $A$ does not change, $R$ becomes $RR'$, and $M$ becomes $M+(R+RR')\beta A^{-1}$.
+\end{proof}
+
+The next lemma turns \eqref{tri} into a lower bound for the rank. If the spaces $R_kS_*$ are independent, then the dimensions of the pieces add up. The bracket measures how far they are from being independent.
+
+\begin{lemma}\label{ranklemma}
+Let $R_0,\dots,R_k\in\GL(D')$, let $\beta_1,\dots,\beta_k:W\to S_*$ be linear, and let $M_i=\sum_{h\le i}(R_{h-1}+R_h)\beta_h$. Let $F_1,\dots,F_k$ be subspaces of $W$ such that $\beta_i$ is injective on $F_i$. Then
+\[ \dim\sum_{i=1}^kM_iF_i\ \ge\ \sum_{i=1}^k\dim F_i-\Big[(k+1)\dim S_*-\dim\sum_{i=0}^kR_iS_*\Big]. \]
+\end{lemma}
+\begin{proof}
+For $(w_1,\dots,w_k)\in\bigoplus F_i$ put $y_i=\beta_i(w_i+w_{i+1}+\dots+w_k)\in S_*$ for $1\le i\le k$, and $y_0=y_{k+1}=0$. Then
+\[ \sum_{i=1}^kM_iw_i=\sum_{h=1}^k(R_{h-1}+R_h)y_h=\sum_{i=0}^kR_i(y_i+y_{i+1}). \]
+The map $(w_i)\mapsto(y_i+y_{i+1})_{0\le i\le k}$ from $\bigoplus F_i$ to $S_*^{k+1}$ is injective. Indeed the values $y_i+y_{i+1}$ determine $y_k,y_{k-1},\dots,y_1$. Then $y_k=\beta_kw_k$ determines $w_k$, next $y_{k-1}$ determines $w_{k-1}$, and so on. The map $S_*^{k+1}\to D'$, $(d_i)\mapsto\sum R_id_i$, has a kernel whose dimension is the bracket in the lemma.
+\end{proof}
+
+\subsection{One stage}
+Let $I\subset(0,1)\setminus K$ be a compact interval, and let $\lambda\in(0,1)$ be rational. We call the pair $(I,\lambda)$ \emph{admissible} if
+\[ \min_{p\in I}\varphi_\lambda(\psi(p))>\max_{p\in K}\varphi_\lambda(\psi(p)). \]
+
+\begin{lemma}\label{admissible}
+Countably many admissible pairs $(I,\lambda)$ suffice to cover $(0,1)\setminus K$ by the intervals $I$.
+\end{lemma}
+\begin{proof}
+Let $p_0\in(0,1)\setminus K$ and $x_0=\psi(p_0)$. The map $\psi$ is injective, so $x_0\notin\psi(K)$. The function $\lambda\log x+(1-\lambda)\log(1-x)$ is strictly concave in $x$, with its maximum at $x=\lambda$. So for $\lambda=x_0$ we have $\varphi_\lambda(x_0)>\max_{\psi(K)}\varphi_\lambda$. By continuity and compactness this persists for a rational $\lambda$ near $x_0$ and for all $p$ in a compact interval around $p_0$ with rational endpoints. There are countably many such pairs.
+\end{proof}
+
+\begin{proposition}\label{onestage}
+There is a $T_\circ=T_\circ(K)$, and for each $\eps\in(0,1)$ and each admissible pair $(I,\lambda)$ there is a $T_\circ=T_\circ(K,\eps,I,\lambda)$, with the following property. Let $T\ge T_\circ$. Consider a finite labelled comb with fibre $W$, $\dim W<\infty$, and root vector $v\in W$. Suppose that its attachment points are at most $\frac12T^{3/4}$, that its teeth have at most $T^2$ sites in total, and that
+\begin{equation}\label{hyp}
+\EE_p\dim\spn\{Z_sv:0\le s<T\}\ge\rho T\qquad\text{for all }p\in K,
+\end{equation}
+with some $\rho\in[0,1]$. Then we can add a batch with parameters $(T,u)$, with attachment points at distance at least $\lfloor T^{1/4}\rfloor$ from each other and from the old ones, a space $D'$ with $\dim D'\le200uT^+$, and labels \eqref{label} on $W\oplus D'$, such that the new comb satisfies the following.
+\begin{enumerate}
+\item[(a)] \emph{Ordinary stage.} We have $u=T^{1/100}$, and for all $p\in K$
+\[ \EE_p\dim\spn\{Z_sv:0\le s<T^+\}\ge(\rho-T^{-1/200})T^+ . \]
+\item[(b)] \emph{Special stage for $(\eps,I,\lambda)$.} We have $u=8/(\kappa\eps)\le T^{1/100}$, for all $p\in K$
+\[ \EE_p\dim\spn\{Z_sv:0\le s<T^+\}\ge(\rho-\eps)T^+ , \]
+and for all $p\in I$
+\[ \EE_p\dim\sum_{0\le s<T^*}Z_sW\le\dim W+\eps T^* . \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The batch fits into the interval $[\frac12T^{3/4},T^{3/4}]$, because $2J$ gaps of length about $T^{1/4}$ need the length $O(T^{7/12})$. The old attachment points are at most $\frac12T^{3/4}$.
+
+\emph{The systems.} In an ordinary stage put $\eps=T^{-1/200}$ and take the system of Lemma \ref{base} over $\F_2$ with $\delta=2^{-3N}$. In a special stage put $\delta=\eps/(200u)$. Take the system of Proposition \ref{sep} for $\lambda$, $\delta$, $\theta=\max_K\varphi_\lambda\circ\psi$, $\alpha=\min_I\varphi_\lambda\circ\psi$, and let $q$ be the least power of $2$ with $q\ge N^2$. The number $N\ge2uT^{1/10}$ is large if $T$ is large. The dimension of $S$ over $\F_2$ is $m\log_2q=O_{\delta,\lambda,\theta,\alpha}(\log T)$, so \eqref{mstar} is possible. In both cases, for $p\in K$ and $x=\psi(p)$,
+\begin{equation}\label{defect}
+r_x(N)\ge1-\delta .
+\end{equation}
+
+\emph{Fresh labels and exceptions.} Condition on the site chain and the marks. If no tooth is the mark of two excursions, then the pairs $(R^{(k)},\beta^{(k)})$ are independent, $R^{(k)}$ has the law of the colour of the mark $k$, and $\beta^{(k)}$ is uniform. If a tooth occurs again, then we replace the pair, at each occurrence after the first, by a new independent sample. After this replacement the pairs always have the stated law. The colours of the marks are independent of the times of the marks, and red has probability $\psi(p)$. So $R_0,R_1,\dots$ is the walk of the system for $x=\psi(p)$, and it is independent of the times of the marks. Let $\mathcal F$ be the event that the conclusion of Lemma \ref{marks}(b) fails, or that some tooth is the mark of two excursions, or that $k(T^+)+1>N$. The mean of $k(T^+)$ is at most $\frac98uT^+/T$, and $N-1\ge4uT^+/T$, so by Chernoff's bound the last event has probability at most $e^{-uT^+/T}$. With Lemma \ref{marks} and \eqref{birthday} we get
+\begin{equation}\label{exception}
+\PP(\mathcal F)\le Cu^2T^{-2/15}.
+\end{equation}
+
+\emph{The average over the labels: lower bound for $p\in K$.} Cut the times $0,\dots,T^+-1$ into $\lfloor T^+/T\rfloor$ windows of length $T$ and a remainder. For a window $\mathcal I$ let $G_{\mathcal I}=\spn\{A_sv:s\in\mathcal I\}$. The process $A_s$ has stationary increments and the law of the walk of the old comb, so $\EE\dim G_{\mathcal I}\ge\rho T$ by \eqref{hyp}. For the mark number $k$, which belongs to an excursion $s_k<T^+$, let $\mathcal I$ be the window or the remainder that contains $s_k$, and let
+\[ F_k=\spn\{A_sv:\ s\in\mathcal I,\ s\ge s_k,\ k(s)=k\}. \]
+These are the observations after this mark and before the next one, in the same window. Each $s\in\mathcal I$ that is not before the first mark in $\mathcal I$ belongs to exactly one $F_k$. So
+\begin{equation}\label{windows}
+\sum_k\dim F_k\ \ge\ \sum_{\mathcal I}\big(\dim G_{\mathcal I}-e_{\mathcal I}\big),
+\end{equation}
+where the sum on the right is over the windows, and $e_{\mathcal I}$ is the number of times in $\mathcal I$ before the first mark in $\mathcal I$. An excursion has a mark with probability $\omega(p)u/T\ge\kappa u/T$, so $\EE e_{\mathcal I}\le1+T/(\kappa u)$, and $\sum_{\mathcal I}\EE e_{\mathcal I}\le T+T^+/(\kappa u)$.
+
+By \eqref{tri}, outside $\mathcal F$ the span of the vectors $Z_sv$ has at least the dimension of $\sum_kM_kF_k$. We apply Lemma \ref{ranklemma} with $\beta_k=\beta^{(k)}\alpha_k^{-1}$. We have $\dim F_k\le T$. The map $\beta^{(k)}$ is uniform and independent of $F_k$ and $\alpha_k$. A given nonzero vector lies in the kernel of $\beta_k$ with probability $2^{-\dim S_*}$. So by \eqref{mstar} the map $\beta_k$ is not injective on $F_k$ with probability at most $2^T2^{-2T}=2^{-T}$. Let $\mathcal F'$ be the union of $\mathcal F$ and the event that this happens for some $k\le T^+$. Then $\PP(\mathcal F')\le\PP(\mathcal F)+T^+2^{-T}$ satisfies \eqref{exception} too. The bracket in Lemma \ref{ranklemma} is nondecreasing in $k$. For $k+1=N$ its mean is at most $\delta N\dim S_*\le4\delta NT$ by \eqref{defect}. Outside $\mathcal F'$ the number of marks is at most $N-1$. So outside $\mathcal F'$
+\[ \dim\spn\{Z_sv:s<T^+\}\ \ge\ \sum_{\mathcal I}(\dim G_{\mathcal I}-e_{\mathcal I})-\mathcal D, \]
+with a variable $\mathcal D\ge0$ of mean at most $4\delta NT$. On $\mathcal F'$ the left-hand side is at least $\sum_{\mathcal I}\dim G_{\mathcal I}-T^+$. We take expectations. Here the expectations of $e_{\mathcal I}$ and $\mathcal D$ are over the whole probability space, so we need no independence between $G_{\mathcal I}$ and the other variables. With $\sum_{\mathcal I}\EE\dim G_{\mathcal I}\ge\rho(T^+-T)$ and $N\le4uT^+/T+2$ we obtain, on average over the labels,
+\begin{equation}\label{avgK}
+\EE_p\dim\spn\{Z_sv:s<T^+\}\ \ge\ \Big(\rho-\frac{2T}{T^+}-\frac1{\kappa u}-16\delta u-\frac{8\delta T}{T^+}-Cu^2T^{-2/15}\Big)T^+ .
+\end{equation}
+In a special stage $1/(\kappa u)=\eps/8$ and $16\delta u<\eps/8$. In an ordinary stage $1/(\kappa u)=T^{-1/100}/\kappa$ and $\delta=2^{-3N}$. In both cases, for $T\ge T_\circ$ the expression in brackets is at least $\rho-\eps/3$.
+
+\emph{The average over the labels: upper bound for $p\in I$.} This concerns special stages. By \eqref{tri}, outside $\mathcal F$
+\[ \sum_{s<T^*}Z_sW\ \subset\ W\oplus\sum_{i=0}^{k(T^*)}R_iS_* . \]
+The number $k(T^*)$ is independent of the walk $R_i$, and outside $\mathcal F$ we have $k(T^*)+1\le N$. By \eqref{loss}, for each $n\le N$ the mean of $\dim\sum_{i<n}R_iS_*$ is at most $(n_0+\delta n)\dim S_*$. On $\mathcal F$ we use the trivial bound $\dim W+\dim D'$. So on average over the labels
+\begin{equation}\label{avgI}
+\EE_p\dim\sum_{s<T^*}Z_sW-\dim W\ \le\ 4T\Big(n_0+\delta+\frac{9\delta uT^*}{8T}\Big)+200uT^+\cdot Cu^2T^{-2/15}.
+\end{equation}
+We divide by $T^*$. The term with $\delta u$ gives $\frac92\delta u<\eps/6$. The other terms tend to $0$ as $T\to\infty$, because $T/T^*\to0$ and $T^+T^{-2/15}/T^*=O(T^{1/20-2/15})$. So for $T\ge T_\circ$ the right-hand side is at most $\frac\eps3T^*$.
+
+\emph{One choice of the labels for all $p$.} For fixed labels put
+\[ \Phi(p)=\frac1{T^+}\EE_p\dim\spn\{Z_sv:s<T^+\},\qquad \Psi(p)=\frac1{T^*}\Big(\EE_p\dim\sum_{s<T^*}Z_sW-\dim W\Big). \]
+We have shown that the average over the labels of $\Phi(p)$ is at least $\rho-\eps/3$ for $p\in K$, and the average of $\Psi(p)$ is at most $\eps/3$ for $p\in I$. We always have $0\le\Phi\le1$ and $0\le\Psi\le\dim D'/T^*\le200uT^+/T^*$.
+
+First we bound the deviation for one $p$. If we change the label of one tooth, then the path of the site chain does not change, and the two dimensions change only if one of the first $T^+$, respectively $T^*$, excursions visits the tip of this tooth. By \eqref{wbound} this has probability at most $8uT^+/(JT)$, respectively $8uT^*/(JT)$. So $\Phi(p)$ and $\Psi(p)$ change by at most $1600u^2T^+/(JT)$. There are $2J$ independent labels, and
+\[ 2J\Big(\frac{1600u^2T^+}{JT}\Big)^2\le Cu^4T^{1/5-1/3}=Cu^4T^{-2/15}. \]
+By McDiarmid's inequality \cite{McD}, for each $p$ the probability that $\Phi(p)$, or $\Psi(p)$, differs from its average by more than $\eps/3$ is at most $2\exp(-c\,\eps^2u^{-4}T^{2/15})$. In an ordinary stage $\eps^2u^{-4}T^{2/15}=T^{1/12}$. In a special stage $\eps$ and $u$ are fixed. So for $T\ge T_\circ$ this probability is at most $2\exp(-cT^{1/12})$.
+
+Next we bound the change in $p$, for fixed labels. The words of the excursions do not change in law if we cut off the spine to the left of the root and to the right of the last attachment point, and replace the steps to the removed sites by holding steps. The rest of the comb has at most $T^{3/4}+1+T^2+2Jl\le2T^2$ sites. Its site chain has a symmetric transition matrix, so the expected return time to the root is the number of sites, and $T^+$ excursions take at most $2T^2T^+$ steps on average. Couple the steps for $p$ and $p'$ such that at each time they differ with probability at most $|p-p'|$. Then the two chains, and all their letters, agree during the first $T^+$ excursions, except on an event of probability at most $2T^2T^+|p-p'|$. So $|\Phi(p)-\Phi(p')|$ and $|\Psi(p)-\Psi(p')|$ are at most
+\[ \Big(1+\frac{200uT^+}{T^*}\Big)\,2T^2T^+\,|p-p'|\ \le\ T^4\,|p-p'| . \]
+
+Choose finite sets in $K$ and in $I$ such that each point of $K$, respectively $I$, has a distance of at most $\eps T^{-4}/3$ from the set. At most $CT^4/\eps\le T^5$ points suffice. The probability that $\Phi$ or $\Psi$ deviates by more than $\eps/3$ at one of these points is at most $4T^5\exp(-cT^{1/12})<1$. So there is a choice of the labels without such a deviation. For this choice $\Phi\ge\rho-\eps$ on $K$ and $\Psi\le\eps$ on $I$. This proves (a) and (b).
+
+All conditions on $T$ depended only on $K$ and, for special stages, on $\eps,I,\lambda$. They did not depend on $W$, on $\rho$ or on the old labels.
+\end{proof}
+
+\subsection{The seed}\label{seed}
+The first stage needs a finite comb whose root vector has a positive rate up to a large time. Let $\mathfrak T=\Z/2*\Z/2*\Z/2$, with generators $t_1,t_2,t_3$ of order two. Take a comb with three blue teeth whose lengths, attachment points and mutual distances are larger than $m+2$. First let the three labels act on the basis vectors $e_h$, $h\in\mathfrak T$, by $e_h\mapsto e_{t_ih}$. Then $Z_se_1=e_{\mathfrak z_s}$, where $\mathfrak z_s$ is a random walk on $\mathfrak T$. Let $\vartheta_p$ be its step law, that is, the law of the word of an excursion. It is symmetric, because the site chain is reversible and the reversed excursion has the inverse word.
+
+For each $i$ there is a fixed path from the root to the tip of $i$, one application of the label, and the path back. So there is a $c_0>0$ with $\vartheta_p(t_i)\ge c_0$ for all $p\in K$ and $i=1,2,3$. Let $|h|$ be the word length, and let $\Theta f(h)=\frac13\sum_if(ht_i)$ be the convolution operator of the uniform law on $\{t_1,t_2,t_3\}$. For $h\ne1$ exactly one of the $ht_i$ is shorter than $h$. So the positive function $f(h)=2^{-|h|/2}$ satisfies $\Theta f\le\frac{2\sqrt2}3f$, with equality for $h\ne1$. By Schur's test the symmetric operator $\Theta$ has norm at most $2\sqrt2/3<1$ on $\ell^2(\mathfrak T)$. So the convolution operator of $\vartheta_p$ has norm at most $1-2\rho_0$, with $2\rho_0=3c_0(1-2\sqrt2/3)>0$. Hence $\sum_{s\ge0}\PP(\mathfrak z_s=1)\le1/(2\rho_0)$, and the walk $\mathfrak z_s$ never returns to $1$ with probability at least $2\rho_0$. We count each value of $\mathfrak z_s$ at its last occurrence and obtain
+\[ \EE_p|\{\mathfrak z_s:0\le s<n\}|\ge2\rho_0n\qquad(n\ge1,\ p\in K). \]
+
+Now fix a time $T_0$. After each application of a label, the chain reaches the root before the next application with a probability that is bounded below for $p\in K$. So the number of letters in an excursion has a geometric tail, uniformly in $p\in K$. Choose $r$ such that the first $T_0$ excursions have more than $r$ letters in total with probability at most $\rho_0$. Let $D_0$ have the basis $e_h$, where $h$ runs through the elements of $\mathfrak T$ of word length at most $r$. Let the label of the tooth $i$ map $e_h$ to $e_{t_ih}$ if $t_ih$ has word length at most $r$, and let it fix $e_h$ otherwise. This is an involution. If the first $T_0$ excursions have at most $r$ letters, then the vectors $Z_se_1$ for $s<T_0$ are the same as before. So with $v=e_1$
+\begin{equation}\label{seedrate}
+\EE_p\dim\spn\{Z_sv:0\le s<T_0\}\ge2\rho_0T_0-\rho_0T_0=\rho_0T_0\qquad(p\in K).
+\end{equation}
+The number $\rho_0$ depends on $K$, on $m$ and on the three teeth, but not on $T_0$.
+
+\subsection{Proof of Proposition \ref{dich}}
+Start with the seed. Choose a sequence $(\eps_j,I_j,\lambda_j)_{j\ge1}$ such that each pair of a countable family as in Lemma \ref{admissible} occurs infinitely often among the $(I_j,\lambda_j)$, and such that $\eps_j\to0$ and $\sum_j\eps_j\le\rho_0/4$. The set $(0,1)\setminus K$ is not empty, so there are admissible pairs.
+
+Let $T_i=\lfloor T_{i-1}^{11/10}\rfloor$ for $i\ge1$. Choose $T_0$ so large that $T_0\ge T_\circ(K)$, that $\sum_{i\ge0}T_i^{-1/200}\le\rho_0/4$, that all lengths and distances in the batches are larger than $m$, and that the seed satisfies the conditions on attachment points and sites in Proposition \ref{onestage} for $T=T_0$. Then fix $D_0$ and $v$ as in \eqref{seedrate}.
+
+At stage $i\ge1$ we apply Proposition \ref{onestage} with $T=T_{i-1}$ and $W=W_{i-1}$, and we call the new space $D_i$. The stage is ordinary, except that the special stages for $(\eps_1,I_1,\lambda_1)$, $(\eps_2,I_2,\lambda_2)$, \dots{} are inserted in this order. The special stage for $(\eps_j,I_j,\lambda_j)$ takes place at the first later stage $i$ with
+\begin{equation}\label{wait}
+T_{i-1}\ge T_\circ(K,\eps_j,I_j,\lambda_j)\qquad\text{and}\qquad\dim W_{i-1}\le\eps_jT_{i-1}^*,\qquad T_{i-1}^*:=\lfloor T_{i-1}^{21/20}\rfloor .
+\end{equation}
+Such a stage exists. Indeed $u\le T^{1/100}$ in all stages, so $\dim W_{i-1}\le\dim D_0+200\sum_{h<i}T_{h}^{101/100}\le\dim D_0+CT_{i-1}^{101/100}$, and $101/100<21/20$.
+
+We check that the hypotheses of Proposition \ref{onestage} pass to the next stage. The new attachment points are at most $T_{i-1}^{3/4}\le\frac12T_i^{3/4}$. The new teeth have $2Jl\le T_{i-1}^{7/4}$ sites, so the total number is at most $T_{i-1}^2+T_{i-1}^{7/4}\le T_i^2$. And \eqref{hyp} holds with
+\[ \rho_i\ge\rho_0-\sum_{h\ge0}T_h^{-1/200}-\sum_j\eps_j\ge\rho_0/2 . \]
+
+In the limit we get a comb with infinitely many teeth of each colour and the fibre $D=\bigoplus_{i\ge0}D_i$. A label of stage $i$ acts on $W_{i-1}\oplus D_i=W_i$ by \eqref{label}, and it is the identity on $D_h$ for $h>i$. So (L1) and (L2) hold. The gaps and lengths of the batches tend to infinity, and all are larger than $m$. So the comb is sparse and $m$-separated.
+
+\emph{Proof of} (a). Let $p\in K$. All labels act on the quotient $W_i=D/D_{>i}$, and the labels of later stages act trivially on it. By Lemma \ref{word} the image of the walk $Z_s$ in $\GL(W_i)$ is the walk of the finite comb of stage $i$. So $\EE_p\dim\spn\{Z_sv:s<T_i\}\ge\rho_iT_i\ge\frac12\rho_0T_i$ for every $i$. By Lemma \ref{rank}(a) the rate is nonincreasing, so $\EE_p\dim\spn\{Z_sv:s<n\}\ge\frac12\rho_0n$ for all $n$.
+
+\emph{Proof of} (b). Let $p\in(0,1)\setminus K$ and $h\ge0$. The point $p$ lies in the interval $I_j$ for infinitely many $j$. Let $i>h$ be the stage of such a special stage $j$, and write $T=T_{i-1}$ and $T^*=T^*_{i-1}$. For the finite comb of stage $i$, Proposition \ref{onestage}(b) and \eqref{wait} give
+\[ \EE_p\dim\sum_{s<T^*}Z_sW_{i-1}\le2\eps_jT^* . \]
+Now we compare with the full comb. An excursion visits the tip of a given tooth $j'$ with probability at most $w_{j'}$. By \eqref{wbound}, one of the first $T^*$ excursions visits the tip of a tooth of a later stage with probability at most
+\[ T^*\sum_{g>i}2J_g\cdot\frac{8u_g}{J_gT_{g-1}}\le16\,T^*\sum_{g\ge i}T_g^{-99/100}\le32\,T^*T_i^{-99/100}, \]
+where $J_g,u_g$ are the parameters of stage $g$. Since $T^*\le T^{1.05}$ and $T_i^{99/100}\ge\frac12T^{1.089}$, this tends to $0$ as $i\to\infty$. If no such visit occurs, then $Z_s$ for $s<T^*$ is a product of letters of the first $i$ stages, and it acts on $W_h\subset W_{i-1}$ as in the finite comb. Otherwise the dimension of $\sum_{s<T^*}Z_sW_h$ is at most $T^*\dim W_h$. So
+\[ \frac1{T^*}\EE_p\dim\sum_{s<T^*}Z_sW_h\le2\eps_j+o(1) \]
+along infinitely many stages. The left-hand side is the rate of $W_h$ at the time $T^*$. By Lemma \ref{rank}(a) this rate is nonincreasing, so it tends to $0$. This completes the proof of Proposition \ref{dich} and of Theorem \ref{main}.\qed
+\section{Proofs of the corollaries}\label{corollaries}
+
+Corollary \ref{weights} was deduced in the introduction.
+
+\begin{proof}[Proof of Corollary \ref{simple}]
+Let $\Gamma$ be the group of Theorem \ref{main} for $B=\{1/2\}$. Let $A=(\Z/2)^8$, and consider the group $\Gamma\times A$. For each element $g$ of $\{1,s_1,\dots,s_9\}$ choose subsets $A_1(g)\subset A_2(g)\subset A_3(g)$ of $A$ with the following numbers of elements:
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+ & $A_1(g)$ & $A_2(g)$ & $A_3(g)$\\
+\midrule
+$g=s_1$ & $1$ & $2$ & $2$\\
+$g=s_i$, $2\le i\le9$ & $2$ & $2$ & $4$\\
+$g=1$ & $79$ & $110$ & $158$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Choose the sets $A_k(1)$ in $A\setminus\{0\}$, which has $255$ elements, and such that $A_1(1)$ contains a basis of $A$. Let $S_k$ be the set of all pairs $(g,a)$ with $a\in A_k(g)$. Then $S_1\subset S_2\subset S_3$, and the sets have $96$, $128$ and $192$ elements. All elements are involutions. The set $S_1$ generates $\Gamma\times A$, because it contains the pairs $(1,a)$ for a basis of $A$, and for each $i$ a pair with first component $s_i$.
+
+The image in $\Gamma$ of the uniform law on $S_k$ is $\nu_{1/3}$ for $k=1,3$ and $\nu_{1/2}$ for $k=2$. For $\nu_{1/3}$ the weights of $s_1$, $s_i$ and $1$ are $1/96$, $2/96$ and $79/96$. For $\nu_{1/2}$ they are $1/64$, $1/64$ and $55/64$. The entropy of the walk on $\Gamma\times A$ at time $n$ and the entropy of its image in $\Gamma$ differ by at most $\log|A|$. So both walks have the same asymptotic entropy. By Theorem \ref{main} it is $0$ for $k=1,3$ and positive for $k=2$. Now Theorem \ref{kv} gives the first claim.
+
+Add the elements of $S_2\setminus S_1$ to $S_1$ one at a time. At some moment the Cayley graph is Liouville before the addition and not Liouville after it. In the same way, between $S_2$ and $S_3$ there is an addition after which the Cayley graph is Liouville again.
+\end{proof}
+
+\begin{proof}[Proof of Corollary \ref{finite}]
+Take the comb $Y$ of Proposition \ref{dich} for $K=\{1/2\}$, constructed in Section \ref{tower}, and let $\Gamma$ be the group of this one comb. Section \ref{combs} applies to it with $B=\{1/2\}$.
+
+\emph{Infinite group.} Give the rate $1$ to $s_2,\dots,s_9$ and the rate $r\in\{1,1+\eps\}$ to $s_1$. The position at time $t$ is $\mathsf X_{\mathcal N}$, where $\mathsf X_n$ is the walk whose steps have the law proportional to the rates, and $\mathcal N$ is an independent Poisson variable of mean $(8+r)t$. The harmonic functions of $\mathsf X$ are those of $\nu_p$ with $p/(1-p)=r$. So by Theorems \ref{main} and \ref{kv} the asymptotic entropy $h_r$ of $\mathsf X$ is positive for $r=1$ and zero for $r=1+\eps$. The entropy $H_r(t)$ of the position at time $t$ satisfies
+\[ \EE\big[\Ent(\mathsf X_n)|_{n=\mathcal N}\big]\le H_r(t)\le\EE\big[\Ent(\mathsf X_n)|_{n=\mathcal N}\big]+\Ent(\mathcal N). \]
+Since $\Ent(\mathsf X_n)/n\to h_r$ and $\Ent(\mathcal N)=O(\log t)$, we get $H_r(t)/t\to(8+r)h_r$. So we can fix a time $t$ with $H_{1+\eps}(t)<\frac\eta2H_1(t)$.
+
+\emph{Finite groups.} We approximate $\Gamma$ by finite groups with nine generators. For $i\ge1$ keep only the teeth of the seed and of the first $i$ stages, and replace the fibre $D$ by its quotient $W_i$. Replace the spine by a cycle: take the sites $-b,\dots,b'$ with $b$ even and $b'$ odd, and let $s_7$ exchange $b'$ and $-b$. We choose $b$ and $b'$ so large that at least $i$ sites to the left of the root and at least $i$ sites to the right of the last attachment point have no teeth. The nine generators act on the functions on this finite set of sites with values in $W_i$. They generate a finite group $\Gamma_i$.
+
+Let $n\ge1$. We claim that for all large $i$ two words of length at most $n$ in the generators are equal in $\Gamma_i$ if and only if they are equal in $\Gamma$. It is enough to show that a word $w$ of length at most $2n$ is trivial in $\Gamma_i$ if and only if it is trivial in $\Gamma$. If $w$ is not trivial in $\Gamma$, then it moves some site, or it acts nontrivially on some fibre $D$, and then also on the quotient $W_i$ for all large $i$. This is visible in $\Gamma_i$ for large $i$. There are finitely many words $w$. Conversely let $w$ be trivial in $\Gamma$. The action of $w$ over a site is determined by the ball of radius $2n+1$ about it, with the names of the generators and the labels. For large $i$ the gap between the last retained attachment point and the next one in $Y$ is larger than $4n+4$. So each such ball in the finite system also occurs in $Y$, with labels acting on the quotient $W_i$. This includes the balls that contain the closing edge of the cycle. For large $i$ they contain neither the root nor a site of a tooth, and they occur on the negative half of the spine. So $w$ is trivial in $\Gamma_i$.
+
+\emph{Conclusion.} Let $H_r^{(i)}(t)$ be the entropy at time $t$ for the group $\Gamma_i$. For large $i$ the laws of the position given $\mathcal N\le n$ have the same entropy in $\Gamma_i$ and in $\Gamma$. If $\mathsf p_n=\PP(\mathcal N>n)$, then conditioning on whether $\mathcal N>n$ shows that $|H_r^{(i)}(t)-H_r(t)|$ is at most the entropy of the indicator of $\{\mathcal N>n\}$ plus
+\[ \mathsf p_n\Ent(\mathcal N\mid\mathcal N>n)+(\log9)\,\EE[\mathcal N\mathbf1_{\mathcal N>n}] . \]
+This bound does not depend on $i$, and it tends to $0$ as $n\to\infty$. So $H^{(i)}_r(t)\to H_r(t)$ as $i\to\infty$ for both values of $r$. For large $i$ the group $\Gamma_i$ has the claimed property. The nine generators are distinct in $\Gamma_i$ for large $i$, because they are distinct in $\Gamma$.
+\end{proof}
+
+\section{Limits and open questions}\label{remarks}
+
+\emph{The groups.} The group $\Gamma$ is made for this problem. It depends on the set $B$. The labels on the teeth are chosen from random samples, and we only prove that a good choice exists. So we do not have an explicit example. The theorem says nothing about finitely presented groups, about linear groups, or about other natural classes. If $B$ is neither empty nor all of $(0,1)$, then $\Gamma$ is not linear over a field of positive characteristic, by the theorem of Erschler and Frisch \cite{EF}. By Gournay's theorem \cite{Go}, the centraliser of an involution whose addition changes the Liouville property is not a recurrent set.
+
+\emph{Questions.} We do not know the answers to the following questions.
+\begin{enumerate}
+\item Is there a finitely presented group on which the Liouville property depends on the generating set? Is there a torsion-free one?
+\item Is the Liouville property stable for finitely generated solvable groups?
+\item Is there an explicit group, given by a rule for the labels, that has the property of Corollary \ref{simple}?
+\end{enumerate}
+
+\emph{Why permutations are not enough.} One could hope to replace the linear maps of Section \ref{separation} by permutations. Suppose that $V$ has a basis that all steps permute, and that $S$ is spanned by a subset $A$ of this basis. We show that for $0<x,x'<1$ and $n\ge2$
+\begin{equation}\label{perm}
+r_x(n)\le8c\,r_{x'}(n),\qquad c=\max\Big(\frac x{x'},\frac{1-x}{1-x'}\Big).
+\end{equation}
+So for fixed $x\ne x'$ and small $\delta$ no such system has $r_x(n)\ge1-\delta$ and $r_{x'}(n)\le\delta$, and a separation as in Proposition \ref{sep} is impossible.
+
+To prove \eqref{perm}, note that $\rk_n(S)$ is the mean number of basis vectors in $\bigcup_{t<n}X_tA$. The steps are involutions, so they move the basis vectors by a chain with a symmetric transition matrix $P_x$. We count each vector at its last occurrence, as in the proof of Lemma \ref{range}, and obtain $\rk_n(S)=\sum_{m<n}f_x(m)$ with $f_x(m)=\sum_{a\in A}\PP_a(\tau>m)$, where $\tau$ is the first positive time at which the chain is in $A$. Let $z=1-1/n$ and $s_x=\sum_{m\ge0}z^mf_x(m)$. Then $\rk_n(S)\le4s_x$, because $z^{-n}\le4$. Since $f_x$ is nonincreasing, the terms with $m\ge n$ contribute at most $nf_x(n-1)\le\rk_n(S)$ to $s_x$. So $s_x\le2\rk_n(S)$.
+
+Let $h(y)=\EE_yz^\sigma$, where $\sigma\ge0$ is the first time at which the chain is in $A$. Then $h=1$ on $A$, and $(1-zP_x)h$ is $0$ outside $A$ and $1-\EE_az^\tau$ at $a\in A$. So among all functions $f$ with $f=1$ on $A$, the function $h$ minimizes $\langle f,(1-zP_x)f\rangle$, and the minimum is $\sum_{a\in A}(1-\EE_az^\tau)=s_x/n$. Finally
+\[ \langle f,(1-zP_x)f\rangle=\frac{\|f\|^2}n+z\,x\,\langle f,(1-P_{\mathrm{red}})f\rangle+z(1-x)\,\langle f,(1-P_{\mathrm{blue}})f\rangle , \]
+where $P_{\mathrm{red}}$ and $P_{\mathrm{blue}}$ are the transition matrices of the two colours. All three terms are nonnegative, so this is at most $c$ times the same expression for $x'$. So $s_x\le c\,s_{x'}$, and \eqref{perm} follows.
+
+\section*{Acknowledgments}
+This work was produced with material assistance from Beyond, a research system operated by Nth Research Collective. Beyond assisted with the search for the construction, the development and checking of the proofs, the literature search and the text. The author accepts full responsibility for all mathematical claims and proofs. This preprint has not been peer reviewed.
+
+\begin{thebibliography}{99}
+\bibitem{Be} I. Benjamini, \emph{Instability of the Liouville property for quasi-isometric graphs and manifolds of polynomial volume growth}, J. Theoret. Probab. 4 (1991), 631--637.
+\bibitem{BLS} I. Benjamini, R. Lyons, O. Schramm, \emph{Percolation perturbations in potential theory and random walks}, in: Random Walks and Discrete Potential Theory (Cortona, 1997), Sympos. Math. 39, Cambridge Univ. Press, 1999, 56--84; arXiv:math/9804010.
+\bibitem{BR} I. Benjamini, D. Revelle, \emph{Instability of set recurrence and Green's function on groups with the Liouville property}, Potential Anal. 34 (2011), 199--206; arXiv:math/0310258.
+\bibitem{De} Y. Derriennic, \emph{Quelques applications du th\'eor\`eme ergodique sous-additif}, Ast\'erisque 74 (1980), 183--201.
+\bibitem{Er} A. Erschler, \emph{On continuity of range, entropy and drift for random walks on groups}, in: Random Walks, Boundaries and Spectra, Progr. Probab. 64, Birkh\"auser, Basel, 2011, 55--64.
+\bibitem{EF} A. Erschler, J. Frisch, \emph{Poisson boundary of group extensions}, arXiv:2206.11111v3 (2025).
+\bibitem{FF} B. Forghani, J. Frisch, \emph{Non-stability of Liouville measures under convex combinations}, arXiv:2602.01318 (2026).
+\bibitem{Go} A. Gournay, \emph{Harmonic projections, recurrent extensions and stability of the Liouville property}, arXiv:2602.00187v2 (2026).
+\bibitem{HK} J. Hermon, G. Kozma, \emph{Sensitivity of mixing times of Cayley graphs}, Canad. J. Math. 76 (2024), 1400--1431; arXiv:2008.07517.
+\bibitem{Ka} V. A. Kaimanovich, \emph{Thompson's group $F$ is not Liouville}, in: Groups, Graphs and Random Walks, London Math. Soc. Lecture Note Ser. 436, Cambridge Univ. Press, 2017, 300--342; arXiv:1602.02971.
+\bibitem{KV} V. A. Kaimanovich, A. M. Vershik, \emph{Random walks on discrete groups: boundary and entropy}, Ann. Probab. 11 (1983), 457--490.
+\bibitem{LP} R. Lyons, Y. Peres, \emph{Probability on Trees and Networks}, Cambridge Univ. Press, 2016.
+\bibitem{LW} R. Lyons, G. White, \emph{Monotonicity for continuous-time random walks}, Ann. Probab. 51 (2023), 1112--1138; arXiv:2109.10386.
+\bibitem{TL} T. Lyons, \emph{Instability of the Liouville property for quasi-isometric Riemannian manifolds and reversible Markov chains}, J. Differential Geom. 26 (1987), 33--66.
+\bibitem{McD} C. McDiarmid, \emph{On the method of bounded differences}, in: Surveys in Combinatorics, 1989, London Math. Soc. Lecture Note Ser. 141, Cambridge Univ. Press, 1989, 148--188.
+\bibitem{Ni} W. Nilsson, \emph{Stability of the Liouville property for nilpotent-by-abelian and linear groups}, certXiv:2612.00072v2 (2026).
+\bibitem{SC} L. Saloff-Coste, \emph{Analysis on Riemannian co-compact covers}, Surv. Differ. Geom. 9 (2004), 351--384.
+\bibitem{Si} E. Silva, \emph{Continuity of asymptotic entropy on wreath products}, J. Reine Angew. Math. (2026), doi:10.1515/crelle-2026-0030; arXiv:2501.01712.
+\bibitem{Ve} A. M. Vershik, \emph{Dynamic theory of growth in groups: entropy, boundaries, examples}, Russian Math. Surveys 55 (2000), 667--733.
+\end{thebibliography}
+\end{document}
