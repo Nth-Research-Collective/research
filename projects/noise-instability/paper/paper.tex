@@ -1,0 +1,681 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,margin=1.1in]{geometry}
+\usepackage{amssymb,mathtools,microtype,booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[hidelinks,pdftitle={Noise-induced instability of a fixed polynomial system is undecidable},pdfauthor={Ian D'Ambrosio}]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\numberwithin{equation}{section}
+
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\Dis}{\mathcal D}
+\newcommand{\rot}{\partial_{\circlearrowleft}}
+\newcommand{\codeurl}{\href{https://github.com/Nth-Research-Collective/research/tree/main/projects/noise-instability}{\texttt{github.com/Nth-Research-Collective/research/tree/main/projects/noise-instability}}}
+\renewcommand{\Re}{\operatorname{Re}}
+
+\title[Noise-induced instability of a polynomial system is undecidable]{Noise-induced instability of a fixed\\ polynomial system is undecidable}
+\author[Ian D'Ambrosio]{Ian D'Ambrosio\\ Nth Research Collective}
+\thanks{Email: \texttt{ian@nthresearch.org}}
+\date{25 December 2026}
+\subjclass[2020]{60H10, 60J60, 03D35, 37H30}
+\keywords{stochastic differential equation, additive noise, exponential ergodicity, explosion, undecidability, Lyapunov function}
+
+\begin{document}
+\begin{abstract}
+Additive noise can destroy the stability of a globally stable system: Scheutzow gave a planar example in 1993. We show that no algorithm can predict this from the strength of the noise, even for one fixed system. We construct a vector field $b$ on some $\R^d$, with polynomial coordinates and rational coefficients, whose origin is globally asymptotically stable, such that the following holds for the equation $dS=b(S)\,dt+\frac1n\,dB$ with a standard Brownian motion $B$. For every integer $n\ge1$ the solution either converges exponentially fast to a unique equilibrium law, or tends to infinity almost surely from every starting point; and no algorithm decides from $n$ which of the two happens. For a second fixed polynomial field, also with a globally asymptotically stable origin, no algorithm decides from $n$ between exponential convergence to equilibrium and explosion in finite time with positive probability. The behaviour at $1/n$ persists for all noise strengths within $1/(1000n^2)$ of $1/n$. The proof is an explicit construction. The system measures the variance of its own noise through an exact cancellation in It\^o's formula, and it tests integrality with linear resonators. The estimates and the deduction of the theorems are verified in Lean~4, with six theorems taken as named hypotheses; four of them are standard, and the paper proves the other two.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let $b$ be a polynomial vector field on $\R^d$ and let $B$ be a standard Brownian motion in $\R^d$. We study the equation
+\begin{equation}\label{sde}
+dS_t=b(S_t)\,dt+\sigma\,dB_t,\qquad S_0=x .
+\end{equation}
+The number $\sigma$ is the strength of the noise. Suppose that the origin is \emph{globally asymptotically stable} for $S'=b(S)$: it is an equilibrium, it is Lyapunov stable, and every solution exists for all times and converges to it. Noise need not respect this. In 1993 Scheutzow \cite{Sch} gave a planar system with a globally asymptotically stable equilibrium that becomes explosive under additive white noise. So a stable system and a noise strength lead to a question: does the noisy system settle in an equilibrium law, or does the noise drive it to infinity? We show that for one fixed system, with the noise strength as the only input, no algorithm answers this question.
+
+\subsection{Results}\label{results}
+For a continuous path $w\colon[0,\infty)\to\R^d$ with $w_0=0$, the equation $S_t=x+\int_0^tb(S_s)\,ds+w_t$ has a unique solution on a maximal interval $[0,\tau)$ with $0<\tau\le\infty$, and $|S_t|\to\infty$ as $t\uparrow\tau$ if $\tau<\infty$. We use this with $w=\sigma B$ and call the random time $\tau$ the \emph{lifetime}. For Borel sets $A$ let $p_t(x,A)=\PP_x(t<\tau,\ S_t\in A)$.
+
+\begin{definition}\label{defs}
+The diffusion \eqref{sde}
+\begin{itemize}
+\item \emph{does not explode} if $\tau=\infty$ almost surely, for every $x$;
+\item is \emph{exponentially ergodic} if it does not explode, there is exactly one invariant probability measure $\pi$, and there are $C,\kappa>0$ and $m\in\N$ with
+\[|p_t(x,A)-\pi(A)|\le C(1+|x|)^m e^{-\kappa t}\qquad\text{for all }t\ge0,\ x\in\R^d\text{ and Borel sets }A;\]
+\item \emph{escapes} if for every $x$, almost surely, $\tau=\infty$ and $|S_t|\to\infty$ as $t\to\infty$;
+\item \emph{may explode} if $\PP_x(\tau<\infty)>0$ for every $x$.
+\end{itemize}
+\end{definition}
+
+An exponentially ergodic diffusion neither escapes nor may explode; see Section \ref{proofs}. Here $\N=\{0,1,2,\dots\}$, and a set $H\subseteq\N$ is \emph{computably enumerable} if some algorithm lists its elements.
+
+\begin{theorem}\label{windows}
+Let $H\subseteq\N$ be computably enumerable. There are $d\ge1$ and vector fields $b_0,b_1$ on $\R^d$, whose coordinates are polynomials with rational coefficients, with the following properties.
+\begin{enumerate}
+\item[(i)] The origin is globally asymptotically stable for $S'=b_0(S)$ and for $S'=b_1(S)$.
+\item[(ii)] The diffusion with drift $b_0$ does not explode, for every $\sigma\in\R$.
+\item[(iii)] Let $n\ge1$ and $|\sigma-\frac1n|\le\frac1{1000n^2}$. If $n\notin H$, then the diffusions with drift $b_0$ and $b_1$ are exponentially ergodic. If $n\in H$, then the diffusion with drift $b_0$ escapes and the diffusion with drift $b_1$ may explode.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}\label{undecidable}
+There are vector fields $b_0,b_1$ on some $\R^d$, whose coordinates are polynomials with rational coefficients, that satisfy \textup{(i)} and \textup{(ii)} of Theorem \ref{windows} and the following. For every integer $n\ge1$, at $\sigma=\frac1n$ the diffusion with drift $b_0$ either is exponentially ergodic or escapes, and the diffusion with drift $b_1$ either is exponentially ergodic or may explode; in both cases exactly one alternative holds. No algorithm decides from $n$ which alternative holds, for $b_0$ or for $b_1$.
+\end{theorem}
+
+Theorem \ref{undecidable} follows from Theorem \ref{windows} with a set $H$ that is computably enumerable and not computable, such as the halting set. Such a set and its complement are infinite. So the long-time behaviour of the fixed system changes infinitely often as the noise strength tends to $0$. The input is not required with infinite precision: the behaviour is the same on a window around $\frac1n$ whose width is known in advance.
+
+\begin{remark}[Limits]\label{limits}
+The dimension is $d=3k+5$, where $k$ is the number of variables of a Diophantine representation of $H$, and the degrees of $b_0$ and $b_1$ are large. We do not know what happens for noise strengths outside the windows, except for (ii). We do not show that $b_1$ explodes with probability one.
+\end{remark}
+
+\subsection{The idea}\label{idea}
+By the theorem of Davis, Putnam, Robinson and Matiyasevich \cite{DPR,Mat} there is a polynomial $P\in\Z[\ell_1,\dots,\ell_k]$ such that
+\begin{equation}\label{dioph}
+n\in H\iff\text{there is }m\in\N^k\text{ with }m_1+1=n\text{ and }P(m)=0\qquad(n\ge1).
+\end{equation}
+Call such an $m$ a \emph{solution for $n$}. The state of our system contains a point $X=(a,x)\in\R^2\times\R^k$. We read real numbers from its direction,
+\[\lambda_j=\frac{x_j^2}{1+|a|^2}\qquad(1\le j\le k),\]
+and the system moves $X$ along its ray: outward if $\lambda$ passes a test, inward if not. A direction that passes the test is a channel to infinity. If no direction passes, everything returns to a bounded region. The test has three parts.
+
+\emph{Is $1+\lambda_1=1/\sigma$?} The system does not know $\sigma$, but it can measure it. Let $dZ=-\Gamma Z\,dt+\sigma\,dB$ and $u'=K(2\Gamma Z^2-u)$, where $\Gamma$ and $K$ are large and, for the moment, constant. It\^o's formula gives $d(KZ^2)=(-2\Gamma KZ^2+\sigma^2K)\,dt+2\sigma KZ\,dB$. So the drift of $u+KZ^2$ is $-K(u-\sigma^2)$: the term $2\Gamma KZ^2$ cancels exactly and the unknown variance $\sigma^2$ remains. Since $KZ^2$ is small most of the time, $u$ settles near $\sigma^2$. The test asks that $(1+\lambda_1)^2u$ is close to $1$.
+
+\emph{Is every $\lambda_j$ a natural number?} The point $a$ rotates fast. So $\zeta=(a_1+ia_2)^2/(1+|a|^2)$ is a clock: it runs around near the unit circle. We measure all frequencies relative to this clock. A linear oscillator $z_j$ with frequency $1+\lambda_j$ is driven by the force $\zeta/(1-q\zeta)=\zeta+q\zeta^2+q^2\zeta^3+\cdots$ with $q<1$ close to $1$. This force contains the frequencies $1,2,3,\dots$ with almost equal weights. The oscillator resonates exactly when $1+\lambda_j$ is close to one of them. In suitable units $|z_j|\approx1$ at resonance and $|z_j|\approx0$ away from it.
+
+\emph{Is $P(\lambda)=0$?} This is a polynomial expression in $\lambda$, which the system evaluates directly.
+
+If $m$ is a solution for $n$ and $\sigma=\frac1n$, then the direction $\lambda=m$ passes. If there is no solution, no direction passes, because $|P|\ge1$ at every integer point that is not a zero. Without noise $u$ tends to $0$, the first part of the test fails, and the origin is globally stable. The two fields have different radial speeds: outward motion is exponential for $b_0$ and reaches infinity in finite time for $b_1$.
+
+The proof has to control all auxiliary variables at once, on all of $\R^d$ and under noise that hits every coordinate. This is simple here for two reasons. The frequencies are constant along the rotation, and the oscillators are linear. So the steady response of an oscillator is an explicit series, the deviation from it contracts at an exact rate, and no averaging argument is needed.
+
+\begin{example}\label{ex}
+Let $k=1$ and $P(\ell_1)=\ell_1-2$, so $H\cap\{1,2,\dots\}=\{3\}$ and $d=8$. For $\sigma=\frac13$ the variance sensor settles near $u=\frac19$. The test $(1+\lambda_1)^2u=1$ selects $\lambda_1=2$, the oscillator with frequency $3$ resonates with $q^2\zeta^3$, and $P(2)=0$. So the cone $x_1^2=2(1+|a|^2)$ is a channel to infinity. For $\sigma=\frac12$ the test selects $\lambda_1=1$, where $P=-1$, and there is no channel.
+\end{example}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\small,>=Stealth,box/.style={draw,rounded corners=2pt,align=center,minimum height=10mm,inner sep=4pt}]
+\node[box] (X) at (0,0) {$X=(a,x)$\\ position};
+\node[box] (z) at (3.8,1.7) {$z_1,\dots,z_k$\\[2pt] oscillators};
+\node[box] (P) at (3.8,0) {$P(\lambda)$};
+\node[box] (u) at (3.8,-1.7) {$u$\\ variance sensor};
+\node[box] (Zn) at (0.2,-1.7) {$Z$\\ noise probe};
+\node[box] (f) at (7.4,0) {$f$\\ result of the test};
+\node[box] (y) at (10.4,0) {$y$\\ filter};
+\draw[->] (X.north) |- node[pos=0.75,above] {$\zeta$ and $\lambda$} (z.west);
+\draw[->] (X.east) -- node[above] {$\lambda$} (P.west);
+\draw[->] (Zn.east) -- (u.west);
+\draw[->] (z.east) -| (f.north);
+\draw[->] (P.east) -- (f.west);
+\draw[->] (u.east) -| (f.south);
+\draw[->] (f.east) -- (y.west);
+\draw[->] (y.north) -- (10.4,3.1) -- node[above] {outward if $y\approx1$, inward if $y\le1/4$} (-1.4,3.1) |- (X.west);
+\end{tikzpicture}
+\caption{The loop. The position $X$ gives the clock $\zeta$ and the numbers $\lambda_j$. The oscillators, the polynomial and the variance sensor test them. The filtered result $y$ moves $X$ along its ray.}\label{loop}
+\end{figure}
+
+\subsection{What was known}
+Scheutzow's example \cite{Sch} shows that additive noise can destabilize; other work studies noise that stabilizes explosive planar systems \cite{AKM,HM1} and the transition between the two in explicit families \cite{BHW}. In these papers the outcome is computed. For differential equations we are not aware of an undecidability statement about noise that stabilizes or destabilizes.
+
+Undecidability of stability is known for several classes of systems when \emph{the system is the input}: probabilistic cellular automata (Kurdyumov; see Bu\v{s}i\'c, Mairesse and Marcovici \cite{BMM}), the stability of an invariant measure of a cellular automaton under small noise (Marsan and Sablik \cite{MS}), constrained random walks (Gamarnik \cite{Ga}), the deterministic Skorokhod problem (Gamarnik and Katz \cite{GK}), positive recurrence of reflected Brownian motion in an orthant (conjectured in \cite{GK}; our preprint \cite{DA}, not peer reviewed, gives a proof), Hawkes processes with rectified intensities (Baeumer and Kresin \cite{BK}), and polynomial differential equations without noise (Korda \cite{Ko}; Shevchenko, J. Liu and X. Liu \cite{SLL}). In \cite{DA} the drift and the reflection carry the input and the noise is made negligible. Here the drift is fixed and the noise carries the input. For one fixed smooth differential equation without noise, blow-up in finite time is undecidable with the starting point as the input (Huynh \cite{Hu}).
+
+The logical form of our result, one fixed system with the noise as the only input, is not new. Douglas and Mghirbi \cite{DM} proved in November 2026 that there is one fixed cellular automaton on $\Z^6$ and there are disjoint computable windows of noise rates, accumulating at $0$, such that ergodicity in the $n$-th window is equivalent to halting on input $n$. Later versions of their work give such an automaton on the line and a lattice model of statistical mechanics whose only input is the temperature \cite{DM2}, and a related paper treats the storage of a qubit by fixed local circuits \cite{DM3}. The systems in \cite{DM,DM2} have infinitely many sites with finitely many states each, and the alternative to ergodicity or uniqueness is that several stationary laws exist or that convergence fails. The circuits in \cite{DM3} act on systems of growing size. Here the state space is $\R^d$, the noise is Brownian, and the alternative is escape to infinity or explosion. For stochastic differential equations we found no earlier statement of this form, with one fixed system and the noise strength as the only input.
+
+There are also positive results. On a compact space, the ergodic measures of a computable map with small random perturbations are computable for almost every size of the noise (Braverman, Grigo and Rojas \cite{BGR}). There is no conflict: our state space is not compact, and the question here is whether an equilibrium law exists at all.
+
+\subsection{Plan}
+Section \ref{system} defines the system and the order in which the constants are chosen. Section \ref{response} computes the steady response of the oscillators. Section \ref{penalty} constructs one function $\Psi\ge0$ that measures the deviation of all auxiliary variables from their targets and satisfies $\LL_\sigma\Psi\le-(\text{large})+C/r$ on all of $\R^d$, for every $\sigma$. Section \ref{test} shows that near the targets the test is correct. Sections \ref{penalty} and \ref{test} meet in Section \ref{lyap}, which gives a Lyapunov function if there is no solution for $n$, and a function that forces escape if there is one. Section \ref{nonoise} treats $\sigma=0$. Section \ref{laws} passes from these functions to the laws of the diffusions. Section \ref{proofs} proves the theorems. Section \ref{lean} describes the formal verification.
+
+\section{The system}\label{system}
+
+\subsection{Fixed data}
+Let $H$ be computably enumerable, and let $P\in\Z[\ell_1,\dots,\ell_k]$ satisfy \eqref{dioph}. A polynomial is Lipschitz on bounded sets with a polynomial constant. So there are $C_P\ge0$ and $h\in\N$ such that
+\begin{equation}\label{lip}
+|P(v)-P(w)|\le C_P\,\Lambda^h\max_j|v_j-w_j|\qquad\text{if }\Lambda\ge1\text{ and }|v_j|,|w_j|\le\Lambda\text{ for all }j.
+\end{equation}
+Fix natural numbers
+\begin{equation}\label{consts}
+c_0=1000k,\qquad p=h+1,\qquad c_1\ge\max(2c_0^2,\ 8C_Pc_0).
+\end{equation}
+
+\subsection{State and basic functions}
+The state is $S=(a,x,z,Z,u,y)$ with $a\in\R^2$, $x\in\R^k$, $z\in\C^k$ and $Z,u,y\in\R$. We identify $\C$ with $\R^2$, so $d=3k+5$. Write $X=(a,x)$ and
+\begin{gather*}
+g=1+|a|^2,\qquad r=1+|a|^2+|x|^2,\qquad\Lambda=\frac rg,\qquad\lambda_j=\frac{x_j^2}g,\qquad\zeta=\frac{(a_1+ia_2)^2}g,\\
+L=c_0\Lambda,\qquad q=1-\frac1L,\qquad \chi=c_1\Lambda^p,\qquad\gamma=\frac{\zeta}{1-q\zeta},\qquad\Xi=|L-(L-1)\zeta|^2 .
+\end{gather*}
+Then $\Lambda=1+\sum_j\lambda_j$, $|\zeta|=1-\frac1g$, $\frac12\le q<1$ and $\Xi\ge1$. Since $L(1-q\zeta)=L-(L-1)\zeta$, we have $|\gamma|\le L$ and
+\begin{equation}\label{gammapoly}
+\Xi\,\gamma=L^2\zeta-L(L-1)|\zeta|^2 .
+\end{equation}
+
+The test consists of the $k+2$ quantities
+\begin{equation}\label{tests}
+Q_0=P(\lambda),\qquad Q_*=M(M^2u-1)\ \text{ with }M=1+\lambda_1,\qquad Q_j=|z_j|^2-1\quad(1\le j\le k),
+\end{equation}
+which should all be small. Its result is
+\begin{equation}\label{f}
+f=\Bigl(1-\frac1g\Bigr)\prod_{i}\frac1{1+100\,Q_i^2}\in[0,1),
+\end{equation}
+where $i$ runs over $0,*,1,\dots,k$. The radial speed is governed by $R(y)=1-4(1-y)^2\le1$.
+
+\subsection{The drift}
+Let $E_1,E_2,N_1,N_3,N_4$ be natural numbers, chosen below, and let
+\[\varrho=r^{N_1}g^{E_1}\,\Xi,\qquad\omega=\varrho \chi,\qquad K=10\,r^4,\qquad\Gamma=18\,r^{N_3},\qquad Y=r^{N_4},\]
+\[H_0=g^{E_2}\prod_i(1+100\,Q_i^2),\qquad H_1=g^{E_2}\Bigl(1-\frac1g\Bigr),\qquad\text{so that }f=\frac{H_1}{H_0}\text{ and }H_0\ge1.\]
+Here $\omega$ is the speed of the clock, and $\varrho,K,\Gamma,Y$ are the rates at which $z$, $u$, $Z$, $y$ relax. For $l\in\{0,1\}$ the vector field $b_l$ is given by
+\begin{equation}\label{drift}
+\begin{aligned}
+a'&=r^lR(y)\,a+\tfrac\omega2\,(-a_2,a_1),& Z'&=-\Gamma Z,\\
+x'&=r^lR(y)\,x,& u'&=K(2\Gamma Z^2-u),\\
+z_j'&=\omega\bigl(i(1+\lambda_j)-\tfrac1\chi\bigr)z_j+\tfrac\omega \chi\,\gamma,\qquad& y'&=Y(H_1-H_0y)=YH_0(f-y).
+\end{aligned}
+\end{equation}
+The exponents may be different for $b_0$ and $b_1$. All other data are the same.
+
+\begin{lemma}\label{polynomial}
+If $E_1$ and $E_2$ are large enough, depending only on $k,P,c_0,c_1,p$, then the coordinates of $b_l$ are polynomials with rational coefficients, for all $N_1,N_3,N_4$ and $l$.
+\end{lemma}
+\begin{proof}
+Call $F$ \emph{admissible} if $g^EF$ is a polynomial with rational coefficients for all large $E$. Sums and products of admissible functions are admissible, and so are polynomials over $\Q$ and $\frac1g$. Hence $\Lambda,L,\chi,\lambda_j,\Re\zeta,\operatorname{Im}\zeta,\Xi$ and all $Q_i$ are admissible. By \eqref{gammapoly} so are the real and imaginary parts of $\Xi\gamma$. Now $\omega=r^{N_1}g^{E_1}\,\Xi \chi$,
+\[z_j'=r^{N_1}g^{E_1}\bigl[\Xi\bigl(i\chi(1+\lambda_j)-1\bigr)z_j+\Xi\gamma\bigr],\]
+and $H_0,H_1$ have the factor $g^{E_2}$. So large $E_1$ and $E_2$ clear all denominators.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\begin{tabular}{@{}lll@{}}
+\toprule
+Constant&Role&Chosen\\
+\midrule
+$P,k,C_P,h$&Diophantine representation of $H$, with \eqref{lip}&first\\
+$c_0,p,c_1$&range $L$ of the kernel $\gamma$, damping $1/\chi$&by \eqref{consts}\\
+$E_1,E_2$&clear denominators&Lemma \ref{polynomial}\\
+$N_1$&rate $\varrho$ of the oscillators&Lemma \ref{four}(a), and $N_1\ge3$\\
+$N_3$&rate $\Gamma$ of the noise probe&Lemma \ref{four}(b), and $N_3\ge20$\\
+$N_4$&rate $Y$ of the last filter&Lemma \ref{four}(c), and $N_4\ge3$\\
+\midrule
+$\delta,W,C$&used only in the proof; may depend on $\sigma$&Sections \ref{penalty}--\ref{lyap}\\
+\bottomrule
+\end{tabular}
+\smallskip
+\caption{Constants in the order of their choice. Those above the middle line define the system. They do not depend on $\sigma$ or on $n$.}\label{order}
+\end{table}
+
+\subsection{Generator and rotation}
+Write $s=\sigma^2$. The generator of \eqref{sde} with $b=b_l$ is
+\[\LL_\sigma F=b_l\cdot\nabla F+\frac s2\Delta F ,\]
+applied componentwise if $F$ has values in $\R^m$ or $\C$. Let $\rot=\frac12(a_1\partial_{a_2}-a_2\partial_{a_1})$. This derivative rotates $a$. It satisfies $\rot\zeta=i\zeta$ and it annihilates $g,r,\Lambda,\lambda_j,L,q$ and $\chi$, which do not depend on the direction of $a$. In \eqref{drift} the rotation enters as $\omega\rot$.
+
+\section{The steady response of the oscillators}\label{response}
+
+In \eqref{drift} the $j$-th oscillator has the frequency $1+\lambda_j$ relative to the clock. We look for a function $z_j^*$ of $X$ that solves the equation of $z_j$ along the rotation. Each harmonic $q^\mu\zeta^{\mu+1}$ of $\gamma$ contributes one term, and we set
+\begin{equation}\label{zstar}
+z_j^*=\sum_{\mu=0}^\infty\frac{\zeta\,(q\zeta)^\mu}{1+i\chi(\mu-\lambda_j)} .
+\end{equation}
+
+\begin{lemma}\label{steady}
+The function $z_j^*$ has the following properties at every $X$.
+\begin{enumerate}
+\item[(a)] $\rot z_j^*=\bigl(i(1+\lambda_j)-\frac1\chi\bigr)z_j^*+\frac1\chi\gamma$.
+\item[(b)] $|z_j^*|\le L$. If $\eta>0$ and $|\mu-\lambda_j|\ge\eta$ for all $\mu\in\N$, then $|z_j^*|\le\frac L{\chi\eta}$.
+\item[(c)] If $\mu_0\in\N$ and $|\mu_0-\lambda_j|\le\frac12$, then
+\[\bigl|z_j^*-\zeta(q\zeta)^{\mu_0}\bigr|\le \chi|\mu_0-\lambda_j|+\frac{2L}\chi,\qquad 1-\frac{\mu_0}L-\frac{\mu_0+1}g\le\bigl|\zeta(q\zeta)^{\mu_0}\bigr|\le1 .\]
+\item[(d)] $z_j^*$ is twice continuously differentiable, and $z_j^*$ and its derivatives of order one and two are at most $C\,r^\kappa$ in absolute value, where $C$ and $\kappa$ depend only on $k,c_0,c_1,p$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+We have $\sum_{\mu\ge0}q^\mu=L$, $|\zeta|\le1$ and $|1+i\beta|\ge\max(1,|\beta|)$ for real $\beta$.
+
+(a) The derivative $\rot$ multiplies the $\mu$-th term of \eqref{zstar} by $i(\mu+1)$. Since
+\[i(\mu+1)-i(1+\lambda_j)+\tfrac1\chi=\tfrac1\chi\bigl(1+i\chi(\mu-\lambda_j)\bigr),\]
+the sum of the terms of $\rot z_j^*-(i(1+\lambda_j)-\frac1\chi)z_j^*$ is $\frac1\chi\sum_\mu\zeta(q\zeta)^\mu=\frac1\chi\gamma$. Part (d) justifies the differentiation term by term.
+
+(b) Bound the denominators from below by $1$ and by $\chi\eta$.
+
+(c) The term $\mu=\mu_0$ differs from $\zeta(q\zeta)^{\mu_0}$ by at most $|\frac1{1+i\beta}-1|\le|\beta|$ with $\beta=\chi(\mu_0-\lambda_j)$. For $\mu\ne \mu_0$ we have $|\mu-\lambda_j|\ge\frac12$, so these terms add up to at most $\frac{2L}\chi$. The second claim is Bernoulli's inequality for $|\zeta(q\zeta)^{\mu_0}|=(1-\frac1g)^{\mu_0+1}(1-\frac1L)^{\mu_0}$.
+
+(d) The functions $\zeta$, $v=q\zeta$, $\chi$ and $\chi\lambda_j$ are rational functions of $X$ whose denominators are powers of $g$ and $r$. So they and their derivatives of order at most two are bounded by some $A=C\,r^\kappa\ge1$. The function $\beta\mapsto(1+i\beta)^{-1}$ and its first two derivatives are bounded by $2$. We have $|v|\le q$ and $q\ge\frac12$. By the product and chain rules, the $\mu$-th term of \eqref{zstar} and its derivatives of order at most two are bounded by $C'A^3(\mu+1)^2q^\mu$ with an absolute constant $C'$. On bounded sets of $X$ the number $q$ stays away from $1$. So the series may be differentiated twice term by term, and
+\[\sum_{\mu\ge0}(\mu+1)^2q^\mu\le\frac2{(1-q)^3}=2L^3\le2(c_0r)^3.\qedhere\]
+\end{proof}
+
+\section{One penalty function for all auxiliary variables}\label{penalty}
+
+Fix $\sigma\in\R$ and $\delta>0$, and let $s=\sigma^2$. The targets of $z_j$, $u$ and $y$ are $z_j^*$, $s$ and $f$. We measure the deviations by
+\begin{equation}\label{w}
+w_j=c_0(z_j-z_j^*),\qquad w_u=\frac{u+KZ^2-s}\delta,\qquad w_y=10(y-f).
+\end{equation}
+The target of $Z$ is $0$. For $y$ we also need $\xi=(y^2-4)_+$, which controls $R$: from $y^2\le4+\xi$ we get
+\begin{equation}\label{Rbound}
+|R(y)|\le41(1+\xi).
+\end{equation}
+In this section $C$ and $\kappa$ denote constants that may change from line to line. They never depend on the state $S$. The exponent $\kappa$ never depends on $\sigma$ or $\delta$.
+
+\subsection{The filter lemma}
+Let $G(\nu)=\dfrac{\theta^3}{(1+\theta)^2}$ with $\theta=(\nu-\frac14)_+$. This function vanishes for $\nu\le\frac14$ and grows linearly. We have
+\begin{equation}\label{Gders}
+G'=\frac{\theta^2(\theta+3)}{(1+\theta)^3},\qquad G''=\frac{6\theta}{(1+\theta)^4},
+\end{equation}
+so $G$ is twice continuously differentiable, $0\le G'\le1$, and for $\nu\ge0$
+\begin{equation}\label{Gprop}
+G(\nu)\le\nu G'(\nu),\qquad\nu\le4G(\nu)+2,\qquad G(\nu)\ge\tfrac1{16}\ \text{ and }\ \nu G'(\nu)\ge\tfrac14\ \text{ if }\nu\ge1 .
+\end{equation}
+For a vector $w$ put $\Dis(w)=|w|^2G'(|w|^2)$.
+
+\begin{lemma}\label{filter}
+Let $w\colon\R^d\to\R^m$ be twice continuously differentiable. Suppose that at a point $S$, with $A>0$ and $E\ge0$,
+\[w\cdot\LL_\sigma w\le-A|w|^2+E|w|\qquad\text{and}\qquad s\sum_i|\partial_iw|^2\le E .\]
+Then $\LL_\sigma G(|w|^2)\le-A\,\Dis(w)+42\,E^2/A$ at $S$.
+\end{lemma}
+\begin{proof}
+Let $\nu=|w|^2$. We have $\LL_\sigma\nu=2w\cdot\LL_\sigma w+s\sum_i|\partial_iw|^2$ and $|\nabla\nu|^2\le4\nu\sum_i|\partial_iw|^2$. Hence
+\begin{align*}
+\LL_\sigma G(\nu)&=G'(\nu)\,\LL_\sigma\nu+\tfrac s2G''(\nu)|\nabla\nu|^2\\
+&\le-2A\,\nu G'(\nu)+E\bigl(2\sqrt\nu\,G'(\nu)+G'(\nu)+2\nu G''(\nu)\bigr).
+\end{align*}
+The square of the last bracket is at most $168\,\nu G'(\nu)$. Indeed, both sides vanish if $\theta=0$. If $\theta>0$, then $\nu=\theta+\frac14$, and $G'\le1$ gives $(2\sqrt\nu G')^2\le4\nu G'$ and $G'^2\le4\nu G'$, while \eqref{Gders} gives
+\[\frac{(2\nu G'')^2}{\nu G'}=\frac{144\,\nu}{(1+\theta)^5(\theta+3)}\le48 .\]
+Now use $(\alpha_1+\alpha_2+\alpha_3)^2\le3(\alpha_1^2+\alpha_2^2+\alpha_3^2)$ and $3(4+4+48)=168$. Finally $E\sqrt{168\,\Dis(w)}\le A\,\Dis(w)+42E^2/A$.
+\end{proof}
+
+\subsection{Functions of \texorpdfstring{$X$}{X}}
+Call $F$ \emph{polynomially bounded} if it is twice continuously differentiable and $|F|$, $|DF|$, $|D^2F|\le C\,r^\kappa$ on $\R^d$. Sums and products of such functions are polynomially bounded, and so is $1/F$ if also $F\ge1$. So $g,\frac1g,r,\frac1r,\Lambda,\lambda_j,\zeta,L,\chi,\Xi$ and, for fixed $N_1$, also $\varrho$ are polynomially bounded. By Lemma \ref{steady}(d) the same is true for $z_j^*$.
+
+\begin{lemma}\label{XF}
+Let $F$ be polynomially bounded and depend only on $X$. Then
+\[|\LL_\sigma F-\omega\rot F|\le C(1+s)\,r^\kappa(1+\xi),\]
+where $C$ and $\kappa$ depend only on $d$ and on the bounds for $F$, and not on $N_1,N_3,N_4$ or $l$.
+\end{lemma}
+\begin{proof}
+By \eqref{drift}, $\LL_\sigma F-\omega\rot F=r^lR(y)\,X\cdot\nabla_XF+\frac s2\Delta F$. Now use \eqref{Rbound} and $r^l|X|\le r^2$.
+\end{proof}
+
+\subsection{The deviations}
+
+\begin{lemma}\label{four}
+For every $\sigma$ and $\delta>0$ there is a constant $C$ such that the following holds on $\R^d$.
+\begin{enumerate}
+\item[(a)] There is $\nu_1$, depending only on $k,c_0,c_1,p$, such that for $N_1\ge\nu_1$
+\[\LL_\sigma G(|w_j|^2)\le-r^{N_1}\Dis(w_j)+C\bigl(\tfrac1r+\xi^4\bigr).\]
+\item[(b)] There is $\nu_3$, depending only on $k$, such that $\LL_\sigma G(w_u^2)\le-K\,\Dis(w_u)+C\bigl(\frac1r+\xi^4+r^{\nu_3}Z^8\bigr)$.
+\item[(c)] There is $\nu_4$, depending on all data except $N_4$, $\sigma$ and $\delta$, such that for $N_4\ge\nu_4$
+\[\LL_\sigma G(w_y^2)\le-Y\,\Dis(w_y)+C\bigl(\tfrac1r+\xi^4+Z^8\bigr).\]
+\item[(d)] $\LL_\sigma \xi^4\le-2Y\,\xi^4+\frac Cr$ and $\LL_\sigma Z^8\le-7\,\Gamma Z^8+\frac Cr$ if $N_3,N_4\ge1$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) By Lemma \ref{steady}(a) and Lemma \ref{XF} we have $\LL_\sigma z_j^*=\omega\bigl(i(1+\lambda_j)-\frac1\chi\bigr)z_j^*+\frac\omega \chi\gamma+e$ with $|e|\le C(1+s)r^\kappa(1+\xi)$. Subtract this from the equation of $z_j$ in \eqref{drift} and use $\omega/\chi=\varrho$:
+\[\LL_\sigma w_j=\bigl(i\omega(1+\lambda_j)-\varrho\bigr)w_j-c_0e .\]
+The imaginary factor does not change $|w_j|$. So the first hypothesis of Lemma \ref{filter} holds with $A=\varrho\ge r^{N_1}$ and $E=C(1+s)r^\kappa(1+\xi)$, and for a larger $C$ and $\kappa$ so does the second. If $N_1\ge2\kappa+1$, then $E^2/A\le C\,\frac{(1+\xi)^2}r\le C\bigl(\frac3r+\xi^4\bigr)$.
+
+(b) Since $K$ depends only on $X$, It\^o's formula and \eqref{drift} give
+\begin{align*}
+\LL_\sigma(u+KZ^2-s)&=K(2\Gamma Z^2-u)+K(-2\Gamma Z^2+s)+Z^2\LL_\sigma K\\
+&=-K(u+KZ^2-s)+K^2Z^2+Z^2\LL_\sigma K .
+\end{align*}
+The two terms $2\Gamma KZ^2$ cancel. Since $\rot K=0$, Lemma \ref{XF} gives $|\LL_\sigma K|\le C\,r^\kappa(1+\xi)$, where $\kappa$ depends only on $k$. The gradient of $u+KZ^2$ is at most $1+Z^2|\nabla K|+2K|Z|$. So Lemma \ref{filter} applies to $w_u$ with $A=K$ and
+\[E=C\bigl(1+r^\kappa Z^2(1+\xi)+r^\kappa Z^4\bigr).\]
+Here $C$ depends on $\sigma$ and $\delta$. Since $K\ge r$ and $Z^4(1+\xi)^2r^{2\kappa}\le r^{4\kappa}Z^8+(1+\xi)^4$, we get $E^2/K\le C\bigl(\frac1r+\xi^4+r^{4\kappa}Z^8\bigr)$.
+
+(c) We claim that
+\begin{equation}\label{Lf}
+|\nabla f|\le C\,r^\kappa\qquad\text{and}\qquad|\LL_\sigma f|\le C(1+s)\,r^\kappa(1+\xi+Z^2),
+\end{equation}
+where $C$ and $\kappa$ do not depend on $N_4$. Then $\LL_\sigma w_y=-YH_0\,w_y-10\,\LL_\sigma f$ by \eqref{drift}, and Lemma \ref{filter} applies with $A=YH_0\ge r^{N_4}$ and $E=C\,r^\kappa(1+\xi+Z^2)$. For $N_4\ge2\kappa+1$ this gives (c).
+
+To prove \eqref{Lf} we write $f=(1-\frac1g)\prod_i\varphi(Q_i)$ with $\varphi(Q)=(1+100\,Q^2)^{-1}$. All factors lie in $[0,1]$, and $(1+|Q|)|\varphi'(Q)|+(1+|Q|)^2|\varphi''(Q)|\le C$. So it suffices to show that for every $i$
+\begin{gather}
+|DQ_i|,\ |D^2Q_i|\le C\,r^\kappa(1+|Q_i|),\label{Q1}\\
+|b_l\cdot\nabla Q_i|\le C\,r^\kappa(1+|Q_i|)(1+\xi+Z^2),\label{Q2}
+\end{gather}
+and that $|b_l\cdot\nabla\frac1g|\le C\,r^\kappa(1+\xi)$. The last bound and the case $i=0$ follow from Lemma \ref{XF} with $s=0$, because $\frac1g$ and $Q_0=P(\lambda)$ are polynomially bounded functions of $X$ that $\rot$ annihilates. For $Q_*=M^3u-M$ we have $u=(Q_*+M)/M^3$, so $|u|\le r(1+|Q_*|)$. This gives \eqref{Q1}. Moreover
+\[b_l\cdot\nabla Q_*=(3M^2u-1)\,b_l\cdot\nabla M+M^3K(2\Gamma Z^2-u),\]
+and Lemma \ref{XF} applies to $M$; this gives \eqref{Q2}. For $Q_j=|z_j|^2-1$ the bound \eqref{Q1} is clear. The rotation cancels in the derivative of $|z_j|^2$, and
+\[b_l\cdot\nabla Q_j=2\varrho\bigl(\Re(\overline{z_j}\gamma)-|z_j|^2\bigr),\]
+which is at most $C\,r^\kappa(1+|z_j|^2)$ since $|\gamma|\le L$.
+
+(d) Let $\xi>0$. Then $|y|\ge2$ and $0\le f\le1$ give $y(f-y)\le-\frac{y^2}2$. Since $y^2=4+\xi$ and $H_0\ge1$,
+\[\LL_\sigma \xi^4=8y\xi^3\,YH_0(f-y)+\tfrac s2\bigl(8\xi^3+48y^2\xi^2\bigr)\le-4Y\xi^4+28s\,\xi^3+96s\,\xi^2 .\]
+By Young's inequality $28s\,\xi^3\le Y\xi^4+(28s)^4/Y^3$ and $96s\,\xi^2\le Y\xi^4+(96s)^2/Y$. Similarly $\LL_\sigma Z^8=-8\Gamma Z^8+28s\,Z^6\le-7\Gamma Z^8+(28s)^4/\Gamma^3$. Finally $Y,\Gamma\ge r$.
+\end{proof}
+
+\subsection{The penalty}
+Choose the exponents in the order $N_1\ge\max(3,\nu_1)$, $N_3\ge\max(20,\nu_3)$, $N_4\ge\max(3,\nu_4)$. This completes the definition of $b_0$ and $b_1$. Let
+\begin{gather*}
+\Psi=\sum_{j=1}^kG(|w_j|^2)+G(w_u^2)+G(w_y^2)+W(\xi^4+Z^8),\\
+\Dis=\sum_{j=1}^k\Dis(w_j)+\Dis(w_u)+\Dis(w_y)+\xi^4 .
+\end{gather*}
+
+\begin{proposition}\label{pen}
+For every $\sigma\in\R$ and $\delta>0$ there are $W\ge1$ and $C\ge0$ such that on $\R^d$
+\[\LL_\sigma\Psi\le-T+\frac Cr,\qquad\text{where }T=r^3\,\Dis+W\,\Gamma Z^8 .\]
+\end{proposition}
+\begin{proof}
+The rates $r^{N_1}$, $K$ and $Y$ are at least $r^3$, and $r^{\nu_3}+1\le\Gamma$. So Lemma \ref{four}(a)--(c) gives
+\[\LL_\sigma\bigl(\Psi-W(\xi^4+Z^8)\bigr)\le-r^3(\Dis-\xi^4)+C_0\bigl(\tfrac1r+\xi^4+\Gamma Z^8\bigr).\]
+Let $W=1+C_0$ and add $W$ times the two bounds in (d).
+\end{proof}
+
+\section{Near the targets the test is correct}\label{test}
+
+By \eqref{consts} and $L=c_0\Lambda$, $\chi=c_1\Lambda^{h+1}$ we have $\frac{2L}\chi=\frac{2c_0}{c_1}\Lambda^{-h}$. Hence
+\begin{equation}\label{LB}
+\frac{2L}\chi\le\frac1{c_0}\le\frac1{1000},\qquad C_P\Lambda^h\cdot\frac{2L}\chi\le\frac14 .
+\end{equation}
+
+\begin{definition}
+Let $\sigma>0$. A state $S$ is \emph{settled} if $|z_j-z_j^*|\le\frac1{c_0}$ for all $j$, $|u-\sigma^2|\le\frac{\sigma^3}{500}$ and $|y-f|\le\frac1{10}$.
+\end{definition}
+
+If $\delta=\frac{\sigma^3}{1000}$, all $|w_j|,|w_u|,|w_y|\le1$ and $KZ^2\le\delta$, then $S$ is settled.
+
+\begin{lemma}\label{arith}
+Let $n\ge1$, $|\sigma-\frac1n|\le\frac1{1000n^2}$, $M\ge1$ and $|u-\sigma^2|\le\frac{\sigma^3}{500}$.
+\begin{enumerate}
+\item[(a)] If $|M(M^2u-1)|\le0.18$, then $|M-n|\le\frac15$.
+\item[(b)] If $|M-n|\le\frac1{1000n}$, then $|M(M^2u-1)|\le0.01$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+We have $|n\sigma-1|\le\frac1{1000n}$ and $\sigma\le1.001$. Let $v=M\sigma$. Then
+\begin{equation}\label{split}
+M(M^2u-1)=M(v^2-1)+M^3(u-\sigma^2),\qquad|M^3(u-\sigma^2)|\le\tfrac{v^3}{500}.
+\end{equation}
+
+(a) Since $u\ge0.99\,\sigma^2$ and $M^2u\le1.18$, we get $v^2\le1.192$ and $v^3\le1.332$. So $M|v^2-1|\le0.183$ by \eqref{split}. As $M\ge1$ and $v+1\ge1$, this gives $|v-1|\le0.183$ and $v\ge0.817$, hence $M|v-1|\le\frac{0.183}{1.817}\le0.101$. Now $\frac1\sigma=\frac Mv$, so
+\[|M-n|\le\frac{|v-1|}\sigma+\frac{|n\sigma-1|}\sigma\le\frac{M|v-1|}v+\frac1{1000\,n\sigma}\le0.124+0.002 .\]
+
+(b) We have $|v-1|\le\sigma|M-n|+|n\sigma-1|\le\frac{2.001}{1000n}$ and $M\le1.001\,n$. So $M|v^2-1|\le0.005$, and $\frac{v^3}{500}\le0.003$.
+\end{proof}
+
+\begin{proposition}\label{near}
+Let $n\ge1$ and $|\sigma-\frac1n|\le\frac1{1000n^2}$.
+\begin{enumerate}
+\item[(a)] If there is no solution for $n$, then $R(y)\le-\frac12$ at every settled state.
+\item[(b)] Let $m$ be a solution for $n$. There are $\eta\in(0,\frac12]$ and $g_0,\Lambda_0\ge1$ such that every state with $|\lambda_j-m_j|\le\eta$ for all $j$ satisfies $\Lambda\le\Lambda_0$ and, if it is settled and $g\ge g_0$, also $R(y)\ge\frac45$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) We show $f\le\frac14$. Then $y\le0.35$ and $R(y)\le1-4\cdot0.65^2<-\frac12$. Suppose $f>\frac14$. Then $100\,Q_i^2<3$, so $|Q_i|\le0.18$ for every $i$. In particular $|z_j|\ge0.9$, and $|z_j^*|>\frac12$ because $S$ is settled. By Lemma \ref{steady}(b) with $\eta=\frac{2L}\chi$ there is $m_j\in\N$ with $|m_j-\lambda_j|<\frac{2L}\chi\le\frac1{1000}$. Since $\lambda_j\le\Lambda-1$, both $\lambda_j$ and $m_j$ are at most $\Lambda$. By \eqref{lip} and \eqref{LB},
+\[|P(m)|\le|P(\lambda)|+\tfrac14\le0.18+0.25<1 .\]
+As $P(m)$ is an integer, $P(m)=0$. By Lemma \ref{arith}(a) with $M=1+\lambda_1$ we have $|m_1+1-n|\le\frac15+\frac1{1000}<1$, so $m_1+1=n$. Hence $m$ is a solution for $n$, a contradiction.
+
+(b) Let $\Lambda_0=2+\sum_jm_j$, let $g_0=c_0\Lambda_0$, and let $\eta\in(0,\frac12]$ be so small that
+\[k\eta\le1,\qquad\eta\le\frac1{1000n},\qquad c_0c_1\Lambda_0^{\,p}\,\eta\le1,\qquad100\,C_P\Lambda_0^{\,h}\,\eta\le1 .\]
+Then $\Lambda=1+\sum_j\lambda_j\le\Lambda_0$. Let $S$ be settled with $g\ge g_0$, and put $\varepsilon=\frac1{c_0}$. By Lemma \ref{steady}(c) and \eqref{LB},
+\[\bigl|z_j^*-\zeta(q\zeta)^{m_j}\bigr|\le \chi\eta+\frac{2L}\chi\le2\varepsilon .\]
+Moreover $m_j\le\lambda_j+\eta\le\Lambda=\varepsilon L$ and $m_j+1\le\Lambda_0\le\varepsilon g$, so $1-2\varepsilon\le|\zeta(q\zeta)^{m_j}|\le1$. Together, $\bigl||z_j|-1\bigr|\le5\varepsilon$ and $|Q_j|\le11\varepsilon$. As $k\varepsilon=\frac1{1000}$ and $\varepsilon\le\frac1{1000}$, we get $\sum_{j\ge1}100\,Q_j^2\le12100\,k\varepsilon^2\le0.0121$. By \eqref{lip}, $|Q_0|=|P(\lambda)-P(m)|\le C_P\Lambda_0^{\,h}\eta\le0.01$. By Lemma \ref{arith}(b), $|Q_*|\le0.01$. Since $\prod_i(1+\alpha_i)^{-1}\ge1-\sum_i\alpha_i$ for $\alpha_i\ge0$,
+\[f\ge(1-0.001)(1-0.0121-0.01-0.01)\ge0.94 .\]
+So $0.84\le y\le1.1$ and $R(y)\ge1-4\cdot0.16^2\ge\frac45$.
+\end{proof}
+
+\section{Two functions}\label{lyap}
+
+Here $\sigma$ satisfies $|\sigma-\frac1n|\le\frac1{1000n^2}$ for some $n\ge1$, unless stated otherwise. Let $\delta=\frac{\sigma^3}{1000}$, and take $W,\Psi,\Dis,T$ from Proposition \ref{pen}. We first note that $T$ is large at every state that is not settled.
+
+\begin{lemma}\label{unsettled}
+Let $c=\delta^4/1000$. If $KZ^2>\delta$, then $\Gamma Z^8\ge c\,r^4$. If $S$ is not settled, then $T\ge c\,r^3$.
+\end{lemma}
+\begin{proof}
+If $KZ^2>\delta$, then $\delta^4<10^4\,r^{16}Z^8$, and $\Gamma\ge18\,r^{20}$. If $S$ is not settled and $KZ^2\le\delta$, then one of $|w_j|,|w_u|,|w_y|$ exceeds $1$. By \eqref{Gprop} $\Dis\ge\frac14\ge c$.
+\end{proof}
+
+We also need the generator on $r$. Since $\rot r=0$ and $|X|^2=r-1$,
+\begin{equation}\label{Lr}
+\LL_\sigma r=2r^lR(y)(r-1)+(k+2)s .
+\end{equation}
+
+\begin{proposition}[No solution]\label{inward}
+Let $V=r+\Psi$.
+\begin{enumerate}
+\item[(a)] If there is no solution for $n$, then there are $\beta>0$ and $C$ with $\LL_\sigma V\le-\beta V+C$ on $\R^d$.
+\item[(b)] If $l=0$, then for every $\sigma\in\R$, with $\delta=1$ in the definition of $\Psi$, there is $C$ with $\LL_\sigma V\le2V+C$ on $\R^d$.
+\item[(c)] $V$ is twice continuously differentiable, $V\ge1$, $V(S)\to\infty$ as $|S|\to\infty$, and $V(S)\le C(1+|S|)^{20}$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) By \eqref{Gprop} and $W\ge1$ we have $\Psi\le W(\Dis+Z^8)\le W\,T$. We claim that
+\begin{equation}\label{claim}
+\LL_\sigma V\le-r-\tfrac12T+C .
+\end{equation}
+Then $\LL_\sigma V\le-\frac1{2W}(r+\Psi)+C$. To prove \eqref{claim} we use Proposition \ref{pen} and \eqref{Lr}. If $S$ is settled, then $R(y)\le-\frac12$ by Proposition \ref{near}(a), so $\LL_\sigma V\le-(r-1)-T+C$. If $S$ is not settled, then $R\le1$ and Lemma \ref{unsettled} give
+\[\LL_\sigma V\le2r^2-T+C\le2r^2-\tfrac c2r^3-\tfrac12T+C,\]
+and $2r^2-\frac c2r^3+r$ is bounded above for $r\ge1$.
+
+(b) By Proposition \ref{pen}, \eqref{Lr} and $R\le1$, $\LL_\sigma V\le2r+C$.
+
+(c) Differentiability holds because $G$ and $\alpha\mapsto(\alpha^2-4)_+^4$ are twice continuously differentiable. A bound on $V$ bounds $r$, $Z$ and $y$. By \eqref{Gprop} it bounds $w_j$ and $w_u$, hence $z_j$ (as $|z_j^*|\le L\le c_0r$) and $u$. The upper bound follows from $G(\nu)\le\nu$, $r\le1+|S|^2$, $|z_j^*|\le c_0r$, $KZ^2\le10\,r^4|S|^2$ and $0\le f\le1$.
+\end{proof}
+
+\begin{proposition}[A solution exists]\label{outward}
+Let there be a solution for $n$. Then there are a twice continuously differentiable function $V>0$ on $\R^d$ with $\inf V=0$ and a number $v_0>0$ such that
+\[\LL_\sigma V\le-r^{l-1}\qquad\text{wherever }V<v_0 .\]
+\end{proposition}
+So $\LL_\sigma V<0$ there for $b_0$, and $\LL_\sigma V\le-1$ there for $b_1$.
+\begin{proof}
+Let $m$ be a solution for $n$, and take $\eta,g_0,\Lambda_0$ from Proposition \ref{near}(b). For a constant $A\ge1$ let
+\[V=\frac Ar+\frac1{\eta^2}\sum_{j=1}^k(\lambda_j-m_j)^2+\Psi .\]
+Then $V>0$. At the states with $a=(\alpha,0)$, $x_j=\sqrt{m_jg}$, $z=z^*$, $Z=0$, $u=\sigma^2$ and $y=f$, which exist because $f$ does not depend on $y$, we have $V=\frac Ar$. So $\inf V=0$.
+
+Let $V<v_0\le\frac1{16}$. Then $|\lambda_j-m_j|\le\eta$ for all $j$, so $\Lambda\le\Lambda_0$ and $\frac1g\le\frac{\Lambda_0}r$. Also $\Psi<\frac1{16}$. By \eqref{Gprop} all $|w_j|,|w_u|,|w_y|$ are less than $1$, and $\xi<1$, so $|R|\le82$. Finally $r>A/v_0$. So by decreasing $v_0$ we may assume that $r$ is as large as we like, depending on $A$, and that $g\ge g_0$.
+
+\emph{The term $\Psi$.} By Proposition \ref{pen}, $\LL_\sigma\Psi\le-T+C_0r^{l-1}$.
+
+\emph{The sum.} The radial derivative of $\lambda_j$ is $X\cdot\nabla_X\lambda_j=\frac{2\lambda_j}g$. Moreover $|\Delta\lambda_j|\le\frac{2+8\lambda_j}g$ and $|\nabla\lambda_j|^2\le\frac{4(\lambda_j+\lambda_j^2)}g$. So $\LL_\sigma\bigl(\frac1{\eta^2}\sum_j(\lambda_j-m_j)^2\bigr)\le C\,\frac{r^l}g\le C_1r^{l-1}$. The constants $C_0$ and $C_1$ do not depend on $A$ or $v_0$.
+
+\emph{The term $1/r$.} By \eqref{Lr} and $|\nabla r|^2=4(r-1)$,
+\[\LL_\sigma\frac1r=-\frac{\LL_\sigma r}{r^2}+\frac{4s(r-1)}{r^3}\le-2R(y)\,r^{l-1}\Bigl(1-\frac1r\Bigr)+\frac{4s}{r^2}.\]
+
+Now let $A=C_0+C_1+1$. If $KZ^2\le\delta$, then the state is settled, $R(y)\ge\frac45$, and $\LL_\sigma\frac1r\le-r^{l-1}$ for large $r$. So $\LL_\sigma V\le(-A+C_0+C_1)r^{l-1}=-r^{l-1}$. If $KZ^2>\delta$, then $T\ge c\,r^4$ by Lemma \ref{unsettled}, and $\LL_\sigma\frac1r\le(164+4s)r^{l-1}$. Since $r^{l-1}\le1$, we get
+\[\LL_\sigma V\le A(164+4s)+C_0+C_1-c\,r^4\le-1\le-r^{l-1}\]
+for large $r$.
+\end{proof}
+
+\section{The system without noise}\label{nonoise}
+
+\begin{proposition}\label{gas}
+For $l\in\{0,1\}$ the origin is globally asymptotically stable for $S'=b_l(S)$.
+\end{proposition}
+\begin{proof}
+The field $b_l$ vanishes at $0$, since there $\zeta=\gamma=0$ and $H_1=0$.
+
+\emph{Change of time.} Let $\vartheta$ be a new time with $\frac{d\vartheta}{dt}=r^l$ and $\vartheta=0$ at $t=0$. In this time the orbits solve $S'=r^{-l}b_l(S)$, with the radial speed $R(y)$ and the rates $\tilde\varrho=r^{-l}\varrho\ge1$, $\tilde K=r^{-l}K\ge10$, $\tilde\Gamma=r^{-l}\Gamma\ge18$ and $\tilde Y=r^{-l}Y\ge1$. We show that a solution in the new time is defined for all $\vartheta\ge0$, stays bounded and converges to $0$. Then $1\le r\le\rho$ along it for some $\rho$. So $t\ge\rho^{-l}\vartheta\to\infty$ as $\vartheta\to\infty$, and the original solution is defined for all $t$ and converges to $0$. In the rest of the proof a prime is a derivative in $\vartheta$.
+
+\emph{Bounds.} We have $(r-1)'=2R(y)(r-1)\le2(r-1)$, hence $r\le r(0)\,e^{2\vartheta}$. The function $q_1=KZ^2$ satisfies
+\[q_1'=\Bigl(-2\tilde\Gamma+8R(y)\frac{r-1}r\Bigr)q_1\le-(\tilde\Gamma+10)\,q_1 ,\]
+because $\tilde\Gamma\ge18$. Moreover $u'=2\tilde\Gamma q_1-\tilde Ku$. So while $u>0$,
+\[(u+2q_1)'\le-\tilde Ku-20q_1\le-10(u+2q_1),\]
+and while $u\le0$ we have $(2q_1)'\le-10(2q_1)$. Hence $\max(u,0)+2q_1\le C_0e^{-10\vartheta}$ with $C_0$ depending on $S(0)$. The other variables are bounded on bounded intervals of $\vartheta$: $Z^2$ is decreasing, $u'\ge-\tilde Ku$ keeps $u\ge-|u(0)|$, $y$ is attracted by $f\in[0,1]$, and
+\begin{equation}\label{zode}
+(|z_j|^2)'=2\tilde\varrho\bigl(\Re(\overline{z_j}\gamma)-|z_j|^2\bigr)
+\end{equation}
+with $|\gamma|\le L\le c_0r$. So solutions exist for all $\vartheta\ge0$.
+
+\emph{Convergence.} Let $M=1+\lambda_1\le r$. Then $M^2u\le r^2\max(u,0)\le C\,e^{(4-10)\vartheta}\to0$. When $M^2u\le\frac12$ we have $Q_*\le-\frac12$ and $f\le\frac1{26}$. Since $y'=\tilde YH_0(f-y)$ and $\tilde YH_0\ge1$, eventually $y\le\frac14$ and $R(y)\le-1$. Then $(r-1)'\le-2(r-1)$, so $r\to1$. In particular $r$ is bounded. Now $0\le f\le1-\frac1g\le r-1\to0$ gives $y\to0$. From $|\gamma|\le L|\zeta|\le c_0r(r-1)\to0$ and \eqref{zode} we get $z_j\to0$. Finally $Z^2\le q_1\to0$, and $u\to0$ because $\max(u,0)\to0$ and $u'\ge-\tilde Ku$.
+
+\emph{Stability.} Let $M_0\ge1$ be a bound for $4c_0^2\tilde\varrho$, $\tilde YH_0$ and $4\tilde K\Gamma^2$ on the unit ball. Let $A=(k+1)M_0+1$ and
+\[U=A(r-1)+AZ^2+\sum_j|z_j|^2+u^2+y^2 .\]
+Then $|S|^2\le U\le A|S|^2$. Suppose $U\le\frac1{16}$. Then $|S|\le\frac14$, so $R(y)\le-1$ and $r\le2$. Hence $(r-1)'\le-2(r-1)$ and $(Z^2)'\le-2Z^2$, and
+\begin{align*}
+(|z_j|^2)'&\le\tilde\varrho\bigl(|\gamma|^2-|z_j|^2\bigr)\le-|z_j|^2+M_0(r-1),\\
+(u^2)'&=2\tilde Ku(2\Gamma Z^2-u)\le\tilde K(4\Gamma^2Z^4-u^2)\le-u^2+M_0Z^2,\\
+(y^2)'&\le\tilde YH_0(f^2-y^2)\le-y^2+M_0(r-1).
+\end{align*}
+Here we used $|\gamma|^2\le(2c_0(r-1))^2\le4c_0^2(r-1)$ and $f^2\le r-1$. Adding up, $U'\le-U$. So $\{U\le\varepsilon\}$ is invariant for every $\varepsilon\le\frac1{16}$. These sets are neighbourhoods of $0$ and shrink to $0$.
+\end{proof}
+
+\section{From functions to laws}\label{laws}
+
+The results of this section are standard. We include proofs where they are short, because the precise form matters here. Throughout, $b$ is a smooth vector field on $\R^d$ and $\LL_\sigma=b\cdot\nabla+\frac{\sigma^2}2\Delta$. The solution of \eqref{sde} is a measurable function of the start $x$ and of the Brownian path (Section \ref{results}). Hence its law depends only on $x$, and it has the strong Markov property up to its lifetime $\tau$. For $N>0$ let $\tau_N$ be the first time with $|S_t|\ge N$, so $\tau_N\uparrow\tau$.
+
+\begin{lemma}\label{local}
+Let $\sigma>0$, let $J\subset\R^d$ be compact and let $D$ be a ball. There is $\epsilon>0$ with $p_1(x,A)\ge\epsilon\,|A|$ for all $x\in J$ and all Borel sets $A\subseteq D$, where $|A|$ is the Lebesgue measure.
+\end{lemma}
+\begin{proof}
+Let $O$ be the open ball of radius $N$ around $0$, with $N$ so large that $J\cup D$ lies in the ball of radius $N-1$. Let $\beta$ be a bounded smooth vector field with $\beta=b$ on $O$. Let $\widehat S=x+\sigma B$. By Girsanov's theorem
+\[p_1(x,A)\ge\PP_x(S_1\in A,\ \tau_N>1)=\EE\bigl[\mathbf 1{\{\widehat S_1\in A,\ \widehat S_t\in O\text{ for }t\le1\}}\,e^I\bigr],\]
+where $I=\sigma^{-2}\bigl(\int_0^1\beta(\widehat S_t)\cdot d\widehat S_t-\frac12\int_0^1|\beta(\widehat S_t)|^2\,dt\bigr)$. Condition on $\widehat S_1=y\in D$. Then $\widehat S$ is a Brownian bridge: $\widehat S_t=x+t(y-x)+\sigma\mathsf b_t$, with a standard bridge $\mathsf b$ from $0$ to $0$, and
+\[d\widehat S_t=\frac{y-\widehat S_t}{1-t}\,dt+\sigma\,d\hat B_t\]
+with a Brownian motion $\hat B$. Since $\EE|\mathsf b_t|\le\sqrt{d\,t(1-t)}$, the conditional expectation of $|I|$ is at most a constant $C$ that does not depend on $x\in J$ and $y\in D$. The bridge stays in $O$ if $\sigma\sup_t|\mathsf b_t|<1$. This event has a probability $\epsilon_1>0$ that does not depend on $x,y$. By Jensen's inequality
+\[\EE\bigl[\mathbf 1{\{\widehat S_t\in O\text{ for }t\le1\}}\,e^I\,\big|\,\widehat S_1=y\bigr]\ge\epsilon_1e^{-C/\epsilon_1}.\]
+The density of $\widehat S_1$ is bounded below on $D$, uniformly for $x\in J$. This proves the claim.
+\end{proof}
+
+\begin{proposition}\label{outside}
+Let $V\ge0$ be twice continuously differentiable with $V(S)\to\infty$ as $|S|\to\infty$.
+\begin{enumerate}
+\item[(a)] If $\LL_\sigma V\le cV+C$ with constants $c,C\ge0$, then the diffusion does not explode.
+\item[(b)] If $\sigma>0$, $V\ge1$ and $\LL_\sigma V\le-\beta V+C$ with $\beta>0$, then the diffusion does not explode, there is exactly one invariant probability measure $\pi$, and there are $C',\kappa>0$ with
+\[|p_t(x,A)-\pi(A)|\le C'V(x)\,e^{-\kappa t}\qquad\text{for all }t\ge0,\ x\in\R^d\text{ and Borel sets }A.\]
+\end{enumerate}
+\end{proposition}
+Part (a) is known as Khasminskii's test; see \cite{Kh} and \cite[Theorem 2.1]{MT}. For (b) compare \cite[Theorem 6.1]{MT} and \cite[Theorem 4.6]{HM1}. We derive (b) from Harris' theorem in the form of Hairer and Mattingly \cite[Theorem 1.2]{HM}.
+\begin{proof}
+(a) Let $N>|x|$. By It\^o's formula $\EE_x\bigl[e^{-c(t\wedge\tau_N)}V(S_{t\wedge\tau_N})\bigr]\le V(x)+Ct$. Hence
+\[\PP_x(\tau_N\le t)\,e^{-ct}\inf_{|S|=N}V\le V(x)+Ct .\]
+Let $N\to\infty$. Then $\PP_x(\tau\le t)=0$.
+
+(b) The diffusion does not explode by (a). It\^o's formula for $e^{\beta t}V$ and Fatou's lemma give $\EE_xV(S_t)\le e^{-\beta t}V(x)+\frac C\beta$. So the kernel $\mathcal P=p_1$ satisfies $\mathcal PV\le e^{-\beta}V+\frac C\beta$. The sets $\{V\le\rho\}$ are compact. By Lemma \ref{local}, for every $\rho$ there are $\epsilon>0$ and a probability measure $\alpha$ with $\mathcal P(x,\cdot)\ge\epsilon\,\alpha$ whenever $V(x)\le\rho$. These are the two hypotheses of \cite[Theorem 1.2]{HM}. It says that $\mathcal P$ has exactly one invariant probability measure $\pi$, and that there are $C''$ and $\kappa>0$ with
+\begin{equation}\label{hm}
+|\mathcal P^n\varphi(x)-\pi(\varphi)|\le C''e^{-\kappa n}(1+V(x))
+\end{equation}
+for all $n\in\N$, $x\in\R^d$ and measurable $\varphi$ with values in $[0,1]$. The measure $\pi p_t$ is invariant for $\mathcal P$, so $\pi p_t=\pi$ for all $t\ge0$. A probability measure that is invariant for all $p_t$ is invariant for $\mathcal P$, so it is $\pi$. For $t=n+t_0$ with $0\le t_0<1$ apply \eqref{hm} to $\varphi=p_{t_0}(\cdot,A)$, for which $\mathcal P^n\varphi=p_t(\cdot,A)$ and $\pi(\varphi)=\pi(A)$.
+\end{proof}
+
+\begin{proposition}\label{leave}
+Let $\sigma>0$, let $V>0$ be twice continuously differentiable with $\inf V=0$, and let $v_0>0$.
+\begin{enumerate}
+\item[(a)] If $\LL_\sigma V\le0$ wherever $V<v_0$, then for every $x$, almost surely, $\tau<\infty$ or $|S_t|\to\infty$ as $t\to\infty$.
+\item[(b)] If $\LL_\sigma V\le-c$ wherever $V<v_0$, with a constant $c>0$, then $\PP_x(\tau<\infty)>0$ for every $x$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Let $0<v_1\le v_0$ and $V(y)<v_1$, and let $\tau'$ be the first time with $V(S_t)\ge v_1$, or $\tau'=\tau$ if there is none before $\tau$. Under $\PP_y$ the process $V(S_{t\wedge\tau'\wedge\tau_N})$ is a nonnegative supermartingale. Letting $N\to\infty$ and $t\to\infty$ we get
+\begin{equation}\label{super}
+\PP_y\bigl(V(S_t)\ge v_1\text{ for some }t<\tau\bigr)\le\frac{V(y)}{v_1}.
+\end{equation}
+
+(a) Let $J$ be a closed ball and let $v_1=\min(v_0,\min_JV)>0$. The open set $U=\{V<v_1/2\}$ is not empty. From a point of $U$ the process ever enters $J$ with probability at most $\frac12$, by \eqref{super}. By Lemma \ref{local}, applied to a ball $D\subseteq U$, there is $\epsilon>0$ with $\PP_x(\tau>1,\ S_1\in U)\ge\epsilon$ for all $x\in J$. So from every point of $J$ the probability of a visit to $J$ at some time $\ge1$ is at most $1-\frac\epsilon2$. Let $T_1$ be the first time in $J$ and $T_{i+1}$ the first time $\ge T_i+1$ in $J$, with the value $\infty$ if there is none. By the strong Markov property $\PP_x(T_i<\infty)\le(1-\frac\epsilon2)^{i-1}$. So almost surely only finitely many $T_i$ are finite, and the visits to $J$ happen in a bounded set of times. Apply this to the balls of radius $1,2,3,\dots$ around $0$.
+
+(b) Let $V(y)\le\frac{v_0}2$ and $v_1=v_0$. By It\^o's formula $c\,\EE_y[t\wedge\tau'\wedge\tau_N]\le V(y)$, so $\EE_y\tau'<\infty$. By \eqref{super} we have $\tau'=\tau$ with probability at least $\frac12$. So $\PP_y(\tau<\infty)\ge\frac12$. For an arbitrary start $x$, Lemma \ref{local} with $J=\{x\}$ and a ball $D\subseteq\{V<\frac{v_0}2\}$ shows $\PP_x(\tau>1,\ V(S_1)<\frac{v_0}2)>0$. Use the Markov property at time $1$.
+\end{proof}
+
+\section{Proof of the theorems}\label{proofs}
+
+\begin{proof}[Proof of Theorem \ref{windows}]
+We use the theorem of Davis, Putnam, Robinson and Matiyasevich \cite{DPR,Mat} in the following form \cite[Theorem 8.3]{LF}: for every computably enumerable set $H'\subseteq\N$ there are $k\ge1$ and $P\in\Z[\ell_1,\dots,\ell_k]$ such that $a\in H'$ if and only if $P(m)=0$ for some $m\in\N^k$ with $m_1=a$. For $H'=\{a\in\N:a+1\in H\}$ this gives $P$ with \eqref{dioph}. Let $b_0$ and $b_1$ be the fields of Section \ref{system}. They are polynomial with rational coefficients by Lemma \ref{polynomial}. Part (i) is Proposition \ref{gas}. Part (ii) follows from Proposition \ref{inward}(b), (c) and Proposition \ref{outside}(a).
+
+Let $n\ge1$ and $|\sigma-\frac1n|\le\frac1{1000n^2}$; in particular $\sigma>0$. If $n\notin H$, then there is no solution for $n$, and Proposition \ref{inward}(a), (c) and Proposition \ref{outside}(b) show that both diffusions are exponentially ergodic, with $m=20$ in Definition \ref{defs}. If $n\in H$, then there is a solution for $n$, and Proposition \ref{outward} gives a function $V$. For $b_0$ we have $\LL_\sigma V\le0$ where $V<v_0$. The diffusion does not explode by (ii), so it escapes by Proposition \ref{leave}(a). For $b_1$ we have $\LL_\sigma V\le-1$ where $V<v_0$, so the diffusion may explode by Proposition \ref{leave}(b).
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{undecidable}]
+An exponentially ergodic diffusion does not escape. Otherwise $p_t(0,D)\to0$ for every ball $D$, so $\pi(D)=0$ for every ball $D$, and $\pi$ would not be a probability measure. It does not explode, by definition. So in Theorem \ref{windows}(iii) exactly one alternative holds for each $n\ge1$ and each field.
+
+List all programs effectively as $e_0,e_1,\dots$, and let $H$ be the set of all $n\ge1$ such that $e_{n-1}$ halts on input $0$. This set is computably enumerable and not computable. Let $b_0,b_1$ be the fields of Theorem \ref{windows} for this $H$. At $\sigma=\frac1n$ the diffusion with drift $b_0$ escapes if and only if $n\in H$, and the diffusion with drift $b_1$ may explode if and only if $n\in H$. An algorithm that decides between the alternatives for one of the fields would decide membership in $H$.
+\end{proof}
+
+\section{Formal verification}\label{lean}
+
+The proof is formalized in Lean~4 with the library Mathlib (both at version 4.32.2). The code is available at
+\begin{center}\small\codeurl\end{center}
+All files named here are in the folder \texttt{lean/NoiseWindows}. The file \texttt{Statement.lean} contains all definitions and statements and imports only Mathlib. There a diffusion is defined path by path, as in Section \ref{results}: a solution consists of a Brownian motion $B$ on a probability space, a lifetime and a process that almost surely solves $S_t=x+\int_0^tb(S_s)\,ds+\sigma B_t$ up to the lifetime. The following six theorems are not proved in Lean. They are named hypotheses there, collected in the structure \texttt{OutsideTheorems}. The transience test and the explosion test are proved in Section \ref{laws} of this paper. The other four are known.
+\begin{itemize}
+\item \texttt{WellPosed}: for a smooth drift the equation has a maximal solution from every start, on some probability space, and all solutions from the same start have the same transition probabilities. See Section \ref{results}. This includes $\sigma=0$. In Lean the four behaviours of Definition \ref{defs} are statements about all solutions, and \texttt{WellPosed} provides that solutions exist.
+\item \texttt{NonexplosionTest}: Proposition \ref{outside}(a).
+\item \texttt{HarrisTheorem}: Proposition \ref{outside}(b).
+\item \texttt{TransienceTest}: Proposition \ref{leave}(a).
+\item \texttt{ExplosionTest}: Proposition \ref{leave}(b).
+\item \texttt{DPRM}: every computably enumerable set of natural numbers is Diophantine.
+\end{itemize}
+The theorem \texttt{main} in the file \texttt{Main.lean} states that these hypotheses imply Theorems \ref{windows} and \ref{undecidable}. In the second statement the integer $n\ge1$ is written as $n+1$ with $n\in\N$, and ``no algorithm decides'' means that none of the four sets of $n$, one for each alternative and field, is computable in the sense of Mathlib. Everything in Sections \ref{system}--\ref{nonoise} and Section \ref{proofs} is proved in Lean. The formal proofs follow the text, with small differences in constants and in the order of steps. The proofs in Section \ref{laws} are not formalized. Table \ref{leannames} lists the main declarations.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}ll@{}}
+\toprule
+In this paper&In Lean\\
+\midrule
+Lemma \ref{polynomial}&\texttt{Polynomiality.exists\_poly}\\
+Lemma \ref{steady}(a), (b)&\texttt{Response.zst\_rot}, \texttt{Response.norm\_zst\_off}\\
+Lemma \ref{steady}(c), (d)&\texttt{Response.norm\_zst\_sub\_le}, \texttt{Response.PB\_zst}\\
+Lemma \ref{filter}&\texttt{Filter.filter\_lemma}\\
+Lemma \ref{four}(a), (b)&\texttt{PenPointer.pen\_pointer}, \texttt{PenSensor.pen\_sensor}\\
+Lemma \ref{four}(c)&\texttt{Along.pen\_target}\\
+Lemma \ref{four}(d)&\texttt{Tails.gen\_t4}, \texttt{Tails.gen\_Z8}\\
+Proposition \ref{pen}&\texttt{Penalty.exists\_good}, \texttt{Penalty.Good.penalty}\\
+Lemma \ref{arith}&\texttt{NearArith.arith\_in}, \texttt{NearArith.arith\_out}\\
+Proposition \ref{near}&\texttt{Near.near\_in}, \texttt{NearOut.near\_out}\\
+Lemma \ref{unsettled}&\texttt{Inward.sensor\_big}, \texttt{Inward.settled\_or}\\
+Proposition \ref{inward}(a), (b)&\texttt{Inward.inward}, \texttt{Inward.no\_explosion}\\
+Proposition \ref{inward}(c)&\texttt{Growth.Vin\_tendsto}, \texttt{Growth.Vin\_le}\\
+Proposition \ref{outward}&\texttt{Outward.outward}\\
+Proposition \ref{gas}&\texttt{Bridge.gas}\\
+Theorem \ref{windows}&\texttt{Statement.windows}, \texttt{Solve.windows\_of}\\
+Theorem \ref{undecidable}&\texttt{Statement.undecidable}, \texttt{Main.undecidable\_of}\\
+\bottomrule
+\end{tabular}
+\smallskip
+\caption{The main statements and their formal versions, written as module.declaration. For the two theorems the statement and the proof are listed.}\label{leannames}
+\end{table}
+
+To replay the check, run \texttt{lake exe cache get} and \texttt{lake build} in the folder \texttt{lean}. The claim is fixed separately in the file \texttt{Challenge.lean}, which uses only the statement file. The last file, \texttt{Audit.lean}, checks that \texttt{main} proves this claim. It then prints the axioms used. These are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}, the standard axioms of Lean.
+
+\section{Further remarks}\label{remarks}
+
+\begin{remark}[Degree of undecidability]
+Let $H$ be a complete computably enumerable set. By Theorem \ref{windows} the set of all $n\ge1$ for which the diffusion with drift $b_0$ and $\sigma=\frac1n$ escapes is again complete computably enumerable, and the set for which it is exponentially ergodic is the complement. In particular, there is an algorithm that confirms escape whenever it happens, namely a search for a solution for $n$. There is no algorithm that confirms ergodicity whenever it happens.
+\end{remark}
+
+\begin{remark}[The role of the noise]
+In the proof the noise is not a perturbation that the computation has to survive. It carries the input. The same system reads the input $n$ from It\^o's correction term, and at $\sigma=0$ it sees no input and is stable. The noise acts on every coordinate, with the same strength.
+\end{remark}
+
+\begin{remark}[Questions]
+We do not know the smallest dimension in which such a system exists, or whether a drift of low degree suffices. We also do not know whether both fields can be replaced by one: a single polynomial field for which the noise strength decides, beyond the reach of algorithms, between exponential ergodicity and almost sure explosion.
+\end{remark}
+
+\section*{Acknowledgments}
+This work was produced with material assistance from Beyond, a research system operated by Nth Research Collective. Beyond assisted with the search for the construction, the development and checking of the proofs, the formalization and the text. The author accepts full responsibility for all mathematical claims, proofs and code. This preprint has not been peer reviewed.
+
+\begin{thebibliography}{AKM}
+\bibitem[AKM]{AKM} A. Athreya, T. Kolba, J. C. Mattingly, \emph{Propagating Lyapunov functions to prove noise-induced stabilization}, Electron. J. Probab. 17 (2012), 1--38; arXiv:1111.1755.
+\bibitem[BK]{BK} B. Baeumer, C. Kresin, \emph{Undecidability of stationarity for signed ReLU Hawkes processes}, arXiv:2612.04766 (2026).
+\bibitem[BHW]{BHW} J. Birrell, D. P. Herzog, J. Wehr, \emph{The transition from ergodic to explosive behavior in a family of stochastic differential equations}, Stochastic Process. Appl. 122 (2012), 1519--1539; arXiv:1105.2378.
+\bibitem[BGR]{BGR} M. Braverman, A. Grigo, C. Rojas, \emph{Noise vs computational intractability in dynamics}, Proc. 3rd Innovations in Theoretical Computer Science Conference (ITCS 2012), 128--141; arXiv:1201.0488.
+\bibitem[BMM]{BMM} A. Bu\v{s}i\'c, J. Mairesse, I. Marcovici, \emph{Probabilistic cellular automata, invariant measures, and perfect sampling}, Adv. in Appl. Probab. 45 (2013), 960--980; arXiv:1010.3133.
+\bibitem[DPR]{DPR} M. Davis, H. Putnam, J. Robinson, \emph{The decision problem for exponential Diophantine equations}, Ann. of Math. (2) 74 (1961), 425--436.
+\bibitem[DA]{DA} I. D'Ambrosio, \emph{A solution to the Gamarnik--Katz conjectures on the stability of reflected Brownian motion}, Zenodo, version 1.0.0 (25 December 2026), doi:10.5281/zenodo.25646710.
+\bibitem[DM]{DM} S. Douglas, N. Mghirbi, \emph{One noisy cellular automaton with an uncomputable noise diagram}, Zenodo, version 1.0.0 (11 November 2026), doi:10.5281/zenodo.24147269.
+\bibitem[DM2]{DM2} S. Douglas, N. Mghirbi, \emph{An uncomputable noise diagram on the line and a finite-energy Gibbs diagram on the square lattice}, Zenodo, version 2.0.0 (18 November 2026), doi:10.5281/zenodo.24352353.
+\bibitem[DM3]{DM3} S. Douglas, N. Mghirbi, \emph{Undecidable quantum storage: no algorithm can tell from the noise rate whether a fixed circuit remembers}, arXiv:2611.29134 (2026).
+\bibitem[Ga]{Ga} D. Gamarnik, \emph{On deciding stability of constrained homogeneous random walks and queueing systems}, Math. Oper. Res. 27 (2002), 272--293.
+\bibitem[GK]{GK} D. Gamarnik, D. Katz, \emph{The stability of the deterministic Skorokhod problem is undecidable}, Queueing Syst. 79 (2015), 221--249; arXiv:1007.1694.
+\bibitem[HMa]{HM} M. Hairer, J. C. Mattingly, \emph{Yet another look at Harris' ergodic theorem for Markov chains}, in: Seminar on Stochastic Analysis, Random Fields and Applications VI, Progr. Probab. 63, Birkh\"auser (2011), 109--117; arXiv:0810.2777.
+\bibitem[HeM]{HM1} D. P. Herzog, J. C. Mattingly, \emph{Noise-induced stabilization of planar flows I}, Electron. J. Probab. 20 (2015), 1--43; arXiv:1404.0957.
+\bibitem[Hu]{Hu} M. K. Huynh, \emph{A simple geometric construction of an ODE with undecidable blow-ups}, arXiv:2410.01455 (2024).
+\bibitem[Kh]{Kh} R. Khasminskii, \emph{Stochastic Stability of Differential Equations}, 2nd ed., Springer (2012).
+\bibitem[Ko]{Ko} M. Korda, \emph{Lyapunov stability of polynomial vector fields is undecidable}, arXiv:2609.22058 (2026).
+\bibitem[LF]{LF} D. Larchey-Wendling, Y. Forster, \emph{Hilbert's tenth problem in Coq (extended version)}, Log. Methods Comput. Sci. 18 (2022), no. 1, 35:1--35:41; arXiv:2003.04604.
+\bibitem[Ma]{Mat} Yu. V. Matiyasevich, \emph{Enumerable sets are Diophantine}, Dokl. Akad. Nauk SSSR 191 (1970), 279--282 (Russian).
+\bibitem[MS]{MS} H. Marsan, M. Sablik, \emph{Strong stochastic stability of cellular automata}, arXiv:2403.19932 (2024).
+\bibitem[MT]{MT} S. P. Meyn, R. L. Tweedie, \emph{Stability of Markovian processes III: Foster--Lyapunov criteria for continuous-time processes}, Adv. in Appl. Probab. 25 (1993), 518--548.
+\bibitem[Sch]{Sch} M. Scheutzow, \emph{Stabilization and destabilization by noise in the plane}, Stochastic Anal. Appl. 11 (1993), 97--113.
+\bibitem[SLL]{SLL} I. O. Shevchenko, J. Liu, X. Liu, \emph{Global asymptotic stability of homogeneous polynomial vector fields is undecidable}, arXiv:2610.12434 (2026).
+\end{thebibliography}
+
+\end{document}
