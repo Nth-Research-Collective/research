@@ -10,7 +10,8 @@ of the Kerr hole when the pole p_+ moves up and Omega_H is kept.  nu > 0 gives a
 The defect is of order 1/X.  The test extrapolates it to X = infinity and asks for less than 0.3 percent
 of the rotation term 4 Om/mu.  So it is a numerical test and not a proof.
 Controls, computed again from the start and put through the same test, which must reject them:
-wrong coefficients in Lap(Xi) (2 for 3, then 3 for 4), and no point source 4 c_+.
+wrong coefficients in Lap(Xi) (2 for 3, then 3 for 4), C_I and v_1 changed by 3 percent, and no
+point source 4 c_+.
 Run: python3 kerr_response.py   (sympy and numpy, about five seconds)
 Not covered: pressure, positivity of Xi between the boundary and infinity.
 """
@@ -59,7 +60,7 @@ def rhs(X, Y, M, c, k1, k3):
 
 gl = lambda n, lo, hi: (lambda t, w: (lo + (hi - lo)*(t + 1)/2, w*(hi - lo)/2))(*np.polynomial.legendre.leggauss(n))
 
-def defect(M, nu, X, k1=4, k3=3, source=1, eps=1e-4):
+def defect(M, nu, X, k1=4, k3=3, source=1, ci=1, cv=1, eps=1e-4):
     Omv, kv = float(Om.subs(m, M)), float(kap.subs(m, M))
     mu = float((dOm + nu*dkap).subs(m, M))          # M is the maximiser for this mu
     assert mu > 0
@@ -76,7 +77,7 @@ def defect(M, nu, X, k1=4, k3=3, source=1, eps=1e-4):
         axis += wR @ (2*fields["g"](1 + R, 1 - 0*R, M, c))                       # upper axis, z = 1 + R
     s, ws = gl(120, np.log(1), np.log(X - 1)); z, wz = np.exp(s), ws*np.exp(s)   # lower axis, z < -1
     axis += wz @ (2*fields["g"](z, -1 + 0*z, M, c))
-    C_I, v1 = 2/mu*(Omv + mu*M + nu*kv), (Omv + nu*kv)/mu
+    C_I, v1 = ci*2/mu*(Omv + mu*M + nu*kv), cv*(Omv + nu*kv)/mu
     return axis + C_I*(2 - eps) + 4*source*c - 4*X - 16*v1 - bulk, 4*Omv/mu
 
 def relative_limit(M, nu, **wrong):
@@ -86,7 +87,8 @@ def relative_limit(M, nu, **wrong):
 if __name__ == "__main__":
     for M, nu in ((1.05, 0), (1.2, 0), (1.4, 0), (1.55, 0), (1.05, 1), (1.2, .5), (1.4, .1)):
         good = relative_limit(M, nu)
-        bad = [relative_limit(M, nu, k3=2), relative_limit(M, nu, k1=3)]
+        bad = [relative_limit(M, nu, k3=2), relative_limit(M, nu, k1=3),
+               relative_limit(M, nu, ci=1.03), relative_limit(M, nu, cv=1.03)]
         if nu:
             bad.append(relative_limit(M, nu, source=0))
         print(f"m = {M}, nu = {nu}: limit of the defect {good:.1e}   controls", *(f"{b:.2f}" for b in bad))

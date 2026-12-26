@@ -4,7 +4,7 @@ Builds the metric  -N^2 dt^2 + w^2 (dphi - om dt)^2 + e^{2m}(drho^2 + dz^2)  wit
 polynomial functions, computes its Einstein tensor at one point in exact arithmetic, and compares
    a = Delta_W x - 2|dx|^2/s,  b = Delta_W y - 2|dy|^2/s,  q = Lap W
 with  (N/w) e^{2m} G(n+-phi^, n+-phi^)  and  e^{2m} W (G_11 + G_22) (unit frame).
-Control: the equation for a with the null vector of b must fail.
+Controls: the equation for a with the null vector of b, and the one for q with G_11 - G_22, must fail.
 Run: python3 field_equations.py    (sympy, a few seconds)
 Not covered: the sign conditions (D) on the matter.
 """
@@ -54,4 +54,5 @@ for trial in range(3):
         assert simplify(src(u) - E2*N0/w0*(lbad.T*E*lbad)[0]) != 0, "the control did not fail"
     q = (diff(W, r, 2) + diff(W, z, 2)).subs(at0)
     assert simplify(q - N0*w0*(E[2, 2] + E[3, 3])) == 0
-    print("trial", trial, ": a, b, q agree with the Einstein tensor; the control fails")
+    assert simplify(q - N0*w0*(E[2, 2] - E[3, 3])) != 0, "the control did not fail"
+    print("trial", trial, ": a, b, q agree with the Einstein tensor; the controls fail")
