@@ -1,4 +1,4 @@
-# The marked length spectrum determines a closed negatively curved 3-manifold
+# A solution to the Burns-Katok conjecture in dimension three
 
 ## Result
 
@@ -14,7 +14,7 @@ This work was produced with material assistance from Beyond, a research system o
 
 ## Paper and archive
 
-- Publication and permanent archive: [doi:10.5281/zenodo.25645602](https://doi.org/10.5281/zenodo.25645602)
+- Publication and permanent archive: [doi:10.5281/zenodo.25646097](https://doi.org/10.5281/zenodo.25646097)
 
 ## Files
 

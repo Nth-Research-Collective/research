@@ -52,7 +52,7 @@ Read the papers. Run the checks. Challenge the results.
 | [Every scaling limit of a critical state of the four-dimensional XY and two-component φ⁴ models is Gaussian](projects/on-phi4-gaussian-limits/) | Mathematical physics | Preprint | [Publication](https://doi.org/10.5281/zenodo.25617752) · [Paper](projects/on-phi4-gaussian-limits/paper/paper.pdf) |
 | [Time-symmetric horizons satisfy the hoop inequality β < 25M, and no constant below 13.94 suffices](projects/horizon-hoop-limits/) | General relativity; differential geometry | Preprint | [Publication](https://doi.org/10.5281/zenodo.25621809) · [Verification](projects/horizon-hoop-limits/) |
 | [Kerr is extremal among stationary axisymmetric black holes in matter with pressure](projects/kerr-extremal/) | General relativity; differential geometry; elliptic partial differential equations | Preprint | [Publication](https://doi.org/10.5281/zenodo.25644880) · [Verification](projects/kerr-extremal/) |
-| [The marked length spectrum determines a closed negatively curved 3-manifold](projects/burns-katok-dimension-three/) | Differential geometry; dynamical systems | Preprint | [Publication](https://doi.org/10.5281/zenodo.25645602) · [Paper](projects/burns-katok-dimension-three/paper/paper.pdf) |
+| [A solution to the Burns-Katok conjecture in dimension three](projects/burns-katok-dimension-three/) | Differential geometry; dynamical systems | Preprint | [Publication](https://doi.org/10.5281/zenodo.25646097) · [Paper](projects/burns-katok-dimension-three/paper/paper.pdf) |
 
 ## Beyond
 
