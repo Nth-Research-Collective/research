@@ -1,0 +1,722 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amssymb,mathtools,microtype,enumitem,etoolbox}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\X}{\mathbf P}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Rb}{\mathsf R}
+\newcommand{\G}{\mathcal G}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\eps}{\varepsilon}
+
+\title[Temperature chaos for mixed even $p$-spin models]{Temperature chaos holds for every\\ mixed even $p$-spin Ising spin glass}
+\author{Ian D'Ambrosio}
+\date{26 December 2026}
+\subjclass[2020]{82B44, 60K35, 82D30}
+\keywords{spin glass, temperature chaos, mixed $p$-spin model, Parisi formula, Guerra--Talagrand bound}
+
+\hypersetup{pdftitle={Temperature chaos holds for every mixed even p-spin Ising spin glass},pdfauthor={Ian D'Ambrosio}}
+\makeatletter % affiliation and e-mail below the name on page 1
+\apptocmd{\@setauthors}{\begin{center}\small Nth Research Collective\\ \texttt{ian@nthresearch.org}\end{center}}{}{}
+\makeatother
+
+\begin{document}
+\begin{abstract}
+Consider the mixed $p$-spin Ising spin glass with Gaussian disorder and any exponentially summable mixture of even interactions, for example the Sherrington--Kirkpatrick model or a pure $p$-spin model with $p$ even. Fix two different temperatures, use the same disorder for both, and sample one configuration from each Gibbs measure. We prove that at zero external field the overlap of the two configurations tends to zero, and that it exceeds any fixed $\eps>0$ in absolute value with probability at most $Ce^{-N/C}$, where $N$ is the number of spins. With deterministic fields the overlap concentrates at an explicit constant at the same rate. This property, called temperature chaos, was proved by Panchenko in 2016 for generic mixtures, which excludes all finite ones, and by Aronow and Lopatto in 2026 at zero field under a condition on the two Parisi measures, which covers the Sherrington--Kirkpatrick model. Our result also covers changes of the mixture, of the field and of the correlation between the two disorders, and the convergence, without a rate, extends to independent couplings with the same means and covariances whose law depends only on the order of the interaction. The proof uses the Parisi formula and Panchenko's synchronization theorem. We do not need to know the limiting overlap distribution of either system.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+\subsection{Results}
+For $\sigma,\tau\in\{-1,1\}^N$ let $R(\sigma,\tau)=N^{-1}\sum_{i\le N}\sigma_i\tau_i$ be the overlap. We study two systems, $a=1,2$, with centered jointly Gaussian Hamiltonians
+\begin{equation}\label{eq:H}
+ H_a(\sigma)=\sum_{p\in\{2,4,6,\dots\}}\frac{b_{ap}}{N^{(p-1)/2}}\sum_{i_1,\dots,i_p\le N}g_{a,i_1\dots i_p}\,\sigma_{i_1}\cdots\sigma_{i_p}.
+\end{equation}
+Here $b_{ap}\ge0$ and $0<\sum_p2^pb_{ap}^2<\infty$ for each $a$. The pairs $(g_{1,I},g_{2,I})$ are independent over all index tuples $I$. Each pair is Gaussian, with standard marginals and covariance $c_p\in[0,1]$ depending only on the order $p$. Therefore
+\begin{equation}\label{eq:cov}
+ \E H_a(\sigma)H_b(\tau)=N\xi_{ab}(R(\sigma,\tau)),\quad
+ \xi_{aa}(x)=\sum_pb_{ap}^2x^p,\quad \xi_{12}(x)=\sum_pc_pb_{1p}b_{2p}x^p .
+\end{equation}
+We also write $\xi_a=\xi_{aa}$ and $\xi_{21}=\xi_{12}$.
+Fix $h_1,h_2\in\R$. The Gibbs measure $G_a$ gives $\sigma$ a weight proportional to $\exp(H_a(\sigma)+h_a\sum_i\sigma_i)$. Temperatures are contained in $b_{ap}$ and $h_a$. We write $\av\cdot$ for the average over independent samples given the disorder, and $R_N=R(\sigma,\tau)$ when $\sigma$ has law $G_1$ and $\tau$ has law $G_2$.
+
+The limit of $R_N$ is described by the Parisi measures $\mu_a$ of the two systems, which are probability measures on $[0,1]$. Section~\ref{sec:one} recalls them. Let $l_a=\min\supp\mu_a$, and let $u_a(q,x)$ be the space derivative of the Parisi potential, defined in \eqref{eq:pde}. For $|r|\le L:=\sqrt{l_1l_2}$ put
+\begin{equation}\label{eq:g}
+ g(r)=\E\,u_1(l_1,Y_1)\,u_2(l_2,Y_2),\qquad (Y_1,Y_2)\sim\mathcal N\left(\begin{pmatrix}h_1\\h_2\end{pmatrix},\begin{pmatrix}\xi_1'(l_1)&\xi_{12}'(r)\\\xi_{12}'(r)&\xi_2'(l_2)\end{pmatrix}\right).
+\end{equation}
+By Lemma~\ref{lem:fixed}, $g$ has exactly one fixed point $r_*$ in $[-L,L]$. If $h_1=0$ or $h_2=0$, then $L=0$ and $r_*=0$. This map is due to Chen \cite[Proposition 3]{Ch14}.
+
+\begin{theorem}\label{th:main}
+Suppose that at least one of the following three statements is false:
+\begin{equation}\label{eq:exc}
+ b_{1p}=b_{2p}\text{ for all }p;\qquad c_p=1\text{ whenever }b_{1p}b_{2p}>0;\qquad |h_1|=|h_2|.
+\end{equation}
+Then for every $\eps>0$ there is a constant $C$, which depends on $\eps$ and on the parameters of the two systems but not on $N$, such that
+\[
+ \E\av{\ind\{|R_N-r_*|\ge\eps\}}\le Ce^{-N/C}\qquad(N\ge1).
+\]
+In particular $\E\av{(R_N-r_*)^2}\to0$.
+\end{theorem}
+
+\begin{corollary}[Temperature chaos]\label{cor:temp}
+Let $H$ have the form \eqref{eq:H} with any coefficients $b_p\ge0$ such that $0<\sum_p2^pb_p^2<\infty$, for example a pure even $p$-spin Hamiltonian. Let $H_a=\beta_aH$ with $\beta_1\ne\beta_2$ in $(0,\infty)$. Then Theorem~\ref{th:main} applies for all fields $h_1,h_2$. If $h_1=0$ or $h_2=0$, then
+\[
+ \E\av{\ind\{|R_N|\ge\eps\}}\le Ce^{-N/C}\quad\text{for every }\eps>0 .
+\]
+If $h_1=h_2=0$, this bound also holds when one of $\beta_1,\beta_2$ is zero.
+\end{corollary}
+\begin{proof}
+Here $b_{ap}=\beta_ab_p$ and $c_p=1$. Some $b_p$ is positive, so $b_{1p}\ne b_{2p}$ for this $p$. At zero field and zero inverse temperature a sample is uniform on $\{-1,1\}^N$ and independent of the other sample. Then $R_N$ is an average of $N$ independent random signs, and Hoeffding's inequality gives the bound $2e^{-N\eps^2/2}$.
+\end{proof}
+
+The convergence, without a rate, also holds for couplings that are not Gaussian.
+
+\begin{theorem}\label{th:univ}
+Replace the Gaussian pairs in \eqref{eq:H} by independent pairs $X_I=(X_{1,I},X_{2,I})$. Let the law of $X_I$ depend only on the order $p$ of $I$ and not on $N$, and let its coordinates have mean zero, variance one and covariance $c_p\in[0,1]$. Assume that one of the statements \eqref{eq:exc} is false. Then $\E\av{(R_N-r_*)^2}\to0$, with the same $r_*$.
+\end{theorem}
+
+For example, the couplings can be one common family of independent random signs, used at two temperatures.
+
+\begin{remark}[The excluded case]\label{rem:exc}
+If all three statements in \eqref{eq:exc} hold, then $H_1=H_2$. Since $H_1$ is even, $\sigma$ and $\tau$ are two samples from $G_1$ if $h_1=h_2$, and $\sigma$ and $-\tau$ are if $h_1=-h_2$. So for every $N$ the overlap $R_N$ has the law of the overlap of two samples from one system, reflected in the second case. It does not concentrate in general. For example, at zero field its law is symmetric, and for finite mixtures $\E\av{R_N^p}\to\int q^p\,\mu_1(dq)$ for each $p$ with $b_{1p}>0$ \cite{Pa08}. This limit is positive unless $\mu_1=\delta_0$.
+\end{remark}
+
+\subsection{Background}
+The sensitivity of spin glasses to small changes of temperature was predicted by Fisher and Huse \cite{FH} and by Bray and Moore \cite{BM} in the 1980s. For the Sherrington--Kirkpatrick model, Rizzo and Crisanti \cite{RC} obtained it by a perturbative replica calculation. For Ising spins, the first rigorous results concerned a change of the disorder. Chatterjee \cite{Cha} proved disorder chaos at zero field for two systems with the same law, and Chen \cite{Ch13} proved it with an external field. Chen's bounds in \cite{Ch13} and \cite[Theorem 9]{Ch17} are exponential, and the second one includes zero field. Chen and Panchenko \cite{CP} obtained first results for two temperatures. For different systems the following was known.
+\begin{itemize}[leftmargin=2em]
+\item Chen \cite{Ch14} treated two different mixtures with jointly Gaussian fields. His conditions for temperature chaos ask that the coefficients are proportional along a set $A$ of orders with $\sum_{p\in A}1/p=\infty$, but not at some other active order. His theorem on disorder chaos has a similar density condition. For equal coefficients, equal disorder and random fields with the same law but $\E(h_1\pm h_2)^2\ne0$, he proved an exponential bound for every even mixture. For all even mixtures he also proved an exponential bound that excludes overlaps of absolute value up to $L$, away from $r_*$.
+\item Panchenko \cite{Pa16} proved $\E\av{(R_N-\chi)^2}\to0$, with some constant $\chi$, at two different temperatures for every mixture with $\sum_{p:b_p>0}1/p=\infty$. His theorem allows deterministic and random fields. The condition fails for every finite mixture.
+\item Aronow and Lopatto \cite{AL} proved $\E\av{R_N^2}\to0$ at zero field and two different temperatures if positive common points of $\supp\mu_1$ and $\supp\mu_2$ accumulate at zero, or if $\mu_1$ or $\mu_2$ equals $\delta_0$. This covers the Sherrington--Kirkpatrick model.
+\end{itemize}
+Auffinger and Chen \cite{AuC} transferred chaos results to other couplings under moment conditions, and Goel \cite{Go} extended the results of \cite{AL} to couplings with finite variance.
+
+We found no earlier proof of temperature chaos for a pure $p$-spin model with $p\ge4$ and both temperatures low, or for the other finite mixtures outside these conditions. The same holds for the Sherrington--Kirkpatrick model with two nonzero deterministic fields. In physics, Franz and Ney-Nifle \cite{FN} derived chaos in temperature and field for the latter model near the critical temperature, Krzakala and Zdeborov\'a \cite{KZ} found temperature chaos in the Ising $p$-spin model with $p=3$, and Nishimori \cite{Ni} gave evidence for it in the pure Ising $p$-spin models.
+
+For a change of temperature, we also found no earlier exponential bound beyond the overlaps covered by Chen's bound. It was not clear that one should expect it. Rizzo and Crisanti \cite{RC} predicted that atypical overlaps have a cost in free energy. On the other hand, Panchenko and Talagrand \cite{PT} proved that in the spherical $2$-spin model ultrametricity cannot be seen at the level of large deviations, and they pointed out that something similar could happen in the Sherrington--Kirkpatrick model. Panchenko \cite[Section 1]{Pa18b} also mentions the possibility that the probability of overlaps that violate chaos is not exponentially small. Theorem~\ref{th:main} shows that it is exponentially small for every even mixture in \eqref{eq:H}.
+
+The theorem fails for spherical spins. Subag \cite{Su} proved that in pure spherical $p$-spin models with $p\ge3$ the overlap does not concentrate at a constant if the two temperatures are different and sufficiently low. Our proof uses that the Parisi potential of an Ising model equals $|x|+O(1)$. The spherical potential is quadratic.
+
+The theorem concerns fixed parameters. The constant $C$ is not explicit, and we say nothing about temperatures that approach each other as $N\to\infty$. We also do not treat odd interactions or random fields.
+
+\subsection{Idea of the proof}\label{sec:idea}
+Suppose that the bound fails. Then there is a value $w\ne r_*$ such that the event $R_N\approx w$ has probability $e^{-o(N)}$. We condition the pair $(\sigma,\tau)$ on this event. The proof has three steps.
+
+\emph{Step 1: what the conditioning cannot change.} A statement about one system that fails with probability $e^{-cN}$ still holds after the conditioning. Section~\ref{sec:star} proves one such statement. If several samples of one system have pairwise overlaps close to $s$, then the cavity fields that they create at a small fraction of the sites have a joint empirical law close to an explicit one. Each field is the endpoint of the Parisi diffusion of the system, and the diffusions run together up to level $s$ and independently afterwards.
+
+\emph{Step 2: one tree for the pair.} After a small perturbation, Panchenko's synchronization theorem describes many samples $(\sigma^\ell,\tau^\ell)$ of the conditioned pair by a single random tree. The three overlaps $R(\sigma^\ell,\sigma^{\ell'})$, $R(\tau^\ell,\tau^{\ell'})$ and $R(\sigma^\ell,\tau^{\ell'})$ are functions $q_1,q_2,c$ of one uniform variable $v\in[0,1]$. The cavity fields of the pair form a diffusion in the plane with its own potential. By Step 1, each coordinate of this diffusion has the law of the Parisi diffusion of one system.
+
+\emph{Step 3: comparison at infinity.} These requirements conflict. We show it in the simplest case. Let $h_1=h_2=0$, and let the tree have one branching level, at which the overlaps jump from $0$ to $(q_1,q_2,c)$. Then the field $Y=(Y_1,Y_2)$ has, with respect to a centered Gaussian law with covariance $\Xi$, a density proportional to $\exp(v_*\Psi(Y))$, where $v_*\in(0,1)$ and $\Psi(y)=|y_1|+|y_2|+O(1)$. Suppose for simplicity that the first system also has one level. Then the law of $Y_1$ is that of a variable $X$ with density proportional to $\exp(m_1\Phi(x))$ with respect to $\mathcal N(0,\Xi_{11})$, where $\Phi(x)=|x|+O(1)$. The growth of $\E e^{\lambda Y_1}=\E e^{\lambda X}$ as $\lambda\to\infty$ gives
+\[
+ v_*(\Xi_{11}+|\Xi_{12}|)=m_1\Xi_{11}.
+\]
+Let $D_a=\partial_a\Psi(Y)$ be the magnetizations, so that $\E D_a^2=q_a$ and $\E D_1D_2=c$. By Step 1, $D_1$ is the same function of $Y_1$ as the magnetization of the first system is of $X$. So the derivative terms agree if we integrate $\E Y_1D_1$ by parts for the pair and for the one system, and the other terms give
+\[
+ v_*(\Xi_{11}q_1+\Xi_{12}c)=m_1\Xi_{11}q_1 .
+\]
+Here $\Xi_{12}c=|\Xi_{12}||c|$. If $\Xi_{12}\ne0$, the two equations give $|c|=q_1$, and by symmetry $|c|=q_2$. Hence $D_1=\pm D_2$, and the two systems have equal parameters. This case is excluded. Section~\ref{sec:rigid} shows that the same comparison works for an arbitrary tree, at the last level at which the two coordinates still interact. So the coordinates interact only at the root, and then $w$ solves the equation $w=g(w)$. This contradicts $w\ne r_*$.
+
+\subsection{Relation to earlier methods}
+Bounds for coupled systems by Guerra's interpolation go back to Talagrand \cite{Ta}, and Chen \cite{Ch13,Ch14} used them for chaos. Panchenko \cite{Pa16} proved chaos with a joint clustering property of the overlaps of two coupled systems. The synchronization of overlaps comes from his work on multi-species and Potts models \cite{Pa15,Pa18a}. The comparison in Section~\ref{sec:star} is close to that of Aronow and Lopatto \cite[Section 3]{AL}. They determine site averages of products of spins for replicas with prescribed overlaps, also up to probability $e^{-cN}$. We determine the law of cavity fields instead, and we give a self-contained proof. Our proof of chaos also shares its outline with theirs \cite[Section 9]{AL}: both argue by contradiction, use one-system estimates inside a limit for two temperatures, and read off the temperature from the growth of an exponential moment at infinity. The proof does not use their theorem on the limiting overlap array, or any other result from \cite{AL} or \cite{Go}.
+
+The results that we quote are the Parisi formula \cite{Ta,Pa14}, basic properties of its minimizer \cite{AC,Ch17}, properties of Ruelle probability cascades and the Ghirlanda--Guerra identities \cite{Pa13}, and the synchronization theorem \cite{Pa18a,Pa18b}.
+
+\section{One system}\label{sec:one}
+
+In this section we drop the index $a$. All constants called $C$ depend only on the parameters of the systems, unless we say otherwise. Put $f(x)=\log(2\cosh x)$. Note that $\xi'(0)=0$ and that $\xi,\xi',\xi''$ are bounded and nondecreasing on $[0,1]$.
+
+\subsection{Parisi potential and diffusion}
+For a probability measure $\mu$ on $[0,1]$ let $m(q)=\mu([0,q])$, and let $\Phi$ solve
+\begin{equation}\label{eq:pde}
+ \partial_q\Phi=-\tfrac12\xi''(q)\big(\partial_{xx}\Phi+m(q)(\partial_x\Phi)^2\big),\qquad \Phi(1,x)=f(x),\qquad u=\partial_x\Phi,\quad V=\partial_{xx}\Phi .
+\end{equation}
+The Parisi formula states that
+\begin{equation}\label{eq:parisi}
+ \lim_{N\to\infty}\frac1N\E\log\sum_\sigma e^{H(\sigma)+h\sum_i\sigma_i}=P:=\min_\mu\Big(\Phi(0,h)-\frac12\int_0^1m(q)\,q\,\xi''(q)\,dq\Big).
+\end{equation}
+It is due to Talagrand \cite{Ta} and in this generality to Panchenko \cite{Pa14}. The minimizer is unique \cite{AC}. From now on $\mu$ is the minimizer, called the Parisi measure. The function $\Phi$ depends continuously on $m$ in $L^1([0,1])$, uniformly in $(q,x)$, and $u$ and $V$ are continuous with $|u|<1$ and $0<V\le1$ \cite{AC}. If $m$ has jumps, then \eqref{eq:pde} holds for almost every $q$, that is, after integration in $q$. Since $\Phi$ is even in $x$, $u$ is odd. Comparison with the cases $m\equiv0$ and $m\equiv1$ gives
+\begin{equation}\label{eq:lin1}
+ 0\le\Phi(q,x)-|x|\le C .
+\end{equation}
+
+Let $B$ be a Brownian motion. The Parisi diffusion solves
+\begin{equation}\label{eq:sde}
+ dX_q=\xi''(q)m(q)u(q,X_q)\,dq+\sqrt{\xi''(q)}\,dB_q,\qquad X_0=h .
+\end{equation}
+Then $u(q,X_q)$ is a martingale, with terminal value $\tanh X_1$. We write $\X_{s,x}$ for the law of $(X_q)_{q\ge s}$ given $X_s=x$. For $q$ in $\supp\mu$ we have \cite[Proposition 1]{Ch17}
+\begin{equation}\label{eq:supp}
+ \E u(q,X_q)^2=q,\qquad \xi''(q)\,\E V(q,X_q)^2\le1 .
+\end{equation}
+
+The law $\X_{s,x}$ has an explicit density. Let $W(q)=\int_s^q\sqrt{\xi''}\,dB$. For $s<s'\le1$, the law of $(X_q)_{s\le q\le s'}$ under $\X_{s,x}$ is the law of $x+W$ with the density
+\begin{equation}\label{eq:dens1}
+ \exp\Big\{m(s')\Phi(s',x+W(s'))-\int_{(s,s']}\Phi(q,x+W(q))\,\mu(dq)-m(s)\Phi(s,x)\Big\}.
+\end{equation}
+Indeed, Girsanov's formula gives the density $\exp\{\int mu\,dW-\frac12\int m^2u^2\xi''dq\}$, with $u$ evaluated at $(q,x+W(q))$. By \eqref{eq:pde}, $\Phi$ is Lipschitz in $q$ and $C^2$ in $x$ with continuous derivatives $u,V$. So It\^o's formula applies and $d\Phi(q,x+W(q))=u\,dW-\frac12mu^2\xi''dq$. So the exponent is $\int m\,d\Phi$, and an integration by parts gives \eqref{eq:dens1}.
+
+It follows from \eqref{eq:lin1} and \eqref{eq:dens1} that for some $C\ge1$
+\begin{equation}\label{eq:tail}
+ C^{-1}e^{-2x}\le1-u(q,x)\le Ce^{-2x}\qquad(0\le q\le1,\ x\ge0).
+\end{equation}
+To see this, write $1-u(q,x)=\X_{q,x}[1-\tanh X_1]$ and $1-\tanh y=2/(1+e^{2y})$. The exponent in \eqref{eq:dens1} with $s=q$, $s'=1$ is at most $C(1+\sup|W|)$ in absolute value, because $\Phi(r,\cdot)$ is $1$-Lipschitz and $|\Phi(r,x)-\Phi(r',x)|\le C$.
+
+\subsection{Laplace transforms of tilted Gaussian paths}
+The next lemma is used for the diffusion of one system ($\kappa=1$) and for the pair ($\kappa=2$). In the first case the time is the overlap $q$ and $m(q)=\mu([0,q])$. In the second case the time is a level $v\in[0,1]$ and $m(v)=v$.
+
+\begin{lemma}\label{lem:laplace}
+Let $\kappa\in\{1,2\}$ and $t<t'$ in $[0,1]$. Let $W$ be a centered Gaussian process on $[t,t']$ with values in $\R^\kappa$, right-continuous paths, $W(t)=0$ and $\E W_a(r)W_b(r')=\Delta_{ab}(r\wedge r')$. Let $m\colon[0,1]\to[0,1]$ be nondecreasing and right-continuous. Let $\Psi(r,\cdot)$, $t\le r\le t'$, be $C^1$ functions on $\R^\kappa$, measurable in $r$, with
+\begin{equation}\label{eq:lin}
+ |\partial_a\Psi|\le1,\qquad \Big|\Psi(r,y)-\sum_{a\le\kappa}|y_a|\Big|\le C_0 .
+\end{equation}
+For $y\in\R^\kappa$ let $\Q_y$ be the law of $Y=y+W$ with the density
+\begin{equation}\label{eq:dens}
+ \exp\Big\{m(t')\Psi(t',Y(t'))-\int_{(t,t']}\Psi(r,Y(r))\,dm(r)-m(t)\Psi(t,y)\Big\},
+\end{equation}
+which we assume to have mean one. Put $D_a(r)=\partial_a\Psi(r,Y(r))$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
+\item As $\lambda\to\pm\infty$, for fixed $y$,
+\[
+ \log\Q_y[e^{\lambda Y_1(t')}]=\tfrac12\lambda^2\Delta_{11}(t')+\lambda y_1+|\lambda|\sum_{a\le\kappa}\Big(m(t')|\Delta_{1a}(t')|-\int_{(t,t']}|\Delta_{1a}(r)|\,dm(r)\Big)+O(1).
+\]
+\item For every bounded $F\in C^1(\R)$ with bounded derivative,
+\[
+\begin{aligned}
+ \Q_y[(Y_1(t')-y_1)F]=\Delta_{11}(t')\,\Q_y[F']+\sum_{a\le\kappa}\Big(&m(t')\Delta_{1a}(t')\,\Q_y[FD_a(t')]\\
+ &-\int_{(t,t']}\Delta_{1a}(r)\,\Q_y[FD_a(r)]\,dm(r)\Big),
+\end{aligned}
+\]
+where $F$ and $F'$ are evaluated at $Y_1(t')$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The Gaussian vector $W_1(t')$ has covariance $\Delta_{1a}(r)$ with $W_a(r)$. By the Cameron--Martin formula, $\E[e^{\lambda W_1(t')}J(W)]=e^{\lambda^2\Delta_{11}(t')/2}\,\E[J(W+\lambda\Delta_{1\cdot})]$ for every functional $J$ for which the left side is absolutely convergent. Apply this to the density \eqref{eq:dens}. By \eqref{eq:lin} the shifted exponent differs from
+\[
+ |\lambda|\sum_a\Big(m(t')|\Delta_{1a}(t')|-\int_{(t,t']}|\Delta_{1a}(r)|\,dm(r)\Big)
+\]
+by at most $C(1+|y|+\sup_r|W(r)|)$, and the exponential of this error has finite moments. For the lower bound, restrict to $\{\sup|W|\le K\}$, where $K$ is so large that this event has positive probability. This proves (i). Differentiating the formula in $\lambda$ at $\lambda=0$, with $J$ equal to $F(Y_1(t'))$ times \eqref{eq:dens}, proves (ii).
+\end{proof}
+
+For one system, \eqref{eq:lin1} and \eqref{eq:dens1} show that the lemma applies with $\Psi=\Phi$, $\Delta_{11}(q)=\xi'(q)-\xi'(s)$ and $m(q)=\mu([0,q])$. An integration by parts simplifies the coefficient. For $s<s'\le1$ put
+\begin{equation}\label{eq:T}
+ T(s,s')=m(s')\big(\xi'(s')-\xi'(s)\big)-\int_{(s,s']}(\xi'(q)-\xi'(s))\,\mu(dq)=\int_s^{s'}m(q)\xi''(q)\,dq .
+\end{equation}
+Then, as $\lambda\to\pm\infty$,
+\begin{equation}\label{eq:lap1}
+ \log\X_{s,x}[e^{\lambda X_{s'}}]=\tfrac12\lambda^2(\xi'(s')-\xi'(s))+\lambda x+|\lambda|T(s,s')+O(1),
+\end{equation}
+and, since $u(q,X_q)$ is a martingale, (ii) with $F=1$ and $s'=1$ gives
+\begin{equation}\label{eq:mean1}
+ \X_{s,x}[X_1]=x+u(s,x)\,T(s,1).
+\end{equation}
+
+\subsection{The fixed point}
+\begin{lemma}\label{lem:fixed}
+The map $g$ in \eqref{eq:g} is well defined on $[-L,L]$, has values in $[-L,L]$, and has exactly one fixed point. If $h_1=0$ or $h_2=0$, then $L=0$.
+\end{lemma}
+\begin{proof}
+For $|r|\le L$ the Cauchy--Schwarz inequality gives
+\begin{equation}\label{eq:cs}
+ |\xi_{12}'(r)|\le\sum_pp\,b_{1p}l_1^{(p-1)/2}\,b_{2p}l_2^{(p-1)/2}\le\sqrt{\xi_1'(l_1)\xi_2'(l_2)},
+\end{equation}
+so $g$ is defined. In the same way $\xi_{12}''(r)\le\sqrt{\xi_1''(l_1)\xi_2''(l_2)}$. Since $m_a=0$ on $[0,l_a)$, the variable $X^a_{l_a}$ of system $a$ has the law $\mathcal N(h_a,\xi_a'(l_a))$ of $Y_a$. So $\E u_a(l_a,Y_a)^2=l_a$ by \eqref{eq:supp}, and $|g|\le L$. This proves the lemma if $L=0$. Let $L>0$. If $\xi_{12}\equiv0$, then $g$ is constant. Otherwise $|\xi_{12}'(r)|<\xi'_{12}(L)$ for $|r|<L$, so by \eqref{eq:cs} the Gaussian vector is nondegenerate, and
+\[
+ |g'(r)|=\xi_{12}''(r)\,\E V_1(l_1,Y_1)V_2(l_2,Y_2)<\sqrt{\xi_1''(l_1)\E V_1(l_1,Y_1)^2}\sqrt{\xi_2''(l_2)\E V_2(l_2,Y_2)^2}\le1 .
+\]
+The strict inequality holds because $V_a(l_a,\cdot)$ is positive and not constant, as $u_a$ is bounded. So $V_1(l_1,Y_1)$ and $V_2(l_2,Y_2)$ are not proportional. Hence $g(r)-r$ is strictly decreasing on $[-L,L]$. It is nonnegative at $-L$ and nonpositive at $L$, so it has exactly one zero.
+
+Let $h_a=0$ and suppose that $l_a>0$. Let $k(q)=\E u_a(q,X_q^a)^2$ for $q\le l_a$. On $[0,l_a]$ the process $X^a$ is Gaussian and $k(q)=\E u_a(l_a,Z)u_a(l_a,Z')$, where $Z,Z'$ are centered Gaussian with variance $\xi_a'(l_a)$ and covariance $\xi_a'(q)$. So $k'(q)=\xi_a''(q)\E V_a(l_a,Z)V_a(l_a,Z')$, which is strictly less than $\xi_a''(l_a)\E V_a(l_a,Z)^2\le1$ if $q<l_a$. Since $k(0)=0$, we get $k(l_a)<l_a$, which contradicts \eqref{eq:supp}. Hence $l_a=0$ and $L=0$.
+\end{proof}
+
+\section{Cavity fields of several replicas of one system}\label{sec:star}
+
+We still consider one system and drop the index $a$. Fix $n\ge1$ and $\delta\in(0,\frac12)$. Let $I$ be the set of the last $M=\lceil\delta N\rceil$ sites and $K=[N]\setminus I$. For $i\in I$ let $z_i(\sigma)$ be the sum of the terms of \eqref{eq:H} whose index tuple contains $i$ exactly once and otherwise only sites of $K$, divided by $\sigma_i$. So $z_i(\sigma)$ depends only on $(\sigma_j)_{j\in K}$. With $R^K(\sigma,\sigma')=N^{-1}\sum_{j\in K}\sigma_j\sigma_j'$ we have, for $i,j\in I$,
+\begin{equation}\label{eq:zcov}
+ \E z_i(\sigma)z_j(\sigma')=\ind\{i=j\}\,\xi'(R^K(\sigma,\sigma')).
+\end{equation}
+We call $z_i$ the \emph{cavity field} at $i$.
+
+For $s\in[0,1]$ let $\X^{(n)}_s$ be the law of $(X_1^1,\dots,X_1^n)$, where $X^1,\dots,X^n$ are Parisi diffusions \eqref{eq:sde} that coincide on $[0,s]$ and are conditionally independent after time $s$. In other words, the $X_1^\ell$ are independent samples of $\X_{s,x}[X_1\in\cdot\,]$ with a common random $x$ that has the law of $X_s$.
+
+\begin{proposition}\label{prop:star}
+Let $\chi\colon\R^n\to\R$ be bounded with bounded derivatives of order one and two, and let $\eta>0$. If $\delta>0$ is small enough, then there are $c>0$ and $N_0$ such that for all $N\ge N_0$ and all $s\in[0,1]$
+\[
+ \E G^{\otimes n}\Big(\max_{\ell\ne\ell'}|R(\sigma^\ell,\sigma^{\ell'})-s|\le\delta,\ \Big|\frac1M\sum_{i\in I}\chi\big(h+z_i(\sigma^1),\dots,h+z_i(\sigma^n)\big)-\X_s^{(n)}[\chi]\Big|\ge\eta\Big)\le e^{-cN}.
+\]
+\end{proposition}
+
+We use Guerra's interpolation \cite{Gu} for $n$ replicas with prescribed overlaps, in the form of Talagrand \cite{Ta}. The new point is that the function of the sites in $I$ is not linear in the disorder. The remainder term of the interpolation controls the resulting error, because this error is only of order $\delta^2N$.
+
+\begin{proof}
+Constants $C$ in this proof depend on $\xi,h,n,\chi$, but not on $N,s,\delta$ or on the cascade used below. Let $\delta'=M/N$. For large $N$ we have $\delta\le\delta'\le2\delta$. Write
+\[
+ H(\sigma)=H^K(\sigma)+\sum_{i\in I}\sigma_iz_i(\sigma)+H'(\sigma),
+\]
+where $H^K$ contains the tuples without a site in $I$ and $H'$ those with at least two occurrences of sites in $I$. These three parts are independent. The variances of $H^K$ and $\sum_I\sigma_iz_i$ are $N\xi(1-\delta')$ and $N\delta'\xi'(1-\delta')$, so by Taylor's formula
+\begin{equation}\label{eq:varH}
+ \Var H'(\sigma)=N\big(\xi(1)-\xi(1-\delta')-\delta'\xi'(1-\delta')\big)\le\tfrac12\xi''(1)\delta'^2N .
+\end{equation}
+
+\emph{The free energy to be bounded.} For $\theta\in[-1,1]$ and $y\in\R^n$ let $F_\theta(y)=\sum_{\ell\le n}f(y_\ell)+\theta\chi(y)$. We write $z_i=(z_i(\sigma^\ell))_{\ell\le n}$ and $h+z_i$ for the vector with entries $h+z_i(\sigma^\ell)$. Let
+\[
+ U_N(\theta)=\frac1N\E\log\sum\exp\Big\{\sum_{\ell\le n}\Big(H(\sigma^\ell)+h\sum_{i\le N}\sigma_i^\ell\Big)+\theta\sum_{i\in I}\chi(h+z_i)\Big\},
+\]
+where the sum is over all $(\sigma^1,\dots,\sigma^n)$ with $|R(\sigma^\ell,\sigma^{\ell'})-s|\le\delta$ for $\ell\ne\ell'$. If there are no such configurations, there is nothing to prove. We claim that
+\begin{equation}\label{eq:claimU}
+ U_N(\theta)\le nP+\delta'\big(\theta\,\X^{(n)}_s[\chi]+\theta^2\|\chi\|_\infty^2\big)+C\delta^2 .
+\end{equation}
+Since $H'$ is independent of the other terms, Jensen's inequality for the average over $H'$ and \eqref{eq:varH} show that $H'$ contributes at most $C\delta^2$ to $U_N(\theta)$. The constraint implies $|R^K(\sigma^\ell,\sigma^{\ell'})-s|\le3\delta$, and we keep only this weaker constraint. Then the spins in $I$ are free, and the sum over them gives $\prod_{i\in I}\exp F_\theta(h+z_i)$.
+
+\emph{Interpolation.} Let $0=t_0<t_1<\dots<t_J=1$ be a partition that contains $s$, and let $0<m_0<\dots<m_{J-1}<1$. Put $\tilde m_j=m_j/n$ if $t_j<s$ and $\tilde m_j=m_j$ if $t_j\ge s$. This sequence is increasing. Let $(v_\alpha)$, $\alpha\in\mathbb N^J$, be the weights of the Ruelle probability cascade with parameters $\tilde m_0<\dots<\tilde m_{J-1}$ \cite[Section 2.3]{Pa13}. For two leaves let $\alpha\wedge\alpha'\in\{0,\dots,J\}$ be the length of their common path. Define
+\begin{equation}\label{eq:Q}
+ Q_{\ell\ell}(\alpha,\alpha')=t_{\alpha\wedge\alpha'},\qquad Q_{\ell\ell'}(\alpha,\alpha')=\min(t_{\alpha\wedge\alpha'},s)\quad(\ell\ne\ell').
+\end{equation}
+Let $\vartheta(q)=q\xi'(q)-\xi(q)$, which is nondecreasing on $[0,1]$. There are centered Gaussian processes $\zeta^\ell(\alpha)$ and $\gamma^\ell(\alpha)$ with covariances $\xi'(Q_{\ell\ell'}(\alpha,\alpha'))$ and $\vartheta(Q_{\ell\ell'}(\alpha,\alpha'))$. They have independent increments along the tree. An increment is shared by all $\ell$ below $s$ and is independent for different $\ell$ above $s$. Let $\zeta_i$, $i\le N$, be independent copies of $\zeta$, independent of $\gamma$, the cascade and $H$. For $t\in[0,1]$ let
+\[
+\begin{aligned}
+ \varphi(t)=\frac1N\E\log\sum_{\sigma,\alpha}v_\alpha\exp\Big\{&\sum_\ell\Big(\sqrt t\,H^K(\sigma^\ell)+\sqrt{tN}\,\gamma^\ell(\alpha)+\sum_{i\in K}\sigma_i^\ell\big(h+\sqrt{1-t}\,\zeta_i^\ell(\alpha)\big)\Big)\\
+ &+\sum_{i\in I}F_\theta\big(h+\sqrt t\,z_i+\sqrt{1-t}\,\zeta_i(\alpha)\big)\Big\},
+\end{aligned}
+\]
+where $\sigma=(\sigma^1,\dots,\sigma^n)$ runs over the $n$-tuples of configurations on $K$ with $|R^K(\sigma^\ell,\sigma^{\ell'})-s|\le3\delta$ for $\ell\ne\ell'$. Let $\av\cdot_t$ be the corresponding Gibbs average, and let $(\hat\sigma,\hat\alpha)$ be a second sample. For $x,q\in[-1,1]$ let
+\begin{equation}\label{eq:breg}
+ \mathcal D(x,q)=\xi(x)-\xi(q)-\xi'(q)(x-q)\ \ge\ \frac{(\xi'(x)-\xi'(q))^2}{2\xi''(1)} .
+\end{equation}
+The inequality holds because $\mathcal D(x,q)=\int_q^x(x-r)\xi''(r)\,dr$ with $0\le\xi''\le\xi''(1)$. For a given value of $\int_q^x\xi''$ the integral is smallest if $\xi''=\xi''(1)$ near $x$ and $\xi''=0$ elsewhere.
+
+Gaussian integration by parts gives $\varphi'(t)=A_1-A_2+A_3-A_4$ with
+\begin{align*}
+ A_1&=\tfrac12\sum_{\ell,\ell'}\E\av{\mathcal D(R^K(\sigma^\ell,\sigma^{\ell'}),Q_{\ell\ell'}(\alpha,\alpha))}_t,\qquad
+ A_2=\tfrac12\sum_{\ell,\ell'}\E\av{\mathcal D(R^K(\sigma^\ell,\hat\sigma^{\ell'}),Q_{\ell\ell'}(\alpha,\hat\alpha))}_t,\\
+ A_3&=\frac1{2N}\sum_{i\in I}\sum_{\ell,\ell'}\E\av{\big(\xi'(R^K(\sigma^\ell,\sigma^{\ell'}))-\xi'(Q_{\ell\ell'}(\alpha,\alpha))\big)(\partial_{\ell\ell'}F_\theta+\partial_\ell F_\theta\,\partial_{\ell'}F_\theta)}_t,\\
+ A_4&=\frac1{2N}\sum_{i\in I}\sum_{\ell,\ell'}\E\av{\big(\xi'(R^K(\sigma^\ell,\hat\sigma^{\ell'}))-\xi'(Q_{\ell\ell'}(\alpha,\hat\alpha))\big)\partial_\ell F_\theta\,\partial_{\ell'}\hat F_\theta}_t .
+\end{align*}
+Here the derivatives of $F_\theta$ are taken at the argument in $\varphi$, and $\hat F_\theta$ refers to the second sample. They are bounded by $C$. We have $Q_{\ell\ell}(\alpha,\alpha)=1$ and $Q_{\ell\ell'}(\alpha,\alpha)=s$ for $\ell\ne\ell'$, while $R^K(\sigma^\ell,\sigma^\ell)=1-\delta'$. So the differences in $A_1$ and $A_3$ are at most $C\delta$, which gives $A_1\le C\delta^2$ and $|A_3|\le C\delta\cdot\delta$. By \eqref{eq:breg} and $M/N\le2\delta$,
+\[
+ |A_4|\le C\delta\sum_{\ell,\ell'}\E\av{|\xi'(R^K(\sigma^\ell,\hat\sigma^{\ell'}))-\xi'(Q_{\ell\ell'}(\alpha,\hat\alpha))|}_t\le A_2+C\delta^2,
+\]
+since $C\delta x\le x^2/(4\xi''(1))+C^2\xi''(1)\delta^2$. Hence $\varphi'\le C\delta^2$ and
+\begin{equation}\label{eq:phi01}
+ \varphi(1)\le\varphi(0)+C\delta^2 .
+\end{equation}
+
+\emph{The two endpoints.} At $t=1$ the term with $\gamma$ separates, and the recursion for cascades \cite[Theorem 2.9]{Pa13} gives
+\begin{align*}
+ \frac1N\E\log\sum_\alpha v_\alpha e^{\sqrt N\sum_\ell\gamma^\ell(\alpha)}
+ &=\frac12\sum_{j<J}\tilde m_j\sum_{\ell,\ell'}\big(\vartheta(\min(t_{j+1},s_{\ell\ell'}))-\vartheta(\min(t_j,s_{\ell\ell'}))\big)\\
+ &=\frac n2\sum_{j<J}m_j\big(\vartheta(t_{j+1})-\vartheta(t_j)\big),
+\end{align*}
+where $s_{\ell\ell}=1$ and $s_{\ell\ell'}=s$ for $\ell\ne\ell'$. In the last step, an interval below $s$ has $n^2$ equal terms and the factor $m_j/n$. An interval above $s$ has $n$ terms and the factor $m_j$. So
+\[
+ U_N(\theta)\le\varphi(1)-\frac n2\sum_{j<J}m_j\big(\vartheta(t_{j+1})-\vartheta(t_j)\big)+C\delta^2 .
+\]
+At $t=0$ we drop the constraint on $\sigma$, which only increases $\varphi(0)$. Then the sites are independent given $\alpha$, and the same recursion gives $\varphi(0)\le(1-\delta')\mathcal A(0)+\delta'\mathcal A(\theta)$, where
+\[
+ \mathcal A(\theta)=\E\log\sum_\alpha v_\alpha e^{F_\theta(h+\zeta(\alpha))}=\Psi_0^\theta(h),\qquad \Psi_J^\theta=F_\theta,\qquad \Psi^\theta_j(y)=\frac1{\tilde m_j}\log\E e^{\tilde m_j\Psi^\theta_{j+1}(y+g_j)} .
+\]
+Here $g_j\in\R^n$ is the Gaussian increment of $\zeta$ from $t_j$ to $t_{j+1}$.
+
+Let $\Phi^J$ be the solution of \eqref{eq:pde} in which $m$ is replaced by the step function $m^J=m_j$ on $[t_j,t_{j+1})$. For $\theta=0$ the recursion has the solution $\Psi_j^0(y)=\sum_\ell\Phi^J(t_j,y_\ell)$ for $t_j\ge s$. Below $s$ all coordinates of $h+\zeta$ are equal, and $\frac n{m_j}\log\E\exp\{\frac{m_j}n\,n\,\Phi^J(t_{j+1},x+\cdot)\}=n\Phi^J(t_j,x)$. So $\Psi_j^0=n\Phi^J(t_j,\cdot)$ there, and $\mathcal A(0)=n\Phi^J(0,h)$.
+
+For general $\theta$, differentiate the recursion. The derivative $\partial_\theta\Psi^\theta_j(y)$ is the mean of $\chi$ under the Markov chain that starts at $y$ at level $j$ and has the transition densities $\exp\{\tilde m_i(\Psi^\theta_{i+1}-\Psi^\theta_i)\}$. A second differentiation shows that $\mathcal A''(\theta)$ is the sum over $i$ of $\tilde m_i$ times the expected conditional variance of the increment of the martingale of conditional means of $\chi$. Since $\tilde m_i\le1$, we have $0\le\mathcal A''(\theta)\le\|\chi\|_\infty^2$. The Markov chain for $\theta=0$ is $n$ copies of the diffusion \eqref{eq:sde} with $m=m^J$, observed at the times $t_j$. The copies coincide up to time $s$ and are independent afterwards. Below $s$ this uses that $\tilde m_j\Psi^0_{j+1}=m_j\Phi^J(t_{j+1},\cdot)$.
+
+Now refine the partitions so that $m^J\to m=\mu([0,\cdot])$ in $L^1$. Then $\Phi^J\to\Phi$ uniformly. The laws of the chains also converge. To see this, we write the exponents in \eqref{eq:dens1} for the intervals $[0,s]$ and $[s,1]$ as
+\[
+ \int_{[0,s]}\big(\Phi(s,X_s)-\Phi(q,X_q)\big)\mu(dq)\quad\text{and}\quad\Phi(1,X_1)-\int_{[0,1]}\Phi(q\vee s,X_{q\vee s})\,\mu(dq).
+\]
+On a continuous path both are integrals of continuous functions of $q\in[0,1]$, if the first integrand is extended by zero. So they converge if $\mu^J\to\mu$ weakly and $\Phi^J\to\Phi$ uniformly, and the densities are dominated by $\exp\{C(1+\sup|W|)\}$. Hence $\mathcal A'(0)\to\X^{(n)}_s[\chi]$. Moreover $\frac12\sum_jm_j(\vartheta(t_{j+1})-\vartheta(t_j))\to\frac12\int_0^1m(q)q\xi''(q)\,dq$, because $\vartheta'(q)=q\xi''(q)$. So $\mathcal A(0)$ minus $n$ times this sum tends to $nP$. Together with \eqref{eq:phi01} and $\mathcal A(\theta)\le\mathcal A(0)+\theta\mathcal A'(0)+\theta^2\|\chi\|_\infty^2$ this proves \eqref{eq:claimU} for every $s$ and every $N\ge1/\delta$.
+
+\emph{Conclusion.} It suffices to treat the event $A^+$ on which the overlaps satisfy the constraint and $\sum_I\chi(h+z_i)\ge M(\X_s^{(n)}[\chi]+\eta)$, since we can replace $\chi$ by $-\chi$. For $\theta\in(0,1]$,
+\[
+ G^{\otimes n}(A^+)\le Z_N^{-n}\exp\big\{N\mathcal U_N(\theta)-\theta M(\X^{(n)}_s[\chi]+\eta)\big\},
+\]
+where $Z_N$ is the partition function in \eqref{eq:parisi} and $N\mathcal U_N(\theta)$ is the logarithm whose mean defines $U_N(\theta)$. As functions of the independent standard Gaussian variables, $\log Z_N$ and $N\mathcal U_N(\theta)$ have Lipschitz constants at most $C\sqrt N$. For $H$ this is because its coefficient vector has norm $\sqrt{N\xi(1)}$. For the term with $\chi$ it is because the fields $z_i$, $i\in I$, use disjoint sets of couplings. By Gaussian concentration, \eqref{eq:claimU} and \eqref{eq:parisi}, for every $\kappa>0$ there are $c>0$ and $N_0$, independent of $s$, such that for $N\ge N_0$, outside an event of probability at most $e^{-2cN}$,
+\[
+ \frac1N\log G^{\otimes n}(A^+)\le\delta'\big(\theta^2\|\chi\|_\infty^2-\theta\eta\big)+C\delta^2+\kappa .
+\]
+Choose first $\theta=\min\{1,\eta/(2+2\|\chi\|_\infty^2)\}$. Then the first term is at most $-\delta\theta\eta/2$. If $\delta$ is small enough, it is at most $-2C\delta^2$, and the right side is at most $-\delta\theta\eta/4+\kappa$. Finally let $\kappa=\delta\theta\eta/8$. Then $\E G^{\otimes n}(A^+)\le e^{-2cN}+e^{-\delta\theta\eta N/8}$, and the same holds for $-\chi$.
+\end{proof}
+
+\section{Pairs of samples with a prescribed overlap}\label{sec:pair}
+
+From now on both systems are present, and $u_a,V_a,m_a,T_a,\X^a$ denote the objects of Section~\ref{sec:one} for system $a$. We assume that Theorem~\ref{th:main} fails for some $\eps>0$, and we describe the pairs that cause the failure. The result of this section is Proposition~\ref{prop:struct}.
+
+\subsection{The conditioned pair measure}
+\begin{lemma}\label{lem:w}
+There are $w\in[-1,1]$ with $|w-r_*|\ge\eps$ and a sequence of integers $N\to\infty$ along which
+\[
+ \frac1N\E\log\av{e^{-N(R_N-w)^2}}\longrightarrow0 .
+\]
+\end{lemma}
+\begin{proof}
+Since the theorem fails, there is a sequence $N\to\infty$ with $N^{-1}\log\E\av{\ind\{|R_N-r_*|\ge\eps\}}\to0$. Let $a_N(w)=N^{-1}\log\av{e^{-N(R_N-w)^2}}\le0$. This function of $w$ is $4$-Lipschitz on $[-1,1]$. It is the difference of a free energy of the pair and the free energies of the two systems, so it is a $CN^{-1/2}$-Lipschitz function of the independent Gaussian variables, and $\mathbb P(|a_N(w)-\E a_N(w)|\ge t)\le2e^{-ct^2N}$.
+
+Suppose that there is $\eta>0$ with $\E a_N(w)\le-2\eta$ for all large $N$ in the sequence and all $w\in[-1,1]$ with $|w-r_*|\ge\eps$. Then $\E e^{Na_N(w)}\le e^{-\eta N}+2e^{-c\eta^2N}$. Let $\mathcal W$ be a finite $\zeta$-net of these $w$. We have
+\[
+ \E\av{\ind\{|R_N-r_*|\ge\eps\}}\le e^{\zeta^2N}\sum_{w\in\mathcal W}\E e^{Na_N(w)},
+\]
+and the right side is exponentially small if $\zeta$ is small. This is a contradiction. So $\E a_N(w_N)\to0$ along a subsequence with some $w_N\to w$, and the Lipschitz property gives $\E a_N(w)\to0$.
+\end{proof}
+
+We fix $w$ and the sequence. All limits $N\to\infty$ below are along this sequence or along subsequences of it. We write $\rho=(\sigma,\tau)$ for a pair, $\Sigma=\{-1,1\}^N\times\{-1,1\}^N$, and
+\[
+ \Rb(\rho,\rho')=\begin{pmatrix}R(\sigma,\sigma')&R(\sigma,\tau')\\R(\tau,\sigma')&R(\tau,\tau')\end{pmatrix}.
+\]
+
+To obtain the Ghirlanda--Guerra identities we add the perturbation of \cite[Section 5]{Pa18b}. Let $\Theta$ be the countable set of all $\theta=(p,k,n_1,\dots,n_k,\lambda^1,\dots,\lambda^k)$ with $p,k,n_j\in\{1,2,\dots\}$ and $\lambda^j\in([-1,1]\cap\mathbb Q)^2$. Let $\Rb^{\circ p}$ be the entrywise power, and let
+\[
+ C_\theta(\Rb)=\prod_{j\le k}\big(\Rb^{\circ p}\lambda^j,\lambda^j\big)^{n_j}.
+\]
+There is a Gaussian process $\mathsf h_\theta$ on $\Sigma$ with covariance $C_\theta(\Rb(\rho,\rho'))$. It is a sum over index tuples in $[N]^{d_\theta}$, $d_\theta=p\sum_jn_j$, of independent Gaussian variables multiplied by $N^{-d_\theta/2}$ and by products of factors $\lambda^j_1\sigma_{i_1}\cdots\sigma_{i_p}+\lambda^j_2\tau_{i_1}\cdots\tau_{i_p}$. Let $\mathsf h_{\mathsf u}=\sum_\theta a_\theta\mathsf u_\theta\mathsf h_\theta$ with independent $\mathsf h_\theta$, parameters $\mathsf u_\theta\in[1,2]$ and fixed $a_\theta>0$ with $\sum_\theta a_\theta^2(1+d_\theta)4^{\sum_jn_j}\le1$. The process $\mathsf h_{\mathsf u}$ is independent of $H_1,H_2$ and has variance at most $4$. Let $\G_N$ be the random probability measure on $\Sigma$ with
+\begin{equation}\label{eq:GN}
+ \G_N(\rho)\propto\exp\Big\{H_1(\sigma)+H_2(\tau)+h_1\sum_{i\le N}\sigma_i+h_2\sum_{i\le N}\tau_i-N(R(\sigma,\tau)-w)^2+N^{3/8}\mathsf h_{\mathsf u}(\rho)\Big\}.
+\end{equation}
+
+\begin{lemma}\label{lem:transfer}
+Uniformly in $\mathsf u$ the following holds.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
+\item For every $\kappa>0$, with probability tending to one, $\G_N(\rho)\le e^{\kappa N}G_1(\sigma)G_2(\tau)$ for all $\rho$. So if $B_N\subset(\{-1,1\}^{N})^n$ are random sets with $\E G_a^{\otimes n}(B_N)\le e^{-cN}$ for some $c>0$, then the $\E\G_N^{\otimes n}$-probability that the $n$ samples of system $a$ lie in $B_N$ tends to zero.
+\item $\E\G_N(|R(\sigma,\tau)-w|\ge\kappa)\to0$ for every $\kappa>0$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+A centered Gaussian process with bounded variance on the finite set $\Sigma$ has a maximum of order at most $\sqrt N$ with probability tending to one. So the perturbation in \eqref{eq:GN} is $O(N^{7/8})$. By Lemma~\ref{lem:w} and concentration, $\av{e^{-N(R_N-w)^2}}\ge e^{-o(N)}$ with probability tending to one. Hence $\G_N(\rho)\le e^{o(N)}e^{-N(R(\sigma,\tau)-w)^2}G_1(\sigma)G_2(\tau)$. This gives (ii) and the first claim in (i). For the second claim choose $\kappa<c/n$.
+\end{proof}
+
+\subsection{Removing one site}
+Let $\rho^-$ be $\rho$ without the last site, let $\varsigma=(\sigma_N,\tau_N)$ be its last pair of spins, and let $\Rb^-(\rho,\rho')$ be the matrix $\Rb(\rho,\rho')$ without the contributions of the last site and with the same normalization $1/N$. In particular $R^-(\sigma,\tau)=N^{-1}\sum_{i<N}\sigma_i\tau_i$. Let $\G_N^-$ be the measure on the pairs $\rho^-$ whose exponent consists of the terms of \eqref{eq:GN} without the last site, where $R$ is replaced by $R^-$. We write $\av\cdot_N$ and $\av\cdot_-$ for averages over independent samples from $\G_N$ and $\G_N^-$. Let $Z_a(\rho^-)$ be the cavity field of $H_a$ at the last site, that is, the sum of the terms in which this site occurs exactly once, divided by its spin. As in \eqref{eq:zcov},
+\begin{equation}\label{eq:Zcov}
+ \E Z_a(\rho)Z_b(\rho')=\xi_{ab}'(\Rb^-_{ab}(\rho,\rho')),\qquad a,b\in\{1,2\},
+\end{equation}
+and $Z=(Z_1,Z_2)$ is independent of $\G_N^-$. Put $h=(h_1,h_2)$ and
+\[
+ A(y)=\sum_{\varsigma\in\{-1,1\}^2}e^{\varsigma\cdot y}=4\cosh y_1\cosh y_2=e^{f(y_1)+f(y_2)} .
+\]
+
+\begin{lemma}\label{lem:cav}
+Let $n\ge1$. Uniformly over all functions $F$ with $|F|\le1$ of $n$ pairs, of $\G_N^-$ and of the couplings that enter $Z$,
+\[
+ \E\av{F}_N=\E\frac{\big\langle\sum_{\varsigma^1,\dots,\varsigma^n}F\prod_{\ell\le n}\exp\{\varsigma^\ell\cdot(h+Z(\rho^\ell))\}\big\rangle_-}{\av{A(h+Z)}_-^n}+o(1).
+\]
+Moreover $\E\av{(R^-(\sigma,\tau)-w)^2}_-\to0$.
+\end{lemma}
+\begin{proof}
+The exponent in \eqref{eq:GN} equals the exponent of $\G_N^-$ plus $\varsigma\cdot(h+Z)+e_N$. Here $e_N$ consists of three parts. The first part is $-2\varsigma_1\varsigma_2(R^--w)-1/N$. The second part contains the terms of $H_1,H_2$ with at least two occurrences of the last site, and its variance is $O(1/N)$. The third part contains the terms of $N^{3/8}\mathsf h_{\mathsf u}$ with the last site. Its variance is
+\[
+ N^{3/4}\sum_\theta a_\theta^2\mathsf u_\theta^2\big(C_\theta(\Rb(\rho,\rho))-C_\theta(\Rb^-(\rho,\rho))\big)\le CN^{3/4-1}\sum_\theta a_\theta^2d_\theta4^{\sum_jn_j}\le CN^{-1/4}.
+\]
+All these Gaussian variables are independent of $\G_N^-$. The maximum over $\Sigma$ of the difference of the two exponents is $O(\sqrt N)$ with probability tending to one, so the last claim follows from the proof of Lemma~\ref{lem:transfer}(ii).
+
+For $r\in[0,1]$ let $\av\cdot_{(r)}$ be the Gibbs average in which $e_N$ is replaced by $re_N$. The derivative of $\E\av{F}_{(r)}$ in $r$ is at most $2n\,\E\av{|e_N|}_{(r)}$. We have
+\[
+ \av{|e_N|}_{(r)}=\frac{\av{\sum_\varsigma|e_N|e^{\varsigma\cdot(h+Z)+re_N}}_-}{\av{\sum_\varsigma e^{\varsigma\cdot(h+Z)+re_N}}_-} .
+\]
+The inner sum in the denominator is at least $4\exp(\frac r4\sum_\varsigma e_N)$ by the inequality of arithmetic and geometric means. By Jensen's inequality the second moment of the inverse of the denominator is bounded. The second moment of the numerator tends to zero, since given $\rho^-$ all Gaussian variables have bounded variances, and $\E\av{\max_\varsigma e_N^4}_-\to0$. By the Cauchy--Schwarz inequality, $\E\av{|e_N|}_{(r)}\to0$ uniformly in $r$. For $r=0$ we obtain the claimed quotient.
+\end{proof}
+
+\subsection{One tree}
+Let $\rho^1,\rho^2,\dots$ be independent samples from $\G_N^-$ and consider the array $\Rb^-_{\ell\ell'}=\Rb^-(\rho^\ell,\rho^{\ell'})$. The diagonal blocks converge in probability to the constant matrix with diagonal $(1,1)$ and off-diagonal entry $w$. The free energy of $\G_N^-$ has fluctuations of order $\sqrt N$, uniformly in $\mathsf u$. So the proof of the Ghirlanda--Guerra identities \cite[Theorem 3.2]{Pa13}, \cite[Lemma 5]{Pa18b} applies with the factor $N^{3/8}$. In this proof the self-overlap is assumed to be constant. This is used only to replace $\E\av{FC_\theta(\Rb^-_{11})}_-$ by $\E\av F_-\E\av{C_\theta(\Rb^-_{11})}_-$ for bounded $F$, and here the difference tends to zero because $\Rb^-_{11}$ converges to a constant. As in \cite[Section 5]{Pa18b}, we can choose nonrandom parameters $\mathsf u=\mathsf u^{(N)}$ and a subsequence such that the array converges in law and the limit $(\Rb_{\ell\ell'})$ satisfies
+\begin{equation}\label{eq:GG}
+ \E F\,C_\theta(\Rb_{1,n+1})=\frac1n\E F\,\E C_\theta(\Rb_{12})+\frac1n\sum_{\ell=2}^n\E F\,C_\theta(\Rb_{1\ell})
+\end{equation}
+for all $\theta\in\Theta$, $n\ge2$ and all bounded measurable functions $F$ of $(\Rb_{\ell\ell'})_{\ell,\ell'\le n}$. We use these $\mathsf u$ and this subsequence from now on.
+
+By the synchronization theorem \cite[Theorem 4]{Pa18b}, see also \cite[Theorem 3]{Pa18a}, the identities \eqref{eq:GG} imply that $\Rb_{\ell\ell'}=\Lambda(\tr\Rb_{\ell\ell'})$ almost surely for $\ell\ne\ell'$. Here $\Lambda$ is a Lipschitz function with values in the positive semidefinite symmetric matrices, and it is nondecreasing in the positive semidefinite order. The array $\tr\Rb_{\ell\ell'}$ satisfies the usual Ghirlanda--Guerra identities. So its law is determined by the law of one entry \cite[Section 2]{Pa13}. Let $(U_{\ell\ell'})_{\ell\ne\ell'}$ be the array with these identities whose entries are uniform on $[0,1]$. It is ultrametric. For $0=v_0<v_1<\dots<v_{J-1}<1$, rounding the entries of $U$ down to these numbers gives the array $v_{\alpha^\ell\wedge\alpha^{\ell'}}$, where $\alpha^1,\alpha^2,\dots$ are independent samples from the weights of a Ruelle probability cascade with parameters $v_1<\dots<v_{J-1}$. Composing $\Lambda$ with the right-continuous quantile function of $\tr\Rb_{12}$ we obtain a right-continuous function $\pi$ on $[0,1)$ such that $(\Rb_{\ell\ell'})_{\ell\ne\ell'}$ has the law of $(\pi(U_{\ell\ell'}))_{\ell\ne\ell'}$. We write
+\begin{equation}\label{eq:pi}
+ \pi(v)=\begin{pmatrix}q_1(v)&c(v)\\c(v)&q_2(v)\end{pmatrix}\ (v<1),\qquad
+ \pi(1)=\begin{pmatrix}1&w\\w&1\end{pmatrix},\qquad \Xi(v)=\big(\xi'_{ab}(\pi_{ab}(v))\big)_{a,b\le2}.
+\end{equation}
+The matrices $\pi(v)$ are nondecreasing on $[0,1]$ in the positive semidefinite order. For $v<1$ this was just said. The array $\Rb$ is a limit of Gram matrices, so $x^{\mathsf T}(\Rb_{11}+\Rb_{22}-2\Rb_{12})x\ge0$ for $x\in\R^2$, which gives $\pi(v)\le\pi(1)$. The function $\Xi$ is also nondecreasing in this order and right-continuous on $[0,1)$. This follows from Schur's product theorem, because for $\pi\le\pi'$ and $k\ge1$ the matrix $\pi'^{\circ k}-\pi^{\circ k}=\sum_{i<k}\pi'^{\circ i}\circ(\pi'-\pi)\circ\pi^{\circ(k-1-i)}$ is positive semidefinite, and so are the matrices with entries $b_{ap}b_{bp}$ and those with diagonal entries $1$ and off-diagonal entry $c_p$.
+
+\subsection{The diffusion of the pair}
+Let $W$ be the centered Gaussian process on $[0,1]$ with values in $\R^2$, independent increments, right-continuous paths and $\E W(v)W(v)^{\mathsf T}=\Xi(v)$. The initial value $W(0)$ has covariance $\Xi(0)$.
+
+\begin{lemma}\label{lem:Psi}
+There are functions $\Psi(v,\cdot)$, $0\le v\le1$, on $\R^2$ with $\Psi(1,y)=f(y_1)+f(y_2)$ and with the following properties.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
+\item $\Psi(v,\cdot)$ is convex and $C^1$, satisfies \eqref{eq:lin} with $\kappa=2$ and a constant $C_0$ independent of $v$, and has a $2$-Lipschitz gradient. For $v\le v'$ we have $0\le\Psi(v,y)-\Psi(v',y)\le\tr(\Xi(v')-\Xi(v))$.
+\item For $v<1$ and $y\in\R^2$ let $\Q_{v,y}$ be the law on $[v,1]$ of $Y=y+W-W(v)$ with the density
+\[
+ \exp\Big\{\Psi(1,Y(1))-\int_v^1\Psi(r,Y(r))\,dr-v\Psi(v,y)\Big\}.
+\]
+This is a probability law. For $v<v'\le1$, the law of $(Y(r))_{v\le r\le v'}$ under $\Q_{v,y}$ has the density
+\[
+ \exp\Big\{v'\Psi(v',Y(v'))-\int_v^{v'}\Psi(r,Y(r))\,dr-v\Psi(v,y)\Big\}.
+\]
+Let $\Q$ be the law of the path $Y$ on $[0,1]$ such that $Y(0)$ has the law $\mathcal N(h,\Xi(0))$ and the conditional law of $Y$ given $Y(0)=y$ is $\Q_{0,y}$. Under $\Q$ the process $Y$ is Markov, and its conditional law on $[v,1]$ given $Y(v)=y$ is $\Q_{v,y}$. Moreover $\partial_a\Psi(v,y)=\Q_{v,y}[\tanh Y_a(1)]$.
+\item Given the array $U$, let $Y^1,Y^2,\dots$ be paths with the law $\Q$ such that $Y^\ell$ and $Y^{\ell'}$ coincide on $[0,U_{\ell\ell'}]$ and evolve independently afterwards. Then for every $n$ and every bounded continuous function $F$
+\begin{equation}\label{eq:limcav}
+ \E\av{F\big((\Rb^-_{\ell\ell'})_{\ell\ne\ell'\le n},(h+Z(\rho^\ell))_{\ell\le n}\big)}_N\to\E F\big((\pi(U_{\ell\ell'}))_{\ell\ne\ell'\le n},(Y^\ell(1))_{\ell\le n}\big),
+\end{equation}
+and in the limit, given all these variables, the spins $\sigma^\ell_N,\tau^\ell_N$ are independent with means $\tanh Y^\ell_1(1),\tanh Y^\ell_2(1)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\emph{Step functions.} Let $0=v_0<v_1<\dots<v_J=1$, and let $\pi^J(v)=\pi(v_j)$ and $\Xi^J(v)=\Xi(v_j)$ for $v\in[v_j,v_{j+1})$, with $\pi^J(1)=\pi(1)$ and $\Xi^J(1)=\Xi(1)$. Let $\Psi_J(y)=f(y_1)+f(y_2)$ and
+\begin{equation}\label{eq:rec}
+ \Psi_j(y)=\frac1{v_{j+1}}\log\E\exp\big\{v_{j+1}\Psi_{j+1}(y+W(v_{j+1})-W(v_j))\big\},\qquad j=J-1,\dots,0 .
+\end{equation}
+We prove by backward induction that $\Psi_j$ is smooth and convex and
+\begin{equation}\label{eq:unif}
+ |\partial_a\Psi_j|\le1,\qquad\partial_{aa}\Psi_j\le1-(\partial_a\Psi_j)^2,\qquad0\le\Psi_j-\Psi_{j+1}\le\tr(\Xi(v_{j+1})-\Xi(v_j)).
+\end{equation}
+For $j=J$ the first two claims are clear. Let $\E'$ be the expectation with the density
+\[
+ \exp\{v_{j+1}(\Psi_{j+1}(y+W(v_{j+1})-W(v_j))-\Psi_j(y))\}.
+\]
+Then $\partial_a\Psi_j=\E'\partial_a\Psi_{j+1}$, and
+\[
+ \partial_{aa}\Psi_j=\E'\partial_{aa}\Psi_{j+1}+v_{j+1}\operatorname{Var}'(\partial_a\Psi_{j+1})\le1-\E'(\partial_a\Psi_{j+1})^2+\operatorname{Var}'(\partial_a\Psi_{j+1})=1-(\partial_a\Psi_j)^2 .
+\]
+Convexity is preserved by H\"older's inequality. The lower bound for $\Psi_j-\Psi_{j+1}$ follows from Jensen's inequality, first for the exponential and then for the convex function $\Psi_{j+1}$. For the upper bound replace the increment by $\sqrt r$ times itself. The derivative in $r\in[0,1]$ is half the mean of $\tr[(\Xi(v_{j+1})-\Xi(v_j))(\nabla^2\Psi_{j+1}+v_{j+1}\nabla\Psi_{j+1}\nabla\Psi_{j+1}^{\mathsf T})]$ under a probability measure. The second matrix is positive semidefinite with diagonal entries at most $1$, so the trace is at most $2\tr(\Xi(v_{j+1})-\Xi(v_j))$.
+
+Put $\Psi^J(v,\cdot)=\Psi_j$ for $v\in[v_j,v_{j+1})$ and $\Psi^J(1,\cdot)=\Psi_J$. By \eqref{eq:unif} and $0\le f(x)-|x|\le\log2$, the functions $\Psi^J$ satisfy (i) with $\Xi^J$ in place of $\Xi$ and with $C_0=2\log2+\tr\Xi(1)$. A convex function whose pure second derivatives are at most $1$ has a Hessian with eigenvalues in $[0,2]$.
+
+\emph{The limit of $\Psi^J$.} Take nested partitions whose mesh tends to zero, whose union $\mathcal V$ contains all jump points of $\pi$. By the uniform bounds and the Arzel\`a--Ascoli theorem there is a subsequence along which $\Psi^J(v,\cdot)$ converges locally uniformly together with its gradient for every $v\in\mathcal V$. Let $v\notin\mathcal V$. Then $\Xi$ is continuous at $v$. By the monotonicity in \eqref{eq:unif}, $\Psi^J(v,\cdot)$ lies between $\Psi^J(r,\cdot)$ and $\Psi^J(r',\cdot)$ for $r<v<r'$ in $\mathcal V$, and these differ by at most $\tr(\Xi(r')-\Xi(r))$ for large $J$. So $\Psi^J(v,\cdot)$ converges for every $v$. The limit $\Psi$ satisfies (i).
+
+\emph{The path laws.} Let $W^J(v)=W(v_j)$ on $[v_j,v_{j+1})$ and $W^J(1)=W(1)$. For each $v$ we have $W^J(v)\to W(v)$ almost surely. For $v=v_i$ the product of the densities $\exp\{v_{j+1}(\Psi_{j+1}(Y(v_{j+1}))-\Psi_j(Y(v_j)))\}$, $j\ge i$, equals
+\[
+ \exp\Big\{\Psi^J(1,Y(1))-\int_{v}^1\Psi^J(r,Y^J(r))\,dr-v\Psi^J(v,Y(v))\Big\},\qquad Y^J=Y(v)+W^J-W^J(v),
+\]
+by summation by parts. It has mean one, and it is bounded by $\exp\{C(1+|Y(v)|+\sup|W|)\}$, which is integrable. So the density in (ii), which is the limit, has mean one for $v\in\mathcal V$. For other $v$ use the right-continuity of $W$ and of $\Psi(\cdot,y)$. The density on $[v,1]$ is the product of the density on $[v,v']$ in (ii) and the density of $\Q_{v',Y(v')}$, which has conditional mean one. This gives the density on $[v,v']$ and the Markov property. The relation $\partial_a\Psi_j=\E'\partial_a\Psi_{j+1}$ and $f'=\tanh$ give $\partial_a\Psi(v,y)=\Q_{v,y}[\tanh Y_a(1)]$ in the limit. This proves (i) and (ii).
+
+\emph{The cavity limit.} It suffices to consider $F=F_0((\Rb^-_{\ell\ell'}))\prod_\ell\psi_\ell(h+Z(\rho^\ell),\varsigma^\ell)$ with bounded continuous $F_0,\psi_\ell$. Put $\tilde\psi_\ell(y)=\sum_\varsigma\psi_\ell(y,\varsigma)e^{\varsigma\cdot y}$, so that $|\tilde\psi_\ell|\le CA$. By Lemma~\ref{lem:cav}, $\E\av F_N$ equals
+\[
+ \E\frac{\av{F_0\prod_\ell\tilde\psi_\ell(h+Z(\rho^\ell))}_-}{\av{A(h+Z)}_-^n}+o(1).
+\]
+Let $\bar A$ be the average of $A(h+Z(\rho^{n+k}))$ over $k\le n'$ further samples. Since $A\ge4$, we have $|\av{A(h+Z)}_-^{-n}-\bar A^{-n}|\le n|\av{A(h+Z)}_--\bar A|$, and the last difference has a second moment of at most $C/n'$. So we can replace $\av{A(h+Z)}_-$ by $\bar A$ with an error of at most $Cn'^{-1/2}$, uniformly in $N$. Then we integrate over $Z$ and use \eqref{eq:Zcov}. The result is $\E\av{\mathcal F((\Rb^-_{\ell\ell'})_{\ell,\ell'\le n+n'})}_-$ with
+\[
+ \mathcal F\big((\Rb_{\ell\ell'})\big)=F_0\,\E\bigg[\prod_{\ell\le n}\tilde\psi_\ell(h+g_\ell)\Big(\frac1{n'}\sum_{k\le n'}A(h+g_{n+k})\Big)^{-n}\bigg],
+\]
+where the vectors $g_\ell\in\R^2$ are centered and jointly Gaussian and $g_\ell,g_{\ell'}$ have the covariance matrix $(\xi_{ab}'(\Rb_{\ell\ell',ab}))_{a,b}$. The function $\mathcal F$ is bounded and continuous.
+
+We let first $N\to\infty$, then $J\to\infty$ and then $n'\to\infty$. As $N\to\infty$ we get $\E\mathcal F((\pi(U_{\ell\ell'}))_{\ell,\ell'\le n+n'})$, where $U_{\ell\ell}=1$. This is the limit as $J\to\infty$ of the same expression with $\pi^J$, because $\pi^J(v)\to\pi(v)$ for all $v$. For $\pi^J$ the overlaps are realized by a Ruelle probability cascade $(w_\alpha)$ with parameters $v_1<\dots<v_{J-1}$. The Gaussian variables are realized as $Y(\alpha)+\gamma$. Here $Y(\alpha)$ is a sum of independent increments along the path to the leaf $\alpha$ with total covariance $\Xi(v_{J-1})$ and mean $h$, and $\gamma$ is an independent Gaussian vector for each sample with covariance $\Xi(1)-\Xi(v_{J-1})$. By the same estimate we can now replace $\bar A$ by the mean of $A$ over one further sample, and we integrate over $\gamma$. By \eqref{eq:rec} for $j=J-1$ the denominator becomes $(\sum_\alpha w_\alpha e^{\Psi_{J-1}(Y(\alpha))})^n$. So we need the law of the tilted weights $w_\alpha e^{\Psi_{J-1}(Y(\alpha))}$, normalized to total mass one, together with the increments.
+
+This law is well known \cite[Section 2.3]{Pa13}. Let $(x_k)$ be the points of a Poisson process on $(0,\infty)$ with intensity $vx^{-1-v}dx$, and let $\omega_k$ be independent identically distributed marks. For a function $e^F$ of the marks, $\{(x_ke^{F(\omega_k)},\omega_k)\}$ has the law of $\{(x_k(\E e^{vF})^{1/v},\omega_k')\}$, where the density of $\omega_k'$ relative to $\omega_k$ is $e^{vF}/\E e^{vF}$. We apply this to each family of siblings, from the last generation to the first. In generation $j+1$ we have $v=v_{j+1}$, $F=\Psi_{j+1}$, and $(\E e^{vF})^{1/v}=e^{\Psi_j}$ is moved to the parent. At the root the factor $e^{\Psi_0(Y(0))}$ is cancelled by the normalization. So the tilted weights form a cascade with the same parameters, and along the tree the increments become independent Markov steps with the densities $\exp\{v_{j+1}(\Psi_{j+1}-\Psi_j)\}$, while $Y(0)$ keeps its law. In the last step to time $1$, the variable $\gamma$ gets the density $\exp(\Psi_J-\Psi_{J-1})$. This is the branching description in (iii) for $\pi^J$, with $\prod_\ell(\tilde\psi_\ell/A)(Y^\ell(1))$ as the function of the endpoints. It remains to let $J\to\infty$. For $\pi^J$ the paths $Y^\ell$ and $Y^{\ell'}$ separate after the largest partition point $v^J\le U_{\ell\ell'}$. Almost surely all $U_{\ell\ell'}$ are continuity points of $\Xi$. Then $W(v^J)\to W(U_{\ell\ell'})$ almost surely, and $\Psi^J(v^J,\cdot)=\Psi^J(U_{\ell\ell'},\cdot)$ converges locally uniformly to $\Psi(U_{\ell\ell'},\cdot)$. So the densities of the path pieces between consecutive branching levels converge, and they are dominated as before. Hence the conditional law of $(Y^\ell(1))_{\ell\le n}$ given $U$ converges for almost every $U$. Finally let $n'\to\infty$. This proves (iii), since $\tilde\psi_\ell/A$ is the mean of $\psi_\ell$ over independent spins with means $\tanh y_1$, $\tanh y_2$.
+\end{proof}
+
+\subsection{What the pair inherits from each system}
+Let $D_a(v)=\partial_a\Psi(v,Y(v))$. Under $\Q$ this process is a martingale with terminal value $\tanh Y_a(1)$, by Lemma~\ref{lem:Psi}(ii). We write $\E$ for the expectation under $\Q$ when only one path is involved.
+
+\begin{proposition}\label{prop:struct}
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
+\item For $0\le v<1$ we have $q_a(v)=\E D_a(v)^2$ and $c(v)=\E D_1(v)D_2(v)$. Moreover $w=\E\tanh Y_1(1)\tanh Y_2(1)$.
+\item For $0\le v<1$ and $a=1,2$, $Y_a(v)$ has the law of the Parisi diffusion $X^a$ of system $a$ at time $q_a(v)$. For almost every value $y$ of $Y(v)$, the law of $Y_a(1)$ under $\Q_{v,y}$ is the law of $X_1^a$ under $\X^a_{q_a(v),y_a}$. In particular $D_a(v)=u_a(q_a(v),Y_a(v))$ almost surely.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) Let $F_0$ be a bounded continuous function of $\Rb_{12}$. The law $\E\G_N^{\otimes2}$ is invariant under permutations of the sites, so $\E\av{F_0(\Rb(\rho^1,\rho^2))\sigma^1_N\sigma^2_N}_N=\E\av{F_0(\Rb(\rho^1,\rho^2))R(\sigma^1,\sigma^2)}_N$. Since $\Rb-\Rb^-=O(1/N)$, Lemma~\ref{lem:Psi}(iii) and the independence of $Y^1$ and $Y^2$ after the level $U_{12}$ give
+\[
+ \E F_0(\pi(U_{12}))k(U_{12})=\E F_0(\pi(U_{12}))q_1(U_{12}),\qquad k(v)=\E D_1(v)^2 .
+\]
+If $\pi(v)=\pi(v')$ for $v<v'<1$, then $\Xi$ is constant on $[v,v']$. So $Y(v)=Y(v')$ almost surely, $\Psi(v,\cdot)=\Psi(v',\cdot)$ by Lemma~\ref{lem:Psi}(i), and $k(v)=k(v')$. Hence $k(U_{12})$ is a function of $\pi(U_{12})$, and $k=q_1$ almost everywhere. Both functions are right-continuous, so $k=q_1$ on $[0,1)$. The other claims follow in the same way from the products $\tau^1_N\tau^2_N$, $\sigma^1_N\tau^2_N$ and $\sigma_N^1\tau_N^1$. For the last one use Lemma~\ref{lem:transfer}(ii).
+
+(ii) We treat $a=1$. Let $v\in[0,1)$ and $s=q_1(v)$. By (i) and Lemma~\ref{lem:Psi}(ii) we have $s=\E D_1(v)^2<1$, since $|\tanh|<1$. Let $n\ge1$, let $\chi$ be as in Proposition~\ref{prop:star} for system $1$, and let $\eta>0$. Let $\delta>0$ be so small that Proposition~\ref{prop:star} holds. Let $F_0$ be a continuous function of $(\Rb_{\ell\ell'})_{\ell\ne\ell'\le n}$ with values in $[0,1]$ that vanishes unless $|R(\sigma^\ell,\sigma^{\ell'})-s|<\delta$ for all $\ell\ne\ell'$. By Proposition~\ref{prop:star} and Lemma~\ref{lem:transfer}(i),
+\[
+ \E\Big\langle F_0\,\Big|\frac1M\sum_{i\in I}\chi\big(h_1+z_i(\sigma^1),\dots,h_1+z_i(\sigma^n)\big)-\X^{1,(n)}_s[\chi]\Big|\Big\rangle_N\le\eta\,\E\av{F_0}_N+o(1).
+\]
+By the symmetry between the sites in $I$ we can replace the average over $i\in I$ by the term with $i=N$, after the absolute value is taken outside the expectation. The variables $z_N(\sigma)$ and $Z_1(\rho)$ differ by the terms in which the last site occurs once and another site of $I$ occurs. This difference $\Delta(\rho)$ has variance $\xi_1'(1-\frac1N)-\xi_1'(1-\frac MN)\le C\delta$ and is independent of $\G_N^-$. By Lemma~\ref{lem:cav} and $\av{A(h+Z)}_-\ge1$,
+\[
+\begin{aligned}
+ \E\av{F_0\min(1,|\Delta(\rho^\ell)|)}_N&\le\E\Big\langle F_0(\Rb^-)\,\E_Z\Big[|\Delta(\rho^\ell)|\prod_{\ell'\le n}A(h+Z(\rho^{\ell'}))\Big]\Big\rangle_-+o(1)\\
+ &\le C\sqrt\delta\,\E\av{F_0(\Rb^-)}_-+o(1),
+\end{aligned}
+\]
+where $\E_Z$ is the expectation over the terms with the last site. The important point is that the bound on $\E_Z$ holds for each choice of $\rho^1,\dots,\rho^n$. So the error is small relative to the mean of $F_0$. Let $N\to\infty$. The averages of $F_0$ under $\G_N$ and $\G_N^-$ have the same limit, and by Lemma~\ref{lem:Psi}(iii)
+\begin{equation}\label{eq:rel}
+ \Big|\E F_0\cdot\big(\chi(Y^1_1(1),\dots,Y^n_1(1))-\X_s^{1,(n)}[\chi]\big)\Big|\le(\eta+C_\chi\sqrt\delta)\,\E F_0
+\end{equation}
+for $F_0=F_0((\pi(U_{\ell\ell'})))$. By approximation this holds for bounded measurable $F_0\ge0$ that vanish unless $|q_1(U_{\ell\ell'})-s|<\delta$ for $\ell\ne\ell'$. The conditional mean of $\chi(Y_1^1(1),\dots,Y_1^n(1))$ given $U$ depends only on the matrices $\pi(U_{\ell\ell'})$, because the paths are constant on the intervals on which $\pi$ is constant. So \eqref{eq:rel} also holds for functions $F_0$ of $U$, since we can replace $F_0$ by its conditional mean given $(\pi(U_{\ell\ell'}))$.
+
+Let $F_0$ be the indicator that $U_{\ell\ell'}\in(v,v+\eps')$ for all $\ell\ne\ell'$. This event has positive probability for each $\eps'\in(0,1-v)$, since $n$ samples from a Ruelle probability cascade can agree up to one generation and separate at the next one. If $\eps'$ is small, then \eqref{eq:rel} applies, by the right-continuity of $q_1$. As $\eps'\to0$, the conditional law of $(Y^\ell_1(1))_{\ell\le n}$ given this event converges to the law of $n$ samples that are independent given $Y(v)$ and have the law of $Y_1(1)$ under $\Q_{v,Y(v)}$. Indeed, $Y^\ell(v+\eps')\to Y(v)$ in probability, and $\Q_{r,y'}[\psi(Y_1(1))]\to\Q_{v,y}[\psi(Y_1(1))]$ as $r\downarrow v$ and $y'\to y$ for bounded continuous $\psi$, because $W$ and $\Psi(\cdot,y)$ are right-continuous, $\Psi(r,\cdot)$ is Lipschitz, and the densities are dominated by $\exp\{C(1+|y|+\sup|W|)\}$. Then let $\delta\to0$ and $\eta\to0$. For products $\chi=\prod_\ell\chi_\ell$ we obtain
+\[
+ \E\prod_{\ell\le n}\Q_{v,Y(v)}[\chi_\ell(Y_1(1))]=\E\prod_{\ell\le n}\X^1_{s,X_s}[\chi_\ell(X_1)] .
+\]
+Since $n$ and the $\chi_\ell$ are arbitrary, the random probability measures $\Q_{v,Y(v)}[Y_1(1)\in\cdot\,]$ and $\X^1_{s,X_s}[X_1\in\cdot\,]$ have the same law. Therefore almost surely there is a real number $x$ with
+\begin{equation}\label{eq:same}
+ \Q_{v,Y(v)}[Y_1(1)\in\cdot\,]=\X^1_{s,x}[X_1\in\cdot\,],
+\end{equation}
+and $x$ has the law of $X_s$. The number $x$ is unique by \eqref{eq:lap1}. Now apply Lemma~\ref{lem:laplace}(i) to the left side, with $\kappa=2$, $t=v$, $t'=1$ and $m(r)=r$. The logarithm of the Laplace transform is
+\begin{equation}\label{eq:lap2}
+ \tfrac12\lambda^2(\Xi_{11}(1)-\Xi_{11}(v))+\lambda Y_1(v)+|\lambda|\sum_{b\le2}\Big(|\Xi_{1b}(1)-\Xi_{1b}(v)|-\int_v^1|\Xi_{1b}(r)-\Xi_{1b}(v)|\,dr\Big)+O(1).
+\end{equation}
+Comparing the odd parts in $\lambda$ of \eqref{eq:lap1} and \eqref{eq:lap2} we get $x=Y_1(v)$. The last claim follows by taking the mean of $\tanh$ in \eqref{eq:same}.
+\end{proof}
+
+\section{The two coordinates interact only at the root}\label{sec:rigid}
+
+We keep the notation of Section~\ref{sec:pair}. Let
+\[
+ S(v)=\Xi_{12}(v)=\xi_{12}'(c(v))\quad(0\le v<1),\qquad S(1)=\xi_{12}'(w).
+\]
+
+\begin{proposition}\label{prop:rigid}
+If at least one of the statements \eqref{eq:exc} is false, then $S$ is constant on $[0,1]$.
+\end{proposition}
+
+We first treat the situation in which the two magnetizations agree up to a sign.
+
+\begin{lemma}\label{lem:same}
+Suppose that for some $v\in[0,1)$ and $\varpi\in\{-1,1\}$ we have $D_1(v)=\varpi D_2(v)$ almost surely, and that $D_1(v)$ is not almost surely zero. Then all three statements in \eqref{eq:exc} hold.
+\end{lemma}
+\begin{proof}
+By Proposition~\ref{prop:struct}(i), $q_1(v)=q_2(v)=\varpi c(v)=:q>0$, and by (ii), $u_1(q,Y_1(v))=\varpi u_2(q,Y_2(v))$. The law of $Y(v)$ has a positive density with respect to $\mathcal N(h,\Xi(v))$. The functions $u_a(q,\cdot)$ are strictly increasing, so this Gaussian law is concentrated on the graph of a continuous function. Its marginals have the variances $\xi_a'(q)>0$. Hence it is concentrated on a line $y_2=\alpha y_1+\beta$ with $\alpha\ne0$, and
+\[
+ u_1(q,x)=\varpi u_2(q,\alpha x+\beta)\qquad\text{for all }x\in\R .
+\]
+Monotonicity shows that $\alpha$ has the sign $\varpi$. By \eqref{eq:tail} and since $u_2$ is odd, the left side is $1-e^{-2x+O(1)}$ and the right side is $1-e^{-2|\alpha|x+O(1)}$ as $x\to\infty$. So $\alpha=\varpi$. For $x=0$ we get $u_2(q,\beta)=0$, so $\beta=0$. Therefore $h_2=\varpi h_1$ and
+\[
+ \xi_1'(q)=\xi_2'(q)=\varpi\xi_{12}'(c(v))=\xi_{12}'(q).
+\]
+It follows that $\sum_ppq^{p-1}(b_{1p}^2+b_{2p}^2-2c_pb_{1p}b_{2p})=0$. Each term equals $pq^{p-1}((b_{1p}-b_{2p})^2+2(1-c_p)b_{1p}b_{2p})\ge0$, so all of them vanish. This is \eqref{eq:exc}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:rigid}]
+For $0\le v<1$ let
+\[
+ \Gamma(v)=|S(1)-S(v)|-\int_v^1|S(r)-S(v)|\,dr,\qquad \bar\Gamma(v)=S(1)-S(v)-\int_v^1(S(r)-S(v))\,dr .
+\]
+
+\emph{Two linear relations.} Let $v<1$, $s=q_1(v)$ and $\Gamma_{11}=\Xi_{11}(1)-\Xi_{11}(v)-\int_v^1(\Xi_{11}(r)-\Xi_{11}(v))\,dr$. The coefficients of $|\lambda|$ in \eqref{eq:lap1} and \eqref{eq:lap2} agree, so $T_1(s,1)=\Gamma_{11}+\Gamma(v)$. Next we compare the means of the two sides of \eqref{eq:same}. For the left side use Lemma~\ref{lem:laplace}(ii) with $F=1$ and the martingale property of $D_1,D_2$. For the right side use \eqref{eq:mean1}. This gives
+\[
+ D_1(v)\Gamma_{11}+D_2(v)\bar\Gamma(v)=D_1(v)T_1(s,1).
+\]
+Together with the same relation for system $2$ we obtain, almost surely,
+\begin{equation}\label{eq:two}
+ D_1(v)\Gamma(v)=D_2(v)\bar\Gamma(v),\qquad D_2(v)\Gamma(v)=D_1(v)\bar\Gamma(v).
+\end{equation}
+Suppose that $\Gamma(v)\ne0$. Then $D_a(v)(\Gamma(v)^2-\bar\Gamma(v)^2)=0$ for $a=1,2$. So either $D_1(v)=D_2(v)=0$ almost surely, or $\bar\Gamma(v)=\varpi \Gamma(v)$ with $\varpi=\pm1$ and $D_1(v)=\varpi D_2(v)$ almost surely. In the second case, if $D_1(v)$ is not almost surely zero, Lemma~\ref{lem:same} contradicts the assumption. Hence
+\begin{equation}\label{eq:zero}
+ \Gamma(v)\ne0\quad\Longrightarrow\quad D_1(v)=D_2(v)=0\ \text{ almost surely.}
+\end{equation}
+
+\emph{The last level of interaction.} Suppose that $S$ is not constant on $[0,1]$. Since $S$ is right-continuous at $0$, it is not constant on $(0,1]$. Let $v_*\in(0,1]$ be the infimum of all $v$ such that $S$ is constant on $[v,1]$. By right-continuity $S=S(1)$ on $[v_*,1]$. Let $0<\eta<v_*/3$. Choose $v\in[v_*-\eta,v_*)$ such that
+\[
+ |S(1)-S(v)|\ge\tfrac12\sup_{[v_*-\eta,v_*)}|S(1)-S|>0 .
+\]
+For $r\in[v,v_*)$ we have $|S(r)-S(v)|\le3|S(1)-S(v)|$, and for $r\in[v_*,1]$ we have $|S(r)-S(v)|=|S(1)-S(v)|$. So
+\[
+ \Gamma(v)\ge(1-3\eta-(1-v_*))\,|S(1)-S(v)|=(v_*-3\eta)\,|S(1)-S(v)|>0 .
+\]
+Letting $\eta\to0$ we find levels $v\uparrow v_*$ with $\Gamma(v)>0$ and $S(v)\ne S(1)$. By \eqref{eq:zero}, $D_1(v)=D_2(v)=0$ for these $v$, and by Proposition~\ref{prop:struct}(i) $\pi(v)=0$. Since $\pi$ is nondecreasing, $\pi=0$ on $[0,v_*)$. So $\Xi=0$ and $S=0$ on $[0,v_*)$, and $S(1)\ne0$. On $[0,v_*)$ we have $Y=h$, and $0=D_a=u_a(0,h_a)$ gives $h_1=h_2=0$.
+
+\emph{The case $v_*=1$.} The relation $T_1(s,1)=\Gamma_{11}+\Gamma(v)$ at $v=0$ reads $T_1(0,1)=\xi_1'(1)+|S(1)|$. But $T_1(0,1)=\int_0^1m_1\xi_1''dq\le\xi_1'(1)$ by \eqref{eq:T}. This is a contradiction, since $S(1)\ne0$.
+
+\emph{The case $v_*<1$.} Write $q_a=q_a(v_*)$, $c=c(v_*)$ and $\Xi_{ab}=\Xi_{ab}(v_*)$. Then $\Xi_{12}=S(1)\ne0$, so $c\ne0$, and $c^2\le q_1q_2$ gives $q_1,q_2>0$. By Proposition~\ref{prop:struct}(ii), $Y_1(v_*)$ has the law of $X^1_{q_1}$, where both processes start at $0$. We compute both sides of two identities.
+
+First, the Laplace transforms agree. For $Y_1(v_*)$ we use Lemma~\ref{lem:laplace}(i) with $t=0$, $t'=v_*$, $m(r)=r$. The integral over $(0,v_*]$ is zero because $\Xi=0$ on $[0,v_*)$. The coefficients of $|\lambda|$ give
+\begin{equation}\label{eq:A}
+ v_*(\Xi_{11}+|\Xi_{12}|)=T_1(0,q_1)=m_1(q_1)\xi_1'(q_1)-\int_{(0,q_1]}\xi_1'(q)\,\mu_1(dq).
+\end{equation}
+
+Second, the expectations of $xF(x)$ with $F=u_1(q_1,\cdot)$ agree. By Proposition~\ref{prop:struct}(ii), $F(Y_1(v_*))$ is equal to $D_1(v_*)$. So in Lemma~\ref{lem:laplace}(ii) for the pair we have $\E FD_1(v_*)=q_1$ and $\E FD_2(v_*)=c$. For the diffusion $X=X^1$ we have $\E F(X_{q_1})^2=\E D_1(v_*)^2=q_1$. If $q\le q_1$ is in $\supp\mu_1$, then
+\[
+ \E F(X_{q_1})u_1(q,X_q)=\E u_1(q,X_q)^2=q
+\]
+by the martingale property and \eqref{eq:supp}. The terms with $F'$ are equal, because $\Xi_{11}=\xi_1'(q_1)$. So
+\begin{equation}\label{eq:Bq}
+ v_*(\Xi_{11}q_1+\Xi_{12}c)=m_1(q_1)\xi_1'(q_1)q_1-\int_{(0,q_1]}\xi_1'(q)\,q\,\mu_1(dq).
+\end{equation}
+
+We multiply \eqref{eq:A} by $q_1$ and subtract \eqref{eq:Bq}. Since $\Xi_{12}=\xi_{12}'(c)$ has the sign of $c$,
+\[
+ v_*|\Xi_{12}|(q_1-|c|)=-\int_{(0,q_1]}\xi_1'(q)(q_1-q)\,\mu_1(dq)\le0 .
+\]
+Hence $|c|\ge q_1$, and by symmetry $|c|\ge q_2$. Since $c^2\le q_1q_2$, we get $q_1=q_2=|c|$. If $\varpi$ is the sign of $c$, then $\E(D_1(v_*)-\varpi D_2(v_*))^2=q_1+q_2-2|c|=0$. Since $\E D_1(v_*)^2=q_1>0$, Lemma~\ref{lem:same} contradicts the assumption. So $S$ is constant.
+\end{proof}
+
+\section{End of the proof of Theorem~\ref{th:main}}\label{sec:end}
+
+Suppose that one of the statements \eqref{eq:exc} is false and that the theorem fails. Then we have the objects of Section~\ref{sec:pair}, with $|w-r_*|\ge\eps$, and $S$ is constant by Proposition~\ref{prop:rigid}. We show that $w=r_*$. This contradiction proves the theorem.
+
+Assume first that $\xi_{12}\not\equiv0$. Then $\xi_{12}'$ is strictly increasing on $[-1,1]$, so $c(v)=w$ for all $v\in[0,1)$. Let $l_a'=q_a(0)$. By Proposition~\ref{prop:struct}(ii), the law $\mathcal N(h_a,\xi_a'(l_a'))$ of $Y_a(0)$ is the law of $X^a$ at time $l_a'$. The terms with $|\lambda|$ in \eqref{eq:lap1} must vanish, so
+\[
+ T_a(0,l_a')=\int_0^{l_a'}m_a(q)\xi_a''(q)\,dq=0 .
+\]
+Since $\xi_a''>0$ on $(0,1]$, we get $m_a=0$ on $[0,l_a')$, which means $l_a'\le l_a$. On $[0,l_a]$ equation \eqref{eq:pde} is the heat equation, so
+\[
+ u_a(l_a',x)=\E u_a(l_a,x+\gamma_a),\qquad\gamma_a\sim\mathcal N(0,\xi_a'(l_a)-\xi_a'(l_a')).
+\]
+Take $\gamma_1,\gamma_2$ independent of each other and of $Y(0)$. By Proposition~\ref{prop:struct},
+\[
+ w=c(0)=\E u_1(l_1',Y_1(0))\,u_2(l_2',Y_2(0))=\E u_1(l_1,Y_1(0)+\gamma_1)\,u_2(l_2,Y_2(0)+\gamma_2).
+\]
+The vector $(Y_a(0)+\gamma_a)_{a\le2}$ is Gaussian with mean $(h_1,h_2)$, variances $\xi_a'(l_a)$ and covariance $\Xi_{12}(0)=\xi_{12}'(w)$. Moreover $|w|=|c(0)|\le\sqrt{l_1'l_2'}\le L$. So $w=g(w)$, and Lemma~\ref{lem:fixed} gives $w=r_*$.
+
+Now let $\xi_{12}\equiv0$. Then $\Xi_{12}\equiv0$. The two coordinates of $W$ are independent, and by \eqref{eq:rec} $\Psi(v,y)$ is a sum of a function of $y_1$ and a function of $y_2$. So $Y_1$ and $Y_2$ are independent, and
+\[
+ w=\E\tanh Y_1(1)\,\E\tanh Y_2(1)=\E D_1(0)\,\E D_2(0)=u_1(0,h_1)\,u_2(0,h_2),
+\]
+because $D_a(0)=u_a(q_a(0),X^a_{q_a(0)})$ in law and $u_a(q,X^a_q)$ is a martingale. In \eqref{eq:g} the variables $Y_1,Y_2$ are also independent, and $g$ is the constant $\E u_1(l_1,X^1_{l_1})\,\E u_2(l_2,X^2_{l_2})=u_1(0,h_1)u_2(0,h_2)$. Hence $w=r_*$. \qed
+
+\section{Couplings with finite variance}\label{sec:univ}
+
+\begin{proof}[Proof of Theorem~\ref{th:univ}]
+Let $0<\eps\le1$ and $B=\{(\sigma,\tau):|R(\sigma,\tau)-r_*|\ge\eps\}$. This set is not empty, since $R$ takes the values $1$ and $-1$. For $D\in\{B,\Sigma\}$ let
+\[
+ \mathcal Z_D=\sum_{(\sigma,\tau)\in D}\exp\Big\{H_1(\sigma)+H_2(\tau)+h_1\sum_i\sigma_i+h_2\sum_i\tau_i\Big\}.
+\]
+So $\av{\ind\{|R_N-r_*|\ge\eps\}}=\mathcal Z_B/\mathcal Z_\Sigma$. Let $P_a$ be the value of \eqref{eq:parisi} for system $a$. For Gaussian couplings, Theorem~\ref{th:main} and Jensen's inequality give, for some $c>0$,
+\begin{equation}\label{eq:gapB}
+ \limsup_{N\to\infty}\frac1N\E\log\mathcal Z_B\le P_1+P_2-c,\qquad\lim_{N\to\infty}\frac1N\E\log\mathcal Z_\Sigma=P_1+P_2 .
+\end{equation}
+
+\emph{Comparison of the means.} We show that $N^{-1}\E\log\mathcal Z_D$ changes by $o(1)$ if the Gaussian pairs are replaced by the pairs $X_I$. Let $B_p=\max_ab_{ap}$ and $a_p=N^{-(p-1)/2}B_p$. As a function of the pair $y\in\R^2$ of couplings of one tuple of order $p$, the function $\log\mathcal Z_D$ has derivatives of order $k=1,2,3$ bounded by $Ca_p^k$. By Taylor's formula it differs from its second Taylor polynomial at $y=0$ by at most $Ca_p^2|y|^2\min(1,a_p|y|)$. The pair $X_I$ and the Gaussian pair have the same means and covariances and are independent of the other couplings. So one replacement changes the mean of $\log\mathcal Z_D$ by at most $Ca_p^2\omega_p(N)$, where
+\[
+ \omega_p(N)=\E|X_I|^2\min(1,a_p|X_I|)+\E|g_I|^2\min(1,a_p|g_I|)\le4 .
+\]
+There are $N^p$ tuples of order $p$, and $N^pa_p^2=NB_p^2$. For fixed $N$, the terms of order larger than $p_0$ change $\log\mathcal Z_D$ by an amount whose mean absolute value tends to zero as $p_0\to\infty$, because there are finitely many configurations and $\sum_pB_p^2<\infty$. So the total change of $N^{-1}\E\log\mathcal Z_D$ is at most $C\sum_pB_p^2\omega_p(N)$. For each $p$ the law of $X_I$ does not depend on $N$, so $\omega_p(N)\to0$ by dominated convergence, and then the sum tends to zero by dominated convergence.
+
+\emph{Fluctuations.} By the Efron--Stein inequality,
+\[
+ \Var\log\mathcal Z_D\le C\sum_pN^pa_p^2=CN\sum_pB_p^2 .
+\]
+So $N^{-1}\log\mathcal Z_D$ minus its mean tends to zero in probability. Together with \eqref{eq:gapB} we get $\mathcal Z_B/\mathcal Z_\Sigma\le e^{-cN/2}$ with probability tending to one, and $\E\av{\ind\{|R_N-r_*|\ge\eps\}}\to0$. Since $\eps$ is arbitrary and $|R_N-r_*|\le2$, the theorem follows.
+\end{proof}
+
+\section*{Acknowledgments}
+This work was produced with material assistance from Beyond, a research system operated by Nth Research Collective. Beyond assisted with the search for the proof, its development and checking, and the text. The author accepts full responsibility for all mathematical claims and proofs. This preprint has not been peer reviewed.
+
+\begin{thebibliography}{99}
+\bibitem{AL} P.~M.~Aronow and P.~Lopatto, \emph{Overlap structure of mixed even $p$-spin models}, preprint, arXiv:2609.17442v1, 2026.
+\bibitem{AC} A.~Auffinger and W.-K.~Chen, \emph{The Parisi formula has a unique minimizer}, Comm. Math. Phys. \textbf{335} (2015), 1429--1444.
+\bibitem{AuC} A.~Auffinger and W.-K.~Chen, \emph{Universality of chaos and ultrametricity in mixed $p$-spin models}, Comm. Pure Appl. Math. \textbf{69} (2016), 2107--2130.
+\bibitem{BM} A.~J.~Bray and M.~A.~Moore, \emph{Chaotic nature of the spin-glass phase}, Phys. Rev. Lett. \textbf{58} (1987), 57--60.
+\bibitem{Cha} S.~Chatterjee, \emph{Disorder chaos and multiple valleys in spin glasses}, preprint, arXiv:0907.3381, 2009.
+\bibitem{Ch13} W.-K.~Chen, \emph{Disorder chaos in the Sherrington--Kirkpatrick model with external field}, Ann. Probab. \textbf{41} (2013), 3345--3391.
+\bibitem{Ch14} W.-K.~Chen, \emph{Chaos in the mixed even-spin models}, Comm. Math. Phys. \textbf{328} (2014), 867--901.
+\bibitem{Ch17} W.-K.~Chen, \emph{Variational representations for the Parisi functional and the two-dimensional Guerra--Talagrand bound}, Ann. Probab. \textbf{45} (2017), 3929--3966.
+\bibitem{CP} W.-K.~Chen and D.~Panchenko, \emph{An approach to chaos in some mixed $p$-spin models}, Probab. Theory Related Fields \textbf{157} (2013), 389--404.
+\bibitem{FH} D.~S.~Fisher and D.~A.~Huse, \emph{Ordered phase of short-range Ising spin-glasses}, Phys. Rev. Lett. \textbf{56} (1986), 1601--1604.
+\bibitem{FN} S.~Franz and M.~Ney-Nifle, \emph{On chaos in mean-field spin glasses}, J. Phys. A \textbf{28} (1995), 2499--2513.
+\bibitem{Go} D.~Goel, \emph{Ising spin-glass overlaps are universal, and disorder chaos strikes at one bond per spin}, preprint, hexagon:2612.03680v2, 2026.
+\bibitem{Gu} F.~Guerra, \emph{Broken replica symmetry bounds in the mean field spin glass model}, Comm. Math. Phys. \textbf{233} (2003), 1--12.
+\bibitem{KZ} F.~Krzakala and L.~Zdeborov\'a, \emph{Following Gibbs states adiabatically---The energy landscape of mean-field glassy systems}, Europhys. Lett. \textbf{90} (2010), 66002.
+\bibitem{Ni} H.~Nishimori, \emph{Reentrance and temperature chaos in the $p$-spin Ising spin glass}, Phys. Rev. E \textbf{114} (2026), 044127.
+\bibitem{Pa08} D.~Panchenko, \emph{On differentiability of the Parisi formula}, Electron. Commun. Probab. \textbf{13} (2008), 241--247.
+\bibitem{Pa13} D.~Panchenko, \emph{The Sherrington--Kirkpatrick model}, Springer Monographs in Mathematics, Springer, New York, 2013.
+\bibitem{Pa14} D.~Panchenko, \emph{The Parisi formula for mixed $p$-spin models}, Ann. Probab. \textbf{42} (2014), 946--958.
+\bibitem{Pa15} D.~Panchenko, \emph{The free energy in a multi-species Sherrington--Kirkpatrick model}, Ann. Probab. \textbf{43} (2015), 3494--3513.
+\bibitem{Pa16} D.~Panchenko, \emph{Chaos in temperature in generic $2p$-spin models}, Comm. Math. Phys. \textbf{346} (2016), 703--739.
+\bibitem{Pa18a} D.~Panchenko, \emph{Free energy in the Potts spin glass}, Ann. Probab. \textbf{46} (2018), 829--864.
+\bibitem{Pa18b} D.~Panchenko, \emph{Free energy in the mixed $p$-spin models with vector spins}, Ann. Probab. \textbf{46} (2018), 865--896.
+\bibitem{PT} D.~Panchenko and M.~Talagrand, \emph{On the overlap in the multiple spherical SK models}, Ann. Probab. \textbf{35} (2007), 2321--2355.
+\bibitem{RC} T.~Rizzo and A.~Crisanti, \emph{Chaos in temperature in the Sherrington--Kirkpatrick model}, Phys. Rev. Lett. \textbf{90} (2003), 137201.
+\bibitem{Su} E.~Subag, \emph{The geometry of the Gibbs measure of pure spherical spin glasses}, Invent. Math. \textbf{210} (2017), 135--209.
+\bibitem{Ta} M.~Talagrand, \emph{The Parisi formula}, Ann. of Math. (2) \textbf{163} (2006), 221--263.
+\end{thebibliography}
+\end{document}

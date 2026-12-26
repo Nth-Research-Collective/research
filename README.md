@@ -58,6 +58,7 @@ Read the papers. Run the checks. Challenge the results.
 | [Noise-induced instability of a fixed polynomial system is undecidable](projects/noise-instability/) | Probability; stochastic differential equations; computability | Preprint | [Publication](https://doi.org/10.5281/zenodo.25649241) · [Paper](projects/noise-instability/paper/paper.pdf) · [Verification](projects/noise-instability/lean/) |
 | [The exponents 3/2 and 5/2 for endpoint probabilities and polygon numbers of self-avoiding walks on the honeycomb lattice](projects/honeycomb-saw-exponents/) | Probability; statistical mechanics; combinatorics | Preprint | [Publication](https://doi.org/10.5281/zenodo.25650102) · [Paper](projects/honeycomb-saw-exponents/paper/paper.pdf) |
 | [The Sherrington-Kirkpatrick free energy is analytic exactly off the zero-field axis and the de Almeida-Thouless line](projects/spin-glass-singularities/) | Probability; statistical mechanics; mathematical physics | Preprint | [Publication](https://doi.org/10.5281/zenodo.25661864) · [Paper](projects/spin-glass-singularities/paper/paper.pdf) · [Verification](projects/spin-glass-singularities/paper/checks/) |
+| [Temperature chaos holds for every mixed even p-spin Ising spin glass](projects/spin-glass-temperature-chaos/) | Probability; statistical mechanics; mathematical physics | Preprint | [Publication](https://doi.org/10.5281/zenodo.25662251) · [Paper](projects/spin-glass-temperature-chaos/paper/paper.pdf) |
 
 ## Beyond
 
