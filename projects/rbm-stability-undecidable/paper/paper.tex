@@ -1,0 +1,783 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,margin=1.1in]{geometry}
+\usepackage{amssymb,mathtools,microtype,booktabs,enumitem,tikz}
+\usepackage[hidelinks,pdftitle={A solution to the Gamarnik-Katz conjectures on the stability of reflected Brownian motion},pdfauthor={Ian D'Ambrosio}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}\newcommand{\Q}{\mathbb Q}\newcommand{\E}{\mathbb E}\newcommand{\PP}{\mathbb P}
+\newcommand{\pos}[1]{[#1]^+}
+\newcommand{\up}{\mathrm{up}}\newcommand{\dn}{\mathrm{dn}}\newcommand{\rs}{\mathrm{rs}}
+\newcommand{\cuts}{\mathcal G}
+\newcommand{\codeurl}{https://github.com/Nth-Research-Collective/research/tree/main/projects/rbm-stability-undecidable}
+\allowdisplaybreaks
+\title[Stability of reflected Brownian motion is undecidable]{A solution to the Gamarnik--Katz conjectures on the stability of reflected Brownian motion}
+\author[Ian D'Ambrosio]{Ian D'Ambrosio\\ Nth Research Collective}
+\thanks{Email: \texttt{ian@nthresearch.org}}
+\date{25 December 2026}
+\subjclass[2020]{60J65, 60K25, 03D35, 68Q17}
+\keywords{Reflected Brownian motion, positive recurrence, fluid model, Skorokhod problem, undecidability, Turing machine mortality}
+\begin{document}
+\begin{abstract}
+Gamarnik and Katz conjectured in 2010 that no algorithm decides whether a semimartingale reflecting Brownian motion in an orthant is positive recurrent, and that no algorithm decides whether all paths of its fluid model, from all starting points, tend to the origin. We prove both conjectures. We also prove that the fluid problem with one given starting point is undecidable in some fixed dimension, which they conjectured in 2010 and state as a result in the abstract of their 2015 journal version. In fact all three problems are undecidable in every fixed dimension $d\ge1040$, for rational drift and a rational completely-$\mathcal S$ reflection matrix. For the Brownian problem the covariance can be any fixed positive definite matrix, for example the identity. The proof builds a reflection problem that simulates a Turing machine. Each simulated step takes a constant factor longer than the one before, so that Brownian noise becomes negligible. If a given program halts, every fluid path reaches the origin in finite time and stays there. If it does not halt, the reflected Brownian motion escapes to infinity with positive probability from some starting point. The proof is formalized in Lean 4, with four theorems from the literature, one of them from a recent preprint, as stated assumptions.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+\subsection{The question}
+Let $\theta\in\R^d$ and let $R$ be a real $d\times d$ matrix with diagonal entries $1$. A \emph{semimartingale reflecting Brownian motion} (SRBM) in the orthant $\R_+^d$ is a process
+\begin{equation}\label{eq:srbm}
+ Z(t)=z+\theta t+N(t)+R\,Y(t)\ \ge 0,\qquad t\ge0,
+\end{equation}
+where $N$ is a Brownian motion with covariance matrix $\Gamma$ per unit time, and where each $Y_i$ is continuous and nondecreasing, starts at $0$, and grows only while $Z_i=0$. The processes $Z$ and $Y$ are adapted to a filtration for which $N$ is a Brownian motion. The process $Y_i$ is called the \emph{regulator} of coordinate $i$. We write $|z|=\max_i|z_i|$. SRBMs are the heavy traffic limits of queueing networks \cite{har,wil}. The process exists for every starting point $z$ exactly when $R$ is \emph{completely $\mathcal S$}: each principal submatrix $R_{PP}$, $\emptyset\ne P\subseteq\{1,\dots,d\}$, has a vector $x>0$ with $R_{PP}x>0$ \cite{tw}.
+
+The process is \emph{positive recurrent} if from every starting point the mean time to reach any given open neighborhood of $0$ is finite. The standard way to prove positive recurrence is the fluid model. A \emph{fluid path} is a solution of \eqref{eq:srbm} with $N=0$. The pair $(\theta,R)$ is \emph{globally stable} if every fluid path from every starting point tends to $0$. Dupuis and Williams \cite{dw} proved that global stability implies positive recurrence. For $d\le3$ explicit conditions decide both properties \cite{bdh}. For $d\ge4$ the two properties differ \cite{br,hey}, and no general conditions are known.
+
+Gamarnik and Katz \cite{gk} asked whether an algorithm can exist. They call $(z,\theta,R)$ \emph{stable} if every fluid path from the one given starting point $z$ tends to $0$. They stated that this property is undecidable when the dimension is part of the input \cite[Theorem~5]{gk}, and conjectured that it is undecidable in some fixed dimension \cite[p.~6]{gk}. They also conjectured that global stability and positive recurrence are undecidable \cite[pp.~2 and 5]{gk}. We prove these three conjectures.
+
+\begin{theorem}\label{thm:main}
+Let $d\ge1040$ and let $\Gamma$ be a positive definite $d\times d$ matrix.
+\begin{enumerate}[label=(\Alph*),leftmargin=*]
+\item No algorithm decides, for rational $\theta\in\Q^d$ and rational completely-$\mathcal S$ matrices $R\in\Q^{d\times d}$, whether $(\theta,R)$ is globally stable.
+\item No algorithm decides, on the same inputs, whether the SRBM with data $(\theta,\Gamma,R)$ is positive recurrent.
+\item No algorithm decides, for the same $(\theta,R)$ and rational $z\in\Q^d_+$, whether every fluid path from $z$ tends to $0$.
+\end{enumerate}
+\end{theorem}
+The three parts come from one construction.
+\begin{theorem}\label{thm:red}
+Let $d\ge1040$. There is a computable map from programs $\mathsf c$ to pairs $(\theta,R)$ as in Theorem~\ref{thm:main} such that the following holds.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item If $\mathsf c$ halts, there is a constant $K$ such that every fluid path satisfies $Z(t)=0$ for all $t\ge K|Z(0)|$.
+\item If $\mathsf c$ does not halt, there is a rational point $z^1\in\R^d_+$ from which a fluid path starts, and every fluid path from $z^1$ satisfies $|Z(t)|\to\infty$. For each positive definite $\Gamma$ there is a $\varrho>0$ such that every SRBM $Z$ with data $(\theta,\Gamma,R)$ from $\varrho z^1$ has, with positive probability, $|Z(t)|\ge1$ for all $t\ge0$ and $|Z(t)|\to\infty$.
+\end{enumerate}
+\end{theorem}
+Theorem~\ref{thm:main} follows. If $\mathsf c$ halts, then $(\theta,R)$ is globally stable by (i) and the SRBM is positive recurrent by \cite{dw}. If $\mathsf c$ does not halt, neither property holds, by (ii). So an algorithm for (A) or for (B) would decide the halting problem. For (C) we do not need to know $z^1$. An algorithm for (C) can be applied to all rational points $z$ one after the other. It finds a $z$ that is not stable exactly if $\mathsf c$ does not halt. So the programs that do not halt could be listed, which is impossible. Section~\ref{sec:proof} gives the details.
+
+\subsection{The idea}
+\emph{Reflection computes a positive part.} Let a coordinate $z$ start at a value $x\ge0$, and let the other rows push it down by $bL$ in total. The regulator of $z$ starts to grow when $z$ reaches $0$, and at the end it has grown by exactly $\pos{bL-x}=\max(bL-x,0)$. If the same regulator also appears in the row of a second coordinate $s$, then $s$ stores this number. For example, $x=0.8$ and $bL=2$ put $1.2$ into $s$ (Figure~\ref{fig:turn}, right). All our circuits consist of this one operation.
+
+\emph{Turns.} The reflection problem works in \emph{turns}. Three coordinates form a clock. Its state at the start of a turn is one number, the length $L$ of the turn. During the turn, other coordinates compute with numbers of size $L$, and the result decides the length $L'$ of the next turn. A valid computation gives $L'=AL$ with a large constant $A$. After an invalid one, the turns soon shrink: $L'\le\frac35L$. Two difficulties must be solved.
+
+\emph{Arbitrary starting points.} A fluid path can start with wrong values in every coordinate. We store each number in a pair of coordinates, a \emph{store} $s_j$ and a \emph{sensor} $z_j$. A single weighted sum over all pairs falls in every turn that does not clear the wrong values (Section~\ref{sec:stores}). After a time proportional to $|Z(0)|$ all wrong values are therefore gone, and the turns compute exactly. The Turing machine that we simulate halts from \emph{every} configuration if $\mathsf c$ halts. So the turns shrink and the path reaches $0$.
+
+\emph{Noise.} Brownian motion moves by about $\sqrt L$ during a turn of length $L$. So turn $n$ makes a new relative error of about $L_n^{-1/2}$, where $L_n\approx A^nL_0$. Later turns multiply this error. A bound for one step is not enough, because an unlimited number of steps follows. We arrange the simulation such that an error made in step $n$ is multiplied by at most $C_0\Lambda^n$ in all later steps together, where $\Lambda$ does not depend on $A$. The reason is that the error of a stack grows only when symbols are removed, and after $n$ steps the stack has at most $n$ more symbols than at the start. We take $A=16\Lambda^4$. Then the sum of all errors stays small forever, with positive probability.
+
+\subsection{Relation to earlier work}
+Baeumer and Kresin \cite{bk} recently proved that no algorithm decides whether a Hawkes process with rational signed interactions and ReLU intensity has an invariant probability, and that global attraction of $\dot x=-x+\pos{Ax}$ from all starting points is undecidable. Our proof shares two ideas with theirs: machines that halt from every configuration, and a scale that grows at every simulated step and so beats the noise. We also use their machines as an input (Theorem~\ref{thm:bk}). The processes are different. A reflecting process has constant drift inside the orthant, and all interaction happens through the regulators at the boundary. The new parts here are the reflection problem that computes, the proof that it forgets every starting state, and the reduction to one fixed dimension.
+
+The abstract of the journal version of \cite{gk} states that the problem with one given starting point is undecidable in every dimension $d\ge d_0$ for some $d_0$. Part (C) proves this with $d_0=1040$. We had access only to the abstract of that version. We found no earlier proof of (A) or (B), in fixed or in variable dimension. Undecidability from all starting points is known for other systems, among them saturated linear maps \cite{bbkt}, piecewise affine maps \cite{bbkpt} and homogeneous random walks \cite{gam}.
+
+\subsection{What we use from the literature}\label{sec:outside}
+The proof uses four theorems. We state them in the form in which we use them.
+\begin{theorem}[Dupuis and Williams {\cite{dw}}]\label{thm:dw}
+Let $R$ be completely $\mathcal S$ and $\Gamma$ positive definite. If every fluid path of $(\theta,R)$ tends to $0$, then the SRBM with data $(\theta,\Gamma,R)$ is positive recurrent.
+\end{theorem}
+\begin{theorem}[Bernard and El Kharroubi {\cite{bek}}]\label{thm:bek}
+Let $R$ be completely $\mathcal S$. There is a fluid path from every $z\in\R^d_+$.
+\end{theorem}
+\begin{theorem}[Taylor and Williams {\cite{tw}}]\label{thm:tw}
+Let $R$ be completely $\mathcal S$ and $\Gamma$ positive definite. There is an SRBM with data $(\theta,\Gamma,R)$ from every $z\in\R^d_+$.
+\end{theorem}
+A Turing machine has a finite state set, a finite alphabet with a blank symbol, and a partial transition function that gives the new symbol, the new state and a head move in $\{-1,0,1\}$. It halts when the transition is undefined. It is \emph{mortal} if it halts from every state and every two-sided infinite tape. Hooper \cite{hoo} proved that mortality is undecidable. We need more in the case of a machine that is not mortal.
+\begin{theorem}[Baeumer and Kresin {\cite[Proposition 3.2]{bk}}]\label{thm:bk}
+There is a computable map from programs $\mathsf c$ to Turing machines $T_{\mathsf c}$ with at least two states and two symbols such that:
+\begin{enumerate}[label=(\alph*),nosep]
+\item if $\mathsf c$ halts, then $T_{\mathsf c}$ is mortal;
+\item if $\mathsf c$ does not halt, then $T_{\mathsf c}$ has an infinite run from a configuration with finitely many nonblank cells.
+\end{enumerate}
+\end{theorem}
+The condition on the numbers of states and symbols costs nothing: we may add a state and a symbol without transitions. The preprint \cite{bk} is recent and has not yet appeared in a journal. Its authors report a formal proof of this proposition \cite[Section~9 and Appendix~C]{bk}. We have not checked that formal proof. Theorem~\ref{thm:main} depends on Theorem~\ref{thm:bk}.
+
+\subsection{Plan}
+Section~\ref{sec:net} defines the reflection problem of a \emph{network}, which is a layered circuit with positive parts. Section~\ref{sec:turn} computes one turn, with noise. Section~\ref{sec:fluid} shows that every fluid path is soon free of wrong values. These three sections do not mention machines. Section~\ref{sec:circuit} gives a network for a finite system of affine maps. Section~\ref{sec:uni} gives one such system, with $7$ states and $4$ registers, that simulates every Turing machine. Section~\ref{sec:proof} combines the parts. Figure~\ref{fig:map} shows how the results depend on each other. Section~\ref{sec:lean} describes the formal proof.
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[>=stealth,every node/.style={draw,rounded corners=2pt,font=\scriptsize,align=center,inner sep=3pt},x=1cm,y=1cm]
+ \node (bka) at (0,0) {Theorem~\ref{thm:bk}(a)\\ mortal machine};
+ \node (ua) at (3.7,0) {Prop.~\ref{prop:uni}(a)\\ no long $\delta$-run};
+ \node (mo) at (7.4,0) {Prop.~\ref{prop:mortal}\\ mortal network};
+ \node (fl) at (11.1,0) {Theorem~\ref{thm:fluid}\\ fluid paths reach $0$};
+ \node (turn) at (11.1,-1.7) {Prop.~\ref{prop:turn}\\ one turn};
+ \node (bkb) at (0,-3.4) {Theorem~\ref{thm:bk}(b)\\ infinite run};
+ \node (ub) at (3.7,-3.4) {Prop.~\ref{prop:uni}(b)\\ $0$-run, weights};
+ \node (esc) at (7.4,-3.4) {Prop.~\ref{prop:escape}\\ escape with noise};
+ \node (br) at (7.4,-1.7) {Lemma~\ref{lem:branch}\\ outputs of a branch};
+ \node (red) at (11.1,-3.4) {Theorem~\ref{thm:red}\\ reduction};
+ \node (main) at (11.1,-5.1) {Theorem~\ref{thm:main}\\ undecidability};
+ \node (dw) at (7.4,-5.1) {Theorems~\ref{thm:dw}--\ref{thm:tw}};
+ \draw[->] (bka)--(ua); \draw[->] (ua)--(mo); \draw[->] (mo)--(fl); \draw[->] (turn)--(fl);
+ \draw[->] (bkb)--(ub); \draw[->] (ub)--(esc); \draw[->] (esc)--(red); \draw[->] (br)--(mo); \draw[->] (br)--(esc);
+ \draw[->] (turn)--(esc.north east); \draw[->] (red)--(main); \draw[->] (dw)--(main);
+ \draw[->] (fl.east)--++(0.35,0) |- (red.east);
+\end{tikzpicture}
+\caption{How the results depend on each other. The upper row is the case of a program that halts. The row of Theorem~\ref{thm:bk}(b) is the other case. Theorem~\ref{thm:bek} is also used for Theorem~\ref{thm:red}.}\label{fig:map}
+\end{figure}
+
+\section{The reflection problem of a network}\label{sec:net}
+\subsection{Reflection in one coordinate}
+For a function $f$ of time we write $f(s,t)=f(t)-f(s)$. A solution of the reflection problem with driving path $X$ is a pair of continuous functions with $Z(t)=Z(0)+X(t)+RY(t)\ge0$, where $X(0)=0$, each $Y_i$ is nondecreasing with $Y_i(0)=0$, and $Y_i$ is constant on every interval on which $Z_i>0$. The \emph{input} of coordinate $i$ is $Z_i-Y_i$, that is, everything in row $i$ except its own regulator.
+\begin{lemma}\label{lem:one}
+Let $x$ be a coordinate with regulator $y$ and input $\xi$, so that $x(s,t)=\xi(s,t)+y(s,t)$. For $s\le t$,
+\begin{equation}\label{eq:one}
+ y(s,t)=\pos{\sup_{r\in[s,t]}(-x(s)-\xi(s,r))},\qquad
+ x(t)=\max\Bigl(x(s)+\xi(s,t),\ \sup_{r\in[s,t]}\xi(r,t)\Bigr).
+\end{equation}
+In particular, if $n$ is nondecreasing, $a\ge0$ and $\xi(r,r')\ge-n(r,r')-a$ for all $s\le r\le r'\le t$, then $y(s,t)\le n(s,t)+a$.
+\end{lemma}
+\begin{proof}
+For $r\le t$ we have $0\le x(r)=x(s)+\xi(s,r)+y(s,r)\le x(s)+\xi(s,r)+y(s,t)$, so ``$\ge$'' holds in the first formula. If $y(s,t)>0$, let $r\in(s,t]$ be the first time with $y(s,r)=y(s,t)$. Then $x(r)=0$, because $y$ is constant near a time at which $x>0$. So $y(s,t)=y(s,r)=-x(s)-\xi(s,r)$. This gives ``$\le$''. The second formula follows from $x(t)=x(s)+\xi(s,t)+y(s,t)$. For the last claim, $-x(s)-\xi(s,r)\le n(s,t)+a$, and the right side is not negative.
+\end{proof}
+
+\subsection{Networks}
+\begin{definition}\label{def:net}
+A \emph{network} consists of a finite set of \emph{gates} $j$, each with a \emph{level} $p(j)\in\{0,\dots,m-1\}$, a bias $b_j\ge0$, and weights $w_{ji}\ge0$. Gates of level $0$ are called \emph{memory}. We say that $j$ \emph{reads} $i$ if $w_{ji}>0$, and require:
+\begin{itemize}[nosep]
+\item a gate of level $1$ reads only memory;
+\item a gate of level $p\in\{2,\dots,m-1\}$ reads only gates of levels $1,\dots,p-1$;
+\item memory reads only gates of level $m-1$.
+\end{itemize}
+There are also weights $\varphi_j\ge0$ for the memory gates $j$, and we put $\varphi_j=0$ for all other gates. All numbers are rational. The number of levels is $m\ge4$. Our network in Section~\ref{sec:circuit} has $m=8$.
+\end{definition}
+A network and a number $L>0$ define a map $x\mapsto F_L(x)$ of memory vectors: compute
+\begin{equation}\label{eq:gate}
+ g_j=\pos{b_jL-\textstyle\sum_iw_{ji}g_i}
+\end{equation}
+level by level for $p=1,\dots,m-1$, with $g_i=x_i$ on memory and the sum over all gates $i$, and let $F_L(x)_j$ be the right side of \eqref{eq:gate} for the memory gates. Fix a rational $A\ge2$ and put
+\begin{equation}\label{eq:M}
+ M=\frac{A-3/5}{A-1},\qquad \eta=\frac1{10M}.
+\end{equation}
+The \emph{turn map} is $\Phi(L,x,c)=(L',x',c')$ with $x'=F_L(x)$ and, with $\varphi\cdot x=\sum_j\varphi_jx_j$,
+\begin{equation}\label{eq:turnmap}
+ L'=\tfrac12L+M\pos{\eta L+\varphi\cdot x'-\varphi\cdot x-c},\qquad c'=\pos{c+\varphi\cdot x-\varphi\cdot x'-\eta L}.
+\end{equation}
+The number $c$ is called the \emph{backlog}. If $x=x'=0$ then $L'\le(\frac12+M\eta)L=\frac35L$. If $c=0$, $\varphi\cdot x=L$ and $\varphi\cdot x'=AL$, then $L'=\frac12L+\frac1{10}L+M(A-1)L=AL$.
+
+\subsection{The rows}\label{sec:rows}
+We now define $(\theta,R)$ for a network. Each coordinate has its own regulator with coefficient $1$. We write rows as differentials, and the name of a coordinate inside another row stands for its complete row. Table~\ref{tab:names} lists the names. Let $J=3m+1$.
+
+\begin{table}[ht]\centering\small
+\caption{The coordinates. With $n_{\mathrm g}$ gates the dimension is $3+(J-1)+2n_{\mathrm g}+1=2n_{\mathrm g}+3m+4$.}\label{tab:names}
+\begin{tabular}{@{}llll@{}}\toprule
+Coordinate & Regulator & Number & Purpose\\\midrule
+$C_0,C_1,C_2$ & $h_0,h_1,h_2$ & $3$ & clock; $BC_1=L$ at the start of a turn\\
+$T_1,\dots,T_{J-1}$ & $q_1,\dots,q_{J-1}$ & $J-1$ & timers; divide a turn into $J$ intervals\\
+$z_j$ & $y_j$ & one per gate & sensor of gate $j$\\
+$s_j$ & $v_j$ & one per gate & store of gate $j$; holds the value $g_j$\\
+$c$ & $y_c$ & $1$ & backlog; $y_c$ makes the next turn longer\\\bottomrule
+\end{tabular}
+\end{table}
+
+\smallskip\noindent\emph{Clock.} With a large rational $B$,
+\begin{equation}\label{eq:clock}
+\begin{aligned}
+ dC_0&=-dt+dh_0+(1+B)\,dh_1,\\
+ dC_1&=-dt+dh_1+\bigl(1+\tfrac1{2B}\bigr)dh_2+\tfrac MB\,dy_c,\\
+ dC_2&=-dt+dh_2+2\,dh_0 .
+\end{aligned}
+\end{equation}
+A turn starts at $(C_0,C_1,C_2)=(0,L/B,0)$. In \emph{phase} $0$, $1$, $2$ only $h_0$, $h_1$, $h_2$ increases, at rate one. In phase $0$, $C_1$ falls to $0$ and $C_2$ rises to $L/B$. In phase $1$, $C_2$ falls to $0$ and $C_0$ rises to $L$. In phase $2$, $C_0$ falls to $0$ and $C_1$ rises by $\frac1{2B}L+\frac MB\Delta y_c$. So the next turn has length $L'=\frac12L+M\Delta y_c$. All work of a turn is done in phase $2$, which has duration $L$.
+
+\smallskip\noindent\emph{Timers.} For $1\le k\le J-1$ let
+\begin{equation}\label{eq:timer}
+ dT_k=\tfrac kJB\,dh_1-dh_2+dq_k .
+\end{equation}
+Put $q_0=h_2$. In phase $1$ the timer $T_k$ rises to $\frac kJL$. In phase $2$ it falls to $0$, and then $q_k$ increases at rate one. So $I_k:=q_k-q_{k+1}$ increases exactly during the $k$-th of $J$ equal parts of phase $2$. We use $I_0,\dots,I_{J-2}$ in the order
+\begin{equation}\label{eq:order}
+ \up_1,\dn_1,\rs_0,\ \up_2,\dn_2,\ \dots,\ \up_{m-1},\dn_{m-1},\ \rs_1,\dots,\rs_{m-2},\ \up_0,\dn_0,\ \rs_{m-1}.
+\end{equation}
+The last interval is idle. For each name $o$ in \eqref{eq:order} let $\up_p$, $\dn_p$, $\rs_p$ also denote the function $J\,I_k$ with the index $k$ of that name. Each of these functions increases by $L$ in a turn, during its own interval.
+
+\smallskip\noindent\emph{Gates.} With rational $D>\lambda>0$, a gate $j$ of level $p$ has the rows
+\begin{align}
+ ds_j&=dy_j+dv_j-D\,d\rs_p,\label{eq:store}\\
+ dz_j&=dy_j+\textstyle\sum_iw_{ji}\,ds_i-\lambda\,d\rs_p-b_j\,(d\up_p-d\dn_p).\label{eq:sensor}
+\end{align}
+\smallskip\noindent\emph{Backlog.} $dc=-\sum_j\varphi_j\,ds_j-\eta\,d\rs_{m-1}+dy_c$, where only memory gates have $\varphi_j\ne0$.
+
+\medskip
+Here is how a gate works. Suppose $s_j=0$ and $z_j=\sum_iw_{ji}s_i$ before the interval $\up_p$. During $\up_p$ the sensor is pushed down by $b_jL$ in total. When it reaches $0$, its regulator $y_j$ starts, and $y_j$ also fills the store. So the store receives $\pos{b_jL-\sum_iw_{ji}s_i}$, which is \eqref{eq:gate}. During $\dn_p$ the sensor is raised by $b_jL$. Now
+\[
+ z_j=s_j+\textstyle\sum_iw_{ji}s_i .
+\]
+This stays nonnegative when the stores $s_i$ are emptied later. In $\rs_p$ the store is emptied at rate $D$, and the sensor at rate $\lambda$. Figure~\ref{fig:turn} shows an example.
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[x=1.05cm,y=0.95cm,>=stealth]
+ \begin{scope}
+  \draw[->] (0,0)--(6.6,0) node[right]{\small $t$};
+  \draw[->] (0,0)--(0,2.6);
+  \draw[thick] (0,1.1)--(0.8,0)--(1.6,0);
+  \draw[thick] (1.6,0)--(5.6,1.9);
+  \draw[thick,dashed] (0,0)--(0.8,0)--(1.6,2.1)--(5.6,0);
+  \draw[thick,dotted] (0,0)--(0.8,1.1)--(1.6,0)--(5.6,0);
+  \draw[gray] (0.8,-0.08)--(0.8,0.08) (1.6,-0.08)--(1.6,0.08) (5.6,-0.08)--(5.6,0.08);
+  \node[below] at (0.4,-0.1){\scriptsize phase 0};
+  \node[below] at (1.45,-0.52){\scriptsize phase 1};
+  \node[below] at (3.6,-0.1){\scriptsize phase 2};
+  \node at (3.0,1.85){\small $C_0$};
+  \node at (5.0,2.05){\small $C_1$};
+  \node at (0.55,1.45){\small $C_2$};
+ \end{scope}
+ \begin{scope}[xshift=8.2cm]
+  \draw[->] (0,0)--(5.6,0) node[right]{\small $t$};
+  \draw[->] (0,0)--(0,2.6);
+  \draw[thick] (0,0.8)--(0.6,0.8)--(1.0,0)--(1.6,0)--(2.6,2.0)--(3.0,2.0)--(3.5,1.2)--(4.0,1.2)--(4.7,0)--(5.2,0);
+  \draw[thick,dashed] (0,0)--(1.0,0)--(1.6,1.2)--(4.0,1.2)--(4.35,0)--(5.2,0);
+  \draw[gray,dotted] (0.6,0)--(0.6,2.4) (1.6,0)--(1.6,2.4) (2.6,0)--(2.6,2.4) (4.0,0)--(4.0,2.4) (5.0,0)--(5.0,2.4);
+  \node[below] at (1.1,-0.05){\scriptsize $\up_p$};
+  \node[below] at (2.1,-0.05){\scriptsize $\dn_p$};
+  \node[below] at (3.3,-0.05){\scriptsize parents reset};
+  \node[below] at (4.55,-0.05){\scriptsize $\rs_p$};
+  \node at (3.0,2.3){\small $z_j$};
+  \node at (1.12,0.85){\small $s_j$};
+ \end{scope}
+\end{tikzpicture}
+\caption{Left: the clock in one turn (not to scale). Right: a gate with $b_jL=2$ that reads the value $\sum_iw_{ji}s_i=0.8$. The store (dashed) receives $1.2$. The sensor (solid) returns to $0$ after the gates that it reads have been reset and its own reset is over.}\label{fig:turn}
+\end{figure}
+
+\subsection{Constants}\label{sec:const}
+Write $b_*=\sum_jb_j$, $w_*=\sum_{j,i}w_{ji}$ and $\varphi_*=\sum_j\varphi_j$. Table~\ref{tab:const} defines the remaining constants, in the order of choice. All of them are rational and computable from the network. We did not try to make them small.
+
+\begin{table}[ht]\centering\small
+\caption{The constants of the reflection problem. Here $J=3m+1$.}\label{tab:const}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lll@{}}\toprule
+Constant & Value & Purpose\\\midrule
+$A$ & given with the network & growth factor of a valid turn\\
+$M,\ \eta$ & $\frac{A-3/5}{A-1},\ \frac1{10M}$ & $L'=AL$ in a valid turn, $L'\le\frac35L$ if memory is $0$\\
+$Q$ & $2+2b_*$ & $s_j,z_j\le QL$ for memory gates\\
+$\lambda$ & $Q+b_*+2$ & rate at which sensors are emptied\\
+$\omega$ & $2(w_*+1)\bigl(1+\sum_j(\lambda+b_j)\bigr)$ & weight in \eqref{eq:V}\\
+$D$ & $Q+\lambda+2+\omega\sum_j(\lambda+b_j)$ & rate at which stores are emptied\\
+$M_c$ & $J\bigl(\eta+\varphi_*(Dw_*+2D+\lambda+2b_*)\bigr)$ & bounds the growth of $y_c$\\
+$B$ & $100J(1+MM_c)$ & makes phases $0$ and $1$ short\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{lemma}\label{lem:S}
+The matrix $R$ of a network is completely $\mathcal S$.
+\end{lemma}
+\begin{proof}
+The clock columns have negative entries only in rows of timers, sensors, stores and the backlog. The timer columns have negative entries only in rows of sensors, stores and the backlog. The columns of $y_j$ and $v_j$ have negative entries only in the row of $c$. The column of $y_c$ has no negative entry. So give all clock regulators the value $1$, all timer regulators a common value $x_1$, all $y_j$ and $v_j$ a common value $x_2$, and $y_c$ the value $x_3$. Every row has its own regulator with coefficient $1$. Choose $x_1$ large, then $x_2$ large compared with $x_1$, then $x_3$ large compared with $x_2$. Then every row of $Rx$ is positive. The same $x$, restricted to $P$, works for every principal submatrix $R_{PP}$, because each row of $P$ keeps its own regulator and the sum of the absolute values of its negative terms does not grow.
+\end{proof}
+\begin{lemma}\label{lem:reg}
+On a fluid path of a network, for all $s\le t$: $h_i(s,t)\le t-s$ for $i=0,1,2$, $q_k(s,t)\le h_2(s,t)$, and $|o(s,t)|\le J\,h_2(s,t)$ for each signal $o$ in \eqref{eq:order}. For each gate $j$,
+\begin{equation}\label{eq:yc}
+ y_j(s,t)\le J(Dw_*+\lambda+2b_j)\,h_2(s,t),\quad v_j(s,t)\le DJ\,h_2(s,t),\quad y_c(s,t)\le M_c\,h_2(s,t).
+\end{equation}
+In particular $|Z(t)-Z(s)|\le K(t-s)$ with a constant $K$ that depends only on the network, $A$ and $B$.
+\end{lemma}
+\begin{proof}
+We use the last claim of Lemma~\ref{lem:one} with $a=0$. The input of a clock coordinate has slope at least $-1$. The input of $T_k$ falls only through $-h_2$. The signal $J(q_k-q_{k+1})$ changes by at most $J\max(q_k,q_{k+1})(s,t)$. The input of $s_j$ is $y_j-D\rs_{p(j)}$, which gives the bound for $v_j$. Since $y_i$ and $v_i$ are nondecreasing, $s_i(r,r')\ge-DJh_2(r,r')$, which gives the bound for $y_j$. The input of $c$ is $-\sum_j\varphi_j(y_j+v_j-D\rs_0)-\eta\rs_{m-1}$, which gives the bound for $y_c$.
+\end{proof}
+
+\section{One turn with noise}\label{sec:turn}
+Let $X(t)=\theta t+N(t)$ with a continuous function $N$, $N(0)=0$. In \eqref{eq:clock}--\eqref{eq:sensor} the name of a coordinate in another row then stands for its row without the noise term, so each row has only its own noise. In this section $K$ denotes a constant $\ge1$ that depends only on the network, $A$ and $B$. It may increase from line to line, finitely many times. $O(\cdot)$ hides such a constant.
+\begin{definition}\label{def:clean}
+Let $\tau\ge0$. A state is \emph{$\tau$-clean with data $(L,x,c)$} if $BC_1=L$, if $C_0$, $C_2$ and all $T_k$ are at most $\tau$, if $s_j\le\tau$ and $|z_j-\sum_iw_{ji}s_i|\le\tau$ for each gate $j$ of positive level, if $s_j=x_j\le QL$ and $z_j\le QL$ for each memory gate, and if the backlog is $c$.
+\end{definition}
+\begin{proposition}[turn lemma]\label{prop:turn}
+There is a constant $K$ with the following property. Let $L>0$ and $0\le\tau,\nu\le L/K$. Suppose that the state at time $0$ is $\tau$-clean with data $(L,x,c)$, and that $|N_i(s,t)|\le\nu$ for all $i$ and all $s,t\in[0,2L]$. Then there is a time $t'\in[\frac12L,2L]$ with $t'\le(1+\frac2B)L+K(\tau+\nu)$ such that:
+\begin{enumerate}[label=(\alph*),nosep]
+\item the state at time $t'$ is $K\nu$-clean with some data $(L',x',c')$;
+\item each component of $(L',x',c')-\Phi(L,x,c)$ is at most $K(\tau+\nu)$ in absolute value;
+\item if $c+\varphi\cdot x-\varphi\cdot F_L(x)-\eta L\le-K(\tau+\nu)$ then $c'\le K\nu$;
+\item $C_0(t)+C_1(t)+C_2(t)\ge L/K$ for all $t\in[0,t']$.
+\end{enumerate}
+\end{proposition}
+The new errors in (a) do not depend on the old errors $\tau$. This is what allows infinitely many turns.
+\begin{proof}
+Write $\bar\tau=\tau+\nu$. All statements are uniform in time.
+
+\emph{Bounds for regulators.} The proof of Lemma~\ref{lem:reg}, now with $a=O(\nu)$ in Lemma~\ref{lem:one}, shows that the regulators $q_k$, $y_j$, $v_j$ and $y_c$ increase on $[s,t]$ by at most $O(h_2(s,t)+\nu)$.
+
+\emph{Clock.} Let $t_1$ be the first zero of $C_1$. Before $t_1$, $h_1$ is constant, so $h_0(0,t)=t+O(\bar\tau)$ by \eqref{eq:one}. The input of $C_2$ is $-t+2h_0+N\ge t-O(\bar\tau)$, so $h_2(0,t)=O(\bar\tau)$ and $y_c(0,t)=O(\bar\tau)$. Hence $C_1(t)=L/B-t+O(\bar\tau)$, and $t_1=L/B+O(\bar\tau)$, $C_2(t_1)=L/B+O(\bar\tau)$.
+
+Let $t_2$ be the first zero of $C_2$ after $t_1$. On $[t_1,t_2]$, $h_2$ is constant and $y_c$ increases by $O(\nu)$. Since $C_1(t_1)=0$, \eqref{eq:one} gives $h_1(t_1,t)=t-t_1+O(\nu)$. So the input of $C_0$ is at least $-O(\nu)$ on every subinterval that starts at $t_1$, and $h_0(t_1,t)=O(\nu)$. Hence $t_2=t_1+L/B+O(\bar\tau)$, $C_0(t_2)=L+O(\bar\tau)$ and $T_k(t_2)=\frac kJL+O(\bar\tau)$.
+
+Let $t'=t_3$ be the first zero of $C_0$ after $t_2$. On $[t_2,t_3]$, $h_0$ is constant. Since $C_2(t_2)=0$, \eqref{eq:one} gives
+\begin{equation}\label{eq:h2}
+ h_2(r,t)=t-r+O(\nu),\quad C_2(t)=O(\nu)\qquad(t_2\le r\le t\le t_3).
+\end{equation}
+The input of $C_1$ on $[t_2,t]$ is at least $\frac1{2B}(t-t_2)-O(\nu)$, so $h_1(t_2,t)=O(\nu)$. Hence $C_0(t)=C_0(t_2)-(t-t_2)+O(\nu)$ and $t_3-t_2=L+O(\bar\tau)$. Also $BC_1(t_3)=\frac12L+My_c(t_2,t_3)+O(\bar\tau)$. The three phases give (d), $t_3=(1+\frac2B)L+O(\bar\tau)$, and $\frac12L\le t_3\le2L$, if $\bar\tau\le2L/K$ and $K$ is large.
+
+\emph{Signals.} For $1\le k\le J-1$ let $\sigma_k$ be the first zero of $T_k$ after $t_2$, and let $\sigma_0=t_2$, $\sigma_J=t_3$. By \eqref{eq:h2}, $\sigma_k=t_2+\frac kJL+O(\bar\tau)$. The regulator $q_k$ is constant on $[t_2,\sigma_k]$, and $q_k(r,t)=t-r+O(\nu)$ for $\sigma_k\le r\le t\le t_3$. So for each interval $o=[\sigma_k,\sigma_{k+1}]$ in \eqref{eq:order},
+\begin{equation}\label{eq:signal}
+ J\,I_k(r,t)=J(t-r)+O(\nu)\ \text{ inside }o,\qquad J\,I_k(r,t)=O(\nu)\ \text{ on intervals outside }o,
+\end{equation}
+and $\sigma_{k+1}-\sigma_k=L/J+O(\bar\tau)$. By \eqref{eq:one} also $T_k(t_3)=O(\nu)$. Before $t_2$ all signals increase by $O(\bar\tau)$ in total.
+
+\emph{Two rules.} Let $j$ have level $p$, and put $E_j=z_j-\sum_iw_{ji}s_i$. By \eqref{eq:sensor}, $E_j$ changes only by $y_j-\lambda\rs_p-b_j(\up_p-\dn_p)$ and noise. Consider an interval $[r,t]$ after $t_2$, outside $\up_p$ and $\rs_p$.
+
+(R1) \emph{If no gate that $j$ reads is reset during $[r,t]$, then $y_j(r,t)=O(\nu)$.} Indeed the input of $z_j$ is then nondecreasing up to $O(\nu)$.
+
+(R2) \emph{In all cases $y_j(r,t)\le\pos{-E_j(r)}+O(\nu)$.} Indeed the input over $[r,r']$ is at least $\sum_iw_{ji}(s_i(r')-s_i(r))-O(\nu)\ge-\sum_iw_{ji}s_i(r)-O(\nu)$, and Lemma~\ref{lem:one} applies.
+
+In both cases the input of $s_j$ is at least $-O(\nu)$, so $v_j(r,t)=O(\nu)$ and $s_j$ changes by $y_j(r,t)+O(\nu)$. Before $t_2$ both rules hold with $O(\bar\tau)$ in place of $O(\nu)$.
+
+\emph{Memory before its write.} At time $0$ we have $E_j\ge-O(\tau)$ for a memory gate $j$, since the gates that it reads have stores $\le\tau$. By (R2), $s_j=x_j+O(\bar\tau)$ until the interval $\rs_0$. In $\rs_0$ no gate that $j$ reads is reset, so $y_j(r,t)\le\lambda J(t-r)+O(\nu)$, and the input of $s_j$ over $[r,t]$ is at most $-(D-\lambda)J(t-r)+O(\nu)$. Since $x_j\le QL$ and $D-\lambda\ge Q+1$, the second formula in \eqref{eq:one} gives $s_j=O(\nu)$ at the end of $\rs_0$. Similarly $z_j=O(\bar\tau)$ there, because $z_j\le QL+O(\bar\tau)$ before, $\lambda\ge Q+1$, and the stores that $j$ reads change by $O(\bar\tau)$. By (R1), $s_j=O(\nu)$ until $\up_0$.
+
+\emph{Writes.} We show by induction on the order of the writes that after $\dn_p$, and until $\rs_p$ or until $t_3$ if $p=0$,
+\begin{equation}\label{eq:value}
+ s_j=g_j+O(\bar\tau),\qquad E_j\ge-O(\bar\tau),
+\end{equation}
+where $g_j$ is defined by \eqref{eq:gate}, and $g_j:=F_L(x)_j$ for memory. For $p\ge1$, (R2) and cleanness give $s_j=O(\bar\tau)$ and $E_j=O(\bar\tau)$ at the start of $\up_p$. For $p=0$ this was just shown. The gates $i$ that $j$ reads satisfy $s_i=g_i+O(\bar\tau)$ (or $x_i+O(\bar\tau)$ for memory $i$) throughout $\up_p$ and $\dn_p$, by the induction hypothesis and the order \eqref{eq:order}. So $z_j=\sum_iw_{ji}g_i+O(\bar\tau)$ at the start of $\up_p$, and during $\up_p$ its input falls by $b_jL+O(\bar\tau)$ in a monotone way up to $O(\bar\tau)$. By \eqref{eq:one}, $y_j$ increases by $g_j+O(\bar\tau)$, and $v_j$ by $O(\nu)$. In $\dn_p$ the input does not fall by more than $O(\bar\tau)$, so $y_j$ increases by $O(\bar\tau)$. After $\dn_p$ we have $E_j=g_j+O(\bar\tau)$, and (R2) preserves \eqref{eq:value}.
+
+\emph{Resets of positive levels.} We show by induction on $p\ge1$ that $s_j=O(\nu)$ and $E_j=O(\nu)$ from the end of $\rs_p$ until $t_3$. By the order \eqref{eq:order}, all gates $i$ that $j$ reads were reset before $\rs_p$ and are not written between their reset and the end of $\rs_p$. So $s_i=O(\nu)$ during $\rs_p$. As above, $y_j(r,t)\le\lambda J(t-r)+O(\nu)$ in $\rs_p$, and $s_j\le b_jL+O(\bar\tau)$ before $\rs_p$, so $s_j=O(\nu)$ at its end. The input of $z_j$ over $[r,t]$ is at most $-\lambda J(t-r)+O(\nu)$, and $z_j\le b_jL+O(\bar\tau)$ before $\rs_p$ by \eqref{eq:value} and $E_j=g_j+O(\bar\tau)$. So $z_j=O(\nu)$ at the end of $\rs_p$. After that no gate that $j$ reads is reset, and (R1) gives the claim.
+
+\emph{End of the turn.} For memory, \eqref{eq:value} gives $x'_j=F_L(x)_j+O(\bar\tau)$, and $z_j(t_3)=s_j(t_3)+O(\bar\tau)$. Both are at most $b_jL+O(\bar\tau)\le2b_jL'+O(\bar\tau)\le QL'$, because $L'\ge\frac12L-O(\bar\tau)$. The input of $c$ is $-\varphi\cdot s-\eta\rs_{m-1}$ up to $O(\nu)$. It rises by $\varphi\cdot x+O(\bar\tau)$ until the end of $\rs_0$, and after that it falls in a monotone way up to $O(\nu)$, because the memory stores do not fall by more than $O(\nu)$. So \eqref{eq:one} gives
+\[
+ y_c(0,t_3)=\pos{\eta L+\varphi\cdot F_L(x)-\varphi\cdot x-c}+O(\bar\tau),
+\]
+and $c(t_3)\le\max\bigl(c+\varphi\cdot x-\varphi\cdot F_L(x)-\eta L+O(\bar\tau),\,O(\nu)\bigr)$. This gives (c) and the remaining parts of (a) and (b).
+\end{proof}
+
+\section{Fluid paths forget their starting state}\label{sec:fluid}
+In this section $N=0$. We call a network \emph{mortal} if there is an $n_*$ such that $x_{n_*}=0$ for every sequence $(L_n,x_n)_{n\ge0}$ with $L_n>0$, $x_n\ge0$ and
+\begin{equation}\label{eq:mortal}
+ x_{n+1}=F_{L_n}(x_n),\qquad L_{n+1}\le GL_n,\qquad G=\tfrac12+M\Bigl(\eta+\sum_{p(j)=0}\varphi_jb_j\Bigr).
+\end{equation}
+The number $G$ is chosen such that $L'\le GL$ in \eqref{eq:turnmap}, because $F_L(x)_j\le b_jL$.
+\begin{theorem}\label{thm:fluid}
+For a mortal network there is a constant $K$ such that every fluid path satisfies $Z(t)=0$ for all $t\ge K|Z(0)|$.
+\end{theorem}
+The proof has five stages. Each stage shows that one more group of coordinates has correct values from some time on.
+
+\subsection{Cuts}
+A time $t$ is a \emph{cut} if $C_0(t)=C_2(t)=0$. Let $\cuts$ be the closed set of cuts. For $s\le t$ let $H(s,t)=Bh_1(s,t)$.
+\begin{lemma}\label{lem:cuts}
+\begin{enumerate}[label=(\alph*),nosep]
+\item There is a constant $K$ such that for each $s\ge0$ there is a cut in $[s,s+K(C_0+C_1+C_2)(s)]$.
+\item Let $s$ be a cut with $BC_1(s)=L>0$. The next cut is $s^+=s+(1+\frac2B)L$. In between there are three phases of lengths $\frac LB$, $\frac LB$, $L$. In phase $i$ only $h_i$ increases among the clock regulators, at rate one. We have $H(s,s^+)=L$ and $BC_1(s^+)=\frac12L+My_c(s,s^+)\ge\frac12L$.
+\item Let $s<t$ be cuts. Then $H(s,t)\ge\frac13(t-s)>0$. If $C_1(s)=0$, then $h_2(s,t)\ge(1-\frac1{4J})H(s,t)$.
+\item A cut $s$ with $C_1(s)=0$ is a limit of cuts from the right. A cut $s$ with $C_1(s)>0$ is isolated in $\cuts$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+We start with three observations about a time $s$. We use Lemma~\ref{lem:one} and the fact that $y_c$ is constant on intervals on which $h_2$ is constant, by \eqref{eq:yc}.
+\begin{itemize}[nosep]
+\item[(0)] Suppose $C_0(s)=0$, and let $t$ be the first zero of $C_1$ in $[s,\infty)$. On $[s,t]$, $h_1$ is constant, so $C_0=0$ and $h_0$ has rate one. The input of $C_2$ increases, so $h_2$ is constant. So $C_1$ falls at rate one, and $C_2$ rises at rate one.
+\item[(1)] Suppose $C_1(s)=0$, and let $t$ be the first zero of $C_2$ in $[s,\infty)$. On $[s,t]$, $h_2$ and $y_c$ are constant, so $C_1=0$ and $h_1$ has rate one. The input of $C_0$ increases, so $h_0$ is constant. So $C_2$ falls at rate one, and $C_0$ rises at rate $B$.
+\item[(2)] Suppose $C_2(s)=0$, and let $t$ be the first zero of $C_0$ in $[s,\infty)$. On $[s,t]$, $h_0$ is constant, so $C_2=0$ and $h_2$ has rate one. The input of $C_1$ increases, so $h_1$ is constant. So $C_0$ falls at rate one.
+\end{itemize}
+While all three clock coordinates are positive, they fall at rate one. After the first zero of one of them, at most the three steps (0), (1), (2) lead to a cut. This is (a). For (b), start with (0). It takes time $\frac LB$ and leads to $(0,0,\frac LB)$. Then (1) takes time $\frac LB$ and leads to $(L,0,0)$. Then (2) takes time $L$ and leads to a cut, and $C_1$ rises by $\frac1{2B}L+\frac MBy_c(s,s^+)$. Before the end, $C_2>0$ or $C_0>0$, so there is no cut in between.
+
+For (c) let $a=t-s$ and $\bar h=h_2(s,t)$. The rows of $C_0$ and $C_2$ give $h_0(s,t)=\frac12(a-\bar h)$ and
+\begin{equation}\label{eq:S}
+ H(s,t)=\frac{B}{2(1+B)}(a+\bar h)\ge\tfrac13a .
+\end{equation}
+Let $C_1(s)=0$. The row of $C_1$ gives $0\le C_1(t)\le-a+\frac{a}{1+B}+\bigl(1+\frac1{2B}+\frac{MM_c}B\bigr)\bar h$, because $h_1(s,t)=H(s,t)/B\le a/(1+B)$ and by \eqref{eq:yc}. By the choice of $B$, $a\le\frac{1+1/(100J)}{1-1/(100J)}\bar h\le(1+\frac1{40J})\bar h$. So $H(s,t)\le\frac12(a+\bar h)\le(1+\frac1{80J})\bar h$, and (c) follows.
+
+The first part of (d) follows from (a), applied to times $s+h$ with $h\downarrow0$, because $C_0+C_1+C_2$ is continuous and vanishes at $s$. For the second part, no cut lies in $(s,s^+)$ by (b). If cuts $r_n\uparrow s$ existed, then $C_1(r_n)\ge\frac12C_1(s)$ for large $n$, and by (b) the next cut after $r_n$ would be later than $r_n+\frac12C_1(s)>s$, a contradiction.
+\end{proof}
+
+The next two lemmas replace differential inequalities. They let us argue turn by turn, although cuts can accumulate at times at which all three clocks vanish.
+\begin{lemma}\label{lem:induct}
+Let $r<t$ be cuts, and let $f$ be a real function on $\cuts\cap[r,t]$ that is continuous at each cut $s$ with $C_1(s)=0$. Suppose for each cut $s\in[r,t)$: if $C_1(s)>0$ then $f(s^+)\le f(s)$; if $C_1(s)=0$ then there is an $\varepsilon>0$ with $f(t')\le f(s)$ for all cuts $t'\in[s,s+\varepsilon]\cap[r,t]$. Then $f(t)\le f(r)$.
+\end{lemma}
+\begin{proof}
+Let $a$ be the supremum of all cuts $t'\in[r,t]$ such that $f\le f(r)$ on $\cuts\cap[r,t']$. Then $a$ is a cut. We claim $f(a)\le f(r)$. This is clear if $a$ is one of these $t'$. Otherwise $a$ is a limit of cuts from the left, so $C_1(a)=0$ by Lemma~\ref{lem:cuts}(d), and the claim follows from continuity. If $a<t$, the hypothesis at $s=a$ extends the inequality to $a^+\le t$, or to all cuts in $[a,a+\varepsilon]$, and there are such cuts other than $a$ by Lemma~\ref{lem:cuts}(d). This contradicts the choice of $a$.
+\end{proof}
+\begin{lemma}[stage lemma]\label{lem:stage}
+Let $r_0$ be a cut, let $\mathcal T\subseteq\cuts\cap[r_0,\infty)$ be closed, let $V\ge0$ be a function on $\cuts\cap[r_0,\infty)$, and let $\gamma>0$. Suppose that $V$ is continuous at each cut $s$ with $C_1(s)=0$, that $V(s)=0$ if also $s\in\mathcal T$, and that for each cut $s\ge r_0$:
+\begin{enumerate}[label=(\roman*),nosep]
+\item if $s\in\mathcal T$ and $C_1(s)>0$, then $s^+\in\mathcal T$;
+\item if $s\notin\mathcal T$ and $C_1(s)=L/B>0$, then $s^+\in\mathcal T$ or $V(s^+)\le V(s)-\gamma L$;
+\item if $s\notin\mathcal T$ and $C_1(s)=0$, then $V(t)\le V(s)-\gamma H(s,t)$ for all cuts $t>s$ close enough to $s$.
+\end{enumerate}
+Then every cut $t>r_0+\frac3\gamma V(r_0)$ belongs to $\mathcal T$.
+\end{lemma}
+\begin{proof}
+Let $r<t$ be cuts such that no cut in $[r,t]$ belongs to $\mathcal T$. Lemma~\ref{lem:induct} for $f(t')=V(t')+\gamma H(r,t')$ gives
+\begin{equation}\label{eq:fall}
+ V(t)+\gamma H(r,t)\le V(r).
+\end{equation}
+Here we used $H(s,s^+)=L$. By Lemma~\ref{lem:cuts}(c), $t-r\le\frac3\gamma V(r)$. So if $t>r_0+\frac3\gamma V(r_0)$ is a cut, some cut $r\in[r_0,t]$ belongs to $\mathcal T$. Suppose $t\notin\mathcal T$. Let $a$ be the last element of $\mathcal T\cap[r,t]$. Then $a<t$ and, by (i), $C_1(a)=0$. By Lemma~\ref{lem:cuts}(d) there are cuts $r'\downarrow a$ in $(a,t)$, and \eqref{eq:fall} gives $V(t)+\gamma H(r',t)\le V(r')\to V(a)=0$. So $H(a,t)=0$, which contradicts Lemma~\ref{lem:cuts}(c).
+\end{proof}
+
+We apply Lemma~\ref{lem:stage} several times. Each time, $V(r_0)\le K|Z(r_0)|$. By Lemma~\ref{lem:reg} the size of the state after a time $\le K|Z(0)|$ is still at most $K|Z(0)|$ with a new $K$. By Lemma~\ref{lem:cuts}(a) there is a cut soon after. So the time until the end of each stage is at most $K|Z(0)|$.
+
+\subsection{Stage 1: timers}
+Let $V=T_k$ and $\mathcal T=\{T_k=0\}$. In a turn, $T_k$ is constant in phase $0$, rises by $\frac kJL$ in phase $1$, and has the input $-t$ in phase $2$. So $T_k(s^+)=\pos{T_k(s)-(1-\frac kJ)L}$ by \eqref{eq:one}. This gives (i) and (ii) with $\gamma=\frac1{2J}$. Let $C_1(s)=0$ and $T_k(s)>0$. For cuts $t>s$ close to $s$, $q_k$ is constant on $[s,t]$, so by Lemma~\ref{lem:cuts}(c)
+\[
+ T_k(t)-T_k(s)=\tfrac kJH(s,t)-h_2(s,t)\le\Bigl(1-\frac1J-1+\frac1{4J}\Bigr)H(s,t)\le-\tfrac1{2J}H(s,t).
+\]
+This is (iii). So from some cut $s_1$ on, all timers are $0$ at all cuts.
+\begin{lemma}\label{lem:signals}
+\begin{enumerate}[label=(\alph*),nosep]
+\item On $[s_1,\infty)$ each signal in \eqref{eq:order} is nondecreasing.
+\item Between cuts $s\le t$ with $s\ge s_1$ each signal increases by exactly $H(s,t)$.
+\item In a turn that starts at a cut $s\ge s_1$ with $BC_1(s)=L$, all signals are constant in phases $0$ and $1$. In phase $2$, the signal with index $k$ increases at rate $J$ during the $k$-th of $J$ equal parts, counted from $k=0$, and is constant otherwise.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Put $T_0=0$ and $\xi_k(r,t)=\frac kJH(r,t)-h_2(r,t)$. For $k\ge1$ this is the input of $T_k$, and $q_0=h_2$ and $T_0$ also satisfy \eqref{eq:one} with input $\xi_0$. Since $T_k(s_1)=0$, \eqref{eq:one} gives $T_k(t)=\sup_{r\in[s_1,t]}\xi_k(r,t)$ for $t\ge s_1$. As $\xi_k\le\xi_{k+1}$, we get $T_k\le T_{k+1}$ on $[s_1,\infty)$. Now the first formula in \eqref{eq:one} gives $q_{k+1}(r,t)\le q_k(r,t)$ for $s_1\le r\le t$, which is (a). At cuts all $T_k$ are $0$, so $q_k(s,t)=h_2(s,t)-\frac kJH(s,t)$ and $J(q_k-q_{k+1})(s,t)=H(s,t)$. This is (b). In phases $0$ and $1$, $h_2$ is constant, and so is $q_k\le h_2$. At the start of phase $2$, $T_k=\frac kJL$. It falls at rate one, reaches $0$ after time $\frac kJL$, and then $q_k$ has rate one. This is (c).
+\end{proof}
+
+\subsection{Stage 2: stores}\label{sec:stores}
+This is the main stage. From now on all times are $\ge s_1$. For a gate $j$ let
+\begin{equation}\label{eq:V}
+\begin{gathered}
+ E_j=z_j-\sum_iw_{ji}s_i,\qquad \Psi_j=s_j+\pos{-E_j}=\max(s_j,\,s_j-E_j),\\
+ V=\sum_{p(j)=0}\Psi_j+\omega\sum_{p(j)\ge1}\Psi_j .
+\end{gathered}
+\end{equation}
+The number $\Psi_j$ measures what is in the store, plus what the sensor will still pass to the store when the stores that it reads are emptied.
+\begin{lemma}\label{lem:key}
+Let $j$ be a gate of level $p$ and $s_1\le r\le t$. Then
+\[
+ \Psi_j(r,t)\le v_j(r,t)-(D-\lambda)\rs_p(r,t)+b_j\up_p(r,t),\qquad v_j(r,t)\le D\rs_p(r,t).
+\]
+\end{lemma}
+\begin{proof}
+The second claim follows from Lemma~\ref{lem:one}, because the input of $s_j$ is $y_j-D\rs_p$ and $\rs_p$ is nondecreasing. For the first claim, \eqref{eq:store} and \eqref{eq:sensor} give
+\begin{equation}\label{eq:sE}
+ d(s_j-E_j)=dv_j-(D-\lambda)d\rs_p+b_j(d\up_p-d\dn_p).
+\end{equation}
+If $E_j(t)\le0$, then $\Psi_j(t)=(s_j-E_j)(t)$. As $\Psi_j(r)\ge(s_j-E_j)(r)$ and $\dn_p$ is nondecreasing, the claim follows from \eqref{eq:sE}. Now let $E_j(t)>0$, so that $\Psi_j(t)=s_j(t)$. Let $a$ be the last time in $[r,t]$ with $z_j(a)=0$, and let $a=r$ if there is none. On $(a,t]$ we have $z_j>0$, so $y_j$ is constant on $[a,t]$, and $s_j(a,t)=v_j(a,t)-D\rs_p(a,t)$ by \eqref{eq:store}. If $a=r$, use $s_j(r)\le\Psi_j(r)$. If $z_j(a)=0$, then $E_j(a)\le0$, and the first case gives the claim on $[r,a]$. As $s_j(a)\le\Psi_j(a)$, the sum of the two estimates is the claim on $[r,t]$.
+\end{proof}
+Call a cut $s$ with $BC_1(s)=L$ \emph{tidy} if $E_j\ge0$ for every gate, $s_j=0$ for every gate of positive level, and $s_j\le(2b_j+1)L$ for every memory gate. If $L=0$, then $s$ is tidy exactly if $V(s)=0$. We check the conditions of Lemma~\ref{lem:stage} for $\mathcal T=\{\text{tidy cuts}\}$ and $\gamma=1$.
+
+\emph{Condition (iii).} Let $C_1(s)=0$ and $V(s)>0$. Then $s_i(s)>0$ for some gate $i$. Indeed, if $E_j(s)<0$ then $\sum_iw_{ji}s_i(s)>z_j(s)\ge0$. For cuts $t>s$ close to $s$, $v_i$ is constant on $[s,t]$. By Lemmas~\ref{lem:signals}(b) and \ref{lem:key}, each gate $j\ne i$ satisfies $\Psi_j(s,t)\le(\lambda+b_j)H(s,t)$, and $\Psi_i(s,t)\le(\lambda+b_i)H(s,t)-DH(s,t)$. So
+\begin{equation}\label{eq:bad}
+ V(s,t)\le\Bigl(\omega\sum_j(\lambda+b_j)-D\Bigr)H(s,t)\le-H(s,t).
+\end{equation}
+
+\emph{Turns.} Now consider a turn from $s$ to $s^+$ with $L>0$. A store $s_j$ can decrease only in the interval $\rs_{p(j)}$, by Lemma~\ref{lem:signals}(c). So the two rules from the proof of Proposition~\ref{prop:turn} hold without error terms. On an interval $[r,t]$ outside $\up_p$ and $\rs_p$ with $p=p(j)$ we have:
+\begin{itemize}[nosep]
+\item[(R1)] $y_j$ is constant if no gate that $j$ reads is reset during $[r,t]$;
+\item[(R2)] $y_j(r,t)\le\pos{-E_j(r)}$.
+\end{itemize}
+Also $v_j$ is constant outside $\rs_p$. We say that $j$ is \emph{emptied} in the turn if $s_j=0$ at some time in the interval $\rs_p$. If $j$ is not emptied, then $v_j$ is constant in the whole turn, and \eqref{eq:bad} holds with $t=s^+$. So (ii) holds if some gate is not emptied.
+
+\emph{All gates are emptied.} In this case we claim:
+\begin{enumerate}[label=(\arabic*),nosep]
+\item $s_j=0$ from the end of $\rs_0$ until the start of $\up_0$, for memory gates $j$;
+\item $s_j=0$ and $E_j\ge0$ from the end of $\rs_p$ until $s^+$, for gates $j$ of level $p\ge1$;
+\item $E_j(s^+)\ge0$ for memory gates $j$.
+\end{enumerate}
+In the interval $\rs_p$ no gate that $j$ reads is reset, so $y_j(r,t)\le\lambda\rs_p(r,t)$ there. Hence the input of $s_j$ falls, and $s_j$ stays $0$ after its first zero in $\rs_p$. After $\rs_0$ and before $\up_0$, (R1) applies to memory gates. This proves (1). We prove (2) by induction on $p$. During $\rs_p$ and until $s^+$, no gate that $j$ reads is reset, by \eqref{eq:order}. So $y_j$ is constant after $\rs_p$ by (R1), and $s_j$ stays $0$. At the end of $\rs_p$ all stores that $j$ reads are $0$, by (1) if $p=1$ and by induction if $p\ge2$. So $E_j=z_j\ge0$ at this time, and $E_j$ is constant afterwards. This proves (2). At $s^+$ the stores of level $m-1$ are $0$ by (2), which gives (3).
+
+Let $\varepsilon=\frac1{2(w_*+1)}$ and $\Sigma=\sum_{p(j)\ge1}\Psi_j(s)$. By (2), $\Psi_j(s^+)=0$ for all gates of positive level. If $\Sigma\ge\varepsilon L$, Lemma~\ref{lem:key} for the memory gates gives $V(s,s^+)\le\sum_{p(j)=0}(\lambda+b_j)L-\omega\varepsilon L\le-L$, which is (ii). Let $\Sigma<\varepsilon L$. We show that $s^+$ is tidy. Let $j$ be a memory gate. A gate $i$ of level $m-1$ satisfies, by (R2), $s_i\le\Psi_i(s)$ from $s$ until the start of $\up_{m-1}$. So $E_j\ge-w_*\varepsilon L$ at the end of $\rs_0$. Until the start of $\up_0$, $y_j$ is constant by (R1). During $\up_0$ and $\dn_0$ no gate is reset, so $y_j$ increases by at most $b_jL$ in $\up_0$ and is constant in $\dn_0$. At the end of $\dn_0$ we still have $E_j\ge-w_*\varepsilon L$. So by (R2), $y_j$ increases by at most $w_*\varepsilon L$ after that. By (1),
+\[
+ s_j(s^+)\le b_jL+w_*\varepsilon L\le(b_j+\tfrac12)L\le(2b_j+1)BC_1(s^+),
+\]
+where we used $BC_1(s^+)\ge\frac12L$. With (2) and (3), $s^+$ is tidy.
+
+\emph{Condition (i).} Let $s$ be tidy. Then $\Sigma=0<\varepsilon L$, so we only have to show that all gates are emptied. Let $j$ have level $p$. As $E_j(s)\ge0$, (R2) shows that $y_j$ is constant until the start of $\up_p$ or $\rs_p$, whichever is first. For a memory gate, $s_j\le(2b_j+1)L\le QL$ at the start of $\rs_0$. In $\rs_0$ the sum of $y_j$ and $-D\rs_0$ is at most $(\lambda-D)L<-QL$. So $j$ is emptied. For $p\ge1$, $s_j=0$ and $E_j\ge0$ at the start of $\up_p$. During $\up_p$ and $\dn_p$ no gate that $j$ reads is reset, so $y_j$ increases by at most $b_jL$ in $\up_p$ and is constant in $\dn_p$. After $\dn_p$ we have $E_j\ge0$, and (R2) shows that $s_j\le b_jL$ until $\rs_p$. As $D-\lambda>b_j$, $j$ is emptied.
+
+So from some cut $s_2$ on, all cuts are tidy. The proof also shows that all gates are emptied in every turn after $s_2$.
+
+\subsection{Stage 3: sensors}
+From now on all times are $\ge s_2$. Let $j$ have level $p\ge1$, let $V=E_j$ and $\mathcal T=\{E_j=0\}$. In a turn, $y_j$ is constant until $\up_p$ by (R2). Let $e=E_j(s)$. At the start of $\up_p$, $z_j\ge E_j=e$, so $y_j$ increases by at most $\pos{b_jL-e}$ in $\up_p$, by \eqref{eq:one}. It is constant in $\dn_p$ and until $\rs_p$. So $E_j\le\max(e,b_jL)$ at the start of $\rs_p$. During $\rs_p$ the stores that $j$ reads are $0$, so $z_j=E_j$, and its input is $-\lambda\rs_p$. By \eqref{eq:one} and $\lambda\ge b_j$, $E_j(s^+)\le\pos{\max(e,b_jL)-\lambda L}\le\pos{e-L}$. This gives (i) and (ii) with $\gamma=1$. Let $C_1(s)=0$ and $E_j(s)>0$. All stores are $0$ at $s$, so $z_j(s)>0$, and $y_j$ is constant on $[s,t]$ for cuts $t$ close to $s$. By Lemma~\ref{lem:signals}(b), $E_j(s,t)=-\lambda H(s,t)$. This gives (iii).
+
+Now let $j$ be a memory gate, $V=z_j$ and $\mathcal T=\{z_j\le Q\,BC_1\}$. At cuts $z_j=E_j$. In a turn let $e=z_j(s)$. The stores of level $m-1$ are $0$ until $\up_{m-1}$, by (R2). So $E_j=z_j=\pos{e-\lambda L}$ at the end of $\rs_0$, and as before $E_j\le\max(\pos{e-\lambda L},b_jL)$ after $\dn_0$. Since $E_j\ge0$, $y_j$ is constant after that. So $z_j(s^+)\le\max(\pos{e-\lambda L},b_jL)$. As $b_jL\le2b_jBC_1(s^+)\le Q\,BC_1(s^+)$, either $s^+\in\mathcal T$ or $V(s^+)\le V(s)-\lambda L$. If $s\in\mathcal T$, then $e\le QL\le\lambda L$ and $s^+\in\mathcal T$. Condition (iii) follows as before.
+
+So from some cut $s_3$ on, every cut $s$ with $C_1(s)>0$ is $0$-clean in the sense of Definition~\ref{def:clean}. At a cut $s\ge s_3$ with $C_1(s)=0$, all coordinates except the backlog $c$ are $0$.
+
+\subsection{Stages 4 and 5: memory and backlog}
+By Proposition~\ref{prop:turn} with $\tau=\nu=0$, each turn after $s_3$ maps the data $(L,x,c)$ of the cut $s$ to the data $\Phi(L,x,c)$ of the cut $s^+$. The cut at time $t'$ in the proposition is $s^+$, because its proof defines $t'$ as the end of phase $2$. We have $L'\le GL$.
+
+\emph{Memory.} For $L>0$ and $x\ge0$ let $\rho(L,x)$ be the least $n$ such that $x_n=0$ for every sequence as in \eqref{eq:mortal} that starts at $(L,x)$. Since the network is mortal, $\rho\le n_*$. If $\rho(L,x)\ge1$ then $\rho(\Phi(L,x,c))\le\rho(L,x)-1$, where we ignore $c$. If $x=0$ then $F_L(x)=0$. To see this, apply mortality to a sequence with $x_0=0$ and to the same sequence without its first term: both have zero memory after $n_*$ terms, so $F_{L_{n_*}}(0)=0$ with $L_{n_*}>0$, and $F_{aL}(0)=aF_L(0)$. Let $\mathcal T$ be the set of cuts with $x=0$, and let $V=(2G)^{\rho(L,x)}L$ if $L=BC_1>0$, and $V=0$ if $C_1=0$. Then $V\le(2G)^{n_*}BC_1$, so $V$ is continuous at cuts with $C_1=0$. Condition (iii) is empty, since $x=0$ if $C_1=0$. For (ii), $V(s^+)\le(2G)^{\rho-1}GL=\frac12V(s)$, so $V(s^+)\le V(s)-\frac12L$. So from some cut $s_4$ on, $x=0$ at all cuts.
+
+\emph{Backlog.} Now $L'=\frac12L+M\pos{\eta L-c}\le\frac35L$ and $c'=\pos{c-\eta L}\le c$. Let $\mathcal T$ be the set of cuts with $C_1=c=0$, and let $V=BC_1+c$. Condition (i) is empty, and (ii) holds with $\gamma=\frac25$. For (iii) let $C_1(s)=0$ and $c(s)>0$. For cuts $t>s$ close to $s$, $y_c$ is constant on $[s,t]$. We claim $C_1(t)=0$. Suppose $C_1(t)>0$, and let $a$ be the last cut in $[s,t]$ with $C_1(a)=0$. By Lemma~\ref{lem:cuts}(d) the cuts in $(a,t]$ are isolated, and they accumulate only at $a$. So they form a sequence $t=t_0>t_1>t_2>\dots$ with $t_n\downarrow a$ and $t_n=t_{n+1}^+$. As $y_c$ is constant, Lemma~\ref{lem:cuts}(b) gives $C_1(t_{n+1})=2C_1(t_n)$. This contradicts $C_1(t_n)\to0$. So $C_1(t)=0$. As memory is $0$ at cuts, $V(t)-V(s)=c(t)-c(s)=-\eta H(s,t)$ by Lemma~\ref{lem:signals}(b). This is (iii) with $\gamma=\eta$. As $\eta<\frac25$, condition (ii) also holds with $\gamma=\eta$.
+
+So from some cut $s_5\le K|Z(0)|$ on, all cuts satisfy $C_1=c=0$, and all other coordinates are $0$ as well. After $s_5$ there is no turn, so every time is a cut: if $t>s_5$ is not a cut, the last cut $a$ before $t$ is not a limit of cuts from the right, so $C_1(a)>0$. Hence $Z(t)=0$ for all $t\ge s_5$. This proves Theorem~\ref{thm:fluid}.\qed
+
+\section{A network for a system of affine maps}\label{sec:circuit}
+\begin{definition}\label{def:affine}
+An \emph{affine machine} has a finite set of states, $k$ registers, and finitely many \emph{branches}. A branch $\beta$ has a source state, a target state, a box $\prod_{i=1}^k[\underline\beta_i,\overline\beta_i]\subseteq[0,1]^k$, slopes $a_{\beta,i}>0$ and shifts $c_{\beta,i}$. All numbers are rational. Let $\delta\in(0,\frac14]$. A \emph{$\delta$-run} is a finite or infinite sequence $(\sigma_n,u_n,\beta_n)$ with $u_n\in[0,\infty)^k$ such that, for each term, $\beta_n$ has source $\sigma_n$ and the distance of $u_{n,i}$ to $[\underline\beta_{n,i},\overline\beta_{n,i}]$ is at most $\delta$ for each $i$, and such that, for each term that is not the last one,
+\begin{equation}\label{eq:affine}
+ \sigma_{n+1}=\text{target of }\beta_n,\qquad u_{n+1,i}=\pos{a_{\beta_n,i}u_{n,i}+c_{\beta_n,i}} .
+\end{equation}
+The machine is \emph{$\delta$-separated} if any two branches with the same source have boxes whose projections to some coordinate have distance at least $3\delta$.
+\end{definition}
+Fix a $\delta$-separated affine machine and $A\ge2$. Let $n_{\mathrm s}$ be the number of states. Put $\zeta=\delta/8$ and $g=1+\sum_{\beta,i}(a_{\beta,i}+|c_{\beta,i}|)$. The memory of the network holds for each state $\sigma$ a \emph{token} $(\ell_\sigma,r_{\sigma,1},\dots,r_{\sigma,k},e_\sigma)$. A token stands for the register values $u_i=r_{\sigma,i}/\ell_\sigma$. The number $e_\sigma$ is an error flag. The network should send the token of $\sigma$ to the target of the branch $\beta$ whose box contains $u$, as $(A\ell,A(a_{\beta,i}r_i+c_{\beta,i}\ell)_i,0)$. If no box fits, the token should vanish. A network can only compute continuous functions, so near the boundary of a box the result is something in between. We use the flag to make sure that such a token vanishes one turn later.
+
+\subsection{The gates}\label{sec:gates}
+There are eight levels, $m=8$. The gate function is $\pos{bL-\sum wg}$ with weights $w\ge0$. Below, $\alpha$ runs over the $k+2$ entries of each token. For an entry $\alpha$ let
+\[
+ \bar\alpha=\pos{4L-\alpha}\ (\text{level }1),\qquad \hat\alpha=\pos{4L-\bar\alpha}\ (\text{level }2).
+\]
+Then $\hat\alpha=4L-\bar\alpha=\min(\alpha,4L)$. So a later gate can use $\hat\alpha$ with either sign: it reads $\hat\alpha$ for $-\hat\alpha$, and $\bar\alpha$ for $+\hat\alpha=4L-\bar\alpha$. The other gates are as follows. For each state $\sigma$ and each branch $\beta$ with source $\sigma$ (we omit the index $\sigma$):
+\begin{align*}
+ &\text{level 3:}& &\pos{\tfrac12L-\hat\ell},\quad \pos{\hat\ell-2L},\quad \pos{\underline\beta_i\hat\ell-\hat r_i},\quad \pos{\hat r_i-\overline\beta_i\hat\ell}\qquad(1\le i\le k);\\
+ &\text{level 4:}& &p_\beta=\pos{3\zeta L-\upsilon_\beta},\quad p'_\beta=\pos{2\zeta L-\upsilon_\beta};\\
+ &\text{level 5:}& &\pi_\beta=\pos{\zeta L-p_\beta},\quad \bar p_\beta=\pos{3\zeta L-p_\beta};\\
+ &\text{level 6:}& &o_{\beta,\ell}=\pos{A\hat\ell-\chi\pi_\beta},\quad o_{\beta,i}=\pos{A(a_{\beta,i}\hat r_i+c_{\beta,i}\hat\ell)-\chi\pi_\beta},\quad o_{\beta,e}=\mu\pos{p_\beta-2p'_\beta}.
+\end{align*}
+Here $\upsilon_\beta$ is $\hat e$ plus the sum of the $2k+2$ gates of level 3. It measures how far the token is from a valid token in the box of $\beta$. The formula for $o_{\beta,e}$ has the required form because $p_\beta=3\zeta L-\bar p_\beta$. For each entry $\alpha$ of each state $\sigma'$, level 7 has the gate $\bar o=\pos{\mathsf c_\alpha L-\sum_\beta o_{\beta,\alpha}}$ with the sum over the branches with target $\sigma'$, and the memory gate is $\pos{\mathsf c_\alpha L-\bar o}$. So
+\begin{equation}\label{eq:mem}
+ F_L(x)_{\sigma',\alpha}=\min\Bigl(\mathsf c_\alpha L,\ \sum_{\beta\to\sigma'}o_{\beta,\alpha}\Bigr).
+\end{equation}
+We put $\varphi=1$ on the entries $\ell_\sigma$ and $\varphi=0$ on all other entries, and
+\[
+ \chi=\frac{8Ag}\zeta,\qquad \mathsf c_\ell=\mathsf c_{r}=4Ag,\qquad G=\tfrac12+M(\eta+4Agn_{\mathrm s}),\qquad \mu=6G,\qquad \mathsf c_e=\mu\zeta .
+\]
+This $G$ is the number in \eqref{eq:mortal}. Per state there are $4(k+2)+2$ gates, and per branch $2k+4+(k+2)$ gates. So the number of gates is
+\begin{equation}\label{eq:count}
+ n_{\mathrm g}=(4k+10)n_{\mathrm s}+(3k+6)\cdot\#\{\text{branches}\}.
+\end{equation}
+
+\begin{lemma}\label{lem:branch}
+Let $\beta$ be a branch with source $\sigma$.
+\begin{enumerate}[label=(\alph*),nosep]
+\item If $\upsilon_\beta\le2\zeta L$, then $o_{\beta,\ell}=A\hat\ell$, $o_{\beta,i}=A\pos{a_{\beta,i}\hat r_i+c_{\beta,i}\hat\ell}$ and $o_{\beta,e}=\mu\pos{\upsilon_\beta-\zeta L}$.
+\item If $\upsilon_\beta\ge3\zeta L$, then all outputs of $\beta$ are $0$.
+\item If $2\zeta L<\upsilon_\beta<3\zeta L$ and $o_{\beta,\ell}$ or some $o_{\beta,i}$ is not $0$, then $o_{\beta,e}\ge\frac12\mu\zeta L$.
+\item At most one branch $\beta$ with source $\sigma$ has $\upsilon_\beta<3\zeta L$.
+\item All outputs satisfy $o_{\beta,\alpha}\le\mathsf c_\alpha L$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+In (a), $p_\beta\ge\zeta L$ and $\pi_\beta=0$. Also $p_\beta-2p'_\beta=\upsilon_\beta-\zeta L$. In (b), $p_\beta=0$ and $\pi_\beta=\zeta L$, and $\chi\zeta L=8AgL$ exceeds $A\hat\ell$ and $A(a_{\beta,i}\hat r_i+c_{\beta,i}\hat\ell)\le4AgL$. In (c), $\pi_\beta=\upsilon_\beta-2\zeta L$ satisfies $\chi\pi_\beta<4AgL$, so $\pi_\beta<\frac12\zeta L$. Since $p'_\beta=0$, $o_{\beta,e}=\mu p_\beta=\mu(\zeta L-\pi_\beta)$. For (d), suppose $\beta$ and $\beta'$ both violate the claim. Then $\hat\ell\ge\frac12L-3\zeta L\ge\frac14L$. Let $i$ be the coordinate from the definition of separation, with $\underline\beta'_i\ge\overline\beta_i+3\delta$. Then $\hat r_i<\overline\beta_i\hat\ell+3\zeta L$ and $\hat r_i>\underline\beta'_i\hat\ell-3\zeta L$ give $3\delta\hat\ell<6\zeta L$, so $\hat\ell<2\zeta L/\delta=\frac14L$, a contradiction. (e) follows from the formulas.
+\end{proof}
+\begin{proposition}\label{prop:mortal}
+If the affine machine has no $\delta$-run with $n_0$ terms, then the network is mortal.
+\end{proposition}
+\begin{proof}
+Consider a sequence as in \eqref{eq:mortal}. Call the state $\sigma$ \emph{alive} at $n$ if its token in $x_n$ is not $0$. A token $0$ has $\upsilon_\beta\ge\frac12L\ge3\zeta L$ for each branch $\beta$ of its state, so it passes no output. By Lemma~\ref{lem:branch}(b),(d), each state alive at $n$ passes nonzero outputs to at most one target. So the number of alive states does not increase with $n$. We show that it decreases within $n_0+2$ steps if it is not $0$. Then $x_n=0$ for $n\ge n_{\mathrm s}(n_0+2)$.
+
+Suppose it is constant and not $0$ for $n\le n'\le n+n_0+2$. Then in each of these steps each alive state has exactly one target, and different alive states have different targets. Follow one of them: let $\sigma_0,\sigma_1,\dots$ be the states, $(\ell,r,e)$ with index $n'$ the tokens, and $\beta_0,\beta_1,\dots$ the branches, where we count from $n$ on. Then the token $n'+1$ consists of the outputs of $\beta_{n'}$, by \eqref{eq:mem} and Lemma~\ref{lem:branch}(e). We claim $\upsilon_{\beta_{n'}}\le2\zeta L_{n'}$ for $0\le n'\le n_0$. Otherwise there are two cases. If the outputs for $\ell$ and all $r_i$ are $0$, then $\ell_{n'+1}=0$, and each branch has $\upsilon\ge\frac12L_{n'+1}\ge3\zeta L_{n'+1}$ in the next step. If not, then $e_{n'+1}\ge\frac12\mu\zeta L_{n'}=3\zeta GL_{n'}\ge3\zeta L_{n'+1}$ by (c), and since $3\zeta<4$, each branch has $\upsilon\ge\hat e\ge3\zeta L_{n'+1}$ in the next step. In both cases the token $n'+2$ is $0$, a contradiction.
+
+So for $0\le n'\le n_0$ the token $n'+1$ is given by (a). For $n'\ge1$ its values are not cut off by the bound $4L$: if $\ell>4L$ then $\hat\ell-2L=2L$, and if $r_i>4L$ while $\hat\ell\le(2+2\zeta)L$ then $\hat r_i-\overline\beta_i\hat\ell\ge(2-2\zeta)L$. Both exceed $2\zeta L$. Put $u_{n',i}=\hat r_i/\hat\ell$ at step $n'$. Then \eqref{eq:affine} holds. Since $\hat\ell\ge(\frac12-2\zeta)L\ge\frac14L$, the distance of $u_{n',i}$ to the projection of the box is at most $2\zeta L/\hat\ell\le8\zeta=\delta$. So we have a $\delta$-run with $n_0+1$ terms, a contradiction.
+\end{proof}
+
+\subsection{An example}
+Take one state, one register and two branches, $u\mapsto2u$ on $[\frac14,\frac5{12}]$ and $u\mapsto2u-1$ on $[\frac7{12},\frac34]$, and $A=10$. The point $u=\frac13$ has the infinite run $\frac13,\frac23,\frac13,\dots$. Start a turn with $L=1$, the token $(1,\frac13,0)$ and $c=0$. In the first turn $\upsilon=0$ for the first branch and $\upsilon=\frac7{12}-\frac13=\frac14$ for the second one, so only the first one has nonzero outputs. The new token is $(10,\frac{20}3,0)$, and $L'=10$. After $n$ turns, $L=10^n$. If we delete the second branch, the token vanishes in the second turn, and from then on $L'\le\frac35L$.
+
+\section{A universal affine machine of fixed shape}\label{sec:uni}
+\begin{proposition}\label{prop:uni}
+There is a computable map from Turing machines $T$ with at least two states and two symbols to rational numbers $\delta\in(0,\frac14]$ and $\delta$-separated affine machines with $7$ states, $4$ registers and $18$ branches such that:
+\begin{enumerate}[label=(\alph*),nosep]
+\item if $T$ is mortal, there is an $n_0$ such that no $\delta$-run has $n_0$ terms;
+\item if $T$ has an infinite run from a configuration with finitely many nonblank cells, then the affine machine has an infinite $0$-run $(\sigma_n,u_n,\beta_n)$ with rational $u_0$, and there are a constant $C_0$ and weights $\Omega_{n,i}\ge1$ such that, for all $n\ge0$ and $1\le i\le4$,
+\begin{equation}\label{eq:slopes}
+ a_{\beta_n,i}\,\Omega_{n+1,i}\le \Omega_{n,i}\qquad\text{and}\qquad \Omega_{n,i}\le C_0\Lambda^{n},\qquad\text{where }\Lambda=2(\mathsf s+1)
+\end{equation}
+and $\mathsf s$ is the number of symbols of $T$.
+\end{enumerate}
+\end{proposition}
+The weight $\Omega_{n,i}$ bounds the growth of an error in register $i$ after step $n$: by \eqref{eq:slopes},
+\[
+ a_{\beta_n,i}\,a_{\beta_{n+1},i}\cdots a_{\beta_{t-1},i}\le\frac{\Omega_{n,i}}{\Omega_{t,i}}\le C_0\Lambda^n\qquad\text{for all }t\ge n .
+\]
+This bound does not depend on $t$.
+
+\subsection{Codes}
+Let $T$ have the states $0,\dots,\mathsf q-1$ and the symbols $0,\dots,\mathsf s-1$, where $0$ is the blank and $\mathsf q,\mathsf s\ge2$. Put
+\[
+ \mathsf b=\mathsf s+1,\qquad \langle a;x\rangle=\frac1{\mathsf b}\Bigl(a+\frac14+\frac x2\Bigr)\quad(0\le a\le\mathsf s),\qquad \langle t;x\rangle_2=\frac12\Bigl(t+\frac14+\frac x2\Bigr)\quad(t\in\{0,1\}).
+\]
+For $x\in[0,1]$ the number $\langle a;x\rangle$ lies in the interval $[\frac{a+1/4}{\mathsf b},\frac{a+3/4}{\mathsf b}]$, which we call the \emph{cell} of $a$. So $a$ can be read from $\langle a;x\rangle$, and $x=2\mathsf b\langle a;x\rangle-2a-\frac12$. The digit $\mathsf s$ is an \emph{end marker}. The number $y_{\mathrm{end}}=\langle\mathsf s;\frac12\rangle$ codes a tape half with only blanks. The end marker is never removed.
+
+The registers are $U$, $V$, $I$, $W$. (In this section $V$ is a register, not the function of Section~\ref{sec:fluid}.) $U$ codes the tape to the left of the head and $V$ the tape to the right, with the cell next to the head first. $W$ holds the table of $T$ as a word of bits. $I$ holds the position in the table. For each pair $(q,a)$ of a state and a symbol, the table has an entry of $\kappa=\mathsf s+\mathsf q+2$ bits. If $T$ goes from $(q,a)$ to the state $q'$, writes $a'$ and moves the head by $\epsilon$, the entry is
+\begin{equation}\label{eq:entry}
+ w\,1^{a'}\,0\,1^{q'}\,0\,\rho\,0\cdots0,\qquad (w,\rho)=(1,1)\text{ if }\epsilon=1,\quad(0,0)\text{ if }\epsilon=-1,\quad(1,0)\text{ if }\epsilon=0 .
+\end{equation}
+The bit $w$ says on which stack the new symbol is pushed ($1$ for $U$), and $\rho$ says from which stack the next symbol is read ($1$ for $V$). If $T$ halts at $(q,a)$, the entry is $1^{\mathsf s+1}0\cdots0$. The table is the word $\mathsf w$ of all entries, where the entry of $(q,a)$ starts at position $\kappa(q\mathsf s+a)$. Its length is $\mathsf l=\kappa\mathsf q\mathsf s$. Put $\iota=1/\mathsf l$. For a word $\mathsf w=t_1\cdots t_{\mathsf l}$ let $\langle\mathsf w;x\rangle_2=\langle t_1;\langle t_2;\dots\langle t_{\mathsf l};x\rangle_2\dots\rangle_2\rangle_2$. This is an affine function of $x$ with slope $4^{-\mathsf l}$. Position $o$ is coded by $I=(o+f)\iota$ with $f\in[\frac14,\frac34]$.
+
+\subsection{The branches}
+Table~\ref{tab:branches} lists the branches. ``Pop $W$'' means $W\mapsto4W-2t-\frac12$, where $t$ is the bit in the box. The condition ``$W:t$'' means that $W$ is in the cell of $t$, that is, $W\in[\frac t2+\frac18,\frac t2+\frac38]$. ``$I:o_1..o_2$'' means $I\in[(o_1+\frac14)\iota,(o_2+\frac34)\iota]$, and ``$X:a_1..a_2$'' means $X\in[\frac{a_1+1/4}{\mathsf b},\frac{a_2+3/4}{\mathsf b}]$. Registers without a condition have the interval $[0,1]$, and registers without an update stay as they are.
+
+\begin{table}[ht]\centering\small
+\caption{The $18$ branches. The rows with $X$ stand for two branches, $X=U$ and $X=V$. The first row also stands for two branches.}\label{tab:branches}
+\begin{tabular}{@{}llll@{}}\toprule
+Source & Box & Target & Update\\\midrule
+$\mathsf A$ & $I:1..\kappa(\mathsf q\mathsf s-1)$, $W:t$\quad$(t=0,1)$ & $\mathsf A$ & $I\mapsto I-\iota$, pop $W$\\
+$\mathsf A$ & $I:0..0$, $W:1$ & $\mathsf C_U$ & $U\mapsto\langle0;U\rangle$, pop $W$\\
+$\mathsf A$ & $I:0..0$, $W:0$ & $\mathsf C_V$ & $V\mapsto\langle0;V\rangle$, pop $W$\\
+$\mathsf C_X$ & $X:0..\mathsf s-2$, $W:1$ & $\mathsf C_X$ & $X\mapsto X+\frac1{\mathsf b}$, pop $W$\\
+$\mathsf C_X$ & $W:0$ & $\mathsf D$ & $I\mapsto(\frac14+\frac I2)\iota$, pop $W$\\
+$\mathsf D$ & $I:0..\kappa\mathsf s(\mathsf q-2)$, $W:1$ & $\mathsf D$ & $I\mapsto I+\kappa\mathsf s\iota$, pop $W$\\
+$\mathsf D$ & $W:0$ & $\mathsf F$ & pop $W$\\
+$\mathsf F$ & $W:1$ & $\mathsf E_V$ & $W\mapsto\langle\mathsf w;W\rangle_2$\\
+$\mathsf F$ & $W:0$ & $\mathsf E_U$ & $W\mapsto\langle\mathsf w;W\rangle_2$\\
+$\mathsf E_X$ & $X:1..\mathsf s-1$, $I:0..\kappa(\mathsf q\mathsf s-2)$ & $\mathsf E_X$ & $X\mapsto X-\frac1{\mathsf b}$, $I\mapsto I+\kappa\iota$\\
+$\mathsf E_X$ & $X:0..0$ & $\mathsf A$ & $X\mapsto2\mathsf bX-\frac12$\\
+$\mathsf E_X$ & $X:\mathsf s..\mathsf s$ & $\mathsf A$ & $X\mapsto\frac X2+\frac{\mathsf s+1/2}{2\mathsf b}$\\\bottomrule
+\end{tabular}
+\end{table}
+
+Here is one cycle. In state $\mathsf A$, $I$ codes the position of the entry of $(q,a)$, and $W=\langle\mathsf w;x\rangle_2$. The machine removes bits of $W$ until the entry is in front. The bit $w$ selects the stack $X$ for the new symbol. In $\mathsf C_X$ the digit $a'$ is counted up, one unit for each bit $1$. Then $I$ is set to position $0$. In $\mathsf D$ the position becomes $\kappa\mathsf sq'$. In $\mathsf F$ the bit $\rho$ selects the stack for reading, and the table is written again in front of $W$. In $\mathsf E_X$ the first digit $a''$ of $X$ is counted down to $0$, while $\kappa a''$ is added to the position. Then the digit is removed. If the first digit is the end marker, the symbol is the blank $0$ and nothing is removed. Now $I$ codes the position of the entry of $(q',a'')$, and the machine is back in $\mathsf A$.
+
+\begin{proof}[Proof of Proposition~\ref{prop:uni}]
+Let $\delta=\iota/100$. Two boxes with the same source are separated in $I$ by at least $\frac\iota2$, or in $W$ by $\frac14$, or in $X$ by $\frac1{2\mathsf b}$. Since $\iota\le\frac1{\mathsf b}$, the machine is $\delta$-separated. All boxes lie in $[0,1]^4$ and all slopes are positive.
+
+\emph{Part (a).} In a $\delta$-run each number is known up to a small part of a cell: $\delta\mathsf b\le\frac1{100}$ and $\delta/\iota=\frac1{100}$. We call the interval of length $2\delta$ more than a cell, with the same center, a \emph{wide cell}. Wide cells of different digits are disjoint.
+
+First, each loop is short. In a $\delta$-run every register is in $[0,1+\delta]$ at each term except possibly the last one. The loop at $\mathsf A$ lowers $I$ by $\iota$, the loop at $\mathsf C_X$ raises $X$ by $\frac1{\mathsf b}$, the loop at $\mathsf D$ raises $I$ by $\kappa\mathsf s\iota$, and the loop at $\mathsf E_X$ lowers $X$ by $\frac1{\mathsf b}$. So there is a number $r_*$ such that among any $r_*$ consecutive terms one has state $\mathsf F$.
+
+For a number $y\ge0$ let $\mathrm{str}(y)$ be the infinite sequence of symbols that we get by reading digits: if $y$ is in the wide cell of $a\le\mathsf s-1$, the first symbol is $a$ and we continue with $\pos{2\mathsf by-2a-\frac12}$. If $y$ is in no such wide cell, all further symbols are $0$. If $x\ge0$ and $\langle a;x\rangle$ is in the wide cell of $a\le\mathsf s-1$, then $\mathrm{str}(\langle a;x\rangle)=a\,\mathrm{str}(x)$. If $y$ is in the wide cell of $\mathsf s$, then so is $\frac y2+\frac{\mathsf s+1/2}{2\mathsf b}$, and both have only blanks in $\mathrm{str}$.
+
+Consider a $\delta$-run after its second visit to $\mathsf F$. At each visit to $\mathsf F$, the register $W$ becomes $\langle\mathsf w;x\rangle_2$ with some $x\ge0$. Since the last visit to $\mathsf F$ the run has passed from $\mathsf C_X$ to $\mathsf D$. There $I$ became $f\iota$ with $f\in[\frac14,\frac34+\frac\delta2]$. After $q$ loops at $\mathsf D$, $I=(\kappa\mathsf sq+f)\iota$, and $q\le\mathsf q-1$ because of the box. In $\mathsf E_X$ the loop runs until $X$ is in the wide cell of $0$ or of $\mathsf s$. If it starts in the wide cell of $a\le\mathsf s-1$, it takes $a$ rounds. If $X$ starts outside all wide cells, the run ends in $\mathsf E_X$, because a loop keeps the position relative to the cells. If $X$ starts in the wide cell of $\mathsf s$, there is no loop. So at the next visit to $\mathsf A$, $I$ codes the position $\kappa(q\mathsf s+a)$, where $a$ is the first symbol of $\mathrm{str}(X)$, and the new $X$ has the remaining symbols. We assign to this visit the configuration of $T$ with state $q$, symbol $a$ under the head, and $\mathrm{str}(U)$, $\mathrm{str}(V)$ on the two sides.
+
+Now the run removes exactly $\kappa(q\mathsf s+a)$ bits of $W=\langle\mathsf w;x\rangle_2$ and then reads the entry of $(q,a)$. If this entry is $1^{\mathsf s+1}0\cdots0$, then in $\mathsf C_U$ the digit $\mathsf s-1$ is reached after $\mathsf s-1$ loops, the next bit is again $1$, and the run ends. Otherwise the machine pushes $a'$ on the stack given by $w$, counts $q'$, and reads the next symbol from the stack given by $\rho$. By \eqref{eq:entry}, the configuration at the next visit to $\mathsf A$ is the successor of the present one. For a move by $0$, the symbol $a'$ is pushed on $U$ and read again from $U$.
+
+So a $\delta$-run with more than $(n_1+4)r_*$ terms gives a run of $T$ with $n_1$ steps. If $T$ is mortal, there is a number $n_1$ such that $T$ halts from every configuration in fewer than $n_1$ steps. This holds because the space of configurations is compact and the set of configurations from which $T$ halts within $n$ steps is open. This proves (a).
+
+\emph{Part (b).} Let $T$ have an infinite run from a configuration with finitely many nonblank cells. Let $U$ and $V$ code the two sides, for example $U=\langle a_1;\langle a_2;\dots\langle a_h;y_{\mathrm{end}}\rangle\rangle\rangle$, let $I=(\kappa(q\mathsf s+a)+\frac12)\iota$, and let $W=\langle\mathsf w;\frac12\rangle_2$. By the description of a cycle, there is an infinite $0$-run from this point in state $\mathsf A$. All values stay in cells, since $\langle a;x\rangle$ is in the cell of $a$ if $x\in[0,1]$, and since $(\frac14+\frac I2)\iota$ codes position $0$ if $I\in[0,1]$.
+
+The value $u_0$ is rational. We check \eqref{eq:slopes} with $\Lambda=2\mathsf b$. The slopes for $I$ are $1$ and $\frac\iota2$, so the weight $1$ works. For $W$ the slope is $4$ when a bit is removed and $4^{-\mathsf l}$ in $\mathsf F$. Let the weight be $4^{h}$, where $h$ is the number of bits that will be removed from $W$ before the next visit to $\mathsf F$. These bits all belong to one copy of the table, so $h\le\mathsf l$. Removing a bit lowers $h$ by $1$, and a visit to $\mathsf F$ raises $h$ from $0$ to at most $\mathsf l$. In both cases \eqref{eq:slopes} holds. For $X\in\{U,V\}$ let $h_n$ be the number of symbols before the end marker at step $n$, and let the weight be $(2\mathsf b)^{h_n}$. The slope is $\frac1{2\mathsf b}$ when a symbol is pushed, $2\mathsf b$ when a symbol is removed, $\frac12$ at the end marker, and $1$ otherwise. So the first part of \eqref{eq:slopes} holds. At most one symbol is pushed in each step, so $h_n\le h_0+n$. This proves \eqref{eq:slopes} with $C_0=\max((2\mathsf b)^{h},4^{\mathsf l})$, where $h$ is the larger of the two numbers $h_0$.
+\end{proof}
+
+\section{Proof of the main theorem}\label{sec:proof}
+\subsection{The data}\label{sec:data}
+Let $\mathsf c$ be a program. Let $T_{\mathsf c}$ be the Turing machine of Theorem~\ref{thm:bk}, and take the affine machine of Proposition~\ref{prop:uni} for it, with $7$ states, $k=4$ registers and $18$ branches. Put $A=16\Lambda^4$ with $\Lambda=2(\mathsf s+1)$. Section~\ref{sec:circuit} gives a network with $m=8$ levels. By \eqref{eq:count} it has $26\cdot7+18\cdot18=506$ gates. Section~\ref{sec:net} gives $(\theta,R)$ in dimension
+\[
+ 2\cdot506+3\cdot8+4=1040 .
+\]
+All steps are computable, $\theta$ and $R$ are rational, and $R$ is completely $\mathcal S$ by Lemma~\ref{lem:S}. For $d>1040$ we add $d-1040$ independent coordinates with drift $-1$ and only their own regulator. This keeps the completely-$\mathcal S$ property. On a fluid path, an added coordinate that starts at $a$ is $0$ from time $a$ on.
+
+\subsection{If the program halts}
+Then $T_{\mathsf c}$ is mortal, no $\delta$-run has $n_0$ terms by Proposition~\ref{prop:uni}(a), the network is mortal by Proposition~\ref{prop:mortal}, and Theorem~\ref{thm:fluid} gives part (i) of Theorem~\ref{thm:red}.
+
+\subsection{If the program does not halt}
+Then Proposition~\ref{prop:uni}(b) gives an infinite $0$-run $(\sigma_n,u_n,\beta_n)$ with \eqref{eq:slopes}. For $\varrho>0$ let $z^\varrho=\varrho z^1$ be the $0$-clean state with data $(\varrho,x_0,0)$, where the token of $\sigma_0$ is $(\varrho,\varrho u_0,0)$, all other tokens are $0$, and $z_j=\sum_iw_{ji}s_i$ for every gate $j$. The point $z^1$ is rational. Added coordinates start at $0$.
+\begin{proposition}\label{prop:escape}
+There is a $\varrho_0$ such that for each $\varrho\ge\varrho_0$ the following holds. Let $(Z,Y)$ solve the reflection problem with $Z(0)=z^\varrho$ and driving path $\theta t+N(t)$, where $N$ is continuous, $N(0)=0$ and
+\begin{equation}\label{eq:N}
+ |N(t)|\le(\varrho+t)^{3/4}\qquad\text{for all }t\ge0 .
+\end{equation}
+Then $C_0(t)+C_1(t)+C_2(t)\ge3$ for all $t\ge0$, and $C_0(t)+C_1(t)+C_2(t)\to\infty$ as $t\to\infty$. In particular $|Z(t)|\ge1$ for all $t\ge0$, and $|Z(t)|\to\infty$.
+\end{proposition}
+\begin{proof}
+$K$ denotes constants that do not depend on $\varrho$ or on the turn. We show by induction on $n$: there are times $0=t_0<t_1<\cdots$ such that the state at $t_n$ is $\tau_n$-clean with data $(L_n,x_n,c_n)$, where the token of $\sigma_n$ in $x_n$ is $(\ell_n,r_n,e_n)$, and where $t_n\le4L_n$, $L_n\ge2^n\varrho$, $\tau_n\le KL_n^{3/4}$, and
+\begin{enumerate}[label=(\arabic*),nosep]
+\item $c_n$, $e_n$ and all entries of tokens of states $\sigma\ne\sigma_n$ are at most $KL_n^{3/4}$;
+\item $|L_n-\ell_n|\le\frac\zeta{100}L_n$ and $|r_{n,i}-u_{n,i}\ell_n|\le\frac\zeta{100}L_n$ for each $i$.
+\end{enumerate}
+For $n=0$ all this holds with $t_0=0$, $L_0=\varrho$ and $\tau_0=0$.
+
+\emph{One turn.} Assume the claim for all indices up to $n$. For $s,t\in[t_n,t_n+2L_n]$ we have $|N(s,t)|\le2(\varrho+6L_n)^{3/4}\le9L_n^{3/4}=:\nu_n$, because $\varrho\le L_n$. Also $\tau_n\le KL_n^{3/4}$. If $\varrho$ is large, Proposition~\ref{prop:turn} applies to the turn from $t_n$. It gives $t_{n+1}$, and the state there is $\tau_{n+1}$-clean with $\tau_{n+1}\le K\nu_n\le KL_{n+1}^{3/4}$. Here the last two constants $K$ come from Proposition~\ref{prop:turn} alone. They do not depend on $\tau_n$, so the bound for $\tau_n$ does not get worse from turn to turn. All errors $K(\tau_n+\nu_n)$ in the turn are at most $KL_n^{3/4}$. We compute $F_{L_n}(x_n)$. By (2) and since $u_{n,i}$ is in the box of $\beta_n$, each gate of level 3 for $\beta_n$ is at most $\frac{2\zeta}{100}L_n$, and the two gates for $\ell$ are $0$. So $\upsilon_{\beta_n}\le\frac{16\zeta}{100}L_n+KL_n^{3/4}\le\zeta L_n$ if $\varrho$ is large. By Lemma~\ref{lem:branch}, $\beta_n$ has the outputs $A\ell_n$, $A\pos{a_{\beta_n,i}r_{n,i}+c_{\beta_n,i}\ell_n}$ and $0$, and all other branches with source $\sigma_n$ have outputs $0$. For $\sigma\ne\sigma_n$ we have $\ell_\sigma\le KL_n^{3/4}\le\frac14L_n$, so $\upsilon_\beta\ge\frac14L_n\ge3\zeta L_n$ for all branches with source $\sigma$, and their outputs are $0$. By Proposition~\ref{prop:turn}(b), the entries of $x_{n+1}$ differ from these values by at most $KL_n^{3/4}$. In particular (1) holds for $x_{n+1}$. Further
+\[
+ c_n+\varphi\cdot x_n-\varphi\cdot F_{L_n}(x_n)-\eta L_n\le\ell_n-A\ell_n+KL_n^{3/4}\le-\tfrac12L_n ,
+\]
+so $c_{n+1}\le KL_n^{3/4}$ by (c), and since $M(A-1)=A-\frac35$ and $M\eta=\frac1{10}$,
+\begin{equation}\label{eq:Lnext}
+ L_{n+1}=\tfrac12L_n+M(\eta L_n+(A-1)\ell_n)+O(L_n^{3/4})=\tfrac35L_n+(A-\tfrac35)\ell_n+O(L_n^{3/4}).
+\end{equation}
+Hence $L_{n+1}=AL_n(1+\epsilon_n)$ with $|\epsilon_n|\le|L_n-\ell_n|/L_n+KL_n^{-1/4}\le\frac1{10}$. As $A\ge16$, we get $L_{n+1}\ge2L_n$ and $t_{n+1}\le4L_n+2L_n\le4L_{n+1}$.
+
+\emph{Sum of all errors.} It remains to prove (2) for $n+1$. By \eqref{eq:Lnext} and $\ell_{n+1}=A\ell_n+O(L_n^{3/4})$,
+\[
+ L_{n+1}-\ell_{n+1}=\tfrac35(L_n-\ell_n)+O(L_n^{3/4}).
+\]
+This holds for all indices up to $n$, and $L_0=\ell_0$. So $|L_{n'}-\ell_{n'}|\le KL_{n'-1}^{3/4}\le KL_{n'}^{3/4}$ for $1\le n'\le n+1$. This gives the first part of (2) if $\varrho$ is large. It also gives $|\epsilon_{n'}|\le KL_{n'}^{-1/4}\le K(2^{n'}\varrho)^{-1/4}$, so $\prod_{n'}(1+\epsilon_{n'})\ge\frac12$ for large $\varrho$, and
+\begin{equation}\label{eq:growth}
+ L_{t}\ge\tfrac12A^{t-s}L_s\qquad(0\le s\le t\le n+1).
+\end{equation}
+Fix $i$ and let $\Delta_{s}=|r_{s,i}-u_{s,i}\ell_{s}|$. We have $r_{s+1,i}=A\pos{a_{\beta_{s},i}r_{s,i}+c_{\beta_{s},i}\ell_{s}}+O(L_{s}^{3/4})$ and $u_{s+1,i}\ell_{s+1}=A\pos{a_{\beta_{s},i}u_{s,i}\ell_{s}+c_{\beta_{s},i}\ell_{s}}+O(L_{s}^{3/4})$. As $x\mapsto\pos x$ is $1$-Lipschitz, $\Delta_{s+1}\le Aa_{\beta_{s},i}\Delta_{s}+KL_{s}^{3/4}$. We multiply by the weight and use \eqref{eq:slopes}:
+\[
+ \Omega_{s+1,i}\Delta_{s+1}\le A\,\Omega_{s,i}\Delta_{s}+K\Lambda^{s}L_{s}^{3/4}\qquad(0\le s\le n).
+\]
+With $\Delta_0=0$, $\Omega_{n+1,i}\ge1$ and \eqref{eq:growth} this gives
+\[
+ \frac{\Delta_{n+1}}{L_{n+1}}\le\sum_{s=0}^{n}\frac{A^{n-s}K\Lambda^{s}L_s^{3/4}}{L_{n+1}}
+ \le K\sum_{s=0}^{n}\Lambda^{s}L_s^{-1/4}
+ \le K\varrho^{-1/4}\sum_{s=0}^\infty\Bigl(\frac{\Lambda}{A^{1/4}}\Bigr)^s=2K\varrho^{-1/4},
+\]
+because $L_s\ge\frac12A^s\varrho$ and $A^{1/4}=2\Lambda$. For large $\varrho$ this is at most $\frac\zeta{100}$, which completes the induction.
+
+\emph{Conclusion.} By Proposition~\ref{prop:turn}(d), $C_0+C_1+C_2\ge L_n/K\ge2^n\varrho/K$ on $[t_n,t_{n+1}]$. Since $t_{n+1}-t_n\ge\frac12L_n$, we have $t_n\to\infty$. So $C_0+C_1+C_2\to\infty$, and $C_0+C_1+C_2\ge3$ at all times if $\varrho\ge3K$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:red}(ii)]
+A fluid path from $z^1$ exists by Theorem~\ref{thm:bek}. Let $Z$ be any fluid path from $z^1$. Then $t\mapsto\varrho Z(t/\varrho)$ is a fluid path from $z^\varrho$. For large $\varrho$, Proposition~\ref{prop:escape} with $N=0$ applies to it, and so $|Z(t)|\to\infty$. Now let $\Gamma$ be positive definite and let $N$ be the Brownian motion in an SRBM from $z^\varrho$. By the law of the iterated logarithm, $\mathcal M=\sup_{t\ge0}|N(t)|(1+t)^{-3/4}$ is finite almost surely. The law of $N$ depends only on $\Gamma$, and $N(\varrho\,\cdot)$ and $\varrho^{1/2}N$ have the same law. So $\sup_{t\ge0}|N(t)|(\varrho+t)^{-3/4}$ has the same law as $\varrho^{-1/4}\mathcal M$. So \eqref{eq:N} holds with a probability that tends to $1$ as $\varrho\to\infty$. We fix a $\varrho\ge\varrho_0$ for which this probability is positive. On this event, Proposition~\ref{prop:escape} applies to $Z$.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+If $\mathsf c$ halts, $(\theta,R)$ is globally stable by Theorem~\ref{thm:red}(i), and the SRBM is positive recurrent by Theorem~\ref{thm:dw}. If $\mathsf c$ does not halt, $(\theta,R)$ is not globally stable by Theorem~\ref{thm:red}(ii). An SRBM from $\varrho z^1$ exists by Theorem~\ref{thm:tw}. With positive probability it never enters $\{|z|<1\}$, so the mean time to reach this set is infinite, and the SRBM is not positive recurrent. So an algorithm for (A) or (B) would decide whether $\mathsf c$ halts.
+
+Suppose that there is an algorithm for (C). Given $\mathsf c$, compute $(\theta,R)$ and apply the algorithm to $(\theta,R,z)$ for all $z\in\Q^d_+$ one after the other, until it answers that some fluid path from $z$ does not tend to $0$. If $\mathsf c$ halts, this never happens, by Theorem~\ref{thm:red}(i). If $\mathsf c$ does not halt, it happens at $z=z^1$ or before, by Theorem~\ref{thm:red}(ii). So the set of programs that do not halt is recursively enumerable. The set of programs that halt is also recursively enumerable, so the halting problem would be decidable.
+\end{proof}
+
+\section{The formal proof}\label{sec:lean}
+Theorems~\ref{thm:main} and~\ref{thm:red} are formalized in Lean~4 \cite{lean}, version 4.32.2, with the library Mathlib \cite{mathlib}, version 4.32.2. The files are at \url{\codeurl}.
+
+\emph{The statement.} The file \texttt{Orthant/Challenge.lean} imports only Mathlib. It defines the reflection problem, fluid paths, global stability, stability from a given starting point, completely-$\mathcal S$ matrices, Brownian motion for a filtration, SRBMs, positive recurrence and Turing machines. It states Theorem~\ref{thm:main} as \texttt{Main d} and Theorem~\ref{thm:red} as \texttt{Reduction d}. Algorithms are partial recursive functions, programs are Mathlib's codes for them, and ``halts'' means that the program halts on input $0$. A rational number is given by three natural numbers $(a,b,c)$ that stand for $(a-b)/(c+1)$. An algorithm must answer correctly for each rational $(\theta,R)$ for which $R$ is completely $\mathcal S$ with diagonal $1$. It may do anything on other inputs.
+
+\emph{What is assumed.} Theorems~\ref{thm:dw}, \ref{thm:bek}, \ref{thm:tw} and~\ref{thm:bk} are not proved in Lean. They are explicit hypotheses of the final theorem, with the names \texttt{DupuisWilliams}, \texttt{BernardElKharroubi}, \texttt{TaylorWilliams} and \texttt{BaeumerKresin}. The final theorem is
+\begin{align*}
+ \texttt{answer}:\ &\texttt{BernardElKharroubi}\to\texttt{TaylorWilliams}\to\texttt{DupuisWilliams}\to\texttt{BaeumerKresin}\\
+ &\to\forall d,\ 1040\le d\to\texttt{Main}\ d\wedge\texttt{Reduction}\ d .
+\end{align*}
+In the file the type is written as \texttt{Frozen}, which is this proposition. All other steps are proved. The proof uses only the three standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}, and no \texttt{sorry}. Table~\ref{tab:lean} lists the main steps. There, \texttt{Fluid.fluid\_stable} means the theorem \texttt{fluid\_stable} in the file \texttt{Orthant/Fluid.lean}.
+
+\begin{table}[ht]\centering\small
+\caption{The main steps and their Lean names.}\label{tab:lean}
+\begin{tabular}{@{}ll@{}}\toprule
+Statement & Theorem in Lean\\\midrule
+Theorems~\ref{thm:main} and~\ref{thm:red} together & \texttt{Solution.answer}\\
+Theorem~\ref{thm:main} & \texttt{Solution.main}\\
+Theorem~\ref{thm:red} & \texttt{Solution.reduction}\\
+Lemma~\ref{lem:S}, with the added coordinates & \texttt{Data.pad\_adm}\\
+Proposition~\ref{prop:turn} & \texttt{Net.Good.turn} in \texttt{Turn.lean}\\
+Lemma~\ref{lem:stage} & \texttt{CutsB.stage}\\
+Theorem~\ref{thm:fluid} & \texttt{Fluid.fluid\_stable}\\
+Proposition~\ref{prop:mortal} & \texttt{Fits.mortal} in \texttt{CircuitVal.lean}\\
+Proposition~\ref{prop:uni}(a) & \texttt{UniEnd.uni\_a}\\
+Proposition~\ref{prop:uni}(b) & \texttt{UniD.uni\_b}\\
+Proposition~\ref{prop:escape} & \texttt{Escape.escape}\\
+$R$ is computable & \texttt{CQ.mat} in \texttt{Comp.lean}\\
+The dimension is $1040$ & \texttt{Solution.card\_co}\\\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Differences.} The Lean proof follows this paper, with a few changes in the details. It fixes $m=8$ in Sections~\ref{sec:net} to~\ref{sec:fluid}. It proves \eqref{eq:N} with Doob's maximal inequality in place of the law of the iterated logarithm. In Proposition~\ref{prop:uni}(a) it cuts a run at other places of the cycle.
+
+\emph{How to check it.} In the folder with \texttt{lakefile.toml}, run \texttt{lake exe cache get} and then \texttt{lake build}. The file \texttt{Orthant/Check.lean} checks that \texttt{answer} has the type \texttt{Frozen} and prints the axioms. The file \texttt{Orthant/Examples.lean} tests the definitions on small cases: a matrix that is completely $\mathcal S$ and one that is not, a pair $(\theta,R)$ that is globally stable and one that is not, and a mortal and a nonmortal Turing machine.
+
+\section{Remarks}\label{sec:remarks}
+\emph{The dimension.} We made no attempt to find the smallest dimension. For $d\le3$ the problems (A) and (B) are decidable \cite{bdh}. For $4\le d\le1039$ we do not know. Gamarnik and Katz \cite[p.~6]{gk} suggest that dimension $6$ may be enough for (C). This is open.
+
+\emph{The covariance.} In part (B) the matrix $\Gamma$ is fixed. The same map from programs to $(\theta,R)$ works for all $\Gamma$ at once.
+
+\appendix
+\section{Notation}
+Table~\ref{tab:not} lists symbols that are used in more than one section. Tables~\ref{tab:names} and~\ref{tab:const} list the coordinates and constants of a network.
+\begin{table}[ht]\centering\small
+\caption{Symbols used in several sections.}\label{tab:not}
+\begin{tabular}{@{}lll@{}}\toprule
+Symbol & Meaning & Defined in\\\midrule
+$\pos{x}$, $f(s,t)$, $|z|$ & $\max(x,0)$, \ $f(t)-f(s)$, \ $\max_i|z_i|$ & Sections~\ref{sec:intro}, \ref{sec:net}\\
+$\up_p,\dn_p,\rs_p$ & signals that write, restore and reset level $p$ & \eqref{eq:order}\\
+$L$ & length of a turn, $L=BC_1$ at its start & Section~\ref{sec:rows}\\
+$F_L$, $\Phi$ & map of the memory, map of a whole turn & \eqref{eq:gate}, \eqref{eq:turnmap}\\
+$E_j$ & $z_j-\sum_iw_{ji}s_i$, sensor minus the stores that it reads & \eqref{eq:V}\\
+$s^+$, $H(s,t)$ & next cut after $s$, \ $Bh_1(s,t)$ & Lemma~\ref{lem:cuts}\\
+$(\ell,r_1,\dots,r_k,e)$ & token: scale, scaled registers, error flag & Section~\ref{sec:circuit}\\
+$a_{\beta,i}$, $c_{\beta,i}$ & slope and shift of branch $\beta$ in register $i$ & Definition~\ref{def:affine}\\
+$\upsilon_\beta$, $o_{\beta,\alpha}$ & distance of a token to the box of $\beta$, output of $\beta$ & Section~\ref{sec:gates}\\
+$\delta$, $\zeta$ & tolerance of a run, $\zeta=\delta/8$ & Section~\ref{sec:circuit}\\
+$\Omega_{n,i}$, $\Lambda$ & bound for the later growth of an error, $\Lambda=2(\mathsf s+1)$ & \eqref{eq:slopes}\\
+$\mathsf q$, $\mathsf s$ & numbers of states and symbols of the Turing machine & Section~\ref{sec:uni}\\
+$z^1$, $\varrho$ & starting point, its scaling factor & Section~\ref{sec:proof}\\\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{Acknowledgments}
+This work was produced with material assistance from Beyond, a research system operated by Nth Research Collective. Beyond assisted with the search for the construction, the development and checking of the proofs, the Lean code and the text. The author accepts full responsibility for all mathematical claims, proofs and code. This preprint has not been peer reviewed.
+
+\begin{thebibliography}{99}\small
+\bibitem{bk} B. Baeumer and C. Kresin, Undecidability of stationarity for signed ReLU Hawkes processes, 2026. \href{https://arxiv.org/abs/2612.04766}{arXiv:2612.04766}.
+\bibitem{bek} A. Bernard and A. El Kharroubi, R\'egulations d\'eterministes et stochastiques dans le premier ``orthant'' de $\mathbb R^n$, \emph{Stochastics Stochastics Rep.} 34 (1991), 149--167.
+\bibitem{bbkpt} V. D. Blondel, O. Bournez, P. Koiran, C. H. Papadimitriou and J. N. Tsitsiklis, Deciding stability and mortality of piecewise affine dynamical systems, \emph{Theoret. Comput. Sci.} 255 (2001), 687--696.
+\bibitem{bbkt} V. D. Blondel, O. Bournez, P. Koiran and J. N. Tsitsiklis, The stability of saturated linear dynamical systems is undecidable, \emph{J. Comput. System Sci.} 62 (2001), 442--462.
+\bibitem{br} M. Bramson, A positive recurrent reflecting Brownian motion with divergent fluid path, \emph{Ann. Appl. Probab.} 21 (2011), 951--986.
+\bibitem{bdh} M. Bramson, J. G. Dai and J. M. Harrison, Positive recurrence of reflecting Brownian motion in three dimensions, \emph{Ann. Appl. Probab.} 20 (2010), 753--783.
+\bibitem{dw} P. Dupuis and R. J. Williams, Lyapunov functions for semimartingale reflecting Brownian motions, \emph{Ann. Probab.} 22 (1994), 680--702.
+\bibitem{gam} D. Gamarnik, On deciding stability of constrained homogeneous random walks and queueing systems, \emph{Math. Oper. Res.} 27 (2002), 272--293.
+\bibitem{gk} D. Gamarnik and D. Katz, Stability of Skorokhod problem is undecidable, 2010. \href{https://arxiv.org/abs/1007.1694}{arXiv:1007.1694}. Journal version: D. Gamarnik and D. Katz-Rogozhnikov, The stability of the deterministic Skorokhod problem is undecidable, \emph{Queueing Syst.} 79 (2015), 221--249.
+\bibitem{har} J. M. Harrison and M. I. Reiman, Reflected Brownian motion on an orthant, \emph{Ann. Probab.} 9 (1981), 302--308.
+\bibitem{hey} C. Heyda, Construction of positive recurrent semimartingale reflecting Brownian motions with divergent fluid paths using predator--prey models, \emph{Queueing Syst.} 110 (2026), article 48.
+\bibitem{hoo} P. K. Hooper, The undecidability of the Turing machine immortality problem, \emph{J. Symbolic Logic} 31 (1966), 219--234.
+\bibitem{mathlib} The mathlib community, The Lean mathematical library, in: \emph{Proc. 9th ACM SIGPLAN Conf. on Certified Programs and Proofs (CPP 2020)}, 367--381.
+\bibitem{lean} L. de Moura and S. Ullrich, The Lean 4 theorem prover and programming language, in: \emph{Automated Deduction -- CADE 28}, Lecture Notes in Comput. Sci. 12699, Springer, 2021, 625--635.
+\bibitem{tw} L. M. Taylor and R. J. Williams, Existence and uniqueness of semimartingale reflecting Brownian motions in an orthant, \emph{Probab. Theory Related Fields} 96 (1993), 283--317.
+\bibitem{wil} R. J. Williams, Semimartingale reflecting Brownian motions in the orthant, in: \emph{Stochastic Networks}, IMA Vol. Math. Appl. 71, Springer, 1995, 125--137.
+\end{thebibliography}
+\end{document}

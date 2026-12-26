@@ -53,6 +53,7 @@ Read the papers. Run the checks. Challenge the results.
 | [Time-symmetric horizons satisfy the hoop inequality β < 25M, and no constant below 13.94 suffices](projects/horizon-hoop-limits/) | General relativity; differential geometry | Preprint | [Publication](https://doi.org/10.5281/zenodo.25621809) · [Verification](projects/horizon-hoop-limits/) |
 | [Kerr is extremal among stationary axisymmetric black holes in matter with pressure](projects/kerr-extremal/) | General relativity; differential geometry; elliptic partial differential equations | Preprint | [Publication](https://doi.org/10.5281/zenodo.25644880) · [Verification](projects/kerr-extremal/) |
 | [A solution to the Burns-Katok conjecture in dimension three](projects/burns-katok-dimension-three/) | Differential geometry; dynamical systems | Preprint | [Publication](https://doi.org/10.5281/zenodo.25646097) · [Paper](projects/burns-katok-dimension-three/paper/paper.pdf) |
+| [A solution to the Gamarnik-Katz conjectures on the stability of reflected Brownian motion](projects/rbm-stability-undecidable/) | Probability; queueing theory; computability | Preprint | [Publication](https://doi.org/10.5281/zenodo.25646710) · [Paper](projects/rbm-stability-undecidable/paper/paper.pdf) · [Verification](projects/rbm-stability-undecidable/lean/) |
 
 ## Beyond
 
