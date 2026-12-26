@@ -19,7 +19,7 @@ This work was produced with material assistance from Beyond, a research system o
 
 ## Paper and archive
 
-- Permanent archive record: to follow
+- Publication and permanent archive: [doi:10.5281/zenodo.25647406](https://doi.org/10.5281/zenodo.25647406)
 
 ## Files
 
