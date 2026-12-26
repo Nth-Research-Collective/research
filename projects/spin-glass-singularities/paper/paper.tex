@@ -1,0 +1,1097 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,margin=1.1in]{geometry}
+\usepackage{amssymb,mathtools,microtype,booktabs,tikz}
+\usepackage[hidelinks,pdftitle={The Sherrington-Kirkpatrick free energy is analytic exactly off the zero-field axis and the de Almeida-Thouless line},pdfauthor={Ian D'Ambrosio}]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem*{structure}{Support theorem}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+
+\newcommand{\E}{\mathbb E}
+\renewcommand{\P}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Hb}{\mathcal H}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\D}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\RS}{\mathrm{RS}}
+\newcommand{\AT}{\mathrm{AT}}
+\newcommand{\avg}[1]{\langle #1\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\DeclareMathOperator{\sech}{sech}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\tagS}{\textup{[uses (S)]}}
+\newcommand{\codeurl}{https://github.com/Nth-Research-Collective/research/tree/main/projects/spin-glass-singularities}
+
+\title[Where the Sherrington--Kirkpatrick free energy is analytic]{The Sherrington--Kirkpatrick free energy is analytic exactly off the zero-field axis and the de Almeida--Thouless line}
+\author[Ian D'Ambrosio]{Ian D'Ambrosio\\ Nth Research Collective}
+\thanks{Email: \texttt{ian@nthresearch.org}}
+\date{26 December 2026}
+\subjclass[2020]{82B44, 60K35, 82D30}
+\keywords{Sherrington--Kirkpatrick model, Parisi measure, de Almeida--Thouless line, Lee--Yang zeros, pseudogap}
+
+\begin{document}
+\begin{abstract}
+We study the limiting free energy $F(T,h)$ of the classical Ising Sherrington--Kirkpatrick model at temperature $T>0$ in a uniform field $h$. The critical temperature is $T=1$.
+
+The first results use no recent preprint. For $T\ge1$ the function $F$ is real analytic exactly where $h\ne0$. For $T>1$ all derivatives in $h$ exist at $h=0$, but the Taylor series has radius of convergence zero. The zeros of the partition function in the complex field accumulate at zero field at every temperature $T>1$: almost surely at least $Ne^{-C/R^2}$ of them lie within distance $R$ of the origin, for all $R$ between a multiple of $1/\sqrt{\log N}$ and a constant. We also identify, at every temperature and field, the limiting law of the energies needed to flip single spins.
+
+The remaining results use one recent theorem of Lopatto (arXiv:2610.00127), a preprint: the support of the Parisi measure is an interval, with an atom of mass more than $\frac38$ at its upper end if it is not a point. We prove that $F$ fails to be analytic exactly on the axis $h=0$ and on the de Almeida--Thouless line, and that the transition at that line is of third order. At fixed field, the entropy and the specific heat are of order $T^2$ as $T\to0$. All configurations whose energy density is close to optimal have a linear pseudogap: a fraction of order $s^2$ of the spins has local field at most $s$. The low-temperature results give the order of these quantities, not the constants.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+\subsection{The model and the question}
+Let $g_{ij}$, $i<j$, be independent standard normal variables. Put $J_{ij}=J_{ji}=g_{ij}/\sqrt N$ and $J_{ii}=0$. For $\sigma\in\{-1,1\}^N$, a temperature $T>0$ and a field $h\in\R$ let
+\[
+ H_h(\sigma)=\tfrac12\sigma^{\mathsf T}J\sigma+h\sum_i\sigma_i,\qquad
+ F_N(T,h)=\frac TN\log\sum_\sigma e^{H_h(\sigma)/T}.
+\]
+We write $\beta=1/T$. The free energy and the ground state energy (both with the sign that makes them maxima) are
+\[
+ F(T,h)=\lim_N\E F_N(T,h),\qquad e_N(h)=\frac1N\max_\sigma H_h(\sigma),\qquad e(h)=\lim_N\E e_N(h).
+\]
+The limits exist by the Parisi formula and the bound $0\le F_N-e_N\le T\log2$. By Gaussian concentration, $F_N\to F$ and $e_N\to e$ almost surely.
+
+A phase transition is a point where $F$ is not analytic. For this model, introduced by Sherrington and Kirkpatrick in 1975 \cite{SK}, de Almeida and Thouless \cite{dAT} found in 1978 the line in the $(T,h)$ plane where the replica-symmetric solution becomes unstable. We ask for the exact set of points of the half-plane $\{T>0\}$ where $F$ is not real analytic as a function of $(T,h)$. A second question concerns the low-energy excitations: how many spins can be flipped at small cost, if an adversary chooses the nearly optimal configuration?
+
+\subsection{Results that use no recent preprint}
+The input here is classical: the Parisi formula \cite{Guerra,Tal,Pan}, and for Theorems \ref{thm:high}\textup{(b)} and \ref{thm:zeros}\textup{(b)} not even that.
+
+\begin{theorem}[$T\ge1$]\label{thm:high}
+Let $T\ge1$.
+\begin{enumerate}
+\item[(a)] $F$ is real analytic in a neighborhood of $(T,h)$ if and only if $h\ne0$.
+\item[(b)] If $T>1$, then $h\mapsto F(T,h)$ is infinitely differentiable at $h=0$. There are $c,C>0$, depending on $T$, such that for every even $n\ge2$ the Taylor coefficients at $h=0$ satisfy
+\[
+ (c\sqrt n)^n\le\big|[h^n]F(T,h)\big|\le(C\sqrt n)^n .
+\]
+So the Taylor series has radius of convergence zero.
+\item[(c)] At $T=1$ one has $F(1,h)=\log2+\frac14+\frac{h^2}2-\frac{|h|^3}{3\sqrt2}+O(h^4)$ as $h\to0$.
+\end{enumerate}
+\end{theorem}
+
+For the zeros we use the dimensionless field $y=\beta h$ and the partition function
+\begin{equation}\label{Z}
+ Z_N(y)=\sum_\sigma\exp\Big(\tfrac\beta2\sigma^{\mathsf T}J\sigma+y\sum_i\sigma_i\Big),\qquad y\in\C .
+\end{equation}
+Let $n_N(y_0,R)$ be the number of zeros of $Z_N$ in the disk $|y-y_0|<R$, with multiplicity.
+
+\begin{theorem}[Zeros in the complex field]\label{thm:zeros}
+\begin{enumerate}
+\item[(a)] Let $T>0$, $h_0\in\R$, and suppose that $h\mapsto F(T,h)$ is not real analytic at $h_0$. Almost surely, for every $R>0$,
+\[\liminf_{N\to\infty}N^{-1}n_N(h_0/T,R)>0.\]
+\item[(b)] Let $T>1$. There are $A,C,R_0>0$, depending on $T$, such that almost surely, for all large $N$ and simultaneously for all $R$ with $A/\sqrt{\log N}\le R\le R_0$,
+\[ n_N(0,R)\ge N\exp(-C/R^2). \]
+\end{enumerate}
+\end{theorem}
+
+By Theorem \ref{thm:high}, part (a) applies at $h_0=0$ for every $T\ge1$. Bencs, Huang, Lee, Liu and Regts ask for a zero-free region of $Z_N$ in the field variable, for mean-field spin glasses \cite[Open Problem 4]{BHLLR}. Theorem \ref{thm:zeros} restricts the possible answers: for the Ising Sherrington--Kirkpatrick model no such region can contain a neighborhood of the origin that does not depend on $N$, at any temperature $T\ge1$.
+
+The third result concerns the \emph{stabilities}
+\begin{equation}\label{stab}
+ \lambda_i(\sigma)=\sigma_i\big(h+(J\sigma)_i\big),\qquad L_\sigma=\frac1N\sum_{i=1}^N\delta_{\lambda_i(\sigma)} .
+\end{equation}
+A flip of the spin $i$ lowers $H_h(\sigma)$ by exactly $2\lambda_i(\sigma)$. In Section \ref{sec:probe} we define, for every $(T,h)$, an explicit probability law $\nu_{T,h}$ on $\R$ by means of the one-dimensional diffusion of the Parisi formula.
+
+\begin{theorem}[Law of the stabilities]\label{thm:gibbs}
+Let $T>0$ and $h\in\R$. For every Lipschitz function $f$ and every $\alpha>0$, the Gibbs probability at temperature $T$ of the event $|\int f\dd L_\sigma-\int f\dd\nu_{T,h}|>\alpha$ is almost surely at most $e^{-cN}$ for all large $N$, where $c>0$ depends on $T,h,f,\alpha$.
+\end{theorem}
+
+\subsection{Results that use the support theorem}
+Let $\mu=\mu_{T,h}$ be the Parisi measure, the unique minimizer of the variational formula recalled in Section \ref{sec:var}. The remaining theorems use the following result.
+
+\begin{structure}[Lopatto {\cite[Theorems 1.1 and B.1]{Field}}]
+\textup{(S)} For every $T>0$ and $h\in\R$ the support of $\mu_{T,h}$ is a closed interval $[\ell,q]$, which can be a single point. If $\ell<q$, then $\mu_{T,h}(\{q\})>\frac38$.
+\end{structure}
+
+In \cite{Field} the letter $h$ denotes $\beta h$ in our notation, and negative fields follow by symmetry. This is a preprint of 2026 that has not been peer reviewed. The case $h=0$ is an earlier theorem of the same author \cite{Zero}, also a preprint. The proof in \cite[Appendix A]{Field} contains a finite exact calculation, the positivity of three explicit polynomials with rational coefficients, reduced there to inequalities between rational numbers: $89$ bounds for Bernstein coefficients and four bounds at two single points. We repeated this calculation from the definitions with an independent program in exact arithmetic, and all these inequalities hold. The program checks only this finite step. It is available at
+\begin{center}\url{\codeurl}.\end{center}
+Every statement below that depends on the support theorem carries the mark \tagS. No other step in this paper uses a computer.
+
+For $h\ne0$ let $r=r(T,h)$ be the unique solution in $(0,1)$ of
+\begin{equation}\label{rg}
+ r=\E\tanh^2\big(\beta(h+\sqrt r\,Z)\big),\qquad\text{and put}\qquad g=\beta^2\,\E\sech^4\big(\beta(h+\sqrt r\,Z)\big)-1,
+\end{equation}
+where $Z$ is standard normal. The set $\{h\ne0,\ g=0\}$ is the \emph{de Almeida--Thouless line}. The replica-symmetric value is
+\begin{equation}\label{FRS}
+ F_\RS(T,h)=\E\,T\log2\cosh\big(\beta(h+\sqrt r\,Z)\big)+\tfrac\beta4(1-r)^2 .
+\end{equation}
+
+\begin{theorem}[The singular set \tagS]\label{thm:atlas}
+In the half-plane $\{T>0\}$ the set where $F$ is not real analytic is exactly
+\[ \{(T,0):T>0\}\ \cup\ \{(T,h):h\ne0,\ g(T,h)=0\}. \]
+Moreover:
+\begin{enumerate}
+\item[(a)] The de Almeida--Thouless line is $\{(T,\pm h_\AT(T)):0<T<1\}$ with an analytic function $h_\AT>0$. For $h\neq 0$ one has $F=F_\RS$ if $g\le0$, and $F<F_\RS$ if $g>0$. The function $h\mapsto F(T,h)$ is not analytic at $\pm h_\AT(T)$.
+\item[(b)] Near each point of the line, all partial derivatives of $F$ on the side $g>0$ extend continuously to the line, and there
+\[ F-F_\RS=-K g^3+O(g^4) \]
+with a positive continuous function $K$ on the line, given in \eqref{K}. So $F$ is twice continuously differentiable across the line and its third transverse derivative jumps.
+\item[(c)] For $0<T<1$ the function $h\mapsto F(T,h)$ is not four times continuously differentiable at $h=0$.
+\item[(d)] The function $T\mapsto F(T,0)$ is analytic on $(0,1)$ and on $(1,\infty)$. On $(1,\infty)$ it equals $T\log2+\frac1{4T}$. As $T\uparrow1$, $F(T,0)-T\log2-\frac1{4T}=-\frac{(1-T)^3}6+O((1-T)^4)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=6.2cm,y=1.55cm]
+ \draw[->] (0,-2.55) -- (0,2.65) node[above] {$h$};
+ \draw[->] (1.62,0) -- (1.72,0) node[right] {$T$};
+ \draw[very thick] (0,0) -- (1.62,0);
+ \draw[very thick] plot[smooth] coordinates {(0.05,2.172)(0.08,1.941)(0.12,1.716)(0.16,1.536)(0.2,1.382)(0.25,1.212)(0.3,1.060)(0.35,0.922)(0.4,0.795)(0.45,0.677)(0.5,0.570)(0.55,0.472)(0.6,0.383)(0.65,0.303)(0.7,0.232)(0.75,0.170)(0.8,0.118)(0.85,0.074)(0.9,0.039)(0.95,0.013)(1,0)};
+ \draw[very thick] plot[smooth] coordinates {(0.05,-2.172)(0.08,-1.941)(0.12,-1.716)(0.16,-1.536)(0.2,-1.382)(0.25,-1.212)(0.3,-1.060)(0.35,-0.922)(0.4,-0.795)(0.45,-0.677)(0.5,-0.570)(0.55,-0.472)(0.6,-0.383)(0.65,-0.303)(0.7,-0.232)(0.75,-0.170)(0.8,-0.118)(0.85,-0.074)(0.9,-0.039)(0.95,-0.013)(1,0)};
+ \draw (1,-0.06) -- (1,0.06);
+ \node[below] at (1,-0.12) {$1$};
+ \node at (0.24,0.45) {$g>0$};
+ \node at (0.24,-0.45) {$g>0$};
+ \node at (0.95,1.45) {$g<0$, $F=F_\RS$};
+ \node at (0.95,-1.45) {$g<0$, $F=F_\RS$};
+ \node[right] at (0.21,1.62) {$h=h_\AT(T)$};
+ \node[above] at (1.36,0.06) {smooth, radius $0$};
+\end{tikzpicture}
+\caption{The set where $F$ is not analytic (thick): the axis $h=0$ and the de Almeida--Thouless line. The line was plotted from numerical values. The proofs do not use the figure.}
+\label{fig:set}
+\end{figure}
+
+Together with Theorem \ref{thm:zeros}(a) this shows that zeros accumulate, in numbers proportional to $N$, at every point of the singular set.
+
+\begin{theorem}[Low temperature \tagS]\label{thm:heat}
+Fix $h\in\R$. As $T\downarrow0$, the entropy $S=F_T$ and the specific heat $TF_{TT}$ satisfy
+\[ S(T,h)\asymp T^2,\qquad TF_{TT}(T,h)\asymp T^2,\qquad F(T,h)-e(h)\asymp T^3,\qquad e(h)-[F-TF_T](T,h)\asymp T^3 . \]
+There are $c,C,\delta_0>0$, depending only on $h$, such that for each $\delta\in(0,\delta_0)$, with probability tending to one as $N\to\infty$,
+\[ c\,\delta^{2/3}\le\frac1N\log\#\Big\{\sigma:\ \frac{H_h(\sigma)}N\ge e_N(h)-\delta\Big\}\le C\,\delta^{2/3}. \]
+\end{theorem}
+
+Here and below, $\asymp$ means equality up to positive constant factors, which can depend on $h$. For the next theorem fix $h$ and write
+\[ d_\sigma=e_N(h)-H_h(\sigma)/N\ge0 \]
+for the energy density of $\sigma$ above the optimum. Let $W_1$ be the Wasserstein distance with cost $|x-y|$.
+
+\begin{theorem}[Linear pseudogap \tagS]\label{thm:micro}
+There is a deterministic probability law $\nu_0$ on $[0,\infty)$, with a density that is $\asymp x$ for small $x>0$, such that almost surely, for every sequence $\delta_N\downarrow0$,
+\[ \sup_{\sigma:\,d_\sigma\le\delta_N}W_1(L_\sigma,\nu_0)\to0 . \]
+There are $c_0,c,C,s_0>0$ such that for each $s\in(0,s_0)$, with probability tending to one as $N\to\infty$,
+\begin{equation}\label{soft}
+ c s^2\le L_\sigma([-s,s])\le Cs^2\qquad\text{for all $\sigma$ with $d_\sigma\le c_0s^3$ at once.}
+\end{equation}
+\end{theorem}
+
+If $h=0$, then \eqref{soft} also holds along sequences $s=s_N\downarrow0$ with $N^{1/6}s_N\to\infty$. This addition uses a second preprint, the bound $0\le e(0)-\E e_N(0)\le CN^{-1/2}$ of Aronow and Lopatto \cite[Theorem 1.2]{AL}. Section \ref{sec:bonds} extends Theorems \ref{thm:high}, \ref{thm:gibbs}, \ref{thm:atlas}, \ref{thm:heat} and \ref{thm:micro} to bonds $g_{ij}$ with any law of mean zero and variance one, with convergence in probability in place of almost sure convergence.
+
+\subsection{The ideas}
+\emph{High temperature.} For $T>1$ the free energy at small field involves $\E f(y+\sqrt zZ)$ with $z\approx\frac{\beta^2}{1-\beta^2}y^2$. The width of the Gaussian is proportional to the field. So the term $y^{2k+1}$ picks up the Gaussian moment $(2k+1)!!$, which grows faster than any geometric series. At imaginary field all terms have the same sign, so nothing cancels. This is why the radius is zero, and a counting argument for logarithmic potentials turns this growth into zeros.
+
+\emph{The phase diagram from connected support.} On a support interval the overlap function $G$, defined in \eqref{G}, vanishes. Beyond the last support point $G$ is real analytic and not zero, so it can not vanish on an interval there. This fact (Lemma \ref{lem:plateau}) makes the endpoints $\ell,q$ continuous functions of $(T,h)$. Continuity gives the de Almeida--Thouless criterion by a connectedness argument (Proposition \ref{prop:AT}). It also puts the minimizer on the solution branch to which we apply the implicit function theorem.
+
+\emph{Analyticity below the line.} The endpoints $\ell$ and $q$ move with $(T,h)$ and each carries an atom. A first-order change of an endpoint therefore creates a point mass in the variation of the measure. We keep these point masses. A strict convexity inequality (Lemma \ref{lem:convex}) then shows that the linearized equations have no kernel.
+
+\emph{Zero field below $T=1$.} We move the mass of the Parisi measure on a short interval $[0,s]$ to the point $s$, and choose $s$ depending on $h$. This elementary trial measure beats every bound of the form $F(T,0)+\frac{h^2}2-Ch^4$.
+
+\emph{The order of the transition.} The equations for the minimizer below the line are written on a fixed interval, with the length $d=q-\ell$ as a parameter. They stay smooth down to $d=0$. This gives $g=kd+O(d^2)$ with $k>0$ on the line. We then contract the Parisi measure to its mean and integrate the first variation along the way. The constant term of $G$ drops out because the mean is fixed, and the linear term gives the cubic law in $g$.
+
+\emph{Low temperature.} An upper bound for $F_{TT}$ follows from a trial measure. A lower bound must survive the minimization over all measures. We obtain it from a dual formula by slowing down the optimal martingale after time $q$.
+
+\emph{The pseudogap.} The density of the one-dimensional diffusion controls an averaged quantity, not the worst configuration. We add to the energy a small multiple of a statistic of the stabilities themselves and run Guerra's interpolation with this term. If the statistic is capped before the interpolation, then the error is small enough to resolve a fraction $s^2$ of the spins.
+
+\subsection{Earlier work}
+Toninelli \cite{Ton} proved in 2002 that $F<F_\RS$ where $g>0$. Lopatto \cite{ATl} proved $F=F_\RS$ for $h\neq 0$, $g\le0$ and showed that $\beta h_\AT$ is a smooth, strictly increasing function of $\beta$. Kusuoka and Nakajima \cite{KN} proved independently a quantitative version for $g<0$. These results imply that $F$ is not analytic at the points of the line. Our Proposition \ref{prop:AT} deduces the criterion again from (S), and Proposition \ref{prop:line} gives analyticity of $h_\AT$. The inequality $h<\beta r$ on the line, on which Proposition \ref{prop:line} rests, is contained in \cite[Proposition 5.3]{ATl}. The cubic behavior at the line was computed by Crisanti, Rizzo and Temesv\'ari \cite{CRT}.
+
+Pei \cite[Theorem 3]{Pei} proved for $0<T<1$ the sharp expansion of $F$ at $h=0$ with leading singular term $-c(T)|h|^{10/3}$, and noted that $F$ has no fourth-order Taylor expansion there. So part (c) of Theorem \ref{thm:atlas} is known. We include a short proof that uses less, see Section \ref{sec:axis}.
+
+For $T>1$ the singularity at $h=0$ is related to the one that Griffiths \cite{Gri} found in a diluted ferromagnet: above the critical temperature the magnetization is not an analytic function of the field at zero field. Matsuda, Nishimori and Hukushima \cite{MNH} studied the zeros in the complex field numerically for the $\pm J$ model in two and three dimensions. In those models the cause is rare regions of the lattice. Here it is the Gaussian tail of the local field.
+
+The laws $S\asymp T^2$ and the linear pseudogap are predictions of the physics literature \cite{TAP,SD,Pankov,BKS}. De Chirico and Leuzzi \cite{DCL} recently predicted, by a replica computation at $h=0$, the exponent $\frac23$ for the number of one-spin-flip stable states near the ground state energy, and a scaling form for their local fields. Theorem \ref{thm:heat} counts all configurations. At high temperature the limiting law of a single local field was found by Chatterjee \cite{Cha} and by W.-K. Chen \cite{WKC}. H.-B. Chen \cite{Chen} proved $1-q\asymp T^2$ at zero field. Fei \cite{Fei} proved in December 2026 that the terminal density of the zero-temperature, zero-field diffusion is of order $|x|$ near $0$. Theorem \ref{thm:micro} concerns the stabilities of actual configurations, for all near optima at once. We found no earlier statement of Theorems \ref{thm:high}(b) and \ref{thm:zeros}, of the exact singular set, or of \eqref{soft}, and no earlier proof of Theorem \ref{thm:heat}.
+
+\subsection{Organization and conventions}
+Sections \ref{sec:var}--\ref{sec:zeros} prove Theorems \ref{thm:high} and \ref{thm:zeros}. Sections \ref{sec:line}--\ref{sec:order} prove Theorem \ref{thm:atlas}. Section \ref{sec:low} proves Theorem \ref{thm:heat}, Section \ref{sec:probe} proves Theorem \ref{thm:gibbs}, and Section \ref{sec:ground} combines these two sections in the proof of Theorem \ref{thm:micro}. Section \ref{sec:bonds} treats general bonds. Sections \ref{sec:var}--\ref{sec:zeros} and \ref{sec:probe} do not use (S).
+
+$Z$ is a standard normal variable, $P_uf(x)=\E f(x+\sqrt uZ)$ is the heat semigroup and $\gamma_u$ its density. Subscripts $t,x$ on functions denote derivatives. $B$ is a standard Brownian motion. Constants $c,C$ can change from line to line. Some letters, such as $b,A,D,K,L,Q,R$ and $\zeta$, have different meanings in different sections. Each is defined where it is used.
+
+\section{The variational problem}\label{sec:var}
+This section uses only classical facts about the Parisi formula. We give the proofs that the later sections need, because we need them for coefficients that are not monotone.
+
+\subsection{The equation}
+Let $\phi_T(x)=T\log(2\cosh(x/T))$, so that $\phi_T'(x)=\tanh(\beta x)$. For a bounded measurable $a\colon[0,1]\to\R$ let $U$ solve backward in time
+\begin{equation}\label{pde}
+ U_t=-\tfrac12\big(U_{xx}+a(t)U_x^2\big),\qquad U(1,x)=\phi_T(x).
+\end{equation}
+Write $m=U_x$, $v=m_x$, $w=v_x$. Then $m$ solves
+\begin{equation}\label{meq}
+ m_t=-\tfrac12m_{xx}-a\,m\,m_x,\qquad m(1,x)=\tanh(\beta x).
+\end{equation}
+Let $X$ be the diffusion
+\begin{equation}\label{sde}
+ X_t=h+B_t+\int_0^ta(s)m(s,X_s)\dd s,\qquad\text{and put } M_t=m(t,X_t).
+\end{equation}
+In expectations, $v$ and $w$ at time $t$ stand for $v(t,X_t)$ and $w(t,X_t)$.
+
+\begin{lemma}[Regularity]\label{lem:reg}
+Let $|a|\le A_0$ and let $T$ lie in a compact subset of $(0,\infty)$. Equation \eqref{pde}, in its integrated form, has a unique solution with $m$ bounded and continuous. It satisfies $|m|\le1$, and each derivative $\partial_x^km$ is bounded by a constant $C_k$ that depends only on $A_0$, $k$ and the compact set. If $\tilde m$ belongs to $\tilde a,\tilde T$ with the same bounds, then for all $k$
+\begin{equation}\label{lip}
+ \sup_x|\partial_x^k(m-\tilde m)(t,x)|\le C_k\Big(\int_t^1|a-\tilde a|\dd s+|T-\tilde T|\Big).
+\end{equation}
+The diffusions \eqref{sde} driven by the same $B$ satisfy $\sup_t|X_t-\tilde X_t|\le C(\norm{a-\tilde a}_{L^1}+|T-\tilde T|+|h-\tilde h|)$.
+\end{lemma}
+\begin{proof}
+First let $a$ be a step function. On an interval where $a=c$ is constant, $e^{cU}$ solves the backward heat equation (for $c=0$, $U$ does). This gives a solution $U$ that is smooth in $x$, and $m(t,\cdot)$ is a weighted average of the values of $m$ at the end of the interval. So $|m|\le1$. The integrated form of \eqref{meq} is
+\begin{equation}\label{mild}
+ m(t)=P_{1-t}\,m(1)+\int_t^1\partial_xP_{s-t}\big[\tfrac12a(s)m(s)^2\big]\dd s .
+\end{equation}
+Apply $\partial_x^k$. We have $\frac12\partial_x^k(m^2)=m\,\partial_x^km+(\text{products of derivatives of order less than }k)$ and $\norm{\partial_xP_uf}_\infty\le u^{-1/2}\norm f_\infty$. If the derivatives of order less than $k$ are bounded, then
+\[
+ \norm{\partial^k_xm(t)}_\infty\le C_k+A_0\int_t^1(s-t)^{-1/2}\norm{\partial_x^km(s)}_\infty\dd s .
+\]
+Insert this inequality into itself once. The kernel becomes bounded, and Gronwall's inequality gives the bound for $\partial_x^km$, independent of the number of steps. The difference $\delta=m-\tilde m$ of two such solutions satisfies
+\[
+ \delta(t)=P_{1-t}\delta(1)+\int_t^1\partial_xP_{s-t}\big[\tfrac12a(m+\tilde m)\delta\big]\dd s+\int_t^1P_{s-t}\big[(a-\tilde a)\tilde m\tilde m_x\big]\dd s,
+\]
+and the same argument gives \eqref{lip}. A general $a$ is an $L^1$ limit of step functions with the same bound. By \eqref{lip} the solutions converge with all derivatives, and the estimates pass to the limit. Uniqueness follows from the estimate for $\delta$. The statement for $X$ follows from \eqref{lip} and Gronwall's inequality.
+\end{proof}
+
+By \eqref{mild}, $m$ and its $x$-derivatives are Lipschitz in $t$, and \eqref{meq} holds for almost every $t$. So It\^o's formula applies and gives
+\begin{equation}\label{ito}
+ \D M=v\dd B,\qquad \D v=w\dd B-a\,v^2\dd t,\qquad \D w=w_x\dd B-3a\,vw\dd t .
+\end{equation}
+In particular $M$ is a martingale. With
+\begin{equation}\label{G}
+ R(t)=\E M_t^2,\qquad G(t)=R(t)-t
+\end{equation}
+we get, the second identity for almost every $t$,
+\begin{equation}\label{R}
+ R'=\E v^2,\qquad R''=\E w^2-2a\,\E v^3 .
+\end{equation}
+By \eqref{lip}, $G$, $G'$ and $\E v^3,\E w^2$ depend continuously, uniformly in $t$, on $(T,h)$ and on $a\in L^1$ with $|a|\le A_0$. If $a\ge0$, the second equation in \eqref{ito} gives $v(t,x)\ge\E\phi_T''(X_1)>0$ for the diffusion started at $(t,x)$. So $m(t,\cdot)$ is strictly increasing. It is odd by uniqueness, because $-m(t,-x)$ solves the same equation. Moreover
+\begin{equation}\label{wneg}
+ w(t,x)<0\quad\text{for }x>0,\ \text{if }a\ge0 .
+\end{equation}
+Indeed $w(t,\cdot)$ is odd, so it vanishes at $x=0$. By \eqref{ito}, $w(t,x)$ is the expectation of $w(1,X_1)e^{3\int_t^1av}$ on the event that the diffusion started at $(t,x)$ stays positive, and $w(1,x)=\phi_T'''(x)<0$ for $x>0$.
+
+\subsection{The Parisi formula and a convexity inequality}
+For bounded measurable $a\ge0$ put
+\begin{equation}\label{P}
+ \PP(a)=\PP_{T,h}(a)=U(0,h)-\tfrac12\int_0^1t\,a(t)\dd t .
+\end{equation}
+The Parisi formula \cite{Guerra,Tal,Pan} states, in these units,
+\begin{equation}\label{parisi}
+ F(T,h)=\min_\mu\PP(a_\mu),\qquad a_\mu(t)=\beta\mu([0,t]),
+\end{equation}
+where $\mu$ ranges over the probability measures on $[0,1]$.
+
+\begin{lemma}\label{lem:convex}
+Let $a,\tilde a\ge0$ be bounded and measurable. Let $M,X,G$ belong to $a$ and $\tilde G$ to $\tilde a$. Put $D=\int_0^1(\tilde a-a)M_t\dd t$ and $\Delta=\phi_T(X_1+D)-\phi_T(X_1)-\phi_T'(X_1)D\ge0$. Then
+\begin{gather}
+ \PP(\tilde a)-\PP(a)\ge\tfrac12\int_0^1(\tilde a-a)G\dd t+\E\Delta,\label{strict}\\
+ \E\Delta\le\tfrac12\int_0^1(\tilde a-a)(\tilde G-G)\dd t.\label{strict2}
+\end{gather}
+\end{lemma}
+\begin{proof}
+Let $u$ be an adapted process with $|u|\le1$ and $X^u_t=h+B_t+\int_0^ta u\dd s$. It\^o's formula for $U(t,X^u_t)$ and \eqref{pde} give
+\[
+ \E\Big[\phi_T(X^u_1)-\tfrac12\int_0^1a u^2\dd t\Big]=U(0,h)-\tfrac12\E\int_0^1a\,\big(u_t-m(t,X^u_t)\big)^2\dd t .
+\]
+So the left side is at most $U(0,h)$, with equality for $u=M$. This is the control representation of \cite{JT}. Use it for the coefficient $\tilde a$ with the control $u=M$, and subtract the equality for $a$. The terminal point changes from $X_1$ to $X_1+D$. Hence
+\[
+ \tilde U(0,h)-U(0,h)\ge\E\big[\phi_T(X_1+D)-\phi_T(X_1)\big]-\tfrac12\int_0^1(\tilde a-a)\E M_t^2\dd t .
+\]
+Since $\phi_T'(X_1)=M_1$ and $M$ is a martingale, $\E M_1D=\int(\tilde a-a)\E M_t^2\dd t$. This proves \eqref{strict}. Exchange the roles of $a$ and $\tilde a$ in \eqref{strict}, drop the nonnegative last term, and add the result to \eqref{strict}. This gives \eqref{strict2}.
+\end{proof}
+
+Dropping $\E\Delta$ in \eqref{strict}, and exchanging roles, we also have
+\begin{equation}\label{sandwich}
+ \tfrac12\int_0^1(\tilde a-a)G\dd t\ \le\ \PP(\tilde a)-\PP(a)\ \le\ \tfrac12\int_0^1(\tilde a-a)\tilde G\dd t .
+\end{equation}
+So $\PP$ is convex, and its one-sided derivative at $a$ in a direction $k$ with $a+\eps k\ge0$ for small $\eps>0$ is $\frac12\int kG$.
+
+\begin{lemma}[Optimality]\label{lem:opt}
+Put $\Gamma(u)=\int_u^1G(t)\dd t$, where $G$ belongs to $a_\mu$. The measure $\mu$ is a minimizer in \eqref{parisi} if and only if
+\begin{equation}\label{opt}
+ \Gamma(u)\ge\Gamma(s)\qquad\text{for all }u\in[0,1],\ s\in\supp\mu .
+\end{equation}
+The minimizer is unique \cite{AC}. Let $\ell\le q$ be the endpoints of its support. Then $q<1$. If $h\ne0$ then $\ell>0$, and if $h=0$ then $\ell=0$. Every $s\in\supp\mu$ satisfies $G(s)=0$. On every nondegenerate interval contained in $\supp\mu$ one has
+\begin{equation}\label{contact}
+ \E M_t^2=t,\qquad\E v^2=1,\qquad a(t)=\frac{\E w^2}{2\,\E v^3}
+\end{equation}
+where the last identity holds in the interior of the interval.
+\end{lemma}
+\begin{proof}
+By \eqref{sandwich} the derivative of $\PP$ from $\mu$ toward $\mu'$ is $\frac\beta2\big(\int\Gamma\dd\mu'-\int\Gamma\dd\mu\big)$, and $\PP$ is convex. This gives \eqref{opt}. If $\mu$ and $\mu'$ are both minimizers, then \eqref{strict} and \eqref{opt} give $\E\Delta=0$. Since $\phi_T$ is strictly convex, $D=\int kM_t\dd t=0$ almost surely, with $k=a_{\mu'}-a_\mu$. By \eqref{ito} the variance of $D$ is $\int_0^1(\int_s^1k)^2\,\E v_s^2\dd s$, and $\E v^2>0$. So $k=0$.
+
+Since $|M_1|<1$ we have $G(1)<0$, so $\Gamma<0=\Gamma(1)$ just before $1$ and $1\notin\supp\mu$. If $h\ne0$ then $G(0)=m(0,h)^2>0$, so $\Gamma$ decreases near $0$ and $0\notin\supp\mu$. If $h=0$ then $G(0)=0$. Suppose that $h=0$ and $\ell>0$. Then $G(\ell)=0$, because $\ell$ is an interior minimum of $\Gamma$. On $[0,\ell)$ we have $a=0$ and $R''=\E w^2>0$, so $G$ is strictly convex on $[0,\ell]$ and vanishes at both ends. Hence $G<0$ on $(0,\ell)$ and $\Gamma(0)<\Gamma(\ell)$, a contradiction to \eqref{opt}. So $\ell=0$.
+
+A point $s\in\supp\mu$ with $0<s<1$ is an interior minimum of $\Gamma$, so $G(s)=0$. On a nondegenerate interval contained in $\supp\mu$ we get $G=0$, and \eqref{R} gives \eqref{contact} for almost every $t$. The function $a$ is right-continuous and monotone, and the quotient in \eqref{contact} is continuous. So the last identity holds at every interior point.
+\end{proof}
+
+The next lemma bounds the effect of a change of the terminal value. We state it in $\R^n$, because Section \ref{sec:probe} uses it there.
+
+\begin{lemma}\label{lem:mgf}
+Let $0<t_1\le1$, let $a$ be measurable with $0\le a\le\beta$ on $[0,t_1]$, and let $\mathsf U,\tilde{\mathsf U}$ be two solutions of $\partial_t\mathsf U=-\frac12(\Delta\mathsf U+a|\nabla\mathsf U|^2)$ on $[0,t_1]\times\R^n$ whose first and second space derivatives are bounded. Let $\D\mathsf X=a\nabla\mathsf U(t,\mathsf X)\dd t+\dd B$, $\mathsf X_0=x$, in $\R^n$. Then
+\begin{equation}\label{mgf}
+ \tilde{\mathsf U}(0,x)-\mathsf U(0,x)\le\beta^{-1}\log\E\exp\big(\beta(\tilde{\mathsf U}-\mathsf U)(t_1,\mathsf X_{t_1})\big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The difference $\mathsf E=\tilde{\mathsf U}-\mathsf U$ solves $\partial_t\mathsf E+\frac12\Delta\mathsf E+a\nabla\mathsf U\cdot\nabla\mathsf E+\frac12a|\nabla\mathsf E|^2=0$. By It\^o's formula the drift of $e^{\beta\mathsf E(t,\mathsf X_t)}$ is $\frac\beta2(\beta-a)|\nabla\mathsf E|^2e^{\beta\mathsf E}\ge0$. Since $\nabla\mathsf E$ is bounded, $\mathsf E$ grows at most linearly, and $\mathsf X$ has Gaussian tails. So $e^{\beta\mathsf E(t,\mathsf X_t)}$ is a submartingale on $[0,t_1]$.
+\end{proof}
+
+\begin{lemma}[Derivatives of $F$]\label{lem:deriv}
+The function $h\mapsto F(T,h)$ is differentiable and $F_h(T,h)=m(0,h)$, where $m$ belongs to the minimizer. Let $q=\max\supp\mu$ and suppose that $\mu(\{q\})>0$. Then $F$ is differentiable in $T$ at $(T,h)$ and
+\begin{equation}\label{FT}
+ F_T(T,h)=\E\Hb(M_q)-\frac{(1-q)^2}{4T^2},\qquad \Hb(y)=-\frac{1+y}2\log\frac{1+y}2-\frac{1-y}2\log\frac{1-y}2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+$F$ is convex in $h$, as a limit of convex functions, and $F(T,h')\le\PP_{T,h'}(a_\mu)$ with equality at $h'=h$. A convex function that is touched from above at a point by a differentiable function is differentiable there with the same derivative. This gives $F_h=m(0,h)$.
+
+For fixed $h$ the function $\beta\mapsto\beta F(1/\beta,h)$ is convex, for the same reason. For $T'$ near $T$ let $a'$ be equal to $a_\mu$ on $[0,q)$ and to $1/T'$ on $[q,1]$. Since $\mu(\{q\})>0$, this is an admissible function in \eqref{parisi} at temperature $T'$. So $F(T',h)\le\PP_{T',h}(a')$, with equality at $T'=T$, and it suffices to differentiate the right side at $T'=T$. On $[q,1]$ the coefficient is constant and
+\begin{equation}\label{plateauU}
+ U(q,x)=\phi_{T'}(x)+\frac{1-q}{2T'} .
+\end{equation}
+Let $\psi(x)$ be the difference of these terminal values at $T'$ and at $T$, and let $E(t,x)$ be the difference of the two solutions on $[0,q]$. Then $E_t+\frac12E_{xx}+a_\mu mE_x+\frac12a_\mu E_x^2=0$, so $E(0,h)=\E\psi(X_q)+\frac12\E\int_0^qa_\mu E_x^2\dd t$. By \eqref{lip} the last term is $O(|T'-T|^2)$. The derivative of $\phi_T(x)$ in $T$ is $\Hb(\tanh(\beta x))$. The derivative of $\PP_{T',h}(a')$ is therefore
+\[
+ \E\Hb(M_q)-\frac{1-q}{2T^2}+\frac{1-q^2}{4T^2}=\E\Hb(M_q)-\frac{(1-q)^2}{4T^2}.\qedhere
+\]
+\end{proof}
+
+\subsection{Two consequences of analyticity in time}
+\begin{lemma}\label{lem:plateau}
+Let $\mu$ be the minimizer, with support endpoints $\ell\le q$. Then $G$ does not vanish identically on any nondegenerate interval contained in $[0,\ell]$ or in $[q,1]$.
+\end{lemma}
+\begin{proof}
+On $[0,\ell)$ we have $a=0$ and $R''=\E w^2>0$ by \eqref{wneg}, for $t>0$. So $G$ is strictly convex there.
+
+On $[q,1]$ we have $a=\beta$, $M_t=\tanh(\beta X_t)$ and, up to a function of $t$, $e^{\beta U}=\cosh(\beta x)$. So the transition density of $X$ from $(q,x)$ to $(q+s,y)$ is $e^{-\beta^2s/2}\frac{\cosh\beta y}{\cosh\beta x}\gamma_s(y-x)$. With $f(x)=\sech(\beta x)$ this gives
+\[
+ 1-R(q+s)=\E f(X_{q+s})^2=e^{-\beta^2s/2}\,\E\big[f(X_q)\,(P_sf)(X_q)\big].
+\]
+The Fourier transform $\hat f$ of $f$ is integrable, and $P_sf(x)=\int\hat f(k)e^{ikx-sk^2/2}\dd k$ is analytic in $s$ for $\operatorname{Re}s>0$, with a bound that is uniform in $x$. So $G$ is real analytic on $(q,1]$. If it vanished on an interval it would vanish on $(q,1]$, but $G(1)<0$.
+\end{proof}
+
+\begin{lemma}[Continuity of the endpoints]\label{lem:cont}
+The minimizer $\mu_{T,h}$ depends weakly continuously on $(T,h)$. Suppose that for all $(T,h)$ in an open set $O$ its support is an interval $[\ell,q]$. Then $\ell$ and $q$ are continuous on $O$. The same holds on an open subset of the axis $h=0$.
+\end{lemma}
+\begin{proof}
+Let $(T_n,h_n)\to(T,h)$, with minimizers $\mu_n$. Weak convergence of measures implies $L^1$ convergence of their distribution functions, and $\PP_{T,h}(a_\mu)$ is jointly continuous in $(T,h)$ and $\mu$ by Lemma \ref{lem:reg} and $U(0,h)=P_1\phi_T(h)+\frac12\int_0^1P_s[a(s)m(s)^2](h)\dd s$. So every weak limit of $\mu_n$ is a minimizer at $(T,h)$, and by uniqueness $\mu_n\to\mu$ weakly. By \eqref{lip}, $G_n\to G$ uniformly. Pass to a subsequence with $\ell_n\to\tilde\ell$ and $q_n\to\tilde q$. Then $\tilde\ell\le\ell\le q\le\tilde q$. Since $G_n=0$ on $[\ell_n,q_n]$ by Lemma \ref{lem:opt}, $G=0$ on $[\tilde\ell,\tilde q]$. By Lemma \ref{lem:plateau}, $\tilde\ell=\ell$ and $\tilde q=q$.
+\end{proof}
+
+\section{Temperature at least one}\label{sec:high}
+\subsection{The replica-symmetric equation}
+Let $h\ne0$ and $D(r)=\E f(h+\sqrt rZ)$ with $f(x)=\tanh^2(\beta x)$. Put $X=h+\sqrt rZ$. By the heat equation and an integration by parts,
+\begin{equation}\label{Dr}
+ 2rD'(r)=r\,\E f''(X)=\E[(X-h)f'(X)]=\E[Xf'(X)]-h\,\E f'(X).
+\end{equation}
+We have $xf'(x)<2f(x)$ for $x\ne0$, because $u<\sinh u\cosh u$ for $u>0$. Also $h\E f'(X)\ge0$, because $f'$ is odd and positive on $(0,\infty)$. So $(D(r)/r)'<0$. Since $D(r)/r\to\infty$ as $r\downarrow0$ and $D(1)<1$, the equation $D(r)=r$ has exactly one solution $r\in(0,1)$, and $D'(r)<1$ there. The Gaussian density is analytic in $h$ and $r>0$. By the implicit function theorem $r$ is an analytic function of $(T,h)$ for $h\ne0$. So are $g$ in \eqref{rg} and $F_\RS$ in \eqref{FRS}. For $h=0$ and $T\ge1$ put $r=0$.
+
+For the point mass $\delta_r$ we have $a=0$ on $[0,r)$ and $a=\beta$ on $[r,1]$. By \eqref{plateauU} the value of $\PP$ at $\delta_r$ is
+\[ \E\phi_T(h+\sqrt rZ)+\tfrac\beta2(1-r)-\tfrac\beta4(1-r^2)=F_\RS(T,h). \]
+Its $r$-derivative at fixed $(T,h)$ vanishes at the solution of \eqref{rg}, by \eqref{sandwich} and $G(r)=0$. The functions $m$ and $v$ on $[r,1]$ are $\tanh(\beta x)$ and $\beta\sech^2(\beta x)$. So $G(r)=0$ and $G'(r)=g$, where $g$ is defined by \eqref{rg} also for $h=0$, $r=0$.
+
+\begin{proposition}\label{prop:RS}
+If $T\ge1$, then $\mu_{T,h}=\delta_r$ and $F=F_\RS$. For every $T_0\ge1$ and $h_0\ne0$ the same holds in a neighborhood of $(T_0,h_0)$.
+\end{proposition}
+\begin{proof}
+Consider $G$ for the measure $\delta_r$. For $t\in(r,1]$ we have $v=\beta(1-M_t^2)$, so
+\[ G'(t)=\beta^2\E(1-M_t^2)^2-1 . \]
+If $\beta\le1$ this is negative, so $G<0$ on $(r,1]$. If $h\ne0$ the bound also holds at $t=r$, that is, $G'(r)<0$. On $[0,r]$ the function $G$ is convex with $G(r)=0$ and $G'(r)<0$, hence $G>0$ on $[0,r)$. So $\Gamma$ has its unique minimum at $r$ and Lemma \ref{lem:opt} applies. If $h_0\ne0$, then at $(T_0,h_0)$ we have $G'<0$ on the compact interval $[r,1]$. This persists for $(T,h)$ near $(T_0,h_0)$ by continuity, and the same argument applies.
+\end{proof}
+
+This proves that $F$ is analytic near $(T,h)$ if $T\ge1$ and $h\ne0$, and it gives $F(T,0)=T\log2+\frac1{4T}$ for $T\ge1$. It remains to study $h=0$.
+
+\subsection{The radius of convergence is zero}\label{sec:radius}
+Let $T>1$ and put $b=\beta^2<1$, $y=\beta h$, $z=\beta^2r$ and
+\[ P(y)=\beta F(T,y/\beta). \]
+Here $F=F_\RS$ by Proposition \ref{prop:RS}, or by Lemma \ref{lem:GT} without the Parisi formula.
+By \eqref{rg}, \eqref{FRS} and the stationarity in $r$,
+\begin{equation}\label{zeq}
+ z=b\,\E\tanh^2(y+\sqrt zZ),\qquad P'(y)=\E\tanh(y+\sqrt zZ).
+\end{equation}
+
+\emph{Smoothness.} For a function $f$ with bounded derivatives, $\Phi_f(y,z)=\E f(y+\sqrt zZ)$ satisfies $\partial_z\Phi_f=\frac12\partial_y^2\Phi_f$. So all its partial derivatives are continuous on $\{z\ge0\}$. For each $j$ it extends to a $C^j$ function near $(0,0)$ by reflection: put $\Phi_f(y,z)=\sum_{p=1}^{j+1}c_p\Phi_f(y,-pz)$ for $z<0$, where $\sum_pc_p(-p)^k=1$ for $0\le k\le j$. The $z$-derivative of $z-b\,\Phi_{\tanh^2}(y,z)$ at the origin is $1-b>0$. The implicit function theorem gives a $C^j$ solution $z(y)$ near $0$ with $z(y)=\frac b{1-b}y^2+O(|y|^3)$. It is positive for small $y\ne0$, so it is the solution of \eqref{zeq}. Hence $P$ is infinitely differentiable at $0$. It is even.
+
+\emph{The Taylor coefficients.} The Taylor series of $\Phi_f$ at the origin is obtained if one expands $f$ in powers and takes Gaussian moments term by term. Let $\sum_kz_ky^{2k}$ be the Taylor series of $z(y)$. Substitute $y=iu$ and put $V(u)=-\sum_kz_k(iu)^{2k}$. Since odd Gaussian moments vanish, \eqref{zeq} becomes an identity between formal power series in $u$:
+\begin{equation}\label{tan}
+ V=b\,\E\tan^2(u+\sqrt VZ),\qquad \tfrac1i\,P'(iu)=\E\tan(u+\sqrt VZ).
+\end{equation}
+Only integer powers of $V$ occur here, and the expectations are taken term by term. All coefficients of $\tan$ and $\tan^2$ are nonnegative, because $\tan'=1+\tan^2$. The first equation reads $V=b(u^2+V+\cdots)$. Move the term $bV$ to the left and divide by $1-b$. By induction on the degree all coefficients of $V$ are nonnegative, and the coefficient of $u^2$ is $b/(1-b)$. Write $\tan x=\sum_kc_kx^{2k+1}$. The partial fraction expansion of the tangent gives
+\[
+ c_k=\sum_{j\ge0}\frac{8\cdot4^k}{((2j+1)\pi)^{2k+2}}\ge2\Big(\frac2\pi\Big)^{2k+2}.
+\]
+In $\E\tan(u+\sqrt VZ)$ all coefficients are sums of nonnegative terms. One of the terms of degree $2k+1$ comes from $c_k\E(u+\sqrt VZ)^{2k+1}$ if we choose $2k$ Gaussian factors and only the leading term of $V$. Hence
+\begin{equation}\label{lower}
+ \big|[y^{2k+1}]P'\big|\ge c_k\,(2k+1)\,(2k-1)!!\,\Big(\frac b{1-b}\Big)^k=c_k\,(2k+1)!!\,\Big(\frac b{1-b}\Big)^k .
+\end{equation}
+By Stirling's formula this is at least $(c\sqrt k)^{2k}$ for $k\ge1$ with a constant $c>0$. For $n\ge2$ we have $[h^n]F=T\beta^n[y^{n-1}]P'/n$, and $[h^2]F=\beta/2$. This gives the lower bound in Theorem \ref{thm:high}(b). The upper bound is proved in Section \ref{sec:remainder}. In particular the Taylor series has radius zero, so $F$ is not analytic at $(T,0)$ for $T>1$.
+
+\subsection{The critical temperature}
+Let $T=1$ and $h\to0$, $h\ne0$. Any limit point $\bar r$ of $r$ satisfies $\bar r=\E\tanh^2(\sqrt{\bar r}Z)$, so $\bar r=0$, because $\tanh^2x<x^2$ for $x\neq0$. With $X=h+\sqrt rZ$ and $\tanh^2x=x^2-\frac23x^4+O(x^6)$ the equation $r=\E\tanh^2X$ becomes
+\[ h^2=2r^2+O(h^4+h^2r+r^3) . \]
+So $r=|h|/\sqrt2+O(h^2)$. Expand $F_h=\E\tanh X$ with $\tanh x=x-\frac13x^3+\frac2{15}x^5+O(|x|^7)$. We have $\E X^3=h^3+3hr$ and $\E X^5=O(|h|^3)$. Hence
+\[ F_h(1,h)=h-hr+O(|h|^3)=h-\frac{h|h|}{\sqrt2}+O(|h|^3). \]
+Integration proves Theorem \ref{thm:high}(c), and $F$ is not analytic at $(1,0)$. Theorem \ref{thm:high} is proved, up to the upper bound in (b).
+
+\section{Zeros in the complex magnetic field}\label{sec:zeros}
+Let $P_N(y)=\frac1N\log Z_N(y)$ for real $y$, and $P(y)=\beta F(T,y/\beta)$. Then $|P_N'|\le1$, and almost surely $P_N\to P$ uniformly on compact sets.
+
+\subsection{A singularity forces a positive fraction of zeros}
+We have $Z_N(y)=e^{-Ny}Q_N(e^{2y})$, where $Q_N$ is a polynomial of degree $N$ with positive coefficients. Let $e^{2w_1},\dots,e^{2w_N}$ be its roots, with $|\operatorname{Im}w_i|\le\pi/2$. For real $y_0$ and $R<\pi/2$, $n_N(y_0,R)$ is the number of $i$ with $|w_i-y_0|<R$. Put $\omega_i=w_i-y_0$. For real $x$,
+\begin{equation}\label{fact}
+ P_N(y_0+x)=K_N-x+\frac1N\sum_{i=1}^N\log\big|e^{2x}-e^{2\omega_i}\big|
+\end{equation}
+with a real number $K_N$. We separate the \emph{outer} roots, $|\omega_i|\ge R$, from the \emph{inner} roots, $|\omega_i|<R$.
+
+On the strip $|\operatorname{Im}\omega|\le\pi/2$ the function $1-e^{2\omega}$ vanishes only at $\omega=0$. So there is an absolute $c_1>0$ with $|1-e^{2\omega}|\ge c_1R$ for $|\omega|\ge R$, if $R\le1$. Choose an absolute $c_0>0$ such that $|e^{2x}-1|\le\frac12c_1R$ for complex $|x|\le c_0R$. For an outer root, the function
+\begin{equation}\label{outer}
+ \kappa_i(x)=\log\Big(1+\frac{e^{2x}-1}{1-e^{2\omega_i}}\Big),\qquad |x|\le c_0R,
+\end{equation}
+is holomorphic with $|\kappa_i|\le1$, and $\log|e^{2x}-e^{2\omega_i}|=\log|1-e^{2\omega_i}|+\operatorname{Re}\kappa_i(x)$ for real $x$.
+
+\begin{proof}[Proof of Theorem \ref{thm:zeros}(a)]
+Fix an outcome for which $P_N\to P$ uniformly on compact sets. Let $R\le1$, and suppose that $n_N(y_0,R)/N\to0$ along a subsequence, with $y_0=h_0/T$. An inner root contributes to \eqref{fact} a function of $x$ whose $L^1$ norm on $I=[-c_0R,c_0R]$ is at most a constant $C_R$, because $|e^{2x}-e^{2\omega}|\asymp|x-\omega|$ for $|x|,|\omega|\le1$. So the inner roots contribute a function that tends to zero in $L^1(I)$. Let $\kappa^{(N)}$ be $\frac1N$ times the sum of the $\kappa_i$ over the outer roots. It is holomorphic and bounded by $1$ on $|x|<c_0R$. Then
+\[ P_N(y_0+x)=K_N'-x+\operatorname{Re}\kappa^{(N)}(x)+o(1)\quad\text{in }L^1(I), \]
+with real constants $K_N'$, which are therefore bounded. Along a further subsequence $K_N'$ converges, and $\kappa^{(N)}$ converges locally uniformly to a holomorphic function. So $P(y_0+x)$ is the real part of a holomorphic function near $x=0$, hence real analytic at $x=0$. This contradicts the hypothesis. So $\liminf_N n_N(y_0,R)/N>0$ for every $R\le1$, and then for every $R$.
+\end{proof}
+
+The rest of this section proves Theorem \ref{thm:zeros}(b) and the upper bound in Theorem \ref{thm:high}(b). Fix $T>1$ and $b=\beta^2<1$. Let $z(y)$ be the solution of \eqref{zeq}.
+
+\subsection{Coefficients and remainder}\label{sec:remainder}
+Let $P_{[n]}$ be the Taylor polynomial of $P$ at $0$ of degree $n$.
+
+\begin{lemma}\label{lem:rem}
+There are $c,C>0$, depending on $T$, such that for all $n\ge2$
+\begin{equation}\label{upper}
+ \big|[y^n]P\big|\le(C\sqrt n)^n,\qquad |P(y)-P_{[n]}(y)|\le(C\sqrt n\,|y|)^{n+1}\quad\text{for real }|y|\le c/\sqrt n .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The idea is to truncate the functions in \eqref{zeq} to polynomials and to solve the truncated equation in a complex disk of radius of order $1/\sqrt n$. For $f=\tanh^2$ or $f=\log(2\cosh)$ put
+\[ \Pi^f(y,z)=\sum_{j=0}^n\frac{f^{(j)}(0)}{j!}\,\E(y+\sqrt zZ)^j, \]
+a polynomial in $y$ and $z$. By Cauchy's estimate in a strip, $\sup_{x\in\R}|f^{(j)}(x)|/j!\le C^j$ for $j\ge1$.
+
+Fix a number $\Lambda>1$ with $b(1+\Lambda)<\Lambda$. For $a>0$ consider the polydisk $|y|\le a/\sqrt n$, $|z|\le\Lambda a^2/n$. There, for $1\le j\le n$,
+\begin{equation}\label{mom}
+ \big|\E(y+\sqrt zZ)^j\big|\le\Big(\frac a{\sqrt n}\Big)^j\E\big(1+\sqrt\Lambda|Z|\big)^j\le\Big(C'a\sqrt{j/n}\Big)^j .
+\end{equation}
+For $j\ge4$ we have $(j/n)^{j/2}\le(j/n)^2$. So the terms with $j\ge4$ of $\Pi^{\tanh^2}$ add up to at most $C''a^4/n^2$ if $a$ is small. The $z$-derivative of $\E(y+\sqrt zZ)^j$ is $\frac{j(j-1)}2\E(y+\sqrt zZ)^{j-2}$. So the $z$-derivatives of these terms add up to at most $C''a^2/n$. Since $\tanh^2x=x^2+O(x^4)$, we get
+\[ \Pi^{\tanh^2}(y,z)=y^2+z+O(a^4/n^2),\qquad \partial_z\Pi^{\tanh^2}(y,z)=1+O(a^2/n). \]
+For small $a$, depending only on $b$ and $\Lambda$, the map $z\mapsto b\,\Pi^{\tanh^2}(y,z)$ sends the disk $|z|\le\Lambda a^2/n$ into itself and is a contraction with factor less than $(1+b)/2$. Let $\hat z(y)$ be its fixed point. It is holomorphic for $|y|<a/\sqrt n$, and so is
+\[ \hat P(y)=\Pi^{\log(2\cosh)}(y,\hat z(y))+\frac b4\Big(1-\frac{\hat z(y)}b\Big)^2, \]
+which is bounded by a constant that does not depend on $n$.
+
+Now let $y$ be real with $|y|\le a/\sqrt n$. From $\tanh^2x\le x^2$ and \eqref{zeq} we get $0\le z(y)\le\frac b{1-b}y^2$, so $z(y)$ lies in the disk, because $\Lambda>b/(1-b)$. By Taylor's theorem, for both functions $f$,
+\[ \big|\E f(y+\sqrt{z(y)}Z)-\Pi^f(y,z(y))\big|\le C^{n+1}\E|y+\sqrt{z(y)}Z|^{n+1}\le(C\sqrt n|y|)^{n+1}. \]
+By the contraction property, $|z(y)-\hat z(y)|\le(C\sqrt n|y|)^{n+1}$ with a new $C$. The $z$-derivative of $\Pi^{\log(2\cosh)}$ is bounded on the polydisk by the same computation. Since $P(y)=\E\log2\cosh(y+\sqrt zZ)+\frac b4(1-z/b)^2$ at $z=z(y)$, we conclude that
+\begin{equation}\label{hatP}
+ |P(y)-\hat P(y)|\le(C\sqrt n\,|y|)^{n+1}\qquad\text{for real }|y|\le a/\sqrt n .
+\end{equation}
+So $P$ and $\hat P$ have the same Taylor coefficients up to degree $n$. Cauchy's estimate for $\hat P$ on $|y|<a/\sqrt n$ gives $|[y^j]\hat P|\le C(\sqrt n/a)^j$ for all $j$. For $j=n$ this is the first bound in \eqref{upper}. For $j>n$ it bounds the difference between $\hat P$ and $P_{[n]}$, if $|y|\le a/(2\sqrt n)$. Together with \eqref{hatP} this gives the second bound.
+\end{proof}
+
+Theorem \ref{thm:high}(b) follows from \eqref{lower}, \eqref{upper} and $F(T,h)=TP(\beta h)$.
+
+\subsection{The error at finite size}
+\begin{lemma}\label{lem:GT}
+There is a constant $C$, depending on $T>1$, such that $|\E P_N(y)-P(y)|\le C/N$ for all real $y$. Almost surely, for all large $N$,
+\begin{equation}\label{rate}
+ \sup_{|y|\le1}|P_N(y)-P(y)|\le N^{-1/4}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+This is the quadratic replica coupling argument of Guerra and Toninelli \cite{GT}, with a field. We do not use the Parisi formula. Fix $y$, let $r=z(y)/b$, and define $P(y)$ by the replica-symmetric expression. Let $W$ be the symmetric Gaussian matrix with independent entries for $i\le j$, of variance $1/N$ off the diagonal and $2/N$ on the diagonal. The diagonal adds to the exponent the constant $\frac\beta2\sum_iW_{ii}$ of mean zero, so it does not change $\E P_N$. For $\tau\in[0,1]$ consider the exponent
+\[ \sqrt\tau\,\tfrac\beta2\,\sigma^{\mathsf T}W\sigma+\sqrt{1-\tau}\,\sqrt{br}\sum_iz_i\sigma_i+y\sum_i\sigma_i \]
+with independent standard normal $z_i$. The covariance of its random part at two configurations with overlap $\rho=\sigma\cdot\sigma'/N$ is $Nb(\tau\frac{\rho^2}2+(1-\tau)r\rho)$, with $\tau$-derivative $\frac{Nb}2((\rho-r)^2-r^2)$. Let $p(\tau)$ be the expected log partition function divided by $N$. Let $A(\tau)=\E\avg{(R_{12}-r)^2}$ for the overlap $R_{12}$ of two independent samples in the same disorder. Gaussian differentiation gives
+\begin{equation}\label{pprime}
+ p'(\tau)=\frac b4\big((1-r)^2-A(\tau)\big).
+\end{equation}
+Let $p_2(\tau,\lambda)$ be the expected log partition function of a pair $(\sigma^1,\sigma^2)$ with the additional exponent $\frac{N\lambda}2(R_{12}-r)^2$, divided by $2N$. In its $\tau$-derivative the pair gives the terms $(1-r)^2$, twice, and $(R_{12}-r)^2$, twice. A second independent pair gives four terms $-(\,\cdot\,-r)^2\le0$. The constants $-r^2$ cancel. So
+\[ \partial_\tau p_2\le\frac b4(1-r)^2+\frac b4\E\avg{(R_{12}-r)^2}_\lambda=\frac b4(1-r)^2+b\,\partial_\lambda p_2 . \]
+Take $\lambda=(1-b)/2$ and integrate along the line $\tau'\mapsto(\tau',\lambda+b(\tau-\tau'))$. With \eqref{pprime} this gives
+\[ p_2(\tau,\lambda)-p(\tau)\le p_2(0,\lambda+b\tau)-p(0)+\frac b4\int_0^\tau A . \]
+At $\tau=0$ the sites are independent. By Jensen's inequality, with $\lambda'=\lambda+b\tau<1$,
+\[ p_2(0,\lambda')-p(0)\le\frac1{2N}\log\E\avg{e^{N\lambda'(R_{12}-r)^2/2}}_{\tau=0} . \]
+Under $\E\avg{\cdot}_{\tau=0}$ the products $\sigma^1_i\sigma^2_i$ are independent signs with mean $\E\tanh^2(y+\sqrt{br}Z)=r$. We have $e^{N\lambda'x^2/2}=\E e^{\sqrt{N\lambda'}xZ}$, and a sign $\epsilon$ of mean $r$ satisfies $\E e^{u(\epsilon-r)}\le e^{u^2/2}$. So the expectation is at most $\E e^{\lambda'Z^2/2}=(1-\lambda')^{-1/2}\le(2/(1-b))^{1/2}$. Since $p_2$ is convex in $\lambda$ with $p_2(\tau,0)=p(\tau)$ and $\partial_\lambda p_2(\tau,0)=A(\tau)/4$, we obtain
+\[ \frac\lambda4A(\tau)\le\frac CN+\frac b4\int_0^\tau A . \]
+Gronwall's inequality gives $A\le C/N$. Integrate \eqref{pprime} over $[0,1]$. Since $p(0)=\E\log2\cosh(y+\sqrt{br}Z)$, this proves the first claim. In particular $F=F_\RS$ for $T>1$.
+
+As a function of the standard normal variables $g_{ij}$, $P_N(y)$ has Lipschitz constant at most $\beta/\sqrt{2N}$. By Gaussian concentration $|P_N(y)-\E P_N(y)|\le\frac14N^{-1/4}$ outside an event of probability at most $2e^{-c\sqrt N}$. Apply this at the points of a mesh of width $N^{-1}$ in $[-1,1]$, use $|P_N'|\le1$, $|P'|\le1$ and the Borel--Cantelli lemma. This proves \eqref{rate}.
+\end{proof}
+
+\subsection{Counting zeros in small disks}
+\begin{proof}[Proof of Theorem \ref{thm:zeros}(b)]
+Let $n\ge2$ be even, $R=K/\sqrt n$, and use real $x=au/\sqrt n$ with $|u|\le1$. The numbers $a\in(0,1)$ (small) and $K$ (large) will be fixed below and do not depend on $n$. Constants $C,C_i,c_i$ do not depend on $a,K,n$. The idea is that the Taylor polynomial $P_{[2n]}$ has a large coefficient of degree $n$, that the outer roots contribute almost a polynomial of degree less than $n$, and that therefore the inner roots must account for the difference.
+
+\emph{A lower bound.} For a polynomial $Q$ of degree at most $2n$,
+\begin{equation}\label{leg}
+ |[u^n]Q|\le C_1^n\int_{-1}^1|Q(u)|\dd u .
+\end{equation}
+Indeed, expand $Q$ in Legendre polynomials. They are bounded by $1$ on $[-1,1]$, have squared norms $2/(2j+1)$, and by the three-term recurrence the absolute values of the coefficients of the $j$-th one add up to at most $3^j$. The polynomial $u\mapsto P_{[2n]}(au/\sqrt n)$ has a coefficient of $u^n$ of size at least $(c_2a)^n$ by \eqref{lower}. A polynomial of degree less than $n$ has none. So by \eqref{leg} its $L^1$ distance on $[-1,1]$ to every polynomial of degree less than $n$ is at least $(c_3a)^n$.
+
+\emph{Upper bounds.} We compare $P_{[2n]}(x)$ with a polynomial of degree less than $n$ in four steps.
+\begin{enumerate}
+\item[(i)] $|P-P_{[2n]}|\le(C_4a)^{2n+1}$ for $|u|\le1$, by \eqref{upper}, if $a$ is small.
+\item[(ii)] $|P_N-P|\le N^{-1/4}$ for all large $N$, by \eqref{rate}.
+\item[(iii)] In \eqref{fact} with $y_0=0$, the constant, the term $-x$ and the outer roots give the real part of a function that is holomorphic for $|x|<c_0R=c_0K/\sqrt n$. After subtraction of a constant and of $-x$ it is bounded by $1$ there. Its Taylor polynomial of degree $n-1$ differs from it by at most $2(a/(c_0K))^n$ for $|x|\le a/\sqrt n$, if $a/(c_0K)\le\frac12$.
+\item[(iv)] For an inner root $\omega$ we have $\big|\log|e^{2x}-e^{2\omega}|\big|\le C+\big|\log|x-\omega|\big|$. With $x=au/\sqrt n$, the $L^1$ norm in $u\in[-1,1]$ is at most $C_{a,K}+\log n$.
+\end{enumerate}
+Together, for all large $N$ and all even $n$ with $K/\sqrt n\le1$,
+\[ (c_3a)^n\le2(C_4a)^{2n+1}+2N^{-1/4}+4\Big(\frac a{c_0K}\Big)^n+(C_{a,K}+\log n)\frac{n_N(0,K/\sqrt n)}N . \]
+Choose $a$ so small that $2(C_4a)^{2n+1}\le\frac18(c_3a)^n$ for all $n\ge2$, and then $K$ so large that $4(a/(c_0K))^n\le\frac18(c_3a)^n$. There is $c_5>0$ such that $2N^{-1/4}\le\frac18(c_3a)^n$ for all $n\le c_5\log N$, if $N$ is large. So for all these even $n$ with $K/\sqrt n\le1$,
+\[ n_N(0,K/\sqrt n)\ge N\,\frac{(c_3a)^n}{2(C_{a,K}+\log n)}\ge Ne^{-C_6n}. \]
+Given $R$, let $n$ be the smallest even integer with $n\ge K^2/R^2$. If $R\le R_0$ with $R_0$ small, then $n\le2K^2/R^2$, and $n\le c_5\log N$ if $R\ge A/\sqrt{\log N}$ with $A^2=2K^2/c_5$. Since $K/\sqrt n\le R$, we get $n_N(0,R)\ge Ne^{-2C_6K^2/R^2}$.
+\end{proof}
+
+\section{The de Almeida--Thouless line}\label{sec:line}
+\subsection{The line is an analytic graph}
+This subsection does not use (S). By symmetry let $h>0$. Recall $r$ and $g$ from \eqref{rg}. Put $y=\beta h$, $z=\beta^2r$ and $X=y+\sqrt zZ$, so that
+\begin{equation}\label{yz}
+ z=\beta^2\,\E\tanh^2X,\qquad g=\beta^2\,\E\sech^4X-1 .
+\end{equation}
+
+\begin{proposition}\label{prop:line}
+If $T\ge1$, then $g<0$ for all $h>0$. If $0<T<1$, there is a number $h_\AT(T)>0$ such that $g>0$ for $0<h<h_\AT(T)$ and $g<0$ for $h>h_\AT(T)$. At $h=h_\AT(T)$ one has $\partial_hg<0$ and $h<\beta r$. The function $h_\AT$ is analytic on $(0,1)$, and $h_\AT(T)\to0$ as $T\uparrow1$.
+\end{proposition}
+\begin{proof}
+For $\beta\le1$ clearly $g<0$. Let $\beta>1$ be fixed.
+
+\emph{Step 1: $y<z$ at a zero of $g$.} At such a point \eqref{yz} gives $\E\tanh^2X=z\,\E\sech^4X$. Fix $z$. As $y>0$ increases, the left side increases and the right side decreases. So it suffices that the left side is larger at $y=z$. For an even function $f$ and $y=z$, a change of measure gives $\E f(X)=e^{-z/2}\E[f(\sqrt zZ)\cosh(\sqrt zZ)]$. Put $S_j(z)=\E\sech^j(\sqrt zZ)$. At $y=z$,
+\[ \E\tanh^2X-z\E\sech^4X=1-e^{-z/2}S_1(z)-ze^{-z/2}S_3(z). \]
+Since $\sech''=\sech-2\sech^3$, we have $S_1'=\frac12S_1-S_3$, so $(e^{-z/2}S_1)'=-e^{-z/2}S_3$ and
+\[ 1-e^{-z/2}S_1(z)=\int_0^ze^{-u/2}S_3(u)\dd u>z\,e^{-z/2}S_3(z), \]
+because $e^{-u/2}S_3(u)$ is strictly decreasing.
+
+\emph{Step 2: $\partial_yg<0$ at a zero of $g$.} The derivative is taken along the solution $z=z(y)$ at fixed $\beta$. Let $\theta=z'(y)$. We have $\partial_y\E\tanh^2X=2\E[\tanh X\sech^2X]$ and $\partial_z\E\tanh^2X=\E\sech^4X-2\E[\tanh^2X\sech^2X]$. Differentiate the first equation in \eqref{yz} and use $\beta^2\E\sech^4X=1$. This gives
+\[ \theta=\frac{\E[\tanh X\sech^2X]}{\E[\tanh^2X\sech^2X]} . \]
+Given $|X|=x$, the conditional mean of $\tanh X$ is $\tanh x\tanh(xy/z)$, which by Step 1 is strictly between $0$ and $\tanh^2x$ for $x>0$. So $0<\theta<1$. With $f=\sech^4$, $f'=-4\tanh\sech^4$, the heat equation and an integration by parts,
+\begin{align*}
+ \beta^{-2}\frac{\D g}{\D y}&=\E f'(X)+\frac\theta2\E f''(X)=\E\Big[f'(X)\Big(1+\frac{\theta(X-y)}{2z}\Big)\Big]\\
+ &=-2\,\E\Big[\tanh X\sech^4X\Big(2-\frac{\theta y}z+\frac{\theta X}z\Big)\Big].
+\end{align*}
+Here $2-\theta y/z>1$, $\E[\tanh X\sech^4X]>0$ and $X\tanh X\ge0$. So the right side is negative.
+
+\emph{Step 3: end values.} The function $\E\tanh^2(\beta\sqrt rZ)/r$ is strictly decreasing in $r$ by \eqref{Dr} at $h=0$. It tends to $\beta^2>1$ as $r\downarrow0$ and is less than $1$ at $r=1$. So there is a unique $r_0\in(0,1)$ with $r_0=\E\tanh^2(\beta\sqrt{r_0}Z)$. The mean of $\tanh^2$ increases with $h$, so $r(T,h)\ge r_0$ for $h>0$, and $r(T,h)\to r_0$ as $h\downarrow0$. By the Gaussian Poincar\'e inequality, which is strict for functions that are not affine,
+\[ r_0=\Var\tanh(\beta\sqrt{r_0}Z)<\beta^2r_0\,\E\sech^4(\beta\sqrt{r_0}Z). \]
+So $g$ has a positive limit as $h\downarrow0$. As $h\to\infty$, $g\to-1$. Since $g$ has a negative derivative at each zero, it has exactly one zero $h_\AT(T)$ and changes sign there. The implicit function theorem gives analyticity in $T$. As $h\to\infty$, $g\to-1$ uniformly for $T\in[\frac12,1]$, and $g<0$ at $T=1$ for every $h>0$. So $h_\AT(T)$ has no limit point in $(0,\infty]$ as $T\uparrow1$.
+\end{proof}
+
+\subsection{Replica symmetry holds exactly up to the line}
+\begin{proposition}[\tagS]\label{prop:AT}
+Let $h\ne0$. If $g(T,h)\le0$, then $\mu_{T,h}=\delta_r$ and $F=F_\RS$. If $g(T,h)>0$, then $\ell<q$ and $F<F_\RS$.
+\end{proposition}
+\begin{proof}
+If the minimizer is a point mass $\delta_s$, then $s=\E M_s^2=\E\tanh^2(\beta(h+\sqrt sZ))$ by Lemma \ref{lem:opt}, so $s=r$. If $g>0$, then for $\delta_r$ we have $G(r)=0$ and $G'(r)=g>0$. So $\Gamma$ decreases to the right of $r$, and $\delta_r$ is not a minimizer. Hence $\ell<q$, and $F<\PP(a_{\delta_r})=F_\RS$ by uniqueness.
+
+Let $h>0$ and $O=\{(T,h):h>0,\ g<0\}$. By Proposition \ref{prop:line} this set is connected: it consists of the points with $T\ge1$ and the points above the graph of $h_\AT$, which is bounded on $[T_0,1)$ for each $T_0>0$. It contains the points with $T\ge1$, where $\ell=q$ by Proposition \ref{prop:RS}. Let $O'\subset O$ be the subset where $\ell<q$. By Lemma \ref{lem:cont} $O'$ is open. We claim that it is also closed in $O$. Let $(T_n,h_n)\in O'$ converge to $(T,h)\in O$ and suppose that $\ell=q=r$ at the limit. By Lemma \ref{lem:cont}, $\ell_n\to r$. By \eqref{contact}, $\E v^2=1$ at time $\ell_n$, and by \eqref{lip} this passes to the limit: $\beta^2\E\sech^4(\beta(h+\sqrt rZ))=1$, that is, $g(T,h)=0$. This is a contradiction. So $O'$ is open and closed in $O$ and not all of $O$, hence empty. Points with $g=0$ are limits of points of $O$, and $\ell=q$ there by Lemma \ref{lem:cont}.
+\end{proof}
+
+So $F$ is analytic at the points with $h\ne0$ and $g<0$. At a point of the line it is not. Otherwise $F-F_\RS$ would be analytic near this point and zero on the open set $g<0$, hence zero near the point, but it is negative where $g>0$. By Proposition \ref{prop:line} the same argument applies to the functions $h\mapsto F(T,h)$ and $h\mapsto F_\RS(T,h)$ at $h=\pm h_\AT(T)$. This proves part (a) of Theorem \ref{thm:atlas}.
+
+\section{Zero field below the critical temperature}\label{sec:axis}
+\begin{proposition}[\tagS]\label{prop:axis}
+Let $0<T<1$. There are $c,C>0$ and a function $s(h)>0$ with $s(h)\to0$ as $h\to0$ such that for small $h\ne0$
+\[ F(T,h)\le F(T,0)+\frac{h^2}2+Ch^4-c\,\frac{h^4}{s(h)} . \]
+The function $h\mapsto F(T,h)$ is not four times continuously differentiable at $h=0$.
+\end{proposition}
+\begin{proof}
+Let $a$ be the optimal coefficient at $h=0$, with its functions $U,m,v$, and let $[0,q]$ be the support. Here $q>0$: for $\delta_0$ one has $G'(0)=\beta^2-1>0$, which contradicts \eqref{opt}. By \eqref{contact} at $t=0$, $v(0,0)^2=1$, so $v(0,0)=1$. Let $A(s)=\int_0^sa\dd t$. Since $0\in\supp\mu$, $a>0$ on $(0,1]$ and $A(s)>0$ for $s>0$.
+
+For $0<s<q$ let $\tilde a=a\mathbf 1_{[s,1]}$. It corresponds to a probability measure, so $F(T,h)\le\PP_h(\tilde a)$ for every $h$. We denote by $\tilde m,\tilde v,\tilde G_h$ its functions at the field $h$. By \eqref{sandwich}, at the field $h$,
+\begin{equation}\label{gain}
+ \PP_h(\tilde a)\le\PP_h(a)-\frac12\int_0^sa(t)\,\tilde G_h(t)\dd t .
+\end{equation}
+
+\emph{A lower bound for $\tilde G_h$.} The coefficient $\tilde a$ vanishes on $[0,s]$. So there $\frac{\D^2}{\D t^2}\E\tilde M_t^2\ge0$ by \eqref{R}, and
+\[ \tilde G_h(t)\ge \tilde m(0,h)^2-t\,\big(1-\tilde v(0,h)^2\big),\qquad 0\le t\le s. \]
+Next, $\tilde v(0,0)=\E v(s,B_s)$, because $\tilde a=a$ on $[s,1]$. By \eqref{ito} at zero field, $1=v(0,0)=\E v(s,X_s)+\int_0^sa\,\E v^2\dd t$, and $|X_s-B_s|\le A(s)$. So $|\tilde v(0,0)-1|\le CA(s)$. Since $\tilde v(0,\cdot)$ is even with bounded second derivative, $\tilde v(0,x)\ge1-C(A(s)+x^2)$. By integration $\tilde m(0,h)\ge h(1-C(A(s)+h^2))$ for $h>0$. For $s$ and $h>0$ small we obtain
+\[ \tilde G_h(t)\ge\tfrac12h^2-CsA(s)\qquad(0\le t\le s). \]
+Let $s(h)$ be the solution of $CsA(s)=\frac14h^2$. It exists for small $h$ and tends to $0$ with $h$, because $sA(s)$ is continuous, strictly increasing and zero at $s=0$. With $s=s(h)$ we have $\tilde G_h\ge\frac14h^2$, and \eqref{gain} gives
+\[ F(T,h)\le\PP_h(a)-\frac{h^2}8A(s(h))=\PP_h(a)-\frac{h^4}{32\,C\,s(h)} . \]
+Finally $\PP_h(a)=F(T,0)+U(0,h)-U(0,0)=F(T,0)+\frac12h^2+O(h^4)$, because $U(0,\cdot)$ is even and $U_{xx}(0,0)=v(0,0)=1$. This proves the upper bound.
+
+\emph{Conclusion.} Let $m^{(h)},v^{(h)}$ belong to the minimizer at $(T,h)$. By Lemma \ref{lem:deriv}, $F_h(T,h)/h=\frac1h\int_0^hv^{(h)}(0,x)\dd x$. By Lemma \ref{lem:cont} and \eqref{lip} this tends to $v(0,0)=1$ as $h\to0$. If $F(T,\cdot)$ were four times continuously differentiable near $0$, then $F(T,h)=F(T,0)+\frac12h^2+O(h^4)$, because it is even. This contradicts the upper bound, since $s(h)\to0$.
+\end{proof}
+
+Pei's theorem \cite{Pei} gives the sharp form, with $s(h)$ of order $|h|^{2/3}$. The proof above uses from (S) only that $0$ is an accumulation point of the support, which gives $v(0,0)=1$.
+
+\section{Analyticity in the phase with broken symmetry}\label{sec:analytic}
+\subsection{The contact map}
+In this section $\ell<q$. Put $d=q-\ell$. We rescale the contact interval to $[0,1]$ and take as unknowns $\ell$, $d$ and the profile $b(u)=a(\ell+du)$, $0\le u\le1$. For $\omega=(T,h,\ell,d,b)$ with $d>0$, $\ell\ge0$, $\ell+d<1$ and $b\in C[0,1]$ let $a_\omega$ be the coefficient
+\begin{equation}\label{aomega}
+ a_\omega(t)=0\ \ (t<\ell),\qquad a_\omega(t)=b\big(\tfrac{t-\ell}d\big)\ \ (\ell\le t<\ell+d),\qquad a_\omega(t)=\beta\ \ (t\ge\ell+d).
+\end{equation}
+For a polynomial $f$ in $m,v,w,w_x,\dots$ let $\avg f_\omega(u)$ be the expectation of $f$ at time $\ell+du$, computed with $a_\omega$ and the field $h$. We consider $\avg f_\omega$ as an element of $C[0,1]$. Put
+\begin{equation}\label{map}
+ Q(\omega)=\frac{\avg{w^2}_\omega}{2\avg{v^3}_\omega}\in C[0,1],\qquad
+ \mathcal C(\omega)=\Big(b-Q(\omega),\ \avg{v^2}_\omega(0)-1,\ \avg{m^2}_\omega(0)-\ell\Big).
+\end{equation}
+By \eqref{contact}, the minimizer gives a zero of $\mathcal C$. Here $b$ extends continuously to $[0,1]$, because $Q$ is continuous. At zero field we fix $h=\ell=0$, the unknowns are $d$ and $b$, and the last component of $\mathcal C$ is identically zero and is omitted.
+
+\begin{lemma}\label{lem:analytic}
+Let $\omega_0$ be a real point with $d>0$, and either $\ell>0$, or $\ell=h=0$ fixed. The map $\omega\mapsto\avg f_\omega\in C[0,1]$ is real analytic near $\omega_0$. The derivative $D_bQ(\omega_0)$ is a compact operator on $C[0,1]$.
+\end{lemma}
+\begin{proof}
+\emph{The backward equation.} Put $x=\sqrt d\,\xi$ and $n(u,\xi)=m(\ell+du,\sqrt d\,\xi)$. Then \eqref{meq} becomes
+\begin{equation}\label{neq}
+ n_u=-\tfrac12n_{\xi\xi}-\sqrt d\,b\,n\,n_\xi,\qquad n(1,\xi)=\tanh(\kappa\xi),\qquad\kappa=\sqrt d/T .
+\end{equation}
+After this change of variables the heat operator contains no parameter. Let $\mathcal B_k$ be the complex Banach space of functions on $\R$ with bounded uniformly continuous derivatives up to order $k$. The map $\kappa\mapsto\tanh(\kappa\,\cdot)\in\mathcal B_k$ is holomorphic near each $\kappa_0>0$, because $\kappa\xi$ stays in a sector around the real axis where $\tanh$ is bounded and its derivatives decay exponentially. The integrated form of \eqref{neq} is
+\[ n(u)=P_{1-u}\tanh(\kappa\,\cdot)+\frac{\sqrt d}2\int_u^1b(z)\,\partial_\xi P_{z-u}[n(z)^2]\dd z . \]
+Its right side is polynomial in $(n,b,\sqrt d)$ and holomorphic in $\kappa$, with values in $C([0,1];\mathcal B_k)$, because $\norm{\partial_\xi P_u}\le u^{-1/2}$ on $\mathcal B_k$. Its derivative in $n$ is a Volterra operator with a kernel of norm at most $C(z-u)^{-1/2}$. The $j$-th power of this operator has norm at most $C^j/\Gamma(1+j/2)$. So the identity minus this operator is invertible. By the analytic implicit function theorem, $n$ is an analytic function of $(T,d,b)$ near the real solution of Lemma \ref{lem:reg}.
+
+\emph{The expectations.} Express $f$ through $n$ and its $\xi$-derivatives. This gives an analytic function with values in $C([0,1];\mathcal B_k)$ for every $k$, denoted $f(u,\xi)$. For $0\le s\le u\le1$ let $\Lambda(s;u)$ solve
+\[ \Lambda_s=-\tfrac12\Lambda_{\xi\xi}-\sqrt d\,b\,n\,\Lambda_\xi,\qquad\Lambda(u;u)=f(u,\cdot). \]
+By It\^o's formula $\Lambda(s;u)(\xi)$ is the conditional expectation of $f$ at time $u$, given that the rescaled diffusion is at $\xi$ at time $s$. In integrated form,
+\[ \Lambda(s;u)=P_{u-s}f(u)+\sqrt d\int_s^ub(z)\,P_{z-s}\big[n(z)\,\partial_\xi\Lambda(z;u)\big]\dd z . \]
+Since $P_u$ maps $\mathcal B_{k-1}$ to $\mathcal B_k$ with norm at most $C(1+u^{-1/2})$, this is again a linear Volterra equation, now on continuous functions of $(s,u)$ with values in $\mathcal B_k$. So $\Lambda$ is analytic in the parameters. For $t<\ell$ the coefficient is zero, so at time $\ell$ the diffusion has the law $N(h,\ell)$. If $\ell>0$, then $\avg f_\omega(u)$ is the integral of $\Lambda(0;u)$ against the density of $N(h/\sqrt d,\ell/d)$, which is an analytic function of $(h,\ell,d)$ with values in $L^1(\R)$. If $\ell=h=0$, then $\avg f_\omega(u)=\Lambda(0;u)(0)$. In both cases $\avg f_\omega$ is analytic.
+
+\emph{Compactness.} For real $\omega$, It\^o's formula and \eqref{meq} give
+\begin{equation}\label{timeder}
+ \avg f_\omega(u')-\avg f_\omega(u)=d\int_u^{u'}\big(\avg{f_0}_\omega(z)+b(z)\avg{f_1}_\omega(z)\big)\dd z
+\end{equation}
+with polynomials $f_0,f_1$ in $m$ and its derivatives. Both sides are analytic in $\omega$, so this holds in a complex neighborhood of $\omega_0$. Hence $Q$ maps a complex ball around $\omega_0$ into a bounded set of Lipschitz functions. By Cauchy's formula $D_bQ(\omega_0)k=\frac1{2\pi i}\oint\zeta^{-2}Q(b+\zeta k)\dd\zeta$, so $D_bQ(\omega_0)$ maps the unit ball of $C[0,1]$ into a bounded set of Lipschitz functions, which is relatively compact in $C[0,1]$.
+\end{proof}
+
+\subsection{The linearized equations have no kernel}
+\begin{proposition}[\tagS]\label{prop:analytic}
+Near every $(T,h)$ with $h\ne0$ and $g>0$, the quantities $\ell,q$ and $b$ are analytic functions of $(T,h)$, and $F$ is analytic. The same holds on the axis $h=0$ for $0<T<1$, as functions of $T$.
+\end{proposition}
+\begin{proof}
+Let $\omega$ belong to the minimizer. The derivative of $\mathcal C$ in the unknowns is the identity on $C[0,1]\times\R^2$ plus a compact operator, by Lemma \ref{lem:analytic}. At zero field the space is $C[0,1]\times\R$. So it is invertible if it has no kernel. Let $(\dot\ell,\dot d,\dot b)$ be in the kernel, with $\dot\ell=0$ at zero field, and put $\dot q=\dot\ell+\dot d$.
+
+\emph{A family of test coefficients.} For small $\eps>0$ let $\ell_\eps=\ell+\eps\dot\ell$, $d_\eps=d+\eps\dot d$, $q_\eps=\ell_\eps+d_\eps$, and let $b_\eps=Q(T,h,\ell_\eps,d_\eps,b+\eps\dot b)$. Then $b_\eps\ge0$ for small $\eps$, because the numerator in \eqref{map} is nonnegative and the denominator is positive near $\omega$. Moreover $b_\eps=b+\eps\dot b+o(\eps)$ uniformly, because the first component of $\mathcal C$ vanishes to first order. Let $a_\eps\geq 0$ be the coefficient \eqref{aomega} with the data $(\ell_\eps,d_\eps,b_\eps)$, and $G_\eps$ its function \eqref{G}. Since $\mathcal C=0$ to first order, we have, for $a_\eps$ and uniformly in $u$,
+\[ Q-b_\eps=o(\eps),\qquad G_\eps'(\ell_\eps)=o(\eps),\qquad G_\eps(\ell_\eps)=o(\eps). \]
+At zero field the last relation is $G_\eps(0)=0$. By \eqref{R}, $G_\eps''=2\,\E v^3\,(Q-b_\eps)=o(\eps)$ on the contact interval. So $G_\eps=o(\eps)$ on $[\ell_\eps,q_\eps]$ and $G'_\eps=o(\eps)$ there.
+
+\emph{The quadratic bound.} Put $k_\eps=a_\eps-a$. It vanishes outside the smallest interval $I_\eps$ that contains $[\ell,q]$ and $[\ell_\eps,q_\eps]$. It is $O(\eps)$ on the intersection of these two intervals, because $b$ is Lipschitz, and bounded on the rest of $I_\eps$, which has length $O(\eps)$. On $I_\eps$ both $G$ and $G_\eps$ are $o(\eps)$: on their contact intervals this was shown, and outside, at distance $O(\eps)$, it follows because $G''$ and $G''_\eps$ are bounded. So $\int k_\eps(G_\eps-G)\dd t=o(\eps^2)$. With $D_\eps=\int k_\eps M_t\dd t$, inequality \eqref{strict2} gives
+\begin{equation}\label{quad}
+ \E\big[\phi_T(X_1+D_\eps)-\phi_T(X_1)-\phi_T'(X_1)D_\eps\big]=o(\eps^2).
+\end{equation}
+
+\emph{The limit.} As $\eps\downarrow0$ the measures $k_\eps(t)\dd t/\eps$ converge weakly to
+\begin{equation}\label{eta}
+ \eta=\Big(\dot b(u)-b'(u)\,\frac{\dot\ell+u\dot d}d\Big)\Big|_{u=(t-\ell)/d}\mathbf 1_{(\ell,q)}(t)\dd t-b(0)\,\dot\ell\,\delta_\ell-(\beta-b(1))\,\dot q\,\delta_q .
+\end{equation}
+The first term is the change of the profile, transported to the moved interval. Here $b$ is continuously differentiable by \eqref{contact} and \eqref{timeder}. The two atoms come from the moved jumps of $a$: a jump of height $j$ that moves to the right by $\eps\dot x$ changes $a$ by $-j$ on an interval of length $\eps\dot x$. So $D_\eps/\eps\to D_*=\int M_t\,\eta(\D t)$ almost surely, and $|D_\eps|/\eps$ is bounded. We have $\phi_T(x+\delta)-\phi_T(x)-\phi_T'(x)\delta\ge c(x)\delta^2$ for $|\delta|\le1$ with $c(x)>0$ continuous. Divide \eqref{quad} by $\eps^2$ and let $\eps\to0$. We obtain $D_*=0$ almost surely. By \eqref{ito} the variance of $D_*$ is
+\[ \int_0^q\eta([t,q])^2\,\E v_t^2\dd t . \]
+Since $\E v^2>0$, $\eta([t,q])=0$ for almost all $t\in(0,q)$, so $\eta$ vanishes on $(0,q]$. By (S), $b(1)=\beta\mu([0,q))<\beta$. So $\eta(\{q\})=0$ gives $\dot q=0$. If $h\ne0$, then $\ell>0$ and $b(0)=Q(0)>0$, since $X_\ell$ has a positive density and $w(\ell,\cdot)\not\equiv0$ by \eqref{wneg}. So $\eta(\{\ell\})=0$ gives $\dot\ell=0$. In all cases $\dot\ell=\dot d=0$, and then $\dot b=0$.
+
+\emph{Conclusion.} By the implicit function theorem the zeros of $\mathcal C$ near $\omega$ form an analytic graph over a neighborhood of $(T,h)$, respectively of $T$. By Lemma \ref{lem:cont} the endpoints of the minimizer are continuous. Its profile $b=Q$ is then continuous in $C[0,1]$, by \eqref{contact} and the remark after \eqref{R}. So the minimizer lies on this graph. By Lemma \ref{lem:deriv},
+\[ F_h=\avg m_\omega(0),\qquad F_T=\avg{\Hb(m)}_\omega(1)-\frac{(1-q)^2}{4T^2}. \]
+The first is analytic by Lemma \ref{lem:analytic}. So is the second: at $u=1$ the function $\Hb(\tanh(\kappa\xi))=\log(2\cosh\kappa\xi)-\kappa\xi\tanh\kappa\xi$ is also holomorphic in $\kappa$ with values in $\mathcal B_k$, and the proof of Lemma \ref{lem:analytic} applies to it. Hence $F$ is analytic.
+\end{proof}
+
+With Propositions \ref{prop:RS}, \ref{prop:AT}, \ref{prop:axis} and Section \ref{sec:high} this determines the singular set. It proves Theorem \ref{thm:atlas} except for part (b) and the expansion at $T=1$ in part (d).
+
+\section{The order of the transition}\label{sec:order}
+At the de Almeida--Thouless line the contact interval shrinks to a point, $d\to0$. The map $\mathcal C$ is not analytic at $d=0$, but we show that it is smooth up to $d=0$ from the right. This is enough for an implicit function theorem at the boundary.
+
+\subsection{Smoothness down to \texorpdfstring{$d=0$}{d=0}}
+For $\omega=(T,h,\ell,d,b)$ with $d\ge0$ put $n(u,x)=m(\ell+du,x)$, now without rescaling of $x$. It solves
+\begin{equation}\label{nd}
+ n_u=-d\,\big(\tfrac12n_{xx}+b\,n\,n_x\big),\qquad n(1,x)=\tanh(\beta x).
+\end{equation}
+This equation makes sense at $d=0$, where $n(u,x)=\tanh(\beta x)$ for all $u$. So $\avg f_\omega$ is defined at $d=0$ as well.
+
+We say that a function on the closed half-space $\{d\ge0\}$ is $C^j$ if it is $C^j$ in the sense of Fr\'echet, with one-sided derivatives in $d$ at $d=0$, and all derivatives up to order $j$ are continuous on $\{d\ge0\}$.
+
+\begin{lemma}\label{lem:smooth}
+For every $j$ and every polynomial $f$ in $m$ and its derivatives, the map $\omega\mapsto\avg f_\omega\in C[0,1]$ is $C^j$ on $\{d\ge0\}$ near each real point with $d=0$ and $\ell>0$. The same holds with $\ell=h=0$ fixed.
+\end{lemma}
+\begin{proof}
+\emph{Step 1: a linear estimate that is uniform in $d$.} Let $0\le d\le1$, and let $\psi$ solve
+\begin{equation}\label{lin}
+ \psi_u=-d\,\big(\tfrac12\psi_{xx}+\alpha \psi_x+\gamma \psi\big)-\Sigma\qquad(0\le u\le1),
+\end{equation}
+where all $x$-derivatives of $\alpha,\gamma,\Sigma$ and $\psi(1,\cdot)$ are bounded. We claim that for each $k$
+\begin{equation}\label{linest}
+ \sup_{u,x}|\partial_x^k\psi|\le C_k\sum_{i\le k}\Big(\sup_x|\partial_x^i\psi(1,x)|+\sup_{u,x}|\partial_x^i\Sigma|\Big),
+\end{equation}
+where $C_k$ depends only on bounds for the $x$-derivatives of $\alpha,\gamma$ up to order $k$, and not on $d$. For $k=0$ this follows from the representation
+\[ \psi(u,x)=\E\Big[e^{d\int_u^1\gamma}\psi(1,Y_1)+\int_u^1e^{d\int_u^z\gamma}\,\Sigma(z,Y_z)\dd z\Big],\qquad \D Y=d\,\alpha\dd z+\sqrt d\dd B,\quad Y_u=x, \]
+which is also correct for $d=0$. For $k\ge1$ differentiate \eqref{lin} $k$ times. The function $\partial_x^k\psi$ solves an equation \eqref{lin} with $\gamma+k\alpha_x$ in place of $\gamma$, and with $\Sigma$ replaced by $\partial_x^k\Sigma$ plus $d$ times products of derivatives of $\alpha,\gamma$ with $\partial_x^i\psi$, $i<k$. Induction on $k$ gives \eqref{linest}.
+
+\emph{Step 2: the backward equation.} All derivatives $\partial^k_xn$ are bounded, locally uniformly in $\omega$ and uniformly in $d\in[0,1]$, by Lemma \ref{lem:reg}. Let $\omega,\bar\omega$ be two parameter points, with solutions $n,\bar n$. Subtract the two equations \eqref{nd}. The difference $\psi=\bar n-n$ satisfies
+\[ \psi_u=-d\big(\tfrac12\psi_{xx}+b\bar n\psi_x+bn_x\psi\big)-\Big[(\bar d-d)\,\tfrac12\bar n_{xx}+(\bar d\bar b-db)\,\bar n\bar n_x\Big]. \]
+This is \eqref{lin} with $\alpha=b\bar n$ and $\gamma=bn_x$. By \eqref{linest}, $\partial_x^k\psi=O(|\bar\omega-\omega|)$ for every $k$. Next let $\dot n$ be the solution of the formally differentiated equation in the direction $\dot\omega=\bar\omega-\omega$. That is, \eqref{lin} with $\alpha=bn$, $\gamma=bn_x$,
+\[ \Sigma=\dot d\,\big(\tfrac12n_{xx}+b\,n\,n_x\big)+d\,\dot b\,n\,n_x, \]
+and terminal value $\dot T\,\partial_T\tanh(x/T)$. The function $\psi-\dot n$ solves an equation \eqref{lin} whose source and terminal value, with all their $x$-derivatives, are $O(|\bar\omega-\omega|^2)$. By \eqref{linest} so is $\partial_x^k(\psi-\dot n)$ for every $k$. So $\omega\mapsto n$ is differentiable on $\{d\ge0\}$, for the topology of uniform convergence of each $x$-derivative, and the derivative is $\dot n$. By \eqref{linest}, applied to differences, $\dot n$ is Lipschitz in $\omega$, uniformly for $|\dot\omega|\le1$.
+
+\emph{Step 3: higher derivatives.} Suppose that $\alpha,\gamma,\Sigma,\psi(1,\cdot)$ depend on $\omega$ and are $j$ times continuously differentiable in this topology. We show by induction on $j$ that the solution $\psi$ of \eqref{lin} is then $j$ times continuously differentiable. For $j=0$ this is \eqref{linest} for differences. For $j\ge1$ the argument of Step 2 shows that $\psi$ is differentiable in $\omega$, and that its derivative $\dot\psi$ solves an equation \eqref{lin} with the source $\dot\Sigma+\dot d(\frac12\psi_{xx}+\alpha \psi_x+\gamma \psi)+d(\dot\alpha \psi_x+\dot\gamma \psi)$. By the induction hypothesis this source is $j-1$ times continuously differentiable, and so is $\dot\psi$. The derivative $\dot n$ is such a solution, and its data are polynomials in $\omega,\dot\omega$, $n$ and its $x$-derivatives. By induction on $j$, $n$ is $j$ times continuously differentiable for every $j$. Each derivative in $d$ costs two $x$-derivatives, but all $x$-derivatives are available. This is where the smooth terminal value $\tanh(\beta x)$ is used.
+
+\emph{Step 4: the expectations.} For $0\le u\le1$ let $\Lambda(\cdot;u)$ solve $\Lambda_s=-d(\frac12\Lambda_{xx}+b\,n\,\Lambda_x)$ on $0\le s\le u$, with $\Lambda(u;u)=f(u,\cdot)$, where $f(u,x)$ is the given polynomial in the $x$-derivatives of $n$. This is again an equation of the form \eqref{lin} on a shorter interval, with constants in \eqref{linest} that do not depend on $u$. By Steps 2 and 3, $\Lambda(0;u)$ and all its $x$-derivatives are $C^j$ in $\omega$, uniformly in $u$. By It\^o's formula $\avg f_\omega(u)=\E\,\Lambda(0;u)(h+\sqrt\ell Z)$. Derivatives in $h$ and in $\ell>0$ act as $\partial_x$ and $\frac12\partial_x^2$ on $\Lambda(0;u)$. So $\avg f_\omega$ is $C^j$. If $\ell=h=0$ are fixed, then $\avg f_\omega(u)=\Lambda(0;u)(0)$.
+\end{proof}
+
+A $C^j$ function on $\{d\ge0\}$ extends to a $C^j$ function near $\{d=0\}$ by the reflection used in Section \ref{sec:radius}, that is, by $\sum_pc_p\Phi(\cdot,-pd)$ for $d<0$, with the other variables fixed. So the implicit function theorem can be applied to $\mathcal C$ at points with $d=0$, with $C^j$ dependence on the parameters.
+
+\subsection{The cubic law at the line}
+Let $h_1=h_\AT(T_1)$, $0<T_1<1$, be a point of the line; by symmetry we take $h>0$. Near this point we use the following quantities at the replica-symmetric solution $r=r(T,h)$, with $X=h+\sqrt rZ$, $m_*(x)=\tanh(\beta x)$, $v_*=m_*'$, $w_*=v_*'$ and all functions evaluated at $X$:
+\[
+ A=\frac{\E w_*^2}{2\,\E v_*^3},\qquad p=\frac A\beta,\qquad B_*=\E[m_*^2v_*],\qquad J_*=\E[v_*^3+m_*v_*w_*],\qquad k=(1-p)\,\E w_*^2 .
+\]
+Let $(T,h)$ with $g>0$ approach $(T_1,h_1)$. By Lemma \ref{lem:cont}, $\ell,q\to r$ and $d\to0$, and by \eqref{contact} the profile $b$ tends uniformly to the value of $A$ at $(T_1,h_1)$. In particular $p\le\frac58$ there, because $b(1)/\beta=\mu([0,q))<\frac58$ by (S). So $0<p<1$ and $k>0$ near $(T_1,h_1)$.
+
+\begin{proposition}[\tagS]\label{prop:cubic}
+Near $(T_1,h_1)$, on the side $g\ge0$, the functions $\ell$, $d$, $b$ and $F$ have continuous partial derivatives of every order up to the line. One has $g=kd+O(d^2)$ and
+\begin{equation}\label{K}
+ F-F_\RS=-K g^3+O(g^4),\qquad K=\frac{\beta\,p\,(1-p)}{12\,k^2}>0 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+\emph{First-order expansions.} Let $\omega$ have small $d\ge0$ and $\ell$ close to $r$, and let $\bar b=\int_0^1b\dd u$. By Lemma \ref{lem:smooth} we can expand at $d=0$. From \eqref{nd} and $\frac12m_*''=-\beta m_*v_*$,
+\begin{equation}\label{thin}
+ m(\ell,x)=m_*(x)+d\,(\bar b-\beta)\,m_*(x)v_*(x)+O(d^2),
+\end{equation}
+also after differentiation in $x$. At time $\ell$ the diffusion has the law $N(h,\ell)$. We have $\frac12(m_*^2)''=v_*^2-2\beta m_*^2v_*$ and $\frac12(v_*^2)''=w_*^2-2\beta(v_*^3+m_*v_*w_*)$. Since $\E m_*^2=r$ and $\E v_*^2=1+g$ at variance $r$,
+\begin{align}
+ \avg{m^2}_\omega(0)-\ell&=(g-2\beta B_*)(\ell-r)+2d(\bar b-\beta)B_*+O(d^2+|\ell-r|^2),\label{e1}\\
+ \avg{v^2}_\omega(0)-1&=g+(\E w_*^2-2\beta J_*)(\ell-r)+2d(\bar b-\beta)J_*+O(d^2+|\ell-r|^2).\label{e2}
+\end{align}
+
+\emph{Invertibility at $d=0$.} At $d=0$ the diffusion does not move and $Q(\omega)=\E w_*^2/(2\E v_*^3)$ at variance $\ell$. This does not depend on $b$. At $(T_1,h_1)$, where $g=0$, the point $\ell=r$, $d=0$, $b\equiv A$ is a zero of $\mathcal C$. A kernel vector $(\dot\ell,\dot d,\dot b)$ of the derivative satisfies, by \eqref{e1} and \eqref{e2},
+\[ -2\beta B_*\,\dot\ell-2(\beta-A)B_*\,\dot d=0,\qquad (\E w_*^2-2\beta J_*)\,\dot\ell-2(\beta-A)J_*\,\dot d=0 . \]
+Since $B_*>0$, the first equation gives $\beta\dot\ell=-(\beta-A)\dot d$, and the second becomes $\E w_*^2\,\dot\ell=0$. So $\dot\ell=0$ and, because $A<\beta$, $\dot d=0$. Then $\dot b=0$. The derivative is the identity plus an operator of finite rank, hence invertible. By the implicit function theorem the zeros of $\mathcal C$ near this point with $d\ge0$ are given by $C^j$ functions $\ell,d,b$ of $(T,h)$, for every $j$. For $g>0$ the minimizer is on this branch, because its data converge to the point $(r,0,A)$. By Lemma \ref{lem:deriv}, $F_h=\avg m_\omega(0)$ and $F_T=\avg{\Hb(m)}_\omega(1)-(1-q)^2/(4T^2)$. Lemma \ref{lem:smooth} also applies to $\Hb(m)$ at $u=1$, a smooth function with bounded derivatives. So $F$ is $C^{j+1}$ on the side $g\ge0$, up to the line. The neighborhood can depend on $j$. But the argument applies at each point of the line, and for $g>0$ the functions are analytic by Proposition \ref{prop:analytic}. So the derivatives of every order are continuous up to the line in one fixed neighborhood.
+
+\emph{The relation between $g$ and $d$.} For the minimizer the left sides of \eqref{e1}, \eqref{e2} vanish, and $\bar b=A+O(d+|\ell-r|)$, where $A$ is taken at the point $(T,h)$. As $g\to0$, \eqref{e1} gives $\ell-r=O(d)$, then \eqref{e2} gives $g=O(d)$, and then
+\begin{equation}\label{lr}
+ \ell-r=-(1-p)\,d+O(d^2),\qquad g=kd+O(d^2).
+\end{equation}
+
+\emph{The value.} Let $Y$ have the law $\mu$ and mean $\bar r$. Since $\mu([0,\ell+du])=b(u)/\beta=p+O(d)$, we have $\bar r=\ell+(1-p)d+O(d^2)=r+O(d^2)$ and $\Var Y=p(1-p)d^2+O(d^3)$. For $0\le\theta\le1$ let $\mu_\theta$ be the law of $Y_\theta=\bar r+\theta(Y-\bar r)$, and $G_\theta$ its function \eqref{G}. Its coefficient has the form \eqref{aomega} with the same profile $b$, with length $\theta d$ and left endpoint $\ell_\theta=\bar r+\theta(\ell-\bar r)=r-\theta(1-p)d+O(d^2)$. By \eqref{e2},
+\[ G_\theta'(\ell_\theta)=g-\theta(1-p)d\,(\E w_*^2-2\beta J_*)-2\theta d\,(\beta-A)J_*+O(d^2)=g-k\theta d+O(d^2). \]
+On the contact interval of $\mu_\theta$, \eqref{R} gives $G_\theta''=2\E v^3(Q-b)=O(d)$. So $G_\theta(t)=\text{const}+(g-k\theta d)(t-\bar r)+O(d^3)$ there. By \eqref{sandwich} and the uniform continuity of $\theta\mapsto G_\theta$, the function $\theta\mapsto\PP(a_{\mu_\theta})$ is differentiable, and moving each point $Y_\theta$ gives
+\[ \frac{\D}{\D\theta}\PP(a_{\mu_\theta})=-\frac\beta2\,\E\big[(Y-\bar r)\,G_\theta(Y_\theta)\big]=-\frac\beta2\,\theta\,\Var(Y)\,(g-k\theta d)+O(d^4). \]
+The constant does not contribute, because $\E(Y-\bar r)=0$. Integrate over $\theta\in[0,1]$ and use $g=kd+O(d^2)$:
+\[ F-\PP(a_{\delta_{\bar r}})=-\frac\beta2\Var(Y)\Big(\frac g2-\frac{kd}3\Big)+O(d^4)=-\frac{\beta\,p(1-p)}{12}\,d^2g+O(d^4). \]
+Finally $\PP(a_{\delta_{\bar r}})-F_\RS=O(|\bar r-r|^2)=O(d^4)$, because the value of $\delta_r$ is stationary at the solution $r$ of \eqref{rg}. With $d=g/k+O(g^2)$ this is \eqref{K}.
+\end{proof}
+
+On the side $g\le0$ we have $F=F_\RS$. The function $F-F_\RS$ is smooth up to the line on the side $g\ge0$ and equals $-Kg^3+O(g^4)$ there. So its derivatives of order at most two vanish on the line. Its third derivative in a transverse direction $\nu$ tends to $-6K(\partial_\nu g)^3\ne0$. This proves Theorem \ref{thm:atlas}(b).
+
+\subsection{The critical point at zero field}
+\begin{proof}[Proof of the expansion in Theorem \ref{thm:atlas}(d) \tagS]
+Let $h=0$ and $\beta\downarrow1$. By Lemma \ref{lem:cont} on the axis, $q\to0$, since $\mu=\delta_0$ at $\beta=1$. Fix $h=\ell=0$ and consider $\mathcal C$ with the unknowns $d=q$ and $b$. At $d=0$ the diffusion stays at $0$ and $Q=0$, because $w_*(0)=0$. The remaining equation is $v(0,0)^2=1$. From \eqref{thin}, or directly from \eqref{nd}, $v(0,0)=\beta+q\,(\bar b-\beta)\beta^2+O(q^2)$. At $\beta=1$, $q=0$, $b=0$ the derivative of $v(0,0)^2-1$ is $-2$ in $q$ and $0$ in $b$. So the derivative of $\mathcal C$ is invertible. By \eqref{contact} the profile of the minimizer tends to $0$ uniformly as $\beta\downarrow1$. As before the minimizer is given by a $C^j$ branch on $\beta\ge1$. It satisfies $b=O(q)$ and $q=\eps+O(\eps^2)$ with $\eps=\beta-1$.
+
+Compare $\mu$ with $\delta_q$. The coefficients differ by $b=O(q)$ on $[0,q)$, so by $O(q^2)$ in $L^1$. For every coefficient on the segment between them $G(0)=0$, and by \eqref{lip} $G'=O(q^2)$ on $[0,q]$, because $G'=0$ there for the minimizer. So $G=O(q^3)$, and by \eqref{sandwich} the values differ by $O(q^5)$. Hence
+\[ \beta F(T,0)=\beta\PP(a_{\delta_q})+O(q^5)=\E\log2\cosh(\beta\sqrt qZ)+\tfrac{\beta^2}4(1-q)^2+O(q^5). \]
+With $\log\cosh x=\frac{x^2}2-\frac{x^4}{12}+\frac{x^6}{45}+O(x^8)$ and the Gaussian moments $1,3,15$,
+\[ \beta F(T,0)-\log2-\frac{\beta^2}4=\frac{\beta^2-\beta^4}4q^2+\frac{\beta^6}3q^3+O(q^4)=-\frac{\eps^3}2+\frac{\eps^3}3+O(\eps^4)=-\frac{\eps^3}6+O(\eps^4). \]
+Multiply by $T$ and use $\eps=(1-T)+O((1-T)^2)$.
+\end{proof}
+This completes the proof of Theorem \ref{thm:atlas}. By Theorem \ref{thm:zeros}(a), zeros of $Z_N$ accumulate at every point of the singular set in numbers proportional to $N$, since at each of these points $F$ is singular already as a function of $h$ alone.
+
+\section{Low temperature}\label{sec:low}
+In this section $h$ is fixed and $T$ is small. Constants can depend on $h$, but not on $T$. We first note that $\ell<q$ for small $T$. For $h=0$ this holds for all $T<1$. Let $h\ne0$ and $T\to0$. Any limit point $\bar r$ of $r$ satisfies $\bar r=1$: the argument $\beta(h+\sqrt rZ)$ tends to $\pm\infty$ in probability, also if $\bar r=0$, since $h\ne0$. So the density of $h+\sqrt rZ$ near $0$ is bounded below, and $\beta^2\E\sech^4(\beta(h+\sqrt rZ))\ge c\beta$. Hence $g>0$ and Proposition \ref{prop:AT} applies.
+
+Let $p_t$ be the density of $X_t$ and $\rho_t(x)=\frac12(p_t(x)+p_t(-x))$ for $t>0$.
+
+\subsection{Two monotone ratios}
+Let $\mathcal G_t(x)=\frac12\big(\gamma_t(x-h)+\gamma_t(x+h)\big)=\gamma_t(x)e^{-h^2/(2t)}\cosh(hx/t)$.
+
+\begin{lemma}\label{lem:ratio}
+Let $a$ be the coefficient of the minimizer and $0<t\le1$. On $[0,\infty)$
+\begin{enumerate}
+\item[(a)] $\rho_t/\gamma_t$ is nondecreasing;
+\item[(b)] $\rho_te^{-a(t)U(t,\cdot)}/\mathcal G_t$ is nonincreasing.
+\end{enumerate}
+Consequently, for $x\ge0$,
+\begin{equation}\label{two}
+ \rho_t(0)\,e^{-x^2/(2t)}\le\rho_t(x)\le\rho_t(0)\exp\big((a(t)+|h|/t)\,x\big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The drift $a m$ is odd in $x$. So $\rho_t$ is the density of the same diffusion started at $h$ or $-h$ with probability $\frac12$ each.
+
+(a) For $h\ne0$ we have $a=0$ on $[0,\ell)$, and $\rho_t/\gamma_t=e^{-h^2/(2t)}\cosh(hx/t)$ is nondecreasing for $t<\ell$. For $h=0$ replace $a$ by $a\mathbf 1_{[\eps,1]}$, so that $\rho_t/\gamma_t=1$ for $t\le\eps$, and let $\eps\to0$ at the end. From then on approximate the diffusion by alternating steps: a drift step $x\mapsto e(x)=x+\delta\,m(t,x)$ where $\delta$ is the integral of $a$ over the time step, and the addition of an independent Gaussian of small variance $\delta'$. Suppose that the current density is $\gamma_\tau\chi$ with $\chi$ even and nondecreasing on $[0,\infty)$. After the drift step the ratio to $\gamma_\tau$ at the point $e(x)$ is
+\[ \chi(x)\,\frac{\exp\big((e(x)^2-x^2)/(2\tau)\big)}{e'(x)} . \]
+On $[0,\infty)$, $m$ is nonnegative, nondecreasing and concave by \eqref{wneg}. So $e(x)^2-x^2=\delta m(2x+\delta m)$ is nondecreasing and $e'=1+\delta m_x$ is nonincreasing. The new ratio is nondecreasing. After the Gaussian step the ratio to $\gamma_{\tau+\delta'}$ at $x$ is $\E\chi(|\kappa x+\sigma Z|)$ with $\kappa=\tau/(\tau+\delta')$ and some $\sigma>0$. This is nondecreasing in $x\ge0$, because $|\kappa x+\sigma Z|$ is stochastically increasing in $x\ge0$. When the step size tends to zero, the paths converge by the Lipschitz bounds of Lemma \ref{lem:reg}. The inequality passes to the limit in the form
+\[ \int_I\rho_t\Big/\int_I\gamma_t\le\int_{I'}\rho_t\Big/\int_{I'}\gamma_t \]
+for intervals $I$ to the left of $I'$ in $[0,\infty)$. Since $\rho_t$ is continuous, this is (a).
+
+(b) First let $a$ be a nondecreasing step function. On an interval where $a$ is constant, \eqref{pde} and the forward equation $\partial_t\rho=\frac12\partial_{xx}\rho-\partial_x(am\rho)$ show that $\zeta=\rho e^{-aU}$ solves the heat equation $\partial_t\zeta=\frac12\partial_{xx}\zeta$. At a jump of $a$ of height $j>0$, $\zeta$ is multiplied by $e^{-jU}$, which is nonincreasing on $[0,\infty)$. At time $0$ the measure $\zeta$ is a multiple of $\frac12(\delta_h+\delta_{-h})$, whose heat evolution is $\mathcal G_t$. It remains to show that the heat evolution preserves the property that $\zeta/\mathcal G_t$ is even and nonincreasing on $[0,\infty)$. Let $\Xi$ be $\pm h$ plus a Brownian motion, with density $\mathcal G$. If $\zeta_t=\mathcal G_t\chi$, then $\zeta_{t+s}/\mathcal G_{t+s}$ at $x$ is the conditional expectation of $\chi(|\Xi_t|)$ given $|\Xi_{t+s}|=x$. The conditional density of $|\Xi_t|$ at $y$ is proportional, as a function of $y\geq 0$, to $\mathcal G_t(y)\,\gamma_s(y)\cosh(xy/s)$. For $x'>x$ the ratio $\cosh(x'y/s)/\cosh(xy/s)$ is nondecreasing in $y\ge0$. So $|\Xi_t|$ is stochastically increasing in $x$, and the claim follows. A general $a$ is the $L^1$ limit of nondecreasing step functions with the same value at $t$. Pass to the limit as in (a).
+
+The lower bound in \eqref{two} is (a). For the upper bound use (b), $|U(t,x)-U(t,0)|\le|x|$ and $\mathcal G_t(x)/\mathcal G_t(0)\le e^{|h|x/t}$.
+\end{proof}
+
+\subsection{The scale of the endpoint}
+\begin{proposition}[\tagS]\label{prop:scale}
+There are $c,C,s_0>0$ such that for all small $T$:
+\begin{gather}
+ T^2\le1-q\le CT^2,\qquad \E\big[(1+|X_q/T|^k)\sech^2(X_q/T)\big]\le C_kT^2\quad(k\ge0),\label{qscale}\\
+ a(t)\le\frac C{\sqrt{1-t}}\quad(0\le t<1),\label{abound}\\
+ c\,(T+|x|)\le\rho_1(x)\le C\,(T+|x|)\quad(|x|\le s_0).\label{rhoscale}
+\end{gather}
+\end{proposition}
+\begin{proof}
+\emph{Step 1: the endpoint $q$.} At time $q$ we have $M_q=\tanh(\beta X_q)$ and $v=\beta\sech^2(\beta X_q)$. So \eqref{contact} gives
+\begin{equation}\label{endpoint}
+ \E\sech^2(X_q/T)=1-q,\qquad\E\sech^4(X_q/T)=T^2 .
+\end{equation}
+Since $\sech^4\le\sech^2$ and by the Cauchy--Schwarz inequality, $T^2\le1-q\le T$. So $q\ge\frac12$ for small $T$. The lower bound in \eqref{two} on $|x|\le T$ gives $T^2\ge cT\rho_q(0)$, that is, $\rho_q(0)\le CT$. The upper bound in \eqref{two} has the exponent $(\beta+2|h|)x$, and $2|h|\le\beta/4$ for small $T$. Hence
+\[ T^2\le2\rho_q(0)\int_0^\infty e^{\frac54\beta x}\sech^4(\beta x)\dd x\le CT\rho_q(0), \]
+so $\rho_q(0)\ge cT$. Likewise $\E[(1+|X_q/T|^k)\sech^2(X_q/T)]\le C_kT\rho_q(0)\le C_kT^2$. The case $k=0$ gives $1-q\le CT^2$.
+
+\emph{Step 2: the bound \eqref{abound}.} For $t\ge q$, $a(t)=\beta\le C(1-q)^{-1/2}\le C(1-t)^{-1/2}$. Let $\ell\le t<q$, $t\ge\frac12$, $A=a(t)$, $\tau=1-t$. We can assume $A\ge4|h|+1$. We claim that
+\begin{equation}\label{comp}
+ m(t,x)\ge\tanh(Ax)\qquad(x\ge0).
+\end{equation}
+The function $n(x)=\tanh(Ax)$ satisfies $\frac12n''+Ann'=0$. For $s\in[t,1]$ the difference $\delta=m-n$ satisfies
+\[ \delta_s+\tfrac12\delta_{xx}+a\,m\,\delta_x+a\,n'\,\delta=-(a(s)-A)\,n\,n'\le0\quad(x>0), \]
+with $\delta(s,0)=0$ and $\delta(1,x)\ge0$, since $\beta\ge A$. By the Feynman--Kac formula on the half-line $\delta\ge0$. Now \eqref{contact}, \eqref{two} and the Cauchy--Schwarz inequality give
+\[ 1=\E v^2\ge c\,\rho_t(0)\int_0^{1/A}v(t,x)^2\dd x\ge c\,\rho_t(0)\,A\,m(t,1/A)^2\ge c'\rho_t(0)\,A, \]
+\[ \tau=\E(1-M_t^2)\le2\rho_t(0)\int_0^\infty e^{(A+2|h|)x}\sech^2(Ax)\dd x\le\frac{C\rho_t(0)}A . \]
+So $\tau\le C/A^2$, which is \eqref{abound}. For $t<\frac12$ use that $a$ is nondecreasing, and that $a(t)=0$ for $t<\ell$.
+
+\emph{Step 3: $\ell\le1-c$.} Let $h\ne0$ and suppose $\ell\ge\frac12$. The density of $X_\ell$ is bounded below on $[-1,1]$. For $x\ge0$ we have
+\begin{equation}\label{free}
+ m(t,x)\ge P_{1-t}\tanh(\beta\,\cdot)(x),
+\end{equation}
+because the difference vanishes at $x=0$ and at time $1$ and has the source $a\,m\,m_x\ge0$ for $x>0$. Let $\tau=1-\ell$. Then $\sqrt\tau\ge\sqrt{1-q}\ge T$, so $m(\ell,2\sqrt\tau)\ge\E\tanh(\beta\sqrt\tau(2+Z))\ge c$. If $2\sqrt\tau\le1$, then $1=\E v^2\ge c\int_0^{2\sqrt\tau}v^2\dd x\ge c'/\sqrt\tau$. So $\tau$ is bounded below.
+
+\emph{Step 4: the density at intermediate times.} Let $t\in[\ell,q]$ with $t\ge\frac12$ and $\sqrt\tau\ge L T$, where $\tau=1-t$ and $L$ is a large constant. We claim $\rho_t(0)\asymp\sqrt\tau$. As in Step 3, $1=\E v^2\ge c\rho_t(0)\int_0^{2\sqrt\tau}v^2\dd x\ge c'\rho_t(0)/\sqrt\tau$. For the lower bound split the Gaussian average in \eqref{free} according to $x+\sqrt\tau Z<x/2$ or not. For $x\ge0$,
+\[ 1-m(t,x)^2\le2(1-m(t,x))\le4e^{-x^2/(8\tau)}+4e^{-x/T}. \]
+By \eqref{abound} the exponent in \eqref{two} is at most $C_hx/\sqrt\tau$. If $L\ge2C_h$, then $C_h/\sqrt\tau\le1/(2T)$, and
+\[ \tau=\E(1-M_t^2)\le2\rho_t(0)\int_0^\infty e^{C_hx/\sqrt\tau}\big(4e^{-x^2/(8\tau)}+4e^{-x/T}\big)\dd x\le C\rho_t(0)\sqrt\tau . \]
+
+\emph{Step 5: the mass near zero at time $1$.} Let $s\in[LT,s_0]$ and $t=1-s^2$. By \eqref{qscale} and Step 3, $t\in[\ell,q]$ and $t\geq \frac12$ if $L$ is large and $s_0$ small. By \eqref{abound} the total drift after $t$ is at most $Cs$. Hence $|X_1-X_t-(B_1-B_t)|\le Cs$, and $B_1-B_t$ is independent of $X_t$ with variance $s^2$. By Step 4 the density of $|X_t|$ at $su$ is at most $Cse^{Cu}$. So
+\[ \P(|X_1|\le s)\le\int_0^\infty Cs\,e^{Cu}\,2e^{-((u-C-1)_+)^2/2}\,s\dd u\le Cs^2 . \]
+Conversely $\P(|X_t|\le s)\ge cs\cdot s$ by \eqref{two}, and with an independent probability bounded below $|B_1-B_t|\le s$. So $\P(|X_1|\le L's)\ge cs^2$ with $L'=C+2$. After a change of constants, $\P(|X_1|\le s)\asymp s^2$ for $L''T\le s\le s_0$, $L''=LL'$.
+
+\emph{Step 6: the density at time $1$.} By Lemma \ref{lem:ratio}(a) at $t=1$, $\rho_1(x)\le C\rho_1(x')$ for $0\le x\le x'\le1$. So for $s\in[L''T,s_0/2]$
+\[ cs^2\le\P(|X_1|\le s)\le Cs\rho_1(s),\qquad s\rho_1(s)\le C\,\P(|X_1|\le2s)\le Cs^2, \]
+and $\rho_1(s)\asymp s$. For $0\le x\le L''T$ the same monotonicity gives $\rho_1(x)\le C\rho_1(L''T)\le CT$ and $\rho_1(x)\ge c\rho_1(0)$. On $[q,1]$ the function $\rho e^{-\beta U}$ solves the heat equation, and with \eqref{plateauU}
+\[ \rho_1(0)=e^{-\beta^2(1-q)/2}\int\gamma_{1-q}(x)\,\rho_q(x)\sech(\beta x)\dd x\ge c\,\rho_q(0)\ge cT, \]
+because $T^2\le1-q\le CT^2$ and by \eqref{two}. This proves \eqref{rhoscale} after a decrease of $s_0$.
+\end{proof}
+
+\subsection{Two bounds for the curvature in \texorpdfstring{$T$}{T}}\label{sec:curv}
+The upper bound for $F_{TT}$ comes from a trial measure. The lower bound below holds at every temperature.
+
+\begin{proposition}\label{prop:lowercurv}
+Let $T>0$, $h\in\R$ and $q=\max\supp\mu_{T,h}$. For all $T'>T$,
+\begin{equation}\label{lc}
+ F(T',h)-F(T,h)\ge(T'-T)\,\E\Hb(M_q)+\frac{(1-q)^2}4\Big(\frac1{T'}-\frac1T\Big).
+\end{equation}
+If $\mu_{T,h}(\{q\})>0$ and $F(\cdot,h)$ is twice differentiable at $T$, then $F_{TT}(T,h)\ge(1-q)^2/(2T^3)$.
+\end{proposition}
+\begin{proof}
+The idea is to use the optimal martingale $M$ as a control at the temperature $T'$, but to run it more slowly after time $q$.
+
+\emph{A dual bound.} Let $Y$ be a martingale for the filtration of $B$ with $|Y|\le1$, and let $a'=a_{\mu'}$ be a coefficient at temperature $T'$, so $a'(t)=\mu'([0,t])/T'$. In the proof of Lemma \ref{lem:convex} we saw that $U'(0,h)\ge\E[\phi_{T'}(h+B_1+\int a'Y)-\frac12\int a'Y^2]$ for the solution $U'$ with coefficient $a'$. Moreover $\phi_{T'}(x)\ge xy+T'\Hb(y)$ for $|y|\le1$, with equality for $y=\tanh(x/T')$. Take $y=Y_1$ and use $\E[Y_1Y_t]=\E Y_t^2$:
+\begin{equation}\label{dual}
+ \PP_{T'}(a')\ge\E\big[(h+B_1)Y_1+T'\Hb(Y_1)\big]+\frac1{2T'}\int\Gamma^Y\dd\mu',\qquad\Gamma^Y(u)=\int_u^1(\E Y_t^2-t)\dd t .
+\end{equation}
+For $T'=T$, $Y=M$ and $\mu'=\mu$ there is equality.
+
+\emph{The slowed martingale.} On $[q,1]$ we have $M_t=\tanh(X_t/T)$ and $\D M=\frac1T(1-M^2)\dd B$. Let $Y=M$ on $[0,q]$, and let $\D Y=\frac1{T'}(1-Y^2)\dd B$ on $[q,1]$. Then $|Y|<1$. Up to a linear change of time, $Y$ and $M$ solve the same equation after $q$, and $Y$ runs more slowly. The second moment of a martingale is nondecreasing, so $\E Y_t^2\le\E M_t^2$ for $t\ge q$. We claim that $\Gamma^Y$ has its minimum at $q$. For $u\le q$, $\Gamma^Y(u)-\Gamma^Y(q)=\int_u^qG\dd t=\Gamma(u)-\Gamma(q)\ge0$ by \eqref{opt}. For $u>q$, $\Gamma^Y(q)-\Gamma^Y(u)=\int_q^u(\E Y_t^2-t)\dd t\le\int_q^uG\dd t=\Gamma(q)-\Gamma(u)\le0$. So \eqref{dual} gives, for every $\mu'$,
+\[ \PP_{T'}(a')\ge\E\big[(h+B_1)Y_1+T'\Hb(Y_1)\big]+\frac1{2T'}\int_q^1(\E Y_t^2-t)\dd t . \]
+
+\emph{Evaluation.} Since $\Hb''(y)=-1/(1-y^2)$, It\^o's formula shows that $(h+B_t)Y_t+T'\Hb(Y_t)$ has on $[q,1]$ the drift
+\[ \frac1{T'}(1-Y^2)-\frac{T'}2\cdot\frac{(1-Y^2)^2}{T'^2(1-Y^2)}=\frac1{2T'}(1-Y^2). \]
+Add the last integral. The terms with $\E Y_t^2$ cancel, and $\frac1{2T'}\int_q^1(1-t)\dd t=\frac{(1-q)^2}{4T'}$ remains. So
+\[ F(T',h)\ge\E\big[(h+B_q)M_q\big]+T'\,\E\Hb(M_q)+\frac{(1-q)^2}{4T'}, \]
+with equality at $T'=T$. This is \eqref{lc}. By \eqref{FT} the right side of \eqref{lc} has the derivative $F_T(T,h)$ at $T'=T$. So $F_{TT}(T,h)$ is at least its second derivative, $(1-q)^2/(2T^3)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:heat} \tagS]
+Let $T$ be small. If $h\ne0$ then $g>0$, as we saw at the beginning of this section. By Proposition \ref{prop:analytic}, $F(\cdot,h)$ is analytic near $T$, also for $h=0$. By Proposition \ref{prop:lowercurv} and \eqref{qscale}, $F_{TT}\ge\frac12T$.
+
+For the upper bound use the trial coefficient $a'$ from the proof of Lemma \ref{lem:deriv}: $F(T',h)\le\PP_{T'}(a')$ for $T'$ near $T$, with equality and equal first derivatives at $T'=T$. So $F_{TT}$ is at most the second derivative of $\PP_{T'}(a')$ at $T'=T$. Let $\psi$ be the change of the terminal value \eqref{plateauU} at time $q$. On $[0,q)$ the coefficients $a'$ and $a$ agree. By Lemma \ref{lem:mgf} with $t_1=q$, the resulting change of $U(0,h)$ is at most $\beta^{-1}\log\E e^{\beta\psi(X_q)}$. There is equality to first order in $T'-T$. We have $\partial_T\phi_T(x)=\Hb(\tanh(x/T))$ and $\partial_T^2\phi_T(x)=\frac{x^2}{T^3}\sech^2(x/T)$. So the second derivative of this bound, plus the terms of $\PP_{T'}(a')$ that do not depend on $X$, is
+\[ \E\Big[\frac{X_q^2}{T^3}\sech^2\frac{X_q}T\Big]+\frac1T\Var\Hb(M_q)+\frac{(1-q)^2}{2T^3}\le CT . \]
+Here we used \eqref{qscale} and $0\le\Hb(\tanh u)\le C(1+|u|)\sech^2u$. So $F_{TT}\asymp T$. Formula \eqref{FT} and \eqref{qscale} give $|F_T|\le CT^2$, so $F_T\to0$ as $T\to0$. Also $F\to e$ as $T\to0$. Integration gives $F_T\asymp T^2$ and $F-e\asymp T^3$. Since $\partial_T(F-TF_T)=-TF_{TT}$, also $e-(F-TF_T)=\int_0^Tt\,F_{TT}(t,h)\dd t\asymp T^3$.
+
+\emph{Counting.} Let $\mathcal N(\delta)$ be the number of $\sigma$ with $d_\sigma\le\delta$. All statements hold with probability tending to one. Take $T=\delta^{1/3}$. The partition sum is at least $\mathcal N(\delta)e^{N(e_N-\delta)/T}$, so
+\[ \tfrac1N\log\mathcal N(\delta)\le(F_N-e_N+\delta)/T\le C\delta^{2/3}. \]
+For the lower bound take $T=\theta\delta^{1/3}$ with a small constant $\theta>0$. We have $\sum_\sigma e^{-Nd_\sigma/T}=e^{N(F_N-e_N)/T}\ge e^{cNT^2}$. The part of this sum with $d_\sigma>\delta$ is at most
+\[ e^{-N\delta/(2T)}\sum_\sigma e^{-Nd_\sigma/(2T)}=\exp\Big(\frac N{2T}\big(F_N(2T,h)-e_N-\delta\big)\Big), \]
+which is exponentially small, since $F(2T,h)-e(h)\le CT^3\le\delta/2$ for small $\theta$. Each term of the sum is at most $1$. So $\mathcal N(\delta)\ge\frac12e^{cNT^2}$, with $T^2=\theta^2\delta^{2/3}$.
+\end{proof}
+
+\section{Interpolation with a statistic of the stabilities}\label{sec:probe}
+We now leave the one-dimensional diffusion and study the matrix $J$. This section does not use (S). For the minimizer $\mu_{T,h}$ let $\nu_{T,h}$ be the law of $S X_1$, where $S=\pm1$ and, given $X_1$, $\E[S|X_1]=\tanh(X_1/T)$. It has the density
+\begin{equation}\label{nu}
+ \nu_{T,h}(\D x)=\big(1+\tanh(x/T)\big)\,\rho_1(x)\dd x .
+\end{equation}
+
+Let $W$ be the matrix $J$ with independent $N(0,2/N)$ entries added on the diagonal. The energy changes by the same amount $\frac12\sum_iW_{ii}$ for all $\sigma$. Let $\lambda^+_i(\sigma)=\sigma_i(h+(W\sigma)_i)=\lambda_i(\sigma)+W_{ii}$. For a function $A$ of $N$ variables and $\eps\in\R$ put
+\begin{equation}\label{tilted}
+ F_N^+(\eps)=\frac TN\log\sum_\sigma\exp\frac{\frac12\sigma^{\mathsf T}W\sigma+h\sum_i\sigma_i+\eps A(\lambda^+(\sigma))}T .
+\end{equation}
+Suppose that $A$ is smooth, that its derivatives of each order at least one are bounded, and that everywhere
+\begin{equation}\label{Abounds}
+ \frac1N\sum_i|\partial_iA|\le L,\qquad\max_i|\partial_iA|\le D,\qquad\frac1N\sum_{i,j}|\partial_{ij}A|\le K .
+\end{equation}
+
+\begin{proposition}\label{prop:probe}
+Let $V_1,\dots,V_N$ be independent with law $\nu_{T,h}$. With an absolute constant $C$,
+\begin{equation}\label{key}
+ \E F_N^+(\eps)\le F(T,h)+\frac TN\log\E e^{\eps A(V)/T}+C\beta\,\eps^2L^2(1+|\eps|D)^2+\frac{|\eps|K}{2N} .
+\end{equation}
+\end{proposition}
+\begin{proof}
+\emph{The interpolation.} Let $a=\beta\mu([0,\cdot])$ first be a step function with finitely many steps, for any probability measure $\mu$ on $[0,1]$. Let $V$ and $U$ belong to this $a$. For $\vartheta\in[0,1]$, a symmetric matrix $\mathsf D$ and $z\in\R^N$ let
+\[ E_\sigma(\mathsf D,z)=\tfrac12\sigma^{\mathsf T}\mathsf D\sigma+(h\mathbf 1+z)\cdot\sigma+\eps A\big((\sigma_i(h+z_i+(\mathsf D\sigma)_i))_i\big), \]
+and let $\mathcal U(t,\mathsf D,z)$ solve
+\begin{equation}\label{NPDE}
+ \partial_t\mathcal U=-\frac{1-\vartheta}2\big(\Delta_z\mathcal U+a(t)|\nabla_z\mathcal U|^2\big),\qquad\mathcal U(1,\mathsf D,z)=T\log\sum_\sigma e^{E_\sigma(\mathsf D,z)/T}.
+\end{equation}
+On each step the solution is an explicit logarithm of a Gaussian integral, and all derivatives of $\mathcal U$ of order at least one are bounded, for fixed $N$. Put $f(\vartheta)=\frac1N\E\,\mathcal U(0,\sqrt\vartheta\,W,0)$. Then $f(1)=\E F_N^+(\eps)$.
+
+\emph{The value at $\vartheta=0$.} Here $\mathsf D=0$. For $\eps=0$ the terminal value is $\sum_i\phi_T(h+z_i)$, the sites decouple and $f(0)=U(0,h)$. For $\eps\ne0$ the terminal value increases by $T\log\avg{e^{\eps A/T}}$, the mean over independent spins with means $\tanh((h+z_i)/T)$. We apply Lemma \ref{lem:mgf} in $\R^N$ with $t_1=1$ and the solution for $\eps=0$ as $\mathsf U$. It gives
+\begin{equation}\label{f0}
+ f(0)\le U(0,h)+\frac TN\log\E e^{\eps A(V)/T} .
+\end{equation}
+
+\emph{The derivative.} Let $\mathcal Z$ be the diffusion $\D\mathcal Z=(1-\vartheta)a\nabla_z\mathcal U\dd t+\sqrt{1-\vartheta}\dd B$, $\mathcal Z_0=0$, in $\R^N$ with fixed $\mathsf D=\sqrt\vartheta W$. Let $\nabla=(\nabla_{\mathsf D},\nabla_z)$ and $\mathbf u_t=\nabla\mathcal U(t,\mathsf D,\mathcal Z_t)$. Differentiation of \eqref{NPDE} shows that $\mathbf u_t$ is a martingale. For a direction $e$ in the $(\mathsf D,z)$ space, the second derivative satisfies
+\begin{equation}\label{second}
+ \E\,\partial_e^2\mathcal U(t,\cdot)=\E\,\partial_e^2\mathcal U(1,\cdot)+\int_t^1a(s)\dd\,\E(\mathbf u_s\cdot e)^2 .
+\end{equation}
+Indeed $\partial_t\partial_e^2\mathcal U=-\frac{1-\vartheta}2(\Delta_z\partial_e^2\mathcal U+2a\nabla_z\mathcal U\cdot\nabla_z\partial_e^2\mathcal U+2a|\nabla_z\partial_e\mathcal U|^2)$, and $\D\E(\mathbf u_s\cdot e)^2=(1-\vartheta)\E|\nabla_z\partial_e\mathcal U|^2\dd s$.
+
+Let $\mathcal W(\mathbf u,\mathbf u')$ be the covariance form of $W$ on gradients in $\mathsf D$, that is, $\mathcal W(\mathbf u,\mathbf u')=\E[(\mathbf u\cdot W)(\mathbf u'\cdot W)]$. Let $\mathcal I$ be the Euclidean form on gradients in $z$, and $\mathcal K_t=\mathcal W-t\,\mathcal I$. We write $\mathcal K:\nabla^2$ for the contraction of a form with a Hessian. The parameter $\vartheta$ enters $f$ through $\sqrt\vartheta W$ and through \eqref{NPDE}. For a smooth function $\Phi$ with bounded derivatives, integration by parts gives $\frac{\D}{\D\vartheta}\E\Phi(\sqrt\vartheta W)=\frac12\E\,\mathcal W:\nabla^2\Phi(\sqrt\vartheta W)$. For fixed $\mathsf D$ the derivative $\mathcal V=\partial_\vartheta\mathcal U$ vanishes at $t=1$ and solves
+\[
+ \partial_t\mathcal V+\tfrac{1-\vartheta}2\big(\Delta_z\mathcal V+2a\nabla_z\mathcal U\cdot\nabla_z\mathcal V\big)=\tfrac12\big(\Delta_z\mathcal U+a|\nabla_z\mathcal U|^2\big).
+\]
+By It\^o's formula along $\mathcal Z$, $\mathcal V(0,\mathsf D,0)=-\frac12\int_0^1\E[\Delta_z\mathcal U+a|\nabla_z\mathcal U|^2](t,\mathsf D,\mathcal Z_t)\dd t$. Together,
+\[ 2Nf'(\vartheta)=\E\,\mathcal W:\nabla^2\mathcal U(0,\cdot)-\int_0^1\E\big[\mathcal I:\nabla^2\mathcal U+a\,\mathcal I(\mathbf u_t,\mathbf u_t)\big]\dd t . \]
+Insert \eqref{second}. With $\kappa(t)=\E\,\mathcal K_t(\mathbf u_t,\mathbf u_t)$ and since $\int_0^1\int_t^1a\dd\,\E\mathcal I(\mathbf u_s,\mathbf u_s)\dd t=\int_0^1s\,a(s)\dd\,\E\mathcal I(\mathbf u_s,\mathbf u_s)$, the right side becomes
+\begin{equation}\label{der}
+ 2Nf'(\vartheta)=\E\,\mathcal K_1:\nabla^2\mathcal U(1,\cdot)+\int_0^1a(t)\dd\kappa(t)
+ =\E\,\mathcal K_1:\nabla^2\mathcal U(1,\cdot)+\beta\kappa(1)-\beta\int\kappa\dd\mu .
+\end{equation}
+The last step is an integration by parts with $a=\beta\mu([0,\cdot])$.
+
+\emph{Replicas.} At time $1$ let $\avg\cdot$ be the Gibbs mean with weights proportional to $e^{E_\sigma/T}$, and let $\mathbf y_\sigma=\nabla E_\sigma$. Then $\mathbf u_1=\avg{\mathbf y_\sigma}$, and the Hessian of $\mathcal U(1,\cdot)$ is $\avg{\nabla^2E_\sigma}+\beta(\avg{\mathbf y_\sigma\otimes\mathbf y_\sigma}-\mathbf u_1\otimes\mathbf u_1)$. So the first two terms in \eqref{der} are the mean of $\mathcal K_1:\nabla^2E_\sigma+\beta\mathcal K_1(\mathbf y_\sigma,\mathbf y_\sigma)$. For $t<1$, $\mathbf u_t$ is the conditional mean of $\mathbf y_\sigma$ given $W$ and the path up to time $t$. So $\kappa(t)$ is the mean of $\mathcal K_t(\mathbf y_\sigma,\mathbf y_{\sigma'})$ for two conditionally independent continuations, each followed by a Gibbs sample.
+
+To compute these forms let $\delta_i=\sigma_i\partial_iA$ and $\rho=\sigma\cdot\sigma'/N$. The derivative of $E_\sigma$ in a direction $(\dot{\mathsf D},\dot z)$ is $\frac12\sigma^{\mathsf T}\dot{\mathsf D}\sigma+\eps\,\delta^{\mathsf T}\dot{\mathsf D}\sigma+(\sigma+\eps\delta)\cdot\dot z$. The entries of $W$ have the covariance $\E W_{ij}W_{kl}=(\mathbf 1_{ik}\mathbf 1_{jl}+\mathbf 1_{il}\mathbf 1_{jk})/N$. Put
+\[ \mathsf B=\delta\cdot\sigma'/N,\qquad\mathsf B'=\delta'\cdot\sigma/N,\qquad\mathsf C=\delta\cdot\delta'/N . \]
+A direct computation gives
+\begin{equation}\label{pair}
+ \tfrac1N\mathcal K_t(\mathbf y_\sigma,\mathbf y_{\sigma'})=\tfrac12\rho^2-t\rho+\eps(\rho-t)(\mathsf B+\mathsf B')+\eps^2\big((\rho-t)\mathsf C+\mathsf B\mathsf B'\big).
+\end{equation}
+For $\sigma=\sigma'$ with the same path, and $t=1$, this is $-\frac12+\eps^2\mathsf B^2$. By \eqref{Abounds}, $|\mathsf B|,|\mathsf B'|\le L$ and $|\mathsf C|\le LD$. Complete the square in $\rho-t$ in \eqref{pair}. The right side is at least
+\[ -\tfrac12t^2-\tfrac12\eps^2(\mathsf B+\mathsf B'+\eps\mathsf C)^2+\eps^2\mathsf B\mathsf B'\ge-\tfrac12t^2-C\eps^2L^2(1+|\eps|D)^2 . \]
+Finally, only $A$ contributes to $\nabla^2E_\sigma$. The vectors $(\sigma_i\dot z_i)_i$ and $(\sigma_i(\dot{\mathsf D}\sigma)_i)_i$ have under $\mathcal I$ and $\mathcal W$ the covariances $\mathbf 1_{ij}$ and $\mathbf 1_{ij}+\frac1N$. So $|\mathcal K_1:\nabla^2E_\sigma|=\frac{|\eps|}N\big|\sum_{i,j}\partial_{ij}A\big|\le|\eps|K$.
+
+We insert these bounds in \eqref{der}:
+\[ f'(\vartheta)\le-\frac\beta4\Big(1-\int t^2\dd\mu\Big)+C\beta\eps^2L^2(1+|\eps|D)^2+\frac{|\eps|K}{2N}. \]
+Since $\frac\beta4(1-\int t^2\dd\mu)=\frac12\int_0^1t\,a(t)\dd t$, integration over $\vartheta$ and \eqref{f0} give \eqref{key} with $\PP(a)$ in place of $F(T,h)$, for every step function $a$. Let these step functions converge in $L^1$ to the coefficient of the minimizer. By Lemma \ref{lem:reg} the laws of $V$ converge, with uniform Gaussian tails, and $\PP(a)\to F(T,h)$.
+\end{proof}
+
+\subsection{From expectations to configurations}\label{sec:conc}
+As a function of standard normal variables, $F_N^+(\eps)$ has Lipschitz constant at most $C(1+|\eps|D)/\sqrt N$, by the computation of $\mathcal W(\mathbf y_\sigma,\mathbf y_\sigma)$ in \eqref{pair}. So for fixed parameters $F_N^+(\eps)-\E F_N^+(\eps)\to0$ almost surely. Let $F_N(\eps)$ be defined like \eqref{tilted} with $J$ and $\lambda$ in place of $W$ and $\lambda^+$. Then
+\begin{equation}\label{diag}
+ |F_N(\eps)-F_N^+(\eps)|\le\Big|\frac1{2N}\sum_iW_{ii}\Big|+|\eps|L\max_i|W_{ii}|\to0\quad\text{almost surely.}
+\end{equation}
+
+\begin{proof}[Proof of Theorem \ref{thm:gibbs}]
+By approximation we can assume that $f$ is smooth and that its derivatives of each order at least one are bounded. We write $\nu f=\int f\dd\nu$. Let $A(\lambda)=\sum_if(\lambda_i)$. Then \eqref{Abounds} holds with constants $L,D,K$ that do not depend on $N$. The law $\nu_{T,h}$ has Gaussian tails, since the drift in \eqref{sde} is bounded. So $\log\E e^{\eps f(V_1)/T}\le\eps\nu_{T,h}f/T+C\eps^2$ for $|\eps|\le1$, and by \eqref{key} and \eqref{diag}, almost surely,
+\[ \limsup_NF_N(\eps)\le F(T,h)+\eps\,\nu_{T,h}f+C\eps^2 . \]
+The Gibbs probability that $L_\sigma f\ge\nu_{T,h}f+\alpha$ is, for $\eps>0$, at most $\exp\frac NT\big(F_N(\eps)-F_N(0)-\eps(\nu_{T,h}f+\alpha)\big)$. The limit superior of the exponent divided by $N$ is at most $(C\eps^2-\eps\alpha)/T$, which is negative for small $\eps$. The lower tail is the same with $\eps<0$.
+\end{proof}
+
+\section{Nearly optimal configurations}\label{sec:ground}
+In this section we prove Theorem \ref{thm:micro}. So we use (S). The field $h$ is fixed, and $T$ is small. We write $\nu_T=\nu_{T,h}$. By \eqref{abound} the total drift $\int_0^1a\dd t$ is bounded. So $X_1$, and hence $\nu_T$, has Gaussian tails that are uniform in $T$. We use the inequality
+\begin{equation}\label{point}
+ F_N(\eps)\ge e_N-d_\sigma+\frac\eps NA(\lambda(\sigma))\qquad\text{for every }\sigma,
+\end{equation}
+which holds because the sum over configurations is at least one of its terms.
+
+\subsection{The limiting law}
+Let $f$ be as in the last proof and $A=\sum_if(\lambda_i)$. For $|\eps|\le T$ the uniform tails give $\frac TN\log\E e^{\eps A(V)/T}\le\eps\nu_Tf+C_f\eps^2/T$. So almost surely
+\[ \limsup_NF_N(\eps)\le F(T,h)+\eps\,\nu_Tf+C_f\,\eps^2/T . \]
+Combine this with \eqref{point} for $\eps=\pm T^2$, and use $F(T,h)-e(h)\le CT^3$ from Theorem \ref{thm:heat}. We get
+\begin{equation}\label{fixed}
+ \limsup_N\sup_{\sigma:\,d_\sigma\le T^3}|L_\sigma f-\nu_Tf|\le C_fT\qquad\text{almost surely.}
+\end{equation}
+
+Apply \eqref{fixed} at two temperatures $T_1<T_2$ to the same optimal configuration. This gives $|\nu_{T_1}f-\nu_{T_2}f|\le C_fT_2$. So $\nu_Tf$ converges as $T\to0$. With the uniform tails, $\nu_T$ converges weakly to a law $\nu_0$, and also in $W_1$. By \eqref{nu} and \eqref{rhoscale}, $\nu_T((-\infty,0))\to0$ and, for $0<x<s_0$, the density of $\nu_T$ lies between $c(T+x)$ and $C(T+x)$. By Lemma \ref{lem:ratio}(a), $\rho_1(x)\le C(x)\int_x^{x+1}\rho_1$, so the densities are bounded on compact sets, uniformly in $T$. Hence $\nu_0$ is a law on $[0,\infty)$ with a density, and this density lies between $cx$ and $Cx$ for $0<x<s_0$.
+
+Take a sequence of temperatures $T_k\to0$ and a countable family of smooth compactly supported functions that determines weak convergence, together with $\sqrt{1+x^2}$. Almost surely \eqref{fixed} holds for all of them. On this event let $d_{\sigma^{(N)}}\to0$. Then $L_{\sigma^{(N)}}f\to\nu_0f$ for these $f$. So $L_{\sigma^{(N)}}\to\nu_0$ weakly, and the first absolute moments converge, because $\sqrt{1+x^2}-|x|$ is bounded and continuous. This is convergence in $W_1$. For $\delta_N\downarrow0$ choose $\sigma^{(N)}$ with $d_{\sigma^{(N)}}\le\delta_N$ that attains the supremum. This proves the first part of Theorem \ref{thm:micro}.
+
+\subsection{Resolving a fraction \texorpdfstring{$s^2$}{s squared} of the spins}\label{sec:local}
+Let $f$ be a smooth positive function with bounded derivatives, $f(x)\le Ce^{-|x|}$ and $|f'|\le Cf$. For $0<T\le s\le s_0$ let
+\[ u(\lambda)=\frac1N\sum_if(\lambda_i/s),\qquad\bar u=\nu_Tf(\cdot/s) . \]
+By \eqref{rhoscale}, $\bar u\le C_fs^2$, and the same holds for $\nu_Tf(\cdot/s)^2$. The function $u$ has gradients of size up to $1/s$, which is too large for \eqref{key}. But on average only a fraction $s^2$ of the spins contributes. We enforce this by a cap. Let $C_1>2C_f+2$ be a constant, and let $\psi$ be a smooth nondecreasing concave function on $[0,\infty)$ with $\psi(u)=u$ for $u\le C_1s^2$, constant for $u\ge2C_1s^2$, $0\le\psi'\le1$ and $|\psi''|\le C/s^2$. Put $A=N\psi(u(\lambda))$. From here on the constants $C$ depend on $f$ and $C_1$, but not on $T$, $s$, $N$ or the number $\theta$ below. Then \eqref{Abounds} holds with
+\begin{equation}\label{LDK}
+ L=Cs,\qquad D=C/s,\qquad K=C/s^2 .
+\end{equation}
+Indeed $\partial_iA=\psi'(u)f'(\lambda_i/s)/s$. If this is not zero, then $u\le2C_1s^2$ and $\frac1N\sum_i|\partial_iA|\le Cu/s\le Cs$. In the Hessian, the diagonal part contributes at most $C/s^2$ to $K$, and the part with $\psi''$ at most $\frac C{s^2}\big(\frac1N\sum_i|f'(\lambda_i/s)|/s\big)^2\le C$.
+
+For $|\eps|\le T$ we claim
+\begin{equation}\label{cap}
+ \frac TN\log\E e^{\eps A(V)/T}\le\eps\bar u+C\eps^2s^2/T+\frac TN\log2 .
+\end{equation}
+Without the cap, that is, for $A_0=Nu$ in place of $A$, this holds without the last term, by independence and $e^x\le1+x+Cx^2$ for bounded $x$. For $\eps>0$ use $\psi(u)\le u$. For $\eps<0$ use $\psi(u)\ge\min(u,C_1s^2)$, so that $e^{\eps A/T}\le e^{\eps A_0/T}+e^{\eps NC_1s^2/T}$. By Jensen's inequality and $\bar u\le C_1s^2$, the last term is at most $e^{\eps N\bar u/T}\le\E e^{\eps A_0(V)/T}$.
+
+Now choose, with a constant $\theta\in(0,1)$,
+\begin{equation}\label{choice}
+ T=\theta s,\qquad\eps=\pm\theta^2s,\qquad\delta=\theta^3s^3 .
+\end{equation}
+Then $|\eps|D\le C$ and $\beta\eps^2L^2\le C\eps^2s^2/T$. For fixed $s$ and $N\to\infty$ combine \eqref{key}, \eqref{cap}, \eqref{diag}, concentration and \eqref{point}. We obtain almost surely
+\begin{equation}\label{localized}
+ \limsup_N\sup_{\sigma:\,d_\sigma\le\delta}\big|\psi(u(\lambda(\sigma)))-\bar u\big|\le C\,\frac{T^3+\delta}{|\eps|}+C\,\frac{|\eps|s^2}T\le C\theta s^2
+\end{equation}
+with $C$ independent of $\theta$ and $s$. Let $\theta$ be small. Then $\bar u+C\theta s^2$ is below the cap $C_1s^2$ by a fixed multiple of $s^2$. So with probability tending to one $\psi(u)=u$ for all these $\sigma$.
+
+Apply \eqref{localized} to optimal configurations. By the first part of the theorem $L_\sigma f(\cdot/s)\to\nu_0f(\cdot/s)$ along them. So $|\nu_0f(\cdot/s)-\bar u|\le C\theta s^2$, and with probability tending to one
+\begin{equation}\label{final}
+ \sup_{\sigma:\,d_\sigma\le\theta^3s^3}\big|L_\sigma f(\cdot/s)-\nu_0f(\cdot/s)\big|\le C_f\theta s^2 .
+\end{equation}
+A smooth compactly supported $f$ is the difference of $f+C'f_0$ and $C'f_0$ with $f_0(x)=e^{-\sqrt{1+x^2}}$, and for large $C'$ both satisfy the hypotheses. So \eqref{final} holds for such $f$ as well. Apply it to a smooth function $f_1\ge\mathbf 1_{[-1,1]}$ and to a nonzero smooth function $f_2$ with $0\le f_2\le\mathbf 1_{(0,1)}$, both of compact support. The density bounds for $\nu_0$ give $\nu_0f_1(\cdot/s)\le Cs^2$ and $\nu_0f_2(\cdot/s)\ge cs^2$. Choose $\theta$ small enough for $f_2$, and put $c_0=\theta^3$. This proves \eqref{soft} and completes the proof of Theorem \ref{thm:micro}.
+
+\subsection{Shrinking windows at zero field}\label{sec:shrink}
+Let $h=0$ and $s=s_N\downarrow0$ with $N^{1/6}s_N\to\infty$. We show that \eqref{soft} holds with probability tending to one along this sequence. Aronow and Lopatto \cite[Theorem 1.2]{AL} prove $0\le e(0)-\E e_N(0)\le CN^{-1/2}$. This preprint is used only here. Use \eqref{key} with \eqref{LDK}, \eqref{cap} and \eqref{choice} at finite $N$. The constants do not depend on $s$, and $T=\theta s\to0$. The fluctuations of $F_N^+(\eps)$ and $e_N$ are $O(N^{-1/2})$ in probability. After division by $|\eps|=\theta^2s$, the additional errors in \eqref{localized} are, in probability, at most a constant (depending on $\theta$) times
+\[ \frac1{N^{1/2}s}+\frac1{Ns}+\frac1{Ns^2}+\frac1N+s\sqrt{\frac{\log N}N} . \]
+Each term is $o(s^2)$, because $N^{1/2}s^3\to\infty$. So \eqref{localized} holds along the sequence in probability, up to $o(s^2)$. The deterministic bound $|\nu_0f(\cdot/s)-\bar u|\le C\theta s^2$ holds for every small $s$. The rest of the argument is unchanged.
+
+\section{Other bond distributions}\label{sec:bonds}
+\begin{proposition}\label{prop:bonds}
+Let the $g_{ij}$, $i<j$, be independent copies of a random variable with mean zero and variance one. Then $F_N\to F$ and $e_N\to e$ in probability, with the same $F$ and $e$. So Theorems \ref{thm:high} and \ref{thm:atlas} hold for these bonds. Theorem \ref{thm:heat} holds as stated. The bound of Theorem \ref{thm:gibbs} holds with probability tending to one. The convergence in the first part of Theorem \ref{thm:micro} holds in probability, and \eqref{soft} holds as stated. The marks \tagS\ remain.
+\end{proposition}
+\begin{proof}
+We use Lindeberg's replacement argument, for fixed parameters $T,h,\eps,s$. Let $\Psi_N$ be $F_N(\eps)$ for one of the statistics $A$ of Sections \ref{sec:conc} and \ref{sec:local}, or for $\eps=0$. One variable $g_{ij}$ enters the energy linearly with a coefficient of size $N^{-1/2}$. It enters two stabilities, again with coefficients of size $N^{-1/2}$. So the first three derivatives of $E_\sigma=H_h(\sigma)+\eps A(\lambda(\sigma))$ in $g_{ij}$ are bounded by $CN^{-j/2}$, $j=1,2,3$. For the capped statistic note that each derivative of $u$ has a factor $1/N$, which compensates the factor $N$ in $A=N\psi(u)$. The derivatives of the logarithm of a sum of exponentials are averages of products of these derivatives. Hence $|\partial_{g_{ij}}^j\Psi_N|\le CN^{-1-j/2}$ for $j=1,2,3$.
+
+Replace the Gaussian variables by the given ones, one at a time. Expand $\Psi_N$ to second order in the variable $x$ that is replaced. The expectations of the terms of order at most two agree. The remainder is at most $C\min(N^{-5/2}|x|^3,N^{-2}x^2)$. The sum of all errors is at most $C\,\E\big[x^2\min(|x|N^{-1/2},1)\big]$ for the two laws, which tends to zero by dominated convergence. By the Efron--Stein inequality and the bound on the first derivative, $\Var\Psi_N\le C/N$. So $\Psi_N$ has the same limit in probability as in the Gaussian case, or the same upper bound where we proved only an upper bound. From $0\le F_N-e_N\le T\log2$ and $T\to0$ we get $e_N\to e$ in probability.
+
+The proofs of Theorems \ref{thm:heat}, \ref{thm:gibbs} and \ref{thm:micro} use the matrix only through these limits and upper bounds, for countably many choices of the parameters, and through \eqref{point}. For the first part of Theorem \ref{thm:micro}, from each subsequence choose a further subsequence along which these countably many limits hold almost surely, and repeat the argument.
+\end{proof}
+
+\section*{Acknowledgments}
+This work was produced with material assistance from Beyond, a research system operated by Nth Research Collective. Beyond assisted with the search for the results, the development and checking of the proofs, the program that repeats the finite calculation of \cite[Appendix A]{Field}, and the text. The author accepts full responsibility for all mathematical claims, proofs and code. This preprint has not been peer reviewed.
+
+\begin{thebibliography}{99}
+\bibitem{SK} D. Sherrington and S. Kirkpatrick, \emph{Solvable model of a spin-glass}, Phys. Rev. Lett. 35 (1975), 1792--1796.
+\bibitem{dAT} J. R. L. de Almeida and D. J. Thouless, \emph{Stability of the Sherrington--Kirkpatrick solution of a spin glass model}, J. Phys. A 11 (1978), 983--990.
+\bibitem{Guerra} F. Guerra, \emph{Broken replica symmetry bounds in the mean field spin glass model}, Comm. Math. Phys. 233 (2003), 1--12.
+\bibitem{Tal} M. Talagrand, \emph{The Parisi formula}, Ann. of Math. 163 (2006), 221--263.
+\bibitem{Pan} D. Panchenko, \emph{The Parisi formula for mixed $p$-spin models}, Ann. Probab. 42 (2014), 946--958.
+\bibitem{AC} A. Auffinger and W.-K. Chen, \emph{The Parisi formula has a unique minimizer}, Comm. Math. Phys. 335 (2015), 1429--1444.
+\bibitem{JT} A. Jagannath and I. Tobasco, \emph{A dynamic programming approach to the Parisi functional}, Proc. Amer. Math. Soc. 144 (2016), 3135--3150.
+\bibitem{GT} F. Guerra and F. L. Toninelli, \emph{Quadratic replica coupling in the Sherrington--Kirkpatrick mean field spin glass model}, J. Math. Phys. 43 (2002), 3704--3716.
+\bibitem{Ton} F. L. Toninelli, \emph{About the Almeida--Thouless transition line in the Sherrington--Kirkpatrick mean-field spin glass model}, Europhys. Lett. 60 (2002), 764--767.
+\bibitem{Field} P. Lopatto, \emph{Parisi measure of the Sherrington--Kirkpatrick model with external field}, arXiv:2610.00127 (2026).
+\bibitem{Zero} P. Lopatto, \emph{Full replica symmetry breaking in the Sherrington--Kirkpatrick model}, arXiv:2607.11756 (2026).
+\bibitem{ATl} P. Lopatto, \emph{Replica symmetry up to the de Almeida--Thouless line in the Sherrington--Kirkpatrick model}, arXiv:2604.11921v2 (2026).
+\bibitem{KN} S. Kusuoka and S. Nakajima, \emph{A quantitative replica-symmetric bound for Sherrington--Kirkpatrick model in the entire de Almeida--Thouless region}, arXiv:2608.23413 (2026).
+\bibitem{Pei} Y. R. Pei, \emph{Upper deviations of the Sherrington--Kirkpatrick free energy: the fifth-order law and the onset of constrained Parisi measures}, arXiv:2610.06480v3 (2026).
+\bibitem{Chen} H.-B. Chen, \emph{FRSB in the SK spin glass: convergence to full-interval support at zero temperature}, arXiv:2607.18032 (2026).
+\bibitem{Fei} F. D. Fei, \emph{Sharp endpoint orders and a linear cavity-field pseudogap in the zero-temperature Sherrington--Kirkpatrick model}, \href{https://www.alphaxiv.org/abs/2612.sherrington-kirkpatrick-cavity-field-pseudogap}{alphaXiv}, 21 December 2026.
+\bibitem{AL} P. M. Aronow and P. Lopatto, \emph{Quantitative Parisi formulas and fluctuations in the Sherrington--Kirkpatrick model}, arXiv:2609.09103 (2026).
+\bibitem{BHLLR} F. Bencs, B. Huang, D. Z. Lee, K. Liu and G. Regts, \emph{On zeros and algorithms for disordered systems: mean-field spin glasses}, arXiv:2507.15616 (2025).
+\bibitem{Gri} R. B. Griffiths, \emph{Nonanalytic behavior above the critical point in a random Ising ferromagnet}, Phys. Rev. Lett. 23 (1969), 17--19.
+\bibitem{MNH} Y. Matsuda, H. Nishimori and K. Hukushima, \emph{The distribution of Lee--Yang zeros and Griffiths singularities in the $\pm J$ model of spin glasses}, J. Phys. A 41 (2008), 324012.
+\bibitem{Cha} S. Chatterjee, \emph{Spin glasses and Stein's method}, Probab. Theory Related Fields 148 (2010), 567--600.
+\bibitem{WKC} W.-K. Chen, \emph{Central limit theorems for cavity and local fields of the Sherrington--Kirkpatrick model}, Electron. J. Probab. 18 (2013), 1--25.
+\bibitem{TAP} D. J. Thouless, P. W. Anderson and R. G. Palmer, \emph{Solution of `Solvable model of a spin glass'}, Philos. Mag. 35 (1977), 593--601.
+\bibitem{DCL} T. De Chirico and L. Leuzzi, \emph{Marginal all the way down to equilibrium: full replica symmetry breaking among excited metastable states in the landscape of the Sherrington--Kirkpatrick spin glass}, arXiv:2612.23434 (2026).
+\bibitem{CRT} A. Crisanti, T. Rizzo and T. Temesv\'ari, \emph{On the Parisi--Toulouse hypothesis for the spin glass phase in mean-field theory}, Eur. Phys. J. B 33 (2003), 203--207.
+\bibitem{SD} H.-J. Sommers and W. Dupont, \emph{Distribution of frozen fields in the mean-field theory of spin glasses}, J. Phys. C 17 (1984), 5785--5793.
+\bibitem{Pankov} S. Pankov, \emph{Low-temperature solution of the Sherrington--Kirkpatrick model}, Phys. Rev. Lett. 96 (2006), 197204.
+\bibitem{BKS} S. Boettcher, H. G. Katzgraber and D. Sherrington, \emph{Local field distributions in spin glasses}, J. Phys. A 41 (2008), 324007.
+\end{thebibliography}
+\end{document}
