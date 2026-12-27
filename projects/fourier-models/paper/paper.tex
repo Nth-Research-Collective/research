@@ -1,0 +1,934 @@
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage[letterpaper,margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdftitle={Every operator of Fourier type 2 factors through a Hilbert space},pdfauthor={Ian D'Ambrosio}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Fq}{\mathbb F_q}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dual}[1]{\widehat{#1}}
+\newcommand{\conj}[1]{\overline{#1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\bignorm}[1]{\Bigl\lVert #1\Bigr\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\tr}{tr}
+\title[Fourier type 2 and Hilbert space factorization]{Every operator of Fourier type 2\\ factors through a Hilbert space}
+\author[Ian D'Ambrosio]{Ian D'Ambrosio\\ Nth Research Collective}
+\thanks{Email: \texttt{ian@nthresearch.org}}
+\date{December 27, 2026}
+\raggedbottom
+\begin{document}
+\begin{abstract}
+An operator between complex Banach spaces has Fourier type~2 if it satisfies the Plancherel inequality for vector-valued functions, up to a constant.
+Kwapie\'n proved in 1972 that a Banach space whose identity operator has Fourier type~2 is isomorphic to a Hilbert space.
+Whether every operator of Fourier type~2 factors through a Hilbert space was recorded as an open question by Hinrichs in 2001 and by Pietsch in 2007.
+We prove that it does.
+On every infinite locally compact abelian group the Fourier type~2 norm of an operator equals its Hilbert space factorization norm, with constant one.
+The same number is the limit of the Fourier type~2 norms over all finite abelian groups as the order grows.
+The proof rests on a universality property of finite Fourier matrices.
+Fix a size $d$ and an error.
+On every sufficiently large finite abelian group there are $d$ disjoint sets of sites, and $d$ disjoint sets of frequencies, with the following property.
+If each coordinate of a vector is copied to its own set, with suitable phases, then one Fourier transform acts as any prescribed $d\times d$ unitary matrix, up to that error.
+The sets do not depend on the matrix.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+\subsection{The question}
+Let $G$ be a locally compact abelian group, always assumed Hausdorff, with dual group $\dual G$.
+Fix a Haar measure on $G$ and the dual Haar measure on $\dual G$, so that the Fourier transform
+\[
+ \dual f(\xi)=\int_G f(t)\,\conj{\xi(t)}\,dt
+\]
+extends to a unitary operator from $L^2(G)$ onto $L^2(\dual G)$ (Plancherel's theorem, see \cite[Theorem 59]{Tao}).
+Let $T:X\to Y$ be a bounded linear operator between complex Banach spaces.
+Write $c_G(T)$ for the least $c\in[0,\infty]$ such that
+\begin{equation}\label{type}
+ \bignorm{\sum_j \dual{f_j}\,Tx_j}_{L^2(\dual G;Y)}\le c\,\bignorm{\sum_j f_j\,x_j}_{L^2(G;X)}
+\end{equation}
+for all finite sums with $f_j\in L^2(G)$ and $x_j\in X$.
+The operator $T$ has \emph{Fourier type $2$ with respect to $G$} if $c_G(T)<\infty$.
+The choice of Haar measure does not affect $c_G(T)$.
+
+Write $\gamma_2(T)$ for the infimum of $\norm A\norm B$ over all factorizations $T=BA$ through a complex Hilbert space $H$, with bounded operators $A:X\to H$ and $B:H\to Y$.
+Put $\gamma_2(T)=\infty$ if there is no such factorization.
+If $T=BA$, then Plancherel's theorem holds for the $H$-valued functions $\sum_j f_jAx_j$, and therefore $c_G(T)\le\gamma_2(T)$.
+The question is the converse: \emph{does every operator of Fourier type $2$ factor through a Hilbert space?}
+
+Kwapie\'n \cite{Kw} proved that the identity operator of $X$ has Fourier type $2$ with respect to $\R$ if and only if $X$ is isomorphic to a Hilbert space.
+Radyna and Sidorik \cite{RS} state this for every infinite locally compact abelian group.
+Hinrichs \cite[p.~199]{Hi} writes: ``It is an open question whether every Fourier type 2 operator factors through a Hilbert space.''
+He refers to the books of Defant and Floret \cite{DF} and of Pietsch and Wenzel \cite{PW}.
+Piotrowski \cite[p.~44]{Pio} also states the question, says that it was posed, for example, in \cite{PW}, and asks it for an arbitrary locally compact abelian group.
+Pietsch \cite[6.3.15.3]{Pi} calls it a long-standing open problem ``whether every operator of Fourier type 2 factors through a Hilbert space'', and he writes that partial results of Hinrichs support the conjecture that the answer is negative.
+We show that the answer is positive.
+
+\begin{theorem}\label{factor}
+Let $T:X\to Y$ be a bounded linear operator between complex Banach spaces, and let $G$ be an infinite locally compact abelian group.
+Then
+\[
+ c_G(T)=\gamma_2(T)=\lim_{|L|\to\infty}c_L(T),
+\]
+where the limit is taken through all finite abelian groups $L$.
+All three quantities may be infinite.
+If $\gamma_2(T)<\infty$, then the infimum that defines $\gamma_2(T)$ is attained.
+\end{theorem}
+
+In particular every operator of Fourier type $2$ with respect to one infinite group factors through a Hilbert space, and the Fourier type $2$ norm is the same for all infinite groups.
+No separability or countability of $G$, $X$ or $Y$ is needed.
+The group has to be infinite: for a finite group $L$, the Cauchy--Schwarz inequality gives $c_L(T)\le|L|^{1/2}\norm T$ for every bounded operator $T$, whether it factors or not.
+
+For the identity operator of $X$, Theorem \ref{factor} gives a form of Kwapie\'n's theorem with the exact constant.
+If $\mathrm{Id}_X=BA$, then $A$ is an isomorphism onto the closed subspace $A(X)$ of $H$, and $\norm A\norm{A^{-1}}\le\norm A\norm B$.
+Thus $c_G(\mathrm{Id}_X)$ is the least Banach--Mazur distance from $X$ to a Hilbert space, and it is infinite if $X$ is not isomorphic to one.
+
+\subsection{One Fourier matrix contains every unitary matrix}
+For a finite abelian group $G$ let
+\[
+ F_G=\bigl(|G|^{-1/2}\,\conj{\xi(x)}\bigr)_{\xi\in\dual G,\ x\in G}
+\]
+be its unitary Fourier matrix.
+All matrix norms below are operator norms between Euclidean spaces.
+
+\begin{definition}
+Let $\Omega$ be a finite set.
+A \emph{copy} is a linear map $J:\C^d\to\C^\Omega$ of the form
+\[
+ (Jv)(x)=m^{-1/2}\,\omega(x)\,v_j\quad(x\in E_j),\qquad (Jv)(x)=0\quad\text{for all other }x,
+\]
+where $E_1,\dots,E_d\subset\Omega$ are disjoint sets of the same size $m>0$ and $\abs{\omega(x)}=1$.
+We call $(E_1,\dots,E_d)$ the \emph{labelled sets} of $J$, the $\omega(x)$ its \emph{phases}, and $dm/|\Omega|$ its \emph{coverage}.
+\end{definition}
+
+\begin{theorem}\label{main}
+For every integer $d\ge1$ and every $\eps>0$ there is a number $N_0$ with the following property.
+Let $G$ be a finite abelian group with $|G|\ge N_0$.
+There are $d$ disjoint sets of equal size in $G$, and $d$ disjoint sets of equal size in $\dual G$, each family covering at least the fraction $1-\eps$ of its group, such that for every unitary $d\times d$ matrix $U$ there are copies $J:\C^d\to\C^G$ and $K:\C^d\to\C^{\dual G}$ with these labelled sets and
+\[
+ \norm{F_GJ-KU}<\eps .
+\]
+\end{theorem}
+
+Only the phases of $J$ and $K$ depend on $U$.
+The sets have to be large.
+For $G=\Z/2\Z$ and $d=2$ each set is one point, phases do not change the moduli of matrix entries, and all entries of $F_G$ have modulus $1/\sqrt2$.
+So the identity matrix is not reached there.
+
+Decompositions of a matrix into many Fourier matrices and diagonal matrices are known.
+Schmid, Steinwandt, M\"uller-Quade, R\"otteler and Beth \cite{SSMRB} proved that every complex square matrix is a product of circulant and diagonal matrices (we refer to the published abstract), and the Fourier matrix of a cyclic group diagonalizes the circulant matrices.
+L\'opez Pastor, Lundeen and Marquardt \cite{LLM} proved that for even $N$ every unitary $N\times N$ matrix is a product of $6N$ Fourier matrices of $\Z/N\Z$ and $6N+1$ diagonal unitary matrices.
+These products contain several Fourier matrices in general, and each has the size of the given matrix.
+Theorem \ref{main} is different.
+It uses one Fourier matrix, of a larger group, with phases on its two sides, and the sets are fixed before the matrix $U$ is given.
+Its proof uses a density statement of the known kind, for the Fourier matrix of an elementary abelian group and diagonal unitary matrices.
+Section \ref{elementary} contains a proof of it.
+
+\subsection{Why the matrix theorem gives the operator theorem}
+For a Banach space $X$ let $\ell^2_d(X)$ be the space $X^d$ with the norm $(\sum_j\norm{x_j}^2)^{1/2}$, and define $\ell^2(\Omega;X)$ in the same way for a finite set $\Omega$.
+Hilbert space factorization can be tested on unitary matrices: $\gamma_2(T)$ is the least $C$ such that
+\begin{equation}\label{unitarytest}
+ \sum_i\bignorm{\sum_jU_{ij}Tx_j}^2\le C^2\sum_j\norm{x_j}^2
+\end{equation}
+for all unitary matrices $U$ of all sizes.
+This criterion is classical.
+Hinrichs \cite[Theorem 1.2]{Hi} states it for matrices of norm at most one and with an unspecified constant.
+He refers to \cite{PW} for a proof and attributes it mainly to Kwapie\'n.
+Every square matrix of norm at most one is a convex combination of unitary matrices, so it is enough to test unitary matrices.
+Proposition \ref{test} contains a proof with the exact constant.
+The inequality \eqref{type} for a finite group is the single test $U=F_G$.
+
+A copy is an isometry from $\ell^2_d(X)$ into $\ell^2(\Omega;X)$ for \emph{every} Banach space $X$, because its sets are disjoint and have equal size.
+For the same reason its adjoint is a contraction.
+By Theorem \ref{main}, the matrix $K^*F_GJ$ is close to $U$, and so the single test on a large group controls the test for $U$.
+In this way, for a fixed size $d$ and up to a small error, one Fourier matrix performs all unitary tests of size $d$.
+
+This does not contradict the negative results.
+Hinrichs \cite[Theorem 1.3]{Hi} proved that for every choice of $n\times n$ matrices $A_n$ of norm at most one there are operators $T_n$ with the following property.
+The least constant that works in \eqref{unitarytest} for all $n\times n$ matrices of norm at most one is $1$, but the least constant for $A_n$ alone is $o(n^{-\alpha})$ for every $\alpha<1/10$.
+There the two sizes are equal and the operator changes with $n$.
+Here the size $|G|$ is much larger than $d$, and Theorem \ref{main} gives no bound for $N_0$.
+
+\subsection{The idea of the proof of Theorem \ref{main}}
+Suppose that $F_GJ_U\approx K_UU$ and $F_GJ_V\approx K_VV$, and that the labelled sets are the same for $U$ and for $V$.
+Then a diagonal unitary matrix $\Lambda$ on $\C^{\dual G}$ can turn the phases of $K_U$ into those of $K_V$.
+It follows that the multiplier $F_G^*\Lambda F_G$ carries $J_U$ approximately to $J_VV^*U$ (Lemma \ref{join}).
+If all these multipliers sit inside one larger Fourier matrix, with common labelled sets, then the passage from $U,V$ to $V^*U$ can be repeated.
+The key step is therefore the following identity, which puts multipliers inside a Fourier matrix.
+On $\Fq\times\Fq$ consider the function $\chi(y)\psi((s+a)x/y)$, where $\psi$ is an additive and $\chi$ a multiplicative character.
+Its Fourier transform in the variable $x$ lives on the curve $\xi y=s+a$.
+There $\chi(y)=\chi(s+a)\conj{\chi(\xi)}$, and the phase $\conj{\chi(\xi)}$ does not depend on $a$.
+So the character $\chi$ multiplies the $a$-th coordinate by the number $\chi(s+a)$ (Lemma \ref{multiplier}).
+If $s$ has high degree over the field of the labels $a$, then the numbers $\chi(s+a)$ can be prescribed almost arbitrarily (Lemma \ref{moment}).
+These steps give Theorem \ref{main} for some elementary abelian group (Section \ref{elementary}).
+Section \ref{transfer} carries Fourier matrices of elementary groups to every large finite abelian group.
+An elementary $2$-group serves all groups of large exponent, and for the remaining groups finitely many primes $p$ are needed, with one elementary $p$-group for each.
+Section \ref{limit} proves the unitary test and the limit formula, and Section \ref{infinite} passes to infinite groups.
+
+\subsection{Earlier results on the dependence on the group}
+Hinrichs \cite[Theorem 1.1]{Hi} states that Fourier type $2$ with respect to $\R$ is equivalent to the corresponding inequality for trigonometric series on the circle, and to the inequalities for all cyclic groups $\Z/n\Z$ with a common constant.
+He refers to \cite{PW} for a proof and attributes this theorem, too, mainly to Kwapie\'n.
+Piotrowski \cite[Theorem 5.1]{Pio}, in joint work with Hinrichs \cite{HP}, proved $c_G(T)\le c_\T(T)$ for every locally compact abelian group $G$, where $\T$ is the circle group.
+He names \cite{HiW} as a forerunner for the Cantor group.
+Park \cite{Pa5} showed that for certain groups $G$ the operators of Fourier type $2$ with respect to $G$ and with respect to $\Z$ are the same.
+In a later paper \cite{Pa} the same author obtained the inequality $c_G(T)\le c_\T(T)$, and equality when $G$ is not of bounded order (we refer to the published abstract).
+Hinrichs and Lee \cite{HL} compared an operator on $G$ with its adjoint on $\dual G$ (we refer to the authors' manuscript).
+Park \cite[Section 1]{Pa5} writes $\mathcal{FT}_p^G$ for the class of operators of Fourier type $p$ with respect to $G$, and says: ``the problem whether the operator ideal $\mathcal{FT}_p^G$ depends on $G$ or not is unsolved.''
+For $p=2$ Theorem \ref{factor} answers this question: the class, with its norm, is the same for all infinite $G$.
+For a finite group every bounded operator belongs to the class.
+The earlier comparisons do not involve $\gamma_2(T)$.
+The present proof does not use them.
+
+\section{Copies and the joining step}\label{copies}
+
+We record four facts about copies.
+Let $J$ be a copy with labelled sets $E_j$ of size $m$ and phases $\omega$, and let $X$ be a Banach space.
+We apply scalar matrices to vectors with entries in $X$ in the obvious way.
+
+\emph{Isometry and contraction.}
+For $x\in\ell^2_d(X)$ we have $\sum_{t}\norm{(Jx)(t)}^2=\sum_jm\cdot m^{-1}\norm{x_j}^2$, so $J$ is isometric.
+For $y\in\ell^2(\Omega;X)$ the $j$-th entry of $J^*y$ is $m^{-1/2}\sum_{t\in E_j}\conj{\omega(t)}y(t)$.
+Its squared norm is at most $\sum_{t\in E_j}\norm{y(t)}^2$, by the Cauchy--Schwarz inequality.
+The sets are disjoint, so $J^*$ is a contraction.
+
+\emph{Composition.}
+If $A:\C^\Omega\to\C^{\Omega'}$ is a copy, whose labels are the points of $\Omega$, then $AJ$ is a copy.
+Its $j$-th set is the union of the sets of $A$ with labels in $E_j$.
+Coverages multiply.
+The labelled sets of $AJ$ depend only on the labelled sets of $A$ and of $J$, not on the phases.
+
+\emph{Change of phases.}
+Let $K,K'$ be copies with the same labelled sets, and let $D$ be a diagonal unitary $d\times d$ matrix.
+There is a diagonal unitary matrix $\Lambda$ on $\C^\Omega$ with
+\begin{equation}\label{phases}
+ \Lambda K=K'D .
+\end{equation}
+At a point with label $i$ let the entry of $\Lambda$ be the phase of $K'$ times $D_{ii}$ divided by the phase of $K$.
+At the remaining points let it be $1$.
+
+\begin{definition}
+Let $\delta>0$ and let $U$ be a unitary $d\times d$ matrix.
+A \emph{$\delta$-model} of $U$ on a finite abelian group $G$ is a pair of copies $J:\C^d\to\C^G$, $K:\C^d\to\C^{\dual G}$ with $\norm{F_GJ-KU}<\delta$.
+\end{definition}
+
+The next lemma is the reason for keeping the sets fixed.
+The output sets of one model have to be the sets on which the next model expects its data.
+
+\begin{lemma}\label{join}
+Let $(J_U,K_U)$ and $(J_V,K_V)$ be $\delta$-models of $U$ and $V$ on $G$.
+Assume that $K_U$ and $K_V$ have the same labelled sets.
+For every diagonal unitary $d\times d$ matrix $D$ there is a diagonal unitary matrix $\Lambda$ on $\C^{\dual G}$ with
+\[
+ \norm{(F_G^*\Lambda F_G)J_U-J_V\,V^*DU}<2\delta .
+\]
+\end{lemma}
+\begin{proof}
+Choose $\Lambda$ with $\Lambda K_U=K_VD$ by \eqref{phases}.
+Replace $F_GJ_U$ by $K_UU$.
+This changes $F_G^*\Lambda F_GJ_U$ by less than $\delta$, and the result is $F_G^*\Lambda K_UU=F_G^*K_VDU$.
+Moreover
+\[
+ F_G^*K_V-J_VV^*=F_G^*(K_VV-F_GJ_V)V^*
+\]
+has norm less than $\delta$.
+Multiplication by $DU$ on the right gives the claim.
+\end{proof}
+
+\section{Prescribing phases by a multiplicative character}
+
+For a finite abelian group $B$ the average of $\chi(u)$ over all characters $\chi$ of $B$ is $1$ for $u=1$ and $0$ for $u\ne1$.
+We use this for the multiplicative group of a finite field.
+
+\begin{lemma}\label{moment}
+Let $k$ be a finite field, $S\subset k$ a nonempty set, and $0<\rho<1$.
+There are a finite extension $\Fq$ of $k$ with $q>1/\rho$ and an element $s\in\Fq$ with $s+a\neq0$ for all $a\in S$ and the following property.
+For all complex numbers $\omega_a$, $a\in S$, of modulus one there is a character $\chi$ of the multiplicative group $\Fq^\times$ with
+\[
+ \abs{\chi(s+a)-\omega_a}<\rho\qquad(a\in S).
+\]
+\end{lemma}
+\begin{proof}
+Choose an integer $b\ge1$ with
+\begin{equation}\label{b}
+ (1-\rho^2/4)^b<(2b+1)^{-|S|}.
+\end{equation}
+There are irreducible polynomials over $k$ of arbitrarily large degree, since there are infinitely many monic irreducible polynomials.
+Take one of degree $\ell>b|S|$ with $|k|^\ell>1/\rho$.
+Let $\Fq$ be the quotient of $k[Z]$ by it, and let $s$ be the residue class of $Z$.
+No nonzero polynomial over $k$ of degree less than $\ell$ vanishes at $s$.
+In particular $s+a\ne0$ for $a\in S$, since $\ell\ge2$.
+
+Let $n_a$, $a\in S$, be integers with $\abs{n_a}\le b$, not all zero.
+Then $\prod_a(s+a)^{n_a}\ne1$.
+Otherwise the polynomials
+\[
+ \prod_{n_a>0}(Z+a)^{n_a}\quad\text{and}\quad\prod_{n_a<0}(Z+a)^{-n_a}
+\]
+agree at $Z=s$.
+They are different by unique factorization, and their degrees are at most $b|S|<\ell$.
+This is impossible.
+Hence the average of $\prod_a\chi(s+a)^{n_a}$ over all characters $\chi$ of $\Fq^\times$ is zero.
+
+Fix the numbers $\omega_a$, write $z_a=\chi(s+a)$, and average over $\chi$ the quantity
+\[
+ P(\chi)=\prod_{a\in S}\Bigl|\frac{1+\conj{\omega_a}z_a}2\Bigr|^{2b}
+ =\prod_{a\in S}4^{-b}\bigl(1+\conj{\omega_a}z_a\bigr)^b\bigl(1+\omega_a\conj{z_a}\bigr)^b .
+\]
+It is a combination of the monomials $\prod_az_a^{n_a}$ with $\abs{n_a}\le b$.
+Only the constant term survives, and the average is
+\[
+ \Bigl(4^{-b}\sum_{i=0}^b\tbinom bi^2\Bigr)^{|S|}=\Bigl(4^{-b}\tbinom{2b}b\Bigr)^{|S|}\ge(2b+1)^{-|S|},
+\]
+because $\binom{2b}b$ is the largest of the $2b+1$ binomial coefficients with sum $4^b$.
+If $\abs{z_a-\omega_a}\ge\rho$ for some $a$, then the identity $\abs{1+\conj{\omega_a}z_a}^2=4-\abs{z_a-\omega_a}^2$ gives $P(\chi)\le(1-\rho^2/4)^b$.
+By \eqref{b} this cannot happen for every $\chi$.
+\end{proof}
+
+The numbers $q$ and $s$ do not depend on the $\omega_a$.
+
+\section{A multiplier inside a Fourier matrix}
+
+An \emph{elementary $p$-group} is a group isomorphic to $\F_p^h$ with $h\ge1$.
+A \emph{unitary multiplier} on a finite abelian group $G$ is a matrix $F_G^*\Lambda F_G$ with $\Lambda$ a diagonal unitary matrix on $\C^{\dual G}$.
+
+\begin{lemma}\label{multiplier}
+Let $G$ be an elementary $p$-group and $0<\delta<1$.
+There are an elementary $p$-group $B$ and labelled sets in $B$ and in $\dual B$, with labels in $G$ and coverages greater than $1-\delta$, such that every unitary multiplier $M$ on $G$ has copies $A:\C^G\to\C^B$ and $C:\C^G\to\C^{\dual B}$ with these labelled sets and
+\[
+ \norm{F_BA-CM}<\delta .
+\]
+\end{lemma}
+\begin{proof}
+Write $n=|G|$ and $e_p(u)=\exp(2\pi iu/p)$ for $u\in\F_p$.
+The characters of $G$ are the functions $u\mapsto e_p(a(u))$, where $a$ runs through the space $G'$ of linear forms $G\to\F_p$.
+The functions
+\[
+ f_a(u)=n^{-1/2}e_p(a(u)),\qquad a\in G',
+\]
+form an orthonormal basis of $\C^G$, and $F_Gf_a$ is the coordinate vector at the character $a$.
+So a unitary multiplier is a matrix with $Mf_a=\omega_af_a$, where $\abs{\omega_a}=1$.
+
+\emph{The field.}
+Choose a finite field $k$ of characteristic $p$ whose dimension over $\F_p$ is at least that of $G$, and an injective linear map $G'\to k$.
+We write $a$ also for the image of $a$.
+Apply Lemma \ref{moment} to the set $S\subset k$ of these images and $\rho=\delta$.
+This gives $\Fq$ and $s$.
+Choose a nonzero $\F_p$-linear map $\lambda:\Fq\to\F_p$ and put $\psi=e_p\circ\lambda$.
+Since $G$ is the dual space of $G'$, there is a linear map $\pi:\Fq\to G$ with
+\[
+ a(\pi(z))=\lambda(az)\qquad(a\in G',\ z\in\Fq).
+\]
+It is surjective.
+Otherwise some nonzero $a\in G'$ vanishes on its range, and then $\lambda(az)=0$ for all $z$, although $z\mapsto az$ is onto $\Fq$.
+All fibres of $\pi$ have $q/n$ elements, and $f_a(\pi(z))=n^{-1/2}\psi(az)$.
+
+\emph{The copies.}
+Let $B=\Fq\times\Fq$.
+Its characters are $(x,y)\mapsto\psi(\xi x+\eta y)$ with $(\xi,\eta)\in\Fq^2$, and these are distinct.
+Put $m=q(q-1)/n$.
+For a character $\chi$ of $\Fq^\times$ and $f\in\C^G$ define
+\begin{align*}
+ (A_\chi f)(x,y)&=m^{-1/2}\,\chi(y)\,\psi(sx/y)\,f(\pi(x/y)) &&(y\ne0),\\
+ (C_\chi f)(\xi,\eta)&=m^{-1/2}\,\conj{\chi(\xi)}\,\psi(-s\eta/\xi)\,f(\pi(-\eta/\xi)) &&(\xi\ne0),
+\end{align*}
+and zero at the remaining points.
+For fixed $y\neq0$ the quotient $x/y$ runs once through $\Fq$, so each label $u\in G$ occurs $(q-1)q/n=m$ times.
+The same holds for $C_\chi$.
+So $A_\chi$ and $C_\chi$ are copies.
+Their coverages are $1-1/q>1-\delta$, and their labelled sets do not depend on $\chi$.
+
+\emph{The transform.}
+We have $(A_\chi f_a)(x,y)=(mn)^{-1/2}\chi(y)\psi((s+a)x/y)$ for $y\neq0$.
+Therefore
+\[
+ (F_BA_\chi f_a)(\xi,\eta)=(mn)^{-1/2}\sum_{y\ne0}\chi(y)\,\psi(-\eta y)\;\frac1q\sum_{x\in\Fq}\psi\Bigl(\Bigl(\frac{s+a}y-\xi\Bigr)x\Bigr).
+\]
+The inner average is $1$ if $\xi y=s+a$, and $0$ otherwise.
+Since $s+a\neq0$, there is no such $y$ for $\xi=0$.
+For $\xi\ne0$ the only one is $y=(s+a)/\xi$, and the value is
+\[
+ (mn)^{-1/2}\,\chi(s+a)\,\conj{\chi(\xi)}\,\psi(-(s+a)\eta/\xi)=\chi(s+a)\,(C_\chi f_a)(\xi,\eta).
+\]
+Thus $F_BA_\chi f_a=\chi(s+a)\,C_\chi f_a$ for every $a\in G'$.
+
+\emph{Conclusion.}
+Given $M$ with $Mf_a=\omega_af_a$, choose $\chi$ by Lemma \ref{moment} with $\abs{\chi(s+a)-\omega_a}<\delta$ for all $a$.
+Then $(F_BA_\chi-C_\chi M)f_a=(\chi(s+a)-\omega_a)C_\chi f_a$.
+The vectors $C_\chi f_a$ are orthonormal, so the norm of $F_BA_\chi-C_\chi M$ is $\max_a\abs{\chi(s+a)-\omega_a}<\delta$.
+\end{proof}
+
+The shift by $s$ cannot be omitted.
+For $s=0$ and $a=0$ the transform lives on $\xi=0$, which is disjoint from the intended output sets.
+
+\section{Every unitary matrix on an elementary group}\label{elementary}
+
+\begin{proposition}\label{elem}
+Let $p$ be a prime, $d\ge1$ and $0<\tau<1$.
+There are an elementary $p$-group $G$ and labelled sets $(E_j)_{j\le d}$ in $G$ and $(D_i)_{i\le d}$ in $\dual G$, with coverages greater than $1-\tau$, such that every unitary $d\times d$ matrix has a $\tau$-model on $G$ with these labelled sets.
+\end{proposition}
+
+Call a set $\mathcal U$ of unitary $d\times d$ matrices \emph{representable} if for every $\delta\in(0,1)$ there are an elementary $p$-group and labelled sets in it and in its dual, with coverages greater than $1-\delta$, such that every $U\in\mathcal U$ has a $\delta$-model with these labelled sets.
+
+\begin{lemma}\label{step}
+If $\mathcal U$ is representable, then so is the set of all $V^*DU$ with $U,V\in\mathcal U$ and $D$ diagonal unitary.
+\end{lemma}
+\begin{proof}
+Let $0<\delta<1$.
+Take a group $G$ and labelled sets for $\mathcal U$ with $\delta/3$ in place of $\delta$.
+For this group $G$, take $B$ and labelled sets from Lemma \ref{multiplier}, again with $\delta/3$.
+Given $U,V,D$, Lemma \ref{join} supplies a unitary multiplier $M$ on $G$ with $\norm{MJ_U-J_VV^*DU}<2\delta/3$.
+Take copies $A,C$ for $M$.
+Then
+\[
+ F_BAJ_U-CJ_V\,V^*DU=(F_BA-CM)J_U+C\,(MJ_U-J_VV^*DU)
+\]
+has norm less than $\delta$.
+The labelled sets of $AJ_U$ and $CJ_V$ are the same for all $U,V,D$, and their coverages exceed $(1-\delta/3)^2>1-\delta$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition \ref{elem} when $d$ is a power of $p$]
+Let $d=p^r$ with $r\ge1$ and $H=\F_p^r$.
+Fix enumerations of $H$ and of $\dual H$.
+Then $F_H$ is a unitary $d\times d$ matrix, and the set $\mathcal U_0=\{F_H\}$ is representable: use $G=H$, sets of one point and all phases equal to $1$.
+Let $\mathcal U_{j+1}$ be the set of all $V^*DU$ with $U,V\in\mathcal U_j$ and $D$ diagonal unitary.
+By Lemma \ref{step} each $\mathcal U_j$ is representable.
+
+\emph{The union is a group.}
+The set $\mathcal U_1$ consists of all unitary multipliers on $H$ and contains the identity matrix $I$.
+If $I\in\mathcal U_j$, then $U=I^*IU\in\mathcal U_{j+1}$ for $U\in\mathcal U_j$.
+So $\mathcal U_1\subset\mathcal U_2\subset\cdots$.
+If $U,V\in\mathcal U_j$ with $j\ge1$, then $V^*=V^*II\in\mathcal U_{j+1}$, and $VU=(V^*)^*IU\in\mathcal U_{j+2}$.
+Diagonal unitary matrices $I^*DI$ belong to $\mathcal U_2$.
+Hence $\Gamma=\bigcup_{j\ge1}\mathcal U_j$ is a group that contains all diagonal unitary matrices.
+
+\emph{The union is dense.}
+Let $\mathfrak g$ be the set of all Hermitian $d\times d$ matrices $Q$ such that $\exp(itQ)$ lies in the closure $\conj\Gamma$ for all real $t$.
+It is closed under real multiples.
+It is closed under sums, because
+\[
+ \exp(it(Q+Q'))=\lim_{r\to\infty}\bigl(\exp(itQ/r)\exp(itQ'/r)\bigr)^r .
+\]
+Indeed the $r$-th power on the right and $\exp(it(Q+Q')/r)^r$ are powers of unitary matrices that differ by $O(r^{-2})$, by the exponential series.
+A telescoping sum of $r$ terms bounds the difference of the powers by $O(r^{-1})$.
+Every real diagonal matrix belongs to $\mathfrak g$.
+The projection $P$ onto the constant functions on $H$ is $F_H^*\Lambda_0F_H$, where $\Lambda_0$ is the diagonal projection onto the coordinate of the trivial character.
+So $\exp(itP)$ is a unitary multiplier, and $P\in\mathfrak g$.
+Conjugation by the diagonal unitary matrix with diagonal $z=(z_1,\dots,z_d)$ gives $zz^*/d\in\mathfrak g$ for all $z$ with $\abs{z_j}=1$.
+
+These matrices span the real space of Hermitian matrices.
+To see this, let $Q$ be Hermitian and orthogonal to all of them for the inner product $\tr(QQ')$.
+Orthogonality to the real diagonal matrices gives $Q_{jj}=0$.
+Then $\sum_{j\ne l}Q_{jl}\conj{z_j}z_l=z^*Qz=0$ for all $z$ in the product of circles.
+The functions $\conj{z_j}z_l$ with $j\neq l$ are distinct nonconstant monomials, so all $Q_{jl}$ vanish.
+Thus $\mathfrak g$ contains every Hermitian matrix.
+A unitary matrix $U$ can be written as $S\diag(e^{i\theta_1},\dots,e^{i\theta_d})S^*$ with $S$ unitary and $\theta_j$ real.
+So $U=\exp(iQ)$ with $Q=S\diag(\theta_1,\dots,\theta_d)S^*$ Hermitian, and $U\in\conj\Gamma$.
+
+\emph{One stage suffices for the error $\tau$.}
+The unitary group is compact, so finitely many open balls of radius $\tau/3$ with centres in $\Gamma$ cover it.
+The centres lie in one set $\mathcal U_j$.
+Take the group and the labelled sets for $\mathcal U_j$ and $\delta=\tau/3$.
+Given a unitary matrix $U$, let $U_0$ be a centre with $\norm{U-U_0}<\tau/3$ and let $(J,K)$ be its model.
+Then $\norm{F_GJ-KU}\le\norm{F_GJ-KU_0}+\norm{K(U_0-U)}<\tau$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition \ref{elem} in general]
+Choose a power $d'=p^r$, $r\ge1$, so large that $l=\lfloor d'/d\rfloor\ge1$ and $ld/d'>1-\tau/3$.
+Let $R:\C^d\to\C^{d'}$ be the copy that repeats a vector in $l$ consecutive blocks,
+\[
+ Rv=l^{-1/2}(v,\dots,v,0,\dots,0).
+\]
+For a unitary $d\times d$ matrix $U$ let $U'$ be the block diagonal $d'\times d'$ matrix with $l$ blocks $U$ and an identity block.
+Then $U'R=RU$.
+Apply the first case to $d'$ and $\tau/3$, and let $(J,K)$ be the model of $U'$.
+Then
+\[
+ F_GJR-KRU=(F_GJ-KU')R
+\]
+has norm less than $\tau/3$.
+The labelled sets of $JR$ and $KR$ do not depend on $U$, and their coverages exceed $(1-\tau/3)^2>1-\tau$.
+\end{proof}
+
+\section{Transfer to every large finite abelian group}\label{transfer}
+
+Let $H$ and $G$ be finite abelian groups.
+A \emph{transfer} from $H$ to $G$ with error $\eta$ is a pair of copies $A:\C^H\to\C^G$ and $C:\C^{\dual H}\to\C^{\dual G}$ with $\norm{F_GA-CF_H}\le\eta$.
+It carries models from $H$ to $G$.
+If $(J,K)$ is a $\delta$-model of $U$ on $H$, then
+\begin{equation}\label{carry}
+ F_G(AJ)-(CK)U=(F_GA-CF_H)J+C(F_HJ-KU),
+\end{equation}
+so $(AJ,CK)$ is an $(\eta+\delta)$-model of $U$ on $G$.
+Its labelled sets do not depend on $U$ if those of $J$ and $K$ do not, and the coverages multiply.
+We construct transfers from an elementary group to large cyclic groups, to products, and to groups with many equal cyclic factors.
+
+\subsection{Large cyclic groups}
+Write $e(t)=\exp(2\pi it)$, and use Lebesgue measure on the torus $\T^h=\R^h/\Z^h$.
+
+\begin{proposition}\label{cyclic}
+Let $H$ be an elementary $p$-group.
+For every $\eta>0$ there is $M$ such that for every $N\ge M$ there is a transfer from $H$ to $\Z/N\Z$ with error at most $\eta$ and with both coverages at least $1-\eta$.
+\end{proposition}
+
+The input copy should be a function that is almost constant in modulus on each of $|H|$ disjoint cells.
+The output copy should have Fourier coefficients of equal modulus.
+A quadratic phase does both.
+
+\begin{lemma}\label{chirp}
+Let $b$ run through the positive multiples of $p$ and put
+\[
+ g_b(x)=b^{-1/2}\sum_{k=0}^{b-1}e\Bigl(kx-\frac{k^2}{2bp}\Bigr)\qquad(x\in\T).
+\]
+There are measurable functions $v_b$ on $\T$ with $\abs{v_b}=\sqrt p$ on $[0,1/p)$ and $v_b=0$ elsewhere, such that $\norm{g_b-v_b}_{L^2(\T)}\to0$ as $b\to\infty$.
+\end{lemma}
+\begin{proof}
+Let $w=p\,\mathbf 1_{[0,1/p)}$.
+We show that $\abs{g_b}^2\to w$ in $L^2(\T)$ by comparing Fourier coefficients.
+For an integer $r$ with $0\le r<b$ the coefficient of $\abs{g_b}^2$ at $r$ is
+\[
+ \frac1b\sum_{k=0}^{b-1-r}e\Bigl(-\frac{(k+r)^2-k^2}{2bp}\Bigr)=\frac1b\,e\Bigl(-\frac{r^2}{2bp}\Bigr)\sum_{k=0}^{b-1-r}e\Bigl(-\frac{kr}{bp}\Bigr).
+\]
+For fixed $r$ it converges to $\int_0^1e(-rt/p)\,dt$, which is the $r$-th coefficient of $w$.
+For $0<r<b$ the geometric sum and the inequality $\sin u\ge2u/\pi$ on $[0,\pi/2]$ bound its modulus by
+\[
+ \frac1{b\sin(\pi r/(bp))}\le\frac p{2r},
+\]
+since $r/(bp)\le1/2$.
+For $r\ge b$ the coefficient is zero.
+The limits satisfy the same bound.
+Negative $r$ follow by conjugation.
+The bound is square summable, so Parseval's identity and dominated convergence give $\norm{\abs{g_b}^2-w}_{L^2}\to0$.
+
+Let $v_b$ have modulus $\sqrt w$ and the phase of $g_b$, with phase $1$ where $g_b=0$.
+Since $(u-u')^2\le\abs{u^2-u'^2}$ for $u,u'\ge0$, we obtain
+\[
+ \norm{g_b-v_b}_{L^2}^2=\int_\T\bigl(\abs{g_b}-\sqrt w\bigr)^2\le\norm{\abs{g_b}^2-w}_{L^1}\le\norm{\abs{g_b}^2-w}_{L^2}\to0.\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Proposition \ref{cyclic}]
+Let $H=\F_p^h$ and $n=p^h$.
+Identify $H$ and $\dual H$ with $\{0,\dots,p-1\}^h$, so that $F_H$ has the entries $n^{-1/2}e(-i\cdot j/p)$ with $i\in\dual H$ and $j\in H$.
+For $j\in H$ define functions on $\T^h$ by
+\[
+ (\Phi e_j)(z)=\prod_{i=1}^hg_b\Bigl(z_i-\frac{j_i}p\Bigr),\qquad(\Psi e_j)(z)=\prod_{i=1}^hv_b\Bigl(z_i-\frac{j_i}p\Bigr),
+\]
+where $e_j$ is the $j$-th coordinate vector of $\C^H$.
+Extend $\Phi$ and $\Psi$ linearly to $\C^H$.
+
+The function $\Psi e_j$ has modulus $p^{h/2}=\sqrt n$ on the cell $\prod_i[j_i/p,(j_i+1)/p)$ and vanishes elsewhere.
+The $n$ cells are disjoint.
+Every factor $g_b$ or $v_b$ has $L^2$ norm one, so replacing the factors one at a time gives
+\begin{equation}\label{col}
+ \norm{(\Phi-\Psi)e_j}_{L^2(\T^h)}\le h\,\norm{g_b-v_b}_{L^2(\T)} .
+\end{equation}
+For $f\in\C^H$, the function $\Phi f$ is a trigonometric polynomial with frequencies in the cube $\{0,\dots,b-1\}^h$, and its coefficient at $k$ is
+\begin{equation}\label{coef}
+ (p/b)^{h/2}\,e\Bigl(-\frac{\abs k^2}{2bp}\Bigr)\,(F_Hf)(k\bmod p),\qquad \abs k^2=\sum_ik_i^2 .
+\end{equation}
+
+\emph{Sampling.}
+Given $N\ge p^h$, let $b$ be the largest multiple of $p$ with $b^h\le N$.
+Then $N<(b+p)^h$, so $b\to\infty$ and $b^h/N\to1$ as $N\to\infty$.
+Put $\beta=(1,b,\dots,b^{h-1})$.
+For $\theta\in\T^h$ and a function $g$ on $\T^h$ define a function on $\Z/N\Z$ by
+\[
+ (\Sigma_\theta g)(t)=N^{-1/2}\,g(\theta+t\beta/N).
+\]
+By translation invariance the average of $\norm{\Sigma_\theta g}^2$ over $\theta$ is $\norm g_{L^2(\T^h)}^2$.
+By \eqref{col} there is $\theta$ with
+\[
+ \sum_{j\in H}\norm{\Sigma_\theta(\Phi-\Psi)e_j}^2\le\delta^2,\qquad\delta:=\sqrt n\,h\,\norm{g_b-v_b}_{L^2(\T)} .
+\]
+Fix this $\theta$ and write $\Sigma=\Sigma_\theta$.
+By the Cauchy--Schwarz inequality, $\norm{\Sigma\Phi-\Sigma\Psi}\le\delta$ as an operator on $\C^H$.
+By Lemma \ref{chirp}, $\delta\to0$ as $N\to\infty$.
+
+\emph{The output copy.}
+Let $k$ run through $\{0,\dots,b-1\}^h$.
+By base $b$ expansion, the integers $k\cdot\beta$ run once through $0,1,\dots,b^h-1$, and $b^h\le N$.
+So the function $\Sigma\Phi f$ on $\Z/N\Z$ has Fourier transform $F_{\Z/N\Z}\Sigma\Phi f$ equal to $e(k\cdot\theta)$ times the number \eqref{coef} at the frequency $k\cdot\beta$, and zero at all other frequencies.
+Each residue class $k\bmod p$ occurs $(b/p)^h$ times.
+Hence $F_{\Z/N\Z}\Sigma\Phi=CF_H$, where $C$ is a copy with coverage $b^h/N$.
+In particular $\Sigma\Phi$ is an isometry.
+
+\emph{The input copy.}
+Let $t_j$ be the number of $t\in\Z/N\Z$ for which $\theta+t\beta/N$ lies in the $j$-th cell.
+At these points $\Sigma\Psi e_j$ has modulus $\sqrt{n/N}$, and it vanishes elsewhere.
+So $\norm{\Sigma\Psi e_j}^2=nt_j/N$.
+Since $\Sigma\Phi e_j$ has norm one,
+\[
+ \bigl|\sqrt{nt_j/N}-1\bigr|\le\delta\qquad(j\in H).
+\]
+Assume $\delta<1$ and let $m=\min_jt_j>0$.
+For each $j$ keep $m$ of the $t_j$ points.
+There replace the modulus $\sqrt{n/N}$ by $m^{-1/2}$ without a change of phase, and put zero at the other points.
+This turns $\Sigma\Psi$ into a copy $A$.
+Its coverage is $nm/N\ge(1-\delta)^2$.
+The squared change in the $j$-th column is
+\[
+ \frac{(t_j-m)n}N+\Bigl(1-\sqrt{\frac{nm}N}\Bigr)^2\le(1+\delta)^2-(1-\delta)^2+\delta^2=4\delta+\delta^2 .
+\]
+The changes in different columns have disjoint supports, so $\norm{A-\Sigma\Psi}\le\sqrt{4\delta+\delta^2}$.
+Altogether
+\[
+ \norm{F_{\Z/N\Z}A-CF_H}=\norm{A-\Sigma\Phi}\le\sqrt{4\delta+\delta^2}+\delta\to0 .\qedhere
+\]
+\end{proof}
+
+\subsection{Flat functions and products}
+
+\begin{lemma}\label{flat}
+On every finite abelian group $R$ there is a function $\nu$ with $\abs\nu=1$ on $R$ and $\abs{F_R\nu}=1$ on $\dual R$.
+\end{lemma}
+\begin{proof}
+If $\nu_1,\nu_2$ have this property on $R_1,R_2$, then $\nu_1\otimes\nu_2$ has it on $R_1\times R_2$.
+So let $R=\Z/r\Z$.
+Put $c=0$ for even $r$ and $c=1$ for odd $r$, and let $\nu(t)=e((t^2+ct)/(2r))$.
+Replacing $t$ by $t+r$ adds the integer $t+(r+c)/2$ to the exponent, so $\nu$ is well defined on $R$.
+For $s\in R$,
+\[
+ \sum_{t\in R}\nu(t+s)\conj{\nu(t)}=\nu(s)\sum_{t\in R}e(st/r),
+\]
+which is $r$ for $s=0$ and zero otherwise.
+Hence
+\[
+ \abs{(F_R\nu)(\xi)}^2=\frac1r\sum_{s\in R}\conj{\xi(s)}\sum_{t\in R}\nu(t+s)\conj{\nu(t)}=1 .\qedhere
+\]
+\end{proof}
+
+\begin{lemma}\label{product}
+If there is a transfer from $H$ to $G$ with error $\eta$, then for every finite abelian group $R$ there is a transfer from $H$ to $G\times R$ with the same error and the same coverages.
+\end{lemma}
+\begin{proof}
+Let $(A,C)$ be the transfer to $G$ and let $\nu$ be as in Lemma \ref{flat}.
+Put $\nu_0=|R|^{-1/2}\nu$.
+Then $\nu_0$ and $F_R\nu_0$ have constant modulus $|R|^{-1/2}$.
+So $A'f=Af\otimes\nu_0$ and $C'f=Cf\otimes F_R\nu_0$ define copies.
+Their labelled sets are the products of the old ones with $R$ and with $\dual R$, so the coverages do not change.
+Since $F_{G\times R}=F_G\otimes F_R$ and $F_R\nu_0$ is a unit vector, the error does not change.
+\end{proof}
+
+\subsection{A subgroup that does not split}
+
+If $H$ is a direct factor of $G$, then Lemma \ref{product} gives an exact transfer from $H$ to $G$.
+The group $\Z/4\Z$ contains the elementary group $\{0,2\}$, but not as a direct factor.
+In such a case we use the group and its dual together.
+
+\begin{lemma}\label{lift}
+Let $H$ be a subgroup of a finite abelian group $L$.
+There is a transfer from $H$ to $L\times\dual L$ with error zero and both coverages equal to one.
+\end{lemma}
+\begin{proof}
+Write $n=|H|$, $\mu=|L/H|$ and $m=\mu|L|$.
+Choose a representative $r_c\in L$ for each coset $c\in L/H$.
+Take $\nu$ on the group $\dual H$ from Lemma \ref{flat}.
+Then $F_{\dual H}\nu$ is a function of modulus one on $H$.
+Define
+\[
+ (Af)(r_c+u,\alpha)=m^{-1/2}\,\alpha(r_c)\,\nu(\alpha|_H)\,f(u)\qquad(c\in L/H,\ u\in H,\ \alpha\in\dual L).
+\]
+Each label $u\in H$ occurs at $\mu|L|=m$ points, and all $|L|^2=nm$ points are used.
+So $A$ is a copy with coverage one.
+
+The dual of $L\times\dual L$ is $\dual L\times L$, where $(\xi,s)$ is the character $(x,\alpha)\mapsto\xi(x)\alpha(s)$.
+In the Fourier transform of $Af$ at $(\xi,s)$ the sum over $u$ gives $\sqrt n\,(F_Hf)(\xi|_H)$.
+Hence
+\begin{equation}\label{lifted}
+ (F_{L\times\dual L}Af)(\xi,s)=\frac{\sqrt n}{|L|\sqrt m}\,(F_Hf)(\xi|_H)\sum_{c\in L/H}\conj{\xi(r_c)}\sum_{\alpha\in\dual L}\nu(\alpha|_H)\,\alpha(r_c-s).
+\end{equation}
+Every character of $H$ has exactly $\mu$ extensions to $L$, and they form a coset of the group of characters that are trivial on $H$.
+So the sum of $\alpha(r_c-s)$ over the extensions $\alpha$ of a given $\beta\in\dual H$ is zero if $r_c-s\notin H$, and $\mu\beta(r_c-s)$ if $r_c-s\in H$.
+Only the coset $c$ of $s$ contributes to \eqref{lifted}, and for it the sum over $\alpha$ is
+\[
+ \mu\sum_{\beta\in\dual H}\nu(\beta)\,\conj{\beta(s-r_c)}=\mu\sqrt n\,(F_{\dual H}\nu)(s-r_c).
+\]
+Since $\mu n=|L|$, we obtain
+\[
+ (F_{L\times\dual L}Af)(\xi,s)=m^{-1/2}\,\conj{\xi(r_c)}\,(F_{\dual H}\nu)(s-r_c)\,(F_Hf)(\xi|_H),\qquad c=s+H .
+\]
+The factors $\conj{\xi(r_c)}$ and $(F_{\dual H}\nu)(s-r_c)$ have modulus one.
+Each label $\xi|_H\in\dual H$ occurs $\mu|L|=m$ times.
+So the right side is $C(F_Hf)$ for a copy $C$ of coverage one.
+\end{proof}
+
+\subsection{Proof of Theorem \ref{main}}
+We may assume $\eps<1$.
+All choices below are made before the unitary matrix $U$ is given.
+
+First take $p=2$.
+Let $H_2$ be the elementary $2$-group, with its labelled sets, from Proposition \ref{elem} for $d$ and $\tau=\eps/3$.
+By Proposition \ref{cyclic} there is $M\ge2$ such that for all $N\ge M$ there is a transfer from $H_2$ to $\Z/N\Z$ with error at most $\eps/3$ and coverages at least $1-\eps/3$.
+Next, for each prime $p<M$, let $\F_p^{h_p}$ be the group from Proposition \ref{elem} for $d$ and $\tau=\eps/3$.
+Put
+\[
+ N_0=1+\prod_{\substack{p\text{ prime},\ a\ge1\\p^a<M}}(p^a)^{2h_p-1}.
+\]
+Let $G$ be a finite abelian group with $|G|\ge N_0$, and let $N$ be its exponent, that is, the largest order of an element.
+
+\emph{Case $N\ge M$.}
+A cyclic subgroup of order $N$ is a direct factor, so $G\cong\Z/N\Z\times R$.
+Lemma \ref{product} gives a transfer from $H_2$ to $G$ with error at most $\eps/3$ and coverages at least $1-\eps/3$.
+By \eqref{carry} every $U$ has a model on $G$ with error less than $2\eps/3$, with fixed labelled sets of coverage at least $(1-\eps/3)^2>1-\eps$.
+
+\emph{Case $N<M$.}
+Write $G$ as a product of cyclic groups of prime power order.
+The orders $p^a$ that occur are less than $M$.
+Since $|G|\ge N_0$, some $\Z/p^a\Z$ occurs at least $2h_p$ times.
+Let $L=(\Z/p^a\Z)^{h_p}$.
+Since $L\cong\dual L$, we have $G\cong L\times\dual L\times R$ for some $R$.
+The group $L$ contains $p^{a-1}L\cong\F_p^{h_p}$.
+Lemmas \ref{lift} and \ref{product} give a transfer from $\F_p^{h_p}$ to $G$ with error zero and coverages one.
+By \eqref{carry} every $U$ has a model on $G$ with error less than $\eps/3$, with fixed labelled sets of coverage greater than $1-\eps/3$.\qed
+
+\section{The unitary test and the limit over finite groups}\label{limit}
+
+Let $T:X\to Y$ be a bounded operator between complex Banach spaces.
+For a scalar matrix $W=(W_{ij})$ with $a$ rows and $d$ columns let $\kappa(W,T)$ be the norm of the operator
+\[
+ \ell^2_d(X)\to\ell^2_a(Y),\qquad(x_j)\mapsto\Bigl(\sum_jW_{ij}Tx_j\Bigr)_i .
+\]
+By Section \ref{copies}, for copies $J$ and $K$ of the appropriate sizes,
+\begin{equation}\label{compress}
+ \kappa(K^*WJ,T)\le\kappa(W,T).
+\end{equation}
+By the Cauchy--Schwarz inequality in each row, a $d\times d$ matrix $W$ satisfies
+\begin{equation}\label{hs}
+ \kappa(W,T)\le\Bigl(\sum_{i,j}\abs{W_{ij}}^2\Bigr)^{1/2}\norm T\le\sqrt d\,\norm W\,\norm T .
+\end{equation}
+For a finite abelian group $L$ use the counting measure on $L$.
+The dual Haar measure on $\dual L$ is the counting measure divided by $|L|$, and so
+\begin{equation}\label{finite}
+ c_L(T)=\kappa(F_L,T).
+\end{equation}
+
+\begin{proposition}\label{test}
+We have $\gamma_2(T)=\sup_U\kappa(U,T)$, where $U$ runs through the unitary matrices of all sizes.
+If this number is finite, then $T=BA$ for some $A:X\to H$ and $B:H\to Y$ with $H$ a Hilbert space and $\norm A\norm B=\gamma_2(T)$.
+\end{proposition}
+\begin{proof}
+Let $\sigma=\sup_U\kappa(U,T)$.
+If $T=BA$ through $H$, then for $U$ unitary
+\[
+ \sum_i\bignorm{\sum_jU_{ij}Tx_j}^2\le\norm B^2\sum_i\bignorm{\sum_jU_{ij}Ax_j}^2=\norm B^2\sum_j\norm{Ax_j}^2\le\norm B^2\norm A^2\sum_j\norm{x_j}^2 .
+\]
+Hence $\sigma\le\gamma_2(T)$, and we may assume $\sigma<\infty$.
+
+\emph{Lists with equal moments.}
+Let $X^*$ be the complex dual space of $X$, and for $x\in X$ put
+\[
+ R_x:X^*\to\R,\qquad R_x(\varphi)=\abs{\varphi(x)}^2 .
+\]
+Let $(x_j)$ and $(y_i)$ be finite lists in $X$ with $\sum_jR_{x_j}=\sum_iR_{y_i}$.
+We claim that
+\begin{equation}\label{moments}
+ \sum_i\norm{Ty_i}^2\le\sigma^2\sum_j\norm{x_j}^2 .
+\end{equation}
+Add zeros so that both lists have the same length $d$.
+The vectors $(\varphi(x_j))_j$ and $(\varphi(y_i))_i$ in $\C^d$ have equal norms for every $\varphi\in X^*$.
+Both depend linearly on $\varphi$.
+So the first vector determines the second, and the map from the first to the second is a linear isometry between subspaces of $\C^d$.
+Extend it to a unitary matrix $U$.
+Then $\varphi(y_i)=\varphi(\sum_jU_{ij}x_j)$ for all $\varphi$, and so $y_i=\sum_jU_{ij}x_j$, because $X^*$ separates the points of $X$.
+Now \eqref{moments} is the inequality $\kappa(U,T)\le\sigma$.
+
+\emph{A dominated functional.}
+Let $\mathcal Q$ be the real linear span of the functions $R_x$.
+For $g\in\mathcal Q$ define
+\[
+ P(g)=\inf\Bigl\{\sigma^2\sum_j\norm{x_j}^2-\sum_i\norm{Ty_i}^2:\ g=\sum_jR_{x_j}-\sum_iR_{y_i}\Bigr\},
+\]
+where the infimum is over finite lists.
+Such representations of $g$ exist, since $cR_x=R_{\sqrt cx}$ for $c\ge0$.
+Call the number in braces the cost of the representation.
+By \eqref{moments} every representation of $g=0$ has nonnegative cost.
+Joining a representation of $g$ with a fixed representation of $-g$ gives a representation of $0$, and the costs add.
+So the costs for $g$ are bounded below, and $P(g)$ is finite.
+Joining and rescaling lists show that $P(g+g')\le P(g)+P(g')$ and $P(cg)=cP(g)$ for $c>0$.
+Also $P(0)=0$.
+
+By the Hahn--Banach theorem, applied to the zero functional on the subspace $\{0\}$, there is a real linear functional $\ell$ on $\mathcal Q$ with $\ell\le P$.
+The one-term representations of $R_x$ and $-R_x$ give $\ell(R_x)\le\sigma^2\norm x^2$ and $-\ell(R_x)\le-\norm{Tx}^2$.
+Thus
+\begin{equation}\label{sandwich}
+ \norm{Tx}^2\le\ell(R_x)\le\sigma^2\norm x^2\qquad(x\in X).
+\end{equation}
+
+\emph{The Hilbert space.}
+Extend $\ell$ to a complex linear functional on $\mathcal Q+i\mathcal Q$.
+For $x,y\in X$ the function $\varphi\mapsto\varphi(x)\conj{\varphi(y)}$ belongs to this space, since
+\[
+ \varphi(x)\conj{\varphi(y)}=\frac14\sum_{r=0}^3i^rR_{x+i^ry}(\varphi).
+\]
+Let $\ip xy$ be the value of $\ell$ at it.
+This is a Hermitian form, linear in $x$, with $\ip xx=\ell(R_x)\ge0$.
+Divide $X$ by the null space of the form, and let $H$ be the completion.
+Let $A:X\to H$ be the quotient map.
+By \eqref{sandwich}, $\norm A\le\sigma$ and $\norm{Tx}\le\norm{Ax}$.
+So $B(Ax)=Tx$ is well defined on the dense subspace $A(X)$ and extends to an operator $B:H\to Y$ with $\norm B\le1$.
+Then $T=BA$ and $\norm A\norm B\le\sigma\le\gamma_2(T)$, so equality holds throughout.
+\end{proof}
+
+\begin{proposition}\label{finitelimit}
+As $|L|\to\infty$ through all finite abelian groups, $c_L(T)\to\gamma_2(T)$.
+Moreover $c_L(T)\le\gamma_2(T)$ for every $L$.
+\end{proposition}
+\begin{proof}
+The upper bound follows from \eqref{finite} and Proposition \ref{test}.
+Fix a unitary $d\times d$ matrix $U$ and $\eps>0$.
+Let $|L|\ge N_0$, with $N_0$ from Theorem \ref{main}, and let $J,K$ be the copies for $U$ on $L$.
+Since $K^*K=I$, we have $\norm{K^*F_LJ-U}=\norm{K^*(F_LJ-KU)}<\eps$.
+By \eqref{compress}, \eqref{hs} and \eqref{finite},
+\[
+ \kappa(U,T)\le\kappa(K^*F_LJ,T)+\sqrt d\,\eps\norm T\le c_L(T)+\sqrt d\,\eps\norm T .
+\]
+Hence $\kappa(U,T)\le\liminf_{|L|\to\infty}c_L(T)+\sqrt d\,\eps\norm T$.
+Let $\eps\to0$ for fixed $U$, and then take the supremum over $U$.
+By Proposition \ref{test}, $\gamma_2(T)\le\liminf c_L(T)$, also when $\gamma_2(T)=\infty$.
+\end{proof}
+
+The order of the limits matters.
+The error $\sqrt d\,\eps\norm T$ involves the size $d$ of the fixed matrix $U$ and not the order of $L$.
+
+\section{Infinite groups}\label{infinite}
+
+Let $G$ be an infinite locally compact abelian group, with the group operation written as addition.
+Two remarks on \eqref{type} hold for all $X$ and $Y$.
+Each side is the $L^2$ norm of a function with values in a finite-dimensional space, so no question of measurability arises.
+The left side depends only on the function $\sum_jf_jx_j$ and not on its representation: write the $x_j$ in a basis of their span.
+
+\emph{Upper bound.}
+Let $T=BA$ through a Hilbert space $H$.
+Expand the vectors $Ax_j$ in an orthonormal basis of their span.
+Plancherel's theorem for scalar functions gives $\norm{\sum_j\dual{f_j}Ax_j}_{L^2(\dual G;H)}=\norm{\sum_jf_jAx_j}_{L^2(G;H)}$.
+Hence $c_G(T)\le\norm B\norm A$, and so $c_G(T)\le\gamma_2(T)$.
+
+For the lower bound we recover the tests on finite groups from finitely many translates of one function.
+Write $\tau_sg(t)=g(t-s)$ for $s\in G$.
+The Fourier transform of $\tau_sg$ is $\conj{\xi(s)}\,\dual g(\xi)$.
+Given finitely many distinct points $s\in G$, there is an open neighbourhood $V$ of $0$ with compact closure for which the sets $s+V$ are disjoint: choose $V$ so small that $V-V$ contains no difference of two of the points.
+Let $h=\mathbf 1_V/\abs V^{1/2}$, where $\abs V$ is the Haar measure of $V$.
+Then $h$ is a unit vector in $L^2(G)$, and the functions $\tau_sh$ have disjoint supports.
+
+\begin{lemma}\label{subgroup}
+If $L$ is a finite subgroup of $G$, then $c_G(T)\ge c_L(T)$.
+\end{lemma}
+\begin{proof}
+Choose $h$ as above for the points of $L$.
+Let $x_s\in X$ for $s\in L$, and put $f=\sum_{s\in L}(\tau_sh)\,x_s$.
+Then $\norm f^2=\sum_s\norm{x_s}^2$, because the supports are disjoint.
+Put
+\[
+ W(\beta)=\bignorm{\sum_{s\in L}\conj{\beta(s)}\,Tx_s}^2\qquad(\beta\in\dual L).
+\]
+The squared norm on the left side of \eqref{type} is
+\[
+ \int_{\dual G}\abs{\dual h(\xi)}^2\,W(\xi|_L)\,d\xi .
+\]
+By Plancherel's theorem $\int\abs{\dual h(\xi)}^2\,\xi(s)\,d\xi=\ip h{\tau_sh}$, which is $1$ for $s=0$ and $0$ for the other $s\in L$.
+Every function $W$ on $\dual L$ is a linear combination of the functions $\beta\mapsto\beta(s)$, $s\in L$.
+So the integral equals the average $|L|^{-1}\sum_{\beta\in\dual L}W(\beta)$.
+This is the squared norm of $(F_L\otimes T)(x_s)$ in $\ell^2(\dual L;Y)$.
+Now use \eqref{finite}.
+\end{proof}
+
+\begin{lemma}\label{infiniteorder}
+If $G$ contains an element $a$ of infinite order, then $c_G(T)\ge c_{\Z/N\Z}(T)$ for every $N\ge1$.
+\end{lemma}
+
+The subgroup generated by $a$ may be dense in $G$, as for an irrational rotation of the circle.
+We therefore work with finitely many translates at a time.
+
+\begin{proof}
+Fix $N$ and let $r\ge1$.
+Choose $h$ as above for the points $ja$, $0\le j<Nr$, and put
+\[
+ g=r^{-1/2}\sum_{l=0}^{r-1}\tau_{lNa}h .
+\]
+The functions $g,\tau_ag,\dots,\tau_{(N-1)a}g$ have norm one and disjoint supports.
+In $\tau_{Na}g-g$ all but the two end terms cancel, so
+\begin{equation}\label{almost}
+ \norm{\tau_{Na}g-g}\le2/\sqrt r .
+\end{equation}
+Let $z(\xi)=\conj{\xi(a)}$.
+Then $\tau_{ja}g$ has the Fourier transform $z(\xi)^j\dual g(\xi)$.
+For a continuous function $W$ on the unit circle put $\Lambda(W)=\int_{\dual G}\abs{\dual g(\xi)}^2\,W(z(\xi))\,d\xi$.
+This is a positive linear functional.
+By Plancherel's theorem and \eqref{almost},
+\begin{equation}\label{lambda}
+ \Lambda(1)=1,\qquad\Lambda(z^j)=\ip{\tau_{ja}g}g=0\quad(1\le j<N),\qquad\Lambda\bigl(\abs{z^N-1}^2\bigr)\le4/r .
+\end{equation}
+
+We claim that for fixed $W$ and $r\to\infty$, $\Lambda(W)$ converges to the average of $W$ over the $N$-th roots of unity.
+Let $P$ be the polynomial of degree less than $N$ that agrees with $W$ at these roots.
+By \eqref{lambda}, $\Lambda(P)=P(0)$.
+This is also the average of $P$, and hence of $W$, over the roots.
+Let $\eta>0$.
+The set where $\abs{W-P}\ge\eta$ is compact and contains no $N$-th root of unity.
+So there is a constant $C_\eta$ with $\abs{W-P}\le\eta+C_\eta\abs{z^N-1}^2$ on the whole circle.
+By \eqref{lambda}, $\abs{\Lambda(W)-P(0)}\le\eta+4C_\eta/r$.
+Let $r\to\infty$ and then $\eta\to0$.
+This proves the claim.
+
+Now let $x_0,\dots,x_{N-1}\in X$ and $f=\sum_{j=0}^{N-1}(\tau_{ja}g)\,x_j$.
+Then $\norm f^2=\sum_j\norm{x_j}^2$, and the squared norm on the left side of \eqref{type} is $\Lambda(W)$ for
+\[
+ W(z)=\bignorm{\sum_{j=0}^{N-1}z^j\,Tx_j}^2 .
+\]
+By the claim it converges to $N^{-1}\sum_{z^N=1}W(z)$, the squared norm of $(F_{\Z/N\Z}\otimes T)(x_j)$.
+Now use \eqref{finite}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{factor}]
+Attainment is part of Proposition \ref{test}, and the limit over finite groups is Proposition \ref{finitelimit}.
+The upper bound $c_G(T)\le\gamma_2(T)$ was shown above.
+For the lower bound there are two cases.
+
+If $G$ contains an element of infinite order, then Lemma \ref{infiniteorder} gives $c_G(T)\ge c_{\Z/N\Z}(T)$ for all $N$.
+By Proposition \ref{finitelimit} the right side tends to $\gamma_2(T)$.
+
+If every element of $G$ has finite order, then every finite subset generates a finite subgroup.
+Since $G$ is infinite, it contains finite subgroups $L$ of arbitrarily large order.
+Lemma \ref{subgroup} gives $c_G(T)\ge c_L(T)$, and again the right side tends to $\gamma_2(T)$.
+\end{proof}
+
+\section*{Acknowledgments}
+This work was produced with material assistance from artificial intelligence, including Beyond, a research system operated by Nth Research Collective.
+The statements of the theorems and the main constructions come from an earlier draft that was written by artificial intelligence.
+Beyond assisted with the literature search, the development and checking of the proofs, and the text.
+The author accepts full responsibility for all mathematical claims and proofs.
+This preprint has not been peer reviewed.
+No step of a proof depends on a computer calculation.
+The source files are available at \url{https://github.com/Nth-Research-Collective/research/tree/main/projects/fourier-models}.
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{DF} A. Defant and K. Floret, \emph{Tensor norms and operator ideals}, North-Holland, Amsterdam, 1993.
+\bibitem{Hi} A. Hinrichs, \emph{Hilbert space factorization and Fourier type of operators}, Studia Math. \textbf{145} (2001), no.~3, 199--212. \href{https://doi.org/10.4064/sm145-3-2}{doi:10.4064/sm145-3-2}.
+\bibitem{HiW} A. Hinrichs, \emph{Simulating the Walsh system with trigonometric polynomials and Fourier type of operators}, Arch. Math. \textbf{77} (2001), 323--327. \href{https://doi.org/10.1007/PL00000499}{doi:10.1007/PL00000499}.
+\bibitem{HL} A. Hinrichs and H. H. Lee, \emph{Duality of Fourier type with respect to locally compact abelian groups}, Israel J. Math. \textbf{157} (2007), 209--218. \href{https://doi.org/10.1007/s11856-006-0008-0}{doi:10.1007/s11856-006-0008-0}. Authors' manuscript of 1 November 2002, \url{https://web.archive.org/web/20110401014609/http://users.minet.uni-jena.de/~hinrichs/paper/20/duality.pdf}.
+\bibitem{HP} A. Hinrichs and M. Piotrowski, \emph{Fourier type 2 operators with respect to locally compact abelian groups}, Math. Nachr. \textbf{276} (2004), 57--62. \href{https://doi.org/10.1002/mana.200310212}{doi:10.1002/mana.200310212}.
+\bibitem{Kw} S. Kwapie\'n, \emph{Isomorphic characterizations of inner product spaces by orthogonal series with vector valued coefficients}, Studia Math. \textbf{44} (1972), 583--595. \href{https://doi.org/10.4064/sm-44-6-583-595}{doi:10.4064/sm-44-6-583-595}.
+\bibitem{LLM} V. J. L\'opez Pastor, J. S. Lundeen and F. Marquardt, \emph{Arbitrary optical wave evolution with Fourier transforms and phase masks}, Opt. Express \textbf{29} (2021), 38441. \href{https://arxiv.org/abs/1912.04721}{arXiv:1912.04721}.
+\bibitem{Pa5} I. S. Park, \emph{On the vector-valued Fourier transform and compatibility of operators}, Studia Math. \textbf{168} (2005), 95--108. \href{https://arxiv.org/abs/math/0208253}{arXiv:math/0208253}.
+\bibitem{Pa} I. S. Park, \emph{Classification and geometric aspects of vector valued Fourier transforms}, Math. Nachr. \textbf{281} (2008), 561--574. \href{https://doi.org/10.1002/mana.200310625}{doi:10.1002/mana.200310625}.
+\bibitem{Pi} A. Pietsch, \emph{History of Banach spaces and linear operators}, Birkh\"auser, Boston, 2007. \href{https://doi.org/10.1007/978-0-8176-4596-0}{doi:10.1007/978-0-8176-4596-0}.
+\bibitem{PW} A. Pietsch and J. Wenzel, \emph{Orthonormal systems and Banach space geometry}, Cambridge University Press, Cambridge, 1998.
+\bibitem{Pio} M. Piotrowski, \emph{Vector valued Fourier transforms and absolutely continuous operators}, dissertation, Friedrich-Schiller-Universit\"at Jena, 2005. \url{https://d-nb.info/975712950/34}.
+\bibitem{RS} Y. Radyna and A. Sidorik, \emph{Fourier transform of function on locally compact Abelian groups taking value in Banach spaces}, preprint, 2008. \href{https://arxiv.org/abs/0808.4009}{arXiv:0808.4009}.
+\bibitem{SSMRB} M. Schmid, R. Steinwandt, J. M\"uller-Quade, M. R\"otteler and T. Beth, \emph{Decomposing a matrix into circulant and diagonal factors}, Linear Algebra Appl. \textbf{306} (2000), 131--143. \href{https://doi.org/10.1016/S0024-3795(99)00250-5}{doi:10.1016/S0024-3795(99)00250-5}.
+\bibitem{Tao} T. Tao, \emph{245C, Notes 2: The Fourier transform}, lecture notes, 6 April 2009. \url{https://terrytao.wordpress.com/2009/04/06/the-fourier-transform/}.
+\end{thebibliography}
+\end{document}
