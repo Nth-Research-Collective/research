@@ -69,6 +69,7 @@ Read the papers. Run the checks. Challenge the results.
 | [Infinite trajectories in the dilute Lorentz mirror model in dimensions three and higher](projects/lorentz-mirrors/) | Probability; percolation | Preprint | [Publication](https://doi.org/10.5281/zenodo.25673691) · [Paper](projects/lorentz-mirrors/paper/paper.pdf) |
 | [Failure of the energy equality for forced Leray–Hopf solutions of the three-dimensional Navier–Stokes equations](projects/navier-stokes-energy-jump/) | Fluid dynamics; partial differential equations | Preprint | [Publication](https://doi.org/10.5281/zenodo.25673798) · [Paper](projects/navier-stokes-energy-jump/paper/paper.pdf) |
 | [Sharp confinement asymptotics for fractional Brownian motion in norm balls](projects/fbm-confinement/) | Probability; Gaussian processes | Preprint | [Publication](https://doi.org/10.5281/zenodo.25674582) · [PDF](projects/fbm-confinement/paper/paper.pdf) |
+| [Weak mixing on every small energy surface near a real analytic Liouville elliptic minimum](projects/weak-mixing-equilibrium/) | Dynamical systems; Hamiltonian dynamics | Preprint | [Publication](https://doi.org/10.5281/zenodo.25675655) · [Paper](projects/weak-mixing-equilibrium/paper/) |
 
 ## Beyond
 

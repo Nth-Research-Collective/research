@@ -1,0 +1,1881 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,hmargin=1.1in,vmargin=1.12in]{geometry}
+\usepackage{amssymb,mathtools,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calC}{\mathcal C}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calW}{\mathcal W}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\intt}{int}
+\DeclareMathOperator{\Lip}{Lip}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\sph}{\mathbb S^{d-1}}
+\newcommand{\ind}{\mathbf 1}
+
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\sh}{\Sigma}
+\newcommand{\wh}{\widehat}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\av}{\operatorname{Av}}
+\newcommand{\Rplus}{{\R_{>0}}}
+\newcommand{\Op}{\operatorname}
+
+\title[Weak mixing near a Liouville minimum]{Weak mixing on every small energy surface near a real analytic Liouville elliptic minimum}
+\author[ Ian D'Ambrosio]{Ian D'Ambrosio}
+\hypersetup{pdfauthor={Ian D'Ambrosio},pdftitle={Weak mixing on every small energy surface near a real analytic Liouville elliptic minimum}}
+\date{December 26, 2026}
+\makeatletter
+\let\origauthors\@setauthors
+\renewcommand{\@setauthors}{\origauthors\par\smallskip\centerline{\small Nth Research Collective}\centerline{\small\texttt{ian@nthresearch.org}}}
+\makeatother
+\address{Nth Research Collective}
+\email{ian@nthresearch.org}
+\begin{document}
+\begin{abstract}
+In every dimension $2d\ge4$ we construct real analytic Hamiltonians with a strict elliptic minimum and weak mixing on every sufficiently small positive energy surface.
+The frequencies range over a dense $G_\delta$ of Liouville vectors. The Birkhoff normal form is the quadratic part.
+Each surface carries exactly $2^d-1$ ergodic probabilities, one for each nonempty set of active oscillators.
+We obtain analogous results for the Reeb flow. In dimension four the construction gives real analytic Finsler metrics arbitrarily close to the round sphere.
+They have positive flag curvature, weakly mixing geodesic flow and only two prime oriented closed geodesics.
+\end{abstract}
+\maketitle
+
+\section*{How can a quadratic normal form coexist with weak mixing?}
+For two uncoupled oscillators the fraction of energy in the first oscillator never changes.
+On a fixed energy surface almost every point lies on a two-dimensional torus.
+In our examples only the two extreme fractions still describe invariant circles.
+The only other ergodic probability is the smooth probability on the whole surface.
+Yet no finite normal form distinguishes the example from the uncoupled system.
+The formal change of variables cannot converge.
+
+Fix a rational oscillator. On its energy simplex, repeatedly redistribute
+the energy of a pair using the phase of a high harmonic. Averaging over
+the initial angles makes a finite sequence of these deterministic
+operations act like fresh random exchanges, uniformly even for a
+sequence of starting actions tending to a face. A fixed positive probability of making
+no change forces every limiting row of the transition law to be stationary.
+The stationary laws are precisely mixtures of uniform laws on faces.
+A separate rearrangement controls correlations, including those in the
+angle along the rational flow.
+
+\medskip
+\noindent
+Its key feature is a sequence of times $t_n\to\infty$ at which the
+flow approaches a sign change, while at $r t_n$ for \emph{every}
+fixed $0<r<1$ correlations converge to products. For different
+speeds on one shell this separates the fastest motion from all slower
+ones. For different shells the rearrangement can be localized in
+energy.
+
+\medskip
+\noindent
+At zero amplitude angles cease to exist. We approximate these operations
+by holomorphic symplectic maps on complex cylinders and glue them through
+a collar controlled by the single product of the active actions. We cut
+off the \emph{inverse} on the input side. The maps may be large, but the
+changes of complex structure are summable. The limiting complex structure
+makes the Hamiltonian analytic in canonical coordinates.
+
+\medskip
+\noindent
+The construction uses Katok's periodic approximation of oscillators
+\cite{K73} and Berger's change of complex structure \cite{Ber}.
+See also the translation by S.~Katok of A.~Katok's 1970 paper \cite{K70}
+\href{https://akatok.s3.amazonaws.com/pub/Katok1970-translation.pdf}{\emph{Ergodic flows generated by a system of weakly interacting oscillators}}, including the translator's correction.
+An earlier instability claim by B.~Chen also uses a varying complex structure
+for an oscillator. All realization and dynamical arguments used here
+are proved below.
+
+
+Two different limits enter the proof. First we choose a finite orbit test on a closed band of positive energies.
+We arrange that test in a periodic model and preserve it under subsequent changes.
+The bands eventually contain each positive energy of interest.
+In contrast, the estimates that give analyticity hold on one fixed complex ball containing the origin from the start.
+
+\section{Results}
+Use $\T=\R/2\pi\Z$, $z_j=x_j+\ii y_j$, $I_j=|z_j|^2/2$ and
+$\theta_j=\arg z_j$. Write
+\[
+ \lambda=\tfrac12\sum_j(x_j\,dy_j-y_j\,dx_j)=\sum_j I_j\,d\theta_j,
+ \quad \Omega_0=d\lambda,\quad \iota_{X_H}\Omega_0=-dH,\quad
+ L_w=\sum_j w_j I_j .
+\]
+A rotation $R_b$ adds $b$ to the angles. A nonempty set
+$S\subset\{1,\dots,d\}$ specifies the symplectic coordinate subspace
+$V_S=\{z_j=0\ (j\notin S)\}$. The group of independent changes of
+sign of the $z_j$ will act throughout. We write $\sh_{E,S}$ for the
+local shell $H=E$ in $V_S$ about zero, and omit $S$ for the full set.
+Its microcanonical probability $\mu_{E,S}$ is obtained by normalizing
+Euclidean surface measure divided by the length of the gradient of
+$H|_{V_S}$. Equivalently disintegrate symplectic volume in $V_S$ with
+respect to $dE$. A flow on a probability space is weakly mixing if its
+product with itself is ergodic. In particular it is ergodic and has no
+nonconstant measurable eigenfunctions in $L^2$.
+
+\begin{theorem}\label{main}
+Let $d\ge2$. In any open ball in $\Rplus^d$ there is a rationally
+independent vector $\omega$ with $0<|k\cdot\omega|<|k|^{-a}$ for
+arbitrarily large $k\in\Z^d$ for every $a>0$, and a real analytic
+Hamiltonian $H$ on a neighborhood of $0\in\R^{2d}$ invariant under
+the sign changes, with quadratic part $L_\omega$ at its minimum
+$H(0)=0$. Its formal Birkhoff normal form is $L_\omega$.
+There is $E_*>0$ such that for every $0<E<E_*$ the following hold.
+\begin{enumerate}
+\item The shells $\sh_{E,S}$ are strictly convex hypersurfaces in
+their subspaces. Every invariant probability on $\sh_E$ is a unique
+convex combination of the $\mu_{E,S}$. All these measures are ergodic.
+For $|S|\ge2$ the flow on $(\sh_{E,S},\mu_{E,S})$ is weakly mixing.
+\item The only periodic orbits are the $d$ one-oscillator shells.
+They are elliptic and all iterates are nondegenerate transversely.
+Every compact minimal set is one of these orbits. There is no
+invariant torus of dimension at least two carrying a flow topologically
+conjugate to a rationally independent translation.
+\item The same measure classification and weak mixing hold for the
+Reeb flow of $\lambda$ restricted to each shell, with normalized contact
+volume in place of microcanonical volume. Both flows have zero
+topological entropy.
+\end{enumerate}
+\end{theorem}
+The Reeb vector on a shell is $X_H/\lambda(X_H)$, computed in the
+corresponding subspace. All restrictions agree. Strict convexity near
+the minimum gives $\lambda(X_H)>0$ away from zero.
+No formal normalizing transformation for these examples can converge,
+as proved below.
+The normal form itself is a polynomial.
+
+\begin{theorem}\label{geo}
+Every $C^\infty$ neighborhood of the round Finsler metric on $S^2$
+contains a real analytic Finsler metric of positive flag curvature with
+exactly two prime oriented closed geodesics, counted up to time shift.
+Its geodesic flow on the unit tangent bundle is weakly mixing for
+normalized Liouville measure. Its ergodic probabilities are that
+measure and the two periodic measures. The flow has zero topological
+entropy. The metrics are allowed to be irreversible.
+\end{theorem}
+Here analyticity of a Finsler metric is understood off the zero section.
+The closed geodesics refer to periodic orbits of the unit speed flow.
+
+A joining of several flows with specified invariant probabilities is a
+probability on their product, invariant for the simultaneous flow, with
+those marginals. We call a family disjoint in every finite collection
+if the only joining of any finite list of distinct members is the
+product of their probabilities. A speed $c>0$ replaces the flow at
+time $t$ by that at $ct$.
+
+\begin{theorem}\label{families}
+The examples in Theorems~\ref{main} and \ref{geo} may be chosen with all
+the following additional properties.
+\begin{enumerate}
+\item For a dense $G_\delta$ set of $\omega\in\Rplus^d$ there is such
+an $H$ with that frequency. Put
+\[
+    D_E=(2E)^{-1/2}\{H<E\},\qquad
+    D_0=\{2L_\omega<1\},
+\]
+using the local component. These strictly convex domains form a real
+analytic family in $0\le E<E_*$. Each open $D_E$ is symplectomorphic
+to the fixed open ellipsoid $D_0$. For $E>0$ the boundary Reeb flows
+for $\lambda$, with contact probabilities, are disjoint in every
+finite collection. The same holds for the original Hamiltonian flows
+with microcanonical probabilities on the different positive shells.
+The closures of any two distinct domains, including the ellipsoid,
+are inequivalent as symplectic manifolds with boundary.
+\item In Theorem~\ref{geo} there is a real analytic family of such
+metrics $F_E$, $0<E<E_*$, all in the given neighborhood, with
+identical prime lengths $2\pi/\omega_1,2\pi/\omega_2$ and mutually
+symplectomorphic open unit cotangent disk bundles. The unit speed
+geodesic flows with Liouville probabilities are disjoint in every
+finite collection.
+\item Each disjointness assertion above holds even for the family
+indexed by \emph{all pairs} $(E,c)$ of positive energy and positive
+speed. Thus different speeds at the same energy are included. In
+particular no two different metrics in the family have measurably
+isomorphic geodesic flows, even after arbitrary constant positive
+changes of speed.
+\item Even if one requires joint invariance only under the simultaneous
+time-one maps at these speeds, the only joining is the product.
+Within each family the Koopman operators of these maps for distinct
+$(E,c)$ have mutually singular maximal spectral types on mean-zero
+$L^2$. Here a Koopman operator acts by composition with the map.
+\end{enumerate}
+\end{theorem}
+Here the interior symplectomorphisms are smooth. We make no regularity
+assertion about them at the boundary. The analytic dependence of
+domains refers to their radial functions.
+
+
+\subsection*{Which tori are excluded?}
+Fayad and Krikorian \cite[Question 22]{FK} ask:
+\begin{quote}
+Give an example of an analytic Hamiltonian that has a non-resonant (Liouville) elliptic equilibrium that is not is accumulated by a set of positive measure of KAM tori.
+\end{quote}
+We retain the repeated word. Their definition reserves KAM tori for Diophantine frequencies.
+On that reading a linear oscillator with rationally independent Liouville frequency already suffices.
+Indeed, on a torus with dense orbits all actions are constant.
+Its image must be the whole product of the circles with nonzero action, by density of the linear orbit there.
+For a full-dimensional torus the frequency in any other translation coordinates differs by an integral unimodular matrix.
+To see this, lift the conjugacy to a linear map plus a bounded periodic function.
+Divide its conjugacy equation by time and pass to infinity.
+Such a matrix preserves the Liouville property. Products missing a circle lie in a finite union of null coordinate planes.
+
+The substantive question allows quasi-periodic tori of \emph{any} frequency.
+Theorem~\ref{main} excludes even one such torus of dimension at least two sufficiently close to the minimum.
+Indeed the Hamiltonian is constant on it by density. This does not address Diophantine equilibria.
+
+\subsection*{Earlier constructions}
+Katok's smooth oscillator example \cite[Theorem B]{K73} already has ergodicity on every positive level.
+Part B.3 gives a time-preserving conjugacy between levels. It transports one smooth probability to the other by equivalence and ergodicity.
+Its graph therefore gives a nonproduct joining, in contrast to our conclusion at equal speeds.
+Katok's smooth ergodic perturbation on the sphere retains the two oriented closed geodesics \cite[p.~142]{Zil}.
+Burns and Gerber \cite{BG} obtained analytic Bernoulli geodesic flows on the sphere.
+Their construction retains the closed cap boundaries, with both orientations.
+Here we require analytic regularity, weak mixing and just three ergodic laws at the same time.
+Fayad and Saprykina \cite{FS} constructed smooth equilibria with no
+positive measure of surrounding tori. See also \cite{AK,FaKa,LRS} for
+periodic approximation and invariant measures in related settings.
+Fayad's analytic instability results \cite{F} concern escape near
+indefinite quadratic forms. The analytic instability claims
+of B.~Chen in Physics Commons \cite{PC,PCa}
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/2898}{issue 2898 (PC-4683)} and
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/2730}{issue 2730 (PC-701)} are relevant to the method.
+The former concerns convergent Birkhoff normal form, the latter two degrees of freedom.
+In particular the use of
+action and angle shears, a product cutoff at the polar divisor
+and a varying complex structure for escape was described in the
+\href{https://github.com/bochencs/pc4683-analytic-lyapunov-instability-birkhoff}{proof accompanying issue 2898}.
+Here the analytic step must approximate arbitrary smooth resonant
+operations on the entire real band, including a prescribed transition
+to the identity. The collar approximation of generators and the
+input-side inverse flow in Section~\ref{realization} give that control. We use none of these claims as lemmas.
+The issue here is how to control all invariant measures and all energies
+inside a potential well. The proofs of the analytic step and of the
+two approximation properties are independent of any unpublished result.
+
+Farr\'e and Fayad \cite[Sections 3.3 and 4]{FF} discuss Eliasson's
+question about convergence of the normal form in a nonintegrable system
+and solve its invariant-torus version. The examples here give the
+elliptic equilibrium case at a positive definite minimum, with no
+additional meromorphic first integral. The distinction between
+convergence of the series and convergence of a normalizing map will
+matter. Delaporte \cite{Del} reports analytic surface maps with only
+three ergodic measures. Theorem~\ref{geo} concerns continuous time and
+requires controlling the speed along the flow as well as the space of
+orbits. In symplectic topology, the loss of boundary data in passing
+to an open domain is known \cite{EH,ABE}. In particular \cite[Appendix
+A]{ABE} gives a smooth domain symplectomorphic in its interior to an
+ellipsoid in four dimensions with a dense characteristic on its
+boundary. See also Bai's recent interior equivalence claim for
+controlled limits in \cite{Bai},
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/6293}{Physics Commons issue 6293 (PC-6267)}.
+We consulted these public proof claims on December 26, 2026.
+Theorem~\ref{families} distinguishes
+a continuum of analytic boundaries of one open symplectic manifold
+by their joinings. For other disjointness results compare
+\cite{KLU,Ku} on parabolic flows and on powers of smooth maps.
+
+\section{The analytic realization step}\label{realization}
+A \emph{block} on an active set $S$ acts only on the coordinates in $S$
+and is independent of the rest. On its real active space work first
+where all actions are positive. A target block is a finite composition
+of time-one maps of smooth Hamiltonians compactly supported in this
+open set, invariant under sign changes and under $R_{tw}$ for every
+$t\in\R$. The identity is understood across the omitted planes.
+The inverse of a target block is again a target block.
+
+Complexify the Cartesian variables $x_j,y_j$ independently, and put
+$z_j=x_j+\ii y_j$, $b_j=x_j-\ii y_j$. In the complexification
+$b_j$ is independent of $z_j$. Where $z_j b_j\ne0$ use the local
+biholomorphism
+\begin{equation}\label{polar}
+       J_j=z_j b_j/4,\qquad e^{\ii\phi_j}=z_j/b_j.
+\end{equation}
+On the real locus this is $J_j=I_j/2$, $\phi_j=2\theta_j$.
+It quotients out the signs. The form $\sum dJ_j\wedge d\phi_j$
+pulls back to $\sum dx_j\wedge dy_j$, by direct differentiation.
+In the target we allow the entire cylinder
+\[
+ \mathcal C_s=(\C/2\pi\Z)^s\times\C^s,\qquad
+ \Omega_c=\sum_{j=1}^s dJ_j\wedge d\phi_j,\qquad s=|S|,
+\]
+including $J_j=0$ with finite angle. Complex conjugation on the original
+coordinates induces $(\phi,J)\mapsto(\bar\phi,\bar J)$.
+No complex inverse of \eqref{polar} at zero action will be required.
+\subsection{A localized word in complete shears}
+Write $u(J)=\prod_{j=1}^s J_j$. The notation $C^r$ on a compact set
+refers to all ambient derivatives through order $r$.
+
+\begin{lemma}\label{word}
+Suppose $F$ is a smooth Hamiltonian on $\T^s\times\Rplus^s$ with compact
+support there and invariant under $\phi\mapsto\phi+2tw_S$.
+Extend it by zero to the real cylinder. Fix a large real box
+$|J|\le L$, enlarged to include the support with room to spare.
+There is a sufficiently small $\delta>0$, which may be taken arbitrarily
+small, with the following property. For any finite $B$ and finite $r$,
+the flow of $F$ for $0\le t\le1$ can be approximated arbitrarily closely
+on the real box by paths $A_t$ of entire holomorphic symplectic
+automorphisms of $\mathcal C_s$, starting at the identity, real on the
+real cylinder and preserving $w_S\cdot J$. Simultaneously the paths are
+arbitrarily close to the identity on
+\begin{equation}\label{collar}
+       |J|\le L,\qquad |u(J)|\le 4\delta,\qquad
+                    |\Im\phi|\le B .
+\end{equation}
+The Hamiltonians generating the paths can be taken arbitrarily close
+to $F$ on the real box and to zero on \eqref{collar}. These estimates
+hold in spatial $C^r$ uniformly in time, also for the inverse paths with
+their generators (target generator $-F$).
+\end{lemma}
+\begin{proof}
+The support lies in a smaller positive rectangular box. Fourier
+truncation in the angles converges with all required derivatives.
+Only frequencies $k$ with $k\cdot w_S=0$ occur. We need the following
+factorization for each nonconstant Fourier coefficient $a$ (take real
+sines and cosines). With $D_k=k\cdot\nabla_J$, write
+\begin{equation}\label{factor}
+                      a=\sum_\ell(D_k g_\ell)(D_k h_\ell)
+\end{equation}
+with smooth primitives of compact support in the positive orthant.
+All primitives can be supported in one fixed bounded subset bounded away
+from the boundary of that orthant, independently of the modes used.
+Indeed partition $a$ by a fixed finite partition in small balls about
+its support, treating each summand separately. In coordinates
+$(t,y)$ along the unit vector $k/|k|$ and its orthogonal complement,
+put each ball in a short cylinder with two extra disjoint end slabs
+on one side, still within a slightly larger positive ball.
+Take the summand and a cutoff equal to one on its support as the two desired
+derivatives before correction, both supported in the central cylinder.
+For each subtract its line integral times a smooth unit-integral bump
+in its own extra slab. The product is unchanged. Integrate from
+$-\infty$ and divide by $|k|$. The ball enlargement can be chosen
+uniformly over directions.
+
+Any such primitive $g$, and likewise the constant Fourier coefficient,
+can be approximated in arbitrarily high finite order on the real box by
+real polynomials $G(J)$ simultaneously arbitrarily small with their
+derivatives on \eqref{collar}. First approximate $g$ on the real box by
+a polynomial $P$ with derivatives, for instance by convolution of its
+compactly supported extension with a Gaussian and Taylor truncation.
+Multiply $P$ by a univariate polynomial in $u$. On an interval
+$[-M,M]$ covering the real product range this polynomial should approximate
+a smooth cutoff zero for $|u|\le 6\delta$ and one near the product range
+of all supports. It should also be small throughout $|u|\le4\delta$
+in the complex plane. Choose $\delta$ using the common support bound.
+
+We give an elementary way to make this polynomial. Take $\delta$ so small that every support product exceeds $12\delta$.
+Choose the cutoff $\rho$ above with compact support in $(11\delta,\infty)$, equal to one near all support products.
+For $m>0$ consider the entire function
+\[
+ r_m(z)=\sqrt{m/\pi}\int_{\mathbb R}\rho(v)e^{-m(z-v)^2}\,dv .
+\]
+On the real line this tends to $\rho$ with every fixed number of derivatives, by moving derivatives onto $\rho$ and using uniform continuity.
+For $|z|\le5\delta$ and $v$ in the support, $\Re (z-v)^2\ge(6\delta)^2-(5\delta)^2=11\delta^2$.
+Thus the same derivatives tend uniformly to zero there. For fixed large $m$ truncate the Taylor series on a larger disk covering both compact sets.
+The coefficients are real. The chain and product rules now give the assertion since $P$ was fixed first.
+
+For $C(\phi)=\cos(k\cdot\phi)$ or $\sin(k\cdot\phi)$, use the Hamiltonian
+\[
+ -\epsilon^{-2}\big[
+ C(\phi+\epsilon\nabla(G+H))-C(\phi+\epsilon\nabla G)
+ -C(\phi+\epsilon\nabla H)+C(\phi)\big],
+\]
+where $G,H$ approximate $g,h$. Its limit as $\epsilon\to0$ is
+$C(\phi)D_kG\,D_kH$, with derivatives on both compact sets.
+Each summand has complete holomorphic Hamiltonian flow, since it is
+a constant times an angle Hamiltonian conjugated by the complete twist
+$(\phi,J)\mapsto(\phi+\epsilon\nabla P(J),J)$.
+The angle flow just translates the actions by a multiple of the angle
+gradient. The constant mode also has a complete twist flow. All these
+maps preserve $w_S\cdot J$ and commute with complex translations
+of $\phi$ along $w_S$. This supplies a finite sum $F_*=\sum_{j=1}^b F_j$
+of complete Hamiltonians arbitrarily close to the desired functions on
+both sets, including as many extra derivatives as needed.
+
+For precision about paths, take
+\[
+          A_t=(\Phi_{F_b}^{t/N}\circ\cdots\circ\Phi_{F_1}^{t/N})^N .
+\]
+All approximations above can be made with a buffer in the box and angle
+bounds and with $4\delta$ replaced by $9\delta/2$. The flow of $F_*$
+stays in these buffers for the stated times by continuous dependence
+on the real box and smallness on the complex collar. On compact
+neighborhoods of these trajectories one step of the displayed splitting
+differs from the time-$t/N$ map of $F_*$ by $O(N^{-2})$ in each
+fixed derivative order, by Taylor expansion. First derivative norms of
+the one-step maps are at most $1+C/N$, and the higher derivatives
+are $O(1/N)$. Iteration gives an $O(1/N)$ error by the geometric sum,
+first for values, then for each successive derivative by the chain rule.
+The same proof works for the inverse word, and all partial words stay
+in the enlarged domains for large $N$.
+
+For the normalization of the Hamiltonian, the generator of a product
+is the sum of the individual generators composed with the inverses
+of the factors on their left. Here each is $F_j/N$. Group terms by
+complete cycles. Within a cycle the inverse arguments differ by
+$O(1/N)$ in any fixed order, so replacing them by the common argument
+from the complete cycles to the left costs $O(1/N)$ in the total sum.
+The latter arguments are within $O(1/N)$ of the inverse flow of $F_*$
+at the corresponding times. Since $F_*$ is conserved this gives
+$F_*+O(1/N)$, with the same conclusion for the inverse and $-F_*$.
+All generators remain invariant under complex translations along $w_S$.
+\end{proof}
+
+\subsection{Cutting on the input side}
+Fix a closed complex Cartesian ball $D$ about zero, working on a
+neighborhood of it. Denote by $D^\times$ its part where $\prod z_j b_j$
+is nonzero. Initially the chart $P$ on that part is \eqref{polar} on all
+coordinates. At each finite stage $P$ will be a smooth local
+diffeomorphism into $\mathcal C_d$ commuting with conjugation and invariant
+under sign changes. Its real restriction in these coordinates is the polar
+projection after a sign-equivariant smooth real symplectomorphism $h$,
+initially the identity. We keep the following property on $D^\times$.
+\begin{quote}
+All output actions are bounded. Near each missing divisor $z_j b_j=0$
+the $j$th pair is unchanged and the other outputs there are independent
+of the $j$th pair. Away from its own divisor each output angle has
+bounded imaginary part on sets $|z_j b_j|\ge c>0$.
+\end{quote}
+Here unchanged means equal to the original polar coordinates.
+In the independence assertion all maps can locally be written on the
+remaining variables, extending in those variables wherever their own
+coordinates are defined. Thus the actions, the pulled back complex
+structure $\mathcal J=P^*\mathcal J_c$ and $\Omega=P^*\Omega_c$ extend
+smoothly over $D$. This follows at an intersection of divisors by
+keeping the original Cartesian coordinates for the missing factors.
+These extensions, as well as the stated property, will also follow
+directly by keeping track of the finite sequence of blocks.
+
+
+We record the widths needed for this induction. Write $q_j=z_j b_j/4$.
+After $n$ individual operations keep positive numbers $a_{n,j}$, initially one.
+For any index set $T$, on the intersection of $|q_j|<a_{n,j}$ for $j\in T$ the original polar factors on $T$ split off.
+The remaining map uses only the other variables. It is the composition obtained by deleting the operations meeting $T$.
+This assertion concerns germs. Setting the missing pairs equal to zero stays in the ball.
+In particular at an intersection use Cartesian pairs for the missing factors and cylinder outputs for the rest.
+These are local coordinates since the remaining maps are local diffeomorphisms.
+
+\begin{lemma}[Realization of one step]\label{step}
+Let $P,h$ be as above, resulting from finitely many steps. Let $g$ be
+a target block or a finite product of them, all for the same $w$.
+For any finite order and arbitrarily small positive tolerance one can
+replace $P,h$ by $P',h'=g'h$ with the same properties, such that
+\begin{enumerate}
+\item $g'$ approximates $g$ to the requested order on prescribed real
+compact sets, preserves $L_w$ and is sign-equivariant and symplectic.
+Each of its active factors equals the identity near every missing active
+coordinate and outside a bounded set in its active space.
+\item $2w\cdot J(P')=2w\cdot J(P)$ on $D$.
+The changes in $\mathcal J,\Omega$ are smaller than the tolerance on $D$
+in the requested order.
+\end{enumerate}
+The real maps preserve every $V_S$ and restrict there to symplectomorphisms.
+\end{lemma}
+\begin{proof}
+It suffices to treat a single autonomous block on $S$. Use
+Lemma~\ref{word} for its descended Hamiltonian. Take $L$ so large that
+the projected complex input actions have norm below $L/4$ and the
+real support is well inside $|J|<L/4$. After choosing $\delta$, the
+projected complex inputs with $|u|\ge\delta/2$ have bounded imaginary
+angles.
+More explicitly, put $M_n=1+\max_{j,D}|J_j(P)|$ and $s=|S|$.
+For $j\in S$ set
+\[
+ a_{n+1,j}=\min\{a_{n,j},\delta/(2M_n^{s-1})\}.
+\]
+Leave the other widths unchanged. In any one of these active strips the old action is exactly $q_j$.
+Hence $|u|<\delta/2$. The update below is the identity there.
+If $T$ misses $S$, the update acts only on the remaining variables.
+This proves the induction once the update is constructed, including at multiple intersections.
+No positive lower bound on the widths as $n$ tends to infinity is needed.
+
+On the compact set $K$ in $D$ defined by $|u|\ge\delta/2$ using the extended actions, every active original divisor is excluded.
+The active projection $Q$ of $P$ is smooth near $K$ by the splitting at inactive divisors.
+Choose the imaginary angle bound $B$ with a unit margin on this compact set.
+A zero of an intermediate action away from its original divisor requires no new polar inverse.
+If that action is active the point is outside $K$.
+
+Here are details of the cutoff. Write $G_t$ for the holomorphic
+Hamiltonian of the inverse path $A_t^{-1}$. Take a smooth real
+conjugation-invariant function $\chi(J)$ equal to one for
+$|u|\le 3\delta/2$ or $|J|\ge 3L/4$, zero for $|u|\ge 2\delta$ and
+$|J|\le L/2$. Use the flow $B_t$ of
+\[
+              \chi(J)\Re G_t(\phi,J)\quad\text{for }\Re\Omega_c .
+\]
+Only germs along the real box and along the specified complex inputs
+are needed. This real symplectic form is nondegenerate, and the
+Hamiltonian field of $\Re G_t$ is the underlying real field of the
+holomorphic motion. Conjugation preserves this cutoff system and its
+real restriction is the ordinary real Hamiltonian flow.
+Both real and imaginary parts of $w_S\cdot J$ are preserved, since
+their fields are translations in the real and imaginary angle directions
+along $w_S$, up to sign. Both leave the cutoff Hamiltonian invariant.
+
+For real inputs $\delta\le |u|$, $|J|\le 7L/8$, the cutoff vector field
+is arbitrarily small with derivatives. Where the cutoff can be nonzero
+the target $F$ vanishes on a neighborhood, and the generators approximate
+$-F$ there. On the complex inputs with $\delta\le |u|\le 5\delta/2$
+it is also arbitrarily small, by the collar estimate. Thus the solutions
+through time one exist on neighborhoods of these compact input ranges,
+with $B_t$ arbitrarily close to the identity by finite-time ODE estimates.
+For complex inputs with $|u|>5\delta/2$ inside $|J|<L/4$, $B_t$ is
+the identity. Define the update to be $A_t B_t$ on the indicated input
+ranges, and the identity for $|u|<\delta$ or, on the real cylinder,
+$|J|>7L/8$. The formulas agree on open seams. In fact near $|u|=\delta$
+and near the real outer seam, $A_t^{-1}$ is so close to the identity
+that its trajectories remain where $\chi=1$, hence $B_t=A_t^{-1}$
+there by uniqueness. No equation has to be solved at unbounded imaginary
+angle near a missing coordinate. The definitions around the real and
+complex inputs agree on their overlap.
+
+
+Here are the tensor estimates in Cartesian coordinates. Put $R=\Re\sum_j dx_j\wedge dy_j$ on the complex ball viewed as a real manifold.
+In each pair this is $d\Re x_j\wedge d\Re y_j-d\Im x_j\wedge d\Im y_j$, so it is nondegenerate.
+Both motions preserve the real part of the cylinder form. The polar formula and continuity thus give
+\[
+  \Re\Omega=R,\qquad R(\mathcal J v,w)=-\Im\Omega(v,w)
+\]
+at every step. The second identity follows by taking real parts in $\Omega(\mathcal J v,w)=i\Omega(v,w)$.
+It suffices to estimate the change of the form.
+
+Write $\sigma$ for the active cylinder form. On $K$ the change is exactly
+\[
+  Q^*(B_1^*\sigma-\sigma).
+\]
+Indeed the inactive terms cancel and $A_1$ preserves $\sigma$.
+For $\delta/2\le |u|\le\delta$ the collar estimate keeps the inverse path where $\chi=1$, so the same formula gives zero there.
+At inactive divisors use continuity. Outside $K$ the change vanishes locally.
+In angle lifts the coefficients before pullback are entries of $(DB_1)^t\sigma DB_1-\sigma$ with real derivatives.
+For an order $r$ estimate request order $r+2$ on the generators.
+The cutoff vector field is then small through order $r+1$ on the transition region.
+Differentiating its flow equation successively gives the same smallness for $B_t-\id$ through order $r+1$.
+Each variation has the same linear part and higher variations have small forcing by the preceding orders.
+The bounds on $Q$ through order $r+1$ on a finite cover of $K$ are fixed before approximation.
+This proves the desired estimate without a bound on derivatives of the entire word away from the collar.
+The update is a local diffeomorphism. Its active outputs on $K$ are bounded by compactness, and off $K$ it changes nothing.
+
+On the real positive cylinder the update is symplectic, close to the
+desired path, and equal to the identity off a compact subset of the
+positive cylinder. Positivity follows by closeness on the compact
+region of possible change, whose target images have actions bounded
+away from zero. It is a global diffeomorphism there, being a proper
+local diffeomorphism of degree one by the compactly supported isotopy.
+Lift this isotopy starting at the identity through the sign cover.
+The lift commutes with the signs, extends by the identity across
+the missing planes and is as close as desired to the given real
+path by smooth lifting on compact subsets. Commutation with the
+signs preserves the fixed subspaces, as does the inverse. Restrict
+the symplectic identity to each. Composing finitely many updates,
+choosing their errors successively, proves the lemma.
+\end{proof}
+\subsection{Passing to analytic coordinates}\label{limit}
+Use only active sets of size at least two. A model at any finite stage is
+\[
+             H_n=L_{w_n}\circ h_n,\qquad
+             \wh H_n=2w_n\cdot J(P_n).
+\]
+The second function restricts to the first on the real ball. It is
+holomorphic for $\mathcal J_n$ since this holds off the divisors and the
+Cauchy--Riemann equation extends by continuity. Likewise $\Omega_n$ is
+closed and of type $(2,0)$. The conjugation is antiholomorphic and
+pulls $\Omega_n$ back to its conjugate. On real tangent vectors to the
+real locus, $\Omega_n=\Omega_0$ there.
+
+An update preserving the current frequency Hamiltonian changes
+$\wh H_n$ by zero. Changing the frequency to $w'$ afterwards changes
+it by $2(w'-w_n)\cdot J(P_{n+1})$, arbitrarily small in any specified
+finite norm for $w'$ sufficiently close. The new actions are fixed
+smooth functions at this point. A small change of frequency before
+the step is also possible, using the old actions. Thus we can arrange
+$C^\infty$ convergence of $\wh H_n,\mathcal J_n,\Omega_n$ on $D$,
+with the last two limits as close to the initial tensors in $C^0$ as
+desired, by imposing summable bounds in increasing orders.
+On the real side we may simultaneously require $C^\infty$ convergence
+on compact sets of the global models. Each block acts compactly in its
+active variables, with all other coordinates unchanged. At a finite stage
+each component of $h_n$ is its original component plus a bounded smooth
+function with bounded derivatives. More particularly each difference
+$I_j\circ h_n-I_j$ has bounded derivatives of every order, including
+order zero, by telescoping the changes in that action block by block.
+Consequently small frequency changes can also keep the real Hessians
+globally uniformly positive, by a summable bound on the sup norm of
+their changes starting from a positive oscillator. The same bounds
+can be applied to the Hessians of all restrictions.
+
+The limiting complex structure $\mathcal J$ is integrable. Its square is
+$-\id$ and its Nijenhuis tensor vanishes by $C^1$ convergence, so apply
+the smooth Newlander--Nirenberg theorem in the form of \cite[Theorem 1.1]{Street}.
+Indeed the $-i$ eigenbundle has complex rank $2d$, is complementary to its conjugate and is involutive.
+For the last assertion project any two smooth fields with $(1+i\mathcal J_n)/2$ for the finite structures.
+Their bracket lies in the projected bundle. Pass to the limit in this identity.
+Thus the intersection rank is zero and the smooth case gives a single complex chart through the origin.
+The limit $\wh H$ is holomorphic by its differential equation. The
+closed limiting form $\Omega$ of type $(2,0)$ is holomorphic since its
+$\bar\partial$ vanishes. It is nondegenerate by closeness, and the
+reality and sign symmetries persist. The real locus is real analytic
+in the resulting coordinates. Explicitly, choose holomorphic coordinates
+with prescribed standard differential at zero, since $\mathcal J$
+is standard at zero. Average with the conjugates of their compositions
+with the real involution, then average equivariantly over the finite
+sign group. The differential is unchanged, so these are still coordinates,
+and the involution is ordinary conjugation. The real restriction of
+$\Omega$ is a real analytic symplectic form with standard value at zero.
+Apply the local analytic Darboux argument equivariantly. For the
+difference from the constant form use the primitive from radial
+homotopy, which vanishes to second order and is sign-invariant.
+Contract its negative with the inverse of the straight-line path of
+forms to obtain the Moser field. Its flow through time one is analytic
+on a smaller neighborhood, tangent to the identity and equivariant.
+
+Thus the limiting smooth real Hamiltonian is carried by a smooth
+symplectic change tangent to the identity to a real analytic
+Hamiltonian in standard coordinates, preserving all $V_S$.
+Before this last change every finite model agrees with $L_{w_n}$
+on a neighborhood of the union of the individual oscillator axes
+on each compact set. Each block sees at least one zero active action
+there. Hence all the limiting jets on those axes are the jets of
+$L_\omega$ when $w_n\to\omega$. In particular the Taylor series of
+the final change of coordinates exhibits a formal symplectic
+conjugacy to $L_\omega$. At a rationally independent vector the
+nonresonant Birkhoff normal form is unique. At the first differing
+homogeneous order the change of Hamiltonian is a bracket with
+$L_\omega$, whose angular average is zero, whereas a polynomial in
+the actions equals its own average. In this argument any earlier
+generators commuting with $L_\omega$ may be removed by their
+formal flows. Equivalently the exhibited conjugacy already gives
+a Birkhoff normalization with no higher terms.
+
+\section{Energy exchange as a Markov operator}\label{kernel}
+For a positive frequency $w$ write
+\[
+    E=L_w,\qquad a_i=w_i I_i/E,\qquad
+    \Delta=\{a_i\ge0,\ \sum_i a_i=1\}.
+\]
+We use $a$ only for $E>0$. On the shell of $L_w$ the conditional
+measure is uniform on $\Delta$ times normalized Haar measure of the
+angles, by the linear action change and disintegration of
+$\prod_i dI_i\,d\theta_i$. On a coordinate face $\Delta_S$
+the same assertion holds with its own relative volume probability
+$m_S$ and angles in $S$. A continuous observable has a continuous
+representative on the closed simplex times the angular torus,
+independent of angles at zero actions.
+
+Here is a way to redistribute the energy that also controls all
+possible exceptional invariant probabilities. On
+$\T\times[0,1]$ with coordinates $(\psi,v)$ and form $dv\wedge d\psi$
+take the time-one map of
+\[
+            \epsilon\,v(1-v) f(\psi).
+\]
+Choose $f$ smooth periodic, zero on a nonempty interval and with
+$f''$ strictly positive on a second closed interval of positive length.
+The number $\epsilon>0$ is sufficiently small. With $\psi$ uniform,
+the new $v$ defines a transition $Q(v,\cdot)$. Its endpoints are fixed,
+interior points stay interior, and uniform measure is invariant by
+area preservation. It has a fixed positive probability of no change.
+On the interior it also has a component of fixed positive mass with
+density on an interval. In fact for $r=\log(v/(1-v))$ the equations give
+$\dot r=-\epsilon f'(\psi)$ and
+$\dot\psi=\epsilon(1-2v) f(\psi)$.
+Thus
+\[
+          \partial_\psi r(1)=-\epsilon f''(\psi(0))+O(\epsilon^2)
+\]
+uniformly in $r(0)$, with the derivative taken in the initial angle.
+We can and do choose the interval of positive $f''$ around a zero
+of $f'$ in its interior. The range on that interval then includes a
+fixed neighborhood of $r(0)$, with lower bounded transition density
+there in the $r$ coordinate. Such an $f$ is obtained by cutting off
+a quadratic away from its minimum.
+
+For a pair $i,j$, hold $a_i+a_j$ fixed and apply $Q$ to
+$v=a_i/(a_i+a_j)$, leaving a zero pair unchanged. Call this operator
+$P_{ij}$. It is Feller (it takes continuous functions to continuous
+functions), and every $m_S$ is stationary, by conditioning on the
+other entries. Fix one cycle through all unordered pairs in a fixed
+order. Write $P$ for the transition of that full cycle.
+\begin{lemma}\label{lazy}
+The stationary probabilities of $P$ are exactly the convex combinations
+of the $m_S$. For any finite collection of continuous tests on $\Delta$,
+the vectors of their integrals against $P^n(a,\cdot)$ tend uniformly
+in $a$ to the convex hull of the corresponding face vectors, in the
+sense of distance to this hull.
+\end{lemma}
+\begin{proof}
+The relative interiors of the faces partition $\Delta$ into invariant
+sets between which there are no transitions. Fix one of dimension
+at least one and work there. From every starting point a component
+of the one-cycle law of mass at least $c_d>0$ is absolutely continuous
+with respect to relative volume. Indeed choose one pivot in the face.
+At its pairs with the other active entries use the interval of angles
+just specified, and at all other pairs use the interval of no change.
+The successive new nonpivot entries depend triangularly on the chosen
+angles, with nonzero diagonal derivatives. These entries are coordinates
+on the face. The component also has positive density on a neighborhood
+of the starting point, by choosing the angles that make no change
+in each of these ratios and applying the inverse function theorem.
+
+An absolutely continuous input remains absolutely continuous by
+stationarity of $m_S$. Thus the singular mass of a stationary law is
+at most $(1-c_d)$ times itself and is zero. Write its density as $b$.
+For the stationary chain with marginal $m_S$, the conditional expectation
+of $b(a_0)$ given $a_1$ equals $b(a_1)$. Jensen's inequality for the
+strictly convex function $x\mapsto\sqrt{1+x^2}$ is an equality after
+integration. Hence $b(a_0)=b(a_1)$ almost surely. It follows that
+$b$ is constant almost everywhere on the relative interior. To detail
+the local argument, near any given interior point the triangular
+construction supplies positive density on a product neighborhood
+of the point with itself by the inverse function theorem with parameters.
+Fubini makes $b$ constant a.e. there, and overlapping neighborhoods
+and connectedness give a single constant. Vertices are immediate.
+
+Finally $P=c\,\id+(1-c)R$ for a Markov operator $R$, $0<c<1$, by
+using the interval of no change at every pair. The norm on continuous
+functions of $P^{n+1}-P^n$ is $O_c(n^{-1/2})$. Expand the binomial
+and use the sum of absolute first differences of its probabilities,
+which is twice their maximum by unimodality, then use Stirling's
+formula. Every weak limit of $P^{n_j}(a_j,\cdot)$ as $n_j\to\infty$
+is consequently stationary by the Feller property. Compactness proves
+the uniform assertion. This last argument allows initial actions that
+approach the boundary at arbitrary speeds.
+\end{proof}
+
+\subsection{Deterministic implementation}
+We will test whole tori of angles with \emph{fixed} initial actions.
+The next lemma realizes the preceding randomization by deterministic
+motions. Throughout a band means $0<E_0\le E\le E_1<\infty$.
+
+\begin{lemma}\label{rand}
+Fix positive rational $w$ and a band. Given a finite list of pair
+updates and finitely many continuous functions of $(E,a)$, a product
+$B$ of target blocks preserving $L_w$ can make the averages of these
+functions after $B$, over uniform initial angles, arbitrarily close to
+their expectations after the listed transitions, uniformly over the
+band and all initial $a$. The active blocks have size two.
+\end{lemma}
+\begin{proof}
+For a pair let $e=w_i I_i+w_j I_j$ and choose a primitive two-entry
+integer vector $k$ with $w_i k_i=-w_j k_j=b>0$.
+Use the real Hamiltonian
+\begin{equation}\label{pair}
+      \frac{\epsilon e}{2Nb}\,\chi(e)\,A(v)\,
+              f(2N k\cdot\theta),\qquad v=w_i I_i/e ,
+\end{equation}
+where $N$ is a positive integer, $\chi$ cuts off only small and
+large $e$, and $A(v)$ is $v(1-v)$ cut off near $0,1$.
+This is a target block. The pair energy is fixed. With $\psi=2Nk\cdot
+\theta$, one has $\dot v=-\epsilon\chi A f'$ and
+$\dot\psi=\epsilon\chi A' f$. The cutoff transition on the simplex
+therefore converges on continuous tests uniformly to $P_{ij}$.
+Indeed a pair of small $e$ contributes at most $e/E_0$ to total share.
+For the endpoint cutoff take $A=v(1-v)\eta(r)$ with $r$ the log ratio
+above and $\eta$ equal to one on an expanding interval, vanishing
+outside a slightly larger one with uniformly bounded derivatives.
+Since $|\dot r|\le C\epsilon$, the changed outputs are uniformly near
+the corresponding endpoint. A fixed finite composition inherits this
+approximation by telescoping on the continuous tests obtained from
+the remaining transitions, also allowing $E$ as a constant parameter.
+
+Fix the cutoffs. We explain why choosing successive harmonics large
+realizes the list. On the action-angle space, retaining even the
+angles of zero coordinates as dummy variables, the angular part of
+one update has the form
+\[
+        \theta\longmapsto\theta+N^{-1}D(I,2Nk\cdot\theta).
+\]
+For fixed cutoffs $D$ is smooth with bounded derivatives on our band.
+At fixed $I$ the angular derivative of this map is invertible uniformly
+in $N$. In fact the determinant of the rank-one update is
+$\partial\psi(1)/\partial\psi(0)$ at fixed $v,e$.
+It is $1+O(\epsilon)$ uniformly in the cutoffs just chosen. In
+$(r,\psi)$ the vector field has uniformly bounded first derivatives
+times $\epsilon$, since $A'=(1-2v)\eta+\eta'$.
+The derivative in $I$ of the angular increment at fixed angles is
+$O(1/N)$ for the fixed cutoffs.
+
+Inductively the projection to the current angles from the initial
+angles on each initial torus is a diffeomorphism. Indeed for the next
+step its derivative is the product of the two invertible angular
+derivatives plus an error $O(1/N)$ times the already fixed derivative
+of the current actions. All bounds are uniform by compactness.
+A local diffeomorphism of the angular torus homotopic to the identity
+has degree one and is a diffeomorphism. Start with the identity.
+
+In the integral before each step we can now change variables to the
+current angles. The density and the current actions are continuous
+functions of these angles and of the initial parameters, independent
+of the next $N$. For any continuous function of them and one more
+angle, substitution of $2Nk\cdot\theta$ for that angle converges in
+the integral to independent uniform averaging, uniformly in the
+parameters. Approximate by a finite Fourier sum in both angular
+variables with continuous parameter coefficients. All nonzero
+frequencies of the new angle then disappear exactly for large $N$.
+Apply this estimate at each step to the test functions already averaged
+by the remaining cutoff kernels. Summing the errors proves the lemma.
+\end{proof}
+\section{Separating correlations, including the angular direction}\label{mix}
+Work on one active space with $s\ge2$ coordinates, relabeled
+$1,\ldots,s$. Let $m$ be uniform probability on its energy simplex.
+Write $\nu$ for $m$ times angle probability. The same normalized
+coordinates are used throughout a band.
+\begin{lemma}\label{corr}
+Suppose a finite list of functions on the band is of the form
+\[
+       U(E,a,\theta)=\sum_{|k|\le M} U_k(E,a)e^{\ii k\cdot\theta}
+\]
+with continuous coefficients. Suppose $w$ is positive rational and
+$l\cdot w\ne0$ for all integer $0<|l|\le 2M$.
+Given $\eta>0$ and $0<\delta<1/2$, there are a target block $B$
+preserving $L_w$ and $b\in\pi\Z^s$ such that for
+$T=B R_\beta B^{-1}$ and every pair from the list,
+\begin{equation}\label{corrtest}
+  \left|\int U\,\overline{V\circ T}\,d\nu
+          -\int U\,d\nu\,\overline{\int V\,d\nu}\right|<\eta
+\end{equation}
+uniformly on the band and simultaneously for
+\[
+        \beta=r b+\sigma w,\qquad
+        \delta\le r\le 1-\delta,\quad \sigma\in\R .
+\]
+The rotation $R_b$ is a sign change. The block has
+$B^*\lambda=\lambda$ on a neighborhood of the band in the active space.
+Its energy cutoff may be supported in any prescribed slightly larger
+open band.
+\end{lemma}
+\begin{proof}
+Write $w=\gamma p$ with $p$ primitive integral and $\gamma>0$.
+Choose a unimodular integer matrix $A$ with $Ap=e_1$ by the Euclidean
+algorithm. In the doubled angle coordinates of \eqref{polar} put
+\[
+    (\tau,\psi)=A\phi,\qquad (J_0,Y)=A^{-\mathsf T}J,\qquad
+    E=2\gamma J_0,\qquad y=Y/E .
+\]
+The new actions and angles are canonical before dividing by $E$.
+The variable $y$ ranges over a bounded simplex $D_1$ affinely
+equivalent to the energy simplex. The variables $(\psi,y)$ have
+uniform product distribution, denoted by $\nu_0$. The angle map
+is a surjective torus homomorphism preserving normalized Haar
+probabilities, and the action map is affine with constant Jacobian.
+Every compactly supported smooth Hamiltonian $F(\psi,y)$ in
+$\T^{s-1}\times\intt D_1$ is realized on these variables by
+$E F(\psi,Y/E)$, cut off in $E$ outside a slightly larger band.
+Indeed $E$ is constant and Hamilton's equations reduce to those
+of $F$ for $\sum dy_j\wedge d\psi_j$. It lifts by the angle doubling.
+All such lifted maps commute with the old flow and preserve $\lambda$
+on the band, since for an action-homogeneous Hamiltonian $G$ of
+degree one, $\lambda(X_G)=G$ and $\mathcal L_{X_G}\lambda=0$.
+Their angle and normalized action maps there are independent of $E$.
+Choose $b=\pi A^{-1}e_2$. On the reduced space $R_\beta$ shifts
+the first $\psi$ angle by $2\pi r$ and leaves the other coordinates
+fixed. Denote this translation by $S_r$.
+
+\emph{The correlation in reduced coordinates.}
+Change variables by $B$ so the integrand uses $U(Bz)$ and
+$V(BR_\beta z)$. The marginal distributions are unchanged by
+symplectic disintegration. Input mode $k$ and output mode $l$ have
+zero integral unless $(k-l)\cdot w=0$, by rotating $z$ along $w$.
+This forces $k=l$. For any of the lifted maps put
+\[
+  W_{U,k}(\psi,y)
+     = U_k(E,a(Bz))\exp\big(\ii k\cdot(\theta(Bz)-\theta(z))\big).
+\]
+We suppress $E$ here. The expression descends to the reduced space
+by sign equivariance and commutation with the old flow, since
+on the doubled torus that flow traverses the whole $\tau$ circle.
+The diagonal contribution is exactly
+\begin{equation}\label{diag}
+   e^{-\ii k\cdot\beta}\int W_{U,k}\,
+                    \overline{W_{V,k}\circ S_r}\,d\nu_0 .
+\end{equation}
+The only $\sigma$ dependence is in a scalar of modulus one.
+By compactness we may first replace the families $U_k(E,\cdot)$
+by a finite uniform net of functions of $a$ only. The resulting
+errors are uniformly small in \eqref{diag} by boundedness and
+invariance. We work with this finite list throughout.
+
+\emph{A grid and its lifts.}
+Use $m_0$ equal intervals on each reduced angle circle and a Cartesian
+mesh of side $1/m_0$ in action space $y$. Retain the product of the
+angular grid with a face-connected collection of action boxes compactly
+inside $D_1$ covering all but $o(1)$ of its volume as $m_0\to\infty$.
+For example take all closed mesh boxes meeting a homothetic contraction
+of the simplex about an interior point by factor $1-m_0^{-1/2}$.
+For large $m_0$ these are inside the simplex. Following a segment
+in the contraction between two boxes, including all incident boxes
+at a grid edge, proves face connectivity. Grid boundaries can be
+ignored in all integrals. There are $N\asymp m_0^{2(s-1)}$ retained
+boxes of equal volume.
+
+Any permutation of these boxes can be realized up to arbitrarily
+small error in measure by a product $B_0$ of lifted Hamiltonian
+motions. We need some control of the lift on the correctly sent
+points, so we detail the construction. Interchange adjacent boxes
+using their shared direction and its symplectic partner. We can
+use nonwrapping adjacencies since that grid is connected. In this
+coordinate plane their two-rectangle union scales in centered
+coordinates to a square with area form a constant multiple of the
+standard one. The Hamiltonian $(u^{2l}+v^{2l})^{1/l}$ has smooth
+centrally symmetric levels away from zero with common period by
+homogeneity. Its half-period map is central reflection, by symmetry
+and evolution once around the level. Multiply the time scale
+accordingly. Make the Hamiltonian constant near zero and zero near
+and outside the unit level, leaving the half-turn on intermediate
+levels. As $l$ grows and the two omitted layers shrink this exchanges
+the two rectangles except on arbitrarily small area. Multiply by
+cutoffs in the remaining variables equal to one on a slightly smaller
+box. Keep the intermediate open annulus times this smaller box as
+the good region inside the union. Outside the union the map is the
+identity. Adjacent transpositions generate all permutations.
+Choose the sum of all exceptional volumes arbitrarily small, which
+bounds the measure of points ever encountering an exception by
+volume preservation.
+
+On the good points of each input box the reduced map is one affine
+formula
+\[
+           \psi'=D\psi+u_0,\qquad y'=D y+v_0,
+\]
+where $D$ is diagonal with entries $\pm1$. Both coordinates of
+a symplectic pair reverse together. Use the fixed nonwrapping angle
+charts. The displacement of the remaining angle has differential
+\[
+       d(\tau'-\tau)=2\gamma(y\cdot d\psi-y'\cdot d\psi')
+                    =-2\gamma v_0\cdot D\,d\psi
+\]
+by preservation of $\lambda=E(d\tau/(2\gamma)+y\cdot d\psi)$.
+For a single swap the integration constant is the same throughout
+its good region because that region is connected. This holds also
+for the real lifted displacement of the original angles, computed
+along the isotopy. Indeed $2A$ times this displacement gives the
+displacement of $(\tau,\psi)$ in the path lifts. The $\psi$ paths
+of a swap stay in its coordinate rectangle, and the $\tau$ increment
+is a real continuous function given by integrating its velocity.
+On boxes not involved the displacement is zero. Composing along
+the specified itinerary therefore gives one affine angle displacement
+formula per input box on all its good points, even if these points
+form a disconnected set. For clarity, if the next swap has action part
+$D_2 y'+v_2$, the new action offset is $D_2v_0+v_2$ and the sum
+of the two real $\tau$ increments has slope
+$-2\gamma(D_2v_0+v_2)^{\mathsf T}D_2 D$. This proves the formula
+also for long itineraries. The final $v_0$ is uniformly bounded since
+$y,y'$ range in the fixed bounded simplex. Thus the slopes of the
+original angle displacement on good points are bounded independently
+of the mesh and permutation, with constants allowed to depend on $A,w$.
+No derivative bound on the omitted transition regions is needed.
+
+\emph{Permutations and independent translations.}
+Label the boxes by $i=1,\dots,N$, let $a_i^*$ be the action shares
+at their centers and let $\pi$ be a permutation realized as above.
+For every $i$ independently we may translate the original angles by
+$c_i w$ on most of input box $i$ before applying $B_0$. Use a
+Hamiltonian equal to $E c_i$ on a compact rectangular core of that
+reduced box, with smooth cutoff supported inside the box and the
+same type of energy cutoff. On the core the reduced point stays
+fixed. Sum these Hamiltonians over the disjoint boxes. Let $B$ be
+the composition of this motion followed by $B_0$.
+Consequently the functions $W_{U,k}$ differ in $L^1(\nu_0)$ by
+arbitrarily little from functions constant on the retained boxes,
+zero elsewhere, with values
+\[
+       u_i=U_k(a_{\pi(i)}^*)\,\exp(\ii k\cdot d_i)\,
+                        \exp(\ii k\cdot w c_i).
+\]
+Here $d_i$ is the affine displacement of $B_0$ evaluated at the
+center using the box formula. This follows from the slope bound,
+uniform continuity of the finite list, and arbitrarily small
+discarded volume. More explicitly the $L^1$ error is bounded by the sum of a
+modulus of continuity of the coefficient at $C/m_0$, a constant
+times $|k|/m_0$, and twice the coefficient bound times the discarded
+probability, including the cores' complements and swap exceptions.
+The error is uniform in the $c_i$. Uniform boundedness
+gives arbitrarily small error in the correlations for \emph{all}
+translations $S_r$ since these preserve $\nu_0$.
+
+For $1\le j<m_0$, translation $S_{j/m_0}$ permutes the retained
+boxes without fixed points, say by $P_j$. Up to the common retained
+mass tending to one, the integral in \eqref{diag} for the step functions
+is $N^{-1}\sum_i u_i\overline{v_{P_j i}}$, with $v_i$ defined using
+$V$. For general $r$ between grid shifts the integral is exactly
+a linear interpolation of the two grid values, by the fractions of
+a box lying over either destination. For large $m_0$, both shifts
+are nonzero modulo $m_0$ on the required interval.
+
+For $k=0$ choose $\pi$ uniformly at random. With bounded entries,
+the expectation of the displayed average differs by $O(1/N)$ from
+the product of the empirical means with conjugation on the second,
+since the labels of two distinct boxes are sampled without replacement.
+The variance is $O(1/N)$ uniformly in $j$. Indeed out of the $N^2$
+pairs of summands at most $4N$ involve any repeated box between the
+two ordered pairs. For the others, sampling four labels without
+replacement differs in total variation by $O(1/N)$ from sampling
+two independent distinct pairs, by the collision bound.
+The empirical means tend to the needed integrals by the grid
+approximation. Since $m_0/N\to0$ even for $s=2$, Chebyshev's
+inequality and a union bound give one permutation working for every
+shift and every zero-mode test.
+
+Fix its realization. For $k\ne0$ take $c_i$ independent uniform on
+$[0,2\pi/\gamma]$. Then $k\cdot w/\gamma$ is a nonzero integer.
+For fixed $j$ the random phase factors in the summands are orthogonal
+as functions of all the $c_i$, since the ordered pairs $(i,P_j i)$
+are distinct with unequal entries. The expected squared modulus of
+the average is at most $C/N$ for a constant depending only on the
+coefficient bounds. The same union bound now gives one choice of
+translations for every nonzero mode, pair and shift. Interpolation,
+the $L^1$ estimate and summation over the finite modes prove
+\eqref{corrtest}. No independence property of the original lifted
+angle displacements has been assumed.
+\end{proof}
+
+\section{The time parameter and the contact form}\label{time}
+We record the time change carefully. For a globally strictly convex
+model $H=L_w\circ h$, $h$ a real sign-equivariant symplectomorphism
+fixing zero, write $X=X_H$, and use the primitive
+\begin{equation}\label{f}
+             df_h=\lambda-h^*\lambda,\qquad f_h(0)=0.
+\end{equation}
+It exists on the whole space by closedness. It also restricts to
+the primitive in any $V_S$. On an energy shell, writing $R$ for the
+Reeb field and $\Phi$ for the flow of $X$, we have
+\begin{equation}\label{shift}
+ \lambda(X)=E+X f_h,\qquad
+ \Theta_h(x)=\Phi^{f_h(x)/E}(x),\qquad
+             (\Theta_h)_*(E R)=X .
+\end{equation}
+The first identity follows from $h_*X=X_{L_w}$ and
+$\lambda(X_{L_w})=L_w$. For the last, the derivative in the flow
+direction is $1+X f_h/E=\lambda(X)/E>0$ times the new flow vector.
+The map is a diffeomorphism. On each orbit the time shift is bounded
+and the new time strictly increasing onto the line, with the same
+period increment on periodic orbits. Transversely the flow derivative
+is invertible modulo its own direction, proving local invertibility.
+
+Normalized contact volume on $\sh_{E,S}$ is
+$(\lambda(X)/E)\mu_{E,S}$ for these models.
+Indeed the contact density is proportional to $\lambda(X)$ times
+the microcanonical density, by inserting a transverse vector with
+$dH$-value one in symplectic volume and evaluating on a basis starting
+with $X$. The average of $X f_h$ vanishes. The Jacobian of $\Theta_h$
+for microcanonical volume is $\lambda(X)/E$, by the rank-one change of
+derivative along $X$. It follows that $\Theta_h$ carries contact
+probability to microcanonical probability. In particular observables
+for $E R$ can be tested as observables composed with $\Theta_h^{-1}$
+for $X$.
+
+The same reasoning works for two primitives whose difference is exact,
+even without a model. If $\lambda'=\lambda+df$ and both evaluate
+positively on $X$, use the Reeb flow for $\lambda$ and shift by time
+$f$ along it. The derivative along this Reeb direction is
+$1+R f=\lambda'(R)$. This conjugates the Reeb flow of $\lambda'$ to that
+of $\lambda$ and carries its normalized contact measure to the other.
+This observation will apply to the final Darboux chart.
+
+\section{Two finite requirements}\label{requirements}
+We state how to pass from the operations above to finite-time tests
+on the actual models. Fix a model $H=L_w\circ h$ at a finite stage,
+a band $[E_0,E_1]$, a finite list $\mathcal U$ of smooth real test
+functions on the ambient space, and a tolerance $\eta>0$. All shell
+probabilities below are normalized. We can keep all changes as small
+as required in any finite list of the norms described in
+Section~\ref{limit}. We choose rational frequencies at the ends of
+the steps. A finite list of additional strict open constraints on the
+frequencies already met may be retained.
+
+We use the following elementary continuity facts. On a band the shells
+in each fixed subspace are parametrized by their radial directions
+since the Hessians are bounded below by a common positive multiple of
+the identity, $H(0)=0$ and $dH(0)=0$. The shell functions and both
+probability densities in these coordinates depend continuously in
+smooth topology on the Hamiltonian by the implicit function theorem.
+The same holds for the flows over each fixed finite time interval, by
+smooth dependence for ordinary differential equations, uniformly on
+the compact band. All of these comparisons can be made in finite
+orders by requiring sufficiently many derivatives of the Hamiltonian
+on a fixed compact set. Thus each strict finite-time estimate below
+with a uniform margin persists under sufficiently small subsequent
+changes. For a model the parameterization obtained by first taking the
+linear shell and then applying $h^{-1}$ carries the linear shell
+probability to the microcanonical probability by symplectic
+disintegration, also in each invariant subspace.
+
+\subsection{All starting points}
+We can reach a new model $H'$ and a finite $T>0$ such that on its
+entire band, for every $x\in\sh_E(H')$, the vector
+\begin{equation}\label{orbit}
+   \left(\frac1T\int_0^T U(\Phi_{H'}^t x)\,dt\right)_{U\in\mathcal U}
+\end{equation}
+is within $\eta$ in maximum norm of the convex hull of the vectors
+\[
+                \left(\int U\,d\mu_{E,S}(H')\right)_{U\in\mathcal U},
+                 \qquad \varnothing\ne S\subset\{1,\ldots,d\}.
+\]
+To see this, first change the current frequency by arbitrarily little
+to a positive rational vector $w_0$ with no small integer relations
+up to a finite bound to be specified. On the linear shells use
+$U\circ h^{-1}$ in normalized coordinates. These functions are jointly
+continuous in $w_0,E,a,\theta$ for $w_0$ in a compact neighborhood
+of $w$. Approximate them uniformly by finite angular Fourier sums
+with continuous coefficients (Fej\'er means suffice). The bound on
+the frequencies of the sums can therefore be chosen before $w_0$.
+Exclude the nonzero relations up to that bound, just finitely many
+hyperplanes. This will make averaging along $R_{t w_0}$ the same as
+full angular averaging on those sums. The zero mode is the exact
+angular average with Fej\'er means.
+
+Choose a sufficiently long fixed number of cycles in Lemma~\ref{lazy}
+for the zero modes, uniformly in $E$ by compactness in the uniform norm.
+Their face averages are exactly the claimed vectors for the intermediate
+model $L_{w_0}\circ h$. Use Lemma~\ref{rand} to realize the cycles by
+a product $B$ acting on the input linear tori. Then
+\begin{equation}\label{avtor}
+        \int_{\T^d} U\big(h^{-1} B(z(E,a,\theta))\big)\,d\bar\theta
+\end{equation}
+is close, jointly over the tests, to the required convex hull. Here
+$\bar\theta$ denotes normalized Haar measure and $z$ has the stated
+linear energy, shares and angles for $w_0$. Indeed the input angular
+integral is unchanged by first rotating its argument by $t w_0$.
+Since $B$ commutes with this rotation, averaging $t$ over one period
+kills the nonconstant modes on the output. The remaining integral is
+the deterministic implementation of the kernel on the zero modes.
+This also handles dummy angles on every face.
+
+Use Lemma~\ref{step} to implement $B^{-1}$, obtaining a new coordinate
+map $h'=g'h$ with $(g')^{-1}$ arbitrarily close to $B$ on the band.
+Inverse closeness follows by applying the inverse function theorem
+on a slightly enlarged compact set, or by energy preservation on
+compact shells. At $w_0$ this does not change the model Hamiltonian.
+After $h'$ is fixed, averaging $U\circ(h')^{-1}$ on the linear tori
+for a sufficiently close frequency $w'$ changes \eqref{avtor} arbitrarily
+little, and so do the corresponding face means. Approximate these
+last observables once more by Fourier sums uniformly for nearby
+frequencies. Choose $w'$ rational arbitrarily close to $w_0$ with
+no nonzero relation among these new modes. The time average over a
+period $T$ of $R_{tw'}$ then approximates the torus average uniformly
+for every starting angle. This proves the asserted bound for \eqref{orbit} with $H'=L_{w'}\circ h'$,
+as all of the finitely many errors can be taken smaller than any prescribed
+fraction of $\eta$.
+
+\subsection{A time interval for correlation tests on one subspace}
+Fix $S$ with $s=|S|\ge2$ and $0<\delta<1/2$. We can reach a new model $H'$ and a time
+$t$ greater than any specified bound so that on every one of its
+shells in $V_S$ in the band,
+\begin{equation}\label{both}
+    \left|\int U\,(V\circ\Psi^{rt})\,d\mu
+                -\int U\,d\mu\int V\,d\mu\right|<\eta
+                         \qquad(U,V\in\mathcal U).
+\end{equation}
+This holds for every $\delta\le r\le1-\delta$, simultaneously for
+the Hamiltonian flow with microcanonical measure and for the flow
+of $E R$ with contact measure. At time $t$ itself both flows equal
+the same sign change on these shells.
+All maps in this step that act on linear oscillators act on the
+coordinates in $S$ alone.
+
+First allow a preliminary rational $w_0$ close to $w$ as before,
+and put $H_0=L_{w_0}\circ h$. On the linear shells in the chosen
+subspace take the observables
+\begin{equation}\label{tests}
+         U\circ h^{-1},\qquad
+         U\circ\Theta_h^{-1}\circ h^{-1},
+\end{equation}
+using $H_0$ in \eqref{shift}. They are continuous jointly in the
+nearby frequency, band and normalized variables. The inverse in
+\eqref{shift} depends continuously by compactness and invertibility.
+Choose a uniform Fourier cutoff to sufficiently small error and
+choose $w_0$ avoiding the finitely many required relations on $S$.
+Lemma~\ref{corr} gives $B,b$ with correlations smaller than, say,
+$\eta/3$ for the original functions by choosing the approximation errors
+sufficiently small. Extend $b$ by zero in the other entries.
+
+First consider the exact smooth update $\widetilde h=B^{-1}h$.
+On the old band in $V_S$ we have
+\[
+          L_{w_0}\circ\widetilde h=H_0,\qquad
+                  f_{\widetilde h}=f_h .
+\]
+For the second equality the differentials agree since the target
+block preserves $\lambda$ there. The band is connected and both
+primitives vanish on the oscillator axes because our blocks are
+identities there and the primitives are normalized at zero.
+Thus with $\widetilde h$ the two families of observables in
+\eqref{tests} are the old ones composed with $B$ on the linear shells.
+Their correlations under $R_\beta$ are exactly the old correlations
+under $B R_\beta B^{-1}$ for all $\beta=r b+\sigma (w_0)_S$
+in Lemma~\ref{corr}. This explains the action homogeneity requirement.
+
+Now implement $B^{-1}$ by Lemma~\ref{step}, with new map $h'$,
+arbitrarily close to $\widetilde h$ on real compact sets in the
+required derivatives. The primitive \eqref{f} is close as well, by
+integration on radial segments. At $w_0$ the Hamiltonian is still $H_0$.
+Therefore the two tests in linear coordinates for $h'$ still give
+correlations under this \emph{fixed family of rotations} $R_\beta$
+smaller than $2\eta/3$. The family is compact since $w_0$ is rational. Having fixed $h'$, these estimates with tolerance $\eta$
+persist at all sufficiently close frequencies, including the
+change of the shell parametrizations and of \eqref{shift}.
+
+Take $t=2\pi m$ with $m$ a sufficiently large multiple of a common
+denominator of $w_0$. Set $w'=w_0+b/t$, a rational vector. Then
+$R_{tw'}=R_b$ exactly and $r t w'=r b+r t w_0$.
+The latter angle belongs on $S$ to the tested family. We obtain
+\eqref{both} from the linearized coordinates and \eqref{shift}.
+At time $t$ the sign change commutes with $h'$ and $\Theta_{h'}$
+since the normalized primitive is sign-invariant. Hence it gives
+exactly the same sign change in physical coordinates. There is no
+long-time continuity estimate uniform in the just-chosen maps
+in this reasoning. The last comparison takes place at the same
+family of rotations for all the nearby models.
+After $t$ has been fixed, ordinary finite-time continuity protects
+the result in subsequent steps.
+
+\subsection{Separating different energies}\label{sep}
+We also need to make different energy bands behave differently under
+arbitrarily rescaled times. Fix a closed positive band $K$ and a
+finite union $K'$ of closed positive bands disjoint from $K$, and
+an integer $n\ge2$. On the full active set we can arrange a time
+$T>n$ and an integer $J\ge1$ satisfying the following strict tests
+for both flows.
+\begin{enumerate}
+\item On $K$ the correlation bounds \eqref{both} hold at all times
+$j c T$ with $1\le j\le J$ and $1/n\le c\le n$.
+\item For every tuple $(c_1,\ldots,c_n)\in[1/n,n]^n$ there is
+$1\le j\le J$ such that on $K'$ the flow maps at all $j c_i T$
+are within $\eta$ of the identity in $C^0$ in radial coordinates.
+\end{enumerate}
+These tests with a margin persist by finite-time continuity and
+compactness. For the second one take the maximum displacement over
+the band, points, both flows and indices $i$, then the minimum over
+$j$, then the maximum over the compact set of tuples.
+
+In Lemma~\ref{corr} take the slightly larger band for the cutoff
+disjoint from $K'$, so the ideal $B$ is the identity near $K'$.
+There the primitive of $B^{-1}h$ equals $f_h$, as before by
+connectedness on each band and evaluation on the axes. In the old
+coordinates for $K'$ choose $\epsilon_0>0$ such that any linear
+rotation with each angle within $\epsilon_0$ of zero modulo $2\pi$
+gives displacements below $\eta/3$ in both physical systems.
+This bound can be fixed uniformly for nearby frequencies by compactness
+before designing $B$. It will give displacements below $2\eta/3$
+after sufficiently fine implementation and a sufficiently small
+frequency change. Indeed we approximate also on the compact sets
+for $K'$ and along radial segments, and compare at fixed rotations
+uniformly in the compact set of allowed small rotations.
+
+Choose an integer $L$ with $2\pi/L<\epsilon_0$, set $J=L^{nd}$
+and $Q=2nJ$. Apply the preceding subsection on $K$ with
+$\delta=1/(nQ)$ and $t>nQ$, and set $T=t/Q$.
+For all the times in the first test, $j c/Q\in[\delta,1/2]$,
+so that test holds. For any given tuple apply the pigeonhole principle
+on $\T^{nd}$ to the $J+1$ multiples from zero through $J$ of
+$(c_i T w')_{i=1}^n$, dividing each circle into $L$ equal intervals.
+A positive difference $j$ gives rotations all within the prescribed
+angle bound. This proves the second test, without any arithmetic
+condition on the speeds. The order of choices matters here. The return
+criterion on $K'$ is fixed before the resolution needed on $K$.
+
+\section{Construction and classification}\label{class}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Start with a rational frequency in the required open ball with positive
+closure after shrinking the ball. Take a list of real polynomials with
+rational coefficients dense on every compact subset of the real space
+by Stone--Weierstrass. In round $n\ge2$ use the band $[1/n,n]$, the first
+$n$ tests and tolerance $1/n$. Impose \eqref{orbit} once and
+\eqref{both} for each of the finitely many subspaces of dimension
+at least four, with times above $n$ and $\delta=1/(n+1)$.
+At the corresponding end time $t$ require both maps on the subspace
+band within $1/n$ in $C^0$ of the sign change in radial coordinates.
+These are separate requirements
+with possibly different times. Also enumerate all pairs $K,K'$ of
+Section~\ref{sep} with rational positive endpoints. In round $n$
+perform the refined requirement for the first $n$ such pairs with the
+same tests, tolerance and time lower bound.
+After each requirement is obtained retain it with
+a strict margin by restricting all later changes. Use the analytic
+scheme of Section~\ref{limit} throughout, keeping a uniform positive
+lower bound on all real Hessians.
+
+At the end of the round choose an additional rational frequency as
+close as necessary to the current one avoiding $k\cdot w=0$ for
+$0<|k|\le n$. Pick an integer vector $k_n$ orthogonal to this rational
+frequency, with $|k_n|>n$ (possible since $d\ge2$). Require the final
+frequency to avoid the finitely many hyperplanes just excluded and to
+satisfy $|k_n\cdot\omega|<|k_n|^{-n}$. This is possible by protecting
+an open neighborhood of the rational choice. These requirements
+jointly give rational independence and the asserted Liouville property.
+
+We also impose returns in $C^1$. At the end of each round a common
+period $T_n>n$ for the rational oscillator gives the identity for the
+Hamiltonian flow, including its differential. On each subspace shell
+the flow of $E R$ has the same return by \eqref{shift}. Keep both
+returns within $1/n$ of the identity in $C^1$ on the band in radial
+direction coordinates for each subspace. These are again strict
+finite-time conditions. For clarity, after obtaining any strict condition
+choose a radius of perturbation in finitely many norms that still
+gives the required accuracy, with its closed half-radius inside the
+condition. Bound the change at the $j$th later operation by $2^{-j-1}$
+times this radius. At each operation only finitely many constraints
+are active. For the $k$th operation in round $n$, counting from one,
+further require changes less than $2^{-n-k}$ in orders up through $n$
+on $D$ for the tensors and complex function and on the real ball of
+radius $n$ for the real Hamiltonian. These conditions are feasible
+by Lemma~\ref{step} and the freedom to choose each frequency difference
+after its conjugacy. At individual changes of the frequency also
+impose a relative change smaller than $2^{-j-10}$ in each entry
+at operation $j$, indexing the operations from one, counting a
+conjugacy and a frequency change separately. A preliminary frequency
+change and all the choices following it can be made with these
+bounds, since the finite exclusions leave a dense set.
+The resulting smooth limit has compact strictly
+convex real shells and retains all the finite conditions.
+
+Fix any positive $E$ for this smooth limit. On each $V_S$ with
+$|S|\ge2$ the sequence of midpoints $t/2$ in \eqref{both} gives convergence of
+correlations to products for all $L^2$ tests by density and unitarity,
+for each of the two measures and flows. This implies weak mixing.
+Indeed the product system has the same correlation convergence along
+the sequence for finite sums of tensor products and then for all
+$L^2$ functions. Applying it to invariant functions shows that they
+are constant. Rescaling time on a fixed shell by $E$ does not change
+the conclusion. The one-oscillator shells are periodic and ergodic
+under the full flow.
+
+If $\rho$ is any invariant probability on the full shell, integrate
+\eqref{orbit} against $\rho$. By convexity its test vector lies within
+$1/n$ of the indicated hull for all sufficiently large $n$. Pass to a
+converging subsequence of the vectors of barycentric weights in the
+fixed finite simplex. All polynomial tests agree in the limit, hence
+$\rho$ is the corresponding mixture of the $\mu_{E,S}$. Their full-mass
+sets of exactly the nonvanishing coordinates in $S$ are disjoint, proving
+uniqueness. For the Reeb flow, invariant probabilities correspond
+bijectively by multiplication by $\lambda(X_H)$ and renormalization.
+Indeed $\int X_H U\,d\rho=0$ for all smooth $U$ is precisely infinitesimal
+invariance and is equivalent to invariance by testing $U$ composed with
+each flow time. This proves the correspondence and identifies the
+resulting measures by the contact density formula. It sends the finite
+convex hull onto the corresponding hull.
+
+A compact minimal set supports an invariant probability, by time
+averaging. Its support must fill that set. Each higher-dimensional
+subspace shell contains a proper periodic circle and is the support
+of its microcanonical probability. Thus the only minimal sets are
+the periodic circles. This gives the torus exclusion and the count of
+periodic orbits. The jets on an axis show that the return multipliers
+on its transverse section for orbit $j$ are
+$\exp(\pm 2\pi\ii\omega_k/\omega_j)$ for $k\ne j$.
+No iterate has multiplier one. The Reeb reparametrization has the same
+return maps.
+
+The $C^1$ returns imply zero topological entropy on each shell.
+For a smooth flow on a compact $D_0$-dimensional manifold the entropy
+of its time-$T$ map is bounded by $D_0\log^+\Lip(\Phi^T)$, by covering
+with metric balls and iterating the Lipschitz bound. Time scaling of
+flow entropy gives $T$ times the entropy of the time-one map for $T>0$.
+Indeed sampling at multiples of $T$ up to time $nT$ gives a separation
+test bounded by the continuous-time test on that interval. Conversely
+separation at distance $\epsilon$ anywhere in the interval implies
+separation at some sample by at least $\delta(\epsilon,T)>0$, by
+uniform continuity of the flow for times in $[0,T]$. Taking exponential
+growth per unit time and then letting separation tend to zero gives
+the formula by comparison with the same test for $T=1$. Using $T_n$ and the bounded Lipschitz constants proves
+the assertion for both flows.
+
+Finally apply the equivariant symplectic chart of Section~\ref{limit}.
+It is defined on whole shells for all sufficiently small positive $E$,
+since the minimum is quadratic and the coordinate change is local.
+It transports the Hamiltonian flows and microcanonical probabilities.
+The new radial primitive pulled back differs from the old one by an
+exact differential on a ball and is positive on the field for small
+positive energies by the positive quadratic part in the new chart.
+The last paragraph of Section~\ref{time} therefore conjugates the
+corresponding Reeb flows, also on every subspace. The sign symmetries,
+quadratic jets and Birkhoff assertion were verified in Section~\ref{limit}.
+\end{proof}
+
+\section{The sphere}\label{sphere}
+\begin{proof}[Proof of Theorem~\ref{geo}]
+We give the covering and the time factor explicitly. Identify
+$\C^2$ with the quaternions by $q=z_1+\mathbf j z_2$, with $\ii=\mathbf i$.
+Use the round metric to identify vectors and covectors. On the unit
+sphere $S^3$ consider
+\[
+       Q(q)=(q\mathbf j q^{-1},q\mathbf k q^{-1})=(x,p)
+                                  \ \in S^*_{\rm round}S^2.
+\]
+Conjugation by unit quaternions gives all rotations of imaginary
+three-space with kernel $\{1,-1\}$. A pair of orthogonal unit vectors
+determines an oriented frame. Hence $Q$ is a two-sheeted analytic
+covering. For the tautological form $\alpha=p\cdot dx$ one has
+\begin{align*}
+       Q^*\alpha
+          &=\langle\mathbf k,[q^{-1}dq,\mathbf j]\rangle
+            =2(q^{-1}dq)_{\mathbf i}\\
+          &=2\Im(\bar z_1\,dz_1+\bar z_2\,dz_2)=4\lambda|_{S^3}.
+\end{align*}
+This is the standard cosphere covering (compare \cite{HS}).
+Here the $\mathbf i$ component uses the right complex convention in
+$q=z_1+\mathbf j z_2$.
+
+Apply Theorem~\ref{main} in two degrees of freedom with $\omega$
+arbitrarily close to $(1,1)$. Write its analytic shell as the image of
+\[
+           \iota_E(q)=\sqrt{2E}\,\rho_E(q)q,\qquad q\in S^3 .
+\]
+The positive function $\rho_E$ is analytic and even, and
+\[
+         \rho_E\longrightarrow
+            (\omega_1|z_1|^2+\omega_2|z_2|^2)^{-1/2}
+                   \quad\text{in }C^\infty(S^3).
+\]
+Indeed substitute the displayed expression for $\iota_E$ in $H/E=1$.
+The quotient extends analytically in $\sqrt{2E}$ at zero, where the
+radial derivative at its positive root is nonzero. Compactness and
+the implicit function theorem give the assertion. Evenness follows
+from the sign symmetry.
+
+Let $r(x,p)=\rho_E(q)^2$ for $Q(q)=(x,p)$. This is analytic by the
+covering and evenness in $q$. The fiberwise radial graph
+$\Gamma=\{(x,r(x,p)p): |p|=1\}$ is the unit cosphere of the function
+\[
+          F^*(x,\xi)=|\xi|/r(x,\xi/|\xi|),\qquad \xi\ne0 .
+\]
+It can be made as close to the round co-norm as desired in any given
+$C^\infty$ neighborhood on unit covectors, first choosing $\omega$
+and then choosing $E$. In particular the fiber Hessian of
+$K=(F^*)^2/2$ is positive definite, by openness on the unit bundle
+and homogeneity. The Legendre dual gives a Finsler metric $F$.
+Indeed $\xi\mapsto K_\xi(x,\xi)$ is invertible off zero, since for
+each nonzero $v$ the strictly convex coercive function
+$K(x,\xi)-\xi(v)$ has a unique minimizer and it is nonzero.
+The inverse is analytic by the Hessian test. The dual energy
+$F^2/2=\xi(v)-K$ at this minimizer has inverse fiber Hessian to
+that of $K$. It varies smoothly with the co-norm in every finite
+order near the round one. Positive flag curvature follows by openness
+at the round metric on the compact unit bundle, since the curvature
+is continuous in the finite jets of a strongly convex Finsler metric
+\cite{BCS}. The Hamilton equations for $K$ give the Euler--Lagrange
+equations of $F^2/2$ by this duality. On $\Gamma$ we have
+$\alpha(X_K)=2K=1$ by homogeneity. Thus the unit speed geodesic flow
+is identified with the Reeb flow.
+
+For $Q_E(q)=(x,r(x,p)p)$ one has
+\[
+             Q_E^*\alpha=4\rho_E^2\lambda|_{S^3},
+       \qquad \iota_E^*\lambda=2E\rho_E^2\lambda|_{S^3}.
+\]
+The radial derivative contributes zero to the second formula.
+The resulting covering of $\Gamma$ by the shell therefore identifies
+the flows up to constant time scaling, since the pulled back form
+is $(2/E)\lambda$ on the shell. It pushes normalized contact volume
+to normalized contact volume, the Liouville probability of the geodesic
+flow. Weak mixing descends by pulling back invariants of the product
+flow. Topological entropy cannot increase under this factor, since
+a separated set lifts to a separated set at a possibly smaller fixed
+distance by uniform continuity.
+
+A closed orbit downstairs lifts to a closed orbit after at most two
+traversals. The deck involution preserves each of the two periodic
+circles upstairs separately, so their images are distinct and exhaust
+the prime closed orbits. Finally every invariant probability downstairs
+lifts to an invariant probability by integrating the uniform probability
+on each two-point fiber, since the lifted flow bijects corresponding
+fibers. Pushing the classification of Theorem~\ref{main} down therefore
+gives the whole convex hull of the two orbit probabilities and Liouville
+probability. They are mutually singular and ergodic. This proves all
+assertions.
+\end{proof}
+
+\section{One open domain with different boundary dynamics}
+\begin{proof}[Proof of Theorem~\ref{families}]
+\emph{The frequencies.}
+We describe the choice of a dense $G_\delta$ to make explicit which
+frequency quantifier the construction permits. At the start take a
+countable disjoint collection of open balls with closures in the
+positive cone and dense union, each small enough for a preliminary
+change from its rational center with the first relative bound and
+the initial Hessian and convergence bounds. This is possible by
+successively attending to a countable basis, adding a sufficiently
+small ball inside a basis element whenever it misses the union
+already chosen. At any finite stage this choice can avoid the
+previous closures since finitely many sphere boundaries have empty
+interior.
+
+Regard each ball as a node with the model at its rational center.
+At later levels the model at a node has just finished a round.
+Choose the ball at such a node small enough that any preliminary
+frequency change within it meets all current bounds for that operation,
+including the reserved portions of all previous tolerances.
+Inside \emph{any} open subball one can perform the next round and end
+with the new frequency still in that subball. First use the preliminary
+change just allowed, choosing a rational point in the subball with the
+necessary finite exclusions, and perform the rest with arbitrarily
+small additional frequency changes. Thus one can choose disjoint child
+balls with dense union in the node, each centered at such a completed
+frequency and with closure in the node, using the same countable basis
+argument. Require their diameters to tend to zero with the level.
+The intersection over levels of the unions is a dense $G_\delta$ by
+Baire's theorem. Every point in it gives one branch whose frequencies
+converge to that point. All estimates and conclusions apply along
+that branch. This concerns existence for each frequency in that set,
+with a Hamiltonian allowed to depend on the frequency.
+
+\medskip
+\noindent\emph{Joinings at arbitrary speeds.}
+We work with the smooth limit, using either the Hamiltonian flows
+throughout or the flows of $E R$ throughout. Fix finitely many distinct
+pairs $(E_i,c_i)$ of positive energies and speeds. Denote the flows
+with these speeds by $T_i^t$ and the specified full-shell probabilities
+by $\mu_i$. We prove the product assertion by induction on the number
+of pairs. It is immediate for one pair.
+
+We use the following observation. Split the indices into two nonempty
+groups $A,D$, and denote their simultaneous flows by $T_A,T_D$.
+In any joining $\pi$ the two group marginals are product measures
+$\mu_A,\mu_D$ by induction. Suppose there are times $s_n$ at which
+each individual flow in $A$ has correlations converging to products,
+and $T_D^{s_n}$ converges uniformly to a measure-preserving
+homeomorphism $P_D$. The same correlation conclusion holds on $A$
+for its product measure, first on products of continuous functions
+and then on $L^2$ by density and unitarity. Thus for continuous $f,g$
+on the respective group spaces, invariance gives
+\begin{align*}
+  \int f g\,d\pi
+   &=\int (f\circ T_A^{s_n})(g\circ P_D)\,d\pi+o(1)\\
+   &=\int (f\circ T_A^{s_n})\,\E_\pi(g\circ P_D\mid x_A)\,d\mu_A+o(1)\\
+   &\longrightarrow \int f\,d\mu_A\int g\,d\mu_D .
+\end{align*}
+This proves the observation.
+
+If all energies coincide, take $D$ to be the single fastest member,
+of speed $c_*$. Use the end times $t_n$ for \eqref{both} on the
+full space in round $n$, and put $s_n=t_n/c_*$. On $D$ the maps
+converge uniformly to a sign change after a subsequence, since there
+are finitely many signs. This homeomorphism preserves the measure.
+Every speed ratio $c_i/c_*$ in $A$ lies strictly between zero and one,
+so \eqref{both} applies for all sufficiently large $n$, giving
+the required correlation convergence by density. No uniform gap
+between distinct speeds in the whole family is needed.
+
+If there is more than one energy, put in $A$ all members at the
+first energy and in $D$ all the rest. Choose $K$ containing the
+first energy and $K'$ containing the others as in Section~\ref{sep},
+with rational endpoints. Use the refined tests for these bands in
+each sufficiently large round $n$, when also all speeds belong to
+$[1/n,n]$ and there are at most $n$ members. Take the tuple of
+speeds in $D$, padded by ones. The second test gives a $j$ for this
+tuple. With $s_n=jT$ in that round the maps on $D$ converge uniformly
+to the identity and the first test gives the required correlation
+convergence for each member of $A$. This completes the induction.
+
+The argument works also for the simultaneous time-one maps.
+In each induction step pass to a subsequence along which
+$s_n-\lfloor s_n\rfloor\to a$ and use the integers $\lfloor s_n\rfloor$
+instead. On $D$ the new limit is $T_D^{-a}P_D$, still a
+measure-preserving homeomorphism. On $A$ composing with the bounded
+time corrections retains the correlation limit by uniform continuity
+for continuous tests, then density for $L^2$. This proves the same
+induction with only integer-time invariance.
+
+For two distinct pairs write $U_A,U_D$ for the resulting time-one
+Koopman operators on the respective mean-zero complex $L^2$ spaces.
+Their powers along those integers tend weakly to zero on $A$ and
+strongly to a unitary on $D$, the latter by uniform convergence on
+continuous tests and density. A bounded operator $Z$ satisfying
+$Z U_A=U_D Z$ must vanish by taking weak limits in the intertwining
+identity for these powers. This implies singularity of maximal spectral
+types by the unitary spectral theorem. Indeed decompose both separable
+spaces into countably many cyclic reducing subspaces. If their types
+were not singular, some pair of cyclic spectral measures would have
+a nonzero common submeasure (use weighted sums for maximal types).
+The $L^2$ space of the common measure embeds in both cyclic models
+by multiplication by the square root of the respective density.
+Composing one embedding with the adjoint of the other gives a nonzero
+intertwiner for multiplication by the circle variable, a contradiction.
+
+The result passes through the final coordinate changes, which act
+separately at each energy. Rescaling the shell to $\partial D_E$
+pulls the new form back to $\lambda/(2E)$, hence changes $E R$ to
+$2E R$, a common factor of two in time for all these flows. This
+simply relabels the arbitrary speeds, for time maps as well.
+Analyticity of the radial functions down
+to $E=0$ follows as in Section~\ref{sphere}, now using that $H$ is
+even, so the power series after division has only integer powers of $E$.
+
+
+\medskip
+\noindent\emph{An interior symplectomorphism.}
+Fix $E>0$ and first work before the final analytic chart. We give the
+construction since the original conjugacies need not converge in the
+interior. Index the operations individually as above, starting with
+$h_0=\id$, and write $H_j=L_{w_j}\circ h_j$.
+An operation either changes only $w$ or replaces $h$ by $g h$, where
+$g$ preserves the current $L_w$ and has a symplectic isotopy from the
+identity preserving $L_w$ throughout. This follows from the paths in
+Lemma~\ref{step}, extended by the identity in inactive coordinates.
+Concatenations can be smoothly reparametrized at their ends.
+Such an isotopy on Euclidean space has a smooth time-dependent
+Hamiltonian by exactness of closed one-forms. Since $L_w$ is conserved
+the Hamiltonian Poisson commutes with $L_w$. It can be averaged over
+the sign group without changing its vector field.
+
+Put $r_j=2^{-j-3}$ for $j\ge0$. Construct maps $\bar h_j$, starting
+at the identity. At a frequency change leave the map alone. At a
+conjugacy operation multiply the generating Hamiltonian of $g$ by a
+smooth cutoff in $L_w/E$ which equals one on $|L_w/E-1|\le r_j$
+and zero on $|L_w/E-1|\ge 2r_j$. Compose the resulting map on the
+left of $\bar h_{j-1}$. It is a compactly supported symplectomorphism
+preserving $L_w$, agreeing with $g$ on the smaller collar and equal
+to the identity outside the larger one. These assertions hold because
+the entire motion conserves $L_w$. All maps commute with the signs.
+
+Write $\bar H_j=L_{w_j}\circ\bar h_j$. The maps $h_j,\bar h_j$
+coincide wherever $|H_j/E-1|\le r_j$ or $|\bar H_j/E-1|\le r_j$.
+Indeed this is true initially. At a conjugacy step neither energy
+function changes and the two updates agree on this collar. At a
+frequency step the relative bound $2^{-j-10}$ implies that either
+new collar lies in the respective old collar of width $2r_j$,
+by taking ratios of positive linear combinations of the actions.
+This proves the assertion by induction. In particular for
+$|c/E-1|\le r_j$ the two sublevels at $c$ coincide. Their boundaries
+coincide and the sublevels are the bounded components containing zero,
+as one sees by using either diffeomorphism to reduce its own level
+to an ellipsoid.
+
+Let $H_\infty$ denote the smooth limit. On compact subsets of
+$\{H_\infty<E\}$ the maps $\bar h_j$ eventually stabilize locally.
+Indeed $H_j$ there is below $E$ by a fixed margin for all large $j$,
+so $\bar H_j<E(1-r_j)$ there. The next update has support only where
+$|L_{w_j}/E-1|<2r_{j+1}=r_j$, if it changes the map at all.
+The stable value belongs to $\{L_\omega<E\}$ strictly. To see strictness,
+for large $j$ all later frequency changes together affect any nonzero
+linear energy by a relative amount less than $r_j/4$, by multiplying
+the bounds $1\pm2^{-i-10}$ for $i>j$. Zero is fixed.
+
+Conversely on compact subsets of $\{L_\omega<E\}$ the inverses
+$\bar h_j^{-1}$ stabilize, since all later left factors fix those
+sets for large $j$. The stabilized preimage $x$ satisfies
+$H_\infty(x)\le E$ by the sublevel equality at $E$. The inequality
+is strict since the stabilized inverse is locally an open map into
+$\{H_\infty\le E\}$ and every point at energy $E$ is regular.
+Thus the stabilized maps in the two directions are inverse smooth
+symplectomorphisms of the indicated open sets. They are the identity
+near zero.
+
+After the final chart and the common scaling $(2E)^{-1/2}$ in domain
+and range we get a sign-equivariant symplectomorphism $D_E\to D_0$.
+Conjugation by a common dilation preserves symplecticity. We can still
+make the symplectomorphism equal to the identity near zero. Indeed
+its germ $u$ fixes zero and is tangent to the identity. The path
+$u_t(x)=t^{-1}u(tx)$ extends smoothly to $u_0=\id$ and is symplectic
+and equivariant on a common small ball. Its inverse path has a local
+Hamiltonian, by exactness on a smaller ball, which may be taken
+invariant under signs. Cutting this Hamiltonian off inside $D_0$ and
+composing the time-one map on the left cancels the germ, by taking
+the starting neighborhood small enough to keep the paths inside the
+uncut region.
+
+A symplectomorphism smooth up to the boundary between two of these
+compact domains would give a conjugacy of the boundary Reeb flows
+preserving normalized contact measure. Indeed the pulled back primitive
+differs by an exact form on the contractible domain and is positive
+on the original characteristic direction. For the latter sign,
+a symplectomorphism taking interior to interior preserves the orientation
+of the characteristic given by the Hamiltonian field of an outward
+defining function, since two such defining functions have positively
+proportional differentials on the boundary. Apply Section~\ref{time}.
+For two positive parameters the graph of a conjugacy is a nonproduct
+joining, impossible by the result above. The ellipsoid has nonconstant
+invariant action fractions, whereas the other boundary flows are
+ergodic.
+
+\medskip
+\noindent\emph{Cotangent disk bundles.}
+In dimension four the radial graph of Section~\ref{sphere} uses
+exactly the radial function of $D_E$. Its analytic dependence on $E$
+passes to the metric by the analytic implicit function theorem for
+the Legendre inverse. The geodesic flows are factors of the normalized
+boundary flows with the same time factor for every $E$ since the
+cover pulls $\alpha$ back to $4\lambda$ on $\partial D_E$.
+Every joining of such factors lifts by taking the product of the
+uniform probabilities on the individual covering fibers at each
+tuple, then integrating against the joining. This lift is invariant
+and has the prescribed marginals by the covering volume formula.
+Consequently the only joining downstairs is the product, also for
+the simultaneous time maps. The spectral conclusion descends too,
+since pullback embeds the mean-zero Koopman space of a factor as
+a reducing subspace upstairs, with speeds divided by four.
+For the $j$th axis the action upstairs before dilation is
+$2\pi E/\omega_j$, since the final symplectic chart changes the
+primitive by an exact form. Multiply by $2/E$ and divide by the
+covering degree two on the orbit to get $2\pi/\omega_j$ downstairs.
+
+Finally the map from punctured four-space given by
+\[
+                s q\longmapsto (x,s^2p),\qquad s>0,\quad Q(q)=(x,p)
+\]
+is an analytic double cover of the punctured cotangent bundle pulling
+the tautological form back to $4\lambda$. It identifies the antipodal
+quotient of $D_E\setminus\{0\}$ with the open unit cotangent disk
+bundle minus its zero section. Use the equivariant interior maps
+just proved to pass between any two such domains. They descend to
+symplectomorphisms off the zero section by the common factor four,
+and extend by the identity on a neighborhood of that section because
+the upstairs maps were arranged to be the identity near zero.
+\end{proof}
+
+\section{First integrals and the distribution of energy}
+\begin{cor}\label{first}
+Every meromorphic first integral of the holomorphic extension of the
+Hamiltonian germ in Theorem~\ref{main} is a meromorphic function of $H$.
+In particular every Birkhoff normalization diverges as a change of
+variables. Moreover there is a real analytic one-parameter family of
+germs, all formally symplectically equivalent to $L_\omega$, no two
+equivalent by a smooth symplectic change of coordinates.
+\end{cor}
+\begin{proof}
+Write a meromorphic first integral as $A/B$ with holomorphic germs
+and $B$ nonzero as a germ. By the real analytic Morse lemma take
+local real coordinates $u$ in which $H=\sum u_j^2$, with holomorphic
+extensions. Choose a real unit vector $v$ where the leading homogeneous
+term of $B$ in these coordinates is nonzero. Thus $B(tv)\ne0$ for
+all sufficiently small real $t\ne0$. On each small positive shell
+there is a dense orbit by full support and ergodicity. Start it
+where $B\ne0$. The ratio equals a constant $c$ locally along the
+orbit. The identity $A-cB=0$ continues along the entire orbit by
+real analyticity in time, even through zeros of $B$. By density it
+holds on the shell. In particular $A(tv)/B(tv)$ is even, so its
+convergent Laurent series is that of a one-variable meromorphic germ
+$P(t^2)$. We have $A/B=P(H)$ by the identity theorem after clearing
+denominators on a real open set. A convergent normalizing transformation
+would pull back independent action integrals, contradicting this
+conclusion for $d\ge2$.
+
+For the family take the choice of Theorem~\ref{families} and put
+$H_s(x)=s^{-1}H(\sqrt{s}\,x)$ for $0<s\le1$ with $H_0=L_\omega$.
+Evenness gives joint analyticity including at $s=0$. Conjugating
+the formal transformation by the dilation gives the same normal form.
+For different positive $s,t$ any symplectic equivalence as Hamiltonian
+germs would conjugate their flows preserving normalized microcanonical
+probabilities on each common sufficiently small level $e>0$.
+Dilation identifies these flows, with unchanged time, with the flows
+of $H$ at $se$ and $te$, respectively, since the factor in the
+symplectic form cancels that in the Hamiltonian. Normalized probabilities
+correspond by the same constant scaling. The graph would give a
+nonproduct joining. The parameter zero is distinguished by the
+independent action integrals.
+\end{proof}
+
+\begin{cor}\label{shares}
+For each sufficiently small $E>0$, for microcanonical almost every
+initial state on $\sh_E$, the empirical distribution in Hamiltonian
+time of the harmonic energy shares
+\[
+               \left(\frac{\omega_i I_i}{L_\omega}\right)_{i=1}^d
+\]
+converges to a probability $m_E$ independent of the state.
+As $E\downarrow0$ these probabilities tend to uniform probability
+on $\Delta$. In particular each coordinate has limiting density
+$(d-1)(1-v)^{d-2}$ on $(0,1)$ and limiting mean $1/d$.
+\end{cor}
+\begin{proof}
+Apply the pointwise ergodic theorem to a countable uniformly dense
+set of continuous functions on $\Delta$, using Theorem~\ref{main}.
+This gives the pushforward of microcanonical probability. The shares
+are unchanged by dilation. On the fixed annulus of rescaled shells
+$H_E=1$ the Hamiltonians of the preceding proof converge in smooth
+topology to $L_\omega$. The normalized microcanonical probabilities
+converge in radial coordinates as in Section~\ref{requirements}.
+The limiting share law is uniform by the action change at the start
+of Section~\ref{kernel}. Slicing the simplex gives the marginal
+density, and symmetry gives the mean. The time limit here is taken
+first on each fixed shell. No uniform equilibration time is asserted.
+\end{proof}
+
+
+\section*{Acknowledgments}
+This work was produced with material assistance from Beyond, a research system operated by Nth Research Collective.
+Beyond assisted with the construction, the development and checking of the proofs, and the text.
+The author accepts full responsibility for all mathematical claims and proofs.
+This preprint has not been peer reviewed.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{ABE} A. Abbondandolo, G. Benedetti and O. Edtmair,
+Symplectic capacities of domains close to the ball and Banach--Mazur
+geodesics in the space of contact forms, \emph{Duke Math. J.}
+174 (2025), 1567--1646, Appendix A.
+\bibitem{AK} D. V. Anosov and A. B. Katok, New examples in smooth
+ergodic theory. Ergodic diffeomorphisms, \emph{Trudy Moskov. Mat.
+Obshch.} 23 (1970), 3--36.
+\bibitem{BCS} D. Bao, S.-S. Chern and Z. Shen,
+\emph{An Introduction to Riemann--Finsler Geometry},
+Graduate Texts in Mathematics 200, Springer, 2000.
+\bibitem{Ber} P. Berger, Analytic pseudo-rotations II. A principle for
+spheres, disks and annuli, \href{https://arxiv.org/abs/2402.15303}{arXiv:2402.15303}.
+\bibitem{Del} Y. Delaporte, Analytic symplectomorphisms displaying
+minimal ergodicity on the sphere, cylinder and disk,
+\href{https://arxiv.org/abs/2603.06053}{arXiv:2603.06053}.
+\bibitem{EH} Y. Eliashberg and H. Hofer, Unseen symplectic boundaries,
+in \emph{Manifolds and Geometry} (Pisa, 1993), 178--189.
+\bibitem{FF} G. Farr\'e and B. Fayad, Instabilities of invariant
+quasi-periodic tori, \emph{J. Eur. Math. Soc.} 24 (2022), 4363--4383.
+\bibitem{F} B. Fayad, Lyapunov unstable elliptic equilibria,
+\emph{J. Amer. Math. Soc.} 36 (2023), 81--106.
+\bibitem{FaKa} B. Fayad and A. Katok, Constructions in elliptic dynamics,
+\emph{Ergodic Theory Dynam. Systems} 24 (2004), 1477--1520.
+\bibitem{FK} B. Fayad and R. Krikorian,
+Some questions around quasi-periodic dynamics,
+\href{https://arxiv.org/abs/1809.10375v1}{arXiv:1809.10375v1} (2018), Question 22.
+\bibitem{FS} B. Fayad and M. Saprykina, Isolated elliptic fixed points
+for smooth Hamiltonians, \href{https://arxiv.org/abs/1602.02659}{arXiv:1602.02659}.
+\bibitem{HS} U. Hryniewicz and P. A. S. Salom\~ao,
+Global properties of tight Reeb flows with applications to Finsler
+geodesic flows on $S^2$, \href{https://arxiv.org/abs/1102.1474}{arXiv:1102.1474}.
+\bibitem{KLU} A. Kanigowski, M. Lema\'nczyk and C. Ulcigrai,
+On disjointness properties of some parabolic flows,
+\href{https://arxiv.org/abs/1810.11576}{arXiv:1810.11576}.
+\bibitem{K73} A. B. Katok, Ergodic perturbations of degenerate integrable
+Hamiltonian systems, \emph{Math. USSR Izv.} 7 (1973), 535--571.
+\bibitem{Ku} P. Kunde, \href{https://www.math.uni-hamburg.de/en/personen/kunde/spectraldisjointness.pdf}{Spectral disjointness of powers of diffeomorphisms
+with arbitrary Liouvillean rotation behavior}.
+\bibitem{LRS} F. Le Roux and S. Seyfaddini, The Anosov--Katok method
+and pseudo-rotations in symplectic dynamics,
+\href{https://arxiv.org/abs/2010.06237}{arXiv:2010.06237}.
+\bibitem{BG} K. Burns and M. Gerber, Real analytic Bernoulli geodesic flows on $S^2$,
+\emph{Ergodic Theory Dynam. Systems} 9 (1989), 27--45.
+\bibitem{Street} B. Street, Sharp regularity for the integrability of elliptic structures,
+\href{https://arxiv.org/abs/1810.10057v3}{arXiv:1810.10057v3}.
+\bibitem{Zil} W. Ziller, Geometry of the Katok examples,
+\emph{Ergodic Theory Dynam. Systems} 3 (1983), 135--157.
+\bibitem{Bai} X. Bai, Interior symplectomorphism for non-Brjuno and local Diophantine ($n=2$), Anosov-Katok ($n\ge2$), and toric domains (partial result), PC-6267, 24 December 2026. \url{https://github.com/OpenRSI-Foundation/physics-commons/issues/6293}.
+\bibitem{K70} A. B. Katok, Ergodic flows generated by a system of weakly interacting oscillators (1970), translation by S. Katok including the translator's correction. \url{https://akatok.s3.amazonaws.com/pub/Katok1970-translation.pdf}.
+\bibitem{PC} B. Chen, Analytic Lyapunov instability with a convergent Birkhoff normal form, PC-4683, 18 December 2026. \url{https://github.com/OpenRSI-Foundation/physics-commons/issues/2898}.
+\bibitem{PCa} B. Chen, A real-analytic autonomous two-degree Hamiltonian with a Lyapunov-unstable nonresonant elliptic equilibrium, PC-701, 18 December 2026. \url{https://github.com/OpenRSI-Foundation/physics-commons/issues/2730}.
+\end{thebibliography}
+\end{document}
