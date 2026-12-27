@@ -66,6 +66,7 @@ Read the papers. Run the checks. Challenge the results.
 | [Smooth steady fast dynamos in bounded conductors surrounded by vacuum and on every three-manifold](projects/smooth-fast-dynamos/) | Magnetohydrodynamics; dynamo theory; partial differential equations | Preprint | [Publication](https://doi.org/10.5281/zenodo.25672312) · [Paper](projects/smooth-fast-dynamos/paper/paper.pdf) |
 | [Property A for coarsely convex spaces of bounded geometry and exactness of coarsely convex groups](projects/property-a-convex-groups/) | Geometric group theory; coarse geometry | Preprint | [Publication](https://doi.org/10.5281/zenodo.25672527) · [Paper](projects/property-a-convex-groups/paper/paper.pdf) |
 | [Every separable non-Hilbertian Banach space is ergodic](projects/ergodic-banach-spaces/) | Banach space theory; descriptive set theory | Preprint | [Publication](https://doi.org/10.5281/zenodo.25672985) · [Paper](projects/ergodic-banach-spaces/paper/paper.pdf) |
+| [Infinite trajectories in the dilute Lorentz mirror model in dimensions three and higher](projects/lorentz-mirrors/) | Probability; percolation | Preprint | [Publication](https://doi.org/10.5281/zenodo.25673691) · [Paper](projects/lorentz-mirrors/paper/paper.pdf) |
 
 ## Beyond
 

@@ -1,0 +1,1238 @@
+\documentclass[11pt,letterpaper,reqno]{amsart}
+\usepackage[letterpaper,margin=1.1in]{geometry}
+\usepackage{amssymb,mathtools,graphicx}
+\usepackage[hidelinks,pdfauthor={Ian D'Ambrosio},pdftitle={Infinite trajectories in the dilute Lorentz mirror model in dimensions three and higher}]{hyperref}
+\title[Infinite trajectories in the dilute Lorentz mirror model]{Infinite trajectories in the dilute Lorentz mirror model in dimensions three and higher}
+\author[Ian D'Ambrosio]{Ian D'Ambrosio\\ Nth Research Collective}
+\thanks{Email: \texttt{ian@nthresearch.org}}
+\date{December 27, 2026}
+\raggedbottom
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\nn}{\nonumber}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.22em}
+\newcommand{\sect}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\begin{document}
+\begin{abstract}
+In 2025 Elboim, Gloria and Hern\'andez recorded a folklore conjecture:
+at small positive mirror density, some rays travel forever in dimensions
+three and higher. We prove this conjecture for independent uniform
+mirrors on the ordinary cubic lattice. At density $p$ the probability
+that a given edge belongs to a finite circuit is $O_d(p^{1/800})$.
+We also give lower-tail bounds at scale $n^{d-2}/p$ for cylinder
+crossings and for distinct infinite trails meeting a cube of side $n$.
+
+The main difficulty is that rays can leave a box and return through
+ports determined by the same medium. We compare short flights with
+fresh scattering, averaging over starting states. The comparison
+works for every fixed exterior pairing. It gives enough conducting
+lines to apply the determinant and flow method of Brisbourne and Grenfell.
+\end{abstract}
+\maketitle
+
+\section{Statements and strategy}
+
+At each $x\in\Z^d$ label the incident edge ends (ports) by the outward
+directions in $\cV=\{\pm e_1,\ldots,\pm e_d\}$. Independently mark sites
+with probability $p$. At unmarked sites pair opposite ports. At each
+marked site draw an independent uniform perfect matching of the $2d$
+ports, including the possibility of the straight pairing. A ray entering
+a port leaves by its partner, with the same matching used on every
+visit. Each undirected edge belongs either to a finite circuit or to a
+doubly infinite trail. Indeed the graph on edges linked by these
+pairings is two-regular. In particular a ray on an infinite trail
+eventually leaves every finite set.
+
+\begin{thm}[Dilute delocalization]\label{t:main}
+For every integer $d\ge3$ there are $C_d<\infty$ and $p_d>0$ such
+that for every $0<p<p_d$ and every lattice edge $e$,
+\[
+ \theta_d(p):=\Prob_p(e\text{ is on a doubly infinite trail})
+ \ \ge\ 1-C_d p^{1/800}.
+\]
+Almost surely the spatial density of edges on such trails is
+$\theta_d(p)>0$.
+\end{thm}
+
+The existence assertion for all sufficiently small positive densities
+is the $d\ge3$ conjecture recorded in the abstract of
+Elboim, Gloria and Hern\'andez \cite{EGH} and stated separately
+in \cite[Section 1]{BG}. We use the law in \cite{EGH},
+Section 1.2, with an incoming velocity $v$ corresponding to port $-v$.
+Conditioning the uniform draw to differ from the all-straight matching
+gives the same family after multiplying the original mark density
+by $1-1/(2d-1)!!$. The
+planar localization question is separate and remains open here.
+We make no assertion at $p=1$.
+
+For a transport measurement take
+$\{1,\ldots,n\}\times(\Z/n\Z)^{d-1}$ with the same law, keeping the
+outward normal ports on the left and right as free ends. Write $X_n$
+for the number of paths joining opposite ends, counted once each.
+A path beginning and ending at the same face contributes zero.
+
+\begin{thm}[Transmission]\label{t:cross}
+For $d\ge3$, after decreasing $p_d$ if necessary, there are constants
+$c_d,C_d>0$ such that for each fixed $0<p<p_d$ and all sufficiently
+large $n$,
+\[
+ \Prob_p(X_n\le t)\ \le\ o_{n\to\infty}(1)
+       + C_d\,\frac{p(t+1)}{n^{d-2}}\qquad(t\ge0),
+ \qquad
+ \E_p X_n\ \ge\ c_d\,\frac{n^{d-2}}{p}.
+\]
+The error is independent of $t$.
+\end{thm}
+
+In particular, transmission on scales $o(n^{d-2}/p)$ has vanishing
+probability. The statement gives a one-sided transport bound. It
+leaves open a limiting conductivity and a diffusion limit for a tagged
+ray. For the role of crossings in the stationary current see
+\cite{Lef}. Theorem~\ref{t:main} concerns infinite time at fixed $p$.
+Control to any given finite time depending on $p$ alone would not
+establish it.
+
+There is also a distinction between the density of edges on
+infinite trajectories and the number of different trajectories
+responsible for that density. Write $J_n$ for the number of
+\emph{distinct unoriented doubly infinite trails} that visit
+$\{1,\ldots,n\}^d$ in the full lattice.
+
+\begin{thm}[Multiplicity]\label{t:many}
+Under the hypotheses of Theorem~\ref{t:main}, for each fixed
+$0<p<p_d$, all sufficiently large $n$ and all $t\ge0$,
+\[
+ \Prob_p(J_n\le t)\le
+ C_d\left(\frac{\log\log n}{\log n}\right)^{2d-1}
+     + C_d \frac{p t}{n^{d-2}} .
+\]
+Almost surely, for all sufficiently large $n$,
+\[
+ J_n\ge c_d\,\frac{n^{d-2}}{p(\log n)^2}.
+\]
+In particular the number of doubly infinite trails is almost surely
+infinite.
+\end{thm}
+
+\subsection*{How finite flights enter an infinite-time proof}
+
+Stop paths at exterior terminals. Call an edge \emph{active} if
+it is on a path between terminals. It is useful to expose the active
+edge set without revealing the pairing of those edges. In a network of
+uniform pairings a determinant identity converts a cheap flow from
+a set to the terminals on the active graph into a lower bound, in
+probability, on the number of ports leading out to terminals when
+that set is opened. This is the method of Brisbourne and Grenfell
+\cite{BG}, who treated a cubic lattice with many parallel copies
+of every edge. We give the needed proof in Section~\ref{s:det}.
+Their hierarchy of good cubes also motivates Section~\ref{s:hier}.
+
+Their preprint also describes a proposal to test one box against
+every exterior pairing \cite[Section 11]{BG}. We do not assume
+that test. Instead we open several boxes and estimate the chance
+that all of them fail together. The use of a total number of exits
+and the change of conditioning have precedents in \cite[Sections 4--5]{BG}.
+The new estimates concern flights and simultaneous failure for boxes
+of fixed site pairings, not uniform pairings of their boundary ports.
+We found no earlier statement of the three results above.
+
+
+On the ordinary lattice even a very dilute medium has just one edge
+per bond. Our large family of channels consists of the coordinate lines
+of a box a large number of mean free paths across. Three facts make
+this possible.
+\begin{enumerate}
+\item After opening a collection of boxes the exterior may return
+rays according to an arbitrary partial matching. If many ports lead to
+terminals, the event that \emph{every} box has poor internal transport
+is exponentially unlikely. The proof works with the total number of
+such ports. They need not be evenly distributed.
+\item We prove this by a finite-time comparison, uniform in that
+partial matching. A fresh scattering process loses mass in boxes
+with many exits. It approximates the original process in a spatial
+average even with adversarial returns. Concentration is applied to
+the number of surviving starting states over this finite time.
+\item Almost complete activity in volume implies, outside a rare
+geometric event, activity along most \emph{whole} lines. Incidences
+of those lines at marked sites give an expanding graph after a
+small deletion. This permits flows at an energy cost inversely
+proportional to the number of lines.
+\end{enumerate}
+The two probabilistic bounds use different conditioning. We combine
+them only by a union bound over deterministic collections, after
+extracting a witness from a failure at a large scale. The number of
+scales is unbounded at each fixed small $p$.
+
+For clarity, electrical current is allowed to split at a marked
+vertex and to use any of its active edges. A physical ray has no
+such freedom. Lemma~\ref{l:arms} is what relates the two quantities.
+The many lines used in a box are actual, distinct subsets of the
+original lattice. A contraction is performed only where the local
+matching is forced.
+
+Throughout, $C,c$ denote positive constants depending only on $d$,
+which may change at different occurrences. All sufficiently large or
+small parameter requirements below depend only on $d$.
+
+\section{An electrical estimate for uniform pairings}\label{s:det}
+
+Consider a finite multigraph with degree-one terminals and with
+independent uniform matchings at its even-degree internal vertices.
+Degree two is allowed. Parallel edges and ports are distinguished.
+Let $H$ consist of the active edges. All edges have unit resistance.
+For a flow $f$ its energy $\|f\|^2$ sums squared currents once per
+edge. Write $\cE_H(w)$ for the least energy with divergence $w$ on
+internal vertices and free boundary divergence on terminals. Unused
+vertices can be dropped when their prescribed divergence is zero.
+
+Open $S$ by deleting its pairings, leaving its ports as ends.
+An \emph{arm} is a port of $S$ now leading to a terminal. Let
+$\ell(S)$ count arms. Every such port was active, since the path
+can be traced in from the terminal.
+
+\begin{lem}[Brisbourne--Grenfell estimate {\cite[Section 3]{BG}}]\label{l:arms}
+Conditional on $H$, choose $S$ and $w\ge0$ supported in $S$, with
+$W=\sum_x w_x>0$ and $\cE_H(w)<\infty$. Then $\ell(S)>0$ and
+\[
+ \E\big[1/\ell(S)\mid H\big]\ \le\ 2\cE_H(w)/W^2.
+\]
+The same holds if the graph is first sampled and conditioned upon.
+\end{lem}
+
+\begin{proof}
+Orient each terminal path by an independent fair coin. Given $H$
+and these edge directions, the active pairings are uniform among
+bijections from incoming to outgoing ports at each vertex that
+produce no directed circuit. Indeed there is the same number of
+completions on inactive ports for each choice, and the number of
+coins is fixed. Remove vertices with no active ports. The active
+indegree and outdegree at $x$ are both $k_x$. Put $L=\diag(k)-D$,
+where $D_{xy}$ counts edges from $x$ to $y$ among internal vertices.
+
+The number of circuit-free systems of bijections is
+\begin{equation}\label{e:best}
+ \det L\prod_x(k_x-1)! .
+\end{equation}
+To see this, order the source terminals and follow their paths in
+that order. Record the outgoing edges at each vertex in the order
+used. Conversely process lists in this order, taking the next exit
+at each visit. Balance guarantees an exit on arrival. All edges
+are used precisely when the last exits contain no directed cycle.
+Indeed last exits on a cycle would have to occur at successively
+later times around it. If edges remain, unused edges are balanced
+with no terminal ends, so following the last entries there gives a
+cycle. Finally expand the determinant by writing each row as a sum
+of rows $e_x^T-e_y^T$ over exits, taking $e_y=0$ for terminals.
+Choices containing a cycle give zero and the others give one by
+triangularity. This counts the choices of last exits and proves
+\eqref{e:best}.
+
+For real $u$ extended by zero at terminals, balance gives
+\[
+ u^TLu=\tfrac12\sum_{xy\in H}(u_x-u_y)^2.
+\]
+With $u=L^{-1}w$, summation against any admissible flow and
+Cauchy--Schwarz give
+\begin{equation}\label{e:dir}
+ w^T L^{-1}w\le 2\cE_H(w).
+\end{equation}
+Invertibility follows also from \eqref{e:best}.
+
+Temporarily split the vertices of $S$ into terminals. Under the
+uniform circuit-free law on the remaining vertices (expectation
+$\E_0$), contract the resulting paths and let $T_{xy}$ count those
+from $x\in S$ to $y\in S$. Set $J=\diag(k)_S-T$ and write $R$ for
+the complement of $S$ among active internal vertices. Applying
+\eqref{e:best} twice gives
+\[
+ \E_0\det J=\det L/\det L_{RR}.
+\]
+Indeed the split count is $\det L_{RR}\prod_{x\in R}(k_x-1)!$,
+and each split system has $\det J\prod_{x\in S}(k_x-1)!$ completions,
+since it is exactly cycles among the contracted segments that
+remain to be avoided. The split law exists by restriction of a full
+system. In the original
+conditional law the distribution on the remaining pairings is
+reweighted by $\det J/\E_0\det J$.
+
+We record the matching cofactor identity
+\[
+ \E_0\adj J=(\adj L)_{SS}/\det L_{RR}.
+\]
+Adding a source and a sink at $x\in S$ adds the matrix unit $E_{xx}$
+to both matrices without changing the split law, giving the diagonal
+identity by subtraction. For $x\ne y$ compare adding one source
+and one sink at each of $x,y$ with adding a source at $x$, an edge
+$x\to y$ and a sink at $y$. The increments differ by $-E_{xy}$
+in the second case, and the corresponding cofactor omits row $x$
+and column $y$, hence sees neither diagonal increment. This gives
+all the entries. The matrices $J$ have nonnegative adjugates even
+when singular, by adding $\delta I$, expanding the inverse by the
+geometric series, and sending $\delta$ down to zero. The perturbed
+determinant is positive by strict diagonal dominance and continuity
+from large $\delta$. Consequently under the original conditional law
+\[
+ \E[J^{-1}\mid H,\text{directions}]
+ =\frac{\E_0[\ind_{\det J>0}\adj J]}{\E_0\det J}
+ \ \le\ (L^{-1})_{SS}
+ \quad\text{entrywise}.
+\]
+
+There are $\ell(S)/2$ incoming arms by balance. Their counts $s_x$
+satisfy $s^T=\ind^TJ$. With $v=J^{-1}w_S$,
+\[
+ W^2=(s^Tv)^2\le \tfrac12\ell(S)\sum_x s_xv_x^2
+ \le \ell(S)\,v^TJv=\ell(S)\,w_S^TJ^{-1}w_S .
+\]
+The second bound uses the energy identity on the contracted graph.
+Now use nonnegativity of $w$, the entrywise estimate and
+\eqref{e:dir}, then forget the directions.
+\end{proof}
+
+\section{Finite flights with arbitrary exterior returns}\label{s:flight}
+
+We use the scales
+\begin{equation}\label{e:scales}
+ A=p^{-1/200},\qquad L=\lceil A/p\rceil,\qquad M=L^{d-1},
+ \qquad T=\lceil A^{26}/p\rceil,\qquad \beta=A^{-3}.
+\end{equation}
+Thus $L$ is of order $A^{201}$ and $T/L$ of order $A^{25}$.
+We only need $A$ sufficiently large.
+
+Take a disjoint collection $\cS$ of $m$ rectangular boxes with integer
+side lengths in $[L,2L]$, counting sites. Regard a departure through
+any face port as either killing the ray (an arm) or sending it through
+another boundary port, prescribed by an arbitrary fixed matching of
+the non-arm ports of the entire collection. A pair may be in the
+same box. There is no time charge for this exterior connection. A
+step consists of one scattering decision at a site and the move to
+the next incoming port or to death. Denote by $\Omega$ the incoming
+states $(x,v)$, where $v$ is velocity, and set $V=|\Omega|$.
+Thus $c m L^d\le V\le C m L^d$. The ray starts just before the
+decision at its first site.
+
+Assume there are at least $\beta m M$ arms. Call a box \emph{exposed}
+if it has at least $\beta M/2$ arms. Since no box has more than $CM$
+boundary ports, at least $c\beta m$ boxes are exposed. Write $F$
+for the incoming states in exposed boxes. Let $Z$ be the number of
+states in $F$ whose trajectories in the fixed medium survive $T$
+steps. The boxes themselves have independent marks and matchings.
+
+\begin{prop}\label{p:flight}
+Uniformly over the exterior matching and arm locations,
+\[
+ \E Z\le C A^{-10} V,\qquad
+ \Prob(Z\ge A^{-8}V)\le \exp(-c m M A^{-67}).
+\]
+\end{prop}
+
+\subsection{A transport estimate}
+
+First refresh the mark and matching independently at every visit.
+Write $U$ for streaming from outgoing states to incoming states,
+as a pullback on functions with zero value at death. It is a partial
+permutation. For example, within a box $(Uf)(x,v)=f(x+v,v)$
+when $x+v$ is in the box. At a matched exit it equals $f$ at
+the unique incoming state prescribed by the exterior. At a site the scattering operator on velocities is
+\[
+ (C_p g)(v)=(1-p)g(v)+\frac{p}{2d-1}\sum_{u\ne-v} g(u).
+\]
+It is symmetric and doubly stochastic. Let $\Pi$ average the velocities
+at each site. On the complement of constants in velocity the second
+operator in this mixture is minus velocity reversal divided by $2d-1$.
+Thus
+\begin{equation}\label{e:angular}
+ \|g\|_2^2-\|C_p g\|_2^2\ge c p\|(I-\Pi)g\|_2^2,\qquad
+ \|(I-C_p)g\|_2\le C p\|(I-\Pi)g\|_2,
+\end{equation}
+with unnormalized counting norms. The survival operator is $Q=C_p U$.
+Define
+\[
+ f=T^{-1}\sum_{s=0}^{T-1} Q^s\ind,\qquad g=Uf,\qquad
+ r=f-C_pg=T^{-1}(\ind-Q^T\ind).
+\]
+Here $Q^T$ denotes the $T$-th power. We have $0\le r\le 1/T$,
+$0\le f\le1$ and $\|g\|_2\le\|f\|_2$. In particular the left side
+of the first inequality in \eqref{e:angular} is at most $2V/T$.
+It follows that
+\begin{equation}\label{e:flight-energy}
+ \|(I-\Pi)f\|_2^2\le C V/(pT),\qquad
+ \|f-g\|_2^2\le C V(p/T+T^{-2}).
+\end{equation}
+
+Here is a useful product-box estimate. Write $a(x)=(\Pi f)(x)$,
+$\bar f_D$ for its mean in a box $D$, and use $\ell^2(D)$ over all
+velocities there when the argument depends on velocity. Then
+\begin{equation}\label{e:poin}
+ \|f-\bar f_D\|_{\ell^2(D)}^2
+ \le C\big(\|(I-\Pi)f\|_{\ell^2(D)}^2+
+                 L^2\|f-g\|_{\ell^2(D)}^2\big).
+\end{equation}
+Indeed the variance of $a$ under a uniform point of the product box
+is at most the sum of its mean conditional variances along each axis.
+This follows by decomposing into orthogonal components using the
+commuting coordinate averages, each nonconstant component being
+counted at least once. On each line in direction $e_j$, compare $a$
+with $f(\cdot,e_j)$ and then with the line mean of the latter.
+Successive differences of that velocity component in the interior
+are $f-g$ up to sign. Telescoping and Cauchy--Schwarz cost at most
+$(2L)^2$ in squared norm. This proves \eqref{e:poin}.
+
+For each arm use all the states pointing along its line toward the
+arm. Those sets are disjoint for distinct arms, including opposite
+directions. On each set telescope to zero, using $g=0$ at the last
+state. The sum of $f^2$ on their union is at most
+$4L^2\|f-g\|_{\ell^2(D)}^2$. For exposed $D$ the union contains
+at least $\beta ML/2$ states. Comparing $f$ on it with $\bar f_D$
+now bounds the full squared norm of $f$ on $D$ by $C/\beta$ times
+the right side of \eqref{e:poin}. Sum and use \eqref{e:flight-energy}.
+By monotonicity of survival and Cauchy--Schwarz,
+\begin{equation}\label{e:fresh}
+ \frac1V\sum_{\omega\in F}(Q^T\ind)(\omega)
+ \le \frac1V\sum_{\omega\in F} f(\omega)
+ \le C\left(\frac{1+(pL)^2}{\beta pT}\right)^{1/2}
+ \le C A^{-21/2}.
+\end{equation}
+We used $pT\ge1$. No mixing property of the exterior has been used.
+
+\subsection{Returns in the refreshed process}
+
+The following estimate is the reason for working with a spatial
+average. For example, join two outward ports at a corner.
+Leaving by one brings the ray back to that site in a single move.
+There is no useful uniform bound for individual starting states.
+
+\begin{lem}\label{l:ret}
+Start uniformly on outgoing states, just after the decision at the
+initial site $x$. Stream and use fresh decisions thereafter. The
+probability of seeing $x$ again at a subsequent arrival within $T$
+moves is at most
+\[
+ \Delta=T(1-\alpha p)^{L-1}+L^{-1}+8dp(1+pT),
+ \qquad \alpha=\frac{2d-2}{2d-1}.
+\]
+\end{lem}
+\begin{proof}
+Call a change of axis a turn. Each fresh decision turns with
+probability $\alpha p$, where $\alpha=(2d-2)/(2d-1)$. If there is
+no turn, motion inside a box continues straight. A change of
+direction caused by the exterior matching is not counted as a turn.
+
+A piece begins at the initial outgoing state or just after a turn.
+It ends on arrival at the next turn, at death or at the time limit.
+For a piece to last at least $L$ moves, its first $L-1$ intermediate
+decisions must all continue straight. Given the history up to its
+start, this has probability at most $(1-\alpha p)^{L-1}$.
+There are at most $T$ possible starting times. This gives the first
+term. Below we bound returns on paths with shorter pieces, without
+conditioning on their lengths.
+
+A short piece uses at most one exterior link. After a link it enters
+a coordinate line at an end and needs at least $L$ further moves to
+leave it. Thus a directed line has at most one successor along a
+piece. It also has at most one predecessor, since the links pair ports.
+
+The first piece cannot return without a link. The successor cannot
+reverse the original line, since that pairs a port with itself.
+Continuing on the same directed line costs its full length before a
+return. This explains why the cutoff is strict. Every other successor
+meets the original line in at most one site. Given the initial directed
+line, the starting site is uniform on at least $L$ sites. This gives
+the second term.
+
+For a later piece to visit $x$, it must start on one of the $2d$
+directed lines through $x$ or on one of their predecessors. Call
+these at most $4d$ lines the targets. We charge the return to the
+turn that started this piece. At the start of the preceding piece,
+trace the next $L-1$ moves without turning, stopping at death.
+There are at most two line segments. On each segment a turn onto a
+given target requires a transverse intersection. There is at most one
+such position per segment. Given the history at the piece start, each
+candidate time has probability at most $p$ of being the next turn.
+Thus the cost is at most $8dp$ per start. This includes a return on
+the move that ends the next piece. Summing over the starts gives the
+last term, since their expected number is at most $1+pT$.
+\end{proof}
+
+\begin{lem}\label{l:couple}
+For a uniform incoming start the true trajectory and the refreshed
+one can be coupled up to death or time $T$ with failure probability
+at most $2pT\Delta$.
+\end{lem}
+\begin{proof}
+Install the fresh sample at a site's first visit and reuse that
+sample in the true process. Until disagreement the two trajectories
+coincide. Disagreement requires a pair of visits to a site on the
+refreshed trajectory at least one of which sampled a mark. This
+criterion also counts harmless marks that implement straight motion.
+
+To justify the sampling rule, observe that the next unexamined site
+is chosen before drawing its sample. Unused site samples can be filled
+in independently. This gives the product law for each given start.
+
+Preassign the fresh samples at times $0\le s<T$. Write $B_s$ for
+their mark indicators. For an actual decision let $P_s$ and $R_s$
+indicate that its site occurs at an earlier or a later decision,
+respectively. Include the last decision even if its move kills the ray.
+Set both indicators to zero for absent decisions. Among $k>0$ visits
+to one site, $k-1$ have predecessors and $k-1$ have successors. Hence
+\[
+ \sum_s P_s=\sum_s R_s,\qquad
+ \E\sum_s B_sP_s=p\,\E\sum_s R_s.
+\]
+The second identity holds because $P_s$ is known before decision $s$.
+We cannot reason this way about $R_s$.
+
+Instead, the incoming mass at each state at time $s$ is at most $1/V$.
+Indeed scattering preserves uniform mass and streaming is a partial
+injection. Do not normalize by the chance of survival. Even conditional
+on a mark, the scattering matrix has column sums one. Thus each outgoing
+state carries mass at most $1/V$, of which at most $p/V$ comes from
+marked decisions. From that state the future uses independent fresh
+samples. Multiply each bound by its state's return probability in $T$
+moves and sum. Lemma~\ref{l:ret} gives
+\[
+ \E R_s\le\Delta,\qquad \E(B_s R_s)\le p\Delta.
+\]
+The failure indicator is at most $\sum_s B_s(P_s+R_s)$. The two
+estimates and the counting identity give the assertion.
+\end{proof}
+
+\subsection{Concentration}
+
+We give the elementary concentration estimate used here and below.
+For $N$ independent samples each equal to a distinguished value
+with probability at least $1-p$, let $Y$ change by at most $b$
+under replacement of one sample. Then
+\begin{equation}\label{e:bern}
+ \Prob(Y-\E Y\ge u)\le
+ \exp\left(-c\,\frac{u^2}{Np b^2+b u}\right).
+\end{equation}
+Indeed in the Doob martingale each difference is bounded by $b$
+and its conditional variance is at most $pb^2$, by comparison to
+the conditional mean function at the distinguished value. For
+$0\le\lambda b\le1$, Taylor expansion bounds the conditional
+exponential moment by $\exp(C\lambda^2pb^2)$. Iteration and
+$\lambda=\min\{1/b,u/(2CNpb^2)\}$ prove the bound. Negating $Y$
+gives the lower tail.
+
+\begin{proof}[Proof of Proposition~\ref{p:flight}]
+Lemmas~\ref{l:ret} and \ref{l:couple} give an error at most
+$2pT\Delta$ in the survival sum divided by $V$, even when only
+starts in $F$ are counted. By \eqref{e:scales}, $p=A^{-200}$,
+$T\le2A^{226}$ and $p(L-1)\ge A/2$ for large $A$. Thus
+$2pT\Delta\le C(A^{252}e^{-A/4}+A^{-175}+A^{-148})=O(A^{-148})$.
+Equation~\eqref{e:fresh} gives the mean bound.
+
+Changing one site can affect only starts reaching it before their
+$T$-th decision is complete. In the fixed medium the step map on
+surviving states is a partial injection. At each time there are at
+most $2d$ such preimages, and the first arrival at the changed
+site is unaffected by its decision. Thus $b=2dT$ suffices in
+\eqref{e:bern}. With $N=V/(2d)$ and $u=A^{-8}V/2$, the exponent
+is at least $c A^{-16} V/(pT^2)\ge c m M A^{-67}$. This gives the
+claimed bound.
+\end{proof}
+
+\section{From activity to transport through a box}\label{s:lines}
+
+For the electrical problem we condition on the marked sites. On
+each unoriented coordinate line of a box put a separate degree-two
+vertex, called a gate, at each end just inside the boundary.
+Between the two gates retain the marked sites in their linear
+order and replace each intervening straight stretch by one edge.
+At a mark all $d$ lines meet at a single vertex. Unmarked sites
+make no connections between different axes. Adjacent boxes are
+joined gate to gate across each interface. Exterior connections
+are made outside the gates. The resulting graph has uniform independent
+matchings, including the forced ones at degree two. Its paired
+trajectories give exactly the original trajectories with straight
+stretches suppressed. Electrical energies henceforth count each
+compressed edge once, irrespective of its physical length.
+
+The following definitions refer to a box $D$. Let $\mathcal L$
+be the set of its unoriented coordinate lines, $N=|\mathcal L|$,
+so $dM\le N\le d\,2^{d-1}M$. Put
+\[
+ \eps=A^{-1/4},\qquad h=\lfloor A^{-4}L\rfloor .
+\]
+A line is \emph{intact} when all its edges from gate to gate are
+active. This also ensures activity of the two links leaving the
+gates. For a site $x$ join the $d$ lines through it in a clique
+if it is marked. Write $G$ for this graph on lines, and $n_l$ for
+the number of marks on line $l$. Thus $\deg_G(l)=(d-1)n_l$.
+
+\subsection{Geometric regularity}
+
+We specify three conditions involving only the marks. The constants
+$\gamma>0$ sufficiently small and $K$ sufficiently large below
+depend only on $d$.
+\begin{enumerate}
+\item For all $U\subset\mathcal L$ with $\eps M\le |U|\le N/2$,
+the number of edges of $G$ leaving $U$ is at least $\gamma A|U|$.
+\item $\sum_{l:n_l>KA} n_l\le\eps A M$.
+\item At most $\eps M$ lines have a gap of length less than $h$.
+Here for a line of $s$ sites we sort the marked coordinates together
+with $0,s+1$ and take consecutive differences.
+\end{enumerate}
+Call a box regular if all three hold.
+
+\begin{lem}\label{l:reg}
+The probability that a box is irregular is at most
+$C\exp(-c M A^{-2})$.
+\end{lem}
+\begin{proof}
+Fix $U$ of size $u\le N/2$. Let $X$ be a uniform site of $D$, and
+let $F_i(X)$ be the indicator that the line through $X$ along axis
+$i$ belongs to $U$. Write $D_0=\sum_{i<j}\E(F_i-F_j)^2$. Each
+$F_j$ is independent of the value of the $j$-th coordinate in the
+sense that it is constant as this coordinate varies. The product
+variance inequality used in \eqref{e:poin} gives
+$\Var F_i\le \sum_{j\ne i}\E(F_i-F_j)^2$ by using $F_j$ as a
+competitor for the conditional mean along $j$. For an independent
+copy $X'$ this implies
+$\E(F_i(X)-F_j(X'))^2\le C D_0$ for all $i,j$, by inserting
+$F_j(X)$. Choose $i,j$ independently with weights proportional
+to the numbers of lines in their directions. The two lines thus
+sampled with $X,X'$ are independent uniform lines. Hence
+\[
+ 2(u/N)(1-u/N)\le C D_0 .
+\]
+With a clique at every site the cut has size $|D|D_0\ge cLu$.
+In the sampled graph its mean is at least $c A u$ and the
+independent contributions are bounded by $\binom d2$. A lower
+tail below half the mean has probability at most $e^{-c A u}$,
+as follows by applying the exponential moment of the negative
+sum with a small fixed parameter. The union bound over at most
+$2^N$ cuts works since $A\eps\to\infty$.
+
+On one line $n_l$ is binomial of mean at most $3A$. The mean of
+$n_l\ind_{\{n_l>KA\}}$ is $O(A e^{-c A})$ for large fixed $K$,
+by the binomial exponential moment. Changing one site changes
+the sum in condition 2 by at most $C A$. Using \eqref{e:bern}
+with $|D|p\le C A M$ gives failure probability at most
+$\exp(-c\eps^2 M/A)$. Finally a union bound for a mark near
+an end or two marks near each other bounds the probability of
+a short gap on a line by $C(ph+Lhp^2)\le C A^{-2}$. The count
+in condition 3 changes by at most $d$ per site. Another application
+of \eqref{e:bern} with threshold increment $\eps M/2$ gives the
+same exponential bound. These estimates imply the lemma.
+\end{proof}
+
+Call the box \emph{good at level zero} if it is regular and at
+most $2\eps M$ lines fail to be intact. Otherwise call it bad.
+Goodness is measurable given the marks and the unoriented active
+edge set.
+
+\begin{prop}[Exterior estimate]\label{p:box}
+For any deterministic collection of $m$ boxes as in
+Section~\ref{s:flight}, condition on an arbitrary exterior with at
+least $\beta mM$ arms. With independent samples inside, the
+probability that all $m$ boxes are bad is at most
+\[
+                  \exp(-c m M A^{-67}).
+\]
+\end{prop}
+\begin{proof}
+In a regular bad box at least $\eps M$ nonintact lines have every
+gap of length at least $h$. On each there is an inactive stretch.
+It gives at least $h-1$ internal unmarked sites between the
+corresponding consecutive entries, hence at least $h-1$ incoming
+states on a circuit, using one fixed direction on that line. These
+states are distinct for distinct lines because the velocity is part
+of a state. A circuit, including one that follows exterior pairs,
+never reaches an arm. Thus each regular bad exposed box contributes
+at least $c\eps M h$ to $Z$.
+
+There are at least $c_0\beta m$ exposed boxes. The probability of
+at least $c_0\beta m/2$ irregular boxes is bounded by
+$2^m(C e^{-c M A^{-2}})^{c_0\beta m/2}$ by independence of the
+marks across boxes. Otherwise, if all are bad then
+\[
+ Z\ge c \beta m\eps M h\ge c A^{-29/4} V>A^{-8}V .
+\]
+Proposition~\ref{p:flight} completes the proof, absorbing prefactors
+by decreasing $c$.
+\end{proof}
+
+\subsection{An expanding set of intact lines}
+
+\begin{lem}\label{l:expand}
+In a good box there is a set $\mathcal C$ of intact lines, omitting
+at most $C\eps M$ lines of $\mathcal L$, with $n_l\le KA$ for
+$l\in\mathcal C$, such that for every real function $z$ on
+$\mathcal C$ with mean $\bar z$,
+\[
+ \sum_{l\in\mathcal C}(z_l-\bar z)^2
+ \le \frac C A\sum_{ll'\in E(G[\mathcal C])}(z_l-z_{l'})^2 .
+\]
+\end{lem}
+\begin{proof}
+Delete the nonintact lines and lines with $n_l>KA$. The deleted
+set $R_0$ has size $O(\eps M)$ and sum of degrees at most
+$C_0\eps A M$ by condition 2. While a nonempty subset of at most
+half the remaining vertices has boundary within the remaining
+graph strictly less than $\gamma A/4$ times its size, delete it.
+For the cumulative deleted set $R$ we have
+\[
+ |\partial_G R|\le C_0\eps AM+(\gamma A/4)|R|.
+\]
+Whenever $|R|\le N/2$, condition 1 implies $|R|\le C_1\eps M$,
+including the case $|R|<\eps M$. No first jump beyond $N/2$ is
+possible. Just after that jump $|R|\le N/2+C_1\eps M/2$, so
+condition 1 applied to the complement gives a lower bound
+$\gamma A(N/2-C_1\eps M/2)$ contradicting the display for large
+$A$. This proves the size and boundary assertions for the survivors.
+
+For completeness subtract a median from $z$ and take either positive
+or negative part $u\ge0$. Integrating the boundary estimate over
+level sets of $u^2$ gives
+\[
+ (\gamma A/4)\sum_l u_l^2
+ \le\sum_{ll'}|u_l^2-u_{l'}^2|
+ \le\left(\sum_{ll'}(u_l-u_{l'})^2\right)^{1/2}
+       \left(2(d-1)KA\sum_l u_l^2\right)^{1/2}
+\]
+on the induced graph. Add the resulting squared-norm bounds for
+both parts and use optimality of the mean. Ties in the construction
+can always be resolved by a fixed ordering.
+\end{proof}
+
+Choose one reference gate on each line of $\mathcal C$ and let
+$\mu_D$ be uniform on these reference gates. Use as the internal
+network the union of the compressed lines of $\mathcal C$, with
+shared marked vertices. This is a connected subgraph of $H$.
+
+\begin{lem}[Moving current across one interface]\label{l:transfer}
+A unit flow from $\mu_D$ to the uniform measure on any $r\ge M/2$
+distinct gates on lines of $\mathcal C$ has energy at most $CA/M$
+inside that network. Across a common face of two good boxes there
+is a flow from one reference measure to the other at the same
+order of cost. Across a face of a good box adjoining a bad one,
+one can instead end uniformly on at least $M/2$ gates just inside
+the bad box. A face of free terminals or a face attached to one
+common vertex can be used as an endpoint as well.
+\end{lem}
+\begin{proof}
+For a potential $u$ write $E_D(u)$ for the sum of squared
+differences on network edges. Take $z_l$ to be $u$ at the reference
+gate. The difference between $z_l$ and $u$ anywhere on the line
+has square at most $(KA+1)$ times the line energy. For each
+adjacency in the line graph compare through its common mark.
+Summing costs at most $CA^2 E_D(u)$ because each line has at most
+$(d-1)KA$ adjacencies and the lines have disjoint edge sets.
+Lemma~\ref{l:expand} bounds $\sum_l(z_l-\bar z)^2$ by $CA E_D(u)$.
+Comparing both gates on each line to its reference gate gives
+\[
+ \sum_{\text{gates on }\mathcal C}(u-\bar z)^2\le CA E_D(u).
+\]
+The squared difference of the two prescribed averages is at most
+$CA E_D(u)/M$. This implies the energy claim by finite network
+duality. Indeed solve the graph Laplacian equation with right side
+the difference of the measures, possible by connectedness. Its
+gradient is the flow and its energy equals the difference of the
+averages of that solution, so the bound follows by division.
+
+There are at least $M$ links across a common face. At most
+$C\eps M$ of them are lost by keeping only core lines on each
+good side. Send equal amounts across the remaining links at
+additional energy at most $2/M$. All these links are active by
+the degree-two gates. On a bad side stop at the receiving gates.
+The same argument applies at a terminal face or a common vertex.
+\end{proof}
+
+For later use a flow on the grid of good boxes therefore lifts to
+the active network, sending a divergence at each box to that
+multiple of $\mu_D$. The energy is at most $CA/M$ times the grid
+energy. This follows by linear superposition and Cauchy--Schwarz
+since at most $2d$ transfers use the interior of a given box.
+The same holds with additional outgoing edges to bad neighbors
+or to boundary ends, stopping as in Lemma~\ref{l:transfer}.
+
+\section{The hierarchy and the cost of a bad top cube}\label{s:hier}
+
+We use a cube of $P_k^d$ level-zero boxes in the grid of boxes,
+where $P_0=1$ and
+\begin{equation}\label{e:branch}
+ B=\lceil A^{1/(4d)}\rceil,\qquad P_i=b_1\cdots b_i,\qquad
+ B i^2\le b_i\le 8 B^2 i^4 \quad (1\le i\le k).
+\end{equation}
+The $b_i$ are integers. The spatial grid comes from partitioning
+each coordinate into intervals of lengths in $[L,2L]$. A cube of
+level $i$ is a product of $P_i$ consecutive intervals in each
+coordinate, using the aligned partitions. Its $b_i^d$ children
+are at level $i-1$. The word cube refers to the index grid even
+when the physical lengths differ. A cube of positive level is good
+if at most one of its children is bad.
+
+One face of the top cube is required to consist of free terminals.
+Call it the right face. Elsewhere we allow free terminals, direct
+pairings of boundary ports, and further finite networks of uniform
+pairings. These are independent of the interior samples. We only
+use interior grid adjacencies and the right face when constructing
+a witness. How the other faces are connected still affects activity.
+
+\begin{prop}\label{p:top}
+Uniformly in these choices and in \eqref{e:branch}, for sufficiently
+large $A$,
+\[
+ \Prob(\text{top cube bad})\le
+           2\exp(-c M A^{-67}2^k).
+\]
+\end{prop}
+
+\subsection{Moving a flow down the hierarchy}
+
+For a good level-$i$ cube $D$ let $\nu_D$ be uniform on its good
+children. At any level one may include neighboring artificial cubes,
+all of whose descendants are good. The grid on good cubes has
+unit-resistance edges between face neighbors.
+
+\begin{lem}[Adapted from {\cite[Lemma 6.1]{BG}}]\label{l:lift}
+A flow $f$ on good level-$i$ cubes lifts to a flow $g$ on their good
+children with
+\[
+ \divg g=\sum_D (\divg f)(D)\nu_D,\qquad
+ \|g\|^2\le\lambda_i\|f\|^2,\qquad
+ \lambda_i=b_i^{2-d}(1+C b_i^{-d/2})^2 .
+\]
+The lift of a single edge stays in the two parent cubes.
+In particular, with $\Lambda_i=\prod_{j=1}^i\lambda_j$ and
+$\Lambda_0=1$, we have $\Lambda_i\le C P_i^{2-d}$ for all $i$.
+\end{lem}
+\begin{proof}
+We prove the stated correction inside the
+parentheses for $b=b_i$. Initially fill in the bad children (holes)
+and transfer between uniform measures on all children of two
+neighboring parents. Along each of the $b^{d-1}$ parallel lines
+normal to the interface the current grows in equal steps from
+zero to $b^{1-d}$ and decreases in equal steps to zero. Summing
+these transfers with the prescribed coefficients gives, in a
+parent with signed currents $l,r$ on opposite faces in a common
+axis direction, the current
+$b^{1-d}[(1-t/b)l+(t/b)r]$ on each line after layer $t$.
+For $1\le t<b$, summing the squared currents by convexity gives
+at most $(b-1)b^{1-d}(l^2+r^2)/2$ for the interior along that
+axis. The interface itself costs $b^{1-d}$ times the squared
+coarse current. Thus the first lift has energy at most
+$b^{2-d}\|f\|^2$.
+
+Correct each unit transfer separately. In its two-parent rectangle
+there are at most two holes. Move each hole on a longitudinal
+line to an adjacent parallel line at the same depth, taking
+a line with no hole anywhere in the rectangle. There are at least
+two neighbors, and at most one other line to avoid. Map the
+vertices of the longitudinal flow this way, leaving nonholes
+fixed. Replace each edge touching a moved vertex by a bounded
+length path between the images. For a single moved endpoint use
+the parallel edge and a transverse step at the unmoved end.
+For consecutive holes on the same line use the same neighboring
+line. This changes at most a constant number of edges at cost
+$C b^{1-d}$ in norm. It also pushes the missing mass $b^{-d}$ of
+each hole onto a good child of the same parent. Redistribute that
+mass to obtain $\nu_D$, at additional norm at most
+$C\sqrt b\, b^{-d}$ per parent. Indeed paths inside the parent
+avoiding one hole have length at most $d(b-1)+2$, by a square
+detour around a turn or a two-step detour around a straight
+passage. Split the mass among these paths and use convexity.
+No correction on an edge can involve more than $4d$ parent
+transfers. Hence the total correction has norm at most
+$C b^{1-d}\|f\|$. Adding the first norm proves the estimate.
+Using this factor in the product gives
+$\prod_{j\le i}(1+C b_j^{-d/2})^2\le C$ since $d\ge3$.
+\end{proof}
+
+\subsection{Selecting the boxes for an opening}
+
+The selection below adapts the two pairs and the recursion in
+\cite[Lemma 6.2 and Proposition 6.3]{BG}. We use a cut argument
+to find both pairs in any dimension $d\ge3$.
+
+Place an artificial level-$k$ cube outside the right face, with all
+descendants good. The artificial grid only helps specify a flow.
+Whenever its edges cross the right face we will end the flow at
+the free terminals.
+
+Suppose $U$ is bad at level $i\ge1$ and $V'$ is a good neighbor
+there. In their two-parent rectangle one can select two disjoint
+pairs of children $(U_1,V_1),(U_2,V_2)$ with $U_j$ bad in $U$,
+$V_j$ a good face neighbor, and $V_j$ connected through good
+children to the good children of $V'$.
+
+Here are the details. A rectangular grid in dimension $d\ge3$ with
+all side lengths at least two stays connected after deletion of
+at most two vertices. More generally deletion of at most $d-1$
+suffices for connectivity. Induct on dimension, starting with an
+interval with no deletions. Slice along one axis. If each slice
+loses at most $d-2$ vertices, each is connected and adjacent
+slices share a surviving column since $2^{d-1}>d-1$. Otherwise
+all deletions are in one slice, with a surviving vertex, and each
+surviving vertex there joins the neighboring full slice or slices.
+This proves the fact.
+
+Delete the possible hole of $V'$ and take the good component
+containing the good children of $V'$. Every edge from that
+component to its complement in the remaining rectangle goes to a
+bad child of $U$. If no two of these edges are disjoint, they
+share a common endpoint, by bipartiteness. Removing that endpoint
+would disconnect the rectangle after at most two deletions, since
+the good component has at least two vertices and $U$ has at least
+two bad children. This proves the selection. A unit transfer from
+either $V_j$ to $\nu_{V'}$ costs at most $2 b_i^d$ in energy by
+using simple paths in the component and convexity.
+
+If the top cube is bad, start with it and its artificial neighbor.
+Repeat the selection at every pair down to the base. Descendant
+pairs at any single level are disjoint, since their parent
+rectangles are disjoint at the previous step. We obtain a set
+$\cS$ of $m=2^k$ distinct bad base boxes with distinct good
+companions. The number of possible sets before seeing the
+configuration is bounded by
+\begin{equation}\label{e:entropy}
+ \prod_{i=1}^k (2 b_i^d)^{4\cdot 2^{k-i}}
+ \le \exp(C m \log(2 B)),
+\end{equation}
+by listing four children per step, since
+$\sum_{i\ge1}2^{-i}\log(i+1)<\infty$.
+
+Send a unit from each bad box to its companion and then to the
+artificial region. First do this on the grid of boxes, using bad
+boxes only at the starting ends. At each pair of level $i$, send
+$2^{i-1}$ from each of its two selected good children $V_j$ to
+the distribution $\nu_{V'}$. Lift these transfers from level $i-1$
+to level zero using Lemma~\ref{l:lift}. The divergences telescope,
+because repeated lifting replaces a vertex by successive uniform
+averages over its good children. More explicitly, each selected
+$V_j$ represents its descendant measure on good base boxes,
+receiving $2^{i-1}$ units from below or one from a starting edge
+when $i=1$. The lifted transfer sends exactly this amount onward.
+The final sink is the descendant measure in the artificial cube.
+For $k=0$ the starting edge alone suffices.
+
+The starting edges have total energy $m$. At step $i$ there are
+$2^{k-i}$ disjoint rectangles. The sum of energies before lifting
+is bounded by $C\,2^{k-i}4^i b_i^d$. By the triangle inequality
+in the edge norm the total grid flow has norm at most
+\begin{equation}\label{e:tree}
+ \sqrt m\left[1+C\sum_{i=1}^k
+       (2^i b_i^d\Lambda_{i-1})^{1/2}\right]\le C B^d\sqrt m .
+\end{equation}
+Indeed $b_i^{d/2}\le C B^d i^{2d}$ and
+$\Lambda_{i-1}\le C B^{-(i-1)(d-2)}$, which yields a uniformly
+convergent series for large $B$.
+
+Discard artificial edges and terminate currents crossing to the
+artificial side at the right terminals. For a starting edge
+directly to the artificial region use any $M$ of the free links,
+in equal amounts, starting at the gates of the bad box. These links
+are all active. For all other edges use Lemma~\ref{l:transfer},
+reversing the direction at the bad starting boxes. The grid
+divergences at good real boxes cancel exactly because all transfers
+use the same $\mu_D$ there. We obtain a nonnegative source $w$
+of total mass $m$ supported inside the selected bad boxes, with
+\begin{equation}\label{e:real}
+ \cE_H(w)\le C\frac{A B^{2d}m}{M}
+          \le C\frac{A^{3/2}m}{M}.
+\end{equation}
+All choices can depend just on the marks and $H$ by using fixed
+tie rules. Nothing about the detailed pairings of active ports is
+needed.
+
+\subsection{Changing the conditioning}
+
+\begin{proof}[Proof of Proposition~\ref{p:top}]
+First condition on all marks in the boxes and on the compressed
+graph, then on its active graph $H$. In this conditioning the top
+failure is known. On failure choose the witness just constructed.
+Open the set $S$ of \emph{all} internal vertices of its selected
+base boxes, including their gates. Its arm count is precisely the
+number of boundary ports of the collection leading to terminals
+when the box interiors are removed. Edges internal to the opened
+set join two split ends and make no arms. The gates at both ends
+of every line ensure this description is independent of where
+the first marks occur. In particular the count for a fixed
+collection is determined by its exterior.
+
+Apply Lemma~\ref{l:arms} and \eqref{e:real}. The conditional probability
+that $\ell(S)<\beta mM$ is at most
+\[
+ \beta mM\cdot \frac{C A^{3/2}m}{M m^2}
+       =C A^{-3/2}\le \tfrac12.
+\]
+Thus at least half the probability of top failure is bounded by
+the probability of finding a listed collection of bad boxes with
+at least $\beta m M$ arms. Forget the conditioning.
+
+For each \emph{fixed} listed collection expose the actual matchings
+and marks outside it. Following paths outside gives a partial
+matching of the boundary ports with the remaining ports ending at
+terminals. Exterior circuits disjoint from these ports have no
+effect. This exterior leaves independent samples inside. If it has
+enough arms, Proposition~\ref{p:box} bounds the probability of
+simultaneous badness. A union bound with \eqref{e:entropy} proves
+the proposition, since $M A^{-67}/\log(2B)\to\infty$.
+\end{proof}
+
+\section{Infinite trajectories and macroscopic crossings}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Take $b_i=B i^2$ and cubes of side $n=L P_k$ in lattice sites,
+with every boundary end free. On top goodness, following only good
+children gives a fraction of good base boxes bounded below by
+\[
+ \prod_{i=1}^k(1-b_i^{-d})\ge 1-\sum_{i\ge1} b_i^{-d}
+ \ge 1-C B^{-d}.
+\]
+Each such box has at most $2\eps M$ nonintact lines and hence
+at least a fraction $1-C\eps$ of its internal lattice edges
+active. The fraction of lattice edges between boxes is $O(1/L)$.
+If $Y_n$ is the active fraction of all internal lattice edges
+of the large cube, Proposition~\ref{p:top} gives
+\[
+ \liminf_{k\to\infty}\E Y_n
+    \ge 1-C(B^{-d}+\eps+L^{-1})\ge 1-C A^{-1/4}.
+\]
+To identify the limit, couple to the full lattice by restriction.
+An infinite trail always gives an active edge in the cube. If
+an active edge is at distance greater than $r$ from the boundary,
+its full trail reaches at least distance $r$ from that edge.
+By stationarity and lattice symmetry, the average probability is
+therefore at most $\Prob_p(e\text{ has a trail reaching distance }r)
++O_d((r+1)/n)$. First let $k\to\infty$, then $r\to\infty$.
+Local finiteness gives $\E Y_n\to\theta_d(p)$ along the sequence.
+Since $A^{-1/4}=p^{1/800}$ this proves the probability bound.
+
+For completeness we prove the density assertion. Fix a positive
+coordinate direction. Let $I(x)$ indicate that the corresponding edge
+at $x$ is infinite. Let $I_r(x)$ indicate that its trail reaches outside
+the cube of radius $r$ about $x$. This is a local event: follow both
+ends up to exit or closure. Then $I_r\downarrow I$.
+
+Write $A_n$ for the average over a cube of side $n$ anchored at the
+origin. For fixed $r$ the variance of $A_n I_r$ is $O_r(n^{-d})$,
+since only a bounded number of other terms share any site with a
+given term. Summability gives almost sure convergence to $\E I_r(0)$
+for every integer $r$ at once.
+
+For a stationary nonnegative field $Y$ and $u>0$ we have
+\[
+ \Prob\{\sup_n A_nY>u\}\le 2^d\E Y(0)/u.
+\]
+Indeed, restrict to $n\le N$ and anchors in a cube of side $R$.
+For each successful anchor choose one witnessing cube. Select disjoint
+cubes in decreasing order of side, discarding cubes that intersect a
+selection. A selected cube of side $l$ accounts for at most $(2l-1)^d$
+anchors including its own. Their coordinates differ from its anchor
+by at most $l-1$. The sum of the selected volumes is bounded by the
+total of $Y$ in the enlarged cube of side $R+2N$, divided by $u$.
+Take expectations, divide by $R^d$, let $R$ tend to infinity, then
+let $N$ tend to infinity. The same proof works for centered odd cubes.
+
+Apply the inequality to $I_r-I$. Its mean tends to zero, so by
+monotonicity $\sup_n A_n(I_r-I)$ tends to zero almost surely.
+Thus $A_n I\to\theta_d(p)$ almost surely. Average over the finitely
+many axes. Discarding boundary edges changes the average by $O(1/n)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:cross}]
+For any sufficiently large $n$ choose $k$ maximal with
+$\prod_{i=1}^k(B i^2)\le n/L$. Keep $b_i=B i^2$ for $i<k$ and
+take $b_k=\lfloor n/(LP_{k-1})\rfloor$. Then \eqref{e:branch}
+holds, since $b_k<B^2 k^2(k+1)^2$, and $LP_k\le n<2LP_k$.
+Partition each coordinate into $P_k$ integer lengths in $[L,2L]$.
+Here $k\to\infty$ at fixed $p$. Ignore the transverse wrap links
+for the construction of flows but keep them in the actual dynamics.
+
+Join all left free ends to one extra vertex $o$. If their number is
+odd, attach one additional terminal to $o$ by a single edge. Choose
+a uniform matching at $o$, independently. The right ends are free.
+After opening $o$ the arm count is
+\[
+ \ell(\{o\})=X_n+\ind_{\{n^{d-1}\ {\rm odd}\}},
+\]
+since a left-to-left connection joins two split ports and the
+additional terminal, if present, supplies an arm.
+
+On top goodness there is a cheap unit flow from $o$ to the right
+terminals on $H$. To see this put an artificial top cube at each
+end and take the two-edge grid flow through the real top cube.
+Lift to level zero by Lemma~\ref{l:lift} at cost at most
+$2\Lambda_k\le C P_k^{2-d}$. Discard both artificial interiors,
+keeping the interface currents. On the left they now come from
+$o$ and on the right they end at terminals. Their total signed
+flux is one on each face by the lifted divergences. Since every
+real box used at level zero is good, Lemma~\ref{l:transfer} gives
+\[
+ \cE_H(\delta_o)\le C\frac{A}{M}P_k^{2-d}
+           \le C\frac{p}{n^{d-2}}.
+\]
+For the last inequality use $n<2LP_k$, $M=L^{d-1}$ and $A/L\le p$.
+Apply Lemma~\ref{l:arms} conditionally as before. On top goodness
+the conditional probability of at most $t+1$ arms is bounded by
+$Cp(t+1)n^{2-d}$. Add the top failure probability of
+Proposition~\ref{p:top}. Taking $t=c n^{d-2}/p$ for a small enough
+constant and using $d\ge3$ proves the expectation bound.
+\end{proof}
+
+
+\subsection*{Counting distinct trails}
+
+We first give a grid estimate. In a $b^d$ grid, with at most one
+vertex deleted and $b\ge2$, one can send a unit flow from any
+surviving vertex to the uniform measure on the survivors at energy
+at most $C_d$, independent of $b$.
+
+To prove it, first keep all vertices. Starting at the given vertex,
+take nested product cubes with side lengths $1,2,4,\ldots$, capping
+the last length at $b$. They fit by enlarging each coordinate
+interval within the grid. Transfer from the uniform measure on
+one cube of side $s$ to the next by enlarging the intervals one
+coordinate at a time. At each enlargement, the mass per line is
+at most $s^{1-d}$, the masses sum to one, and on the line the
+flow given by cumulative differences has magnitude at most the
+line mass. Its length is at most $2s$. Thus the step costs at most
+$2s^{2-d}$ in energy. The norms are geometrically summable because
+$d>2$. If a vertex is deleted, map it to a neighbor and route the
+images of incident edges by bounded length detours, leaving other
+edges in place. Two distinct neighbors of the hole connect via a
+square if transverse, or around one side of the hole if opposite.
+Cauchy--Schwarz bounds the new energy by $C_d$ times the old one.
+The extra $b^{-d}$ mass at the image vertex can be redistributed
+uniformly as in Lemma~\ref{l:lift}. This proves the grid estimate.
+
+\begin{proof}[Proof of Theorem~\ref{t:many}]
+Fix $p$ and a large $n$. As in the cylinder proof take an index
+$i$ and branch numbers through $i$ such that
+$n/2< s=L P_i\le n$. In this argument every base box has exactly
+$L$ sites on a side. Continue with $b_j=Bj^2$ for $j>i$ up to an
+arbitrary $k>i$. In a large cube of side $L P_k$ with all ends free,
+choose a level-$i$ cube $D$ uniformly and independently. The
+probability that $D$ or one of its ancestors is bad is at most
+\begin{equation}\label{e:ancestor}
+ 2\exp(-c M A^{-67}2^k)+\sum_{j=i+1}^k b_j^{-d}.
+\end{equation}
+Indeed, on top goodness, the fraction reached by descending only
+through good children is at least $\prod_{j=i+1}^k(1-b_j^{-d})$.
+
+When the whole chain is good, take the unit source on $D$ distributed
+by successive uniform choices among good children down to the
+measures $\mu$ on the base boxes. For each $j=i+1,\ldots,k$, send
+one unit from the child in the chain to the uniform measure on the
+good children of the level-$j$ ancestor. The grid estimate costs
+$C_d$ at level $j-1$. Lift to level zero, with norm at most
+$C P_{j-1}^{(2-d)/2}$. Also lift a unit transfer from the top cube
+to an artificial right neighbor, then end it on the right face.
+The intermediate measures cancel. The sum of these norms is
+at most $C P_i^{(2-d)/2}$, by geometric decay. Using
+Lemma~\ref{l:transfer} yields energy at most
+\[
+ C(A/M)P_i^{2-d}\le C p/n^{d-2}.
+\]
+Open every vertex of $D$ including its gates. Lemma~\ref{l:arms},
+conditional on the choice of $D$, marks and $H$, bounds the
+probability of at most $2t$ arms on this good chain by
+$C p t/n^{d-2}$ for $t>0$, and by zero for $t=0$. Off the good
+chain add \eqref{e:ancestor}.
+
+Translate the chosen cube to $\{1,\ldots,s\}^d$ and use one full
+lattice sample for the exterior. As $k$ increases with $i$ fixed,
+the distance to the outer boundary tends to infinity in probability
+by uniform placement. From any of the finitely many outward ports
+of the small cube, the exterior ray either returns to another port
+after a finite excursion or continues forever. A finite excursion
+is entirely inside the outer cube with probability tending to one,
+since its range is finite and the placement is independent.
+An infinite exterior ray reaches the outer boundary. Hence the
+arm count converges in probability to twice $J_s$. In fact each
+infinite trail meeting the small cube visits it finitely many times
+by edge simplicity, and only its two extreme excursions give
+nonreturning rays. This argument counts a trail once regardless of
+the number of visits.
+
+The counts are integer-valued. Sending $k$ to infinity, then using
+$J_n\ge J_s$, proves
+\[
+ \Prob_p(J_n\le t)\le C i^{1-2d}+C p t/n^{d-2}.
+\]
+At fixed $p$, the maximal choice of $i$ gives
+$\log n\le\log L+\sum_{j\le i+1}\log(Bj^2)$, so eventually
+$i\ge c\log n/\log\log n$. This proves the stated tail estimate.
+At dyadic $n$ take $t=n^{d-2}/(p(\log n)^2)$. Both terms are
+summable on this sequence. Borel--Cantelli and monotonicity
+between dyadic sizes give the almost sure bound.
+\end{proof}
+
+\section*{Scope of the argument}
+
+Two different uses of dimension enter the proof. A line reached
+by a turn intersects the previous line at most once.
+This part works already in the plane. But moving a unit flow down
+one scale costs a factor close to $b^{2-d}$ in energy. The sum in
+\eqref{e:tree} uses decay of this factor and the two-neighbor
+selection uses connectivity after deleting two vertices. The
+argument gives no planar conclusion. Dilution enters before the
+scale iteration, in the return estimate and the concentration
+of finite flights. The proof takes the infinite-volume limit with
+that dilution held fixed.
+
+To see why a dilute medium can have an effect at arbitrary
+distances, compare the two costs in the proof. One box provides
+$M$ parallel channels at energy of order at most $A/M$ per unit
+transfer. The accumulated grid cost of finding $m$ bad boxes is
+at most $C B^{2d}m$. Even after both costs are paid there must
+often be at least $A^{-3}mM$ ways out of those boxes. In that
+case the finite-flight estimate makes their simultaneous failure
+rarer than the number of possible selections can compensate.
+In particular the coupling error in Lemma~\ref{l:couple} is used
+only in an expectation on one collection. It is never summed
+along an infinite path.
+
+\section*{Acknowledgments}
+This work was produced with material assistance from Beyond, a research
+system operated by Nth Research Collective. Beyond assisted with the
+literature search, the development and checking of the proofs, and the
+text. The author accepts full responsibility for all mathematical claims
+and proofs. This preprint has not been peer reviewed.
+
+\begin{thebibliography}{9}
+\bibitem{BG}
+J. R. Brisbourne and M. Grenfell,
+\emph{Infinite paths in random pairings of the cubic lattice},
+23 December 2026, \href{https://hexagonmath.org/2612.06625v1}{Hexagon 2612.06625v1}.
+In particular Sections 3--7 and 11. We prove all the estimates we use.
+
+\bibitem{EGH}
+D. Elboim, A. Gloria and F. Hern\'andez,
+\emph{Diffusivity of the Lorentz mirror walk in high dimensions},
+\href{https://arxiv.org/abs/2505.01341v2}{arXiv:2505.01341v2} (2025).
+See the abstract and Section 1.2.
+
+\bibitem{Lef}
+Y. Chiffaudel and R. Lefevere,
+\emph{The mirrors model: Macroscopic diffusion without noise or chaos},
+\href{https://arxiv.org/abs/1506.04727v6}{arXiv:1506.04727v6} (2015).
+\end{thebibliography}
+\end{document}
