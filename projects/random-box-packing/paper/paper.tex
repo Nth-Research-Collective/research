@@ -1,0 +1,1079 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,mathtools,microtype}
+\usepackage[letterpaper,margin=1.1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The jamming law for parallel boxes and fixed planar polygons},pdfauthor={Ian D'Ambrosio}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\intr}{\operatorname{int}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\lin}{\operatorname{lin}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\wh}{\widehat}
+\DeclareMathOperator{\cone}{cone}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.5em}
+\title[Jamming for boxes and polygons]{The jamming law for random sequential adsorption of parallel boxes and fixed planar polygons}
+\author[Ian D'Ambrosio]{Ian D'Ambrosio\\Nth Research Collective}
+\date{December 27, 2026}
+\begin{document}
+
+\begin{abstract}
+We prove the logarithmic law for continuum random sequential adsorption of parallel cubes in every dimension. For any finite mixture of axis-parallel boxes in $\R^d$ the coverage deficit relative to jamming is asymptotic to $C(\log t)^{d-1}/t$, with $0<C<\infty$. For individual species we obtain the exponential rate and all power and logarithmic exponents from the side lengths and proposal probabilities. Every rational exponent at least one occurs for a species deficit. For translates of a fixed planar convex polygon, the deficit is asymptotic to $C(\log t)/t$ for parallelograms and $Ct^{-1/2}$ for every other polygon. Isolated boxes or triangles account for the leading intensity of the remaining feasible regions. We identify their scaled volume distributions. We obtain Poisson limits for the late acceptances and the corresponding Fr\'echet laws for the time to saturation on large tori. The proof controls the joint positions and arrival times of earlier blockers. It allows several narrow regions to share the same blocking faces. No density assumption on the small gaps is used.
+\end{abstract}
+\maketitle
+\begin{center}\small\texttt{ian@nthresearch.org}\end{center}
+\section*{Why the shape matters}
+Consider a late square that fits between two pairs of parallel walls.
+If the two available widths are $u$ and $v$, the center can move in an area $uv$.
+Even when $uv$ is of order $1/t$, the two widths can have very different sizes.
+Each division of the logarithmic scale between them can contribute to the answer.
+Three sides bounding a small triangle behave differently. Their directions fix its shape, leaving only one scale.
+
+This picture alone does not give a probability law. Two squares in one strip can use the same two walls.
+The four horizontal differences then have rank three, not four.
+We count the earlier particles together and determine when the loss of rank permits a new choice of scale.
+This gives bounds. To obtain limiting coefficients, we compare with a finite region at the scale of the rare event itself.
+\section{Results}
+
+Let $K_i$ be compact convex particles in $\R^d$ with nonempty interior, in specified orientations, from a finite list. Choose a reference point in the interior of each particle as origin. For boxes use their geometric centers. Shifting each type by a fixed vector preserves its independent Poisson input law. Proposals $(x,s,i)$ have Poisson intensity
+\[
+ \dd x\dd s\,p_i,\quad s>0,\qquad p_i>0,\quad \sum_i p_i=1.
+\]
+A proposal puts down $x+K_i$ permanently if its interior misses the interiors of all particles put down earlier. Start empty. We use the word \emph{center} for the translated reference point. Choices at exact contact are immaterial. We call the accepted proposals arrivals. Let $\rho_i(t)$ be their mean number of type $i$ per unit volume through time $t$, and let
+\[
+ \theta(t)=\sum_i |K_i|\rho_i(t),\qquad
+ F_i(t)=\rho_i(\infty)-\rho_i(t),\qquad F(t)=\sum_i F_i(t).
+\]
+Throughout, $\log$ denotes the natural logarithm. By stationarity and disjointness $\theta(t)$ is the covered fraction in expectation. Infinite-volume construction and spatial averaging are recalled below.
+
+\begin{theorem}[Kinetics]\label{th:kin}
+Consider either of the following models, with the indicated function $f$ for $t>1$ and exponent $\alpha$.
+\begin{enumerate}
+\item[\rm B.] Any finite mixture of axis-parallel boxes of positive side lengths, in every $d\ge1$. Here
+\[
+ f(t)=\frac{(\log t)^{d-1}}{t},\qquad \alpha=1.
+\]
+\item[\rm P.] Translates of any one convex polygon in the plane that is not a parallelogram. Here
+\[
+ f(t)=t^{-1/2},\qquad \alpha=\tfrac12 .
+\]
+\end{enumerate}
+There exist $c_i\ge0$, with $c=\sum_i c_i>0$, such that
+\begin{equation}\label{eq:mean}
+ F_i(t)= (c_i+o(1))f(t),\qquad
+ \theta(\infty)-\theta(t)\sim \left(\sum_i |K_i|c_i\right)f(t).
+\end{equation}
+In B the coefficient is positive exactly for coordinatewise minimal side vectors, meaning that no other vector in the list is weakly smaller on every axis and strictly smaller on at least one. Equal types may be merged, with their coefficient split in proportion to their probabilities. A single parallelogram has the coverage law in B for $d=2$ by an affine change of coordinates. Indeed an invertible linear image of the input has a constant change of spatial intensity, absorbed by a constant rescaling of time. Thus the two alternatives classify all fixed planar convex polygons.
+\end{theorem}
+
+For a fresh independent proposal of type $i$ let $a_i(t)$ be the probability it would be accepted at time $t$. Then
+\begin{equation}\label{eq:insertion}
+ p_i a_i(t)=(\alpha c_i+o(1))\,f(t)/t .
+\end{equation}
+Indeed the Poisson integration formula gives $F_i(t)=\int_t^\infty p_i a_i(s)\dd s$. The integrand is decreasing in the weak sense, since the occupied set grows. Bound it by the averages on $[t,ut]$ and $[t/u,t]$, apply \eqref{eq:mean} and then let $u\downarrow1$.
+
+\begin{theorem}[Last arrivals]\label{th:late}
+Use either model of Theorem~\ref{th:kin}. In the periodic cube $[0,L)^d$ of volume $V=L^d$ take all accepted centers and times, and put
+\[
+ b_V=
+ \begin{cases}
+ V(\log V)^{d-1}&\text{in B},\\
+ V^2&\text{in P}.
+ \end{cases}
+\]
+On the product of the unit torus and $(0,\infty]$ with a type mark, the point measure of $(x/L,s/b_V,i)$ converges vaguely in law to a Poisson process with intensity
+\[
+ \dd z\, c_i\alpha u^{-1-\alpha}\dd u
+\]
+on type $i$, with zero mass at infinity. The same holds in the observation cube $[0,L)^d$ of the infinite process, with the unit cube in place of the unit torus. In particular the last acceptance time $T_V$ on the torus satisfies, for $u>0$,
+\begin{equation}\label{eq:max}
+ \Prob\{T_V\le b_Vu\}\longrightarrow e^{-cu^{-\alpha}} .
+\end{equation}
+In the discrete sequence of independent uniformly placed proposals with the same marks, the index of the last acceptance has the same limit after division by $Vb_V$.
+\end{theorem}
+
+\subsection*{The remaining gaps}
+
+Here is a geometric version of the limit. Use the centered representation in B and merge identical types. At deterministic time $t$ consider the open sets of \emph{strictly} feasible centers of each type, excluding contacts. Call their connected components gaps, retaining the type label. The number meeting a fixed bounded cube is bounded by a deterministic constant. Indeed only boundedly many earlier particles can matter there and their finitely many face planes cut the cube into boundedly many cells. Use the maximum norm. Fix $a_*>0$ strictly below the minimum possible center separation of two compatible particles, and $D$ strictly greater than the interaction range, as in Section~\ref{sec:pre}.
+
+Call a gap \emph{isolated and simple} if it has diameter less than $a_*/2$, is at distance greater than $D$ from every other gap of any type, and is an open axis-parallel box in B or an open triangle in P. Represent these gaps by their centroids. Let $\Lambda_{i,t}$ denote their intensity measure on $(0,\infty)$ by the mark $t p_i |G|$ of a gap $G$ of type $i$. Thus the measure of a Borel set is the expected number per unit spatial volume with mark in that set.
+
+\begin{theorem}[Geometry at large times]\label{th:gaps}
+The expected number of gaps meeting a fixed bounded cube that are not isolated and simple is $o(f(t))$. The same bound holds for gaps of diameter at least any fixed $\eps>0$. Moreover, weakly as finite measures,
+\begin{equation}\label{eq:gamma}
+ \frac{\Lambda_{i,t}(\dd y)}{f(t)}
+ \ \longrightarrow\ c_i\,\frac{y^{\alpha-1}e^{-y}}{\Gamma(\alpha)}\dd y .
+\end{equation}
+The first moments converge as well. The expected volume per unit volume of feasible centers of type $i$ outside the isolated simple gaps is $o(f(t)/t)$.
+\end{theorem}
+
+In particular, the limiting distribution by count of the scaled gap volumes is exponential in B and gamma of shape $1/2$ and rate one in P, for each type with positive coefficient. This concerns the actual feasible sets before future proposals have been sampled. Regions that could be lost to a competing placement have to be accounted for even if they never receive a proposal.
+
+\subsection*{The full rate for each species}
+
+For mixtures one can ask what replaces the leading law when $c_i=0$. We give the rate even then. In B write $\ell_{ia}$ for the side of type $i$ along axis $a$, and $j\preceq i$ for $\ell_{ja}\le\ell_{ia}$ on every axis. For $j\preceq i$ set
+\[
+ I_{ij}=\{a:\ell_{ja}=\ell_{ia}\},\qquad
+ \lambda_i=\sum_{j\preceq i}p_j\prod_{a=1}^d(\ell_{ia}-\ell_{ja}).
+\]
+The rate $\lambda_i$ is the rate of proposals strictly contained in a specified copy of $i$. Let $\cI_i$ consist of all nonempty sets $I_{ij}$ for $j\preceq i$, including the full set of axes. If $\lambda_i>0$, add every singleton to $\cI_i$. Define
+\begin{equation}\label{eq:polytope}
+ P_i=\left\{z\in[0,\infty)^d:\sum_{a\in I} z_a\ge1
+                        \text{ for every } I\in\cI_i\right\},
+ \qquad \gamma_i=\min_{z\in P_i}\sum_a z_a .
+\end{equation}
+Let $r_i$ be the affine dimension of the minimizing face. The pair $(\gamma_i,r_i)$ depends only on comparisons of lengths. The exponential rate $\lambda_i$ also uses the actual lengths and proposal probabilities.
+
+\begin{theorem}[Species kinetics]\label{th:species}
+For every type in B there is $0<A_i<\infty$ with
+\begin{align}
+ p_i a_i(t)&\sim A_i e^{-\lambda_i t}t^{-2\gamma_i}(\log t)^{r_i},\label{eq:species}\\
+ F_i(t)&\sim
+ \begin{cases}
+ \dfrac{A_i}{2\gamma_i-1}\,t^{1-2\gamma_i}(\log t)^{r_i},&\lambda_i=0,\\[4pt]
+ \dfrac{A_i}{\lambda_i}\, e^{-\lambda_i t}t^{-2d},&\lambda_i>0 .
+ \end{cases}\label{eq:speciesF}
+\end{align}
+In the second case $\gamma_i=d$ and $r_i=0$.
+\end{theorem}
+
+For example, take a unit square and a rectangle of sides $1$ and $1/2$. For the square, the common first coordinate forces $z_1\ge1$, so $(\gamma_i,r_i)=(1,0)$ and the square deficit is asymptotic to a constant times $1/t$. Include the same rectangle also in the perpendicular orientation. Now $z_2\ge1$ as well, and the square deficit is asymptotic to a constant times $t^{-3}$. The total deficit in both mixtures is asymptotic to a positive constant times $(\log t)/t$.
+
+The exponents in the algebraic case are rational. In fact \emph{every} rational power $t^{-\beta}$, $\beta\ge1$, times every nonnegative integral power of $\log t$ occurs for a species deficit as the dimension and mixture vary. For $\beta=1$ use a single cube in the appropriate dimension. For $\beta>1$ write $(\beta+1)/2=D'/k$, with integers $1\le k<D'$. Start with a unit cube in $D'$ dimensions. For each $k$-subset of the axes include a box of length one on this subset and length $1/2$ on the complement. For the cube, summing the constraints for the $k$-subsets gives $\gamma_i\ge D'/k$. Equality is attained only at $z_a=1/k$, since equality requires all $k$-sums to agree. To get log power $r$, replace one axis by $r+1$ axes, copying its side in every box. Its variable in the constraints is now the sum of $r+1$ nonnegative variables, so the minimizing face becomes an $r$-simplex. This proves the assertion using Theorem~\ref{th:species}. In all these examples the \emph{total} deficit retains the law of Theorem~\ref{th:kin}.
+
+\subsection*{The question}
+The classical problem asks how fast the covered fraction approaches its limiting value.
+The classical prediction for hard spheres is a coverage deficit of order $t^{-1/d}$, often called Feder's law \cite{Feder}.
+Swendsen's erratum \cite{Swendsen} credits Pomeau \cite{Pomeau} for the time dependence of coverage ``for hard spheres in $d$ dimensions.''
+We could not verify the original wording of the two articles. For the distinct prediction about boxes we follow the accounts below.
+For parallel squares Brosilow, Ziff and Vigil \cite{BZV} identify ``Swendsen's prediction'' as a deficit asymptotic to $c(\log t)/t$.
+For fixed hypercubes Verma and Privman \cite{review} attribute the prediction $(\log t)^{d-1}/t$ to Swendsen.
+Bonnier, Hontebeyrie and Meyers \cite[Eq.~(9)]{cubes} use this order in an approximation.
+We do not attribute the general mixture statement to these predictions.
+
+Simulations \cite{polygons} already indicated inverse square root decay for the aligned regular polygons other than squares that the authors tested.
+Other simulations \cite{rectangles} studied rectangles with two perpendicular orientations.
+The latter model is a two-type case of B.
+For mixtures see also \cite{poly,binary}.
+For unit segments on a circle of length $V$, Cie\'sla \cite{time} already predicted median time and attempt count on scales $V$ and $V^2$.
+The reported density exponent is two. We obtain the limiting distribution, including its scale constant.
+Cie\'sla also considered disks and spheres. His heuristic gives a median time of order $V^d$ and a density tail proportional to $t^{-1-1/d}$.
+The disk time scale $V^2$ agrees with ours for polygons other than parallelograms. Our polygon theorem does not cover disks.
+Penrose \cite{Penrose} studied the spatial limit at saturation. Penrose and Yukich \cite{PY} studied limits with fixed input density.
+For this distinction we follow Schreiber, Penrose and Yukich \cite[Introduction and Sec.~3]{SPY}.
+Here the observation time itself grows with the volume in the last-arrival problem.
+
+The small-gap picture suggests the powers, but using it as a proof would require control of the creation of new gaps, possible dependence of the faces of a gap, and clustering of late arrivals. We start with the actual Poisson process and prove the necessary estimates. The logarithmic prediction is classical. Our aim is the probability theorem, including a positive finite limiting coefficient and the extreme statistics. Theorem~\ref{th:gaps} and Corollary~\ref{cor:allgaps} also give a precise form of the small-region description.
+
+A closely related methodological precedent is the December 2026 preprint of Y.~He \cite{localdecisions}, which reports two-sided order bounds for the coverage deficit of planar disks. In particular, its appendix on counting localized configurations uses the rank of distance gradients to offset arrival-time integrals and treats interference from outside a selected region. We give all arguments here independently. Flat faces allow whole families of centers to share exactly the same constraints. Our proof analyzes the equality cases of a rank inequality for those faces, uses the resulting count of independent scales, and obtains limiting coefficients by finite-volume integration and a relative error bound. We use no assertion of the preprint as a lemma.
+
+\subsection*{Proof outline}
+Except for events controlled by Poisson void probabilities, a very late arrival had little available room around it at \emph{each earlier time}. Quantify this at dyadic times by a collection of near-contact constraints. Their cost is their joint linear rank integrated over scales. A part of this rank just cancels the time integrations. The excess controls the late tail. There are two points at which an estimate for a fixed collection of independent gaps would be inadequate.
+\begin{itemize}
+\item Minimum excess is possible when several centers share walls. We identify exactly the restrictions at such levels. They give a count of the free choices of scales and prevent two distinct late centers from contributing at leading order in a bounded window.
+\item An earlier blocker can itself be a late arrival. We use the information at intermediate times to descend to an earlier blocker while losing very little in geometric scale relative to the drop in log time. Bounded local packing limits the choices in this descent. It forces extra rank or an exponentially costly empty space-time region close by.
+\end{itemize}
+These estimates produce a necessary event measurable in a fixed neighborhood, even for the infinite process. In finite boxes we prove existence of leading equivalents by decomposing integrals over ordered positions into monomials times continuous factors. Local saturation outside the fixed neighborhood then transfers the equivalents to infinite volume, with relative control on the scale of the rare event. A deterministic construction supplies positivity.
+
+Section~\ref{sec:species} refines this argument for each component of a mixture. A successful placement forces a Poisson void for any proposals it contains. Removing this exact exponential cost leaves constraints determined by the axes on which competing boxes have equal lengths. Section~\ref{sec:gaps} counts possible placements even when they never receive a proposal. Section~\ref{sec:last} passes to the joint spatial limit.
+
+\section{Preliminaries and the local estimates}\label{sec:pre}
+
+Fix the model. Distinct accepted centers have a positive minimum separation $a_*>0$. There is a fixed range $D>0$ so that centers further apart than $D$ cannot interact. We use the maximum norm for neighborhoods. In the estimates we may always increase the working range $D$ or decrease the working lower bound $a_*$, which only strengthens the isolation conditions when we apply them. The number of centers in a ball of radius $R$ is at most $C(1+R)^d$. Positive constants denoted by $C$ or by $\kappa$ with a numerical subscript may change between bounds. In local estimates $c$ also denotes a generic positive constant, reserving $c_i$ for the limiting intensities and $c$ in the limit laws for their sum.
+
+On any bounded time interval the process is well defined by tracing paths of successively earlier proposals at distances at most $D$. The expected number of paths of $m$ proposals starting in a bounded set $U$ before $T$ is at most
+\[
+ |U| (2D)^{d(m-1)}T^m/m!.
+\]
+This is the factorial moment formula for a Poisson process with the time ordering imposed. There are almost surely no infinite such paths. Local finiteness thus gives finite histories up to fixed time, consistently as $T$ increases. All equality exceptions concerning finitely many continuous positions can be discarded by the same formula and a countable exhaustion. Stationarity and ergodicity follow from those of the input since the construction commutes with translations. The spatial ergodic theorem gives the corresponding density interpretations. Packing gives locally finite limits even at infinite time. The same construction works in bounded center domains and on large flat tori.
+
+Use the time classes
+\[
+ n(s)=0\ (s<2),\qquad n(s)=\lfloor\log_2 s\rfloor\ (s\ge2),
+ \qquad g_N=2^{-\alpha N}(1+N)^p ,
+ \quad p=\begin{cases}d-1&\text{in B},\\0&\text{in P}.\end{cases}
+\]
+Thus $g_N$ is comparable to $f(2^N)$ for $N\ge1$.
+
+\begin{prop}[Local estimates]\label{prop:local}
+For a fixed bounded observation cube $U$, the event of an acceptance in $U$ in class $n\ge1$ implies an event of probability at most $C_U g_n$ measurable on a fixed bounded spatial neighborhood of $U$ over all times. The latter event is the same for the infinite process, the process with proposals restricted to any domain containing that neighborhood, and any torus in which the neighborhood embeds without periodic interactions inside it. In particular there is a common necessary local event of probability $O_U(g_N)$ for an acceptance after $2^N$.
+ 
+For the event of at least two distinct acceptances in $U$ after $2^N$, the corresponding bound is $o_U(g_N)$, also with a fixed neighborhood, possibly larger.
+\end{prop}
+
+We prove the proposition in Sections~\ref{sec:scales}--\ref{sec:sum}. The requirement of a common necessary event will make it possible to multiply the rare-event bound by a separate error probability.
+
+\subsection*{A guide to the counting argument}
+
+A scalar separation constrained to an interval of length comparable to $2^{-k}$ costs a factor $O(2^{-k})$ of position volume if it is independent of the preceding constraints. A time in class $n$ contributes a factor $O(2^n)$. For instance, if a late square is trapped between opposite faces with clearances of order $2^{-k_1}$ and $2^{-k_2}$, then four independent face constraints would cost $O(2^{-2k_1-2k_2})$. When $k_1+k_2$ is near $n$, integrating over the late time leaves order $2^{-n}$ before one counts the $n+1$ divisions of $n$ between the two axes. A triangle cut out by three faces at common scale $2^{-k}$ would instead have cost $O(2^{-3k})$ and time factor about $2^{2k}$. The issue is to control the rank when the faces themselves belong to other late particles and when many particles use the same faces. We use the following quantities throughout Sections~\ref{sec:scales}--\ref{sec:sum}.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}p{.18\linewidth}p{.75\linewidth}@{}}
+\hline
+$s_v,n_v$ & Time of arrival $v$ and its dyadic class.\\
+$m_{vi},M_v$ & Heights counting active levels, and their sum. They measure how little space was available for $v$.\\
+$D_v,L_v$ & Largest shortage of total height at an earlier cutoff, and excess of final height over the time class.\\
+$e,S$ & Rank above the sum of the local ranks in one block, and total such rank after subtracting the primary root contribution.\\
+\hline
+\end{tabular}
+\end{center}
+
+\section{Near contacts and empty regions}\label{sec:scales}
+
+Distinguish one or two actual arrivals in $U$, called roots, and fix a large concentric box around $U$. From each root include all earlier accepted neighbors within distance $D$, and repeat from each included center in the box. Stop a path upon leaving the box. The vertices inside are called internal, and the included exterior vertices are called boundary vertices. Both sets are finite by packing. In particular every internal vertex has all its earlier accepted neighbors in range among the vertices. The choice of the stopping box will be made in Section~\ref{sec:cut}. We may enlarge $D$ at the outset so that possible blockers of every sufficiently small displacement of a center are among its neighbors. Denote a vertex by $v$, its position by $x_v$, and its time and time class by $s_v,n_v$.
+
+For each internal $v$ and earlier neighbor $u$, select one separating inequality
+\begin{equation}\label{eq:slack}
+ a_{vu}\cdot (x_v-x_u)=b_{vu}+\delta_{vu},\qquad \delta_{vu}>0.
+\end{equation}
+In B, use the signed coordinate direction maximizing the separation minus the corresponding half-sum of side lengths, with that half-sum as $b_{vu}$. In P, put $D_0=K-K$ for the single particle $K$. This centrally symmetric polygon is the unit ball of a norm $\|\cdot\|_0$. Use the finite symmetric list of irredundant facet functionals $a$ for which $\|z\|_0=\max_a a\cdot z$. Take a maximizing $a$ and $b_{vu}=1$. Resolve ties deterministically. These selections are made once per pair, independently of what other neighbors are included at a given time.
+
+For any subset of earlier neighbors, an available region for the displacement $z$ of $x_v$ relative to them is given by
+\begin{equation}\label{eq:allowed}
+ |z|_\infty<h,\qquad a_{vu}\cdot z>-\delta_{vu}\quad\text{for every neighbor in the subset}.
+\end{equation}
+Here $h$ is fixed small enough that each displacement would cause overlap with the particle at $v$ itself. It also satisfies the preceding range requirement. When the subset consists of the neighbors accepted before a cutoff time $s\le s_v$, there was no proposal of the type of $v$ in this region about $x_v$ before $s$. Such a proposal would have been accepted and would have blocked $v$. We always work with internal vertices far enough from the proposal-domain boundary for the displaced positions to be allowed.
+
+Fix thresholds $\delta_k=\delta_0 2^{-k}$ for integers $k\ge1$, with $\delta_0>0$ a sufficiently small fixed number. The following definitions apply to any subset of earlier neighbors. They are monotone under adding neighbors.
+
+\paragraph{Boxes.}
+In coordinate $i$ take the least slack of each sign, with a missing minimum infinite. The coordinate is active at level $k$ if the sum of the two minima is at most $\delta_k$. Its height $m_{vi}$ is the number of active levels. At an active level retain all inequalities on this axis with slack at most $\delta_k$. The retained list includes both signs. Put $M_v=\sum_i m_{vi}$. The volume in \eqref{eq:allowed} is at least $\kappa_0 2^{-M_v}$ for a fixed $\kappa_0>0$, by multiplying the lengths of the coordinate intervals truncated at $h$ on either side.
+
+\paragraph{Polygons.}
+At level $k$ take the cone of the directions $a_{vu}$ with $\delta_{vu}\le\delta_k$. Let $L_v(k)$ be its lineality space, the intersection of the cone with its negative, and put $r_v(k)=\dim L_v(k)$. Retain exactly the inequalities with $\delta_{vu}\le\delta_k$ and $a_{vu}\in L_v(k)$. Among the generators at level $k$, these are precisely the directions participating in a positive dependence. This means a linear relation with nonnegative coefficients and strictly positive coefficient on the given direction. They span $L_v(k)$, since in any representation of a vector of the lineality space by the generators, every generator with positive coefficient also belongs to the space. Set
+\[
+ m_{vj}=\#\{k:r_v(k)\ge j\}\quad(j=1,2),\qquad
+ M_v=m_{v1}+m_{v2}=\sum_k r_v(k).
+\]
+
+\begin{lemma}[Area from the two heights]\label{lem:vol}
+In P the area in \eqref{eq:allowed} is at least $\kappa_0 2^{-M_v}$, uniformly in the configuration.
+\end{lemma}
+\begin{proof}
+Write $m_1\ge m_2$ for the heights and $b_j=\delta_{m_j+1}$. At threshold $b_1$ the cone is pointed. There is a unit vector strictly positive on all the listed normals at this threshold, with a uniform positive margin whenever the list is nonempty, by finiteness of the possible lists. Thus a disk of radius a fixed multiple of $b_1$ fits inside \eqref{eq:allowed}, by moving a sufficiently small multiple of $b_1$ in this direction. This suffices if $m_1=m_2$.
+
+Otherwise the cone at $b_2$ has one-dimensional lineality $L$. Choose a unit vector $e$ orthogonal to $L$ and positive on its listed normals outside $L$, again with a uniform margin if there are any. The normals in $L$ at threshold $b_1$ have at most one sign. Choose the unit vector $e'$ in $L$ nonnegative on these. The rectangle
+\[
+ z=\lambda e+\mu e',\quad \gamma b_2<\lambda<2\gamma b_2,\quad
+ 0<\mu<\gamma' b_1
+\]
+fits for fixed small $\gamma>0$ and then sufficiently small $\gamma'>0$. Normals outside the $b_2$ list have more slack than the whole displacement costs. Those on the list outside $L$ have positive pairing, and the remaining ones in $L$ either have nonnegative pairing or have slack larger than $b_1$. This gives the claim.
+\end{proof}
+
+\paragraph{Time information.}
+Use $m_{vi},M_v$ without a time argument for the full earlier list. For $1\le q\le n_v$ write $m_{vi}(q),M_v(q)$ for the list with $s_u<2^q$. The retained sets are nested with respect to the time cutoff as well as the geometric threshold. In both models define
+\begin{equation}\label{eq:bad}
+ D_v=\max\big(\{0\}\cup\{q-M_v(q):1\le q\le n_v\}\big),
+ \qquad L_v=(M_v-n_v)_+ .
+\end{equation}
+The scalar $L_v$ will always be distinguished from the space $L_v(k)$ by the argument $k$. Put $D_*=\max_v D_v$ over internal vertices and $L_*=\sum_v L_v$ there. We have
+\begin{equation}\label{eq:times}
+ M_v-L_v\le n_v\le M_v+D_v,\qquad
+ M_v-M_v(q)\le L_v+n_v-q+D_v .
+\end{equation}
+For $n_v=0$ only the first assertion is needed. For boundary vertices set all heights to zero without imposing \eqref{eq:times} on them.
+
+In counting candidate tuples by the Poisson factorial moment formula, the empty-region requirement costs at most
+\begin{equation}\label{eq:void}
+ C\exp(-\kappa_1 2^{D_*})
+\end{equation}
+as a probability factor. Here and below we use the Poisson factorial moment formula in its version with the tuple removed (the multivariate Mecke identity). Integrating a nonnegative test over ordered distinct points and the remaining process in expectation amounts to integrating the tuple against product intensity and taking the remaining process to be an independent Poisson input. In a finite window this follows directly by conditioning on the Poisson count and cancelling the falling factorial for the choices of the tuple against the factorial in the Poisson mass function. Bounded space-time windows suffice for every fixed tuple of time classes used below. If $D_*>0$, choose a maximizing $v,q$ by a fixed rule on the proposed tuple. The volume of its region times $2^q$ times its type probability is at least $\kappa_1 2^{D_*}$. The remaining Poisson process must avoid that set in space, time and type. This uses only one void, and after the tuple has been specified no union over $q$ is required. For $D_*=0$ increase $C$. We can and will impose the void just on the remaining process.
+
+\section{What the geometric rank pays for}\label{sec:rank}
+
+At level $k$ make a row of a real matrix for each retained inequality of the full earlier list. Its value on infinitesimal position variables $(y_v)$ is
+\[
+ a_{vu}\cdot(y_v-y_u).
+\]
+All vertices have columns, including boundary vertices. In B make separate matrices for the axes, since the column sets are disjoint. In P use one matrix. In either case call one matrix at one level a block. Let $r_v$ in a block be the dimension of the span of its outgoing directions, hence the activity indicator on that axis in B, and $r_v(k)$ in P. A vertex is active in this block if $r_v>0$. Write
+\[
+ e=\rank(\text{block})-\sum_v r_v .
+\]
+Throughout, earlier means strictly earlier in actual time. Picking $r_v$ outgoing rows independent on the $v$ columns gives independent rows jointly, by eliminating the latest vertex first. Call these rows the base rows. Their span has zero intersection with the space of rows supported only on inactive vertices, by the same elimination.
+
+Each active vertex has a positive dependence of outgoing directions. Summing its rows with these coefficients cancels its own columns and gives a nonzero row on its parents, the earlier vertices in this dependence. This row is nonzero since only one direction is chosen per neighbor. For the earliest active vertex, all its parents are inactive. It follows that $e\ge1$ in a nonempty block. More generally, among vertices with a positive dependence supported on inactive parents, each disjoint parent set gives one extra rank. In particular the number of such vertices is at most $C e$, with $C$ independent of the stopping box. To see this choose one dependence at each such vertex and greedily select disjoint parent sets. A selected vertex can remove only boundedly many others, by packing within $2D$.
+
+\subsection{Equality in the rank bound}
+
+\begin{lemma}[One extra rank for boxes]\label{lem:box}
+In a B block with $e=1$ all the active centers are between the same two inactive centers on the indicated axis. Their side lengths on that axis agree. Their coordinates differ by at most $\delta_k$, and their full heights on that axis agree. Each active vertex has exactly the two outgoing rows to those centers in the block.
+\end{lemma}
+\begin{proof}
+Ignoring signs, the matrix is a graph incidence matrix on this axis. In each nontrivial connected component its rank is the number of vertices minus one, by a spanning tree. Each component has at least two inactive vertices, by considering its earliest active vertex. Hence there is a single nontrivial component and exactly two inactive vertices. The earliest active vertex has them as its parents on opposite sides. The interval from the right face of the left parent to the left face of the right parent has length $w$ equal to the active side length plus the sum of its two slacks, at most that length plus $\delta_k$.
+
+Take $\delta_0$ smaller than every side length and every positive difference of two possible lengths on the same axis. Induct in time. Every already considered active interval is inside this same interval of length $w$ and leaves at most $\delta_k$ total space. A new active interval needs opposite parents with space at least its own length between their facing ends. Among already considered active projections all intervals intersect, and between any such projection and either bounding parent there is space at most $\delta_k$. No pair involving a previously considered active interval can do this. Thus its two minimizing parents are the two inactive vertices. Its length belongs to $[w-\delta_k,w]$ and so is the same. The active intervals overlap in projection, so no additional edge on this axis between them is possible. The sum of the minimizing slacks is always $w$ minus the common length. This proves the height assertion as well.
+\end{proof}
+
+\begin{lemma}[One extra rank for polygons]\label{lem:poly}
+In a P block with $e=1$ containing a vertex of rank two, that vertex is the only active vertex. It has three outgoing rows.
+\end{lemma}
+\begin{proof}
+Process the vertices in time order. The rank increases by at least $r_v$ at each step. At the first active vertex $w$ the rows are independent because the parent columns are distinct, so their number is exactly $r_w+1$. At every later active vertex the rank increase is exactly $r_v$. In particular each positive dependence of outgoing directions there, when applied to the rows, gives a row in the span of the preceding rows. Indeed the $r_v$ base rows at this vertex are independent modulo preceding rows and no nonzero combination of them vanishes on its own columns.
+
+If $r_w=1$, all preceding rows just after $w$ are along a single line of directions. This property persists. In a positive dependence the distinct parent columns separately show that every participating direction must be on that line. Every retained direction participates in such a dependence. This rules out any rank-two vertex.
+
+Thus $w$ has three earlier parents $u_1,u_2,u_3$, with directions $a_1,a_2,a_3$ positively spanning the plane. There is a unique dependence up to scaling, with all coefficients positive, and each two directions are independent. Suppose $v$ is the next active vertex and choose a minimal positive dependence there. Its parents must be among $w,u_1,u_2,u_3$ by the preceding-row condition. At any $u_i$ used, its direction must be $\pm a_i$ since the list of facet functionals is normalized and symmetric.
+
+If $w$ is itself a parent in the dependence, its direction $a$ satisfies $a\cdot(x_v-x_w)\ge1$. Every other direction $b=\pm a_i$ in that dependence satisfies
+\[
+ b\cdot(x_v-x_w)
+ = b\cdot(x_v-x_{u_i})-b\cdot(x_w-x_{u_i})\ge-\delta_k.
+\]
+This contradicts the dependence when $\delta_0$ is sufficiently small. Indeed the coefficients in every minimal positive dependence, normalized to sum to one, have a common strictly positive lower bound on their nonzero entries by finiteness.
+
+If $w$ is absent, cancellation on its columns in the preceding rows forces use of all three parents, with the signs either all positive or all negative relative to the $a_i$. All negative would give $a_i\cdot(x_v-x_w)\le-2$ for all $i$, impossible. All positive gives $|a_i\cdot(x_v-x_w)|\le\delta_k$ for all $i$, contrary to minimum separation for sufficiently small $\delta_0$, uniformly over the finite possible independent pairs. Thus no such $v$ exists.
+\end{proof}
+
+\subsection{Bookkeeping of the levels}
+Distinguish one root $o$ as the primary root, including when we require two. Set
+\begin{equation}\label{eq:excess}
+ S=\sum_{\text{blocks}} e-\alpha M_o.
+\end{equation}
+A nonempty block is called good if $e=1$ and the primary root is active in B, or if $e=1$ and the primary root has rank two in P. All other nonempty blocks are called exceptional. The contribution to $S$ in each block is $e-\alpha r_o$. It vanishes in good blocks, and in exceptional blocks it is at least $e/2$. In particular $S\ge0$ and
+\begin{equation}\label{eq:exc}
+ \sum_{\rm exceptional} e\le 2S .
+\end{equation}
+In every good block all active vertices are within $2D$ of $o$, by Lemmas~\ref{lem:box} and \ref{lem:poly}.
+
+We record three consequences.
+\begin{enumerate}
+\item In B, for each internal vertex and each axis, either its height agrees with the primary height on that axis or it is at most $2S$. Indeed if active at any good level it agrees by Lemma~\ref{lem:box}. In P, $m_{o1}-m_{o2}\le2S$ and all heights of every other vertex are at most $2S$.
+\item For fixed finite labels, specifying all heights leaves at most polynomially many choices in $1+S$ for the level at which each retained row ends. To verify this, give the row weight zero when never retained, otherwise the largest level at which it is retained. It occurs at all positive levels up to that weight. In B, a row present in a good block is one of the two minimizing rows there. The same two minima persist up to the full axis height. In P, the three rows in a good block remain the only possible rows at higher levels, by nesting. As long as rank two persists they must all be present. None of their proper subsets admits a positive dependence, so the three weights are all $m_{o2}$. Any row never present in a good block has weight at most $2S$. There are only finitely many possible vertex pairs and directions for fixed labels.
+\item If a second root $v$ is required, in P we have $M_v\le4S$. In B, at least one coordinate has no level at which both roots are active in a good block. Otherwise Lemma~\ref{lem:box} would put the two centers within $\delta_0$ of one another in maximum norm, impossible after taking $\delta_0<a_*$. On this axis $i$ we have $m_{vi}\le2S$, and on each other axis $j$ we have $m_{vj}\le m_{oj}+2S$. Hence
+\begin{equation}\label{eq:pair}
+ M_v\le M_o-m_{oi}+2dS\qquad\text{in B}.
+\end{equation}
+\end{enumerate}
+
+\begin{lemma}[Volume of a specification]\label{lem:rank}
+Fix a bounded stopping box, the number of vertices, internal and boundary labels, directions, types and row weights. The Lebesgue volume for their positions is at most
+\[
+ C\,2^{-\sum_{\rm internal} M_v-\alpha M_o-S}.
+\]
+The constant can depend on the box and the maximum number of labels, but is uniform in the weights.
+\end{lemma}
+\begin{proof}
+Order the positive-weight rows by decreasing weight, keeping a row whenever it increases rank. At every level the kept rows of at least that weight form a basis of the rows there. In B combine the axes, whose ranks add. Thus the sum of kept weights is the sum of all block ranks, namely $\sum M_v+\alpha M_o+S$. For each kept row of weight $k$ the scalar position functional lies in an interval of length $\delta_0 2^{-k}$ by \eqref{eq:slack}. Complete the row functionals to linear coordinates. All choices come from a finite set for the given number of labels. Bounding the remaining coordinates by the containing box proves the estimate.
+\end{proof}
+
+\section{Earlier arrivals and where to stop}\label{sec:cut}
+
+A stopping box incurs a time cost for the vertices just outside it. We need a bound whose constants do not grow with that box. In this section call an internal vertex a source at a block if it has a positive dependence using only inactive parents in the block. Let $B_v$ be the number of exceptional blocks in which $v$ is a source. The packing argument preceding Lemma~\ref{lem:box} gives
+\begin{equation}\label{eq:source}
+ \sum_v B_v\le C S.
+\end{equation}
+Put $\mu_v=\max_i m_{vi}$ and use $\mu_v=0$ for boundary vertices. Thus $\mu_v\le M_v\le d\mu_v$.
+
+\begin{lemma}[Descent in time]\label{lem:descent}
+There exist $R_0,C_0<\infty$ depending only on the model, independent of the stopping box, such that
+\[
+ \sum_{\substack{v\ {\rm internal}\\ |x_v-x_o|_\infty>R_0}} n_v
+ \le C_0\left(S+\sum_{\rm internal}(1+D_v+L_v)\right).
+\]
+\end{lemma}
+\begin{proof}
+Write $J$ for a uniform bound on the number of neighbors at range $D$. Put
+\[
+ \tau=\frac1{32d},\qquad b_0=\frac1{16d},\quad b_j=b_0\tau^{2j}\ (0\le j\le J),
+ \quad b_*=b_J,\quad \eta=b_*/100 .
+\]
+We prove that near each vertex in the sum there is an internal vertex $w$ for which
+\begin{equation}\label{eq:charge}
+ 1+D_w+L_w+B_w\ge\eta n_v .
+\end{equation}
+Take $N=n_v>0$ and suppose there is no such vertex within distance $KD$ of $v$, where $K=\lceil 10/b_*\rceil+2$. Take $R_0=(K+3)D$, so every nonempty block in which a vertex in this neighborhood is active must be exceptional. We have $N>1/\eta$ and $\mu_v\ge(N-D_v)/d>N/(2d)$.
+
+At a current internal vertex $w$ we maintain
+\begin{equation}\label{eq:keep}
+ n_w\le N,\qquad
+ \mu_w\ge\mu_v-8\tau(N-n_w)\ge N/(4d).
+\end{equation}
+This holds initially. Among the $J+1$ disjoint closed intervals $[\tau b_j N,b_j N]$ one contains no difference $\mu_w-\mu_u$ for an earlier neighbor $u$ of $w$. Use $b=b_j$ for that interval. Set
+\[
+ q=n_w-\lfloor bN/4\rfloor .
+\]
+This is at least one by $n_w\ge \mu_w-L_w$ and the choices of constants. The loss of total height from keeping only neighbors before $2^q$ is bounded by
+\[
+ M_w-M_w(q)\le L_w+n_w-q+D_w < bN/2 .
+\]
+All individual heights are monotone, so an axis attaining $\mu_w$ in B, or the first height in P, remains at least $\mu_w-bN/2$ at that cutoff.
+
+If every neighbor before $2^q$ had $\mu_u\le \mu_w-bN$, then at each integral level
+\[
+ \mu_w-bN<k\le\mu_w-bN/2
+\]
+there would be a positive dependence at $w$ with all parents inactive, on the indicated axis in B or in the P block. Indeed the cutoff list already supplies such a dependence and its rows persist in the full list. These are exceptional blocks. Their number is at least $bN/2-1>\eta N$, contradicting failure of \eqref{eq:charge}. Therefore some earlier neighbor $u$ before $2^q$ has $\mu_u>\mu_w-bN$. By the omitted interval, $\mu_u>\mu_w-\tau bN$. It is internal, since this lower bound is positive. Moreover
+\[
+ n_w-n_u\ge bN/8,\qquad
+ \mu_w-\mu_u<8\tau(n_w-n_u).
+\]
+This preserves \eqref{eq:keep} and advances at most $D$ in space. Iterating would make the time class negative in fewer than $K$ steps. This proves \eqref{eq:charge}. Each charged vertex can be used only boundedly often by packing within $KD$. Summing and using \eqref{eq:source} proves the lemma.
+\end{proof}
+
+\begin{lemma}[A bounded stopping box]\label{lem:cut}
+There is a fixed finite list of boxes, depending only on $U$ and the model, such that at least one choice has
+\begin{equation}\label{eq:boundary}
+ \sum_{\rm boundary} n_v\le
+ \tfrac14\left(S+L_*+\sum_{\rm internal}(1+D_v)\right).
+\end{equation}
+All quantities on the right are for that choice.
+\end{lemma}
+\begin{proof}
+Take nested boxes concentric with $U$ of increasing radii $R+jD$, $j=0,1,\ldots$, with $R$ so large that points outside the first box have distance more than $R_0$ from either root. Use exactly the exploration of Section~\ref{sec:scales}. Let $W_j$ be the sum of the time classes at the boundary for choice $j$. The boundary sets are in disjoint shells, and for $i<j$ all boundary vertices of choice $i$ are internal for choice $j$. Indeed the whole path to the first exit for choice $i$ is then allowed. Further, every vertex on the boundary for $j$ has an ancestor on its path from a root that was a first exit for choice zero. Time classes along the path do not increase, so
+\[
+ W_j\le C_U(1+j)^d W_0.
+\]
+If $W_0=0$ use choice zero. Otherwise for any fixed $\eps>0$ there must be a $j\ge1$, bounded in terms of $\eps,U$ and the model only, with $W_j\le\eps\sum_{i<j}W_i$. Failure up to $j$ would give geometric growth of the partial sums, contradicting the polynomial bound for large enough $j$. Apply Lemma~\ref{lem:descent} to the earlier boundary sets now inside choice $j$ and take $\eps=1/(4C_0)$. All these arguments require the input only in a fixed enlargement of the largest selected box. The construction can equivalently be made after fixing in advance the number of choices given by the polynomial and geometric bounds.
+\end{proof}
+
+\section{Counting histories}\label{sec:sum}
+
+\begin{proof}[Proof of Proposition~\ref{prop:local}]
+Use the fixed finite list from Lemma~\ref{lem:cut}. For each choice the maximum number of vertices is bounded by a constant. As a necessary event, ask for a tuple of distinct Poisson points in the enlarged box, including the specified number of roots, satisfying pairwise strict compatibility and minimum separation, the rules for computing the constraints on the internal vertices from the tuple, the boundary bound \eqref{eq:boundary}, and the single void used in \eqref{eq:void}. For the rank estimates each internal vertex must include in its list all earlier points of the tuple within $D$. No assertion about which other proposals are accepted is needed in this event. An actual explored tuple for the successful cut meets the requirements. Include the small displacement regions in the enlargement. All tests now use just the Poisson process there.
+
+Count by expected numbers of ordered tuples. For fixed labels, order in time, types, classes and weights the time factors are at most $C\,2^{\sum_{\rm all}n_v}$, including class zero. By \eqref{eq:void}, Lemma~\ref{lem:rank} and \eqref{eq:boundary}, the cost after integration is bounded by
+\begin{align}
+ &C\exp(-\kappa_1 2^{D_*})\,
+ 2^{-\alpha M_o-S+\sum_{\rm internal}(n_v-M_v)+\sum_{\rm boundary}n_v}
+ \nonumber\\
+ &\hspace{14mm}\le C'\exp(-\kappa_2 2^{D_*})\,
+ 2^{-\alpha n_o-3(S+L_*)/4}.
+ \label{eq:count}
+\end{align}
+Indeed $\sum(n_v-M_v)\le\sum D_v-L_*$ on internal vertices and $M_o\ge n_o-D_*$. The fixed number of factors exponential in $D_*$ can be absorbed in the void bound.
+
+Here are the summation details. Fix $n_o=n$ and the integer $A=\lceil S\rceil+L_*+D_*$. The number of vertices, discrete adjacency data, types, facet choices and orders have boundedly many possibilities. There are at most polynomially many choices in $1+A$ for each of the following items, except for the indicated primary factor.
+\begin{itemize}
+\item $M_o$ is between $n-D_*$ and $n+L_*$. In B the possible primary height vectors of this sum number at most $C(1+n)^{d-1}(1+A)^{d-1}$ for each sum. In P the two primary heights differ by at most $2S$, so there is no polynomial cost in $n$.
+\item Let $H$ bound the number of rows. On each axis in B, or on the single list in P, group consecutive identical nonempty row sets into runs.
+Each change, including extinction, removes at least one row permanently. Thus there are at most $H$ runs in all.
+The possible chains of sets form a fixed finite family.
+Each exceptional level costs at least $1/2$, so the exceptional lengths have at most $(2A+1)^H$ assignments.
+By Lemmas~\ref{lem:box} and~\ref{lem:poly} a good run must be last on its list.
+Its length is the primary axis height in B, or the second primary height in P, minus the preceding levels contributing to that height.
+This fixes every last retained level and every secondary height, including zero heights.
+In particular there is no independent choice of a change point along a shared gap.
+\item Let $V$ bound the vertex count. Each internal class lies within $A$ of the now known height sum.
+Each boundary class is at most $C(1+A)$ by \eqref{eq:boundary}.
+Thus there are at most $[C'(1+A)]^V$ class choices.
+Recording all individual errors in \eqref{eq:bad} separately costs at most $(1+A)^{2V}$ choices.
+For $q\ge1$, a point precedes $2^q$ exactly when its class is below $q$.
+Choose the first maximizing vertex and cutoff in a fixed order. There is no extra sum over cutoffs.
+\end{itemize}
+Consequently the portion at $A$ is bounded by
+\begin{equation}\label{eq:sumA}
+ C g_n (1+A)^C 2^{-\kappa_3 A}
+\end{equation}
+for some $\kappa_3>0$. All constants here can depend on $U$. This proves the one-root class bound. The union over $n\ge N$ costs at most $C g_N$ since $g_{N+l}/g_N\le 2^{-\alpha l}(1+l)^p$.
+
+For two roots require both classes at least $N$ and write $n=N+l$ for the primary class. Sum \eqref{eq:sumA} over $l,A\ge0$ after dividing by $g_N$. The dominating array $C(1+l)^p 2^{-\alpha l}(1+A)^C2^{-\kappa_3 A}$ is summable. For each fixed $l,A$ in P, the second class is at most $4S+D_*$, hence impossible eventually. In B, \eqref{eq:pair} and \eqref{eq:times} force at least one primary height to be at most $l+L_*+2dS+D_*$. If $d=1$ this is eventually impossible. If $d\ge2$ it leaves only $O_{l,A}((1+N)^{d-2})$ primary vectors in place of order $(1+N)^{d-1}$. Thus every fixed term tends to zero. Dominated convergence proves the two-root result.
+\end{proof}
+
+\section{From bounds to equivalents in a finite box}\label{sec:finite}
+
+The preceding upper bound does not itself imply convergence of the normalized tail. We use the linear faces of the exclusions a second time. In this section the domain of proposed centers is a bounded full-dimensional polytope $W$, and we count accepted centers in a polytope $U\subset W$. Particles may protrude from $W$. We can use any finite list of full-dimensional convex polytopes here.
+
+\begin{prop}[Finite-volume alternatives]\label{prop:finite}
+For each type, the expected number in $U$ accepted after $t$ in the process with proposals restricted to $W$ is either identically zero, exponentially small, or equivalent to
+\[
+ C_W t^{-\gamma}(\log t)^j
+\]
+for some $0<C_W<\infty$, positive rational $\gamma$ and nonnegative integer $j$.
+\end{prop}
+
+\subsection{The integral for an ordered prefix}
+The number of accepted positions is bounded in terms of $W$ and the particles. Fix an index $k$ up to this bound and a sequence of $k$ types. Let $x=(x_1,\ldots,x_k)$ range over feasible ordered positions, $x_k\in U$. Equalities are discarded on null sets. Let $V_j(x)$ be the total rate of acceptable proposals in $W$ after the first $j$ placements, $0\le j<k$. It is the sum of the available center volumes for the different types weighted by their probabilities. In particular $V_0=|W|$, and
+\[
+ V_0\ge V_1\ge\cdots\ge V_{k-1}>0
+\]
+on these open feasible sets. The requested contribution of this prefix is
+\begin{equation}\label{eq:prefix}
+ \int \left(\prod_{j=1}^k \frac{p_{i_j}}{V_{j-1}(x)}\right)
+ \Prob\left\{\sum_{j=0}^{k-1}\frac{E_j}{V_j(x)}>t\right\}\dd x ,
+\end{equation}
+where the $E_j$ are independent mean-one exponentials. This follows by taking the first proposal in the available set at every stage. Its time and marked location given the preceding configuration are independent. In particular the density preceding the probability is integrable. The accepted positions have densities also if averaged over all finite prefixes.
+
+\begin{lemma}[Positive volume polynomials]\label{lem:pospoly}
+The feasible domain in \eqref{eq:prefix} has a finite subdivision, up to null sets, into open simplices on which each $V_j$ is a polynomial with nonnegative coefficients in the barycentric coordinates.
+\end{lemma}
+\begin{proof}
+Feasibility is a Boolean combination of linear inequalities on $x$, since the excluded relative positions are interiors of Minkowski differences. For each stage and possible next type, partition its center domain by the supporting hyperplanes of all its exclusions and of $W$. For each sign pattern the closed cell is a bounded polytope with fixed left-hand normals and right-hand sides affine in $x$. Its vertices are taken from a finite list of affine functions of $x$, by solving all independent systems of $d$ equations. Subdivide the parameter space by the signs of the slacks of all these candidates and by coincidences of candidates. This fixes the face incidences of each nonempty cell, including its dimension. Indeed each face is specified by tight inequalities, and the inequalities tight on the whole face give its affine hull. Ignore cells of zero volume.
+
+To compute a cell's volume, cone from its vertex average to each facet and continue in each facet using its own vertex average. At every step the perpendicular height in the affine hull is nonnegative affine in the parameters, because the face directions are fixed and the signed side is fixed. The recursion of multiplying base volume by height and dividing by dimension expresses the volume as a positive sum of products of such functions. Summing the appropriate cells and types computes $V_j$. Triangulate the common bounded parameter subdivision. Each nonnegative affine factor on one simplex is the sum of its nonnegative vertex values times the barycentric coordinates. This proves the assertion.
+\end{proof}
+
+\subsection{Reduction to a monomial integral}
+Write $m=dk$. On an $m$-simplex choose the largest barycentric coordinate $\lambda_0$, splitting according to its index, and use $z_i=\lambda_i/\lambda_0$, $1\le i\le m$. Thus $0<z_i<1$ and $\lambda_0=(1+\sum z_i)^{-1}$. The Jacobian is a positive constant times $(1+\sum z_i)^{-m-1}$. By Lemma~\ref{lem:pospoly}, after putting over a common power of $1+\sum z_i$, each $V_j$ has a nonzero polynomial numerator with nonnegative coefficients.
+
+In coordinates $w_i=-\log z_i\ge0$, split the orthant into the finitely many cones ordering the dot products of the exponent vectors with $w$ for each numerator. Subdivide the full-dimensional cones into simplicial cones with nonnegative integer generators. For instance intersect with $\sum w_i=1$, triangulate with rational vertices and clear denominators. Boundaries are null. If $B$ is the invertible matrix of generators as columns, set $w=B y$ and $u_i=e^{-y_i}$. On the resulting unit cube we have
+\begin{equation}\label{eq:mono}
+ V_j=u^{q_j}H_j(u),\qquad
+ \left(\prod_{j=1}^k\frac{p_{i_j}}{V_{j-1}}\right)\dd x
+       =u^{a-\one} H_*(u)\dd u .
+\end{equation}
+Here $q_j$ are nonnegative integral vectors, and all $H$ are continuous and strictly positive on the closed cube. In fact the monomial of least dot product divides all other terms after substitution and leaves a positive constant term. The Jacobian of the monomial substitution is $|\det B|u^{B^\top\one-\one}$. Thus $a$ is integral, and every $a_i>0$ by integrability. Monotonicity of the $V_j$ implies $q_{k-1}\ge q_j$ coordinatewise, by sending one $u_i$ at a time to zero. It follows that all the ratios $V_{k-1}/V_j$ extend continuously to the closed cube, belong to $[0,1]$ and include the constant one.
+
+\begin{lemma}[Asymptotics on a sector]\label{lem:asymp}
+Each sector in \eqref{eq:mono} contributes either an exponentially small term or a positive equivalent of the form in Proposition~\ref{prop:finite}.
+\end{lemma}
+\begin{proof}
+Let $q=q_{k-1}$ and write the probability in \eqref{eq:prefix} as $G(u,t u^q)$ where
+\[
+ G(u,h)=\Prob\left\{\sum_{j<k}(V_{k-1}/V_j)E_j>hH_{k-1}(u)\right\}.
+\]
+This is continuous for $h\ge0$ on the closed cube, since one coefficient is one and the exponential law has a density. It is positive for finite $h$ and at most $C e^{-c h}$ uniformly by an exponential moment. If $q=0$ this proves the exponential bound.
+
+Otherwise put $\gamma=\min_{q_i>0}a_i/q_i$, $I=\{i:q_i>0,\ a_i/q_i=\gamma\}$, $r=|I|$, and let $J$ be the complementary indices. In $y_i=-\log u_i$ coordinates, integrate on the $I$ variables by $s=\sum_{i\in I}q_i y_i$ and proportions $\omega_i=q_i y_i/s$. The radial factor is $s^{r-1}/((r-1)!\prod_{i\in I}q_i)$ with uniform probability on the simplex of proportions, also for $r=1$. Change variable to $z=s+q_J\cdot y_J-\log t$. Dividing by $t^{-\gamma}(\log t)^{r-1}$, the integrand apart from the fixed radial constant becomes
+\[
+ \one_{\{s\ge0\}} (s/\log t)^{r-1}
+ e^{-\gamma z-(a_J-\gamma q_J)\cdot y_J}
+ H_*(u) G(u,e^{-z}).
+\]
+For almost every fixed set of variables, $s/\log t\to1$, $u_I\to0$, $u_J=e^{-y_J}$. For $t\ge e$ the integrand is dominated by
+\[
+ C(1+z_+)^{r-1} e^{-\gamma z-c e^{-z}}
+ e^{-(a_J-\gamma q_J)\cdot y_J},
+\]
+which is integrable on the full real line times the remaining orthant. Thus the limit of the integral is finite and strictly positive.
+\end{proof}
+Summing finitely many nonnegative terms proves Proposition~\ref{prop:finite}.
+
+\section{Insulating the rare event}\label{sec:insulate}
+
+We give a local saturation argument in the spirit of \cite{SPY}. The feature needed here is that the event used to control the error can be chosen to depend only on input \emph{outside} any prescribed fixed inner box. An absolute error going to zero with box size would not suffice for \eqref{eq:mean}.
+
+\begin{lemma}[Agreement through an annulus]\label{lem:shield}
+Let $U$ and a larger fixed box $B$ be given, with $U$ in its interior. For increasingly large concentric boxes $W$ there are events $\mathcal E_W$ measurable in $W\setminus B$ with $\Prob(\mathcal E_W)\to0$ such that off $\mathcal E_W$ the arrivals in $U$ at all times agree for the process restricted to $W$ and the infinite process with the same input there. This also holds for a larger box or a torus containing $W$ with a buffer of width $2D$ and no wrap-around interaction across $W$. The bounds can be taken uniformly as the distance from $B$ to the outside increases.
+\end{lemma}
+\begin{proof}
+Tile by unit half-open cubes. In the $D$-neighborhood of one cube, expose all proposals up to a fixed time $T$. Consider all histories taking a nonoverlapping subset of these proposals with the rule that every proposal in the cube must be taken if unblocked by earlier taken proposals. Outside the cube any unblocked proposal in the neighborhood may be omitted. Actual histories satisfy this rule on restriction. Call the cube good if every such history by time $T$ leaves no open set of feasible centers in its interior for any type.
+
+The bad probability tends to zero as $T\to\infty$. Otherwise, for an input admitting unsaturated histories at arbitrarily large integer times, their prefixes form a finitely branching tree, since there are finitely many proposals up to each integer and unsaturation persists backward. An infinite branch would take only finitely many particles by packing. After its last acceptance the cube could not have a feasible open set for any type, since proposals of every type at arbitrarily late times are dense there almost surely. This contradicts the branch condition. This reasoning also shows monotonicity of goodness in $T$. In a good cube there are almost surely no actual arrivals after $T$, for any of the processes agreeing on the neighborhood input. Feasible sets without interior are null here, by polyhedrality, and there are finitely many histories at $T$. The future proposals avoid the union of these null sets and the cell boundaries. We work throughout off these common null exceptions.
+
+Join cubes whose closures have distance at most $D$, increasing $D$ to at least one. This graph has bounded degree $b$. Bad events for cubes with disjoint neighborhoods are independent. From any simple path of $m$ cubes we can select at least $m/b'$ with disjoint neighborhoods, for a fixed $b'$ by bounded range. Fix $T$ so large that $b\,\Prob(\mathrm{bad})^{1/b'}<1/2$.
+
+If an acceptance decision differs in $U$, trace a path of successively earlier differing decisions at distances at most $D$ until an interaction with the exterior is possible. At each step the rejecting history supplies an earlier blocker absent from the other history. Inside the bounded box before the initial time there are finitely many proposals, so the path must reach the edge. Use a middle annulus between $B$ and the exterior of $W$, of width proportional to the separating distance, keeping all cell neighborhoods in $W\setminus B$. The path has a subpath crossing this annulus, by starting just after the last visit to its inner side before the first passage to the outer side. Its portion after time $T$ visits only bad cubes, and its portion at or before $T$ is an ordered chain of early proposals.
+
+For precision, with an annulus of width $l$ and fixed-size buffers, one of these portions has endpoints at maximum-norm distance at least $l/3$ for all sufficiently large $l$, by the triangle inequality and the bounded step at the split. In the late case loop erasure of the cube walk gives a simple bad path of at least $c l$ cubes. In the early case there is a descending chain of at least $c l$ points before $T$. In the annulus, the union bound for the first event is at most $C(1+l)^d 2^{-c l}$, and the ordered-path bound of Section~\ref{sec:pre} for the second tends to zero faster than exponentially. Both tests use only the indicated annular input. Their union, with null exceptions ignored, is the required error event. One can always take the annulus in a concentric subbox with diameter comparable to the available distance. For example, in the maximum norm about the common center one can use the middle third of the radial interval between a fixed box enclosing $B$ and the inscribed cube of $W$, counting chains in the annulus enlarged on both sides by $2D+4$.
+\end{proof}
+
+\begin{prop}[Infinite-volume coefficients]\label{prop:limit}
+For every type the limit $c_i=\lim_{t\to\infty} F_i(t)/f(t)$ exists and is finite and nonnegative. The same intensive limits hold on tori of side tending to infinity, jointly with $t\to\infty$.
+\end{prop}
+\begin{proof}
+Take $U$ a unit cube and $B$ containing the neighborhood of Proposition~\ref{prop:local}. Let $F_{i,W}(t)$ count in expectation the type-$i$ arrivals after $t$ in $U$ for the process restricted to $W$. For $N=\lfloor\log_2 t\rfloor\ge1$ any nonzero difference of the two counts requires both $\mathcal E_W$ and the common necessary event from Proposition~\ref{prop:local}. They are independent, and the counts are deterministically bounded by packing. Thus
+\begin{equation}\label{eq:transfer}
+ |F_{i,W}(t)-F_i(t)|\le C\Prob(\mathcal E_W) f(t)\qquad (t\ge 2).
+\end{equation}
+The same estimate holds with the torus in place of infinite space. The constants are independent of $W$ for all sufficiently large boxes. One may take the same inner restriction for both comparisons even on a torus by first fixing $W$ and then taking the side sufficiently large. For fixed such $W$, Proposition~\ref{prop:finite} and the local upper bound imply that $F_{i,W}(t)/f(t)$ has a finite limit, possibly zero. Equation~\eqref{eq:transfer} now gives convergence by taking $W$ large. This gives also a representation of the coefficients as limits of the finite integrals in Section~\ref{sec:finite} after extraction of the leading term. The annulus estimate bounds the error in these coefficients.
+
+For clarity, the infinite-volume convention gives the same mean coverage as the usual sequential experiment with a fixed number of trials per unit volume in the thermodynamic limit. At fixed $t$ or at saturation, Lemma~\ref{lem:shield} and packing give convergence of the torus intensities to those in infinite volume by comparison with a common fixed box and then enlargement of that box. At finite $t$ couple the torus process with $\lfloor Vt\rfloor$ independent trials by using the same list of positions and types. If $N$ has Poisson mean $Vt$, the two covered fractions differ in expectation by at most
+\[
+ V^{-1}\max_i|K_i|\,\E|N-\lfloor Vt\rfloor|
+ \le V^{-1}\max_i|K_i|\,(\sqrt{Vt}+1).
+\]
+Saturation uses the whole list and is independent of the clock. Thus one may take the thermodynamic limit first and then send the number of trials per unit volume to infinity. For proposals of a common volume $v$, measuring time in attempted particle volumes per unit volume simply replaces $t$ by $t/v$ in the laws expressed in that clock.
+\end{proof}
+
+\section{Strictly positive coefficients}\label{sec:positive}
+
+We construct early configurations having a protected region $G$ for a target type. Protection means that any later proposal that could block a placement with center in $G$ is blocked by the early configuration unless it is itself a target proposal in $G$. Contact boundaries can be ignored. We prescribe finitely many early proposals before time one in a fixed box, with no others there, including a buffer so outside proposals cannot affect them or the protected region. Their joint probability element is a fixed positive constant times the volume element in their positions, by the Poisson law and positive type probabilities. Disjoint fixed time subintervals may be used. Given this event the first later target proposal in $G$ must be accepted. The probability it is after $t>1$ is $\exp(-p_i |G|(t-1))$. All possible $G$ will be in a fixed bounded observation cube, so stationarity converts the expected count lower bound to an intensity lower bound.
+
+\subsection{Boxes}
+Fix a coordinatewise minimal type and apply a diagonal change of coordinates so that it is the unit cube. This only changes the fixed attempt intensity by a positive factor. Merge duplicate types. At integer lattice points of a large fixed patch centered at zero, except at zero, place copies of the unit cube in an ideal configuration. The patch is so large that any listed particle meeting the central closed cube, even after a small displacement of that cube, lies in the interior of the patch. In the ideal configuration any particle meeting the central closed cube and compatible with the other cubes must be contained in the central closed cube. Indeed its interior cannot intersect any open cell other than the missing one. Minimality implies that the only possibility is the target at zero. Consequently for sufficiently small perturbations of the patch centers and of the central cube, any compatible particle meeting the displaced central cube must be of target type with center, say, within $1/8$ of zero. This follows by compactness of possible centers, closedness of compatibility and finiteness of the list.
+
+We now give strict perturbations. For all lattice vectors $z$ of the patch other than zero and the $2d$ vectors $\pm e_i$, put the center near $(1+\eps)z$. For the neighbors $s e_i$, $s=\pm1$, use coordinate
+\[
+ x_{s i,i}=s+u_i+s\,w_i/2,\qquad 0<w_i<w_0,
+\]
+and on coordinate $j\ne i$ put the center near $s a\,\sigma_{ij}$, where $\sigma_{ij}=1$ for $i<j$ and $-1$ for $i>j$. Choose $\eps$ small for the fixed patch, then $0<a<\eps/10$, $|u_i|<a/10$ and $w_0<a/10$. The near choices range independently over small open intervals of widths fixed independently of the $w_i$.
+
+These boxes are strictly compatible. For different normal axes $i,j$ and signs $s,t$, the increments in the two projected separations from the transverse offsets are $-st a\sigma_{ji}$ and $-st a\sigma_{ij}$. One is $+a$. Opposite neighbors on a single axis are plainly separated. A non-neighbor lattice vector differing from a neighbor in a transverse coordinate has separation at least $1+\eps-a$ before the small open perturbations on such a coordinate. If it differs only in the normal coordinate, its absolute lattice coordinate is at least two. The dilated non-neighbors are mutually strictly separated. These inequalities permit the asserted open choices.
+
+In the $1/8$ neighborhood the face neighbors leave exactly the center box
+\[
+ G=\prod_{i=1}^d (u_i-w_i/2,u_i+w_i/2)
+\]
+up to its boundary. The remaining patch centers do not block any of $G$, by the dilation margin on at least one nonzero coordinate. The compactness observation gives protection. The change to $u_i,w_i$ has absolute Jacobian one per pair. Integrating the $w_i$ gives the lower bound
+\begin{equation}\label{eq:boxlower}
+ \kappa_1\int_{(0,w_0)^d} \exp(-\kappa_2 t\prod_i w_i)\prod_i\dd w_i
+ \ \ge\ \kappa_3\,t^{-1}(\log t)^{d-1}
+\end{equation}
+for large $t$. Set $w_i=w_0 e^{-y_i}$ and integrate on $\log t\le\sum y_i\le\log t+1$. This proves positivity for each minimal type, including the one-dimensional case.
+
+\subsection{Planar polygons}
+For translates the geometry depends on $D_0=K-K$. This polygon is a parallelogram exactly when $K$ is a parallelogram. In fact every edge normal of $K$ remains an edge normal in $K+(-K)$ by addition of exposed faces. A bounded polygon all of whose edge normals lie on two lines is a parallelogram. The converse is immediate.
+
+We need three contact faces surrounding the center and room for additional blocking centers outside. In the next lemma lengths, including arc lengths, are measured in the norm of a centrally symmetric polygon $P$ centered at zero.
+
+\begin{lemma}[A four-point covering]\label{lem:ring}
+If $P$ is not a parallelogram, there exist four points $p,q,r,s$ on $\partial P$ with the following properties.
+\begin{enumerate}
+\item All pairwise distances are greater than one.
+\item Every point of $\partial P$ has distance strictly less than one to one of the four.
+\item The points $p,q,r$ lie in relative interiors of edges whose outer normals positively span the plane.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We give the perimeter facts needed for strictness. The perimeter is less than eight. Choose two points maximizing absolute determinant in $P$ and use them as coordinate vectors. Then $P$ is contained in the coordinate square $[-1,1]^2$ and contains the coordinate diamond. The sum of total variations of the coordinates around the boundary is eight by convexity, an upper bound on the perimeter. For equality, every edge with both coordinate increments nonzero must attain equality in the triangle inequality in this basis. Equality forces the corresponding signed sum of coordinate functionals to support $P$, by applying a norming functional of the edge displacement to the two signed basis vectors. If both diagonal sign patterns occur, up to overall sign, $P$ is the diamond. If only one occurs, say the pattern $(+,+)$ after changing signs, $P$ is in the strip $|x+y|\le1$. Then the diagonal segment between $(1,0)$ and $(0,1)$ is on the boundary and has the other sign pattern, a contradiction. If neither occurs, all sides are axial and $P$ is a rectangle.
+
+Every edge has length strictly less than two. Otherwise its endpoints $v,w$ have distance two and lie on a common supporting line. A norming functional of $v-w$ takes values $1,-1$ on them, and the support functional of the edge takes values $1,1$. The two strips in these coordinates contain $P$, and $\pm v,\pm w$ exhaust their four corners, forcing a parallelogram. Thus each edge is shorter than a quarter of the perimeter, since the arc joining one end of that edge to the negative of the other end along the remaining half-perimeter has length at least two by the edge support functional.
+
+A boundary arc subtending an angle less than $\pi$ at the origin, with endpoints $v,w$ of distance at most one, has length strictly less than two. Use $v,w$ as basis. A norming functional at $v$ is nonnegative on $w$, and conversely, by the distance assumption. Thus the arc lies in the coordinate square $[0,1]^2$ and the region under it contains the triangle with vertices $0,v,w$. Along the arc the first coordinate decreases and the second increases weakly. Indeed horizontal and vertical sections of the convex region in the first quadrant extend to the corresponding axis, since both axis segments belong to it. The total coordinate variation is two. Any edge portion with both coordinates changing has strictly smaller norm length than its coordinate variation, since $\|v-w\|\le1$ and one can pair the smaller increment with an equal part of the other. If there is no such portion, convexity forces the arc through $v+w$. Then $v+w,v-w$ and their negatives belong to $P$ and $P$ is the full square in this basis. For the latter containment, a norming functional at $v$ must vanish on $w$ by testing $v\pm w$, and likewise at $w$. This proves the arc assertion.
+
+Choose any vertex $a$ of $P$ and use its two adjacent support functionals as coordinates. Then $P\subset[-1,1]^2$ and $a=(1,1)$. The corner $(-1,1)$ is absent by central symmetry and the nonparallelogram assumption. Follow the arc from $a$ to $-a$ along the top side and then toward the left side. Both coordinates are nonincreasing, by convexity and the presence of the two opposite corners. Its length $T$ is less than four. The open interval of arc positions $(T-2,2)$ contains $T/2$, which lies in the open chain between the top and left sides since both end sides are shorter than $T/2$. The point $r_0=(-t_0,t_0)$ where the diagonal ray meets the boundary lies on that open chain, with $t_0>0$, and has distances at least $1+t_0$ from both $a$ and $-a$ by coordinates.
+
+We can choose $r$ on the open chain in an edge interior, at an arc position in $(T-2,2)$ and still at distances greater than one from both endpoints. Indeed if $r_0$ is before or at $T-2$, at position $T-2$ the distance from $a$ is at least $1+t_0$ by the first coordinate. The distance from $-a$ is greater than one by the arc assertion, since the remaining arc has length two. Move slightly toward the midpoint. If $r_0$ is at or after position two, use the second coordinate and the length-two initial arc. In the other case one only needs a small perturbation. These choices stay on the open chain by the location of the midpoint and $r_0$. The edge normal at $r$ has strictly negative first and strictly positive second coordinate.
+
+Now $a,r,-a,-r$ have consecutive arc lengths strictly less than two and pairwise distances strictly greater than one. Perturb $a$ to $p$ in the incident right edge, and $-a$ to $q$ in the incident bottom edge, keeping the strict inequalities, and put $s=-r$. The two axis normals at $p,q$ and the normal at $r$ positively span the plane. Every boundary point is within arc length less than one of at least one of the four points, proving the covering assertion.
+\end{proof}
+
+Apply the lemma to $P=D_0$. Each point of $D_0\setminus\{0\}$ is covered by the \emph{open} exclusion translates of at least one of these four centers. Indeed on the boundary this is the lemma, and on each radius it follows from convexity and the distance one of the covering center from zero. Near zero the first three exclusions are bounded there by single lines, since the contacts are in edge interiors. Normalize their normals $a_j$ by $a_j\cdot p_j=1$ with $p_1=p,p_2=q,p_3=r$. Choose $\lambda_j>0$ with $\sum\lambda_j a_j=0$. Near zero the condition of being allowed by all three is $a_j\cdot z\le0$ for all $j$, leaving only zero.
+
+Fix a sufficiently small closed neighborhood of zero where the three single-face descriptions hold with strict margins on all other facets. By compactness the part of $D_0$ outside the interior of this neighborhood is covered with a uniform strict margin, using the four centers. Move the fourth center a small fixed distance radially outward, preserving this cover and all strict pair separations. It now misses an open neighborhood of zero with its exclusion. For nearby choices of the first three centers $p'_j$, put $h_j=a_j\cdot p'_j-1$. The region allowed near zero is
+\[
+ G=\{z:a_j\cdot z<h_j,\quad j=1,2,3\},
+ \qquad w=\sum_j\lambda_j h_j .
+\]
+For $w>0$ it is a translate of $w$ times a fixed bounded open triangle. Indeed the image of $z\mapsto(a_j\cdot z)_j$ is exactly the plane perpendicular to $(\lambda_j)_j$. Subtract a translation to replace $h$ by $w h^0$ for any fixed positive $h^0$ with $\sum\lambda_j h^0_j=1$. Take the translation parameters and $w$ small so the triangle lies inside the neighborhood missed by the fourth exclusion. The compact covering away from zero persists on a small enlargement of $D_0$ outside the chosen neighborhood, so it covers all possible competing centers there that could block a placement in $G$. Inside the neighborhood only $G$ is allowed, up to null boundaries. This proves protection. All tangential coordinates and the fourth position may vary over fixed small open sets, and the linear change from the three normal coordinates to translation and $w$ is nonsingular. The probability lower bound is therefore a positive constant times
+\[
+ \int_0^{w_0} e^{-\kappa_4 t w^2}\dd w\ \ge\ \kappa_5 t^{-1/2}.
+\]
+\subsection{Types absent from the leading term}
+To finish Theorem~\ref{th:kin} it remains to show vanishing for a nonminimal side vector. We give the short argument here. Suppose type $j$ is contained in type $i$ with strict inequality on some axes. At any actual arrival $o$ of type $i$ in a fixed unit cube, type $j$ would also have fitted. On each axis $a$ where the length decreases, the two selected slack minima in \eqref{eq:allowed} for $i$ can both be increased by a fixed positive amount for $j$, keeping the same choices of separating axes. In the other coordinates retain the original constraints. With the displacement bound $h$ small, each such displaced $j$ would overlap the arriving $i$. There could have been no proposal of type $j$ in this region before time $2^{n_o}$. Its volume is at least
+\[
+ \kappa_0\,2^{-\sum_{a\in I}m_{oa}},
+\]
+where $I$ consists of the unchanged axes. This follows by the same coordinate intervals as in Section~\ref{sec:scales}, using the full earlier list.
+
+In the count \eqref{eq:count} impose this further void as well. Without any disjointness, the probability of both voids is at most the geometric mean of the individual bounds, so \eqref{eq:sumA} can retain an extra factor
+\[
+ \exp\left(-\kappa_4\,2^{\,n_o-\sum_{a\in I}m_{oa}}\right)
+\]
+with possibly changed constants. For fixed $A$ and any fixed $B>0$, primary vectors with some decreased axis of height at most $B$ save a power of $1+n_o$ or are eventually absent in dimension one. On all other vectors the extra factor is at most $\exp(-\kappa_4 2^{B-A})$. Taking $n_o\to\infty$ and then $B\to\infty$ proves a little-oh bound for each fixed $A$, relative to $g_{n_o}$. Summability in $A$ and geometric summability over the time classes now give $F_i(t)=o(f(t))$ by packing. This completes the proof of Theorem~\ref{th:kin}.
+
+\section{Species with competing smaller particles}\label{sec:species}
+
+We prove Theorem~\ref{th:species}. Fix a type $i$ in B and abbreviate $\lambda=\lambda_i$, $\gamma=\gamma_i$, $r=r_i$. Write $Q$ for the minimizing face of $P_i$ and $[d]=\{1,\ldots,d\}$. One has $\gamma\ge1$ by the full-set constraint, and $Q$ is a nonempty compact rational polytope by the integral defining inequalities and boundedness of sublevel sets in the nonnegative orthant. We count type-$i$ arrivals in a unit cube $U$, giving an arrival at time $s$ weight $e^{\lambda s}$. Let
+\[
+ \wh F_i(t)=\int_t^\infty e^{\lambda s}p_i a_i(s)\dd s,\qquad
+ \wh f_i(t)=t^{1-2\gamma}(\log t)^r .
+\]
+The integral is the expected weighted count after $t$. We will in particular prove its finiteness.
+
+\subsection{The compulsory empty set}
+
+Suppose a root $o$ of type $i$ is accepted at $s=s_o$ in class $n\ge1$. No proposal strictly inside $x_o+K_i$ could have been made earlier. Indeed all earlier accepted particles miss its interior, so such a proposal would have been accepted. The compulsory empty set has intensity measure $\lambda s$. Its void factor will cancel the weight \emph{exactly}.
+
+Use the one-root exploration of Section~\ref{sec:scales} and take a sufficiently small displacement bound $h$, less than a quarter of every side length. Write $R$ for the open rectangle of displacements \eqref{eq:allowed} from the full earlier list at $o$, and $w_a$ for its side lengths. By the interval argument,
+\[
+ c\,2^{-m_{oa}}\le w_a\le C\,2^{-m_{oa}} .
+\]
+For $m_{oa}=0$ use the fixed truncation and the lower bound on the sum of the minima. For positive heights take $\delta_0<h$. Every displaced target with displacement in $R$ is compatible with the earlier accepted particles. For $j\preceq i$ the union of centers of $j$ contained in one of those displaced targets is
+\[
+ x_o+R+\prod_{a=1}^d[-(\ell_{ia}-\ell_{ja})/2,(\ell_{ia}-\ell_{ja})/2].
+\]
+Every such placement would overlap the actual target, by the bound on $h$. Thus all these proposal regions are empty up to $s$. They contain the compulsory set and their total rate is
+\[
+ B_i(w)=\sum_{j\preceq i}p_j\prod_a(\ell_{ia}-\ell_{ja}+w_a).
+\]
+For $0<w_a\le 2h$, expansion into nonnegative monomials gives
+\begin{equation}\label{eq:expansion}
+ c\sum_{I\in\cI_i}\prod_{a\in I}w_a
+ \le B_i(w)-\lambda\le C\sum_{I\in\cI_i}\prod_{a\in I}w_a .
+\end{equation}
+Indeed for a nonempty $I_{ij}$ the smallest monomial by inclusion has precisely that support. For empty $I_{ij}$ the constant contributes to $\lambda$, and the next terms have all singleton supports.
+
+In addition the void of \eqref{eq:void} does not use any part of the compulsory set. At the root it tests type $i$, whose contained set has zero volume. At any earlier vertex it tests a small displacement overlapping that earlier particle. A particle inside the target could not do that. Here we use a single root, so all other vertices correspond to arrivals earlier than the target. In the count require that time ordering and compatibility. Take $D$ and the fixed outer neighborhood with enough margin to include the additional void tests.
+
+\subsection{An integrable local upper bound}
+
+In Lemma~\ref{lem:cut} one may omit $L_o$ from the right of \eqref{eq:boundary}. In fact every descent starting farther than $R_0$ from $o$ finds its charge at a vertex other than $o$, since the entire search stays more than $2D$ away from $o$. Consequently Lemma~\ref{lem:descent} holds with the corresponding omission and the cut proof is unchanged.
+
+Write $m=(m_{oa})_a$, $M=\sum_a m_{oa}$, and put
+\[
+ b=\max_{I\in\cI_i}\Big(n-\sum_{a\in I}m_{oa}\Big)_+,\qquad
+ L'=\sum_{v\ne o,\ {\rm internal}} L_v .
+\]
+With the compulsory void factored out, the two other void requirements in \eqref{eq:void} and \eqref{eq:expansion} cost at most
+\[
+ C\exp(-c\,2^{D_*}-c\,2^b).
+\]
+This uses the maximum of the two measures outside the compulsory set, which is at least half their sum, with a constant adjustment when a deficit is zero. These are necessary conditions on the remaining Poisson input after tuple removal. The compulsory factor $e^{-\lambda s}$ cancels the weight before integrating over the time class. Keeping the root's time factor $2^n$ and both of its geometric factors $2^{-M}$ in the first line of \eqref{eq:count} therefore gives the bound per specification
+\begin{equation}\label{eq:specbound}
+ C\,2^{n-2M-3(S+L')/4}\exp(-c'\,2^{D_*}-c'\,2^b).
+\end{equation}
+All ordinary time errors are absorbed as before. For a fixed primary vector $m$ and fixed values of $S,L^\prime,D_*$, the remaining counts are bounded by a polynomial in $1+S+L'+D_*$, independently of $m,n$. This follows from the row and height bookkeeping and the improved boundary bound. In particular the possibly large excess $M-n$ of the primary vector never enters that polynomial. The restriction to the single root makes all ordinary vertices earlier. For the local majorant take the sum of the weighted candidate tuples, including the extra necessary tests. It dominates the weighted count of arrivals in $U$ for every process using the same input on the fixed neighborhood. Different roots give distinct marked tuples.
+
+To sum over $m$, note that $0\le b\le n$ and $M\ge\gamma(n-b)$. For fixed $b$ and $\ell=\lfloor M-\gamma(n-b)\rfloor\ge0$, the number of integer vectors is at most
+\begin{equation}\label{eq:lattice}
+ C(1+n)^r(1+\ell)^d .
+\end{equation}
+For $n>b$, $m/(n-b)$ lies in $P_i$. By the vertex and ray representation of a polyhedron it is a convex combination of finitely many vertices plus a nonnegative vector, since the recession cone is the nonnegative orthant. The total weight of nonminimizing vertices times $n-b$ is $O(1+\ell)$, by the fixed positive gap in objective for those vertices if present. The nonnegative vector times $n-b$ has coordinate sum at most $1+\ell$. Replacing nonminimizing vertices by a point of $Q$ and removing that vector shows that $m$ lies within $C(1+\ell)$ of $(n-b)Q$. The latter set in its $r$-plane is covered by $C(1+n)^r$ unit balls, proving \eqref{eq:lattice}. When $n=b$ use $M<1+\ell$ directly. In particular this count includes the possibilities for $M$ itself.
+
+Now $2^{n-2M}\le2^{(1-2\gamma)n} 2^{2\gamma b-2\ell}$. The void bound absorbs the growth in $b$ and the remaining series in $\ell,S,L',D_*$ converge. Thus the local majorant has expectation bounded by
+\[
+ C\,2^{(1-2\gamma)n}(1+n)^r .
+\]
+Summing over classes gives an integrable random majorant depending only on the fixed neighborhood, with expectation $O(\wh f_i(t))$ for the weighted count after $t\ge2$.
+
+\subsection{Existence and positivity of a limit}
+
+Take a fixed sufficiently large polytope $W$ as in Section~\ref{sec:finite}, containing the whole neighborhood just used. In the prefix integral for type $i$ at $x_k\in U$ multiply by $e^{\lambda s_k}$, where $s_k$ is the sum of waiting times. Before integration each waiting time $v$ contributes a factor $p_{i_{j+1}} e^{-V_j v}\dd v$ together with the location element. Thus the resulting formula is exactly \eqref{eq:prefix} with every $V_j$ replaced by
+\[
+ \wh V_j=V_j-\lambda .
+\]
+All these rates are strictly positive on the open feasible domain. The placements contained in the last target are feasible at every earlier stage and lie within the center domain. In addition, an open neighborhood of $x_k$ is feasible for type $i$ itself. The shifted rates are nonincreasing. They also have the nonnegative polynomial representation of Lemma~\ref{lem:pospoly}, by adding to the cell partition the planes bounding the placements contained in $x_k+K_i$ and omitting those placements. This is important since subtraction of a positive constant alone would not establish nonnegative coefficients.
+
+The shifted prefix densities are integrable. Their integrals sum to the expected total weighted number of arrivals in $U$ of type $i$, finite by the majorant and the bounded weight through time two. Thus the proof of Proposition~\ref{prop:finite} applies without change. Dividing the weighted finite-volume tail by $\wh f_i(t)$ gives a finite limit by the upper bound. For the comparison in Section~\ref{sec:insulate} take the inner box to contain the neighborhood of the common weighted majorant. On the error event the difference is bounded in absolute value by twice that majorant, which is independent of the error test. The comparison bounds the absolute discrepancy by $C\Prob(\mathcal E_W)\wh f_i(t)$ uniformly in $t\ge2$. This proves the analogue of \eqref{eq:transfer} with $\wh f_i$ and implies existence of a finite limit for $\wh F_i(t)/\wh f_i(t)$.
+
+For positivity return to the patch of Section~\ref{sec:positive}, this time using the target type $i$ whether or not it is minimal. Use coordinates scaled by its sides for the patch construction and convert widths and volumes back to the original coordinates for rates. The ideal patch argument now implies that any potential competitor of a central placement must have type $j\preceq i$ and center close to a position inside the original central cell in which that particle is contained. More precisely, in the scaled coordinates its center on axis $a$ must satisfy
+\[
+ |x_a|\le (1-\ell_{ja}/\ell_{ia})/2+\eps_1
+\]
+for any prescribed small fixed $\eps_1>0$ once the perturbations are sufficiently small. This is exactly the compactness argument used there, retaining all possible contained types. Choose $\eps_1$ and the perturbations much smaller than the minimum scaled side of the listed boxes. Then the projections of the competitor overlap those of each of the two face neighbors on every transverse coordinate. It must lie between their facing ends on the normal axis, by the displayed location bound. This applies on every axis.
+
+Consequently, if the widths of the central target gap in original units are $w_a$, all possible competitors lie in the center rectangles of side lengths $\ell_{ia}-\ell_{ja}+w_a$. Their total proposal rate is at most $B_i(w)$. The entire target gap of volume $\prod_a w_a$ remains initially feasible, by the strict perturbation construction. Impose no proposal in the competitor rectangles after time one until a type-$i$ proposal in the target gap at time $s$. Outside these rectangles no future arrival can block it. The resulting contribution to the arrival density is at least a positive constant times
+\[
+ \left(\prod_a w_a\right)e^{-B_i(w)(s-1)}\,\dd s\prod_a\dd w_a ,
+ \qquad 0<w_a<w_0 ,
+\]
+where we integrated over the other patch parameters and reduced $w_0>0$ if necessary. The constants include the probability density of the early patch and the fixed change of coordinates. A fixed observation cube contains these centers, so we may divide by its volume by stationarity.
+
+Multiply by $e^{\lambda s}$ and integrate for $t\le s\le 2t$. Put $w_a=w_0 e^{-y_a}$ and restrict $y$ to
+\[
+ (\log t)Q+[0,1]^d .
+\]
+This set has volume at least $c(\log t)^r$, by taking an $r$-simplex in $Q$ and a complementary $(d-r)$-dimensional coordinate box in the unit cube. There $\sum_a y_a=\gamma\log t+O(1)$ and $\sum_{a\in I}y_a\ge\log t$ for every $I\in\cI_i$. Hence $B_i(w)-\lambda\le C/t$ by \eqref{eq:expansion}, while $\prod_a w_a\dd w_a$ in absolute value becomes a constant times $e^{-2\sum_a y_a}\dd y$. This proves the matching positive lower bound for $\wh F_i(t)/\wh f_i(t)$.
+
+\subsection{Recovering the species law}
+
+For a fixed target at the origin, delete throughout time the input proposals strictly contained in it. The event that the target is available in the original process at time $s$ is exactly the event that no such proposal occurred before $s$ and that the target is available in the deleted-input process, up to null contact events. Necessity follows from the compulsory void argument, and on the void the histories agree. The two events on the latter side are independent. Therefore $e^{\lambda s}a_i(s)$ is an availability probability for a fixed process and is nonincreasing. Since $\wh F_i(t)\sim C_i\wh f_i(t)$ with $0<C_i<\infty$, the same average bounds as in \eqref{eq:insertion} yield \eqref{eq:species} with $A_i=(2\gamma-1)C_i$. For $\lambda=0$ this already gives \eqref{eq:speciesF}. For $\lambda>0$ the singleton constraints force $Q=\{(1,\ldots,1)\}$. Integrating the density from $t$ to infinity and using $\int_t^\infty e^{-\lambda s}s^{-2d}\dd s\sim e^{-\lambda t}t^{-2d}/\lambda$ gives the other case. This proves Theorem~\ref{th:species}.
+
+\section{Geometry of the feasible set}\label{sec:gaps}
+
+We prove Theorem~\ref{th:gaps}. Two issues arise even after proving the two-arrival estimate. Other gaps might be lost without ever receiving a proposal, and several facets of a single exclusion might meet a tiny region.
+
+\begin{lemma}[Two possible placements]\label{lem:virtual}
+For a fixed bounded cube $U$ and $\eps>0$, the probability that at time $t$ there are two strictly feasible centers in $U$ of different types or at distance at least $\eps$ is $o(f(t))$. Identical types are merged. The two placements need not be compatible with one another.
+\end{lemma}
+\begin{proof}
+Take $N=\lfloor\log_2 t\rfloor$. We give the modifications of the counting proof explicitly. Use two test centers at time $t$ as roots, with no constraint between them. Each has as parents all earlier accepted neighbors within range. The test centers are never parents of another vertex. Explore and stop exactly as for actual roots. They satisfy the same void test at each cutoff $2^q\le 2^N$, since any earlier proposal in the region of \eqref{eq:allowed} at that cutoff would have been accepted and would contradict feasibility at time $t$. At a test center allow any choice of one strictly separating facet per earlier neighbor. All bounds on the number of labels and neighbors still hold after adding the two test centers. Choose $\delta_0<\eps/4$ as well as satisfying the earlier smallness conditions.
+
+We explain how to integrate the test centers. Sum over their types and allowed choices of separating facets, and use the weights
+\[
+ 2^{M_v}\dd x_v
+\]
+in place of the ordinary time and position factors at the two roots. For an existence bound we must show that this integral has at least constant mass on the event in the lemma. Enlarge $U$ by one and relax the distance threshold to $\eps/2$. Start at any two witnessing centers and use maximizing facets there. Around each, use the displacements \eqref{eq:allowed} for its full list up to time $t$, with $h<\min(1,\eps/4)$ fixed sufficiently small. Each such region has volume at least $c\,2^{-M_v^{\rm old}}$, by the volume bounds in Section~\ref{sec:scales}. Throughout the region those facets continue to separate. A parent leaving the range $D$ has large original maximizing slack and is immaterial to all the original levels, by the range margin and small $h,\delta_0$. For new neighbors entering the range choose maximizing facets.
+
+On the displaced region $M_v\ge M_v^{\rm old}-C$. In B the sum of the two slacks of a minimizing opposite pair is unchanged. In P each retained direction at an old level $k$ is in a minimal positive dependence at that level. To see this, decompose a nonnegative dependence into ones of minimal support by successively subtracting a multiple of a minimal dependence until a coefficient vanishes. In any such minimal dependence the weighted sum of the slacks is unchanged on displacement. With weights normalized to sum to one, each nonzero weight is bounded below by a fixed positive number. As all the new slacks are positive, all directions of that dependence are still present at threshold $C\delta_k$. Thus only a bounded shift of levels is needed, proving the claim. The two regions can be integrated independently since there is no constraint between the test centers. This gives a uniform positive lower bound on the weighted integral. More formally, use the full accepted history before $t$ to form this integral over feasible pairs and their choices. For each integrand there is an explored tuple at a successful cut with the same heights. Bounding by a sum over all candidate tuples, with the necessary tests, only increases the integral.
+
+Here are details of the upper bound on that sum. Both roots come last and have no rows to each other. The proofs of the rank estimates are unchanged. In Lemma~\ref{lem:poly} the minimum separation contradiction for a pair of test centers is valid by $\eps/2$ in P, which has only one type, after decreasing $\delta_0$ further. All actual vertices are compatible with the test placements. In B Lemma~\ref{lem:box} uses only the chosen separating rows on the given axis. If both roots occur in a good block on every axis, they have equal side vectors and are within $\delta_0$ on all axes, impossible. Hence \eqref{eq:pair} still applies. The source bound uses only bounded local counts, which increase by at most two.
+
+In the stopping argument omit the test centers from the left of Lemma~\ref{lem:descent} and from its sum of $1+D_v+L_v$ on the right. A descent starting at an ordinary vertex only visits ordinary vertices. All boundary vertices are ordinary, so \eqref{eq:boundary} holds with the sums on its right restricted to ordinary internal vertices. Keep $D_*$ over \emph{all} internal vertices, and use $L_*^{\rm ord}$ for the sum of the $L_v$ only over ordinary internal vertices. In the proof of \eqref{eq:count} the two $2^{M_v}$ factors cancel exactly their geometric factors in Lemma~\ref{lem:rank}. The resulting bound per specification is
+\[
+ C \exp(-c 2^{D_*})\,2^{-\alpha M_o-3(S+L_*^{\rm ord})/4}.
+\]
+The same factorial moment argument applies to the ordinary vertices, integrating the two test locations by Lebesgue measure. The void is still a single selected test, with the tuple removed.
+
+For fixed primary heights let $H,V$ again bound the row and vertex counts.
+The two tests add at most two vertices and a bounded number of rows.
+Each exceptional run length is at most $2S$. There are at most $(1+2\lceil S\rceil)^H$ such assignments for each chain of sets.
+The primary heights fix the terminal good lengths by subtraction as in Section~\ref{sec:sum}.
+The second test therefore has no additional free height.
+Each ordinary internal class differs from its height sum by at most $D_*+L_*^{\rm ord}$.
+Each exit class is at most $C(1+D_*+S+L_*^{\rm ord})$.
+These give at most $[C'(1+D_*+S+L_*^{\rm ord})]^V$ assignments.
+The shortages have at most $(1+D_*)^V$ assignments. The test surpluses are determined by their heights and $N$, not summed.
+All choices can be made measurably. For example, feasibility in a bounded cube uses a finite union of systems of linear inequalities.
+Eliminating one coordinate compares each lower bound with each upper bound, strictly if either bound is strict.
+The displacement argument needs no measurable choice of the witnessing pair, since the integral includes all pairs and separating choices.
+
+For clarity, put $l=M_o-N\ge-D_*$ and $A=\lceil S\rceil+L_*^{\rm ord}+D_*$. For fixed $A,l$ the primary sum is fixed. The second sum is at least $N-D_*$, and all its heights have only polynomially many possibilities in $1+A$ given the primary heights, by the bookkeeping in Section~\ref{sec:rank}. There is no need to sum over a time for either root. The ordinary classes and row weights obey the same counts as before. Thus after division by $g_N$ the bound for fixed $A,l$ is dominated by
+\[
+ C(1+A+l_+)^C 2^{-c'(A+l_+)},\qquad l\ge-A .
+\]
+Here for negative $l$ the cost $2^{\alpha D_*}$ is absorbed by the void factor. For fixed $A,l$ the second sum in P is at most $4S$, impossible for large $N$. In B one primary height is at most $l+D_*+2dS$ by \eqref{eq:pair}, which saves one power of $1+N$ for $d\ge2$ and is impossible eventually for $d=1$. Dominated convergence proves the lemma.
+\end{proof}
+
+\begin{lemma}[Local shape at a late arrival]\label{lem:shape}
+For an actual arrival at $x$ after time $t$ consider the strictly feasible region for its type immediately before its acceptance. Given a fixed observation cube $U$, except on an event of probability $o(f(t))$ every such arrival in $U$ lies in a component that is a box in B or a triangle in P. More precisely, for any $\eta>0$ one can fix a radius $h_0>0$ such that, up to probability at most $\eta f(t)$ for all large $t$, within distance $h_0$ of each such $x$ the region is exactly a box or triangle of diameter less than $h_0/2$ containing $x$. One can require $h_0$ to be arbitrarily small.
+\end{lemma}
+\begin{proof}
+Use the one-root proof for the actual arrival and the successful cut for the tuple. In class $n\ge N=\lfloor\log_2 t\rfloor$ the contribution of $A>A_0$ in \eqref{eq:sumA}, summed also over $n$, can be made less than $\eta f(t)/3$ by fixing $A_0$ large. For fixed $A_0$, requiring any primary height to be below a fixed threshold costs $o(f(t))$. This follows by the same primary-vector count as for two roots in B, and by the bounded difference of the two heights in P.
+
+Take $k_0=2A_0+2$. Except for the preceding errors the primary heights exceed any prescribed fixed $H>k_0$. Among levels $1,\ldots,k_0$ on each axis in B, or among those levels in P, there is a good block since there are at most $2S$ exceptional blocks. At such a block the root has exactly two retained parents on that axis, or exactly three in P. Call these its walls. By nesting and the height assertion for the rows, they are the same walls from level $k_0$ through $H$. Their selected slacks are at most $\delta_H$. Every other earlier neighbor has maximizing slack greater than $\delta_{k_0}$, since otherwise its row would be retained at $k_0$ as well. In B a parent is selected for only one axis.
+
+We show that the walls may also be assumed to have every \emph{other} facet slack strictly below $-\delta_K$ for a fixed $K>k_0$ chosen large before $H$. Here the slack of a facet is its left side minus its threshold in \eqref{eq:slack}, whether or not selected. By maximality and $H>K$, failure requires some other slack of a wall to be in $[-\delta_K,\delta_K]$. The opposite of the selected facet cannot do this. Add the row for this other facet with weight $K$ in Lemma~\ref{lem:rank}, using interval length $2\delta_K$. It raises the rank by one at every level $k_0\le k\le K$, for the following reasons.
+\begin{itemize}
+\item In P all rows at these levels are the three root rows by Lemma~\ref{lem:poly} at the earlier good block and nesting. At the parent in question their projection has only the selected direction. The added direction is independent of it.
+\item In B consider the axis of the added row. At these levels all its rows are in the graph between the same two walls on that axis and active centers of the corresponding good block. The parent in question cannot be either of those two walls because of the single choice per pair. If it was an active center in that good block, its coordinate was within $\delta_0$ of the root's by Lemma~\ref{lem:box}. This precludes the proposed additional near contact, by taking $\delta_0$ smaller than a quarter of the minimum side. Otherwise that parent has zero columns in the axis graph, which gives independence.
+\end{itemize}
+The augmented volume estimate therefore gains a factor at most $C 2^{-(K-k_0)}$. There are boundedly many choices of added row and its weight is specified. Summing as in \eqref{eq:sumA} gives a bound less than $\eta f(t)/3$ by taking $K$ large. Constants for the rank computation are uniform in $K,H$.
+
+Choose $h_0$ so small that all these strict margins of size $\delta_K$ or $\delta_{k_0}$ persist throughout that neighborhood, also respecting the original range margin. There the only conditions are the selected wall half-spaces. They cut out an open box or an open triangle of diameter at most $C\delta_H$, since the normals in P positively span and belong to a finite list. Finally take $H$ large for $C\delta_H<h_0/2$ and then $t$ large for the fixed-height error. The first statement follows by letting $\eta$ decrease to zero.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:gaps}]
+For gaps meeting a fixed bounded cube, work in a larger fixed cube containing its $5D$-neighborhood, increasing the working range if necessary. Every strictly feasible location in the smaller cube at time $t$ has an actual subsequent arrival within distance $D$ almost surely. Indeed if none occurred there, a small open neighborhood of the location would remain available, by the strict slack and the range margin. Almost surely every open set receives proposals of every type after $t$, by a countable basis argument.
+
+Except on an event of probability $o(f(t))$ there is at most one subsequent arrival in the larger cube by Proposition~\ref{prop:local}. Apply Lemma~\ref{lem:shape} there, with $h_0<\min(a_*/2,D,\eps)$, and apply Lemma~\ref{lem:virtual} in the larger cube with distance threshold $h_0/4$. If any gap meets the smaller cube, the subsequent arrival just found was itself strictly feasible at $t$. Its neighborhood of radius $h_0$ had the same feasible sets at $t$ as just before that arrival, since there was no intervening local acceptance. All feasible locations in the larger cube have the same type and are within $h_0/4$ of this arrival by Lemma~\ref{lem:virtual}. Thus the indicated box or triangle is the only gap there and lies well inside the larger cube. It has the required separation, shape and diameter. Letting the error parameter in Lemma~\ref{lem:shape} decrease to zero proves the two assertions on counts, using the deterministic bound on the number meeting the smaller cube.
+
+Given the history to time $t$, each isolated simple gap $G$ of type $i$ stays available until its first type-$i$ proposal. No feasible proposal from outside can interfere and the feasible sets only decrease. That proposal is accepted and removes the entire gap. Its position is uniform in $G$, independent of its exponential waiting time of rate $p_i |G|$. For each $u\ge1$ it follows that
+\begin{equation}\label{eq:lapgap}
+ F_i(ut)=\int e^{-(u-1)y}\Lambda_{i,t}(\dd y)+o(f(t)).
+\end{equation}
+Indeed the arrivals from the other gaps after $t$ in a unit cube have expectation $o(f(t))$ by the count assertion and packing. Passing from centroids to the uniform locations preserves intensity, also after weighting by any bounded function of the mark. This follows by counting in growing cubes, since displacements are bounded and isolated gaps have separated centroids.
+
+Divide \eqref{eq:lapgap} by $f(t)$ and apply Theorem~\ref{th:kin}. The limit is $c_i u^{-\alpha}$, including for $u=1$. The continuity theorem for Laplace transforms proves \eqref{eq:gamma}, with the zero-mass case immediate. Finally
+\[
+ \int y\,\Lambda_{i,t}(\dd y)\ \le\ t p_i a_i(t)
+   =(\alpha c_i+o(1)) f(t).
+\]
+The left side is $t p_i$ times the volume fraction of the isolated simple gaps, by the same spatial averaging. The right side counts the full feasible volume on that scale. Truncating $y$ and using \eqref{eq:gamma} gives the matching lower limit $\alpha c_i$ after normalization, proving both remaining claims.
+\end{proof}
+
+\section{The process of last arrivals}\label{sec:last}
+
+\begin{proof}[Proof of Theorem~\ref{th:late}]
+Write $\Xi_V$ for the indicated rescaled process, with either convention for the observation region. Write $\nu$ for the proposed intensity. For every fixed $u>0$ we have $V f(b_V u)\to u^{-\alpha}$, using $\log b_V/\log V\to1$ in B. Stationarity and Proposition~\ref{prop:limit} give
+\[
+ \E\Xi_V(A\times(u,\infty]\times\{i\})\longrightarrow
+ |A|c_i u^{-\alpha}
+\]
+for every Borel spatial set $A$. Thus the intensity measures converge vaguely, by approximation by step functions on strips bounded away from time zero, including a final strip reaching infinity.
+
+Fix a continuous nonnegative test function $\phi$ of compact support and $u_0>0$ so that $\phi=0$ for $u\le u_0$. In the following estimates count only points above $u_0$ in scaled time. Partition the original cube into disjoint cubes of fixed integer side $\ell$, omitting boundary leftovers of relative volume $O_d(\ell/L)$. Inside each cube retain the concentric core obtained by stripping an integer margin $m$ from each face, where $\ell>2m$. The expected full-process count lost is $O(m/\ell+\ell/L)$, by the first moment estimate. Run independent processes by using in each cube just its own input and count the points in its core.
+
+Under this coupling the expected total number of points in the symmetric differences of the two core collections is at most $C\eps(m)$ for all sufficiently large $V$, where $\eps(m)\to0$, uniformly in the choice of fixed $\ell>2m$ in the limit. Indeed cover the cores by their unit cubes. Around each unit cube use a fixed inner box containing its necessary event from Proposition~\ref{prop:local}, and an annulus of width proportional to $m$ inside the larger block. The error test of Lemma~\ref{lem:shield} works for both processes, or one can compare both with the same concentric restriction inside the block. The error test is independent of the common necessary event. The latter has probability $O(1/V)$, and the number of points per unit cube is bounded. This proves the assertion after summation.
+
+Let $H_j$ be the full count in core $j$, and $H'_j$ the count for the independent restriction. For fixed $\ell,m$, the two-root bound of Proposition~\ref{prop:local} with $U$ of side $\ell$ gives
+\[
+ \sum_j\E(H_j-1)_+=o(1),\qquad
+ \sum_j\E(H'_j-1)_+\le o(1)+C\eps(m).
+\]
+For the first assertion the probability per cube is $o_\ell(1/V)$ for two or more points and the count is bounded in terms of $\ell$. Only the full process needs the neighborhood for this two-root estimate, so its size relative to $m$ is irrelevant. The second assertion follows by the coupling and the Lipschitz property of $(x-1)_+$.
+
+Let $Y_j$ be the sum of $\phi$ over the points in independent core $j$ in scaled coordinates and put $d_j=\E(1-e^{-Y_j})$. We have $\max_j d_j=O_\ell(1/V)$ by the one-root bound on each unit cube for large enough $m$, and $\sum_j d_j=O(1)$. Hence
+\[
+ -\log\E\exp\left(-\sum_j Y_j\right)
+ =-\sum_j\log(1-d_j)=\sum_j d_j+o(1).
+\]
+For a list of $h$ nonnegative numbers, the sum of their individual $1-e^{-x}$ values exceeds $1-e^{-\sum x}$ by between zero and $(h-1)_+$. Consequently
+\[
+ \left|\sum_j d_j-\E\langle\Xi_V,1-e^{-\phi}\rangle\right|
+ \le C\big(\eps(m)+m/\ell+\ell/L\big)+o(1).
+\]
+The Laplace functionals for the full process and the independent cores also differ by at most the expected number of lost or mismatched points. First take $V$ to infinity for fixed $m,\ell$. Then take $m\to\infty$ with $\ell/m\to\infty$. We obtain
+\[
+ \E e^{-\langle\Xi_V,\phi\rangle}\ \longrightarrow\
+ \exp\left(-\int(1-e^{-\phi})\dd\nu\right).
+\]
+To see why this suffices, choose a countable family of nonnegative continuous tests with compact support, uniformly dense on each compact exhaustion level among such tests supported there. Include continuous cutoffs equal to one on each level, with support inside the next. Their integrals determine the vague topology: convergence of the cutoff integrals bounds the masses on each compact, so uniform approximation applies. For any finite list of tests, nonnegative integer combinations give all mixed moments of the exponentials of their negative integrals. Polynomials are dense on the finite cube, so these vectors converge in law to the corresponding Poisson vectors. The same holds on the countable product cube by uniform approximation with cylinder functions. The exponential coordinates embed the space of measures into that cube. Since the limit lies in the image, the open-set inequality there gives convergence in the subspace too. The sets of all points with times in $(u,\infty]$ are relatively compact continuity sets for the limit. Their void probabilities give \eqref{eq:max}.
+
+On the torus the proposal clock $\cN_V(t)$ is Poisson of rate $V$, with independent uniform positions and independent type marks. The last accepted index is $\cN_V(T_V)$. For each fixed $R>0$, the martingale maximal inequality gives
+\[
+ \E\sup_{0\le t\le Rb_V}
+ \frac{|\cN_V(t)-Vt|^2}{(Vb_V)^2}
+ \le \frac{4R}{Vb_V}\longrightarrow0 .
+\]
+Together with tightness of $T_V/b_V$ this proves the final assertion without any independence assumption on the last time and the clock.
+\end{proof}
+
+\begin{cor}[Moments of the last time]\label{cor:mom}
+For $0<r<\alpha$,
+\[
+ \lim_{V\to\infty}\E(T_V/b_V)^r
+   = c^{r/\alpha}\Gamma(1-r/\alpha).
+\]
+For every sufficiently large fixed torus and $r\ge\alpha$ we have $\E T_V^r=\infty$. In particular the mean time to saturation is infinite even on these finite tori.
+\end{cor}
+\begin{proof}
+For $u\ge1$ and large $V$, the one-root estimate gives
+$\Prob\{T_V>b_Vu\}\le C V f(b_Vu)\le C'(1+\log u)^p u^{-\alpha}$.
+Tail integration, dominated convergence and \eqref{eq:max} give the first assertion. For the second, any one of the fixed protected configurations of Section~\ref{sec:positive} fits with its buffer on every sufficiently large torus. Its lower bound $c' f(t)$ for the probability of an acceptance after $t$ gives divergence by tail integration.
+\end{proof}
+
+\begin{cor}[All surviving gaps on a large torus]\label{cor:allgaps}
+Fix $u>0$ and set $t=b_V u$. Merge identical types. With probability tending to one, every gap on the torus at $t$ is isolated and simple. The finite point measure of those gaps, by centroid divided by $L$, type, and mark $y=t p_i|G|$, converges in law to a Poisson point measure with intensity, on type $i$,
+\[
+ c_i u^{-\alpha}\dd z\ \frac{y^{\alpha-1}e^{-y}}{\Gamma(\alpha)}\dd y .
+\]
+One may append the mark $s/t$ of the time the gap disappears. In the limit, given the previous marks, these new marks are independent copies of $1+E/y$, using independent mean-one exponential variables $E$.
+\end{cor}
+
+\begin{proof}
+The local error estimates in Section~\ref{sec:gaps} hold for large tori with the same bounds, since they used only the fixed neighborhoods of the tuple tests and the packing bound. More precisely, for each fixed error tolerance all ranges and height thresholds are fixed before $V$ tends to infinity. The local errors are then bounded in limit superior, after division by $f(t)$, by that tolerance. Covering by $O(V)$ unit cubes and using $V f(t)\to u^{-\alpha}$ proves the simultaneous assertion.
+
+On this event, determined at time $t$, there is a bijection between gaps and subsequent arrivals. Their counts thus have the same limiting Poisson law of mean $cu^{-\alpha}$ by Theorem~\ref{th:late}. Condition on this event and on there being $k$ gaps, for any fixed positive $k$. Order them by a uniform independent permutation. For the corresponding $k$ arrivals the limiting ordered list is independent with common distribution given by the intensity of Theorem~\ref{th:late} restricted to times above $u$ and normalized. Indeed the limiting count has strictly positive probability at $k$, the threshold carries no mass, and one can average each bounded continuous test function over all orderings of the $k$ points. Replacing the arrival locations by the scaled centroids changes them by $O(1/L)$.
+
+Write $Z$ for the list of scaled centroids and types, and $y_j$ for the scaled volume marks. In this conditional law, for every continuous function $h$ of $Z$ and $v_1,\ldots,v_k\ge0$, we have
+\[
+ \E\left[h(Z)\exp\left(-\sum_j v_j y_j\right)\right]
+ =\E\left[h(Z)\prod_j\one_{\{s_j>t(1+v_j)\}}\right]
+ \longrightarrow
+ \E h(Z_\infty)\prod_j(1+v_j)^{-\alpha}.
+\]
+Here $Z_\infty$ consists of independent uniform positions with independent marks of probabilities $c_i/c$. The identity uses independent future Poisson input in the distinct gaps. The limit follows from the ordered list just described. The continuity theorem for Laplace transforms, first with $h=1$ for tightness and then uniqueness for each continuous $h$, identifies the joint limit. The marks are independent gamma variables independent of $Z_\infty$. Removing the conditioning on $k$ by tightness of the count gives the assertion. The independent exponential construction at finite $V$ and positivity of the limiting gamma variables give the last statement as well.
+\end{proof}
+
+\section*{A check on the constants on the line}
+
+The unit segment case is R\'enyi's classical parking problem \cite{Renyi}.
+Neither the unit segment coverage deficit $e^{-2\gamma_{\rm E}}/t$ to leading order nor the corresponding exponential gap law is new.
+For the latter, see the classical unit-rod gap density in \cite{localdecisions}. Subtracting one from the length of an available empty interval gives the length available to its center.
+We give the empty-interval calculation to check the clock normalization and the exponential correction in Theorem~\ref{th:species}. For binary mixtures compare \cite{binary,binarylater}.
+
+Write $b_j$ for the length of type $j$, $b=\max_j b_j$ and $\bar b=\sum_j p_j b_j$. For $x\ge b$ let $E(x,t)$ be the probability that a specified interval of length $x$ is still empty, meaning that no deposited interval intersects its interior. We have $E(x,0)=1$ and
+\[
+ \partial_t E(x,t)=-(x-\bar b)E(x,t)
+ -2\sum_j p_j\int_0^{b_j}E(x+z,t)\dd z .
+\]
+Indeed, given emptiness, contained proposals are always accepted. A proposal crossing one endpoint with overhang $z$ both finds the interval empty and is accepted exactly when the enlarged interval of length $x+z$ is empty. Integrate its position along that end. The formula follows by Poisson integration over the first loss of emptiness. The probabilities are continuous in time since the rate of proposals meeting a fixed interval is finite.
+
+The unique bounded solution is
+\[
+ E(x,t)=e^{-(x-\bar b)t}
+ \exp\left(-2\sum_j p_j\int_0^{b_j t}\frac{1-e^{-z}}{z}\dd z\right).
+\]
+Substitution verifies the equation. For uniqueness, integrate the local term with factor $e^{-(x-\bar b)(t-s)}\le1$ from $s$ to $t$. The supremum of the absolute difference over $x\ge b$ is then at most $2\bar b$ times the time integral of that supremum, which gives zero. Equivalently, iteration on a bounded time interval gives a factorial denominator.
+
+For any longest type $i$ we have $a_i(t)=E(b,t)$ and $\lambda_i=b-\bar b$. Writing
+\[
+ \gamma_{\rm E}=\int_0^1(1-e^{-z})\,\frac{\dd z}{z}
+                     -\int_1^\infty e^{-z}\,\frac{\dd z}{z},
+\]
+we obtain $A_i=p_i e^{-2\gamma_{\rm E}}\prod_j b_j^{-2p_j}$ in \eqref{eq:species}. In particular for a single unit segment the constant $c$ in both the density law and the limiting distribution of the last time is $e^{-2\gamma_{\rm E}}$.
+
+There is a discrepancy in the binary case. Take lengths $1$ and $m$, with $1<m<2$, and probabilities $q$ and $p=1-q$, with $0<q<1$.
+Write $\lambda=q(m-1)$ and $I(x)=\int_0^x(1-e^{-z})\,\dd z/z$.
+Equations (11) and (17) of \cite{binary} give the same large-rod coverage deficit as our calculation:
+\[
+ pm\int_t^\infty F(s)e^{-\lambda s}\,\dd s,\qquad
+ F(s)=\exp\{-2qI(s)-2pI(ms)\}.
+\]
+Since $s^2F(s)\to K=e^{-2\gamma_{\rm E}}m^{-2p}$, the deficit is asymptotic to $(pmK/\lambda)t^{-2}e^{-\lambda t}$.
+Indeed, after setting $s=t+v$ and multiplying by $t^2 e^{\lambda t}$, the integrand tends to $pmK e^{-\lambda v}$.
+Twice this limit bounds it for all $v\ge0$ and sufficiently large $t$.
+Thus the integral gives power $-2$, not the power $-1$ reported in \cite[Eq.~(20)]{binary} and \cite[Eq.~(24)]{binarylater}.
+
+\section*{Acknowledgments}
+Beyond, a research system operated by Nth Research Collective, provided material assistance with the literature search, proof development, checking and writing.
+The author accepts full responsibility for all mathematical claims and proofs. This preprint has not been peer reviewed.
+\begin{thebibliography}{99}
+\bibitem{Pomeau}
+Y. Pomeau,
+Some asymptotic estimates in the random parking problem,
+\href{https://doi.org/10.1088/0305-4470/13/6/006}{J. Phys. A \textbf{13} (1980), L193--L196}.
+
+\bibitem{Swendsen}
+R. H. Swendsen,
+Dynamics of random sequential adsorption,
+\href{https://doi.org/10.1103/PhysRevA.24.504}{Phys. Rev. A \textbf{24} (1981), 504}.
+Erratum, \href{https://doi.org/10.1103/PhysRevA.24.3285}{ibid., 3285}.
+
+\bibitem{cubes}
+B. Bonnier, M. Hontebeyrie and C. Meyers,
+On the random filling of $R^d$ by non-\-overlapping d-dimensional cubes,
+\href{https://arxiv.org/abs/cond-mat/9302023}{arXiv:cond-mat/9302023} (1993), Eq.~(9).
+
+\bibitem{BZV}
+B. J. Brosilow, R. M. Ziff and R. D. Vigil,
+Random sequential adsorption of parallel squares,
+\href{https://doi.org/10.1103/PhysRevA.43.631}{Phys. Rev. A \textbf{43} (1991), 631}.
+
+\bibitem{review}
+A. Verma and V. Privman,
+Nonstandard convergence to jamming in random sequential adsorption:
+The case of patterned one-dimensional substrates,
+\href{https://doi.org/10.1016/j.physa.2017.09.102}{Physica A \textbf{491} (2018), 560--573}.
+See the introductory discussion of fixed-orientation hypercubes.
+
+\bibitem{polygons}
+M. Cie\'sla, P. Kubala and A. Abbasi Moud,
+Random sequential adsorption of aligned regular polygons and rounded squares:
+Transition in the kinetics of packing growth,
+\href{https://doi.org/10.1103/PhysRevE.107.054904}{Phys. Rev. E \textbf{107} (2023), 054904}.
+
+\bibitem{rectangles}
+L. Petrone, N. Lebovka and M. Cie\'sla,
+Random sequential adsorption of aligned rectangles with two discrete orientations:
+Finite-size scaling effects,
+\href{https://doi.org/10.1088/1742-5468/acfc41}{J. Stat. Mech. (2023), 103201}.
+
+\bibitem{time}
+M. Cie\'sla,
+Scaling properties of the number of random sequential adsorption iterations needed to generate saturated random packing,
+\href{https://doi.org/10.1007/s10955-016-1673-y}{J. Stat. Phys. \textbf{166} (2017), 39--44}.
+
+\bibitem{poly}
+G. Tarjus and J. Talbot,
+Random sequential adsorption of polydisperse mixtures: asymptotic kinetics and structure,
+\href{https://doi.org/10.1088/0305-4470/24/16/006}{J. Phys. A \textbf{24} (1991), L913}.
+
+\bibitem{binary}
+M. K. Hassan, J. Schmidt, B. Blasius and J. Kurths,
+Jamming coverage in competitive random sequential adsorption of a binary mixture,
+\href{https://arxiv.org/abs/cond-mat/0110036v2}{arXiv:cond-mat/0110036v2} (2001), Eqs.~(11) and (17).
+
+\bibitem{localdecisions}
+Yiming He, From local decisions to saturation in random sequential adsorption,
+preprint, December 2026, especially the appendix on counting localized configurations of accepted centers.
+\url{https://github.com/jhe18568/rsa-local-decisions/blob/main/source/saturation.tex}.
+
+\bibitem{SPY}
+T. Schreiber, M. D. Penrose and J. E. Yukich,
+Gaussian limits for multidimensional random sequential packing at saturation (extended version),
+\href{https://arxiv.org/abs/math/0610680}{arXiv:math/0610680} (2006).
+\bibitem{Feder}
+J. Feder, Random sequential adsorption,
+\href{https://doi.org/10.1016/0022-5193(80)90358-6}{J. Theor. Biol. \textbf{87} (1980), 237--254}.
+
+\bibitem{Penrose}
+M. D. Penrose, Random parking, sequential adsorption, and the jamming limit,
+\href{https://doi.org/10.1007/s002200100387}{Commun. Math. Phys. \textbf{218} (2001), 153--176}.
+
+\bibitem{PY}
+M. D. Penrose and J. E. Yukich, Limit theory for random sequential packing and deposition,
+\href{https://doi.org/10.1214/aoap/1015961164}{Ann. Appl. Probab. \textbf{12} (2002), 272--301}.
+\bibitem{Renyi}
+A. R\'enyi, On a one-dimensional problem concerning random space filling,
+Publ. Math. Inst. Hungar. Acad. Sci. \textbf{3} (1958), 109--127.
+
+\bibitem{binarylater}
+M. K. Hassan, J. Schmidt, B. Blasius and J. Kurths,
+Jamming and asymptotic behavior in competitive random parking of bidisperse cars,
+\href{https://arxiv.org/abs/cond-mat/0205315}{arXiv:cond-mat/0205315} (2002).
+\end{thebibliography}
+\end{document}
