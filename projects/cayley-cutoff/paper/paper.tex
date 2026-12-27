@@ -1,0 +1,447 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb,mathtools,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The product condition does not imply pre-cutoff on 26-regular Cayley graphs},pdfauthor={Ian D'Ambrosio}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\mix}{\mathrm{mix}}
+\newcommand{\rel}{\mathrm{rel}}
+\newcommand{\sep}{\operatorname{sep}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\unif}{\operatorname{Unif}}
+\newcommand{\cyc}{\mathcal C}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\numberwithin{equation}{section}
+\title[The product condition without pre-cutoff]{The product condition does not imply pre-cutoff on 26-regular Cayley graphs}
+\author{Ian D'Ambrosio}
+\date{December 26, 2026}
+\makeatletter
+\let\originalauthors\@setauthors
+\renewcommand{\@setauthors}{\originalauthors
+  \smallskip\centerline{\small Nth Research Collective\quad\texttt{ian@nthresearch.org}}}
+\makeatother
+\begin{document}
+\begin{abstract}
+We construct simple 26-regular Cayley graphs on which lazy random walk satisfies the product condition but has no pre-cutoff. This answers a question of Hermon and Peres from 2016. Total variation and separation have the same limiting profile, given by the range of Brownian motion. The walk updates a lamp at several points of a cycle. A short sequence of updates contracts every centered function of the lamp. Exact loss of memory instead depends on how far the walk travels on the covering line. On a second family of the same degree, weights in $[1,1+o(1)]$ increase mixing times by unbounded factors, even with uniform stationary law.
+\end{abstract}
+\maketitle
+
+\section{Two questions about transitive graphs}
+
+Suppose a random walk takes many relaxation times to mix. Must the times to reach two fixed distances from equilibrium be comparable, with a constant independent of those distances? We show that even fixed degree and Cayley symmetry together do not force this conclusion.
+
+We use lazy simple random walk (LSRW) on finite connected graphs. At each step the walk holds with probability $1/2$. Otherwise it selects an incident edge proportionally to its weight, which defaults to one. For transition matrix $P$ and stationary law $\pi$, put
+\[
+ d(n)=\max_x\tfrac12\sum_y|P^n(x,y)-\pi(y)|,\qquad
+ \sep(n)=1-\min_{x,y}\frac{P^n(x,y)}{\pi(y)}.
+\]
+Write $t_{\mix}(a)$ and $t_{\sep}(a)$ for the first times these distances are at most $a$. Put $t_{\mix}=t_{\mix}(1/4)$ and $t_{\rel}=(1-\lambda_2(P))^{-1}$, where $\lambda_2$ is the second largest eigenvalue. The product condition is $t_{\rel}=o(t_{\mix})$. Pre-cutoff for a sequence indexed by $k$ means
+\[
+ \sup_{0<a<1/2}\limsup_{k\to\infty}
+ \frac{t_{\mix}^{(k)}(a)}{t_{\mix}^{(k)}(1-a)}<\infty.
+\]
+Use $t_{\sep}$ instead for pre-cutoff in separation.
+
+Hermon and Peres \cite[Section 1.4]{HP} take $\{G_n\}_{n\in\mathbb N}$ to be a sequence of constant degree vertex-transitive graphs. They ask:
+\begin{quote}
+\textbf{Problem 1.13.} Assume that $\{G_{n}\}_{n\in\mathbb{N}}$ satisfies the product condition. Is it true that the corresponding sequence of LSRWs must exhibit a pre-cutoff? If so, is the pre-cutoff robust?
+\end{quote}
+The answer to the first question is negative. Let $B$ be standard Brownian motion started at zero. Write $R_B(t)=\max_{s\le t}B_s-\min_{s\le t}B_s$ for its range on $[0,t]$.
+
+\begin{theorem}\label{thm:profile}
+There are finite simple connected $26$-regular Cayley graphs $G_k$ and numbers $b_k\to\infty$ with $t_{\rel}(G_k)=O(b_k/k^2)$ such that for every $t>0$,
+\[
+ \lim_{k\to\infty}d_{G_k}(\lfloor tb_k\rfloor)
+ =\lim_{k\to\infty}\sep_{G_k}(\lfloor tb_k\rfloor)
+ =\Prob(R_B(t)<1).
+\]
+They satisfy the product condition and fail pre-cutoff in both metrics.
+\end{theorem}
+
+The same construction with a different rule for losing memory answers Problem 1.12 of \cite{HP}, a question about mixing times raised by Ding and Peres \cite{DP}.
+
+\begin{theorem}\label{thm:weights}
+There are finite simple connected $26$-regular Cayley graphs $G_i'$ with edge weights $1\le w_i\le 1+o(1)$ such that
+\[
+ \frac{t_{\mix}(G_i',w_i)}{t_{\mix}(G_i',1)}\longrightarrow\infty.
+\]
+On the same graphs one can either change only edges moving in a cyclic quotient or keep the stationary law uniform. Both choices depend on position.
+\end{theorem}
+
+Hermon and Peres \cite{HP} give bounded-degree examples without the transitivity requirement. Hermon and Kozma \cite{HK} obtain sensitivity on Cayley graphs of growing degree with changes that preserve transitivity. Theorem~\ref{thm:weights} does not require this last property. Uniform stationarity alone does not imply it. Blachar, Hermon and Salez \cite{BHS} discuss failure of cutoff on abelian groups with growing degree. Failure of pre-cutoff is stronger. We found no earlier statement of either fixed-degree result. Our graphs have a long cycle as a quotient, so they are not expanders.
+
+\subsection*{Why two time scales occur}
+Both examples are lamplighter walks on wreath products. For the binary lamplighter walk of Peres and Revelle \cite[Theorem 1.3]{PR}, mixing in total variation is tied to the time to cover the base. We use a device of Brieussel \cite[Section 2.2]{Br}: place different lamp generators at fixed offsets from the marker. Here the order of the visits to these offsets matters. Even after covering the cycle, the walk can retain information about every initial lamp.
+
+Imagine a marker on a cycle with one lamp at each vertex. For each lamp, the marker can change it at four equally spaced vertices called gates. On the covering line the gates form a grid. Record the first visit and then only changes of grid level. Group together all attempts at one gate before reaching the next level. For a given such group, the chance of obtaining a uniform subgroup sample tends to one as the gate spacing grows.
+
+Here is what such samples do. Each lamp contains many entries. A sample replaces most entries by independent uniform values. A particular entry can escape only if three of its coordinates form a triple of consecutive integers in $[1,k]$. The next gate tests a shifted triple. For example, on the level path $0,1,2,1$ an entry can escape with triples
+\[
+ (3,4,5),\quad (4,5,6),\quad (5,6,7),\quad (4,5,6).
+\]
+The first number must follow the level path. A sufficiently large range therefore forces every entry to lose its initial value. Until then the probability that an entry escapes can be tiny but positive. Enough lamps make that difference visible.
+
+The marker needs time of order $h^2$ to travel a fixed number of gate spacings $h$. This suffices for contraction in $L^2$. Exact loss of memory needs a range of about $kh$, hence time of order $k^2h^2$. We choose $h$ after $k$, without an upper bound on $h$. The resulting graphs can be very large.
+
+Section~\ref{sec:lamp} builds the lamps and proves the two tests for memory. Section~\ref{sec:walk} realizes the samples with 24 switches and controls missed samples. Section~\ref{sec:bounds} turns these estimates into distance and relaxation bounds. The range test gives Theorem~\ref{thm:profile} in Section~\ref{sec:profile}. For Theorem~\ref{thm:weights}, Section~\ref{sec:weights} replaces consecutive triples by increasing pairs. A passage in one direction can then erase memory even with isolated steps backwards. Small weight changes alter the exponential cost of such a passage.
+
+\section{A lamp that remembers a path}\label{sec:lamp}
+
+Fix an integer $k\ge12$. We use $q=4$ gate types for the range test and $q=3$ for the order test. A lamp has an internal shift $z$ and an array indexed by
+\[
+ K=(\Z/m\Z)^q,\qquad m=(10k)^4.
+\]
+Call the coordinate names $0,\ldots,q-1$ and read them modulo $q$. Values in $[1,k]$ are integers embedded in $\Z/m\Z$. At type $i$ we test the names $i-q+2,\ldots,i$, in that order. Only name $i+1$ is free. Let $S_i\subset K$ consist of vectors passing the indicated test:
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Test & Names & Allowed values \\
+\midrule
+Range & $i-2,i-1,i$ & $(a,a+1,a+2)$, $1\le a\le k-2$ \\
+Order & $i-1,i$ & $(a,b)$, $1\le a<b\le k$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Put $F=A_5$, the alternating group on five letters. The lamp group and its gate subgroups are
+\[
+ L=F^K\rtimes K,\qquad H_i=F^{K\setminus S_i}\rtimes\langle e_{i+1}\rangle,
+\]
+where $e_j$ is the $j$th coordinate vector. Arrays on a subset are identity elsewhere. We use the product
+\begin{equation}\label{eq:product}
+ (u,z)(v,y)=(u\cdot v(\mathord\cdot-z),z+y)
+\end{equation}
+with entrywise multiplication. The free translations preserve $S_i$, so $H_i$ is a subgroup. The subgroups generate $L$: their shifts generate $K$, and translating one available factor gives every array factor.
+
+\subsection{The memory test}
+A success of type $i$ multiplies the lamp on the right by an independent uniform element of $H_i$. A word lists the types in chronological order. A \emph{lift} chooses an allowed tuple for each letter. Successive tuples must agree on the names they share. There is no agreement requirement across a gap in which a name disappears. The empty word lifts.
+
+Write $f$ for the fraction of identity entries in the array. Its uniform mean on $L$ is $\mu=1/|F|$.
+
+\begin{lemma}\label{lem:memory}
+For a word of $s$ successes, the following statements hold.
+\begin{enumerate}
+\item If every type occurs and the word has no lift, the final lamp is uniform from every start.
+\item From the identity, $\E f\ge\mu$. If the word lifts, $\E f\ge\mu+\tfrac12 m^{-s-q}$.
+\item If every type occurs and successive types differ, the transition operator on mean-zero $L^2(L)$ has norm at most $2m^q(k/m)^{s-1}$. This is below $1/2$ for $s\ge10$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+At shift $z$, a success refreshes all sites outside $z+S_i$ by independent uniform multipliers in $F$. It then adds an independent uniform increment to coordinate $i+1$ of $z$. Condition on all shifts. Every refreshed site ends uniform, independently of the other refreshed sites. Indeed each uses a distinct independent variable at its last refresh. This argument still holds if we insert fixed group increments between successes.
+
+A site $x$ survives if it avoids all refreshes. At each success the tested coordinates of $x-z$ must form an allowed tuple. Only the free coordinate changes, so a survivor supplies a lift. Without a lift the entire array is uniform conditional on the shifts. If every type occurs, each shift coordinate receives a uniform increment, so the final shift is uniform too.
+
+Conversely, given a lift, choose a site meeting its first tuple at the initial shift. At each success set the free coordinate of the relative position to meet the next tuple if needed. The other prescribed coordinates agree. These choices cost at most one specified uniform draw each. The site survives with probability at least $m^{-s}$. From the identity each survivor contributes an excess of $(1-\mu)m^{-q}$ to the conditional mean of $f$. This proves the second assertion, also directly for the empty word.
+
+When the type changes, the new tuple tests the previously free coordinate. For a fixed site, revealing the shifts successively costs a factor at most $k/m$ per change for survival. Sum over the $m^q$ sites. Replacing all survivors by independent uniform entries couples the result to a uniform lamp when every type occurs. The total variation distance from uniform is thus at most $m^q(k/m)^{s-1}$. Subtract uniform averaging from the transition operator. This does not change its action on mean-zero functions. Each right translation is an isometry, so the norm is at most the sum of absolute differences of the two laws started at the identity. This gives the stated bound, at most $2k^9/m^5$ for $s\ge10$.
+\end{proof}
+
+\subsection{An overlap that survives a missed sample}
+Our words come from nearest-neighbor paths of integer levels, reduced modulo $q$. Their span is the largest level minus the smallest. A failed letter uses an arbitrary element of its subgroup instead of a uniform sample. We can condition on this element when it is independent of the successes.
+
+\begin{lemma}\label{lem:range}
+For four types, a nonempty word lifts exactly when the span is at most $k-3$. If the span is at least $k-1$, the final lamp is uniform from every start. Here all letters are successes except for at most one fixed occurrence. Its increment can have any law on its subgroup independent of the successes.
+\end{lemma}
+
+\begin{proof}
+At level $j$ the triple starts with a label $a\in[1,k-2]$. The overlap of two names forces the label to change by the signed level step. Conversely one plus the height above the minimum supplies all labels if the span is at most $k-3$.
+
+Why use triples? On a passage through one failed letter we must compare two successes two steps apart. For a forward passage the names are as follows:
+\[
+\begin{array}{c|ccc|c}
+ \text{level}&\multicolumn{3}{c|}{\text{tested names if successful}}&\text{free name}\\ \hline
+ j& j-2&j-1&\mathbf j&j+1\\
+ j+1&j-1&\mathbf j&j+1&j+2\\
+ j+2&\mathbf j&j+1&j+2&j+3
+\end{array}
+\]
+Neither of the first two shifts changes name $j$. Thus a site that survives both successful refreshes must have labels differing by $+2$, even if the middle letter fails. For a backward passage name $j-2$ gives difference $-2$. On a return to $j$ the failed letter can change at most one of the three tested names. The other two force the same label. All these comparisons use integers in $[1,k]$, with no wraparound of values.
+
+Deleting one occurrence loses at most one unit of span, since a unique extreme has a neighbor at distance one. A survivor would therefore require labels spanning at least $k-2$ when the original span is at least $k-1$. This is impossible. Every type still occurs successfully since the path visits at least $k$ consecutive levels. The conditional refresh argument of Lemma~\ref{lem:memory} gives a uniform array and a uniform final shift, independently, as required.
+\end{proof}
+
+\subsection{Increasing pairs}
+For three types, write $+$ and $-$ for the steps. A string of steps gains its final level minus its initial level. Reflection exchanges the signs.
+
+\begin{lemma}\label{lem:order}
+If the order word does not lift, some contiguous string gains at least $k-3$ without two consecutive negative steps, or its reflection does. Conversely, a gain of at least $k+2$ under this restriction, in either orientation, precludes a lift.
+\end{lemma}
+
+\begin{proof}
+Label each step by the entry shared by its endpoint pairs. Along two positive steps the labels strictly increase. Along two negative steps they strictly decrease. A reversal gives equality. Conversely, labels in $[2,k-1]$ satisfying these requirements suffice. At a reversal fill the unused larger or smaller entry with $k$ or 1. Do the same at the endpoints. A single letter lifts directly.
+
+Contract equality edges on the path of step labels. Direct each remaining edge from the required smaller value to the larger. If all directed paths have at most $k-3$ edges, assign two plus the longest directed path length ending at each vertex. This gives the required labels. Hence failure forces at least $k-2$ occurrences of $++$ with no $--$ in between, or the reverse. For signs $\xi_1,\ldots,\xi_b\in\{1,-1\}$, summing adjacent averages gives
+\[
+ \#(++)-\#(--)=\sum_{j=1}^b\xi_j-(\xi_1+\xi_b)/2.
+\]
+This gives the necessary gain. Conversely a gain of $k+2$ without $--$ forces at least $k+1$ strict increases without a decrease, impossible even in $[1,k]$.
+\end{proof}
+
+\subsection{Keeping the degree fixed}
+The lamp can have many sites. To separate them with two arrays we use the position of a site along the free coordinate and a different subset of heights for each row.
+
+\begin{lemma}\label{lem:generators}
+Each $H_i$ has a symmetric generating set of exactly $24/q$ distinct nonidentity elements.
+\end{lemma}
+
+\begin{proof}
+In $F=A_5$ take $a=(1\,2\,3\,4\,5)$ and $b=(1\,2\,3)$. They generate $F$. Conjugating $b$ by powers of $a$ gives consecutive triples. Conjugating $(2\,3\,4)$ by powers of $b$ supplies the other triples through 4 on the first four letters, up to inversion. Even permutations of those four letters act transitively on ordered pairs, by adjusting parity on the unused two letters. Conjugating $(3\,4\,5)$ therefore supplies every triple through 5. Three-cycles generate all even permutations by pairing transpositions. For disjoint ones use $(ij)(rs)=(irj)(irs)$.
+
+All three-cycles are conjugate in $F$, including inverses, again by adjusting parity on two unused letters. Thus $b$ normally generates $F$. Its image in the abelianization has order dividing both two and three, so $F$ is perfect. Also $a$ normally generates $F$, since the quotient killing $a$ is cyclic and perfect.
+
+Write each available site in $K\setminus S_i$ as $(u,t)$, with row $u$ the tested coordinates and height $t$ the free coordinate. Choose distinct sets $E_u\subset\Z/m\Z$ containing zero. There are enough since $2^{m-1}\ge\binom{m-1}{4}>m^3$. Use the unit free shift and the following two arrays, with identity elsewhere:
+\begin{itemize}
+\item $a$ at height zero in every row,
+\item $b$ at heights in $E_u$ in row $u$.
+\end{itemize}
+The subgroup of arrays generated by their free translates projects onto $F$ at each site. For two sites at different heights, a translate of the first array separates them. At equal heights in different rows, a translate of the second does. The pair projection thus contains $(a,1)$ or $(b,1)$ up to exchanging sites. Normal generation and surjectivity at each site give the full pair product.
+
+Fix a site $x$. For each other site $y$, the subgroup trivial at $y$ projects onto $F$ at $x$. Intersect these subgroups one at a time. Commutators of the preceding intersection with the next subgroup lie in the new intersection. Their images at $x$ generate $F$ by perfectness. Induction gives the isolated factor at $x$. Thus the listed generators suffice. Include their inverses. For $q=3$ include also the square of the shift and its inverse. The shifts have distinct nonzero displacements and the arrays have orders five and three.
+\end{proof}
+
+\section{The walk and its visits to gates}\label{sec:walk}
+
+For an integer $h\ge2$ take $N=qh$, $\cyc=\Z/N\Z$ and the group $L^{\cyc}\rtimes\cyc$, again with product \eqref{eq:product}. The outer shift is the marker. Take the two unit moves of the marker and, for each type $i$, place the $D=24/q$ generators of $H_i$ at site $-ih$. These switches leave the marker fixed. The sites differ, so the symmetric set has 26 distinct nonidentity elements. Translation moves each subgroup to every site. Since the subgroups generate $L$, the right Cayley graph is simple and connected.
+
+\subsection{An independent schedule}
+Give the base edge from $x$ to $x+1$ weight $c_x$ and all switches at $x$ weight $w_x$, with $1\le c_x,w_x\le2$. These depend only on the marker. The weighted degree is $D_x=24w_x+c_x+c_{x-1}$. By detailed balance the stationary mass is proportional to $D_x$, with independent uniform lamps conditional on the marker.
+
+From $x$, schedule one of the following actions:
+\begin{itemize}
+\item move right or left with probabilities $c_x/(2D_x)$ and $c_{x-1}/(2D_x)$ respectively,
+\item for each $i$, with probability $Dw_x/D_x$ choose channel $i$ and make a private lazy step on $H_i$ at lamp $x-ih$,
+\item otherwise hold.
+\end{itemize}
+The private step holds half the time and otherwise uses a uniform generator. The remaining schedule mass is $(c_x+c_{x-1})/(2D_x)$, giving total holding probability $1/2$. Thus this is exactly our walk. The schedule uses no private draws.
+
+Lift the marker to $Y_n\in\Z$, retaining holds. Lamp $r$ can change only at the levels $r+jh$, $j\in\Z$, via type $j\bmod q$. Record the first hit of this grid and then each first hit of a different grid point. Each recorded hit starts a \emph{run}. A run contains the steps from that hit up to, but not including, the step out of the next recorded hit. It is complete when that next hit occurs. At observation time $n$, include hits through $n$ and only steps taken by $n$. Thus the last run can have length zero. The recorded types form the word of the lamp.
+
+\subsection{When does a run give an exact sample?}
+An attempt is a scheduled private step for the lamp. It can occur only at the starting level of the run. For some common integer $l$, the product of $l$ private steps has positive probability at every element of its subgroup. Use a generator word and pad with holds. Thus this law dominates $\theta\unif(H_i)$ for some common $0<\theta<1$. The constants can depend on $k$. This finite-walk argument needs no factorization of uniform measure into binary averages, a separate question treated by Koide \cite{K}.
+
+At a fixed observation time split each run's attempts into successive full blocks of $l$ and a remainder. For each full block sample its product from the uniform law with probability $\theta$, otherwise from the normalized residual law. Use independent draws. Keep the ordinary product law for the remainder. This describes the exact conditional endpoint distribution, since the schedule determines the block lengths independently of the private draws.
+
+A run succeeds if some full block uses the uniform component. Conditional on the schedule and the success indicators, all run products are independent. A successful product is uniform on its subgroup since multiplication on either side preserves uniformity. A failed one is still in that subgroup. To bound failures we can assign independent Bernoulli marks to all blocks of the infinite continuation. Count a mark only when its block finishes. We never condition the observed product on a mark from a block straddling the observation time.
+
+\begin{lemma}\label{lem:clock}
+Write $M_r(n)$ for the number of runs started at lamp $r$ through step $n$. With an absolute constant $C$,
+\begin{equation}\label{eq:starts}
+ \E M_r(n)\le C(1+n/h^2).
+\end{equation}
+Fix $k$ and $T<\infty$. Uniformly for $n\le Th^2$, starting markers and allowed weights, as $h\to\infty$:
+\begin{enumerate}
+\item With probability tending to one, no lamp has two failed complete runs.
+\item The fraction of lamps with any failure, including in a truncated run, tends to zero in probability.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The key bound is that a given run fails before reaching the next level with probability at most $C_k/h$. This is too large to require success everywhere. Its square suffices to rule out two failures at any one lamp.
+
+\smallskip\noindent\emph{Exit times.}
+Define the resistance coordinate $s(0)=0$, $s(y+1)-s(y)=1/c_y$ using periodically extended weights. Then $s(Y)$ is a martingale. Its jumps have magnitude at most one and conditional variance
+\[
+ (1/c_y+1/c_{y-1})/(2D_y)\ge 1/104
+\]
+at $y$. For the first time $\tau_R$ at distance $R$ from a starting point, we have
+\begin{equation}\label{eq:exit}
+ \E\tau_R\le104R^2,\qquad \Prob(\tau_R\le u)\le4u/R^2.
+\end{equation}
+Indeed the second moment of the stopped displacement in resistance coordinates at $\tau_R\wedge u$ equals the expected sum of conditional variances up to that time. The magnitude is at most $R$ and at least $R/2$ on exit. These comparisons give both bounds, letting $u$ increase for the first.
+
+Taking $u=\lfloor h^2/8\rfloor$ gives $\E\exp(-\tau_h/h^2)\le\rho<1$ uniformly for an absolute $\rho$. Restart at each run start. The chance of $b$ further starts within $Th^2$ steps is at most $e^T\rho^b$, by multiplying conditional Laplace transform bounds. Partition $[0,n]$ into at most $1+n/h^2$ blocks of length at most $h^2$. After the first start in each block sum this tail with $T=1$. This proves \eqref{eq:starts}.
+
+\smallskip\noindent\emph{Escape before success.}
+Start at a run's level and take $1\le R\le h$. After a departure the chance of reaching distance $R$ before returning is at most $2/R$. Stop the resistance martingale from the adjacent point between the starting point and the outer barrier. The initial displacement is at most one and the barrier distance at least $R/2$ in that coordinate. Such stops are almost surely finite by \eqref{eq:exit}, with bounded stopped values.
+
+At the level, each step gives the desired attempt with probability at least $D/52$. A step that gives neither an attempt nor an escaping excursion restarts the trial on return or immediately on a hold. Summing over these trials bounds the probability of escape before the next attempt by $C/R$. Escape before $l$ attempts costs at most $Cl/R$. After each unsuccessful full block we are back at the level. The probability of needing block $b+1$ is at most $(1-\theta)^b$. Summing yields
+\begin{equation}\label{eq:escape}
+ \Prob(\text{no marked block completed before }\tau_R)\le Cl/(\theta R).
+\end{equation}
+
+Apply this with $R=h$ to a specified run in the infinite continuation, conditional on its starting history. For two specified runs of one lamp the joint failure probability is at most $C_k^2/h^2$, by conditioning at the later start. We have not conditioned on either run finishing by $n$. Take $b=\lceil A_0\log h\rceil$ with $A_0$ large enough that $h\rho^b\to0$. The union bound over lamps and the first $b$ runs costs at most
+\[
+ qh\big(e^T\rho^b+b^2 C_k^2/h^2\big)=o(1).
+\]
+This proves the first assertion. For a specified lamp even one failed complete run has probability at most $e^T\rho^b+b C_k/h$.
+
+\smallskip\noindent\emph{The last run.}
+At most $q(u+1)$ lamps start a run during the last $u=\lfloor h^{1/2}\rfloor$ steps, since each position serves $q$ lamps. If $n<u$, use the whole path. For older starts take $R=\lfloor h^{1/8}\rfloor$. A failure by the observed end of such a run requires no marked block before $\tau_R$ or $\tau_R>u$. By \eqref{eq:escape} and \eqref{eq:exit}, conditioning at each start bounds the expected fraction with any failure by
+\[
+ \frac{u+1}{h}+e^T\rho^b+b\left(C_k/R+104R^2/u\right)=o(1).
+\]
+Markov's inequality finishes the proof.
+\end{proof}
+
+\section{From one lamp to the whole walk}\label{sec:bounds}
+
+\subsection{Detecting a small bias}
+The observer sees neither the schedule nor the marks. One statistic must work for all the liftable words at once.
+
+\begin{lemma}\label{lem:lower}
+Start at the identity. For fixed $k,T$ and $0<\alpha\le1$, uniformly for $n\le Th^2$ and the allowed weights,
+\[
+ d(n)\ge\Prob(\text{at least }\alpha N\text{ lamp words lift})-o_h(1).
+\]
+\end{lemma}
+\begin{proof}
+Fix $\eta>0$ and choose an integer $S$ with $4C(1+T)/(\alpha S)<\eta$. By \eqref{eq:starts} and Markov's inequality, the fraction with more than $S$ letters exceeds $\alpha/4$ with probability below $\eta$. Put $\gamma=m^{-S-q}/2$. By Lemma~\ref{lem:clock}, the fraction with a failure exceeds $\alpha\gamma/4$ with probability $o_h(1)$.
+
+Off both exceptions, if at least $\alpha N$ words lift, at least $\alpha N/2$ are short, liftable and free of failures. Condition on the schedule and indicators. By Lemma~\ref{lem:memory} each of these lamps gains at least $\gamma$ above the stationary mean $\mu$ of $f$. Every other lamp without failure has nonnegative excess. Each lamp with a failure loses at most one. Thus the average of $f$ over the lamps has conditional mean at least $\mu+\alpha\gamma/4$ and conditional variance at most $1/N$ by independence.
+
+Under stationarity the same average has mean $\mu$ and variance at most $1/N$. Test whether it exceeds $\mu+\alpha\gamma/8$. The two Chebyshev errors total at most $128/(N\alpha^2\gamma^2)$. First let $h\to\infty$ with all the other parameters fixed, then let $\eta\downarrow0$.
+\end{proof}
+
+\subsection{A pointwise bound after erasure}
+Use unit weights. Suppose an event $E$ determined by the schedule and indicators through a deterministic time $n$ forces every conditional lamp law to be uniform. Given these data on $E$, the array is product uniform. Future independent switches preserve this law even conditional on the future schedule. Thus, for the marker kernel $P_0$ and every target $(a,y)$,
+\[
+ P^{n+s}((a_0,x),(a,y))\ge |L|^{-N}\Prob_x(E)\min_z P_0^s(z,y).
+\]
+The cycle characters have eigenvalues $1-(1-\cos(2\pi j/N))/26$. Expand a point mass in these characters and pair opposite frequencies. Since $1-\cos u\ge 2u^2/\pi^2$ for $0\le u\le\pi$ and $q\le4$, we obtain
+\begin{equation}\label{eq:upper}
+ d(n+s)\le\sep(n+s)\le\sup_x\Prob_x(E^c)+2\sum_{j\ge1}e^{-cj^2s/h^2}
+\end{equation}
+for an absolute $c>0$ and $s>0$. The first inequality follows by summing the deficits below stationary mass. Both distances are nonincreasing since another step averages the starting rows.
+
+\subsection{Relaxation before erasure}
+\begin{proposition}\label{prop:gap}
+For unit weights, $t_{\rel}\le C h^2$ with $C$ absolute, for all sufficiently large $h$ depending on $k$.
+\end{proposition}
+\begin{proof}
+At each lamp split its function space under uniform measure into constants and mean-zero functions. Tensor these choices, allowing arbitrary dependence on the marker. The resulting orthogonal subspaces are invariant since translations preserve both summands. When every lamp factor is constant the marker eigenvalues above give the result.
+
+In any other subspace fix one lamp $r$ designated mean-zero. Put $n_0=208\cdot14^2 h^2$. By \eqref{eq:exit} the marker reaches distance $14h$ from its start by $n_0$ with probability at least $1/2$. On that event it visits at least fourteen consecutive grid levels of $r$. At most the last recorded occurrence is incomplete. The complete list thus has at least ten runs and contains every type. By the specified-lamp bound in Lemma~\ref{lem:clock}, the chance of any complete failure at $r$ tends to zero, uniformly in the initial marker. For sufficiently large $h$ the joint event of this displacement and no such failure has probability at least $1/3$.
+
+Condition on the schedule and indicators. The lamp operator is a tensor product of contractions. On the joint event, the complete prefix at $r$ has norm at most $1/2$ on its mean-zero space by Lemma~\ref{lem:memory}. The remaining run cannot increase the norm. Let $U$ be the bound $1/2$ on the event and 1 elsewhere. For a function $g$ in this subspace let $g_y$ be its lamp slice at marker $y$. The triangle inequality and Cauchy--Schwarz give
+\[
+ \|(P^{n_0}g)_x\|_2^2\le (\E_x U^2)\E_x\|g_{Y_{n_0}\bmod N}\|_2^2
+ \le\tfrac34\E_x\|g_{Y_{n_0}\bmod N}\|_2^2.
+\]
+No independence from the terminal marker is needed. Average over uniform $x$ and use stationarity of the marker. The operator norm at $n_0$ on each such subspace is at most $\sqrt{3/4}$. The lazy reversible kernel has spectrum in $[0,1]$. Now use $1-\lambda^{n_0}\le n_0(1-\lambda)$.
+\end{proof}
+
+\section{The Brownian profile}\label{sec:profile}
+
+Take the four-gate graph with unit weights. Write $R_n$ for the range of the lifted marker through step $n$. The path visits every integer between its extremes. Rounding the extremes inward to a lamp's grid shows that its nonempty run list has span between $R_n/h-2$ and $R_n/h$. Removing the last run loses at most one further unit.
+
+If $R_n\le(k-3)h$, all lamp words lift by Lemma~\ref{lem:range}. If $R_n\ge(k+2)h$, each complete list spans at least $k-1$. On the event that each has at most one failure, Lemma~\ref{lem:range} makes every lamp uniform. The final incomplete run preserves that law.
+
+Put $u=\lfloor 26tk^2h^2\rfloor$ and $s=kh^2$. For fixed $k,t$ with $26tk>1$, Lemma~\ref{lem:lower} at $u$ with $\alpha=1$ gives the lower bound below. For the upper bound apply \eqref{eq:upper} with erasure by $u-s$. The probability of two complete failures at any lamp is $o_h(1)$ by Lemma~\ref{lem:clock} with $T=26tk^2$. The range law is independent of the start. Hence
+\begin{align}
+ \Prob(R_u\le(k-3)h)-o_h(1)&\le d(u)\le\sep(u),\notag\\
+ \sep(u)&\le\Prob(R_{u-s}<(k+2)h)+o_h(1)
+ +2\sum_{j\ge1}e^{-cj^2k}.\label{eq:squeeze}
+\end{align}
+
+\begin{lemma}\label{lem:brownian}
+If $H\to\infty$ and $n/(26H^2)\to t>0$, then $R_n/H$ converges in law to $R_B(t)$. The function $F_*(t)=\Prob(R_B(t)<1)$ is continuous and strictly between zero and one. Its limits at zero and infinity are one and zero, respectively.
+\end{lemma}
+\begin{proof}
+We give the range argument to specify the time normalization and the continuity needed in \eqref{eq:squeeze}. The unweighted marker steps are independent, centered, bounded by one and have variance $1/26$. For fixed $J$ observe the walk from zero at indices $\lfloor in/J\rfloor$, $0\le i\le J$, dividing positions by $H$. Replace the steps one at a time by independent normals of variance $1/26$. For any fixed smooth bounded function of this vector with bounded derivatives through order three, the expectation changes by $O_J(n/H^3)$. Indeed each replacement shifts a suffix of coordinates by the step divided by $H$. Condition on the other steps and expand along the suffix direction. Terms through order two agree and the third absolute moments are bounded.
+
+The normal grid increments converge by scaling independent standard normals to the increments of $B$ at $it/J$. To compare grid ranges at a positive threshold $a$, require every ordered difference of grid values to be at most $a$. Bound the indicator on both sides by products of smooth cutoffs for these differences, transitioning on $[a-\varepsilon,a]$ and $[a,a+\varepsilon]$. Let $\varepsilon\downarrow0$. No nontrivial limiting difference has an atom at $a$.
+
+In a block of $l$ steps, the fourth moment of the displacement is at most $4l^2$ by expanding and using independence and centering. The probability of reaching distance $\varepsilon H$ in that block is at most $4l^2/(\varepsilon H)^4$. Condition at the first crossing and use convexity of the fourth power for the remaining centered increments. Summing over the $J$ blocks gives a limiting upper bound $O_t(1/(J\varepsilon^4))$. Otherwise the grid range differs from the full normalized range by at most $2\varepsilon$. Brownian paths are continuous, so their grid ranges converge almost surely to the full range.
+
+The Brownian range has no positive atom. On any path with positive range choose disjoint closed intervals containing respective times of minimum and maximum, separated by a positive gap. The endpoints can be rational or in $\{0,t\}$. For any fixed pair, the difference of the indicated extrema equals the signed increment across the gap plus an independent variable. Indeed subtract the endpoint adjacent to the gap from each path segment. The gap increment has a normal density. Take the countable union over interval pairs and both orders. Range zero has probability zero since $B_t$ has a density. This justifies sending $J\to\infty$ and then $\varepsilon\downarrow0$ in the grid comparison.
+
+Brownian scaling gives $F_*(t)=\Prob(R_B(1)<1/\sqrt t)$ and hence continuity and the limits. The normal tail gives $F_*(t)<1$. For positivity split $[0,t]$ into sufficiently short equal intervals of length $v$. From any $x\in[-1/8,1/8]$ the chance of ending back there is at least $\Prob(0\le B_v\le1/8)$, tending to $1/2$. The probability of moving by $1/4$ or more from $x$ within that interval tends to zero by continuity. Require a return and no such move in each interval. Independent increments give positive probability of staying in $[-3/8,3/8]$ throughout.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:profile}]
+Enumerate the positive rationals. For each $k$ choose $h_k\ge k$ so large that Proposition~\ref{prop:gap} holds and the two errors $o_h(1)$ in \eqref{eq:squeeze} have magnitude at most $1/k$ for the first $k$ rationals satisfying $26tk>1$. This is a finite set of requirements, each valid for all sufficiently large $h$.
+
+Put $b_k=26k^2 h_k^2$. For each fixed positive rational $t$, both times $u$ and $u-s$ divided by $b_k$ tend to $t$. Both range thresholds divided by $H=kh_k$ tend to one. By Lemma~\ref{lem:brownian}, the bounds in \eqref{eq:squeeze} squeeze both distances to $F_*(t)$. Monotonicity and continuity extend this conclusion to all real $t>0$ on the same sequence.
+
+Taking small and large fixed $t$ shows that both quarter times are comparable to $b_k$. Relaxation takes $O(h_k^2)=O(b_k/k^2)$ steps. For any $M>1$ take
+\[
+ 0<a<\min\{1/2,1-F_*(1),F_*(M)\}.
+\]
+For either metric the time to $1-a$ is eventually at most $\lfloor b_k\rfloor$, while the time to $a$ exceeds $\lfloor M b_k\rfloor$. The denominator is eventually positive since the state spaces grow. This proves both failures of pre-cutoff.
+\end{proof}
+
+\section{Sensitivity to small weight changes}\label{sec:weights}
+
+Use the three-gate order test. A run sequence that gains enough levels without two consecutive negative steps erases the lamp. We compare the chance of such a passage for two walks. For a lower bound on mixing time it suffices to protect a positive fraction of lamps. For an upper bound every lamp must lose its memory.
+
+\subsection{How one grid slows down}
+Fix $0<\varepsilon<1$. Set $c_x=1+\varepsilon$ on residues $0,\ldots,h-1$ modulo $3h$ and $c_x=1$ elsewhere. Either leave the switch weights at one or take
+\begin{equation}\label{eq:uniform}
+ w_x=1+(2+2\varepsilon-c_x-c_{x-1})/24.
+\end{equation}
+Both endpoints of a switch have the same marker. These weights are in $[1,1+\varepsilon]$ and \eqref{eq:uniform} gives weighted degree $26+2\varepsilon$ everywhere.
+
+For an offset $0\le r<h$ let $s_j$ be the resistance between $r+jh$ and $r+(j+1)h$. The sequence is three-periodic with values in $[h/2,h]$. All three lamps at this offset modulo $h$ have the same grid. Stopping the resistance martingale between neighboring grid points gives the probability of stepping up from level $j$:
+\[
+ p_j=\frac{s_{j-1}}{s_{j-1}+s_j}.
+\]
+Before a first gain of one level, the only allowed patterns without a double negative are $(-+)^b+$, $b\ge0$. Their probabilities sum to
+\begin{equation}\label{eq:gain}
+ a_j=\frac{p_j}{1-(1-p_j)p_{j-1}}=1-\frac{s_j}{s_0+s_1+s_2}.
+\end{equation}
+Every first gain ends with a positive step, so probabilities multiply for successive gains. Put $\lambda_r=(a_0a_1a_2)^{1/3}$. The probability of gaining $d$ levels before a double negative is at most $4\lambda_r^d$. Group the factors in triples and use $a_j\ge1/2$ for the incomplete period. Reflection permutes the three resistances and gives the same bound in the other direction.
+
+The arithmetic mean of the $a_j$ is $2/3$. For $0\le r\le h/2$ the geometric mean is uniformly smaller. Indeed, with $u=r/h$ and $z=1/(1+\varepsilon)$,
+\[
+ (s_0,s_1,s_2)/h=((1-u)z+u,\ 1,\ 1-u+uz).
+\]
+The first entry is strictly below the second throughout $[0,1/2]$. Strict arithmetic-geometric mean inequality and continuity on this compact interval give $\lambda_r\le\lambda_*<2/3$ for these offsets, with $\lambda_*$ depending only on $\varepsilon$.
+
+Choose $3/2<A<B'<1/\lambda_*$. At time $n=\lfloor (B')^kh^2\rfloor$ the probability that a specified lamp at such an offset has no lift is at most
+\[
+ 8C(1+(B')^k)\lambda_*^{k-3}.
+\]
+Indeed the necessary substring of Lemma~\ref{lem:order} must begin at some run start. At each start the event of having started by $n$ is known. Use the infinite continuation to bound the chance of a subsequent gain in either direction. Sum over starts by \eqref{eq:starts}. The bound tends to zero as $k\to\infty$. The slow offsets account for at least half the lamps, so Markov's inequality gives at least a quarter of all words liftable with probability tending to one. Apply Lemma~\ref{lem:lower} with $T=(B')^k$ fixed in the inner limit. For both choices of weights,
+\begin{equation}\label{eq:slow}
+ \lim_{k\to\infty}\liminf_{h\to\infty} d(\lfloor (B')^kh^2\rfloor)=1.
+\end{equation}
+
+\subsection{One passage for many grids}
+Return to unit weights. Here $a_j=2/3$. We need erasure for all offsets without paying a factor of $h$ in the time estimate. We therefore require the marker to cross whole intervals rather than hit individual points.
+
+Fix $1/A<\beta<2/3$. Partition $0,\ldots,h-1$ into consecutive groups of $\lfloor\delta h\rfloor+1$ offsets, with a possibly shorter final group. Here $0<\delta<1/4$ will be small. There are at most $1+1/\delta$ groups. For one group $[u,v]$ set $w=v-u$ and $I_j=[u+jh,v+jh]$ on the covering line.
+
+Start a trial by hitting $u$ modulo $3h$. From that left endpoint try to reach the right endpoint of the same interval before hitting the preceding interval. This succeeds with probability $(h-w)/h$. At completion each offset has visited its gate there and no other gate since that visit. Width zero counts as an immediate crossing.
+
+After crossing $I_j$, wait for the first of $I_{j-1},I_{j+1}$. Try to cross the chosen interval to its far endpoint before returning to $I_j$. For either specified direction the probability of choosing that neighbor and completing its crossing is at least
+\begin{equation}\label{eq:cross}
+ \frac{h-w}{2h-w}\,\frac{h-w}{h}\ge p:=\frac{(1-\delta)^2}{2}.
+\end{equation}
+The near endpoints of the neighbors are $2h-w$ apart and the starting point is at least $h-w$ from each. On entry, the new far endpoint is at distance $w$ and the old interval at distance $h-w$ in the opposite direction. Stop the unweighted marker martingale between the two barriers in each calculation.
+
+Before entry no offset can encounter a different level. After entry the marker must pass every gate in the new interval before reaching its far endpoint. On a successful crossing it cannot return to the old interval first. Nor can it reach the next interval beyond the new one before the crossing ends. Repeated visits at one level give no new letter. Thus every offset records exactly the selected step. This argument restarts at each completion, regardless of the direction of the preceding crossing.
+
+Choose $\delta$ small and then $M$ large so that $\sum_{b=0}^M p^{2b+1}>\beta$. The infinite sum tends to $2/3$ as $\delta\downarrow0$. After initialization, follow the observed signs until gaining one level by $(-+)^b+$ for some $0\le b\le M$. Abandon the trial on a failed crossing or when no allowed pattern remains possible. These first-gain patterns are disjoint. By \eqref{eq:cross} their respective conditional probabilities are at least $p^{2b+1}$. Repeat for $k+4$ gains. There is no double negative, even at junctions. From any starting state a trial succeeds with probability at least $(1-\delta)\beta^{k+4}$.
+
+The mean trial duration is at most $C_M(k+1)h^2$. For initialization wait between enclosing copies of $u$ spaced $3h$ apart. The initial crossing and each of at most $(2M+1)(k+4)$ choices and crossings also use barriers within $3h$. Each wait is bounded by the exit time to distance $3h$ from its starting point. Apply \eqref{eq:exit} at each start, without conditioning on eventual success.
+
+Restart after each abandonment. The chance of reaching trial $l$ is at most $(1-(1-\delta)\beta^{k+4})^{l-1}$. Multiply by the mean duration bound conditional on reaching it and sum. The expected time to a success is at most $C_{M,\delta,\beta}(k+1)h^2\beta^{-k}$.
+
+Obtain two successes for each group, one after the other, processing groups successively. By Markov's inequality all finish by $n=\lfloor A^k h^2/2\rfloor$ except with probability $O_{M,\delta,\beta}((k+1)/(A\beta)^k)$ for large $k$. For each lamp discard the first and last letters of each of its two passages. Each interior run starts after the initial gate visit and ends by the last gate visit. The two interiors are disjoint even if a terminal run extends into the next trial. Each retains gain at least $k+2$ with no double negative. It therefore visits all three types and has no lift.
+
+By Lemma~\ref{lem:clock}, at fixed $k$ the probability that some lamp has two failed complete runs tends to zero as $h\to\infty$. Condition on the full schedule and success indicators through $n$. If all passages finished and each lamp has at most one complete failure, select its first intact interior. This selection now uses no further randomness. By Lemma~\ref{lem:memory} the interior erases the lamp. Conditional independence of all run products preserves the product uniform law after the remaining increments. Use \eqref{eq:upper} with the remaining $\lfloor A^kh^2\rfloor-n$ steps. Their number divided by $h^2$ grows at least as $A^k/2-1$. Consequently for the unweighted walk,
+\begin{equation}\label{eq:fast}
+ \lim_{k\to\infty}\limsup_{h\to\infty}\sep(\lfloor A^kh^2\rfloor)=0.
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:weights}]
+Take $\varepsilon=1/(i+1)$ and fix the corresponding $A,B'$. Choose $k\ge\max(i,12)$ so large that $(B'/A)^k>i$ and the inner bounds of \eqref{eq:slow} and \eqref{eq:fast} strictly straddle $1/4$. Then take $h\ge\max(i,2)$ large enough for all three distances to be on the indicated sides of $1/4$. By integrality both weighted mixing times exceed $(B')^k h^2$. The unweighted time is at most $A^k h^2$. Both ratios therefore exceed $i$ on the same graph.
+\end{proof}
+
+\section*{Acknowledgments}
+This work was produced with material assistance from Beyond, a research system operated by Nth Research Collective. Beyond assisted with the constructions, proof development, literature searches and preparation of the manuscript. The author takes responsibility for the results and their presentation. This preprint has not been peer reviewed.
+
+\begin{thebibliography}{9}
+\bibitem{Br} J. Brieussel, \emph{About the speed of random walks on solvable groups}, \arx{1505.03294v1}.
+\bibitem{BHS} G. Blachar, J. Hermon and J. Salez, \emph{Cutoff on abelian groups}, \arx{2611.23180}.
+\bibitem{DP} J. Ding and Y. Peres, \emph{Sensitivity of mixing times}, \arx{1304.0244}.
+\bibitem{HK} J. Hermon and G. Kozma, \emph{Sensitivity of mixing times of Cayley graphs}, \arx{2008.07517}.
+\bibitem{HP} J. Hermon and Y. Peres, \emph{On sensitivity of mixing times and cutoff}, \arx{1610.04357v4}.
+\bibitem{K} A. Koide, \emph{Mixability of Finite Groups and Prescribed Fair Factors}, Figshare, 12 December 2026, \href{https://doi.org/10.6084/m9.figshare.35306569}{doi:10.6084/m9.figshare.35306569}.
+\bibitem{PR} Y. Peres and D. Revelle, \emph{Mixing times for random walks on finite lamplighter groups}, Electron. J. Probab. \textbf{9} (2004), 825--845, \arx{math/0404190v1}.
+\end{thebibliography}
+\end{document}
