@@ -77,6 +77,7 @@ Read the papers. Run the checks. Challenge the results.
 | [What the median reveals about ancestry in branching Brownian motion with selection](projects/front-genealogy/) | Probability; branching processes | Preprint | [Publication](https://doi.org/10.5281/zenodo.25680886) |
 | [The jamming law for random sequential adsorption of parallel boxes and fixed planar polygons](projects/random-box-packing/) | Probability; statistical mechanics | Preprint | [Publication](https://doi.org/10.5281/zenodo.25681197) |
 | [One analytic spin chain and all stationary continuous path laws on the three-torus](projects/universal-spin-chain/) | Mathematical physics; probability | Preprint | [Publication](https://doi.org/10.5281/zenodo.25681652) |
+| [The sharp Hölder threshold for pathwise uniqueness of normally reflected Brownian motion in dimensions three and higher](projects/reflected-brownian-threshold/) | Probability; stochastic analysis | Preprint | [Publication](https://doi.org/10.5281/zenodo.25682755) |
 
 ## Beyond
 
