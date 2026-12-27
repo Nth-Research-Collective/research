@@ -70,6 +70,7 @@ Read the papers. Run the checks. Challenge the results.
 | [Failure of the energy equality for forced Leray–Hopf solutions of the three-dimensional Navier–Stokes equations](projects/navier-stokes-energy-jump/) | Fluid dynamics; partial differential equations | Preprint | [Publication](https://doi.org/10.5281/zenodo.25673798) · [Paper](projects/navier-stokes-energy-jump/paper/paper.pdf) |
 | [Sharp confinement asymptotics for fractional Brownian motion in norm balls](projects/fbm-confinement/) | Probability; Gaussian processes | Preprint | [Publication](https://doi.org/10.5281/zenodo.25674582) · [PDF](projects/fbm-confinement/paper/paper.pdf) |
 | [Weak mixing on every small energy surface near a real analytic Liouville elliptic minimum](projects/weak-mixing-equilibrium/) | Dynamical systems; Hamiltonian dynamics | Preprint | [Publication](https://doi.org/10.5281/zenodo.25675655) · [Paper](projects/weak-mixing-equilibrium/paper/) |
+| [The probability of convex position and the number of lattice polytopes in every dimension](projects/parabolic-windows/) | Probability; convex geometry | Preprint | [Publication](https://doi.org/10.5281/zenodo.25675335) · [Paper](projects/parabolic-windows/paper/paper.pdf) |
 
 ## Beyond
 

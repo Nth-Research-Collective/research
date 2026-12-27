@@ -1,0 +1,609 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[hidelinks,pdftitle={The probability of convex position and the number of lattice polytopes in every dimension},pdfauthor={Ian D'Ambrosio}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Om}{\Omega}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\W}{\mathcal W}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\inter}{\operatorname{int}}
+\allowdisplaybreaks[1]
+\title[Convex position and lattice polytopes]{The probability of convex position and the number of lattice polytopes in every dimension}
+\author[Ian D'Ambrosio]{Ian D'Ambrosio\\ Nth Research Collective}
+\thanks{Email: \texttt{ian@nthresearch.org}}
+\date{December 27, 2026}
+\begin{document}
+\begin{abstract}
+Diego Tamez independently posted proofs of the sampling limit and of the lattice count on 20 December 2026, before this paper. We give a second proof of B\'ar\'any's conjecture on the probability that all points of a uniform sample are vertices of their convex hull. The maximum affine surface area inside the container also determines the leading terms for the log count of lattice polytopes and their greatest vertex count. We compare configurations near a paraboloid at different scales. For a lattice, the useful scales can depend on the point of the paraboloid. A packing argument lets us use them together. We parametrize a supporting point and its slope by their sum. This gives the upper bound even at singular limiting surfaces.
+\end{abstract}
+\maketitle
+
+\section{The two limits}
+Let $K$ be a compact convex set with interior in $\R^d$, $d\ge2$. Write $|K|$ for its volume. Let $p_n(K)$ be the probability that $n$ independent uniform points in $K$ are in convex position. This means that they are distinct and every point is a vertex of their convex hull. Put
+\[
+ m=d-1,\qquad \alpha=\frac{d-1}{d+1},\qquad \beta=\frac1\alpha.
+\]
+For a convex body $D$ write
+\[
+ \Om(D)=\int_{\partial D}\kappa^{1/(d+1)}\,d\HH^m,
+ \qquad A(K)=\sup_{D\subset K}\Om(D).
+\]
+Here $D$ ranges over convex bodies and $\kappa$ is generalized Gauss curvature. Section~\ref{contacts} gives the almost everywhere definition in graph coordinates. We prove that the supremum is attained.
+
+\begin{theorem}[Uniform sampling]\label{sample}
+There is a constant $0<c_d<\infty$ such that
+\[
+ \lim_{n\to\infty} n^{2/(d-1)}p_n(K)^{1/n}
+ =\frac{c_d}{|K|}A(K)^{(d+1)/(d-1)}.
+\]
+\end{theorem}
+
+Fix any lattice $\Lambda$ of covolume one. For real $T>0$ use the grid
+\[
+ \mathcal G_T=T^{-1/d}(\Lambda+v),\qquad v\in\R^d.
+\]
+Let $N_T$ count distinct nonempty polytopes in $K$ with vertices in $\mathcal G_T$. Let $M_T$ be their greatest number of vertices.
+
+\begin{theorem}[Grid polytopes]\label{grid}
+There are finite positive constants $L_d,V_d$, independent of $K$ and $\Lambda$, such that uniformly in $v$,
+\[
+ \lim_{T\to\infty} T^{-\alpha}(\log N_T,M_T)= A(K)(L_d,V_d).
+\]
+Both limits hold also for full-dimensional polytopes alone.
+\end{theorem}
+
+For example, in the unit cube with grid $n^{-1}\Z^d$ one takes $T=n^d$, not $n$. The logarithm of the count has order $n^{d(d-1)/(d+1)}$. For the unit square the limit after division by $n^{2/3}$ is $6(2\zeta(3)/\zeta(2))^{1/3}$. We check the planar normalizations in Section~\ref{plane}.
+
+\subsection{The conjecture and earlier results}
+In \cite[p.~2023]{B99} B\'ar\'any writes: ``Nevertheless I think that for a convex $K\subset\R^d$ of volume 1 (with obvious extensions of the definitions),'' followed by (3.1),
+\[
+ n^{2/(d-1)}\sqrt[n]{p(n,K)}=\operatorname{const}(d)A(K)^{(d+1)/(d-1)}(1+o(1)).
+\]
+He also writes: ``Perhaps this can be used to attack (3.1), the high-dimensional variant of Theorem 3 or its lattice-polytope analogue.'' The second passage suggests a problem. It does not specify a uniform limit for shifted grids.
+
+\subsection{Independent and concurrent work}
+Diego Tamez posted his results on 20 December 2026. Theorem~1.1 of \cite{Tsample} gives the sampling limit for every convex body in every dimension $d\ge2$. Theorem~1.3 of \cite{Tgrid} gives the log count with $T=n^d$. His note \emph{LatticeGlobal} \cite{Tglobal} covers arbitrary shifts, general lattices in compact families of unimodular shapes and continuous vertex weights. Our proof was found independently. We wrote our initial manuscript on 26 December 2026 and learned of Tamez's papers afterwards. His posting predates ours, and we claim no priority for these statements.
+
+The two proofs share their local construction. Both count configurations near one paraboloid whose exposing slopes stay close to the base points. Both rescale by a map of the form \eqref{par}, join separated copies and transfer configurations between nearby lattices. Both lattice arguments rest on the equidistribution, as the center varies, of the same rescaled lattices. Tamez quotes it from Kleinbock and Margulis \cite{KM}, and we derive the case we need from mixing in Lemma~\ref{mix}. Both add a small multiple of the identity to a singular Hessian. For the lower bound on the lattice count, both fix the hull with finitely many extra vertices. Both bound the lattice count in a box through \cite[Theorem 1]{BV}, placements of an affine basis and added apices. The proofs differ mainly in three places. Near a limiting hull Tamez works with graphs of the boundary and bounds the remaining part through the mass of their distributional Laplacians. We use the sum of the base point and the slope as parameter, as in the work of Minty. For lattices he partitions most of the space of lattices into small cells and averages over the position of the tiling. We pack boxes of many sizes. For sampling he fixes the number of points and allocates them to patches. We recover each number of points from a sum over all of them.
+
+The maximum in Theorem~\ref{grid} also follows from the weighted result. For $\lambda>0$ let $W_T(\lambda)=\sum_P\exp(\lambda\#V(P))$, where $V(P)$ is the vertex set. For either dimension convention,
+\[
+ 0\le\log W_T(\lambda)-\lambda M_T\le\log N_T.
+\]
+Write $\mathfrak p_d(\lambda)A(K)$ for the limit of $T^{-\alpha}\log W_T(\lambda)$ in \cite{Tglobal} for constant weight. Thus all subsequential limits of $M_T/(T^\alpha A(K))$ lie in
+\[
+ \left[\frac{\mathfrak p_d(\lambda)-\mathfrak p_d(0)}{\lambda},
+       \frac{\mathfrak p_d(\lambda)}{\lambda}\right].
+\]
+The bound at $\lambda=1$ gives boundedness. The interval length tends to zero as $\lambda\to\infty$, giving one common limit. The known lower order recalled below makes this limit positive. Our proof below treats maxima directly without using the weighted result.
+
+Valtr evaluated the finite probabilities for parallelograms and triangles \cite{Val,Tri}. B\'ar\'any proved the planar sampling limit \cite{B99}. Morin gives sharper probability equivalents for planar polygons \cite[Theorems 1.6 and 1.8]{Mor}. In higher dimensions B\'ar\'any bounded the normalized sampling probability above and away from zero \cite{B01}.
+
+The order of the count inside the container was also known in every dimension. For the grid $n^{-1}\Z^d$, B\'ar\'any records the two-sided bounds $\log N_{n^d}\asymp_K n^{d(d-1)/(d+1)}$ in \cite[p.~2023]{B99} and \cite[Theorem 2.2]{ICM}. He credits B\'ar\'any and Vershik. The grid point count in the latter statement is asymptotic to $n^d|K|$ by Riemann summation. Lemma~\ref{box} derives the upper estimate from the bound for equivalence classes at fixed volume \cite{BV}.
+
+The order $T^\alpha$ of the greatest vertex count was known as well. Andrews \cite{And} bounded the number of vertices of a lattice polytope of volume $V>0$ by a constant depending on $d$ times $V^\alpha$. B\'ar\'any and Larman \cite{BL} proved that the convex hull of the integer points in a ball of large radius $r$ has order $r^{d\alpha}$ vertices. See \cite[Section 4]{ICM}.
+
+The planar counting limit belongs to the work of B\'ar\'any, Vershik and Sinai \cite{Poly,Ver,Sin}. See also \cite[Theorem 3.1]{ICM}. B\'ar\'any and Prodromou \cite[Theorem 1.1]{BP} proved $n^{-2/3}M_{n^2}\to 3(2\pi)^{-2/3}A(K)$ for the planar standard grid. Thus $V_2=3(2\pi)^{-2/3}$. A shift reduces modulo the grid to a vector $w$ of length $O(1/n)$. For each $0<\delta<1$ the dilates of $K$ by $1\pm\delta$ about an interior point enclose $K-w$ between them for large $n$. Indeed a ball about that point lies in $K$. Monotonicity and dilation of affine perimeter by $(1\pm\delta)^{2/3}$ then give the shifted limit as $\delta\downarrow0$.
+
+We do not evaluate the constants above dimension two. We restrict attention to uniform sampling and the grid count and maximum. We do not address weighted sampling, concentration, prescribed vertex counts, Poisson cells or large deviations here.
+
+\subsection{Why one paraboloid suffices}
+Suppose a lower boundary is the graph of $q(x)=|x|^2/2$ on $\R^m$. Its tangent at $x$ misses the graph at $y$ by exactly $|y-x|^2/2$. Thus a horizontal separation of order $s$ permits errors of order $s^2$ in height and $s$ in slope. A box of these dimensions has volume of order $s^{d+1}$. The number of boxes per unit base area is of order $s^{-m}$. This explains $\alpha$.
+
+We keep both the points and their exposing slopes in these boxes. Separate boxes can then contribute independently, even if their sizes differ greatly. In the continuous problem, copies of one good box suffice. A grid changes shape under the rescaling. We show in Section~\ref{arithmetic} that almost every center, up to a prescribed loss, offers many usable sizes. We need this fact only on the exact paraboloid.
+
+The second step works on an arbitrary limiting hull. A point alone does not specify its supporting slope at a corner. The sum of the base point and slope specifies both. We use this parameter for an upper bound, and pack the regular part of the surface for the reverse bound. Finally, deleting points preserves convex position. This recovers every sample size from a sum over sizes, with no estimate of the rate of convergence.
+
+\section{Three quantities with the same rules}\label{rules}
+For a bounded Borel set $E$ define
+\[
+ Z_T(E)=\sum_{j\ge0}\frac{T^j}{j!}\int_{E^j}
+ {\bf1}\{x_1,\ldots,x_j\text{ in convex position}\}\,dx_1\cdots dx_j.
+\]
+The empty tuple contributes one. Replacing $T\,dx$ by counting measure on the grid gives exactly one plus the polytope count. Indeed a polytope determines its vertex set and the factorial cancels its orderings. We use $S_T$ to denote any one of the following three quantities, in this order:
+\begin{enumerate}
+\item the logarithm of the volume sum $Z_T$,
+\item the logarithm of the grid sum,
+\item the greatest size of a grid configuration, allowing the empty set.
+\end{enumerate}
+We also impose extra tests on the configurations. Unless specified otherwise the tests admit the empty set. Dependence on the fixed lattice and its shift is implicit.
+
+Two rules apply to each quantity. If one can assign the points to finitely many regions so that each part passes its local test, then $S_T$ is at most the sum of the local quantities. For the integral, bound the indicator by the sum over all assignments of the products of local indicators. The multinomial coefficient cancels the factorials. This upper bound allows overlapping regions. Conversely, if regions are disjoint and every union of accepted parts passes, then $S_T$ is at least their sum. The union recovers each part, so the same factorial calculation gives a lower bound. For the greatest size these are addition rules for cardinalities.
+
+\begin{lemma}[Fixed boxes]\label{box}
+For every fixed nondegenerate parallelepiped $R$,
+\[
+ \limsup_{T\to\infty}\sup_v T^{-\alpha}S_T(R)\le C(d)|R|^\alpha.
+\]
+The initial scale can depend on the box and lattice.
+\end{lemma}
+\begin{proof}
+An affine map takes the uniform law on $R$ to that on the unit cube. The upper bound in \cite[(2)]{B01}, enlarged for small $j$, gives
+\[
+ \frac{(T|R|)^j}{j!}p_j(R)\le (B/j^\beta)^j,
+ \qquad B=eC(d)T|R|.
+\]
+The logarithm on the right has maximum $\beta B^\alpha/e$ for real $j>0$. Beyond $(2B)^\alpha$ the terms are at most $2^{-j}$. Summation gives the bound.
+
+In integer coordinates the box is a translate of a fixed shape dilated by $T^{1/d}$, with volume $W=T|R|$. It contains at most $2W$ integer points for large $T$, uniformly in translation. Indeed the union of their unit cubes lies in a fixed-width enlargement, of volume $W+O_R(T^{(d-1)/d})$ for the fixed lattice. The box also contains $d+1$ affinely independent grid points for large $T$.
+
+Positive volumes are multiples of $1/d!$ by triangulation. At each volume $w\le W$, Theorem~1 of \cite{BV} bounds the number of classes by $\exp(C(d)W^\alpha)$, with a constant enlarged for bounded volumes. Fix an ordered affine basis of vertices of a representative. Its images determine the affine map, giving at most $(2W)^{d+1}$ placements per class. Summing over at most $d!W$ volumes costs only a polynomial factor.
+
+Any nonempty lower-dimensional configuration extends to full dimension by adding at most $d$ successive apices outside its current affine span. Its old hull is a face at each step. Fix one such extension per configuration. Each extension has at most $2^{d+1}$ possible originals obtained by deleting the added apices: indeed every apex remains outside the affine span of all other vertices. Such vertices belong to every affine basis of vertices. Thus the logarithmic estimate includes all dimensions. Finally, all $2^j$ subsets of a configuration of size $j$ qualify. This bounds the greatest size too.
+\end{proof}
+
+\section{Configurations near a paraboloid}\label{window}
+Write $Q=[-1/2,1/2]^m$. A configuration in $\W(\eta)$ consists of distinct points $(x,z)\in\R^m\times\R$ with
+\begin{equation}\label{test}
+ x\in(1+\eta)Q,\qquad |z-q(x)|\le\eta.
+\end{equation}
+Each point must admit a slope $p$ such that
+\begin{equation}\label{strict}
+ |p-x|\le\eta,\qquad z'-z>p\cdot(x'-x)
+ \quad\text{at every other point.}
+\end{equation}
+We count points, not choices of slopes. Strictness lets us test a countable dense set of offsets $p-x$ in the closed ball. Thus the test is Borel. We call the region with these tests a window.
+
+Put
+\[
+ P^+(\Lambda,\eta)=\limsup_{T\to\infty}\sup_v T^{-\alpha}S_T(\W(\eta)),\quad
+ P^-(\Lambda,\eta)=\liminf_{T\to\infty}\inf_v T^{-\alpha}S_T(\W(\eta)).
+\]
+Ignore $\Lambda,v$ for volume. The next result states precisely the uniformity that we need.
+
+\begin{proposition}[Window comparison]\label{compare}
+For each quantity there is a number $F\in(0,\infty)$ such that for every fixed $\Lambda$, $\rho>0$, $0<\gamma<1$ and $0<\eta<\gamma^2/400$,
+\begin{equation}\label{comp}
+ P^-(\Lambda,\rho)\ge F,\qquad P^+(\Lambda,\eta)\le (1+\gamma)^m F.
+\end{equation}
+We denote the three values of $F$ by $C_d,L_d,V_d$, respectively.
+\end{proposition}
+
+Here is the comparison argument and its full proof for volume. For grids we finish the proof in Section~\ref{arithmetic}. At center $c\in Q$ and scale $s>0$ use the map
+\begin{equation}\label{par}
+ (y,w)\longmapsto(c+sy,q(c)+s c\cdot y+s^2w).
+\end{equation}
+It sends a slope $p$ to $c+sp$ and the intensity $T\,dx\,dz$ pulls back to $U\,dy\,dw$ with $U=Ts^{d+1}$. In particular $U^\alpha=T^\alpha s^m$.
+
+\begin{lemma}[Joining different sizes]\label{join}
+Let $0<\gamma<1$ and $\theta=\gamma^2/200$. Take disjoint closed cubes $c_i+(1+\gamma)s_iQ$ with $c_i\in Q$. Insert any copy of $\W(\theta)$ by \eqref{par} in each cube. For every $\rho>0$ the union passes $\W(\rho)$ once $\max_i s_i$ is sufficiently small.
+\end{lemma}
+\begin{proof}
+In cube $i$ the height differs from $q(x)$ by at most $\theta s_i^2$. The slope differs from $x$ by at most $\theta s_i$. These bounds and the location of the centers give all outer tests except strict exposure. Within a cube the affine map preserves strictness. For points in different cubes a separating coordinate gives
+\[
+ h=|x'-x|\ge (\gamma-\theta)(s_i+s_j)/2\ge\gamma(s_i+s_j)/4.
+\]
+The gap from the first point to the second is at least
+\[
+ h^2/2-\theta(s_i^2+s_j^2)-\theta s_i h
+ \ge h^2(1/2-16\theta/\gamma^2-4\theta/\gamma)>0.
+\]
+This also proves the reverse inequality with the points interchanged.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{compare} for volume]
+Fix $U$ and set $s=(U/T)^{1/(d+1)}$. Fit equal cubes of side $(1+\gamma)s$ into $Q$ on a grid with pitch $(1+\gamma)s+s^2$. Their total volume tends to one. By Lemma~\ref{join} and the disjoint union rule,
+\[
+ P^-(\rho)\ge (1+\gamma)^{-m}U^{-\alpha}S_U(\W(\eta)).
+\]
+Take the upper limit in $U$. With $F=\inf_{\rho>0}P^-(\rho)$ this gives \eqref{comp}. Lemma~\ref{box} gives finiteness. A small ball around zero in point space passes the singleton test with slope $x$. Thus any one fixed $U>0$ gives a strictly positive lower bound independent of $\rho$.
+\end{proof}
+
+The volume proof now continues directly in Section~\ref{contacts}.
+
+\section{Changing the lattice on the paraboloid}\label{arithmetic}
+We compare a good configuration at one scale and shift with configurations at all large scales and all shifts. Inverting \eqref{par} changes the lattice in a specific way. Put
+\[
+ g_t=\operatorname{diag}(t^{-1/d}I_m,t^{m/d}),\qquad
+ u_c(x,z)=(x,z-c\cdot x).
+\]
+Multiplying the inverse linear part by $(U/T)^{1/d}$ gives $g_{1/s}u_c$. Thus the local grid is a translate of $U^{-1/d}g_{1/s}u_c\Lambda$. We first explain how often the last lattice is close to a prescribed one.
+
+\subsection{Two distribution facts}
+Let $G=\mathrm{SL}_d(\R)$ and $X=G/\mathrm{SL}_d(\Z)$, the space of lattices of covolume one. Both facts below are known. Mixing is a case of the theorem of Howe and Moore \cite{HM}. Kleinbock and Margulis \cite[Section 1]{KM} recall the equidistribution of expanding translates. We give the short argument to specify all the uniformity used here.
+
+The quotient has a smooth invariant probability $\nu$. Indeed the left invariant volume on $G$ is also right invariant. Conjugation on matrices has determinant one and fixes the scalar summand. The stabilizer is discrete, so this volume descends locally. In the orthogonalization of columns $g=kan$, the factors are a rotation, a positive diagonal of determinant one and an upper unitriangular matrix. The volume is proportional to
+\[
+ dk\ \prod_{i<j}(a_i/a_j)\ \prod_{i<d}d\log a_i\ \prod_{i<j}dn_{ij}.
+\]
+Left rotations and right unitriangular translations remove dependence of the density on $k,n$. The latter translations have triangular Jacobian one. Right multiplication by a positive diagonal $b$ translates the log coordinates and acts on $n$ with Jacobian $\prod_{i<j} b_j/b_i$. This gives the formula.
+
+Choose a shortest nonzero vector, project the lattice perpendicular to it and repeat in the projection. Each choice is primitive and extends to a basis by the Euclidean algorithm. Thus the projection is again a lattice. Lift the choices, choosing signs for positive orientation. Subtract earlier columns in decreasing index order to obtain $|n_{ij}|\le1/2$. In the projection at step $i$, minimality gives $a_i^2\le a_{i+1}^2+n_{i,i+1}^2a_i^2$. Hence $r_i=a_i/a_{i+1}\le2/\sqrt3$. This region covers the quotient and has finite volume: the log ratios are linear coordinates and the diagonal factor is $\prod_{i<d}r_i^{i(d-i)}$. Partitioning into countably many injective chart pieces bounds the quotient volume by that of the region. Normalize it to one.
+
+\begin{lemma}\label{mix}
+The translations $g_t$ are mixing for $\nu$ as $t\to\infty$ or $t\to0$. For $c$ uniform on $Q$ and any fixed $\Lambda$, the laws of $g_tu_c\Lambda$ converge weakly to $\nu$ as $t\to\infty$.
+\end{lemma}
+\begin{proof}
+Use the unitary action $\pi(g)f(x)=f(g^{-1}x)$ on $L^2(X,\nu)$. Approximation by continuous functions of compact support gives strong continuity. For mean-zero $f$, let $w$ be any weak subsequential limit of $\pi(g_t)f$ as $t\to\infty$. Since $g_t^{-1}u_cg_t=u_{c/t}$, the norm of the change under $u_c$ tends to zero. Thus every $u_c$ fixes $w$.
+
+Order coordinates in each pair $(d,i)$ so that the known invariance is under upper shears $U(s)$. Denote lower shears by $B(s)$. For $r>0$,
+\[
+ U((r-1)/\delta) B(\delta) U((1/r-1)/\delta)
+ =\begin{pmatrix}r&0\\ \delta&1/r\end{pmatrix}.
+\]
+The norm of the change in $w$ on the left equals $\|\pi(B(\delta))w-w\|$. Let $\delta\to0$. The diagonal matrix fixes $w$. Conjugating $B(s)$ by it sends $s$ to $s/r^2$, so letting $r\to\infty$ gives invariance under $B(s)$. Commutators give the other elementary matrices, which generate $G$ by elimination.
+
+An invariant function is constant almost everywhere. Indeed Fubini gives $w(gx)=w(x)$ for almost every $g$ for almost every $x$. For fixed $x$ the orbit map is onto and locally a diffeomorphism. Thus $w=0$ by the mean condition. Every bounded sequence here has a weakly convergent subsequence, by diagonal extraction on a countable dense set. This proves convergence of correlations to the product of the means. Adjoints give the assertion at zero.
+
+To prove the second assertion, take an independent $h$ with smooth compactly supported probability density near the identity in the block upper triangular subgroup of block sizes $m,1$. The map $(h,c)\mapsto hu_c\Lambda$ is locally invertible: after left and right translation its tangent summands are the block upper triangular algebra and the bottom left block. Thus the law has an $L^1(\nu)$ density. Truncation and mixing give convergence after applying $g_t$ against bounded continuous tests.
+
+Conjugation $g_thg_t^{-1}$ preserves the diagonal blocks and divides the upper right block by $t$. For $t\ge1$ it therefore stays uniformly close to the identity as the support shrinks. Small left translates change a compactly supported continuous test uniformly little, by compactness of a fixed enlargement of its support. Shrink the support to get the desired convergence on such tests. Compact cutoffs and unit mass of the limit give weak convergence.
+\end{proof}
+
+\subsection{Choosing a finite list of useful sizes}
+Fix a source lattice $L$ and a target lattice $\Lambda$. We need local copies of the source in the target. Let $V$ be a small open coordinate ball about $L$ with null boundary and measure $b>0$.
+
+\begin{lemma}\label{list}
+From any unbounded subset of $(0,\infty)$, above any threshold, one can choose a finite list $U_1<\cdots<U_J$ as follows. Put $s_i=(U_i/T)^{1/(d+1)}$. Given $k\ge1$ and $\eps>0$, we can ensure $s_{i+1}\ge2s_i$ and, for all sufficiently large $T$, at least $k$ indices satisfy
+\[
+ g_{1/s_i}u_c\Lambda\in V
+\]
+at every $c\in Q$ except for a set of measure at most $\eps$.
+\end{lemma}
+\begin{proof}
+For $Y$ of law $\nu$ count the visits of $g_{U_i^{-1/(d+1)}}Y$ to $V$. Their expected number is $Jb$. By mixing, ratios between successive $U_i$ large enough give variance at most $J+\xi J^2$, for any fixed $\xi>0$. Indeed each off-diagonal covariance has absolute value at most $\xi$ by invariance. Take $Jb>2k$ and $4/(Jb^2)+4\xi/b^2<\eps/2$. Chebyshev bounds the probability of fewer than $k$ visits by $\eps/2$. The boundary of this event lies in finitely many translates of $\partial V$. Apply Lemma~\ref{mix} with $Y$ replaced by $g_{T^{1/(d+1)}}u_c\Lambda$. The list is fixed before this limit.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{compare} for the grid]
+Fix $\gamma,\eta,\rho$ as in the statement. Keep $\theta=\gamma^2/200$. If $V$ is small enough each lattice in $V$ is $hL$ with $h$ near the identity. For shifts $a,a'$ reduced in bounded fundamental parallelepipeds of $L,hL$, respectively, use
+\[
+ y\longmapsto hy+U^{-1/d}(a'-ha),\qquad y\in\R^d.
+\]
+This bijects the two shifted grids at parameter $U$. It takes $\W(\eta)$ into $\W(\theta)$ for all sufficiently large $U$, uniformly in the shifts. To see this, transform the normal $(p,-1)$ by $h^{-\mathsf T}$ and divide by the negative of its last component. This divisor stays positive. Strict inequalities remain strict regardless of their gaps. The offsets and heights vary uniformly little on the compact permitted ranges. Choose $V$ and the threshold using $\eta<\theta$.
+
+Choose the list of Lemma~\ref{list} among scales for which some shift gives normalized quantity at least $P^+(L,\eta)-\eps$. At each available center consider the closed cube $c+(1+\gamma)s_i Q$. Process sizes in decreasing order. At each size take a maximal disjoint selection avoiding earlier cubes. This terminates because at fixed $T$ the volumes have a positive lower bound in a bounded region.
+
+Let $D$ be the sum of selected volumes and $E$ the uncovered part of $Q$. Count pairs $(c,i)$ with $c\in E$ and $i$ available, integrating in $c$. The count is at least $k(|E|-\eps)$. Each candidate meets a selected cube of level $j\ge i$. Its center lies outside that selected cube but in its dilation by $1+2s_i/s_j$. The shell has volume at most
+\[
+ (3^m-1)(s_i/s_j)\,|\text{selected cube}|,
+\]
+by the chord bound for $(1+2r)^m$ on $[0,1]$. Since $\sum_{i\le j}s_i/s_j\le2$, we have
+\[
+ 1-D\le |E|\le\eps+2(3^m-1)D/k.
+\]
+This estimate does not deteriorate when $V$ is small.
+
+Transport each source configuration to the local grid at its selected center, then apply \eqref{par}. Lemma~\ref{join} and the union rule give the normalized lower bound
+\[
+ (1+\gamma)^{-m}D\,(P^+(L,\eta)-\eps)
+\]
+for every target shift and large $T$. We can replace the last factor by its positive part. Let $T\to\infty$, then $k\to\infty$ and $\eps\downarrow0$. Taking $F=\inf_{\Lambda,\rho}P^-(\Lambda,\rho)$ proves \eqref{comp}. Finiteness follows from Lemma~\ref{box}.
+
+For positivity fix $L=\Z^d$, $\gamma=1/2$ and one admissible $\eta$. At a sufficiently large fixed $U$ the source window admits the origin and the empty set. The transport above works at that $U$. For every fixed target lattice, Lemma~\ref{mix} gives at least $b/2$ base measure of available centers for large $T$. At this one size a maximal disjoint selection has triple dilates covering all available centers. Thus $D\ge b/(2\cdot3^m)$. Each selected cube contributes at least $\log 2$ for the log count or one for the maximum. Their number is $D(T/U)^\alpha/(1+\gamma)^m$. The resulting positive lower bound is independent of $\Lambda$ and $\rho$.
+\end{proof}
+
+\section{The supporting point and its slope}\label{contacts}
+We now return to the original coordinates. We need an upper bound that applies to the hull of a configuration even when that hull approaches a flat set. We retain the whole relation between points and supporting planes.
+
+Let $D$ be a nonempty compact convex subset of $K$. Cover the unit normals by $2d$ closed charts according to a signed coordinate of largest absolute value. In each chart choose orthonormal coordinates $(x,z)$ with normals positive multiples of $(p,-1)$, $|p_i|\le1$. Write $f(x)$ for the least $z$ over $x$ in $D$, extended by $+\infty$ off the projection. This is a closed convex function. The contact triples in this chart form the compact set
+\[
+ \{(x,f(x),p):p\in\partial f(x),\ |p_i|\le1\}.
+\]
+Here $p\in\partial f(x)$ means $f(x')\ge f(x)+p\cdot(x'-x)$ for all $x'$, with $f(x)$ finite. The supporting inequalities and compactness of $D$ give closedness directly.
+
+\subsection{A parameter with bounded distortion in both projections}
+The parameter used here is known. The passage from a contact $(x,p)$ to $x+p$ goes back to Minty \cite{Min}, and the map $X$ below is the proximal map of Moreau \cite{Moreau}. The quadratic expansion at almost every interior point is a theorem of Alexandrov \cite{Ale}. Alberti and Ambrosio \cite[Theorem 7.10]{AA} recover it through Minty's correspondence. We give a short proof because we need the expansion on the parameter set.
+
+For $y\in\R^m$ let $X(y)$ minimize $f(u)+|u-y|^2/2$ and set $P(y)=y-X(y)$. The minimum exists by compactness and is unique by strict convexity. Equivalently $P(y)\in\partial f(X(y))$: compare with points a fraction of the way to any competitor and let the fraction decrease to zero. The converse follows by completing the square. Thus $y=x+p$ specifies the contact. The supporting inequalities at two parameters give, with differences taken from the first to the second,
+\begin{equation}\label{lip}
+ 0\le \Delta f(X)-P\cdot\Delta X\le\Delta P\cdot\Delta X,
+ \qquad |\Delta X|^2+|\Delta P|^2\le|\Delta y|^2.
+\end{equation}
+In particular the parametrization is continuous, including the height. Let $Y$ be the compact set of parameters of this chart.
+
+We recall the parts of Lipschitz differentiation and change of area that we need. They are standard \cite[Chapter 3]{EG}. For a Lipschitz map $B$ on an open subset of $\R^m$ with values in $\R^k$, $k\ge m$, put $J_B=\sqrt{\det(DB^{\mathsf T}DB)}$ at differentiability points. Normalize $\HH^m$ to be ordinary volume on planes.
+
+First, $B$ is differentiable almost everywhere. Along lines in any fixed unit direction, absolute continuity and Fubini give directional derivatives almost everywhere. Integration by parts on these lines identifies them with weak directional derivatives. Thus for a countable dense set of directions, including the coordinate directions, they agree simultaneously almost everywhere with the same linear map applied to those directions. The difference quotients at fixed radius are uniformly Lipschitz in direction. Approximation by finite nets gives uniform convergence in direction, which proves differentiability.
+
+Second, null sets and the set of rank less than $m$ have null images. On any measurable set $E$ where $B$ is injective,
+\[
+ \HH^m(B(E))=\int_E J_B.
+\]
+To see this, work on bounded subsets and then exhaust. A Lipschitz map multiplies Hausdorff measure by at most its Lipschitz constant to the power $m$, directly by covers. This handles null sets and gives measurability of images by compact exhaustion up to a null set.
+
+For each $0<\eps<1$, partition the differentiability set into countably many measurable pieces with a fixed matrix $A$ on each, so that
+\[
+ \|DB(x)-A\|\le\eps,\qquad
+ |B(y)-B(x)-A(y-x)|\le2\eps|y-x|
+\]
+on each piece. Use a countable $\eps$-net of derivative values, group by radii $1/j$ on which the linear approximation has error ratio at most $\eps$, then cut into cubes of diameter below $1/j$. Continuity permits a countable dense test for the radii. Take disjoint differences to resolve overlaps.
+
+On the deficient-rank set choose $A$ of deficient rank. Stretch each piece along the right singular directions by the factors $s_i+2\eps$, with $s_i$ the singular values of $A$. The map from this stretched piece to its image is at most 2-Lipschitz by the displayed inequality. The stretching determinant is $O(\eps)$ since one $s_i$ is zero and all are bounded. Sum and let $\eps$ tend to zero.
+
+On the set of least singular value at least $\tau>0$ choose $A$ from that set and $\eps<\tau/4$. Distances after $B$ are between $1\pm2\eps/\tau$ times distances after $A$. Hence each piece maps injectively, with image measure between $(1\pm2\eps/\tau)^m$ times its volume multiplied by $\sqrt{\det(A^{\mathsf T}A)}$. On an injective set these measures add. Uniform continuity of the matrix factor on bounded sets gives the integral formula as $\eps\downarrow0$, then $\tau\downarrow0$. The same countable pieces show that the inverse image of a null set on the full-rank part is null, without global injectivity.
+
+We apply these facts to $X$ and $P$, which are globally 1-Lipschitz by \eqref{lip}.
+
+\begin{lemma}\label{hess}
+Almost everywhere $G=DX(y)$ exists, is symmetric and satisfies $0\le G\le I$. Where these conclusions hold and $G$ is invertible, $x=X(y)$ is interior to the domain and has unique subgradient $p=P(y)$. There
+\begin{align}
+ f(x+h)&=f(x)+p\cdot h+\tfrac12 h^{\mathsf T}Hh+o(|h|^2),\label{quad}\\
+ p'&=p+Hh+o(|h|)\qquad(p'\in\partial f(x+h)),\qquad H=G^{-1}-I.\label{slp}
+\end{align}
+Almost every interior base point admits this expansion.
+\end{lemma}
+\begin{proof}
+The minimum value has gradient $P$: using each minimizer at the other parameter bounds its increment between the two linear predictions up to $|\Delta y|^2/2$. Thus $X$ is also a gradient. Its derivative is symmetric almost everywhere since Lipschitz weak derivatives agree almost everywhere with classical derivatives and mixed distributional derivatives commute. Monotonicity of both $X$ and $P$ in \eqref{lip} gives the operator bounds.
+
+If two subgradients existed, $X$ would be constant on a nontrivial segment from $y$, contradicting invertibility. At a boundary point of the domain one could add a supporting normal to the subgradient. Thus $x$ is interior. Subgradients nearby are bounded by the oscillation on an interior ball divided by a fixed smaller radius, by testing along each direction. They converge to $p$ by uniqueness and the closed subgradient graph. For $k=h+p'-p$ we have $h=Gk+o(|k|)$. Hence $|k|=O(|h|)$ and \eqref{slp} follows uniformly over the subgradients. Integrate along the segment: the restriction of $f$ is locally Lipschitz and wherever its derivative exists it equals the scalar product of any subgradient with the direction. This proves \eqref{quad}.
+
+Every interior point admits a subgradient by separation. The null image assertions for $X$ show that the images of the exceptional and singular parameter sets are null. This proves the last assertion.
+\end{proof}
+
+\subsection{The density on the parameter set}
+Set the following function to zero off $Y$ and at exceptional parameters:
+\begin{equation}\label{density}
+ J(y)=(\det G)^{d/(d+1)}(\det(I-G))^{1/(d+1)}.
+\end{equation}
+This is a bounded measurable function. At invertible $G$ it equals $\det G\,(\det H)^{1/(d+1)}$. On the set of these parameters $X$ is injective by uniqueness of the subgradient. By the area formula on injective sets, its integral is the integral of $(\det H)^{1/(d+1)}dx$ in the chart. A tie between charts requires some $|P_i|=1$. Since $DP=I-G$, the inverse image assertion for $P$ shows that the set of such parameters with $\det(I-G)>0$ is null. The remaining ties have density zero.
+
+For a body the sum of these integrals is precisely $\Om(D)$. Here are details of the identification. Near each boundary point an inward direction toward an interior ball gives a graph over an open base. Indeed the projection of that ball contains a neighborhood of the projected point, and the upper endpoints stay separated from the lower graph locally. Convexity makes the lower graph locally Lipschitz. Countably many such patches suffice. Lemma~\ref{hess} therefore gives quadratic expansions and unique normals at almost every surface point. At a point of unique normal, any chart with a nonzero normal component in the vertical direction and the correct sign has interior projection. Otherwise a horizontal supporting normal exists too.
+
+In \eqref{quad} the tangent metric is $I+pp^{\mathsf T}$ and the second form in the positive convention is $H/\sqrt{1+|p|^2}$. These forms agree under changes of graph coordinates: projection between the two tangent bases has invertible linear part, and the normal component of the displacement is quadratic. Substitution of the inverse linear part in this quadratic term changes it only by $o(|h|^2)$. Thus the determinant ratio defining generalized Gauss curvature is $\det H/(1+|p|^2)^{(d+1)/2}$. Multiplying its $1/(d+1)$ power by the graph area element $\sqrt{1+|p|^2}\,dx$ gives the claimed density.
+
+If $D$ has empty interior, either the projection has measure zero or the graph lies in an affine hyperplane over a full-dimensional base. In the latter case $H=0$ almost everywhere in its interior. Thus the sum is zero. Set $\Om(D)=0$ in this case. The parameter sets all lie in bounded boxes depending only on $K$, so $A(K)<\infty$. An interior ball gives $A(K)>0$. Dilation by $r$ multiplies $\Om$ by $r^{d\alpha}$, by the graph formula.
+
+\section{Upper bound near a given hull}\label{upper}
+The family $\mathcal K(K)$ of nonempty compact convex subsets of $K$ is compact in Hausdorff distance. Indeed finite nets of $K$ give finite nets of compact sets. A Cauchy sequence converges to the set of limits of convergent subsequences of its points, and convexity passes to the limit. For a family $\mathcal U$ of hulls use $S_T[\mathcal U]$ for the quantity restricted to configurations with hull in $\mathcal U$, including the empty choice by convention.
+
+\begin{proposition}\label{up}
+For each $D\in\mathcal K(K)$ and $\eps>0$ there is an open neighborhood $\mathcal U$ of $D$ such that
+\[
+ \limsup_{T\to\infty}\sup_v T^{-\alpha}S_T[\mathcal U]\le F\Om(D)+\eps.
+\]
+\end{proposition}
+
+\begin{proof}
+We cover the contact triples of $D$ in each chart by finitely many open sets. A local test requires every point to admit a strictly exposing slope with triple in the open set. All these tests are Borel, since for an open set and strict inequalities rational slopes suffice. Call the upper limit of the normalized local quantity its cost. We show how to cover the triples for cost arbitrarily close to $F\int J$.
+
+\subsection*{A bound at every parameter}
+Over $y+\ell Q$, \eqref{lip} bounds the horizontal displacement by $O(\ell)$ and the height after subtracting the tangent plane by $O(\ell^2)$. Enlarge these bounds with strict slack. The open box in point space, with slopes unrestricted, has cost at most $C\ell^m$ by Lemma~\ref{box}, since $(m+2)\alpha=m$. If $G$ exists and is singular, the width in a direction perpendicular to its image is $o(\ell)$. A positive width still $o(\ell)$ with strict slack gives cost $o(\ell^m)$.
+
+\subsection*{The box at an invertible parameter}
+Write $x=X(y)$ and $p=P(y)$. Take $B=H$ for $H>0$ and $B=H+\tau I$ otherwise, with $\tau>0$. Write $b=\sqrt{\det B}$. Use the parameter box and point coordinates
+\begin{align*}
+ R_y&=y+\ell G^{-1}B^{-1/2}Q,\\
+ \xi&=B^{1/2}(x'-x)/\ell,\qquad
+ \zeta=(z'-f(x)-p\cdot(x'-x))/\ell^2.
+\end{align*}
+The new slope is $B^{-1/2}(p'-p)/\ell$. Uniformly over the closed box we have $\xi\in Q+o(1)$ by differentiation of $X$, and
+\[
+ \zeta=\tfrac12\xi^{\mathsf T}B^{-1/2}HB^{-1/2}\xi+o(1)
+\]
+by \eqref{quad}. The volume factor from normalized to original points and its relation to the parameter volume are
+\begin{equation}\label{factor}
+ a=\ell^{d+1}/b,\qquad |R_y|=\ell^m/(b\det G),\qquad
+ a^\alpha/|R_y|=b^{1-\alpha}\det G.
+\end{equation}
+For singular $H$ the normalized points fit strictly inside a box depending only on dimension since $B^{-1/2}HB^{-1/2}\le I$. Lemma~\ref{box} bounds the cost divided by $|R_y|$ by $C b^{1-\alpha}\det G$. First choose $\tau$ small to make this arbitrarily small, then $\ell$ small.
+
+For $H>0$ the new slope is $\xi+o(1)$ by \eqref{slp}. Thus for any fixed $\eta>0$ the bounds in \eqref{test} and the slope bound in \eqref{strict} hold with slack for small $\ell$. Take the open triple set given by these strict bounds. The affine map preserves the exposing inequalities. In normalized coordinates the parameter is $U=Ta$. If the linear map to normalized coordinates is $B_0$, the lattice becomes $a^{1/d}B_0\Lambda$ in chart coordinates, of covolume one. Translations only change the shift.
+
+By Proposition~\ref{compare}, for $\eta<\gamma^2/400$ the cost per parameter volume is at most
+\[
+ (1+\gamma)^m F b^{1-\alpha}\det G=(1+\gamma)^m F J(y).
+\]
+The crucial order is $\gamma$, then $\eta$, then the box, then the limit in $T$. The comparison works at the same tolerance for every fixed resulting lattice. We never require a bound uniform over box shapes at finite $T$.
+
+\subsection*{Passing to a finite cover}
+Fix $\delta>0$. At almost every $y\in Y$ the preceding boxes have arbitrarily small sizes and cost at most $(FJ(y)+\delta)|R_y|$. Here we also denote the cubes from the first case by $R_y$. At a Lebesgue point of $J$ we can require
+\[
+ FJ(y)|R_y|\le F\int_{R_y}J+\delta|R_y|.
+\]
+Indeed the shape is fixed at the given center, so differentiation on balls suffices. Discard a set of measure less than $\delta$ to bound the eccentricities uniformly. This is possible by restricting the positive eigenvalues of $G$ in the invertible case and of $H$ in the definite case away from zero. In the singular $H$ case one can take a common small $\tau$ after this restriction, since $H$ is then bounded. Keep all boxes in a fixed bounded region.
+
+For clarity, select disjoint closed boxes successively, each of diameter at least half the supremum still available. If infinitely many are selected, their diameters tend to zero by bounded eccentricity and disjointness. A center left uncovered can choose a candidate disjoint from any finite prefix. It must eventually meet a selected box at least half its diameter. Thus the remaining centers lie in balls about the tail boxes with radii three times their diameters. The sum of those ball volumes tends to zero. If selection terminates no eligible center remains uncovered. This argument also applies below to boxes with other fixed shapes of bounded eccentricity.
+
+Keep a finite selection leaving less than $2\delta$ of $Y$ uncovered. Cover the remainder by open cubes of total volume less than $3\delta$ by outer measure. Recenter cubes meeting $Y$ at points there and triple their sides. The crude estimate gives total additional cost $O(\delta)$. We now have open sets covering all triples. Compactness reduces the list to finitely many. Disjointness of the original parameter boxes bounds the total cost by $F\int J+O(\delta)$.
+
+\subsection*{Nearby hulls}
+Repeat this in all charts. For all hulls sufficiently close to $D$, every contact triple in each closed chart belongs to its open cover. Otherwise a convergent subsequence of offending triples would give a contact of $D$ outside the cover, since supporting inequalities pass to Hausdorff limits. Every vertex of a finite hull admits a strictly exposing normal by separation from the other points. Assign each vertex to a chart and one open set containing its triple. Deleting other points preserves the inequality. The upper sum rule of Section~\ref{rules} and the density identity give the result as $\delta$ decreases.
+\end{proof}
+
+\section{Packing a prescribed surface}\label{packing}
+The preceding boxes only bounded the number of possibilities. To attain the same constant we must ensure that each chosen point remains a vertex after all boxes are joined.
+
+\begin{proposition}\label{low}
+For any convex body $D\subset K$ and open neighborhood $\mathcal U$ of $D$,
+\[
+ \liminf_{T\to\infty}\inf_v T^{-\alpha}S_T[\mathcal U]\ge F\Om(D).
+\]
+The configurations used for the bound can all have full-dimensional hulls.
+\end{proposition}
+\begin{proof}
+Contract $D$ slightly toward an interior point of $K$. Its affine area tends to the original one, so we can suppose $D\subset\inter K$. We first describe how to control the hull by a fixed number of additional points.
+
+\subsection*{Marks and regular pieces}
+Choose a finite net of unit directions fine enough that matching the support values within a sufficiently small error forces a hull in $\mathcal U$. Indeed all support functions on $K$ have a common Lipschitz bound $\max_{x\in K}|x|$. Uniform support distance equals Hausdorff distance by separation. Approximate $D$ from outside by the intersection of the supporting halfspaces at this net, or equivalently use the net to bound errors from both sides.
+
+In each of these direction neighborhoods choose a direction with a unique contact on $D$. Such directions are dense because the convex support function is Lipschitz and differentiable almost everywhere in $\R^d$. At a differentiability point all maximizing points equal its gradient. Keep only distinct contact points, called marks, and choose one exposing normal for each. Their hull already approximates $D$ by the net estimate. Choose errors small enough that small perturbations still suffice, and that every resulting hull has interior. This last condition follows by taking the support error less than the inradius. Additional points sufficiently near $D$ do not spoil either assertion.
+
+The affine area measure has no atoms by its graph formula. Remove small neighborhoods of the marks losing arbitrarily little mass. On the remaining surface retain finitely many disjoint compact pieces in the interiors of the normal charts. Lose at most another prescribed $\eps$ of mass. In each piece the base points satisfy \eqref{quad}, the slopes and Hessians are continuous on the piece and
+\[
+ cI\le H\le CI,\qquad |f(u)-Q_x(u)|\le \sigma(|u-x|)|u-x|^2,
+ \qquad \sigma(r)\longrightarrow0\quad(r\downarrow0),
+\]
+where $Q_x$ is the quadratic polynomial in \eqref{quad}. To obtain these pieces, use the zero mass of chart ties and of $\det H=0$, then exhaust by bounds on eigenvalues and distance from the projection boundary. Apply Lusin's theorem and Egorov's theorem to the derivatives and to the supremum of the Taylor error ratio on balls of radius $1/j$. The latter is measurable by taking rational test points in the open base. Inner regularity gives the compact pieces. Take a common nondecreasing error bound. At every such center the tangent plane meets $D$ only there. Another contact gives a segment of equality, contrary to the positive quadratic term.
+
+\subsection*{Actual boxes}
+On each piece fix $0<\gamma<1$. At a center $x_i$ use the normalized coordinates of Section~\ref{upper} with $B=H_i=H(x_i)$ and scale $\ell_i$. In the base select disjoint padded boxes
+\[
+ R_i^+=x_i+(1+\gamma)\ell_iH_i^{-1/2}Q,
+ \qquad a_i=\ell_i^{d+1}/\sqrt{\det H_i}.
+\]
+The identity needed for the lower bound is
+\[
+ a_i^\alpha=(1+\gamma)^{-m}\phi(x_i)|R_i^+|,
+ \qquad \phi=(\det H)^{1/(d+1)}.
+\]
+For any prescribed upper bound on sizes we can choose finitely many boxes with
+\begin{equation}\label{pack}
+ \sum_i a_i^\alpha\ge (1+\gamma)^{-m}(\text{retained affine area}-\eps).
+\end{equation}
+Indeed apply the disjoint selection argument in Proposition~\ref{up} on each base piece. Keep a finite portion covering all but an arbitrarily small measure. Uniform continuity of $\phi$ on the piece bounds its integral on the covered part by the sum of central values times the box volumes plus an arbitrarily small error.
+
+\subsection*{Why the supports survive}
+Insert arbitrary configurations passing $\W(\eta)$ in the normalized coordinates, with $\eta<\gamma/2$ to be chosen. For a point $(u_i,z_i)$ and its physical slope $p_i'$ we have
+\begin{align*}
+ |u_i-x_i|&\le C_0\ell_i, &|z_i-Q_{x_i}(u_i)|&\le\eta\ell_i^2,\\
+ |p_i'-\nabla Q_{x_i}(u_i)|&\le C_0\eta\ell_i.
+\end{align*}
+Take two boxes in the same piece. The distance from the smaller concentric region of factor $1+\eta$ to the outside of $R_i^+$ is at least $(\gamma-\eta)\ell_i/(2\sqrt C)$. Therefore
+\[
+ h=|u_j-u_i|\ge c_0\gamma\max(\ell_i,\ell_j),\qquad
+ |u_j-x_i|\le C_\gamma h.
+\]
+For small $h$, compare both heights to the single polynomial $Q_{x_i}$. At $u_j$ first compare $z_j$ with $Q_{x_j}(u_j)$, then with $f(u_j)$, then with $Q_{x_i}(u_j)$. The error is bounded by
+\[
+ \eta\ell_j^2+\sigma(C_\gamma h)(|u_j-x_j|^2+|u_j-x_i|^2).
+\]
+The exact quadratic gap and the two errors at $i$ now give
+\[
+ z_j-z_i-p_i'\cdot(u_j-u_i)
+ \ge h^2\big[c/2-C'_\gamma(\eta+\sigma(C_\gamma h))\big].
+\]
+First take $\eta$ small and then choose a distance cutoff giving a positive bracket. The same bound holds in the other direction. No Taylor estimate centered at an inserted point is needed.
+
+Above the cutoff the centers stay separated by at least half the cutoff for small enough sizes. Distinct compact pieces and the marks are already separated. On these compact sets of pairs the gaps at the centers, in unit normal coordinates, have positive minimum by strict exposure and continuity. All inserted points and normals converge uniformly to their center data as the size bound decreases. This proves the remaining strict inequalities, also for one point in each sufficiently small ball about a mark using its fixed normal. Within a box strictness follows from the test itself. The same separation ensures disjoint point regions and containment in $K$.
+
+\subsection*{Adding the contributions}
+Choose the finite packing after the preceding size restrictions. Place exactly one point in each mark ball. In the volume sum a ball of volume $w$ gives factor $Tw$ and hence negligible logarithm after normalization. On the grid every shift meets each ball for large $T$ since a fundamental cell has diameter $O_\Lambda(T^{-1/d})$. Fix one such point in each. The union has the required hull by construction.
+
+For box $i$ the parameter is $Ta_i$ and the transformed lattice is fixed. Proposition~\ref{compare} gives a lower limit at least $a_i^\alpha F$ in the original normalization, uniformly in shifts. The disjoint union rule adds these finitely many bounds. Use \eqref{pack}, then let the packing loss, padding and discarded mass decrease to zero. This proves the proposition.
+\end{proof}
+
+\section{From hulls to the two limits}
+\begin{proof}[Proof of Theorem~\ref{grid} and the volume sum limit]
+Apply Proposition~\ref{up} to a finite neighborhood cover of $\mathcal K(K)$. The log of a sum of $r$ positive terms exceeds their greatest log by at most $\log r$. For the greatest size take the maximum directly. Proposition~\ref{low} at any body gives the reverse bound after taking the supremum. Thus in all three cases
+\begin{equation}\label{pressure}
+ T^{-\alpha}S_T(K)\longrightarrow F A(K).
+\end{equation}
+The lower bound uses full-dimensional hulls. The empty set in the grid sum does not change the limit since the log count grows at a positive rate. This proves Theorem~\ref{grid}.
+
+The upper semicontinuity of affine surface area is due to Lutwak \cite{Lut}. Propositions~\ref{up} and~\ref{low} also give it, without assuming existence of a maximizer. Tamez \cite{Tsample} derives it from his two bounds in the same way. Indeed for $D'\in\mathcal U$ of Proposition~\ref{up}, apply Proposition~\ref{low} at $D'$ with this same neighborhood if $D'$ has interior. It gives $C_d\Om(D')\le C_d\Om(D)+\eps$. For thin $D'$ the inequality holds by definition. Compactness and positivity now give a maximizing body.
+\end{proof}
+
+\subsection{Recovering every coefficient}
+The volume sum does not constrain the number of points. A sharp sum estimate alone need not give sharp individual coefficients. The extra fact we use is that projections onto fewer sample slots preserve acceptance.
+
+\begin{lemma}\label{delete}
+Let $b_n$ be the integral of a symmetric indicator on $n$ copies of a finite measure space. Suppose deleting any point of an accepted tuple gives an accepted tuple. Put $b_0=1$. If
+\[
+ \log Z(t)=\log\sum_{n\ge0}\frac{b_nt^n}{n!}\sim B t^\alpha,
+ \qquad B>0,\quad 0<\alpha<1,
+\]
+then $n^{\beta-1}b_n^{1/n}\to e^{\beta-1}(\alpha B)^\beta$.
+\end{lemma}
+\begin{proof}
+First $b_{n+1}\le b_n^{(n+1)/n}$. This is an inequality of the type of Han \cite{Han}. Indeed the indicator is at most $\prod_{i=1}^{n+1} g_i^{1/n}$, where $g_i$ tests the tuple omitting slot $i$. Integrate one variable at a time. Exactly $n$ factors involve that variable. H\"older with equal exponents $n$ replaces each of those $g_i$ by its integral in that variable, still raised to $1/n$. Iteration gives the bound. Hence $b_n^{1/n}$ is nonincreasing. No $b_n$ vanishes since then the sum is a polynomial.
+
+Taking $t=(n/(\alpha B))^\beta$ in $b_n\le n!Z(t)t^{-n}$ and using Stirling gives
+\[
+ \limsup_n\big[(\beta-1)\log n+n^{-1}\log b_n\big]
+ \le \beta-1+\beta\log(\alpha B).
+\]
+For the other direction assign probability $b_jt^j/(j!Z(t))$ to $j$. Its log moment generating function at $s$, divided by $t^\alpha$, tends to $B(e^{\alpha s}-1)$. Its derivative at zero in the limiting expression is $\alpha B$. For fixed $\delta>0$ the probability of $|j/t^\alpha-\alpha B|>\delta$ decays exponentially in $t^\alpha$. Indeed for the upper tail take small $s>0$ so that $B(e^{\alpha s}-1)-s(\alpha B+\delta)<0$ and use Markov's inequality. Use small negative $s$ for the other tail.
+
+Fix $0<r<1$ and set $t=((1+r)n/(\alpha B))^\beta$. Taking $\delta=r\alpha B/(1+r)$ shows that some $j\in[n,(1+2r)n]$ has probability at least $1/(2(2rn+2))$ for large $n$. By monotonicity and Stirling,
+\begin{align*}
+ (\beta-1)\log n+\tfrac1n\log b_n
+ &\ge (\beta-1)\log n+\tfrac1j\log b_j\\
+ &\ge \log(j/n)-1+\beta\log\frac{\alpha B}{1+r}
+       +\frac{\beta(1+r)n}{j}+o(1).
+\end{align*}
+The error is uniform in this interval for fixed $r$. Let $n\to\infty$ and then $r\downarrow0$. This gives the matching lower bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{sample}]
+Use Lebesgue measure on $K$. Every subset of a vertex set remains in convex position, so Lemma~\ref{delete} applies to $b_n=|K|^np_n(K)$. By \eqref{pressure}, $B=C_d A(K)$. Since $\beta-1=2/(d-1)$, the required constant is
+\[
+ c_d=e^{\beta-1}(\alpha C_d)^\beta.\qedhere
+\]
+\end{proof}
+
+\section{Planar normalizations}\label{plane}
+We check both scales directly. The following finite formulas and planar asymptotics are classical. They are not inputs to the higher-dimensional argument.
+
+\subsection{Two maximizing curves}
+For a convex arc whose oriented tangent turns between successive directions $u,v$ making an angle less than $\pi$, write the displacement as $au+bv$. Its affine length cubed is at most $4ab|\det(u,v)|$. Indeed in the basis $u,v$ it is a convex increasing graph apart from possible terminal vertical and initial horizontal segments. Write $t$ for its nondecreasing slope. The affine length in this basis is $\int (t')^{1/3}dx$. The change of basis multiplies length by $|\det(u,v)|^{1/3}$, by the determinant of the velocity and acceleration. For $\lambda>0$, H\"older gives
+\[
+ \left(\int(t')^{1/3}dx\right)^3
+ \le \left(\int(1+\lambda t)dx\right)^2\int\frac{t'}{(1+\lambda t)^2}dx
+ \le (a+\lambda b)^2/\lambda.
+\]
+The last integral is bounded by the variation of $t/(1+\lambda t)$, even for a singular slope measure. Take $\lambda=a/b$ when both are positive. Otherwise the arc is straight. The quadratic arc $(2s-s^2)au+s^2bv$, $0\le s\le1$, attains equality by differentiation.
+
+For the unit square cut an inner body's boundary at the four coordinate supports in order. The tangent turns in the corresponding quadrants. The sum of the four values $a+b$ is twice the sum of the widths, at most four. Since $4ab\le(a+b)^2$, concavity gives total length at most four. For the standard triangle with vertices $(0,0),(1,0),(0,1)$ first tighten its three sides to support the inner body. The resulting triangle is a translate of a copy of ratio $h\le1$. Cut at the three contacts. Take $u,v$ to be consecutive oriented side vectors of the original triangle. Their determinant has absolute value one. The coefficients $a,b$ measure the two portions from a contact to the intervening corner and on to the next contact. Their sum over all arcs is $3h$. Thus the bound is $3h^{2/3}$. Flat faces can be split at any contact point in both arguments.
+
+In each original polygon join consecutive side midpoints by the quadratic arc with the intervening corner as middle control point. Each arc lies in its corner triangle. The tangents agree at joins and turn monotonically through one full turn, so the curves bound convex bodies. These attain the bounds. Thus $A^3$ equals $64$ for the square and $27$ for the standard triangle of area $1/2$.
+
+\subsection{Sampling}
+Valtr's probabilities for a parallelogram and a triangle, respectively, are \cite{Val,Tri,B99}
+\[
+ \frac{\binom{2n-2}{n-1}^2}{(n!)^2},\qquad
+ \frac{2^n(3n-3)!}{(2n)!((n-1)!)^3}.
+\]
+Stirling gives $16e^2$ and $27e^2/2$ for the limits of $n^2p_n^{1/n}$. Both yield $c_2=e^2/4$, as in \cite{B99}, and $C_2=3\cdot4^{-1/3}$.
+
+\subsection{Grid polygons}
+Here we derive the square count to check the exponent and factor of two in the polygon normalization of \cite{Poly,Ver,Sin}. Work in $[0,n]^2$ with integer vertices. Put $c=\zeta(3)/\zeta(2)$. In one open quadrant choose one nonnegative integer multiplicity for each primitive direction. Let $X,Y$ be the sums of the absolute horizontal and vertical components. The partition sum with weight $e^{-sX-tY}$ is
+\[
+ G(s,t)=\prod_{i,j\ge1,\ (i,j)=1}(1-e^{-si-tj})^{-1}.
+\]
+The product converges by summability of the exponentials. For fixed $a,b>0$,
+\[
+ \lim_{u\downarrow0} u^2\log G(au,bu)=\frac c{ab}.
+\]
+Indeed expand the logarithm and insert $\sum_{l\mid i,\ l\mid j}\mu(l)$ for coprimality, with $\mu$ the M\"obius function. The summand after geometric summation is
+\[
+ \frac{u^2\mu(l)}{k(e^{aukl}-1)(e^{bukl}-1)},\qquad k,l\ge1.
+\]
+Its absolute value is bounded by $1/(ab k^3 l^2)$. Dominated convergence and $\sum\mu(l)/l^2=1/\zeta(2)$ give the limit.
+
+The counterclockwise edges determine the polygon up to translation by sorting their directions. Total absolute displacement is at most $4n$ in the sum of both coordinates. The four axial lengths and the starting vertex cost at most $(n+1)^6$ choices. Thus the polygon count is at most $(n+1)^6e^{4un}G(u,u)^4$. Take $u=(2c/n)^{1/3}$ to get log count at most $(6(2c)^{1/3}+o(1))n^{2/3}$.
+
+For the lower bound fix $0<\delta<1/4$ and take $u=(2c/((1-\delta)n))^{1/3}$. Choose four quadrant lists independently with the normalized weights at $(u,u)$. For one list the log moment generating function of $uX$ at $r<1$, multiplied by $u^2$, tends to $c((1-r)^{-1}-1)$. Its derivative in the limiting expression at zero is $c$. The two exponential tail bounds as in Lemma~\ref{delete} give $u^3X\to c$ in probability, and likewise for $Y$. With probability tending to one all eight sums lie between $(1-2\delta)n/2$ and $n/2$.
+
+For each such choice the positive and negative totals in each coordinate are separately at most $n$. Add an axial edge for each nonzero imbalance to close the path. This raises the smaller total only to the larger. Sort all edges by angle. For each edge the changes in the left normal coordinate along the remaining path are positive, then possibly zero, then negative, with total zero. Both signs occur since the directions span the plane. Thus every other vertex lies strictly to its left. The polygon has both widths at most $n$ and can be translated to coordinate minima zero. Its nonaxial edges recover the lists. Each good choice has probability at most $e^{-4u(1-2\delta)n}/G(u,u)^4$. The resulting logarithmic lower bound is $4\log G(u,u)+4u(1-2\delta)n+o(1)$. Letting $\delta\downarrow0$ after the limit gives the upper coefficient. Since $T=n^2$ and $A=4$, we obtain
+\[
+ L_2=3\left(\frac{\zeta(3)}{4\zeta(2)}\right)^{1/3}.
+\]
+
+\section*{Acknowledgments}
+This work was produced with material assistance from Beyond, a research system operated by Nth Research Collective. Beyond assisted with the literature search, the development and checking of the proofs and the text. The author accepts full responsibility for all mathematical claims and proofs. This preprint has not been peer reviewed.
+
+\begin{thebibliography}{99}
+\bibitem{AA} G. Alberti and L. Ambrosio, A geometrical approach to monotone functions in $\R^n$, \emph{Math. Z.} 230 (1999), 259--316.
+\bibitem{Ale} A. D. Alexandrov, Almost everywhere existence of the second differential of a convex function and some properties of convex surfaces connected with it, \emph{Leningrad Univ. Ann. (Math. Ser.)} 6 (1939), 3--35 (in Russian).
+\bibitem{And} G. E. Andrews, A lower bound for the volume of strictly convex bodies with many boundary lattice points, \emph{Trans. Amer. Math. Soc.} 106 (1963), 270--279.
+\bibitem{BL} I. B\'ar\'any and D. G. Larman, The convex hull of the integer points in a large ball, \emph{Math. Ann.} 312 (1998), 167--181.
+\bibitem{EG} L. C. Evans and R. F. Gariepy, \emph{Measure Theory and Fine Properties of Functions}, CRC Press, Boca Raton, 1992.
+\bibitem{Han} T. S. Han, Nonnegative entropy measures of multivariate symmetric correlations, \emph{Inform. and Control} 36 (1978), 133--156.
+\bibitem{HM} R. E. Howe and C. C. Moore, Asymptotic properties of unitary representations, \emph{J. Funct. Anal.} 32 (1979), 72--96.
+\bibitem{KM} D. Y. Kleinbock and G. A. Margulis, On effective equidistribution of expanding translates of certain orbits in the space of lattices, arXiv:math/0702433v4.
+\bibitem{Lut} E. Lutwak, Extended affine surface area, \emph{Adv. Math.} 85 (1991), 39--68.
+\bibitem{Min} G. J. Minty, Monotone (nonlinear) operators in Hilbert space, \emph{Duke Math. J.} 29 (1962), 341--346.
+\bibitem{Moreau} J.-J. Moreau, Proximit\'e et dualit\'e dans un espace hilbertien, \emph{Bull. Soc. Math. France} 93 (1965), 273--299.
+\bibitem{ICM} I. B\'ar\'any, Random points, convex bodies, lattices, \emph{Proceedings of the International Congress of Mathematicians}, Beijing, vol. III (2002), arXiv:math/0304462.
+\bibitem{BP} I. B\'ar\'any and M. Prodromou, On maximal convex lattice polygons inscribed in a plane convex set, \emph{Israel J. Math.} 154 (2006), 337--360.
+\bibitem{Mor} L. Morin, Probability that $n$ points are in convex position in a general convex polygon: asymptotic results, arXiv:2410.11706v2.
+\bibitem{Tsample} D. Tamez, \emph{The limit law for random points in convex position}, 20 December 2026. \href{https://github.com/1Tamez1/mathematical-results/blob/d932f24c73f45498bf59470ebf22814df3ff7f70/results/barany-convex-position-limit/manuscript/main.tex}{GitHub, 1Tamez1/mathematical-results, d932f24c73}.
+\bibitem{Tgrid} D. Tamez, \emph{Uniqueness of the maximal affine body in dimension three, and limit shapes of random points and lattice polytopes}, 20 December 2026. \href{https://github.com/1Tamez1/mathematical-results/blob/956a67ed26ca429cd7567d928da7fccdc9355022/results/affine-surface-area-maximizer-3d/manuscript/main.tex}{GitHub, 1Tamez1/mathematical-results, 956a67ed26}.
+\bibitem{Tglobal} D. Tamez, \emph{Note LatticeGlobal. All lattice polytopes and the enclosed affine-area law}, with the companion \emph{Note LatticeLocal. Local pressure for all lattice polytopes}, 20 December 2026. \href{https://github.com/1Tamez1/mathematical-results/blob/956a67ed26ca429cd7567d928da7fccdc9355022/results/affine-surface-area-maximizer-4-cube/supplement/LatticeGlobal.md}{GitHub, 1Tamez1/mathematical-results, 956a67ed26}.
+\bibitem{Poly} I. B\'ar\'any, The limit shape of convex lattice polygons, \emph{Discrete Comput. Geom.} 13 (1995), 279--295.
+\bibitem{B99} I. B\'ar\'any, Sylvester's question: the probability that $n$ points are in convex position, \emph{Ann. Probab.} 27 (1999), 2020--2034.
+\bibitem{B01} I. B\'ar\'any, A note on Sylvester's four-point problem, \emph{Studia Sci. Math. Hungar.} 38 (2001), 73--77.
+\bibitem{BV} I. B\'ar\'any and A. M. Vershik, On the number of convex lattice polytopes, \emph{Geom. Funct. Anal.} 2 (1992), 381--393.
+\bibitem{Sin} Ya. G. Sinai, Probabilistic approach to the analysis of statistics for convex polygonal lines, \emph{Funktsional. Anal. i Prilozhen.} 28:2 (1994), 41--48.
+\bibitem{Val} P. Valtr, Probability that $n$ random points are in convex position, \emph{Discrete Comput. Geom.} 13 (1995), 637--643.
+\bibitem{Tri} P. Valtr, The probability that $n$ random points in a triangle are in convex position, \emph{Combinatorica} 16 (1996), \href{https://doi.org/10.1007/BF01271274}{doi:10.1007/BF01271274}.
+\bibitem{Ver} A. M. Vershik, The limit shape of convex lattice polygons and related topics, \emph{Funktsional. Anal. i Prilozhen.} 28:1 (1994), 16--25.
+\end{thebibliography}
+\end{document}
