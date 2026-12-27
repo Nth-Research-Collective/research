@@ -18,6 +18,10 @@ This paper is not peer reviewed.
 
 The `paper/` folder matches the Zenodo archive. The proof is written out in the paper. No code or machine calculation enters it.
 
+## Lean proof
+
+All twelve numbered statements of the paper are proved in Lean 4 from Mathlib, for real and complex scalars. See [lean/README.md](lean/README.md) for the files and how to build them. [lean/COVERAGE.md](lean/COVERAGE.md) lists each difference between a Lean statement and the paper.
+
 ## Check the files
 
 From the repository root, run:
