@@ -1,0 +1,708 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Sharp confinement asymptotics for fractional Brownian motion in norm balls},pdfauthor={Ian D'Ambrosio}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Prob}{\Pr}
+\newcommand{\dd}{\,d}
+\newcommand{\eps}{\varepsilon}
+\setlength{\emergencystretch}{2em}
+\title[Sharp confinement of fractional Brownian motion]{Sharp confinement asymptotics for fractional Brownian motion in norm balls}
+\author[Ian D'Ambrosio]{Ian D'Ambrosio\\[3pt]\normalfont\small Nth Research Collective\\\texttt{\lowercase{ian@nthresearch.org}}}
+\date{December 2026}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+For fractional Brownian motion with $d$ independent standard coordinates of index $0<H<1$, the probability of staying in a norm ball up to time $T$ is asymptotic to
+$C(x)T^{-d(H-1/2)^2/2}e^{-\kappa T}$ for each interior start $x$.
+We characterize the positive constants by limits.
+We cut out a unit interval and compare the cost of joining the two remaining paths with the cost for their unit increments.
+The difference of the two log determinants converges. The determinant of the increments gives the power of time.
+We also obtain independent limiting paths at the two ends under an integrated initial law, and equivalents for bridges, exit densities and the scalar span.
+\end{abstract}
+\maketitle
+\section{Confinement in a norm ball}
+How much does a long stay in a bounded region cost beyond the exponential rate?
+For Brownian motion in an interval the factor left after removing the exponential tends to a positive constant.
+For fractional Brownian motion it tends to zero as a power of time whenever $H\ne 1/2$.
+
+Fix an integer $d\ge1$ and $0<H<1$.
+Let $B_H$ take values in $\R^d$ with independent centered continuous Gaussian coordinates starting at zero with covariance
+\[
+ R_H(t,u)=\tfrac12\bigl(|t|^{2H}+|u|^{2H}-|t-u|^{2H}\bigr).
+\]
+Write $K$ for a compact convex body symmetric about zero with nonempty interior, $|\,\cdot\,|_K$ for its norm, and
+\[
+ p_T(x)=\Prob\{ x+B_H(t)\in K,\ 0\le t\le T\},\qquad
+ Z_T=\int_{\R^d}p_T(x)\dd x.
+\]
+Set
+\[
+ \beta=\tfrac d2(H-\tfrac12)^2 .
+\]
+The normalized law of $x+B_H$ under this integral, restricted to confinement, is denoted by $\nu_T$.
+
+\begin{theorem}\label{th:main}
+There are constants $0<\kappa,C<\infty$ and an even log-concave probability density $\rho$ supported on $K$, continuous and positive on its interior, such that
+\begin{align}
+ Z_T&\sim C\, T^{-\beta} e^{-\kappa T},\label{eq:zt}\\
+ p_T(x)&\sim C\,\rho(x)\, T^{-\beta} e^{-\kappa T}.
+ \label{eq:pt}
+\end{align}
+The second equivalent is locally uniform on $\operatorname{int}K$. In particular
+\begin{equation}\label{eq:small}
+ \Prob\left\{\sup_{0\le t\le1}|B_H(t)|_K\le\eps\right\}
+ \sim C\,\rho(0)\, \eps^{\beta/H}\exp(-\kappa\eps^{-1/H}).
+\end{equation}
+With $X$ distributed as $\nu_T$, the paths $X(t)$ and $X(T-t)$, viewed on each fixed compact time interval starting at zero, converge jointly to independent copies of one law $\nu_\infty$. Its initial density is $\rho$.
+\end{theorem}
+
+For instance, for $d=1$, $K=[-1,1]$ and $H=1/4$, the factor preceding $\exp(-\kappa\eps^{-4})$ is asymptotic to a positive constant times $\eps^{1/8}$. At $H=1/2$ the power vanishes. In that case on the same interval we recover below $\kappa=\pi^2/8$ and $C\rho(0)=4/\pi$.
+
+
+\subsection{What changes from the logarithmic problem}
+For the scalar supremum norm, Li, Tong and Wang \cite[(1.5)]{LTW} recall the logarithmic result of Li and Linde \cite{LL} and Shao \cite{Shao}.
+The limit of $-T^{-1}\log p_T(0)$ does not distinguish a power of $T$ from a constant.
+Hashorva and Novikov \cite[Theorem 1.1]{HN} give a sharp persistence equivalent for one upper wall.
+That event permits excursions arbitrarily far below zero. It does not impose a second wall.
+Wiese \cite{Wiese} studies first passage in an interval, including an expansion around $H=1/2$ and an exact Brownian span formula.
+Chigansky and Kleptsyna \cite{CK} use covariance eigenvalues for sharp small deviations in the quadratic norm.
+The two powers of $\epsilon$ share a term but differ even for Brownian motion.
+In \cite[Theorem 2.1 and Proposition 3.1]{CK} put $q=\pi(H-1/2)/(2H+1)$.
+Their $\ell_H$ is $\sin q/\sin(\pi/(2H+1))=\tan q$.
+Since $|q|<\pi/2$, the arcsine in their formula equals $q$, giving
+\[
+ \gamma(H)=\frac{3/4+H^2-(1+2H)q/\pi}{2H}
+ =\frac{1+(H-1/2)^2}{2H}.
+\]
+This exceeds the scalar uniform exponent $\beta/H$ by $1/(2H)$.
+At $H=1/2$ the two exponents are one and zero, respectively.
+An integral of the squared path does not test the boundary at every time.
+Among the statements we could check, we found neither the general relative equivalent above nor a precise published question asking for it.
+Our search was incomplete. We make no claim of priority.
+The power depends on the dimension and the index but not on the shape of the ball.
+We do not obtain closed forms for the constants in general.
+
+\subsection{Why a determinant appears}
+Leave a unit gap between two intervals of lengths $a$ and $b$. Read both paths away from the gap:
+\[
+ -a\ \xleftarrow{\quad X\quad}\ 0\quad
+ \underbrace{\rule{2.4em}{0pt}}_{\text{gap}}\quad 1\ \xrightarrow{\quad Y\quad}\ 1+b .
+\]
+Start with two independent confined paths. Their starting points face the gap.
+To recover the long path we must correlate the increments on opposite sides and fill the gap without leaving the ball.
+The Gaussian change of covariance contributes a determinant and a random exponential.
+The missing interval contributes an endpoint density and a bridge probability.
+We keep the determinant separate from all three random factors.
+
+Here is the key cancellation. Let $D_n$ denote the covariance determinant of $n$ successive unit increments of one coordinate.
+For integers $a,b$ tending independently to infinity we will prove
+\[
+ \frac{Z_{a+1+b}}{Z_a Z_b}
+ \left(\frac{D_{a+1+b}}{D_a D_b}\right)^{d/2}\longrightarrow L\in(0,\infty).
+\]
+We never replace confinement by observations at integer times in this limit.
+Instead we compare two costs of correlating the arms. At low frequencies each cost separately can have a logarithmic divergence.
+Discarding the part seen by unit increments gives an integrable error. Evaluating on a bounded path gives the same improvement.
+Section~2 proves both estimates with one smoothing argument.
+
+Section~3 uses the path estimate to show that the expected random factor has a positive limit.
+The difficulty is to prove uniqueness of the limiting end law without a Markov property.
+We put a label on each candidate law. Given the remote part of the path, the initial window forgets this label.
+A tail argument then removes the conditioning.
+Section~4 uses the unit-increment estimate to prove the cancellation and computes $D_n$ by orthogonality.
+Its power $n^{(1/2-H)^2}$ gives exactly $T^{-\beta}$ after the cancellation.
+Section~5 recovers the equivalent for every real time and every interior start.
+Sections~6 and~7 give consequences and finite integral bounds.
+
+We write $|\cdot|$ for Euclidean length or Lebesgue volume according to the argument.
+In estimates, $C$ with or without subscripts denotes a finite bound that can change between uses, distinct from the amplitude in Theorem~\ref{th:main}.
+
+\section{Low frequencies on a bounded path and on a grid}
+\subsection{The increment space}
+
+Fix $0<H<1$ and put $s=1/2-H$. Let $\mathcal H_l$ be the completion of real interval steps supported on $[0,l]$, for $0<l\le\infty$. Use finite steps also when $l=\infty$. Write
+\[
+ \|F\|^2=c_H\int_{\mathbb R}|\widehat F(\xi)|^2|\xi|^{2s}\frac{d\xi}{2\pi},
+ \qquad \widehat F(\xi)=\int e^{-ix\xi}F(x)\,dx.
+\]
+Choose $c_H$ to give $e_t=1_{[0,t]}$ norm $t^H$. This follows by scaling from $t=1$, since $|\widehat e_1|\le\min(1,2/|\xi|)$. The two integrability conditions are $-1<2s<1$.
+
+For $\lambda>0$ let $k_{\lambda,l}$ represent $F\mapsto\int_0^l F(t)e^{-\lambda t}\,dt$, initially defined on steps. When $l$ is an integer or infinite, let $\Pi_l$ project onto the closed span of the unit steps with integer endpoints in $[0,l]$.
+
+
+We use the same norm for steps anywhere on the real line.
+An interval indicator represents the increment over that interval.
+Indeed the squared norm is the length raised to $2H$ by translation and scaling.
+Polarization gives $R_H$ for intervals starting at zero, and subtraction gives every increment covariance.
+Thus the free increment map extends isometrically into Gaussian $L^2$.
+On the full line one can equivalently construct this Gaussian family by assigning independent standard normals to an orthonormal basis and taking $L^2$ limits.
+
+\begin{lemma}[Two gains at low frequency]\label{gain}
+
+For a path $X$ write $I$ for the linear map on steps that sends $e_t$ to a coordinate of $X(t)-X(0)$ under a law $P$ on confined paths. Suppose
+\[
+ \|I(F)\|_{L^2(P)}\le M\|F\|,\qquad \sup_{t\le l}|I(e_t)|\le M\quad\text{almost surely}.
+\]
+The first inequality on steps defines the continuous extension. For continuous paths in a fixed bounded body the second estimate follows from the diameter. The first is the increment comparison of Section~3.1.
+
+Set $\alpha=\min(1/2,1-H)$, $B=1+2H$, $\eta=H\alpha/(B+\alpha)$ and $m(\lambda)=\min(1,\lambda^\eta)$. For a constant $C_H$ independent of the length,
+\[
+\begin{aligned}
+ \|k_{\lambda,l}\| &\le C_H\lambda^{H-1},\\
+ \|(1-\Pi_l)k_{\lambda,l}\| &\le C_H\lambda^{H-1}m(\lambda) &&(l\in\mathbb N\cup\{\infty\}),\\
+ \|I(k_{\lambda,l})\|_{L^2(P)} &\le C_H M\lambda^{H-1}m(\lambda).
+\end{aligned}
+\]
+
+\end{lemma}
+\begin{proof}
+The first estimate alone leaves an integral of order $d\lambda/\lambda$ at zero in the joining formula.
+To get the extra power, contract the interval and shift it to the right.
+A stronger contraction gets a smaller shift. This keeps the support in the interval and smooths even at zero.
+
+For a test function $q$, use the dual norm $\|q\|_*$ with weight $c_H^{-1}|\xi|^{-2s}$. Fourier Cauchy--Schwarz gives $|\int Fq|\le\|F\|\|q\|_*$. This embeds the completion into tempered distributions. Indeed its Fourier representatives are locally integrable by $2s<1$ and give continuous functionals on Schwartz functions. If the distribution is zero, its Fourier representative vanishes almost everywhere.
+
+Write $E_a(t)=1_{t\ge0}e^{-at}$. Its transform is $(a+i\xi)^{-1}$, so $\|E_a\|_*=C_H' a^{H-1}$ by scaling. The integral converges since $-1<2s<1$. This gives existence and the first bound. The transform of $\partial_a E_a$ is $-(a+i\xi)^{-2}$, so the dual norms of these derivatives are bounded on $[1/2,1]$.
+
+\emph{An approximation on a finite interval.} Put $f=k_{1,L}$ with $0<L<\infty$. For $0<h<1/4$ we construct a smooth $g$ supported in $[0,L]$ with
+\[
+ \|f-g\|\le C_H h^\alpha,\qquad \int |g'|\le C_H h^{-B}. \tag{A1}
+\]
+If $L<h$, take $g=0$. The dual norm of $E_1 1_{[0,L]}$ is at most $C_H L^{1-H}$. Indeed rescaling to $[0,1]$ gives the factor $L^{1-H}$ and the transform of $e^{-Lt}1_{[0,1]}$ is bounded by $\min(1,2/|\xi|)$.
+
+For $L\ge h$ and $1<u<2$ put
+\[
+ A=1+hu,\qquad b=h^2(2-u),\qquad U_u F(t)=A^H F(At-b).
+\]
+Scaling makes $U_u$ an isometry into $\mathcal H_L$. For the support assertion use $0<b<h^2\le (A-1)L$. The Riesz identity and a change of variable give
+\[
+ \|f-U_u f\|^2=2\langle f,f-U_u f\rangle
+ =2\,[f,E_1-A^{H-1}e^{-b/A}E_{1/A}]\le C_H h,
+\]
+where brackets denote the dual pairing. The change of variable holds first for step inputs and extends by continuity. The last bound uses the dual derivative estimate and $|1-A^{H-1}e^{-b/A}|\le C_H h$.
+
+Average $U_u f$ against a smooth probability density $p$ of compact support in $(1,2)$. This gives $g$ and the first estimate in (A1). The average exists in norm by continuity in $u$, first on steps by the interval norm and then by isometry.
+
+For $t\ge0$ write $r=h(t+h)$ and $y=t-2h^2$. Now $At-b=y+ru$. Thus for $j=0,1$ the derivative $g^{(j)}(t)$ pairs $f$ with
+\[
+ (-1)^j r^{-1-j}p_{h,j}^{(j)}((x-y)/r),\qquad
+ p_{h,j}(u)=(1+hu)^{H+j}p(u).
+\]
+Indeed differentiation of the input gives the factor $A^j$, and integration by parts transfers the derivative to the kernel. For steps this identity holds distributionally, or by differentiating the integral between the two transformed endpoints. For fixed $h$, the kernels are smooth for $t>-h$ and vary smoothly in the test-function topology on compact subintervals there. Passing from steps to $f$ therefore identifies the smooth function with the Hilbert average on this open set. The step averages vanish for $t<0$ and $t>L$. Distributional convergence preserves that support. Since $(-h,\infty)$ contains $[0,L]$, the average is smooth on the entire line.
+
+The dual norm of the kernel is at most $C_H r^{-1/2+s-j}=C_H r^{-H-j}$ by the substitution $r\xi$. The profiles have uniformly bounded derivatives of every fixed order on a common compact support. Their transforms thus decay rapidly, and $2s<1$ controls zero. In particular
+\[
+ \int|g'|\le C_H\int_0^\infty [h(t+h)]^{-H-1}\,dt
+ = (C_H/H)h^{-1-2H}.
+\]
+This proves (A1). The width at the origin is $h^2$, not zero.
+
+\emph{Two uses of the same approximation.} For finite $l$ put $L=\lambda l$ and $V F(t)=\lambda^H F(\lambda t)$. Then $V$ is an isometry onto $\mathcal H_l$. A change of variable gives $k_{\lambda,l}=\lambda^{H-1}Vf$. Let $D$ denote either $1-\Pi_l$ or $I$, with respective bounds $M_D=1$ or $M_D=M$. Both satisfy
+\[
+ \|D\|\le M_D,\qquad \sup_{t\le l}\|D e_t\|\le M_D.
+\]
+For the projection use $e_{\lfloor t\rfloor}$ as an approximant, with error $(t-\lfloor t\rfloor)^H\le1$.
+
+In $\mathcal H_l$,
+\[
+ Vg=-\lambda^H\int_0^L g'(t)e_{t/\lambda}\,dt.
+\]
+The integrand is norm continuous. Testing against smooth functions gives the identity by integration, since $g(L)=0$. Applying $D$ to this integral and using (A1) yields
+\[
+ \|D k_{\lambda,l}\|\le C_H M_D\lambda^{H-1}(h^\alpha+\lambda^H h^{-B}).
+\]
+Take $h=\lambda^{H/(B+\alpha)}$ whenever this is less than $1/4$. Otherwise the first bound suffices since $m(\lambda)$ is then bounded below by a positive constant depending only on $H$.
+
+\emph{Infinite arms.} Restrict $D$ on the half-line to each $\mathcal H_n$. Its two bounds still hold, so the same proof applies to $D k_{\lambda,n}$. The vector $k_{\lambda,n}$ is the orthogonal projection of $k_{\lambda,\infty}$ onto $\mathcal H_n$, by the representing property. These subspaces increase with dense union, so the projections converge in norm. Continuity of $D$ proves both remaining bounds for $l=\infty$. This argument uses no integral of $g'(t)e_t$ over an infinite interval.
+
+\end{proof}
+
+\subsection{An angle bound without interval multipliers}
+
+Let $F,G$ be steps to the right and left of zero, respectively. The inverse transforms of $(i\xi)^s\widehat F$ and $(-i\xi)^s\widehat G$ are in $L^2$ and have disjoint supports up to zero. Use the branch approached from the right half-plane. To check support, first replace $i\xi$ by $z=\epsilon+i\xi$ with $0<\epsilon<1$. For $s<0$, $z^s$ is the Fourier transform of $1_{t>0}e^{-\epsilon t}t^{-s-1}/\Gamma(-s)$ by the gamma integral. For $s>0$ use the same argument for $s-1$ and apply $\epsilon+\partial_t$. Convolution with the compactly supported step preserves half-line support. Pass to the limit in $L^2$ by domination by $|\xi|^s|\widehat F|$ for negative $s$ and $(1+|\xi|)^s|\widehat F|$ otherwise. Reflect for $G$. The case $s=0$ is immediate.
+
+Plancherel now gives zero for the Hilbert inner product integral with the additional multiplier $e^{i\pi s\operatorname{sgn}\xi}$. Subtract $\cos(\pi s)$ times this zero integral from the original inner product. The resulting multiplier has modulus $|\sin(\pi s)|$. Thus
+\[
+ |\langle F,G\rangle|\le |\sin(\pi s)|\,\|F\|\|G\| .
+\]
+Density extends this to the two closed spaces. For $H=1/2$, the bound is zero as required, and $k_{1,L}=E_1 1_{[0,L]}$ in ordinary $L^2$. At the excluded endpoints the angle estimate loses its strict gap. The affine argument does not give a uniform gain as $H$ tends to either endpoint.
+
+
+\section{Joining two confined paths}
+We allow the radius to vary because a small change in radius will let us pass from integer times to real times.
+
+\subsection{Probability estimates}
+
+Use $rK$ in place of $K$, with $r$ in a fixed compact subinterval of $(0,\infty)$. Write $\nu_{T,r}$ for the law obtained by integrating the starting point against Lebesgue measure, restricting to confinement, and normalizing by $Z_T(r)$. The denominator is finite since the start belongs to $rK$. It is positive. Indeed a centered continuous Gaussian path on a compact interval has positive probability in every uniform neighborhood of zero. Two independent copies have positive probability to belong to the same sufficiently small ball by separability. Their difference divided by $\sqrt2$ has the original law. Now restrict starts to a smaller concentric body.
+
+We use the finite-dimensional Pr\'ekopa marginal theorem \cite{Pre}: integrating a log-concave function over some coordinates preserves log-concavity. Gaussian degeneracy never matters here. Write any Gaussian vector as a linear image of standard normals and integrate over those normals. Increasing finite grids with dense union impose the full path condition by continuity. Pointwise limits preserve the log-concavity inequality.
+
+Here is a proof for finite successive integrals, as in every use below. Integrate one real coordinate at a time. For two choices of the other parameters let $f,g$ be the corresponding slices of the nonnegative log-concave function, with integrals $a,b$. Take $0<t<1$. The assertion is immediate if either integral vanishes. Otherwise let $x(u),y(u)$ be the quantiles of $f/a,g/b$ for $0<u<1$. Each density is continuous and positive on the interior of its interval of positivity, so $x'=a/f(x)$ and $y'=b/g(y)$. For the slice at the interpolated parameter evaluate at $(1-t)x+ty$. Its value is at least $f(x)^{1-t}g(y)^t$. The derivative of this increasing change of variable is at least $(a/f(x))^{1-t}(b/g(y))^t$ by the weighted arithmetic-geometric mean inequality. Integrate over $0<u<1$ to obtain the lower bound $a^{1-t}b^t$. The successive integrals here are finite by Gaussian decay and, where applicable, bounded translations.
+
+If $U$ is a linear combination of coordinate increments, tilt the free Gaussian distribution by $\exp(tU-t^2\operatorname{Var}(U)/2)$. The variance here is free. On each finite grid, completion of squares adds the shift $t\operatorname{Cov}(B(\cdot),U)$. The integrated mass of allowed paths is even and log-concave in $t$, since the constraints are convex in the normals, translation and shift parameter. Include the start in every grid, so translation integrals are finite. The mass is maximal at zero. Thus
+\[
+ E_{\nu_{T,r}}e^{tU}\le e^{t^2\operatorname{Var}(U)/2} . \tag{J1}
+\]
+Sign symmetry and the bound on the hyperbolic cosine imply $E U^2\le\operatorname{Var}(U)$ with the expectation taken under confinement. We therefore have a bounded linear map from the completed increment space to $L^2$ of the confined law. Almost sure subsequences and Fatou extend (J1). Exponential tails give $L^p$ bounds $C_p\sqrt{\operatorname{Var}(U)}$ for each finite $p\ge1$.
+
+Time reversal preserves this law. Change the translation variable to the other endpoint and use the stationary, reversible Gaussian increments. The same change to any path value gives that value an even log-concave density: integrate the confinement indicator with increments measured from that time. Contracting toward zero increases the density. Thus at any time the probability outside $(1-\delta)rK$ is at most $1-(1-\delta)^d$, for $0<\delta<1$.
+
+On a fixed window the paths are tight by bounded initial values and the moment estimate $C_p|t-u|^{pH}$. Here and below, on a dyadic mesh of size $2^{-j}$ on the unit interval, the maximum adjacent difference has $L^p$ norm at most $C_p2^{-j(H-1/p)}$ by summation of moments. Choose $p>1/H$. Successive polygonal interpolations then have summable differences in mean uniform norm. This gives continuous versions for processes first defined on a dense grid and uniform approximation in mean. For longer fixed windows rescale the mesh. Tightness follows from the uniform modulus bound, or from the same estimate with a factor $2^{j\gamma}$ for $0<\gamma<H-1/p$. Use constant extension beyond the available interval. All local weak limits retain (J1) for steps on their domains and the boundary estimate, using open outer strips and then decreasing their widths.
+
+\subsection{The change of measure}
+
+Fix positive integers $a,b$. Observe the intervals $[-a,0]$ and $[1,1+b]$, both parametrized away from the gap. Call the resulting paths $X,Y$. For one coordinate write $\mathcal I=(I_1,I_2)$ for the pair of increment functionals. Use the direct sum of the two arm spaces, embedded in the sum of two half-line spaces. A step on the first arm maps to its negative reflection on the full line. A step on the second maps to its translate by one. Call the sum map $S$. The angle bound of Section~2 gives
+\[
+ (1-\theta)\|u\|^2\le\|Su\|^2\le(1+\theta)\|u\|^2,
+ \qquad \theta=|\sin(\pi(1/2-H))|<1 .
+\]
+In particular the range is closed, and splitting into the two arm components is bounded. Write $S^*S=1+J$. Under free increments this is the covariance. The diagonal blocks of $J$ vanish. Its upper right block is
+\[
+ R=\frac{-H(2H-1)}{\Gamma(2-2H)}\int_0^\infty e^{-\lambda}\lambda^{1-2H}
+ k_{\lambda,a}\otimes k_{\lambda,b}\,d\lambda . \tag{J2}
+\]
+For finite arms, differentiate the covariance across disjoint intervals. The mixed derivative in the two outward coordinates is $-H(2H-1)(1+t+u)^{2H-2}$. Integrate on rectangles and apply the gamma integral. At $H=1/2$ the block is zero. The integral converges in trace norm for finite arms. At zero each vector is bounded for fixed length by duality with the truncated exponential. At infinity use $\|k_{\lambda,l}\|\le C\lambda^{H-1}$. For infinite arms define the operator by the covariance form, not a trace-norm integral. Extending finite $J$ by zero gives compressions of the half-line operator. They converge strongly as each length stays fixed or tends to infinity, since compact steps are dense in each increasing arm. The inverse of $1+J$ converges strongly as well, by the resolvent identity and the bound $(1-\theta)^{-1}$.
+
+For a self-adjoint trace-class operator $J$ of norm below one, $\det(1+J)$ denotes the product of $1+z$ over eigenvalues $z$ with multiplicity. For finite arms the joint free increment law relative to independent free arms has density
+\[
+ \det(1+J)^{-d/2}\exp\left(\sum_{i=1}^d\ell_i\right),\qquad
+ 2\ell=\langle\mathcal I,J\mathcal I\rangle-
+ \langle J\mathcal I,(1+J)^{-1}J\mathcal I\rangle . \tag{J3}
+\]
+Here $\ell_i$ is the expression $\ell$ for coordinate $i$. Indeed diagonalize the compact self-adjoint $J$. For an eigenvalue $z$ the one-coordinate ratio is $(1+z)^{-1/2}\exp(zU^2/(2(1+z)))$, with $U$ standard normal under the product. Its expectation is one and its second moment is $(1-z^2)^{-1/2}$. The partial products are Cauchy in $L^2$: their second moments converge by $\sum z^2<\infty$ and $|z|\le\theta$, and the inner product of two products equals the earlier second moment. Their limit gives the joint law on eigenvector evaluations, hence on all step evaluations by approximation in both Gaussian laws. Conversely the eigenvector evaluations are measurable limits of step evaluations under both laws, by bounded covariance. Absolute summability of the eigenvalues gives convergence of the quadratic series in $L^1$. The algebra $z/(1+z)=z-z^2/(1+z)$ gives (J3).
+
+In this notation $\mathcal I$ need not be a Hilbert vector. A rank-one scalar contraction uses the product of the two evaluations. Its $L^1$ norm is bounded by a constant times the product of the vector norms by (J1) and Cauchy--Schwarz. The vector contraction uses one evaluation and has the analogous $L^2$ bound. Summing singular values gives continuity in trace norm, so (J2) gives the contractions in (J3) under free or confined laws. The finite restricted laws on increments are absolutely continuous with respect to the corresponding free laws by the translation integral.
+
+Project $e_t=1_{[0,t]}$ for $0\le t\le1$ onto the range of $S$, with projection $D$. The conditional mean of the gap increment process is $m(t)=\mathcal I(S^{-1}De_t)$. The residual $W$ has integrands $(1-D)e_t$ and is independent of the arms by Gaussian orthogonality. Apply these formulas coordinatewise. Set
+\[
+ v=\operatorname{Var}W_1(1),\qquad h(t)=\operatorname{Cov}(W_1(t),W_1(1))/v,\qquad W^0=W-hW(1).
+\]
+The subscripts here denote coordinates. Thus $W^0$ is independent of $W(1)$.
+
+We have $c\le v\le1$. Indeed a smooth test function supported inside the gap with integral one defines a bounded functional by Fourier duality. It kills the arms and equals one on $e_1$. Its norm times $\sqrt v$ is at least one. The bridge $W^0$ has full support on continuous paths zero at both endpoints, even for infinite arms. For a smooth compactly supported path inside the gap, take the Riesz vector of its derivative under integral pairing. This vector is orthogonal to both arms and $e_1$. Its pairing with the bridge integrands recovers the path. Exponential tilting by the Gaussian evaluation of the vector adds this path in law and preserves null sets, as finite evaluations show. Use the small neighborhood argument of Section~3.1 and uniform density of such paths.
+
+Put $z=Y(0)-X(0)$ and $A(t)=X(0)+m(t)+h(t)(z-m(1))$. Define
+\[
+ F=(2\pi v)^{-d/2}e^{-|z-m(1)|^2/(2v)}
+ \Pr\{\|A+W^0\|_{\infty,K}\le r\},\qquad w=F e^{\sum_i\ell_i} . \tag{J4}
+\]
+Here $\|f\|_{\infty,K}=\sup_{0\le t\le1}|f(t)|_K$. The probability integrates only the independent bridge. The outer density is Euclidean. Let $P=\nu_{a,r}\otimes\nu_{b,r}$, and let $Q$ be the restriction of $\nu_{a+1+b,r}$ to the oriented arms. Then
+\[
+ M=E_Pw,\qquad Q=(w/M)P,\qquad
+ \frac{Z_{a+1+b}(r)}{Z_a(r)Z_b(r)}=\det(1+J)^{-d/2} M. \tag{J5}
+\]
+To prove this, change the full translation variable to $X(0)$, apply (J3), then use the conditional Gaussian density of $Y(0)$ given $X(0)$ and the arm increments. The remaining interpolation probability is exactly (J4). Integration against the two endpoint Lebesgue measures with the two arm constraints gives the product normalizations. These identities hold with any bounded arm observable inserted before normalizing.
+
+\subsection{A common measurable limit}
+Weak convergence of the arms does not in itself give convergence of their Gaussian evaluations.
+We first approximate all evaluations by continuous functions of finitely many path values.
+We choose the same functions for both the product law and the joined law.
+This order matters because their limits are not yet known to be equivalent.
+
+Consider lengths each fixed or tending to infinity, and $r\to r_0>0$. We only need arms \emph{inside} $rK$ with (J1) separately and the boundary-strip bound of Section~3.1 at the gap endpoints. Assume their joint law converges locally, possibly with a further mark on a Polish space. No independence between arms or from the mark is needed for this step.
+
+In (J2), the unevaluated vector costs $C\lambda^{H-1}$ and the evaluated one costs $C\lambda^{H-1+\eta}$ in $L^2$ for $\lambda<1$, by (J1) and Lemma~\ref{gain}. Thus the part below $\epsilon$ costs at most $C\epsilon^{2\eta}$ in scalar $L^1$ and $C\epsilon^\eta$ in vector $L^2$. The tails above one are bounded by integrating $Ce^{-\lambda}/\lambda$. These bounds hold also on the limiting spaces. They define the infinite contractions as \emph{contracted} integrals. In particular $\sup E|\ell|<\infty$ by the inverse bound.
+
+On a compact frequency interval inside $(0,\infty)$, the vectors are projections of the norm-continuous half-line Riesz vectors. Continuity follows from the dual Fourier formula for the exponential. Strong projection convergence is uniform on this compact family by finite nets. Use Riemann sums for the limiting family and approximate their vectors by fixed finite steps. The previous contraction bounds for rank-one operators control these errors uniformly for all sufficiently large lengths. In the second term of (J3), the bound
+\[
+ |\langle u,Bu\rangle-\langle v,Bv\rangle|\le\|B\|\|u-v\|(\|u\|+\|v\|)
+\]
+controls replacement in $L^1$. On the finite set of step vectors use strong inverse convergence. Hence the same continuous cylinder functions approximate $\ell$ in $L^1$ under all these laws, including the limits.
+
+The full-line projections $D$ converge strongly. The ranges lie in the limiting range and eventually include every fixed pair of compact arm steps from it. The splitting bound gives convergence of $S^{-1}De_t$ in the common two-arm space. At finitely many times approximate the limiting components by fixed steps. Bound (J1) controls the resulting error in mean. The $L^p$ increments of $m$ are bounded by $C_p|t-u|^H$ by the same splitting bound. The dyadic estimate in Section~3.1 therefore gives a common cylinder approximation to $m$ in mean uniform norm. For $W$ use projection contractivity instead. The covariances converge uniformly by compactness of $\{e_t\}$. Thus $v,h$ converge, and the continuous bridge laws converge by tightness and their finite-dimensional Gaussian laws.
+
+Explicitly, for each integer $j$ choose a joint continuous cylinder approximation to $(\ell_1,\ldots,\ell_d,m)$ with mean error below $2^{-j}$ in the sum norm. These errors apply to the limiting contractions under \emph{every} allowed limiting law and eventually to the finite contractions. Consecutive differences have summable mean norms under each limiting law. Use their pointwise limit on the Borel set of Cauchy sequences and zero elsewhere. This defines one Borel map on arm pairs independent of the extra mark, without identifying any null sets. It represents the required variables almost surely under each limiting law. Testing bounded Lipschitz functions first with the fixed approximations and then sending $j$ to infinity proves joint convergence, including the mark.
+
+Both limiting gap endpoints are interior almost surely. For any fixed continuous mean with those endpoints, its difference from the straight interpolating segment is in the bridge support. Thus strict success has positive probability at every radius above the larger endpoint norm. The distribution function of the maximum is log-concave in that radius by the grid argument of Section~3.1. Its logarithm is finite concave there, hence continuous. There is no atom at $r_0$. For uniformly converging means, the corresponding probabilities converge by weak bridge convergence, since the uniform norm changes by at most the norm of the mean difference. This gives joint convergence with (J4) by the continuous mapping principle, with a finite, strictly positive limiting weight. The fixed limiting bridge integral in (J4) is Borel by integration of its Borel indicator. In particular the limiting weight is one function of $X,Y$ alone.
+
+\subsection{Weighting without a moment of order greater than one}
+
+Take positive integer lengths. The family of $\log w$ is tight under $P$. Indeed every sequence has a subsequence with converging radius and local laws and each arm length fixed or tending to infinity. Apply Section~3.3. Under $Q$ the positive tail of $\log w$ is uniformly small by $F\le C$ and $\sup E_Q|\ell_i|<\infty$. These two facts are enough. Choose $0<c<C$ with $P(w\ge c)\ge1/2$ and $Q(w\le C)\ge1/2$ uniformly. Then
+\[
+ c/2\le M\le 2C,\qquad E_P[w1_{w>L}]=M Q(w>L)\longrightarrow0
+\]
+uniformly by (J5). Thus joint weak convergence under $P$ with the weight implies convergence of $M$ and of the weighted laws. Truncate the weight at $L$, pass to the limit, then remove the truncation. In particular every such limit has density $w_*/M_*$ with the limiting quantities from Section~3.3.
+
+The limiting densities $D_*=w_*/M_*$ are uniformly integrable and uniformly bounded away from zero in probability under their reference laws. Indeed for the upper tail pass the bound for $E_P[(w/M-L)_+]$ to limits by lower semicontinuity, then use $x1_{x>2L}\le2(x-L)_+$. For the lower tail apply the open-set inequality to $\{w/M<\delta\}$. Both assertions are uniform over all choices of fixed lengths and subsequences. They imply equivalence of vanishing event probabilities in the two families: for any event $A$,
+\[
+ Q_*(A)\le L P_*(A)+E_{P_*}[D_*1_{D_*>L}],\qquad
+ P_*(A)\le \delta^{-1}Q_*(A)+P_*(D_*<\delta). \tag{J6}
+\]
+
+\subsection{One mark for uniqueness and independence}
+
+Let the integer horizon $n$ tend to infinity with $r\to r_0>0$. Take any two joint subsequential limits of the paths viewed from the two ends, with possibly different lengths and radii but the same limiting radius $r_0$. Tightness follows from Section~3.1. Choose one of the limits with an independent fair choice of index before sampling its paths. Write $f$ for the left-end path in this mixture. Let the mark $Z$ comprise the chosen index and the whole right-end path. We show that $f$ is independent of $Z$.
+
+Fix an integer $a\ge1$. Put $X(t)=f(a-t)$ on $[0,a]$ and $Y(t)=f(a+1+t)$ for $t\ge0$. In each finite sequence take $b=n-a-1$. Under $P$ retain the right arm seen from both of its ends. Its reversed view agrees with the far mark on every fixed window eventually. For each index pass to a further subsequence with joint convergence of the marked right arm under $P$. The first arm is independent under $P$ and tends to $\nu_{a,r_0}$. For the latter statement, the allowed translations of any fixed increment path at radius $r_0$ form a compact convex set. Equality in the maximum constraint implies membership in its boundary, since a maximizing time exists. The boundary has Lebesgue measure zero, also for empty interior. Dominated convergence of the indicators over starts in a common bounded body gives total variation convergence after normalization.
+
+Let $P_a^*$ be the mixture of these two reference limits with the same equal probabilities. It factors as $\nu_{a,r_0}(dX)\xi_a(dY,dZ)$. By Sections~3.3 and~3.4 the actual mixture law $Q_a^*$ of $(X,Y,Z)$ has density
+\[
+ D_a(X,Y,Z)=w_a(X,Y)/M_{a,i}
+\]
+relative to $P_a^*$, where $i$ is the index in $Z$. The constants need not agree. The function $w_a$ is common to both by Section~3.3. Estimate (J6) holds uniformly in $a$ for this pair, since its tail bounds average those in the two components. Extracting different subsequences for different $a$ does not change the prescribed actual mixture.
+
+The intersection of the completed fields $\mathcal T_a=\sigma(Y)$ under the actual mixture is trivial. Suppose an event $E$ there has probability $p\in(0,1)$. Choose versions $B_a(Y)$ of $E^c$ for each $a$. There exist events $A_a(X)$ approaching $E$ in probability, since the increasing finite windows generate the path field. For example the class approximable by events from their union is a sigma field modulo null sets, by truncating countable unions. Then $Q_a^*(A_a\cap B_a)\to0$, while $Q_a^*(A_a)\to p$ and $Q_a^*(B_a)=1-p$. By (J6) both separate reference probabilities stay bounded below. Their product equals $P_a^*(A_a\cap B_a)$, contradicting (J6).
+
+Now let $G$ be a bounded observable of a fixed initial window of $f$. For larger $a$ write it as $G_a(X)$ using reversal. Its conditional expectation given $(Y,Z)$ is
+\[
+ \frac{\int G_a(x)w_a(x,Y)\,\nu_{a,r_0}(dx)}
+      {\int w_a(x,Y)\,\nu_{a,r_0}(dx)} . \tag{J7}
+\]
+This follows by testing against bounded functions of $(Y,Z)$ and integrating in $x$. The denominator is positive and finite almost surely by (J6) and integrability. The index-dependent constant cancels. Hence (J7) also equals the projection onto $L^2(\mathcal T_a)$. These projections converge in $L^2$ to the constant $E G$. Indeed their squared differences are differences of squared norms by nesting, and the limit belongs to every closed subspace. Tail triviality makes it constant and projection preserves the mean.
+
+Testing (J7) against any bounded function of $Z$ proves independence. Finite windows generate the path field, so the full path is independent of the mark. Independence from the index proves uniqueness of the left law. Independence from the joint mark gives independence of the two paths within each component. Reversal identifies their marginals. This proves convergence for all these integer sequences. Denote the limiting marginal by $\nu_{\infty,r_0}$ and write $\nu_\infty=\nu_{\infty,1}$.
+
+Finally, for both lengths diverging at any relative speeds, the product in (J5) has the unique local limit of two independent copies. Sections~3.3 and~3.4 give $M\to M_\infty(r_0)\in(0,\infty)$. No determinant asymptotic is used in this conclusion.
+
+
+\section{The determinant of the unit increments}
+The discrete exponent is classical. Formula (D6) is the single-root case of Fisher--Hartwig asymptotics for Toeplitz determinants. For background on this theory and the work of Widom, see \cite{DIK}.
+For the pure root, (D5) is the classical circular Jacobi polynomial constant term. The corresponding determinant is a circular Selberg integral (the Morris integral), discussed in \cite{FW}.
+We give direct proofs for our symbol, rather than invoke a general theorem with regularity assumptions.
+The question for confinement is why this discrete exponent survives observation at \emph{every} time. The relative determinant limit (D1) and the path weight limit of Section~3 answer that question together.
+
+Here $a,b$ are positive integers and both tend to infinity without a ratio restriction. Let $D_n$ denote the determinant of the covariance of $n$ successive unit increments of one coordinate. We need both the power and a convergent remainder in $\log D_n$. A bounded error alone does not give an equivalent.
+
+\subsection{Continuous observations}
+
+Use the common Hilbert space, the operator $J$, and the strict bound $\theta$ of Section~3.2. Compress to the two spans of unit steps by $\Pi=\Pi_a\oplus\Pi_b$. Extend the compression $J_0=\Pi J\Pi$ by zero. For infinite arms take the closed spans of all unit steps. All these projections converge strongly, by density of the increasing union. In particular both operators converge strongly. Neither limiting operator needs a Fredholm determinant.
+
+In (J2), abbreviate the two vectors by $u,v$. The upper right block of $J-J_0$ uses
+\[
+ (u-\Pi_a u)\otimes v+\Pi_a u\otimes(v-\Pi_b v).
+\]
+For fixed $\lambda>0$ the vectors are projections of fixed half-line vectors, hence converge in norm. The trace norm of a rank-one operator is the product of its vector norms. Addition and subtraction of the mixed tensor therefore give trace-norm convergence at each frequency. Including the weight, Lemma~\ref{gain} bounds the trace norm by
+\[
+ C e^{-\lambda}\lambda^{-1}\min(1,\lambda^\eta).
+\]
+The integral is finite since $\eta>0$. This bound also applies to the adjoint block. Integrating the norm of the difference from the limiting integrand proves trace-norm convergence. The resulting limit equals the difference of the strong limits by uniqueness in the strong topology. Write $B=J-J_0$. In particular $\sup_{a,b}\|B\|_1<\infty$.
+
+For finite arms, expand the two logarithms in eigenvalues. Each expansion is absolutely summable by the trace norm and $\theta<1$. At power $m\ge1$ the difference is
+\[
+ \frac{(-1)^{m+1}}{m}\sum_{k=0}^{m-1}
+ \operatorname{tr}\bigl(J^k B J_0^{m-1-k}\bigr).
+\]
+Each trace converges. First replace $B$ by its limit at error at most $\theta^{m-1}$ times the trace-norm difference. Approximate that limit in trace norm by finite sums of rank-one operators with the same error bound. For each rank-one term the trace is an inner product of two strongly converging vectors, by self-adjointness. The whole displayed expression has absolute value at most $\theta^{m-1}\|B\|_1$. Summation now gives
+\[
+ \log\det(1+J)-\log\det(1+J_0)\longrightarrow\Delta_H\in\mathbb R. \tag{D1}
+\]
+The differences are uniformly bounded also for small arms. For $H=1/2$ both operators vanish and the correction is zero.
+
+The free conditional variance $v_0(a,b)$ of the missing unit increment given the arm unit increments is the squared distance to their span. It converges to the squared distance to the closed span on infinite arms, by approximating there by finite sums. The gap test function in Section~3.2 bounds this distance away from zero. Write $v_*$ for the limiting variance. Omitting the gap and changing the unit steps on each arm to an orthonormal basis divides the Gram determinant by $D_aD_b$. Reversal and a change of sign on the left do not change a determinant of a Gram matrix. The new Gram matrix is $1+J_0$ on the two step spaces. Restoring the omitted vector multiplies by its squared distance. Thus
+\[
+ D_{a+1+b}=D_aD_b\det(1+J_0)v_0(a,b). \tag{D2}
+\]
+By (J5), for $r\to r_0>0$,
+\[
+ \frac{Z_{a+1+b}(r)}{Z_a(r)Z_b(r)}
+ \left(\frac{D_{a+1+b}}{D_aD_b}\right)^{d/2}
+ \longrightarrow L(r_0)=M_\infty(r_0)v_*^{d/2}e^{-d\Delta_H/2}. \tag{D3}
+\]
+Both sides are positive. The left side and its reciprocal are uniformly bounded on compact radius intervals by the uniform bounds on the three factors.
+
+\subsection{The unit-step symbol}
+
+Put $s=1/2-H$ and $z=e^{i\phi}$. Write $\int$ for integration against $d\phi/(2\pi)$ on the circle. A unit step has transform $(1-e^{-i\xi})/(i\xi)$, and its translates add phase factors. Splitting the Fourier norm into periods gives $D_n=\det T_n(f)$, the Gram determinant of $1,z,\ldots,z^{n-1}$ with weight
+\[
+ f=c_H|1-z|^2\sum_{k\in\mathbb Z}|\phi+2\pi k|^{2s-2}
+   =w e^V,\qquad w=|1-z|^{2s} .
+\]
+The periodization is legitimate by integrability of the squared step transform with its Fourier weight. Both $f$ and $1/f$ are integrable since $|2s|<1$. In particular each Gram matrix is positive definite.
+
+Write $V_j=\int z^{-j}V$. The real function $V$ is smooth off zero. Near zero it is smooth plus $\log(1+|\phi|^{1+2H}b(\phi))$ with smooth $b$, by separating the term $k=0$. The other terms and all their derivatives converge locally uniformly there. We have
+\[
+ \sum_j(1+|j|)|V_j|<\infty . \tag{D4}
+\]
+Indeed take the differences of a smooth cutoff equal to one near zero and its successive dyadic contractions. On support of size and distance $u$ from zero the localized logarithm has derivatives of order $m$ bounded by $C_m u^{1+2H-m}$ by the chain rule. Integrating directly or by parts $m$ times bounds the coefficient by $C_m u^{2+2H}(1+|j|u)^{-m}$. Sum above and below $u=1/|j|$ with $m>2+2H$ to obtain $O(|j|^{-2-2H})$. This proves (D4) for every fixed $H>0$.
+
+\subsection{A direct calculation for the root}
+
+We compute the determinant for $w$ from the constant terms of its monic orthogonal polynomials. For $s=0$ the pure weight is one. Otherwise put $c_k=\int z^k w$. The coefficients are real, $c_{-k}=c_k$. Integrate the derivative in $\phi$ of $(1-z)z^k w$. The boundary term at zero vanishes since $1+2s>0$. Away from zero $w'/w=is(z+1)/(z-1)$. Hence
+\[
+ (k-s)c_k=(k+1+s)c_{k+1} .
+\]
+All coefficients are nonzero since $c_0>0$ and $s$ is not an integer.
+
+Let $P_n(z)=\sum_{j=0}^n q_j z^j$ be the monic polynomial orthogonal to degrees below $n$ for $w$. Its coefficients are real by the real Gram equations. For $0\le i<n$ orthogonality gives $\sum_j q_j c_{i-j}=0$. Divide by $c_i$ and clear the denominators using the recurrence. The polynomial
+\[
+ N(x)=\sum_{j=0}^n q_j
+ \prod_{k=0}^{j-1}(x-k+s)\prod_{k=j+1}^n(x-k-s)
+\]
+vanishes at $0,\ldots,n-1$. Indeed the ratio $c_{i-j}/c_i$ has numerator the first product and denominator $\prod_{k=1}^j(i-k-s)$. Thus $N(x)$ is proportional to $\prod_{k=0}^{n-1}(x-k)$. At $x=n+s$ only the monic term survives, giving $\prod_{k=1}^n(k+2s)\ne0$. At $x=-s$ only $q_0$ survives, giving $(-1)^n q_0$ times that same product. The ratio yields
+\[
+ P_n(0)=\frac{s}{n+s},\qquad n\ge1 . \tag{D5}
+\]
+For example $P_1(0)=-c_1/c_0=s/(1+s)$, which fixes the sign.
+
+Write $h_n=\int |P_n|^2 w$. The polynomial $P_n-zP_{n-1}$ has degree at most $n-1$ and is orthogonal to $z,\ldots,z^{n-1}$. That complement has dimension one. It contains $P_{n-1}^*=z^{n-1}\overline{P_{n-1}}$ on the circle by reversing orthogonality. This polynomial has constant term one and the same norm as $P_{n-1}$. Thus $zP_{n-1}=P_n-P_n(0)P_{n-1}^*$. The summands are orthogonal, so
+\[
+ h_n=h_{n-1}\left(1-\frac{s^2}{(n+s)^2}\right).
+\]
+
+To determine the geometric factor, $h_n$ is also the least squared norm among polynomials of degree at most $n$ with constant coefficient one. This follows by reversing the monic minimization. Each such polynomial $Q$ satisfies $\int|Q|^2 w\ge1$. Indeed $(1-z)^s Q(z)$ is analytic inside the disk with constant term one, so the radial squared means are at least one. They tend to the boundary integral by domination, using $|1-uz|^2=(1-u)^2+u|1-z|^2$ for $1/2\le u<1$. Conversely, approximate $(1-uz)^{-s}$ uniformly by Taylor polynomials for fixed $u<1$. Their constant term is one. Then send $u$ to one. The squared weighted modulus $|1-z|^{2s}|1-uz|^{-2s}$ tends to one almost everywhere. It is bounded by a constant for $s>0$ and by $Cw$ for $s<0$. Thus $h_n\downarrow1$.
+
+Summing the log recurrence from $n+1$ to infinity gives $\log h_n=s^2/n+O(n^{-2})$ for $n\ge1$, by comparison of the tail of $k^{-2}$ with its integral. The Gram determinant is $\prod_{j=0}^{n-1}h_j$. Hence $\log\det T_n(w)-s^2\log n$ converges to a finite number. This conclusion includes $s=0$.
+
+\subsection{Restoring the smooth factor}
+
+Use $w_t=we^{tV}$ for $0\le t\le1$ and let $P$ project orthogonally onto the first $n$ monomials in $L^2(w_t)$. Differentiating the log determinant gives the trace of $P V P$ on this span, with $V$ acting by multiplication. Indeed the derivative matrix consists of the Gram entries with the inserted factor $V$. Multiplication by the inverse Gram matrix gives the matrix of the compressed operator. Boundedness of $V$ justifies differentiation.
+
+The constant Fourier mode contributes $nV_0$. For the mode $z^j$, $j>0$, columns indexed by $k<n-j$ have zero diagonal because $Pz^{k+j}=z^{k+j}$. In any remaining column the diagonal coefficient has absolute value at most
+\[
+ \|P z^{k+j}\|_{L^2(w_t)}\left(\int w_t^{-1}\right)^{1/2}
+ \le \left(\int w_t\int w_t^{-1}\right)^{1/2} \le C .
+\]
+Here coefficient extraction uses unweighted integration against $z^{-k}$. For fixed $j$ and large $n$, put $k=n-1-l$, $0\le l<j$. Multiplication by $z^{1-n}$ is unitary. The desired coefficient is now that of $z^{-l}$ in the projection of $z^{j-l}$ onto powers $1-n,\ldots,0$. These projections converge strongly by nesting. The same coefficient bound proves continuity of extraction. Thus the trace for each fixed mode converges. Negative modes follow by adjoints. Absolute convergence in (D4) permits the Fourier expansion, and the trace bound $C|j|$ permits dominated convergence in the sum and the $t$ integral. Consequently
+\[
+ D_n\sim E G^n n^{s^2},\qquad 0<E<\infty,\qquad G=e^{V_0}=\exp\int\log f . \tag{D6}
+\]
+For the last equality, $\int\log |1-uz|=0$ for $0<u<1$ by the power series. Pass to the limit using the radial bound above and integrability of $|\log |1-z||$.
+
+
+\section{Proof of Theorem~\ref{th:main}}
+Write $p_T^{(r)}$ for the confinement probability in $rK$.
+We now use the joining limit (D3), the determinant equivalent (D6) and the end law from Section~3.5.
+
+\subsection{The shift by one}
+
+For integers $m,k\ge2$ set
+\[
+ U_m(r)=\log Z_{m-1}(r)+\tfrac d2\log D_{m-1},\qquad
+ B_{m,k}=U_{m+k}-U_m-U_k.
+\]
+The additional time unit in the joining formula accounts for the shift. Equation (D3) says $B_{m,k}(r)\to b(r_0)=\log L(r_0)$ whenever $\min(m,k)\to\infty$ and $r\to r_0>0$. On each compact interval of radii the defects are uniformly bounded for all indices. The function $b$ is continuous: for any sequence $r_j\to r_0$, choose $n_j\ge j$ with $|B_{n_j,n_j}(r_j)-b(r_j)|<1/j$ and apply the joint limit. It follows by compactness that $B_{m,k}(r)-b(r)\to0$ uniformly there.
+
+Telescoping on doubling gives the absolutely and locally uniformly convergent series
+\[
+ A_m=\lim_{j\to\infty}2^{-j}U_{2^jm}
+ =U_m+\sum_{j\ge0}2^{-j-1}B_{2^jm,2^jm} .
+\]
+The defect of $A$ vanishes because it is the limit of $2^{-j}B_{2^jm,2^jk}$. Thus $kA_m=A_{km}=mA_k$ and $A_m=m\alpha$. Each $U_m$ is continuous in radius by the translation argument of Section~3.5. Hence $\alpha$ is continuous. The geometric weights sum to one, so $U_m=m\alpha-b+o(1)$ uniformly on compact radius intervals. Doubling alone does not guarantee linearity: $U_m=m\cos(2\pi\log_2 m)$ has zero doubling defect and is not linear. The unrestricted defect bound excludes this case.
+
+With $\beta=d(1/2-H)^2/2$, equation (D6) now gives
+\[
+ \begin{gathered}
+ Z_n(r)\sim C(r)n^{-\beta}\exp(-n\kappa(r)),\\
+ C(r)=E^{-d/2}\exp(\alpha(r)-b(r)),\quad
+ \kappa(r)=\tfrac d2\log G-\alpha(r).
+ \end{gathered}\tag{T1}
+\]
+The equivalent is uniform on each compact interval of positive radii. The constants are finite and continuous. The amplitude is positive. The rate is positive as well. At integer time $j$ the first coordinate given earlier integer observations has a Gaussian distribution with variance uniformly bounded below. Translate the smooth integral-one gap test of Section~3.2 into $(j-1,j)$. It annihilates the past and pairs to one with the new increment. This bounds its distance to the past span below uniformly in $j$. Independence removes the other coordinates. For deterministic start the probability of falling into the bounded first-coordinate projection of $rK$ is then at most $q_r<1$ uniformly in the mean. A centered Gaussian of the minimum allowed variance maximizes that probability by symmetry and decreasing density on the positive axis. Successive conditioning yields $Z_n(r)\le |rK|q_r^n$.
+
+\subsection{No rounding of the exponential}
+
+Self-similarity follows by scaling the covariance. For $n=\lfloor T\rfloor$ and $r=(n/T)^H$,
+\[
+ Z_T(1)=r^{-d}Z_n(r).
+\]
+First apply (T1) only to the logarithm divided by $T$. Its limit is $-\kappa(1)$ by continuity. For fixed $u>0$, $Z_n(u)=u^d Z_{nu^{-1/H}}(1)$ now gives $\kappa(u)=\kappa(1)u^{-1/H}$. Thus $n\kappa(r)=T\kappa(1)$ exactly. Substitution gives
+\[
+ Z_T(1)\sim C(1)T^{-\beta}\exp(-\kappa(1)T) .
+\]
+Replacing $T$ by $n$ directly in the exponential loses a factor that need not converge to one.
+
+\subsection{Initial density and joint ends}
+To recover a pointwise probability from an integral, we need convergence of densities, not just weak convergence.
+The argument below first uses mass near the vertices of a simplex to prevent the density from vanishing inside.
+Normalization then prevents large peaks.
+
+Take $n\to\infty$ and $r\to1$. Section~3.5 gives convergence on fixed windows. The limiting law of the first unit interval is equivalent to $\nu_{1,1}$ by the positive density with $a=1$, marginalization, and reversal. Its initial distribution therefore has a Lebesgue density and full support on $K$. Indeed for every interior start there is positive probability that the free motion stays within its distance to the boundary. Absolute continuity excludes any boundary mass.
+
+The actual normalized functions $g_{n,r}=p_n^{(r)}/Z_n(r)$ are even and log-concave by the Gaussian grid argument, and positive on the interior of $rK$. For a compact set in the interior of $K$, cover it by interiors of finitely many simplices with vertices there in the interior of $K$. Choose small open vertex balls so that any selection of one point per ball has convex hull covering a fixed neighborhood of the compact set. This follows by taking a smaller closed simplex inside each original one with interiors still covering the set, then using continuity of barycentric coordinates. Each vertex ball has positive limiting mass, so for all large $n$ each contains a point where $g_{n,r}$ exceeds a common positive number $c$. Log-concavity gives this lower bound throughout the neighborhood. Take a fixed ball $B$ in that neighborhood. At midpoints between any $x$ of positive density and $B$ the density is at least $\sqrt{c g_{n,r}(x)}$. Integrating on $(x+B)/2$ gives a uniform upper bound.
+
+The logarithms are thus uniformly bounded on the neighborhood. Concavity bounds their slopes on the compact set by the oscillation divided by an interior margin, extending each short chord at both ends. Hence every subsequence admits a locally uniformly converging further subsequence by compact exhaustion. Weak convergence identifies the limits on all interior test functions. Continuity forces agreement everywhere in the interior. Write $\rho$ for the common positive limit there and set it to zero elsewhere. This is an even log-concave density of mass one.
+
+Under the normalized law at horizon $T$, both oriented end paths have joint law obtained from those at $(n,r)$ by $f(t)\mapsto r^{-1}f(nt/T)$. This map tends to the identity uniformly on compact sets of continuous paths on fixed windows by equicontinuity. Thus the two ends converge jointly to independent copies of the limiting law, with initial density $\rho$. The normalized initial density at time horizon $T$ is exactly $r^d g_{n,r}(rx)$, which tends locally uniformly to $\rho(x)$. Multiplication by $Z_T(1)$ proves the locally uniform equivalent, since $\rho$ is bounded away from zero on each compact interior set. At zero, setting $T=\epsilon^{-1/H}$ yields the uniform small-ball equivalent with prefactor $C(1)\rho(0)\epsilon^{\beta/H}$. All constants here are limits, not closed forms.
+
+
+\section{Bridges, exits and the span}
+
+Write $C=C(1)$, $\kappa=\kappa(1)$ as in Section~5. All statements below concern standard independent coordinates and the original unit ball.
+
+\subsection{The bridge}
+
+For fixed $T>0$, use the Gaussian regression version of the bridge from $x$ to $y$. Its mean is $x+R_H(t,T)(y-x)/T^{2H}$. The residual is $B_H(t)-R_H(t,T)B_H(T)/T^{2H}$. This residual is independent of $B_H(T)$ by its zero covariance with it. The full support proof in Section~3.2 applies with empty arms, after time scaling. Thus for interior endpoints the bridge confinement probability $p_T^{\rm br}(x,y)$ is positive. The difference between the straight segment and the regression mean vanishes at both ends.
+
+The actual density of the endpoint pair under $\nu_T$ is
+\[
+ Z_T^{-1}(2\pi T^{2H})^{-d/2}\exp(-|y-x|^2/(2T^{2H}))p_T^{\rm br}(x,y).
+\]
+It is log-concave by Gaussian integration, since the mean is affine in the endpoints. Joint end convergence gives the product limit. The compact simplex and midpoint argument of Section~5 in dimension $2d$ gives locally uniform convergence of these densities to $\rho(x)\rho(y)$ on $(\operatorname{int}K)^2$. The Gaussian exponential tends to one uniformly there since $K$ is bounded. Therefore
+\[
+ p_T^{\rm br}(x,y)\sim(2\pi)^{d/2} C\rho(x)\rho(y)T^{dH-\beta}e^{-\kappa T}
+\]
+locally uniformly there. Scaling the centered residual at $T=\epsilon^{-1/H}$ gives the radius-$\epsilon$ probability for the unit-time zero bridge. Its equivalent is $(2\pi)^{d/2}C\rho(0)^2\epsilon^{\beta/H-d}\exp(-\kappa\epsilon^{-1/H})$.
+
+\subsection{First exit}
+
+Fix $x$ in the interior. Let $\tau_x$ be the first time the norm of $x+B_H$ reaches or exceeds one. The gauge of $K-x$ is finite and continuous because the body contains a ball about zero. For $u>0$ put $F(u)=\Pr\{B_H([0,1])\subset u(K-x)\}$. The feasible pairs of paths and scales form a convex set. Gaussian integration on finite grids followed by the dense-grid limit gives log-concavity. The small neighborhood argument gives positivity. Thus $F$ is continuous and locally absolutely continuous on $(0,\infty)$. This excludes atoms of the maximum gauge there. In particular $\Pr(\tau_x>T)=F(T^{-H})=p_T(x)$, with no difference between strict and weak confinement probabilities.
+
+Write $l=\log F$. We have $l(u)\sim-\kappa u^{-1/H}$ as $u\downarrow0$. For $0<\delta<1$ both one-sided derivatives lie between
+\[
+ \frac{l((1+\delta)u)-l(u)}{\delta u}
+ \quad\text{and}\quad
+ \frac{l(u)-l((1-\delta)u)}{\delta u}.
+\]
+Multiply by $u^{1+1/H}$ and pass first to $u\downarrow0$, then to $\delta\downarrow0$. Both bounds tend to $\kappa/H$. The chain rule, with the sides reversed by the decreasing change of variable, gives
+\[
+ -\partial_\pm p_T(x)\sim \kappa C\rho(x)T^{-\beta} e^{-\kappa T}.
+\]
+Either negative one-sided derivative gives a density version. Local absolute continuity suffices since path continuity gives survival tending to one at zero and the equivalent gives decay to zero at infinity.
+
+\subsection{The span}
+
+For $K=[-1,1]$ let $S_T$ be the maximum minus the minimum. The allowed translations have length $(2r-S_T)_+$, hence $Z_T(r)=E(2r-S_T)_+$. The convex functions $u\mapsto Z_T(1+u/T)/Z_T(1)$ converge at each fixed real $u$ to $\exp(\kappa u/H)$. Indeed $Z_T(r)=r Z_{Tr^{-1/H}}(1)$ and $T(1-(1+u/T)^{-1/H})\to u/H$. At zero, squeeze the right derivative between the secants to $\pm\delta$ and then let $\delta\downarrow0$. Bounded difference quotients of the positive part give this derivative as $2\Pr(S_T\le2)/(T Z_T(1))$, including equality. Consequently
+\[
+ \Pr(S_T\le2)\sim \frac{\kappa C}{2H} T^{1-\beta} e^{-\kappa T}.
+\]
+
+\subsection{The Brownian interval and products}
+
+In the scalar Brownian case on $[-1,1]$, put $\phi(x)=\cos(\pi x/2)$ and $\lambda=\pi^2/8$. Independent Gaussian increments imply that $e^{\lambda t}\phi(x+B(t))$ is a martingale, by the normal characteristic function. Stop it at $T\wedge\tau_x$. This preserves its expectation: round the stopping time up on dyadic partitions of $[0,T]$, use the finite sum of martingale differences, then pass by bounded convergence. The function vanishes at exit. Thus
+\[
+ E[\phi(x+B(T))1_{\tau_x>T}]=e^{-\lambda T}\phi(x).
+\]
+Multiply by a bounded continuous test function of $x$ and integrate over the interval. After division by $Z_T$, the left side tends to the product of the test function's $\rho$-mean and $\int\phi\rho$. With test function one this forces $\kappa=\lambda$, since both integrals are positive and $\beta=0$. All test functions then give $C\rho(x)\int\phi\rho=\phi(x)$ in the interior. Using $\int\phi=4/\pi$ and $\int\phi^2=1$ gives $\rho=\pi\phi/4$ and $C=16/\pi^2$. Hence the bridge at zero has equivalent $\sqrt{2\pi T}e^{-\pi^2T/8}$ and the span has equivalent $2T e^{-\pi^2T/8}$. At $H=1/2$ the joining determinant is one, and the gap factor is the Brownian transition density multiplied by the bridge survival probability.
+
+For product bodies, independence factors $Z_T$ and $p_T$. Thus the rates and powers add, and the integrated constants and normalized densities multiply. This reproduces the linear dependence of the power on $d$.
+
+
+\section{Finite Gaussian integrals for the constants}
+We first bound the rate. A grid gives an upper bound on the probability, but it leaves two errors to control.
+The first comes from cutting a long grid into blocks. The second comes from the unobserved path between grid points.
+The two errors enter separately below.
+Only the Gaussian integrals are finite dimensional. The error bounds involve infinite series.
+We give tail estimates, not a numerical procedure for choosing the derivative bound $A$ below.
+
+Write $f$ for the scalar unit-increment symbol and $G=\exp\int\log f$ as in Section~4. Integrals on the circle use normalized measure unless otherwise indicated. Let
+\[
+ g(\phi)=|1-e^{i\phi}|^2/f(\phi),\qquad g(0)=0,\qquad g_j=\int e^{-ij\phi}g(\phi).
+\]
+These coefficients are real and even. Write $R=\max_{x\in K}|x|$ and take $a_0>0$ such that the closed Euclidean ball of radius $a_0$ lies in $K$.
+
+For an integer $N\ge1$ and $h>0$ define
+\[
+ J_{N,h}=\int_{K^N}\exp\left(-\frac{1}{2h^{2H}}\sum_{i,j=1}^N g_{i-j}x_i\cdot x_j\right)\,dx_1\cdots dx_N,
+\]
+\[
+ L_{N,h}=\frac d{2h}\log(2\pi h^{2H}G)-\frac{\log J_{N,h}}{Nh},
+ \qquad e_{N,h}=\frac{R^2}{Nh^{1+2H}}\sum_{j\ge1}j|g_j| .
+\]
+For $0<\delta<1$ define
+\[
+ t_j=\delta(1-2^{-H/2})2^{-(j-1)H/2},\quad
+ u_j=2d\exp\left(-\frac{a_0^2t_j^2}{2d(h2^{-j})^{2H}}\right),
+\]
+\[
+ E_{h,\delta}=\frac1h\sum_{j\ge1}2^{j-1}[-\log(1-u_j)] .
+\]
+Assume $u_1<1$. We prove
+\[
+ L_{N,h}-e_{N,h}\le\kappa\le(1+\delta)^{1/H}(L_{N,h}+e_{N,h}+E_{h,\delta}). \tag{F1}
+\]
+The width tends to zero as $h\downarrow0$, $\delta=h^{H/2}$ and $Nh^{1+2H}\to\infty$. These bounds do not require the unknown convergence speed of the equivalent.
+
+\subsection{Coefficient bounds}
+
+Set $p=1+2H$. From the periodization formula, near zero $g=c_H^{-1}|\phi|^p/(1+|\phi|^p b(\phi))$ for smooth $b$. It is smooth elsewhere on the circle. Thus a finite $A$ bounds both $|\phi|^{-p}|g|$ and $|\phi|^{4-p}|g^{(4)}|$ on $0<|\phi|\le\pi$, by differentiation. For the shift $\mathcal T_u$ by $u=1/j$, $j\ge1$,
+\[
+ 2\pi |e^{i}-1|^4|g_j|\le \int_{-\pi}^\pi |(\mathcal T_u-1)^4g(\phi)|\,d\phi\le C_g u^{p+1}.
+\]
+The first inequality extracts the Fourier coefficient. For $u\le1/8$, within circular distance $8u$ of zero use the sum of absolute binomial coefficients, 16, and $|g|\le A(12u)^p$. Outside, every intervening point has distance at least $|\phi|/2$. Four integrations over steps of size $u$ bound the difference by $u^4 A 2^{4-p}|\phi|^{p-4}$. Integrating from $8u$ to infinity on each side gives at most $2A 2^{4-p}u^{p+1}/(3-p)$. For larger $u$ use the triangle inequality. Thus one can take
+\[
+ C_g=256 A 12^p+2 A 2^{4-p}/(3-p)+16\cdot8^{p+1}\int_{-\pi}^\pi |g(\phi)|\,d\phi .
+\]
+In particular $\sum_{j>m}j|g_j|\le C_g m^{-2H}/(4\pi H|e^{i}-1|^4)$ for $m\ge1$. We also have $\sum j^{1+H}|g_j|<\infty$ since $H>0$.
+
+\subsection{Why padding does not change the rate}
+
+First work in one coordinate at unit spacing. Extend positions $x_1,\ldots,x_n$ by zero outside these indices. Let $v_i=x_i-x_{i-1}$, including $v_{n+1}=-x_n$. In the real Hilbert space of conjugate-symmetric Fourier functions with norm $\|V\|_*^2=\int|V|^2/f$, identify a finite sequence with $V=\sum v_i z^i$, $z=e^{i\phi}$. Extraction of coefficient $i$ is continuous by $\int f<\infty$ and has representing vector $fz^i$. Their Gram matrix for $1\le i\le n$ is $T_n(f)$. The minimum squared norm with those coefficients fixed is therefore
+\[
+ q_n=v_{[1,n]}^\top T_n(f)^{-1} v_{[1,n]} .
+\]
+Indeed the minimum lies in the span of the representing vectors and its coefficients there solve the Gram system. The excess of $\|V\|_*^2$ over this minimum is the squared norm of the projection onto the subspace $\mathcal N$ with those coefficients zero. Since $V=(1-z)\sum x_i z^i$, the padded cost is $\sum_{i,j=1}^n g_{i-j}x_i x_j$.
+
+Finite sequences of total sum zero in $\mathcal N$ are dense there. Trigonometric polynomials are dense since $1/f$ defines a finite measure, continuous functions are dense, and trigonometric polynomials approximate them uniformly. Symmetrize for real coefficients. Correct the first $n$ coefficients separately. The corrections tend to zero in norm since extraction is continuous and $\int 1/f<\infty$. For each resulting polynomial subtract its sum of coefficients times $M^{-1}\sum_{j=n+1}^{n+M}z^j$. The latter has modulus at most one and tends to zero off $z=1$. Its norm tends to zero by dominated convergence. This last step is for each fixed polynomial, without a uniform bound on its coefficient sum.
+
+For such a finite sequence $w$ with polynomial $W$, put $y_0=0$ and $y_i-y_{i-1}=w_i$. We have $y_i=0$ for $0\le i\le n$. The two constant tails of $y$ agree since $\sum w_i=0$, but \emph{they need not vanish}. The identity for the inner product therefore requires care. Subtract the common tail constant $c$ from all $y_i$. The resulting sequence has finite support and the same differences. Fourier multiplication gives
+\[
+ \langle V,W\rangle_*=\sum_{i=1}^n x_i\sum_{j\in\mathbb Z}g_{i-j}(y_j-c)
+ =\sum_{i=1}^n x_i\sum_{j\notin[0,n]}g_{i-j}y_j .
+\]
+Indeed the absolutely convergent Fourier series sums to $g$, so $\sum_j g_j=g(0)=0$. The constant cancels.
+
+For $j$ outside $[0,n]$, $y_j$ is up to sign a sum of $m=\operatorname{dist}(j,[0,n])$ consecutive coefficients of $W$. The representing vector of this sum has squared norm $m^{2H}$ by the unit-increment covariance. Thus $|y_j|\le m^H\|W\|_*$. At separation $k$ there are at most $k$ pairs per end and $m\le k$. Therefore
+\[
+ |\langle V,W\rangle_*|\le 2R\|W\|_*\sum_{k\ge1} k^{1+H}|g_k| .
+\]
+Density gives this bound throughout $\mathcal N$. Taking the supremum over unit vectors and squaring gives a bound for the excess independent of $n$ and the positions in $K$.
+
+\subsection{The grid and the intervening path}
+
+Let $b_{n,h}=\Pr\{B_H(ih)\in K,\ 1\le i\le n\}$. The transformation from positions to increments has unit Jacobian. Sum the last cost estimate over coordinates and scale costs by $h^{-2H}$. The Gaussian integral gives
+\[
+ \log b_{n,h}=-\tfrac{nd}{2}\log(2\pi h^{2H})-\tfrac d2\log D_n+\log J_{n,h}+O_{h,H,K,d}(1).
+\]
+At a cut between sites, at most $j$ unordered pairs of separation $j$ cross it. The cross terms in the exponent have absolute sum at most $R^2h^{-2H}\sum j|g_j|=Nh e_{N,h}$. This number is independent of $N$. Bounding the integrand between the two multiples of the product shows that $\log J_{n,h}$ has additive defect bounded by that number. Doubling and using additivity of the limit as in Section~5 gives a limiting log integral per site within $h e_{N,h}$ of $N^{-1}\log J_{N,h}$. The determinant equivalent then gives existence of $\kappa_h=\lim_n-(nh)^{-1}\log b_{n,h}$ and $|\kappa_h-L_{N,h}|\le e_{N,h}$.
+
+After imposing the grid, insert dyadic midpoints in each cell, one at a time by increasing level. At level $j$ require displacement from the parent left endpoint to lie in $t_j K$. All preceding tests describe a symmetric convex event of positive Gaussian probability. The exponential tilt proof in Section~3.1 with translation fixed at zero bounds the conditional tails for either sign of each displacement coordinate by $\exp(-x^2/(2(h2^{-j})^{2H}))$ at threshold $x>0$. Take $x=a_0t_j/\sqrt d$ and sum over signs and coordinates. Failure has conditional probability at most $u_j$. Each level has $n2^{j-1}$ tests. Multiply the conditional lower bounds and take decreasing limits. Every dyadic point lies within $\sum t_j=\delta$ of a grid point in the body norm by following left parents. Continuity gives
+\[
+ p_{nh}(0)\le b_{n,h},\qquad p_{nh}^{(1+\delta)}(0)\ge b_{n,h}\exp(-nh E_{h,\delta}).
+\]
+Take rates and use $\kappa(r)=r^{-1/H}\kappa$ to obtain (F1). Explicitly $u_j=2d\exp(-c\delta^2 h^{-2H}2^{(j-1)H})$ for a fixed $c>0$. Once $u_j\le1/2$ and $u_{j+1}/u_j\le1/4$, the majorant $2^j u_j$ for the summands before division by $h$ decreases at least geometrically with ratio $1/2$. For $\delta=h^{H/2}$ this holds from level one for small $h$, and $E_{h,\delta}\le4u_1/h\to0$. Since $0\le\kappa_h\le\kappa$ and $e_{N,h}\to0$, the width in (F1) tends to zero.
+
+\subsection{Amplitude}
+
+For each integer $T$ use $h_T=1/\lceil T^{4/H}\rceil$ and let $b_T(x)$ denote the finite grid probability starting at $x$, including both endpoints. Use $\delta=T^{-2}$. Without conditioning, the union bound for all displacement failures is at most $T E_{h_T,\delta}$, since $u_j\le-\log(1-u_j)$. This is $O(T^{1+4/H}e^{-c T^4})$. Thus
+\[
+ p_T(x)\le b_T(x)\le p_T^{(1+\delta)}(x)+T E_{h_T,\delta}.
+\]
+For interior $x$, the enlarged probability is $p_{T(1+\delta)^{-1/H}}(x/(1+\delta))\sim p_T(x)$ by local uniformity and $T\delta\to0$. Hence
+\[
+ C\rho(x)=\lim_{T\to\infty}(T/2)^\beta b_T(x)^2/b_{2T}(x),
+\]
+with the spacing chosen separately for each horizon. No numerical value enters this argument.
+
+
+\section*{Acknowledgments}
+This work was produced with material assistance from Beyond, a research system operated by Nth Research Collective.
+Beyond assisted with the literature search, the development and checking of the proofs and the writing of this paper.
+The author accepts full responsibility for all mathematical claims and proofs. This preprint has not been peer reviewed.
+
+\begin{thebibliography}{9}
+\bibitem{CK} P. Chigansky and M. Kleptsyna,
+Exact asymptotics in eigenproblems for fractional Brownian covariance operators,
+arXiv:1601.05715 (2016).
+\bibitem{DIK} P. Deift, A. Its and I. Krasovsky,
+Asymptotics of Toeplitz, Hankel, and Toeplitz+Hankel determinants with Fisher--Hartwig singularities,
+arXiv:0905.0443 (2009).
+\bibitem{FW} P. J. Forrester and S. O. Warnaar,
+The importance of the Selberg integral,
+arXiv:0710.3981 (2007).
+\bibitem{HN} E. Hashorva and S. Novikov,
+Sharp persistence asymptotics for fractional Brownian motion,
+arXiv:2612.33510v1 (2026).
+\bibitem{LTW} Li, Tong and Wang,
+Exact asymptotics and fractal properties of generalized fractional Brownian motion,
+arXiv:2612.06731v1 (2026).
+\bibitem{LL} W. V. Li and W. Linde,
+Existence of small ball constants for fractional Brownian motions,
+\emph{C. R. Acad. Sci. Paris S\'er. I Math.} \textbf{326} (1998), 1329--1334.
+\href{https://doi.org/10.1016/S0764-4442(98)80189-4}{DOI 10.1016/S0764-4442(98)80189-4}.
+\bibitem{Pre} A. Pr\'ekopa,
+On logarithmic concave measures and functions,
+\emph{Acta Scientiarum Mathematicarum (Szeged)} \textbf{34} (1973), 335--343.
+\bibitem{Shao} Q.-M. Shao,
+A Gaussian correlation inequality and its applications to the existence of small ball constant,
+\emph{Stochastic Processes and their Applications} \textbf{107} (2003), 269--287.
+\bibitem{Wiese} K. J. Wiese,
+First passage in an interval for fractional Brownian motion,
+\emph{Physical Review E} \textbf{99} (2019), 032106.
+\href{https://doi.org/10.1103/PhysRevE.99.032106}{DOI 10.1103/PhysRevE.99.032106}.
+
+\end{thebibliography}
+\end{document}
