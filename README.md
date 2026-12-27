@@ -67,6 +67,7 @@ Read the papers. Run the checks. Challenge the results.
 | [Property A for coarsely convex spaces of bounded geometry and exactness of coarsely convex groups](projects/property-a-convex-groups/) | Geometric group theory; coarse geometry | Preprint | [Publication](https://doi.org/10.5281/zenodo.25672527) · [Paper](projects/property-a-convex-groups/paper/paper.pdf) |
 | [Every separable non-Hilbertian Banach space is ergodic](projects/ergodic-banach-spaces/) | Banach space theory; descriptive set theory | Preprint | [Publication](https://doi.org/10.5281/zenodo.25672985) · [Paper](projects/ergodic-banach-spaces/paper/paper.pdf) |
 | [Infinite trajectories in the dilute Lorentz mirror model in dimensions three and higher](projects/lorentz-mirrors/) | Probability; percolation | Preprint | [Publication](https://doi.org/10.5281/zenodo.25673691) · [Paper](projects/lorentz-mirrors/paper/paper.pdf) |
+| [Failure of the energy equality for forced Leray–Hopf solutions of the three-dimensional Navier–Stokes equations](projects/navier-stokes-energy-jump/) | Fluid dynamics; partial differential equations | Preprint | [Publication](https://doi.org/10.5281/zenodo.25673798) · [Paper](projects/navier-stokes-energy-jump/paper/paper.pdf) |
 
 ## Beyond
 

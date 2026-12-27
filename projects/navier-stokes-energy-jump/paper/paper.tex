@@ -1,0 +1,1671 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=5.95in,textheight=8.85in,centering]{geometry}
+\usepackage{amsmath,amssymb,mathtools,needspace}
+\usepackage[hidelinks]{hyperref}
+\allowdisplaybreaks[2]
+\emergencystretch=1em
+\theoremstyle{definition}
+\newtheorem{thm}{Theorem}
+\renewcommand{\thethm}{\Alph{thm}}
+\newtheorem{lem}{Lemma}[section]
+\newtheorem{prop}[lem]{Proposition}
+\newtheorem{cor}[lem]{Corollary}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\s}{\sigma}
+\newcommand{\step}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\curl}{\operatorname{curl}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dt}{\partial_t}
+\newcommand{\dx}{\partial_x}
+\newcommand{\ds}{\partial_s}
+\newcommand{\dz}{\partial_Z}
+\newcommand{\dq}{\partial_q}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\bU}{\mathbf U}
+\newcommand{\bt}{\mathbf t}
+\newcommand{\bS}{\mathbf S}
+\newcommand{\bF}{\mathbf F}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\pto}{\partial}
+
+
+\title[Energy equality for forced Leray--Hopf solutions]{Failure of the energy equality for forced Leray--Hopf solutions of the three-dimensional Navier--Stokes equations}
+\author[Ian D'Ambrosio]{Ian D'Ambrosio\\[3pt]{\normalfont\small Nth Research Collective}}
+\date{December 26, 2026}
+\thanks{\texttt{ian@nthresearch.org}}
+\hypersetup{pdftitle={Failure of the energy equality for forced Leray-Hopf solutions of the three-dimensional Navier-Stokes equations},pdfauthor={Ian D'Ambrosio}}
+\begin{document}
+\begin{abstract}
+The energy inequality for forced Leray--Hopf solutions on the three-torus can be strict at any fixed positive viscosity.
+We construct a solution from rest with force in $L^{2+\eta}_t H^{-1+\eta}_x$ for some $\eta>0$.
+The solution is smooth before an interior time and loses all its remaining kinetic energy at that time.
+The local energy defect is a positive point mass.
+For smooth solutions at the same viscosity, with forces converging strongly in this space, viscous dissipation can concentrate to give exactly this mass.
+We choose the force together with the flow. It is singular at the event.
+The construction does not address zero or regular forcing.
+\end{abstract}
+\maketitle
+\section{Energy balance at positive viscosity}
+
+We work on $\T^3=\R^3/\Z^3$ with Lebesgue measure. We use the convention
+\begin{equation}\label{ns}
+ \dt u+\Div(u\otimes u)+\nabla p=\nu\Delta u+f,\qquad \Div u=0.
+\end{equation}
+For $f\in L^2_tH^{-1}_x$ the input $\av{f,u}$ is integrable on the energy space. The question is whether the Leray--Hopf inequality in this setting must be an equality \cite[Introduction]{cl}. This asks whether viscosity accounts for all losses of kinetic energy after allowing for work by the force.
+
+\begin{thm}\label{result}
+For each $\nu>0$ there are an $\eta>0$, a mean-zero solenoidal force $f\in L^{2+\eta}(0,2;H^{-1+\eta})$ and a mean-zero distributional solution of \eqref{ns} with
+\[
+ u\in C_w([0,2];L^2)\cap L^2(0,2;H^1),\qquad
+ u\in L^3_{t,x},\quad p\in L^{3/2}_{t,x}.
+\]
+Both $f$ and $u$ vanish near $t=0$ and for $1\le t\le 2$. They are smooth for $t<1$. For a constant $E_*>0$ and all $0\le s\le t\le2$,
+\begin{equation}\label{strict}
+ \frac12\norm{u(t)}_2^2+\nu\int_s^t\norm{\nabla u}^2_2\,\dd r
+ +E_*\,{\bf1}_{\{s<1\le t\}}
+ =\frac12\norm{u(s)}_2^2+\int_s^t\av{f,u}\,\dd r .
+\end{equation}
+In the local energy balance the additional loss is $E_*\delta_{(1,0)}$. In particular the solution satisfies the strong energy inequality. The ratio of total viscous loss to $E_*$ can be made arbitrarily small.
+\end{thm}
+
+
+
+For a smooth test function $\varphi$, the local work $f\cdot u$ acts by
+$\int\av{f,\varphi u}\,\dd t$. This integral exists by duality.
+We construct the force along with the velocity. The force is unbounded near $(1,0)$.
+Our argument gives no conclusion for zero force or for a force smooth through the event.
+
+\begin{thm}[Smooth approximation at the same viscosity]\label{approx}
+The fields in Theorem \ref{result} can be chosen so that for some $\eta>0$ there are smooth periodic solutions $u_j,p_j$ with smooth forces $f_j$ and the same zero initial data and viscosity, each at rest in its own neighborhood of $t=1$ and thereafter, such that
+\begin{align*}
+ f_j&\longrightarrow f \quad\text{in }L^{2+\eta}_tH^{-1+\eta}_x,\qquad
+ u_j\longrightarrow u \quad\text{in }L^3_{t,x},\\
+ \nu|\nabla u_j|^2\,\dd X\,\dd t
+ &\rightharpoonup \nu|\nabla u|^2\,\dd X\,\dd t+E_*\,\delta_{(1,0)}
+\end{align*}
+as finite measures for the second line. Here $X$ denotes physical position. On each compact time interval before $1$ the approximations eventually coincide with the limiting fields.
+\end{thm}
+
+
+We take the smaller exponent if necessary, so both assertions hold for the same $\eta$.
+
+\step{Why the force space matters}
+Cheskidov and Luo write in \cite[\S1.1]{cl}:
+``The question of whether such solutions satisfy the energy equality (1.1) is open, and only conditional criteria are available so far in the unforced case.''
+Their Theorem 1.4 gives an energy jump with zero anomalous work and a force estimate in $L^{2-\epsilon}_tH^{-1}_x$ for small $\epsilon>0$.
+Their velocity also belongs to $L^3_t B^{1/3-\epsilon}_{3,\infty}$, a regularity we do not assert in Theorem~\ref{result}.
+In \S1.6 they explain how an extension to $L^2_tH^{-1}_x$, with a suitable modification, would imply Leray--Hopf nonuniqueness.
+At that threshold, frequency truncations converge strongly in the work pairing by Cauchy--Schwarz.
+Thus the loss in \eqref{strict} cannot come from a choice of how to truncate the work.
+
+Cheskidov and Luo themselves state the nonmembership at the start of \S5 of \cite{cl} (arXiv version 2, p.~12):
+``It is also worth noting that there is no cancellation in the final solution $(u,f)$, which is the main reason that the force $f\notin L^2_t H^{-1}$.''
+We give a direct verification of their statement in their notation. Our proof does not depend on this comparison.
+Put $\lambda=2^n$, $b=1+\beta/2>2$ and $\tau_n=C\lambda^{-b}$ as in \cite[\S5]{cl}.
+By (5.19) and (5.22)--(5.25) there, the velocity equals the stationary shell $w_n$ on
+\[
+ (T-\tau_n,\ T-\tau_{n+1}-c_0\tau_{n+1}^{1+\epsilon/4}).
+\]
+Indeed the steps through index $n$ have finished and the next has not started.
+These disjoint intervals have lengths comparable to $\lambda^{-b}$ for large $n$.
+Write $S_n$ for their low frequency cutoff.
+Test the equation against $S_n^* S_n w_n$, a solenoidal field of $H^1$ norm at most $C'\lambda$ by the spectral support and normalization in (5.1)--(5.3).
+The nonlinear pairing has magnitude $(2+o(1))\lambda^b$ by (5.3), while viscosity contributes only $O(\lambda^2)$.
+Even the projected force therefore has squared $L^2_tH^{-1}_x$ norm at least $c\lambda^{b-2}$ on each such interval.
+
+\step{How to concentrate energy}
+The thin cylinders and stress pulses draw on the forced blowup constructions of \cite[\S\S2--3, 7]{oai} and \cite[\S\S2.2--2.3, 5.2]{lr}.
+In particular, both constructions use radial primitives and moment conditions to recover a localized stress.
+We also draw on their use of sheared phases, divergence-free polarizations and the mean stress of amplified waves. We do not use their results.
+Blowup of the maximum speed alone permits a strong $L^2$ trace. Instead, we keep order-one energy inside a cylinder that shrinks to a point.
+Section~\ref{units} sets its dimensions. The force budget there allows errors in the divergence of a small stress, but not a general error in acceleration.
+
+\step{Where the work goes}
+In a cross section of the cylinder let $Y=(F,W)$ denote angular velocity and axial speed, and let $x$ be half the squared radius. The background has a residual with radial primitive $B$. One can arrange $\int Y_x\cdot B\,\dd x=0$ by controlling three integrated fluxes. The waves used here require a stronger condition, namely $Y_x\cdot B=0$ pointwise. We use a second oscillation in time, on a scale much longer than the individual waves. Its commutator supplies the derivative of an arbitrary scalar in the work equation. This is the step from an integrated constraint to a pointwise one.
+
+The fast waves then transfer momentum in the permitted direction. Each has a large transient amplification. The main term in its stress is odd in fast time and cancels over a cycle. A smaller cross term survives. At the edges of the cycle the amplitude is small compared with its peak and the spatial frequency is large. Both properties are needed for the force estimate. We give the estimates in detail since it is possible to obtain the desired energy profile while failing the force bound.
+
+
+Section~\ref{cross} constructs the profiles, and Section~\ref{bracket} removes the pointwise work.
+Sections~\ref{wave} and~\ref{real} realize the resulting flux with small force and small viscous cost.
+Section~\ref{finish} identifies the loss by taking two different traces: the velocity tends weakly to zero but its energy concentrates.
+To approximate this event smoothly, one must instead pay the full energy cost by viscosity.
+Section~\ref{approxsec} adds a damped wave for that purpose. Its stress does work, and the same work fixes its dissipation.
+
+\section{Units and estimates}\label{units}
+
+Write $\tau=1-t$, $s=-\log\tau$, and choose a small number $\delta>0$. We construct the flow for sufficiently large $s$. Set
+\begin{align}
+ n&=\ee^{\delta s},\quad \alpha=\tfrac12-2\delta,\quad
+ \beta=\tfrac13+\tfrac43\delta,\quad 2\alpha+3\beta=2,\nonumber\\
+ a&=\tau^\alpha=\sqrt\tau\, n^2,\quad L=\tau^\beta,\quad
+ U=L/\tau,\quad \eps=a/L .\label{unitsdef}
+\end{align}
+The transverse radius scale is $a$, the axial length scale is $L$, and the velocity scale is $U$. We have
+\begin{equation}\label{cost}
+ a^2LU^2=1,\qquad \sqrt\tau/a=n^{-2},\qquad \sqrt\tau\,U=n^2/\eps .
+\end{equation}
+Use cylindrical coordinates $(r,\theta,z)$ in a chart centered at zero and put
+\[
+ q=r/a,\qquad x=q^2/2,\qquad Z=z/L .
+\]
+The normalized spatial measure is $\dd x\,\dd\theta\,\dd Z$. A normalized vector $v$ and pressure $P$ give physical fields $Uv,U^2P$. Write $\nabla_\eps$ for the ordinary cylindrical gradient with derivatives $\partial_q,q^{-1}\partial_\theta,\eps\partial_Z$, including frame derivatives when applied to vectors. Use the corresponding divergence and curl. Define
+\begin{align}
+ D_0&=\ds+\alpha q\dq+\beta Z\dz,\nonumber\\
+ \cN(v,P)&=\eps(D_0+1-\beta)v+(v\cdot\nabla_\eps)v+\nabla_\eps P .
+ \label{res}
+\end{align}
+The inertial residual in physical units is $(U^2/a)\cN$. All fields in the construction before the final pressure projection are supported where $q,|Z|\le C$.
+
+\step{Choice of exponents}
+We use the term polynomial bound for $C n^C$ with a finite exponent independent of $\delta$ for $0<\delta<1/100$. Constants may be increased at each of finitely many steps. We write $\cP$ for such a bound, with different occurrences allowed to be different. Powers of $n$ used in cutoffs and frequencies will be selected in order. At the end we take $\delta$ small enough that every error explicitly estimated by $\sqrt\eps\,\cP$ is $O(n^{-20})$. This is possible since $\eps=\exp(-(\alpha-\beta)s)$ and $\alpha-\beta>1/10$ in this range. This convention applies only to a finite number of estimates and derivatives. It never makes a prescribed inverse power of $n$ dominate an unspecified polynomial in $n$.
+
+\begin{lem}[Transverse localization]\label{local}
+Let $g$ be supported in the indicated cylinder, with $\norm{g}_2$ measured in normalized variables. Then
+\begin{equation}\label{thin}
+ \sqrt\tau\,\norm{(U^2/a)g}_{H^{-1}(\T^3)}
+ \le C(n^2/\eps)\sqrt{1+s}\,\norm{g}_2 .
+\end{equation}
+For $g=\Div_\eps A$ with $A$ supported there the same estimate holds with $\norm A_2$ and without $\sqrt{1+s}$.
+\end{lem}
+\begin{proof}
+At each fixed physical $z$ the $L^2$ norm of a test function on a transverse disk of radius $Ca$ is bounded by $Ca\sqrt{1+|\log a|}$ times its transverse $H^1$ norm. Indeed the Fourier modes of length at most $1/a$ have a sup norm bound by Cauchy--Schwarz with squared weight sum $\sum_{|k|\le1/a}(1+|k|^2)^{-1}\lesssim1+|\log a|$. The high modes have global $L^2$ bound $a$ times the derivative norm. Integrate in $z$ and use \eqref{cost}. The divergence estimate follows by integration by parts, since $\Div_\eps=a\Div_{\rm physical}$.
+\end{proof}
+
+On disjoint patches away from $q=0$ take phases $\Psi_j$ with single-valued exponentials $\exp(iK_j\Psi_j)$ and $K_j\ge K\ge1$.
+Write $k_j=\nabla_\eps\Psi_j$, with $|k_j|\ge c>0$.
+Assume polynomial bounds on the number of patches and on $1/q,k_j$ and the compactly supported amplitudes $A_j$ through two normalized spatial derivatives. We use
+\begin{equation}\label{anti}
+ \frac{\sqrt\tau}{n^2/\eps}
+ \left\|\frac{U^2}{a}\sum_j A_j\ee^{iK_j\Psi_j}\right\|_{H^{-1}}
+ \le C\left(\sum_j\frac{\norm{A_j/|k_j|}_2^2}{K_j^2}\right)^{1/2}
+ +\frac{\sqrt{1+s}}{K^2}\cP .
+\end{equation}
+Indeed, suppress the patch index and put $T(A)=A\otimes k/|k|^2$ and $R(A)=\Div_\eps T(A)$. Then
+\[
+ A\ee^{iK\Psi}=\frac{\Div_\eps(T(A)\ee^{iK\Psi})-R(A)\ee^{iK\Psi}}{iK}.
+\]
+Apply this identity again to $R(A)$. Both $T(R(A))$ and $R(R(A))$ have polynomial bounds and stay on the same patch.
+Lemma~\ref{local} applies to the two divergences and the last remainder. Disjoint supports give the square sum for the first tensor. A common scalar factor independent of space can be taken outside the estimate.
+
+Our aim is a solenoidal $v$ with energy bounded below such that, in physical units,
+\begin{equation}\label{aim}
+ \sqrt\tau\left(\norm{\nabla(Uv)}_2+
+ \norm{(U^2/a)\cN(v,P)}_{H^{-1}}\right)\le C_\delta n^{-1}.
+\end{equation}
+The first term on the left is $n^{-2}\norm{\nabla_\eps v}_2$ in normalized variables. The square of the right side is integrable in $s$. In particular viscosity can be included in the force.
+
+\section{The cross-sectional equations}\label{cross}
+
+Use two profiles $Y=(F,W)$ depending on $s,x,Z$ with $\int_0^\infty W\,\dd x=0$ at every $s,Z$. Write
+\[
+ D=\diag(2x,1),\quad V=-\int_0^x W_Z(y)\,\dd y,\quad
+ P_0=-\int_x^\infty F(y)^2\,\dd y,\quad
+ \cD=D_0+V\dx+W\dz.
+\]
+Here and below one-variable integrals hold the other coordinates fixed. The background is
+\[
+ v_0=(\eps V/q,\ qF,\ W)
+\]
+in the orthonormal frame $(e_r,e_\theta,e_z)$. It is divergence free. Its centrifugal acceleration cancels $\dq P_0=q F^2$. Define the two-component residual
+\begin{equation}\label{R}
+ \cR(Y)=\binom{(\cD+1-\beta-\alpha)(2xF)}
+                         {(\cD+1-\beta)W+\dz P_0}.
+\end{equation}
+Then the angular and axial components of $\cN(v_0,P_0)$ are
+$\eps(\cR_1/q,\cR_2)$. The first identity follows by applying the material derivative to physical angular momentum $aU(2xF)$. The radial component is $O(\eps^2\cP)$ for polynomially bounded profiles and derivatives, regular at the axis. In particular $V/q$ is $q$ times a smooth function of $x$ near zero.
+
+For a symmetric tensor $A$ whose components in this frame are axisymmetric, the radial derivatives contributing to $(q(\Div_\eps A)_\theta,(\Div_\eps A)_z)$ are
+\begin{equation}\label{tensor}
+ \dx(q^2 A_{r\theta},q A_{rz}).
+\end{equation}
+The other terms are $\eps\dz(q A_{z\theta}, A_{zz})$. Thus we seek a flux $B$ with $\cR(Y)=\dx B$ up to small errors. The required mean correlations of the waves will be $-\eps(B_1/q^2,B_2/q)$.
+
+\subsection{Three integrated constraints}
+Put
+\[
+ e=xF^2+W^2/2,\qquad E=\int e\,\dd x,\qquad
+ J_E=\int W(e+P_0)\,\dd x.
+\]
+All unspecified radial integrals run from zero to infinity. Assume
+\begin{equation}\label{mom}
+ \int W=\int 2xF=\int 2xFW=0,\qquad \int W^2=\int xF^2 .
+\end{equation}
+Then
+\begin{equation}\label{integrals}
+ \int \cR(Y)\,\dd x=0,\qquad
+ \int Y\cdot\cR(Y)\,\dd x=\ds E+\dz(\beta ZE+J_E).
+\end{equation}
+Indeed $(V,W)$ is divergence free in $(x,Z)$, and $\int P_0=-\int xF^2$. For $m=2xF,W$ we have
+\[
+ \int\cD m=(\ds+\beta Z\dz-2\alpha)\int m+\dz\int Wm.
+\]
+Thus the only remaining terms in the integrated equations are the $Z$ derivatives of $\int 2xFW$ and $\int(W^2+P_0)$. Both vanish.
+Multiplying the two equations by $F,W$ and adding gives
+\[
+ Y\cdot\cR=\cD e+2(1-\beta)e+V F^2+W\dz P_0 .
+\]
+The last two terms form the divergence of $(VP_0,WP_0)$. Integrating and using $2(1-\beta)-2\alpha=\beta$ proves the identities. In particular when $E$ is independent of $s$ and $J_E=-\beta ZE$, the primitive $B(x)=\int_0^x\cR(Y)\,\dd y$ is compactly supported and
+\begin{equation}\label{intwork}
+ \int Y_x\cdot B\,\dd x=0.
+\end{equation}
+
+
+\subsection{Profiles with inward energy flux}
+
+\begin{lem}\label{shapes}
+There are real, finitely piecewise polynomial functions $f_0(y),w(y,\lambda)$ on $0\le y\le1$, extended by zero at the right, of class at least $C^{40}$. They depend smoothly on $\lambda$ in a neighborhood of $[-1,1]$. They satisfy
+\begin{align}
+ \int y f_0=\int w=\int y f_0 w&=0,\qquad
+ \int y f_0^2=\int w^2=1,\label{shapea}\\
+ \int w\left(y f_0^2+w^2/2-\int_y^1 f_0^2\right)\dd y
+ &=\tfrac32\lambda .\label{shapeb}
+\end{align}
+The two derivatives $f_0',w_y$ never vanish together on $[0,1)$. Moreover $f_0$ is a single polynomial on $[0,1]$.
+\end{lem}
+\begin{proof}
+Take $f_0=c(1-y)^{50}(y-2/53)$ with positive $c$ normalizing the square integral. The weighted mean vanishes by integration. Its derivative has one simple interior zero $y_0$ and no other zero on $[0,1)$. Write $g=yf_0$. On a small interior interval about $y_0$ choose a unit $L^2$ function $w_0$ of the stated type with zero integrals against $1,g$ and nonzero derivative at $y_0$. To do so start with $(y-y_0)$ times a polynomial bump and correct its two integrals on two disjoint smaller intervals away from $y_0$ with distinct averages of $g$. Bumps can be translates and dilates of $(1-y^2)_+^{50}$.
+
+We also need two unit functions $w_1,w_2$ with the same two zero integrals on disjoint intervals away from the first one and from each other. We can make $\int w_1^3$ arbitrarily large positive and $\int w_2^3$ arbitrarily large negative. Use a unit bump of width $h$ and the desired sign, correcting the two integrals by fixed bumps of amplitude $O(\sqrt h)$ as above and renormalizing. The cubic integral grows in absolute value like $h^{-1/2}$.
+
+For clarity, integration by parts gives $\int y^2(1-y)^{50}=(2/53)\int y(1-y)^{50}$ and differentiation gives
+\[
+ f_0'=51c(1-y)^{49}(3/53-y).
+\]
+The correction matrices are invertible since their columns are positive masses times $(1,\text{average of }g)$ with distinct averages. Such intervals exist since $g$ is a nonconstant polynomial.
+By continuity in the two widths, arrange $\int w_1^3=-\int w_2^3=T$ for any sufficiently large $T$.
+Set
+\[
+ w=\tfrac12 w_0+\tfrac{\sqrt3}2(w_1\cos v+w_2\sin v).
+\]
+This gives \eqref{shapea}. By disjointness the left side of \eqref{shapeb} equals
+\[
+ \frac{3\sqrt3}{16}T(\cos^3 v-\sin^3 v)+O_{C^1_v}(1).
+\]
+The linear terms obey this bound by Cauchy--Schwarz. On $[\pi/6,\pi/3]$ the derivative of the difference is $-3\sin v\cos v(\sin v+\cos v)$, bounded away from zero.
+The endpoint values of the difference have opposite signs. Thus for large $T$ the expression decreases through $[-2,2]$. Invert at $3\lambda/2$. The fixed derivative at $y_0=3/53$ proves the last nonvanishing assertion.
+\end{proof}
+
+For $|Z|<1$ let $l=1-Z^2$, $h=l^{10}$ and set
+\begin{equation}\label{profile}
+ F=h^{-1/2} f_0(x/h),\qquad W=w(x/h,-\beta Z).
+\end{equation}
+They satisfy \eqref{mom} with $E=3h/2$ and $J_E=-\beta ZE$, by $x=hy$. In particular both axial momentum flux and integrated angular momentum flux vanish, while the energy flux is directed inward. At $l=0$ we need a cutoff. Take a smooth function $\chi$ between zero and one, zero on $(-\infty,1]$ and one on $[2,\infty)$. Multiply both profiles by $\chi(n^4 l)$, extending them by zero for $|Z|\ge1$. Call the resulting pair $Y^0$.
+
+Here are useful estimates for this cutoff. Throughout the support $q\lesssim\sqrt h$, $|q F|+|W|\le C$, $|V|\lesssim x/l$, and $|\dz P_0|\lesssim1/l$. Each $\dz$ at fixed $x$ costs at most $C/l$ relative to the profile scales, $\ds$ costs a bounded factor, and $\dx$ costs $C/h$. Consequently
+\begin{equation}\label{endbounds}
+ |(\cR_1(Y^0)/q,\cR_2(Y^0))|\lesssim 1/l,\qquad
+ \int\left(|\dq(qF)|^2+F^2+|\dq W|^2\right)\dd x\,\dd Z\le C .
+\end{equation}
+For the first component one may use $|\cR_1|\lesssim x/(\sqrt h\,l)$. For the second estimate integrate a bound $C/h$ over $0<x<h$. Thus the residual on $l\le4n^{-4}$ is $O(n^{-18})$ in normalized $L^2$ by integration of $l^8$. All derivatives of fixed orders up to 30 in $(s,x,Z)$ are polynomially bounded.
+
+\step{Interior approximation}
+We record a localization that will allow division by radial derivatives. For a two-component field write
+$\mathcal M B=(B_1/q,B_2)$ and $\mathcal W B=(B_1/q^2,B_2/q)$. Choose a smooth cutoff $\xi(Z,s)$ equal to one for $l\ge4n^{-4}$ and zero for $l\le3n^{-4}$. On the support of $\xi$ form $B=\int_0^x\cR(Y^0)\,\dd y$. It vanishes at $x=0,h$ and satisfies \eqref{intwork}. For any prescribed fixed integer $A_0$ there is a flux $B^0$ supported in
+\begin{equation}\label{interior}
+ l\ge3n^{-4},\qquad n^{-C}\le y=x/h\le 1-n^{-C},
+\end{equation}
+with polynomial bounds through 20 derivatives and
+\begin{equation}\label{compactwork}
+ \begin{gathered}
+ \int Y^0_x\cdot B^0\,\dd x=0,\qquad
+ \cR(Y^0)=\dx B^0+\dx B^e+R^e,\\
+ \norm{\mathcal W B^e}_2+\norm{\mathcal M R^e}_2\le C(n^{-A_0}+n^{-18}).
+ \end{gathered}
+\end{equation}
+In fact cut $\xi B$ off in strips of $y$-width $2n^{-D_1}$ at 0 and 1. Before cutting, $B$ and $Y^0_x$ are polynomially bounded independently of $D_1$, and $B_1=O(\cP x)$ near zero. Hence the removed flux in the indicated norm, and the error in integrated work at each $Z$, can be made arbitrarily small powers of $n^{-1}$. Restore the work constraint by adding a multiple of $\zeta(y)Y^0_x$ with $\zeta$ a fixed positive bump where $f_0'\ne0$. The divisor $\int\zeta |Y^0_x|^2\,\dd x$ has a uniform positive lower bound on this range of $Z$. Take $B^e=\xi B-B^0$, $R^e=(1-\xi)\cR(Y^0)$. This proves \eqref{compactwork}. The order of choices is important. The strip widths are fixed before differentiating their cutoffs. We use $A_0=12$.
+
+More precisely, let $r_1=n^{-D_1}$ and let $B_c$ denote the cut flux. Before taking cutoff derivatives, $|B|/x$ and $|Y_x^0|$ are at most $Cn^p$ for some fixed $p\ge0$.
+Then $\norm{\mathcal W(\xi B-B_c)}_2\le C n^p\sqrt{r_1}$ by the volume of the strips.
+The work error is at most $C n^{2p}r_1$ at each $Z$. The divisor is at least $h^{-2}\int\zeta(f_0')^2\,\dd y$.
+Bound $\norm{\mathcal W(\zeta Y_x^0)}_{L^2_x}$ by $Cn^{p_1}$ on this region, using $h\ge n^{-40}$ and $y$ away from zero.
+Take $D_1>2(A_0+2p+p_1+1)$, increasing it if needed for Section~\ref{approxsec}. The correction subtracts $\zeta Y_x^0$ times the work of $B_c$ divided by the stated divisor, extended by zero outside the axial cutoff.
+
+A term $\eps\mathcal M\dx B^e$ in the angular and axial equations is the divergence of an axisymmetric tensor with entries
+\begin{equation}\label{fluxnorm}
+ \eps(B^e_1/q^2,\ B^e_2/q)
+\end{equation}
+in the $r\theta,rz$ and symmetric positions, up to terms of size $\eps^2\cP$ from axial derivatives. This explains the use of $\mathcal W$ for fluxes. The tensor identity follows from \eqref{tensor}, with no distribution at the axis since the small-cylinder boundary integrals tend to zero. Indeed $B_1=O(\cP x^2)$ and $B_2=O(\cP x)$ there by \eqref{R}, so both entries are bounded even after division.
+
+
+\section{Turning zero integrated work into zero pointwise work}\label{bracket}
+
+We first represent the compact flux $B^0$ by two rotations and their
+commutator. The commutator supplies the part of the flux that does work
+against $Y^0_x$. A slow time oscillation then realizes this commutator
+while keeping the resulting flux perpendicular to the new derivative.
+
+Let $J(u,v)=(-v,u)$ and put
+\[
+ A=\diag(1,(2x)^{-1}),\qquad
+ L_gY=D^{-1}\dx(gJY_x).
+\]
+We take $g$ compactly supported away from the axis. Integration by parts
+gives $\int X\cdot DL_gY=-\int gX_x\cdot JY_x$.
+Thus $L_g$ is skew for the weight $D$, and $\int DL_gY\,\dd x=0$.
+
+\begin{lem}[The commutator]\label{comm}
+There are real functions $g,j,k$, supported in a slightly enlarged
+interior region of the form \eqref{interior}, with polynomial bounds
+through 14 derivatives, such that
+\begin{equation}\label{repr}
+ \dx B^0=D\bigl(L_g+[L_j,L_k]\bigr)Y^0.
+\end{equation}
+\end{lem}
+\begin{proof}
+Write $S=Y^0_x$. Since $JD^{-1}J=-A$, the flux for
+$D[L_j,L_k]Y^0$ is
+\[
+ C_b=-b'AS-bA'S-2bAS',\qquad b=jk'-kj'.
+\]
+Here primes denote $x$ derivatives. Indeed the flux equals
+$-j(A(kS)')'+k(A(jS)')'$. The terms containing $S''$ cancel.
+The symmetry of $A$ gives
+\[
+ S\cdot C_b=-(bS\cdot AS)'.
+\]
+We therefore retain the primitive of the work and set
+\[
+ b(x)=-\frac{\displaystyle\int_0^x S\cdot B^0\,\dd y}
+             {S\cdot AS}.
+\]
+The numerator vanishes outside the radial interval containing the
+support of $B^0$. At the right edge this follows from
+\eqref{compactwork}.
+
+We spell out the lower bound used in this quotient. Let $r_1=n^{-D_1}$,
+where $D_1\ge24$ is the exponent used to cut the radial strips in
+\eqref{compactwork}. The flux $B^0$ is supported where
+$r_1\le y=x/h\le1-r_1$ and $l\ge3n^{-4}$. Use the quotient only where
+\[
+ r_1/4<y<1-r_1/4,\qquad l>(5/2)n^{-4}.
+\]
+There $x\le1$ and $A\ge I/2$. The derivative of the first shape is
+\[
+ f_0'(y)=51c(1-y)^{49}(3/53-y).
+\]
+In a fixed neighborhood of $3/53$, the construction in
+Lemma \ref{shapes} gives $|w_y|\ge c_0>0$ uniformly in the shape
+parameter. Outside that neighborhood, $|f_0'|\ge c_0(r_1/4)^{49}$.
+Since $S=(h^{-3/2}f_0',h^{-1}w_y)$ and $h\le1$, it follows that
+\[
+ |S|\ge c_1r_1^{49},\qquad S\cdot AS\ge c_2r_1^{98}.
+\]
+Thus $b$ extends by zero across the outer collars of the quotient
+region. No division is made at $y=1$.
+
+Choose $j$ equal to one on the support of $b$, and supported where
+$r_1/2<y<1-r_1/2$ and $l>(11/4)n^{-4}$. Set
+\[
+ k=j\int_0^x b(y)\,\dd y.
+\]
+Then $jk'-kj'=j^2b=b$. The contraction formula shows that
+$S\cdot(B^0-C_b)=0$. Define
+\[
+ g=\frac{(B^0-C_b)\cdot JS}{|S|^2}
+\]
+on the quotient region and extend it by zero. Hence
+$B^0=C_b+gJS$, which proves \eqref{repr}.
+
+The denominators have inverse-polynomial bounds on the regions where
+they are used. The profiles have polynomial bounds through 30
+derivatives, and $B^0$ has them through 20. Differentiating the radial
+integral preserves these bounds. The product and reciprocal rules then
+give the stated bounds for $b,g,j,k$, including $s$ and $Z$
+derivatives. The extensions use collars on which their numerators
+vanish.
+\end{proof}
+
+\begin{lem}[Slow oscillation]\label{slow}
+There is a pair $Y=(F,W)$ differing from $Y^0$ by $O(n^{-10})$ in
+spatial $C^3$, preserving $\int W\,\dd x=0$, with polynomial bounds
+through six derivatives in all variables. There is a flux $T$ with the
+same type of bounds, supported in the enlarged interior, such that
+\begin{align}
+ T\cdot Y_x&=0,\label{perp}\\
+ \cR(Y)&=\dx T+\dx B^e+R^e+R^1,\qquad
+ \norm{\mathcal M R^1}_2\le Cn^{-10}.\label{balance}
+\end{align}
+\end{lem}
+\begin{proof}
+Choose $\rho=n^{-D_2}$ and a phase $\psi$ with
+$\psi_s=\rho^{-2}$. At fixed coefficients put
+\[
+ H(\psi)=L_j\cos\psi-2L_k\sin\psi,\qquad
+ Y_1=(L_j\sin\psi+2L_k\cos\psi)Y^0.
+\]
+Then $\partial_\psi Y_1=HY^0$. The average of $HY_1$ over a
+period is $[L_j,L_k]Y^0$. Indeed the two mixed terms average to
+$L_jL_kY^0$ and $-L_kL_jY^0$. Let $Y_2$ be the zero-mean periodic
+primitive of $HY_1-[L_j,L_k]Y^0$. It has only second harmonics.
+Set
+\[
+ Y=Y^0+\rho Y_1+\rho^2Y_2,\qquad
+ T=\bigl(g+\rho^{-1}(j\cos\psi-2k\sin\psi)\bigr)JY_x.
+\]
+Both corrections have zero $D$-weighted radial integral. This holds
+because multiplication by $D$ makes each outer operator a radial
+derivative of a compactly supported function. In particular
+$\int W\,\dd x=0$. The identity \eqref{perp} is exact.
+
+Write $\cR(Y)=D\partial_sY+\cN_0(Y)$, where $\cN_0$ contains no
+time derivative. A dot below denotes $\partial_s$ at fixed $\psi$.
+The terms of order $\rho^{-1}$ in $\cR(Y)-\dx T$ cancel. The new
+term of order one is
+\[
+ D(\partial_\psi Y_2-HY_1-L_gY^0)=-\dx B^0.
+\]
+Thus the exact remainder, relative to $\cR(Y^0)-\dx B^0$, is
+\begin{align*}
+ R^1={}&\cN_0(Y)-\cN_0(Y^0)\\
+ &+\rho D(\dot Y_1-\delta D_2Y_1-L_gY_1-HY_2)\\
+ &+\rho^2D(\dot Y_2-2\delta D_2Y_2-L_gY_2).
+\end{align*}
+Here $\rho_s=-\delta D_2\rho$. Expanding the linear and quadratic
+terms in $\cN_0$, including $V$ and the pressure primitive, bounds the
+first difference by $\rho$ times a polynomial. The same holds for
+the other terms, apart from a factor $1+D_2$. Near the axis the
+perturbations and the change in $V$ vanish. The change in $P_{0,Z}$
+can remain there, but it belongs to the unweighted second component.
+On the perturbation support, division by $q$ costs only a polynomial.
+Consequently, before inserting the phase,
+\[
+ \norm{\mathcal M R^1}_2+
+ \norm{Y-Y^0}_{C^3_{x,Z}}
+ \le C(1+D_2)\rho n^p,
+\]
+where $p$ is independent of
+$D_2$ and $\delta$. Choose $D_2$ large enough to make this at most
+$Cn^{-12}$. The stronger choice needed below is made before $D_3$.
+After phase insertion, each time derivative costs a polynomial factor
+in $n$. The available coefficient derivatives give the six stated
+joint derivatives. Combining the remainder with \eqref{compactwork}
+proves \eqref{balance}.
+\end{proof}
+
+\step{Which wave directions can be used}
+Write the shear, the modified shear and the desired correlation as
+\begin{equation}\label{shear}
+ S=(qF_q,W_q),\qquad G=S+(2F,0),\qquad
+ b_*=-\bigl(T_1/q^2,T_2/q\bigr).
+\end{equation}
+Since $q^2=2x$, equation \eqref{perp} gives $S\cdot b_*=0$.
+We now remove the set on which $S\cdot G$ is too small. The smallness
+of that set must not depend on the large factor $\rho^{-1}$ in $T$.
+
+For the original profiles on the enlarged interior,
+\begin{equation}\label{poly}
+ S^0\cdot G^0=\frac{2y}{h}
+ \left(2y f_0'^2+2f_0'f_0+w_y^2\right).
+\end{equation}
+Use the fixed polynomial intervals of the shapes. On each interval,
+$2y f_0'^2+2f_0'f_0$ has degree 101 and positive leading
+coefficient. The square $w_y^2$ is either zero or has even degree at
+most 200. Each nonzero piece of $w$ is a fixed polynomial times a
+coefficient bounded away from zero on the compact shape-parameter
+range. Hence the polynomial in $y$ in \eqref{poly} has degree
+$d\le201$ on each piece. Its leading coefficient is bounded away from
+zero uniformly. The factor $h^{-1}$ is at least one. Thus, on each
+piece, its derivative of order $d$ has absolute value at least a
+fixed positive constant.
+
+This test uses one-sided derivatives on each closed polynomial piece,
+not 201 global derivatives. On a piece, radial integrals over earlier
+pieces are constant under $y$ differentiation. The cutoffs and the
+reciprocals in Lemma \ref{comm} have polynomial derivative bounds of
+every fixed order on these pieces. Before choosing $D_2$, the change in
+\eqref{poly}, through order 201 on each piece, is bounded by
+$C(1+D_2)\rho n^{p'}$, with $p'$ independent of $D_2$ and $\delta$.
+Choose $D_2>\max(p,p')+101$. For large $n$ this change is at most
+$n^{-100}$. It therefore preserves the derivative lower bound, and
+also gives the bounds in Lemma \ref{slow}. This assertion is used on
+the enlarged interior, where the axial profile is uncut. The flux
+$b_*$ vanishes outside that region.
+
+We record a bound that also permits a derivative lower bound as small
+as $cn^{-80}$. If a sublevel set $|S\cdot G|\le\lambda$ on one piece
+has length $m>0$, choose $d+1$ points in it separated by at least
+$m/(2d+2)$. The Lagrange interpolation formula bounds the leading
+coefficient of their interpolating polynomial by
+$(d+1)\lambda((2d+2)/m)^d$. Repeated Rolle's theorem applied to the
+interpolation error gives
+\[
+ m\le C(n^{80}\lambda)^{1/201}
+\]
+when $n^{80}\lambda\le1$. Otherwise the same bound follows from the
+length of the interval. Sum over the finitely many pieces and integrate
+with $\dd x=h\,\dd y$ and $\dd Z$. The normalized measure of the
+sublevel set on the support of $b_*$ has the same bound.
+
+After fixing $D_2$, take $u\ge0$ so that $\norm{b_*}_\infty\le Cn^u$.
+Choose $D_3>80+402(u+12)$. Multiply $b_*$ by a smooth scalar cutoff
+that is zero for $|S\cdot G|\le2n^{-D_3}$ and one for
+$|S\cdot G|\ge3n^{-D_3}$. Denote the result by $b^0$. The discarded
+part satisfies
+\[
+ \norm{b^0-b_*}_2\le Cn^{u+(80-D_3)/402}\le Cn^{-12}.
+\]
+No derivative of the cutoff enters this estimate. The required
+derivatives of $b^0$ have polynomial bounds. On a neighborhood of its
+support with inverse-polynomial margins,
+\begin{equation}\label{good}
+ q\ge n^{-C},\qquad e=G/|G|,\qquad
+ \sigma=S\cdot e,\qquad |\sigma|\ge n^{-C}.
+\end{equation}
+Indeed $|S\cdot G|\ge n^{-D_3}$ there, after shrinking the
+neighborhood, and $S,G$ have polynomial upper bounds. In particular,
+the scalar cutoff preserves $S\cdot b^0=0$.
+
+\section{An elementary shearing wave}\label{wave}
+
+We first solve the frozen equations. The first family supplies a prescribed
+stress perpendicular to the shear. A second family, used for the terminal
+construction, balances its leading viscous loss against shear extraction.
+The localization of both families is given in Section \ref{real}.
+
+Recall the definitions of $S,G,b_*$ in \eqref{shear}. At a point
+satisfying \eqref{good}, use $e$ and $e^\perp=Je$ as an
+orthonormal pair in the $(\theta,z)$ plane. Write $H_f$ for fast time. The
+profile width remains $h$ as in \eqref{profile}. The frozen wave vector is
+$\kappa=(-\sigma H_f,e)$. We solve
+\begin{align}\label{kelvin}
+ b_r'-2F b_\theta&=-\kappa_r p_b,\qquad
+ b_{\rm tan}'+G b_r=-e p_b,\qquad \kappa\cdot b=0,
+\end{align}
+where primes denote $H_f$ derivatives. The coefficients $-2F$ and
+$2F+qF_q$ come from the radial centrifugal term and the angular material
+derivative, respectively.
+
+\begin{lem}[A pulse]\label{pulse}
+Let $M\ge1$, and let $B,C_1$ be real. Put
+\begin{equation}\label{explicit}
+ \begin{aligned}
+ b_r&=\frac{B+2F e^\perp_\theta C_1 H_f}
+              {1+\sigma^2H_f^2},\\
+ b_{\rm tan}&=\sigma H_f b_r e+C_1e^\perp,\qquad
+ p_b=-(\sigma H_f b_r)'-|G|b_r .
+ \end{aligned}
+\end{equation}
+These fields solve \eqref{kelvin}. Let $\chi_0$ be a smooth even cutoff,
+supported in $(-1,1)$ and equal to one on $[-1/2,1/2]$. For a fixed
+positive integer $N_c$, put $D_c=2N_c$. If $B=M$ and
+\[
+ C_1=\frac{D_c|\sigma|}{\pi}\,(b^0\cdot e^\perp),
+\]
+then
+\begin{equation}\label{aver}
+ \frac1{D_cM}\int_{-M}^{M}\chi_0(H_f/M)^2
+ b_r b_{\rm tan}\,\dd H_f=b^0+O(\cP_0/M).
+\end{equation}
+Here $\cP_0$ is a polynomial bound in $n$ fixed before $M$, using the
+background, $b^0$, and the inverse bounds in \eqref{good}. For $|H_f|\le M$,
+\begin{equation}\label{edge}
+ |\kappa|\,|b|\le\cP_0M,\qquad
+ |b|\le\cP_0,\quad |\kappa|^{-1}\le\cP_0/M
+ \quad\text{if }M/2\le |H_f|\le M,
+\end{equation}
+provided $M$ is chosen sufficiently large relative to those inverse bounds.
+\end{lem}
+\begin{proof}
+The constraint $\kappa\cdot b=0$ gives the component of $b_{\rm tan}$
+along $e$. The component along $e^\perp$ is constant. The tangential
+equation then gives $p_b$. The radial equation becomes
+\[
+ \big((1+\sigma^2H_f^2)b_r\big)'=2F e^\perp_\theta C_1,
+\]
+because $|G|=\sigma+2Fe_\theta$. This proves \eqref{explicit}.
+
+The even part of $b_rb_{\rm tan}$ is
+\[
+ \frac{M C_1}{1+\sigma^2H_f^2}e^\perp+
+ \frac{4\sigma F e^\perp_\theta M C_1 H_f^2}
+      {(1+\sigma^2H_f^2)^2}e .
+\]
+The two scalar integrals over the line are
+$\pi/|\sigma|$ and $\pi/(2|\sigma|^3)$, respectively, before their
+displayed coefficients. Since
+$S\cdot e^\perp=-2Fe^\perp_\theta$ and $S\cdot b^0=0$, the normalized
+integral of the even part is $b^0$. The even cutoff removes the odd part.
+The discarded tails of the even part are bounded by $\cP_0/M$ after
+division by $D_cM$. For example, each integrand is bounded by a polynomial
+in $F,C_1,|\sigma|^{-1}$ times $M|H_f|^{-2}$ on the discarded set.
+
+The identity
+\[
+ |\kappa|^2|b|^2=(M+2Fe^\perp_\theta C_1H_f)^2
+ +(1+\sigma^2H_f^2)C_1^2
+\]
+gives the first bound in \eqref{edge}. On the switching region,
+$|\kappa|\ge |\sigma|M/2$. The same identity gives the remaining bounds
+once $M\ge2|\sigma|^{-1}$. All constants are fixed before $M$.
+\end{proof}
+
+The inverse factor $|\kappa|^{-1}$ at switching is needed in the physical
+dual estimate. Growth of $|\kappa|$ without a quantitative lower bound on
+$|\sigma|$ does not give a uniform estimate.
+
+\medskip\noindent\textbf{The viscously balanced pulse.}
+At a point on the terminal work band, let $d=-S/|S|$ and $e=Jd$. Suppose
+$-2Fd_\theta(G\cdot d)>0$. Define
+\[
+ \gamma=\sqrt{-2Fd_\theta(G\cdot d)},\qquad
+ c=\frac{\gamma}{2Fd_\theta},\qquad
+ b=(1,cd),\qquad p_b=-G\cdot e .
+\]
+Then $S\cdot e=0$, $\kappa=(0,e)$, and
+\[
+ \gamma b_r-2Fb_\theta=0,\qquad
+ \gamma b_{\rm tan}+Gb_r=-e p_b,\qquad b\cdot\kappa=0.
+\]
+The radial equation follows from the definition of $c$. The component
+along $d$ follows from the definition of $\gamma$, and the component along
+$e$ fixes $p_b$. Taking the scalar product with $b$ gives
+\[
+ \gamma(1+c^2)=-c\,S\cdot d>0.
+\]
+For a real amplitude $c_d$, multiply both $b$ and $p_b$ by
+\[
+ c_d\left(\frac{D_c}{\int_{-1}^{1}\chi_0(v)^2\,\dd v}\right)^{1/2}.
+\]
+The resulting cutoff pulse has cycle-averaged radial-tangential stress
+$c_d^2cd$. Its switching coefficient is bounded by a pre-$M$ polynomial
+times $M^{-1}$. This pulse has no division by $S\cdot e$.
+
+\section{Realization on a shrinking cylinder}\label{real}
+
+We construct the waves one cycle at a time. The cycle mean of their stress
+supplies the prescribed flux. A solenoidal correction removes the time
+fluctuation around that mean. Finally we estimate the remaining oscillatory
+terms in the physical $H^{-1}$ norm.
+
+\subsection{Cycles and patches}
+Start at $s_0$ large. At the beginning $s_j$ of a cycle write $n_j,\eps_j$
+for the current values. Set
+\begin{equation}\label{scales}
+ M=n_j^{D_4},\qquad
+ K=\eps_j^{-1/2}n_j^2M^{-3/2},\qquad
+ s_{j+1}=s_j+D_cM\eps_j .
+\end{equation}
+We take $N_c=18$, so $D_c=36$. The first nine slots are for the pulse of
+Lemma \ref{pulse}. The other nine are empty in the original construction
+and are available for the viscously balanced pulses in Section
+\ref{approxsec}. Each slot has length $2M\eps_j$ in $s$. On a slot put
+\[
+ H_f=\frac{s-s_{\rm mid}}{\eps_j},\qquad
+ H=\frac{s-s_j}{\eps_j}.
+\]
+Thus $|H_f|\le M$ and $0\le H\le D_cM$. The cycles exhaust the half-line:
+their lengths have a positive lower bound on each compact interval of $s$.
+
+Cover the $(q,Z)$ plane by a square grid of mesh $d=n_j^{-D_5}$ and a
+smooth partition $\sum_i\zeta_i^2=1$. One construction uses translates of
+a product bump supported in $(-1,1)^2$ and positive on the closed half-unit
+square, divided by the square root of the sum of its translates squared.
+The derivatives of order $r$ cost at most $C_rd^{-r}$. Color the centers
+by their two lattice coordinates modulo three. Patches of one color have
+disjoint closures, and each color uses one slot. Keep every patch meeting
+the corresponding target support, including patches whose center value is
+zero. Choose $D_5$ so that the kept patches lie inside the required
+inverse-polynomial neighborhoods.
+
+The choices have the following order, with maxima taken over the original
+construction and all terminal branches. Take $D_1\ge24$. Bound the
+fixed-phase errors and the one-sided radial derivative errors by
+$C(1+D_2)n^{p-D_2}$, with $p$ independent of $D_2$. Take $D_2>p+101$.
+In the terminal collar use the lower bound $a_*\ge n^{-40}/2$ on every
+quotient region. If $n^u$ bounds the uncut first-family stress, take
+$D_3>80+402(u+12)$. The factor $80$ allows for the square of the smallest
+terminal amplitude. The sublevel estimate then makes the discarded stress
+$O(n^{-12})$ in $L^2$.
+
+Next let $b\ge1$ bound the exponents of all frozen inputs and inverse
+margins, including the terminal family. Include in $b$ every exponent in
+the pre-$M$ bounds $\cP_0$, including products in the switching and
+averaging estimates. Take $D_4>12b+20$, enlarged if
+necessary to absorb the fixed cutoff constants. After all undifferentiated
+variation bounds $\cP_1$ are fixed, take $D_5$ larger than their exponents
+plus $21+5D_4$, and larger than all support-margin exponents plus two.
+Derivatives of the mesh cutoffs enter only later polynomial bounds. Finally,
+if $n^p$ bounds all remaining factors, with $p\ge1$, choose
+\[
+ 0<\delta<\min\left\{\frac1{100},\frac1{20(p+21)},
+                         \frac1{30D_1}\right\}.
+\]
+Then $\sqrt\eps\le n^{-1/(20\delta)}$ and
+$\sqrt{1+s}\sqrt\eps\,n^p\le C_\delta n^{-20}$. In particular
+$M\eps_j\to0$, all frequencies below tend to infinity, and $n/n_j$,
+$\eps/\eps_j$, and $L/L(s_j)$ equal $1+O(M\eps_j)$ on the cycle.
+
+\subsection{Phase and solenoidal amplitude}
+Freeze the pulse data at $(s_j,q_i,Z_i)$ on each active patch. In a
+first-family patch use the frequency $K$ from \eqref{scales}. In a
+second-family patch use
+\[
+ K_i=\eps_j^{-1/2}n_j^2\sqrt{\gamma_i/\nu}.
+\]
+Write $K_i$ for either frequency below. The factors
+$R_i=\sqrt{\eps_j}K_i/n_j^2$ are $M^{-3/2}$ and
+$\sqrt{\gamma_i/\nu}$, respectively. Their inverses have polynomial bounds
+after $M$ is chosen. The terminal construction supplies inverse-polynomial
+bounds for $\gamma_i$ on the second-family patches.
+
+Suppress the patch index and write $F_j=F(s_j,q,Z)$ and
+$W_j=W(s_j,q,Z)$. Choose a nearest integer $m$ to $K_iq_ie_\theta$, and
+put $\lambda_j=L(s)/L(s_j)$. Define
+\begin{equation}\label{phase}
+ \Psi=\frac m{K_i}\theta+\frac{e_z\lambda_j}{\eps_j}Z
+ -H_f\left(\frac m{K_i}F_j+e_zW_j\right),\qquad
+ k=\nabla_\eps\Psi .
+\end{equation}
+The exponential $\ee^{iK_i\Psi}$ is single-valued. Put
+$\mathcal B=\eps D_0+F\partial_\theta+\eps W\partial_Z$ and
+$\Phi=(m/K_i)F_j+e_zW_j$. Then
+\[
+ k=\left(-H_f\Phi_q,\frac{m}{K_iq},
+             \frac{\eps\lambda_j}{\eps_j}e_z
+             -H_f\eps\Phi_Z\right).
+\]
+At the center the leading radial component is $-H_fS\cdot e$. Thus
+$\kappa=(-H_fS\cdot e,e)$ for either family. With $\cP_1$ fixed after
+$D_4$ and before $D_5$,
+\begin{align}
+ |k-\kappa|+|\partial_H(k-\kappa)|
+ &\le\cP_1(d+K_i^{-1}+\eps),\label{kerr}\\
+ |\mathcal B\Psi|&\le\eps\cP_1.\label{adv}
+\end{align}
+Here $\partial_H=\eps_j\partial_s$ at fixed normalized position. For the
+transport estimate, the exact identity is
+\begin{align*}
+ \mathcal B\Psi={}&\frac m{K_i}F+
+ \frac{\eps\lambda_j}{\eps_j}e_zW
+ -\frac\eps{\eps_j}\Phi\\
+ &-\eps H_f\bigl(\alpha q\Phi_q+(\beta Z+W)\Phi_Z\bigr).
+\end{align*}
+The first three terms cancel at $s_j$ apart from the variation of $F,W$.
+The axial factor $\lambda_jZ/\eps_j$ is annihilated by $D_0$. The same
+transport bound holds after the required fixed number of spatial
+derivatives, with a larger polynomial. For the chosen scales,
+$|k-\kappa|\le1/2$, and hence $|k|\ge|\kappa|/2\ge1/2$.
+
+Write $\chi_M=\chi_0(H_f/M)$. On one patch define
+\begin{align}
+ v_p&=\frac{\sqrt{2\eps}}{K_i}\curl_\eps
+ \left(\zeta_i\chi_M\frac{b\times k}{|k|^2}
+ \sin(K_i\Psi)\right),\label{curl}\\
+ P_p&=\frac{\sqrt{2\eps}}{K_i}\zeta_i\chi_Mp_b
+ \sin(K_i\Psi).\label{prwave}
+\end{align}
+Sum over active patches and use the same notation for the sum. The exact
+patch formula is
+\begin{equation}\label{amplitudes}
+ \begin{aligned}
+ v_p&=\sqrt{2\eps}\bigl(A\cos(K_i\Psi)
+                   +K_i^{-1}B\sin(K_i\Psi)\bigr),\\
+ A&=\zeta_i\chi_M\Pi_{k^\perp}b,\qquad
+ B=\curl_\eps\left(\zeta_i\chi_M\frac{b\times k}{|k|^2}\right).
+ \end{aligned}
+\end{equation}
+Thus $A\cdot k=0$ and $\Div_\eps v_p=0$. After removal of the trigonometric
+factors, $A$ and $B$ have three spatial derivatives, and their
+required first fast derivatives have polynomial bounds. In particular,
+unweighted $Z$ derivatives of $k$ do not differentiate the bare axial
+phase: its gradient has already supplied the factor $\eps$.
+
+The projection identity
+\[
+ A-\zeta_i\chi_Mb=-\zeta_i\chi_M k\,
+       \frac{(k-\kappa)\cdot b}{|k|^2}
+\]
+and its first $H_f$ derivative are bounded by
+$\cP_1(d+K_i^{-1}+\eps)$. No spatial derivative falls on $\zeta_i$ in
+this comparison. The same holds after multiplication by the frozen
+amplitudes, their first fast derivatives, the background coefficients,
+and the frequency ratios or their inverses, with a larger pre-mesh
+$\cP_1$. The choice of $D_5$ makes each $d$ contribution at most
+$n_j^{-20}M^{-5}$.
+
+\subsection{The mean stress and its fast fluctuation}
+On an active patch put $Q=A\otimes A+K_i^{-2}B\otimes B$ and set $Q=0$
+outside active patches. Since same-color patches are disjoint and the
+families use different slots, the nonoscillatory part of the exact product
+$v_p\otimes v_p$ is $\eps Q$. Let $\bar Q$ be the \emph{time} average of
+the actual $Q(H,q,Z)$ over $0\le H\le D_cM$, at fixed $q,Z$. This is not
+an average over the spatial phase.
+
+For the original construction set $b=b^0$. For a terminal branch set
+$b=b^0+c_d^2cd$, with the second term extended by zero outside its work
+band. The terminal flux construction supplies the mean input
+\[
+ \cR(Y)+\dx(q^2b_\theta,qb_z)=\dx B_{\rm err}+E_{\rm err},
+\]
+where
+\[
+ \norm{\mathcal W B_{\rm err}}_2+
+ \norm{\mathcal M E_{\rm err}}_2\le Cn^{-10}.
+\]
+The weighted entries of $B_{\rm err}$ and their required axial derivatives
+are bounded near the axis. The profiles have five polynomially bounded
+spatial derivatives and the required first time derivatives. In the
+original construction this input follows from \eqref{balance}, the
+primitive error bound \eqref{compactwork}, $b_*=-\mathcal WT$, and the
+cutoff error $b^0-b_*$. For a terminal branch it also uses the compact work
+flux $B^d$ of \eqref{pay} and the estimate \eqref{directionerror} for the
+difference between $c_d^2cd$ and its unperturbed target. The first component
+of a flux is weighted by $q^2$, not by $q$.
+
+The pulse identities and the projection comparison give
+\begin{equation}\label{target}
+ \norm{(\bar Q_{r\theta},\bar Q_{rz})-b(s)}_2
+ \le Cn^{-10}+\sqrt\eps\,\cP .
+\end{equation}
+Indeed, integrate each pulse in its own slot and divide by $D_cM$.
+The first family gives the frozen value of $b^0$ up to $Cn^{-10}$.
+The second gives the frozen value of $c_d^2cd$ exactly at leading order.
+The partition has bounded overlap. At points outside a target support,
+the value at any contributing center is at most a derivative bound times
+the mesh diameter. At other points the retained squares sum to one.
+Variation from $s_j$ costs $\eps\cP$, and the $K_i^{-2}B\otimes B$
+term costs $\eps\cP$. No derivative of the error in \eqref{target} is
+claimed small.
+
+Define $A_\theta^c,A_z^c$ at fixed $q,Z$ by
+\begin{align}
+ \partial_H(qA_\theta^c)
+ &=-\dx\bigl(q^2(Q_{r\theta}-\bar Q_{r\theta})\bigr),\nonumber\\
+ \partial_H A_z^c
+ &=-\dx\bigl(q(Q_{rz}-\bar Q_{rz})\bigr),\label{corrector}
+\end{align}
+with zero initial values. Both also vanish at the end of the cycle because
+the exact time mean was subtracted. Put
+\[
+ V^c=-\int_0^x\dz A_z^c\,\dd y,\qquad
+ v_m=v_0+(\eps^2V^c/q,\eps A_\theta^c,\eps A_z^c),\qquad
+ v=v_m+v_p.
+\]
+The correction is solenoidal, since $\dx V^c=-\dz A_z^c$. Explicitly,
+\[
+ V^c=\dz\int_0^Hq(Q_{rz}-\bar Q_{rz})\,\dd H'.
+\]
+It is compactly supported away from the axis and vanishes at both cycle
+ends. The integral costs at most $D_cM$. Three spatial derivatives of $Q$
+are polynomially bounded, so the correction and its first fast derivative
+have two such derivatives. Five profile derivatives suffice: $k$ uses one,
+the curl amplitude uses one more, and three further derivatives control
+$Q$. The velocity is continuous across cycle boundaries, so its time
+derivative has no boundary measure.
+
+Choose $P_m$ by
+\begin{equation}\label{radial}
+ \dq P_m=\frac{(v_m)_\theta^2}{q}
+ -\eps\left(\dq Q_{rr}+\frac{Q_{rr}-Q_{\theta\theta}}q\right),
+ \qquad P_m(\infty)=0.
+\end{equation}
+Integration over a bounded radial interval gives $P_m-P_0=O(\eps\cP)$,
+also after one unweighted $Z$ derivative. The pressure can be constant in
+the inner hole. Put $P=P_m+P_p$.
+
+\begin{lem}[Mean equation]\label{mean}
+The sum $\cN(v_m,P_m)+\Div_\eps(\eps Q)$ is a vector plus a normalized
+divergence. Their respective $L^2$ norms are bounded by
+\[
+ C\eps n^{-10}+\eps^2\cP,\qquad
+ C\eps n^{-10}+\eps^{3/2}\cP .
+\]
+\end{lem}
+\begin{proof}
+The radial pressure equation cancels the centrifugal term and the radial
+derivatives of $\eps Q$. The remaining radial terms are $O(\eps^2\cP)$.
+In particular the fast derivative of $\eps^2V^c/q$ is multiplied by
+$\eps/\eps_j$ in the normalized equation.
+
+For the other components, multiply the angular equation by $q$ and use
+the cylindrical tensor identity \eqref{tensor}. Up to
+errors of order $\eps^2\cP$, which retain this bound after division by
+$q$ in the first component, the pair is
+\[
+ \eps\left\{\cR(Y)+\frac\eps{\eps_j}
+ \partial_H(qA_\theta^c,A_z^c)
+ +\dx(q^2Q_{r\theta},qQ_{rz})\right\}.
+\]
+The corrections are away from the axis. Mean advection of a correction
+has another factor $\eps$, as do axial derivatives of $Q$ and the pressure
+difference. Since $\eps/\eps_j-1=O(\eps\cP)$, \eqref{corrector} replaces
+$Q$ by its time average at the stated error cost.
+
+Apply the mean input and \eqref{target}. As in \eqref{fluxnorm}, for any remaining primitive
+$D=(D_1,D_2)$, form a symmetric tensor with entries
+$D_1/q^2,D_2/q$ in the $r\theta,rz$ positions. Its divergence is
+$(0,\dx D_1/q,\dx D_2)$ plus axial derivatives with a factor $\eps$.
+Bounded weighted entries give no line measure at the axis: the boundary
+integral on a cylinder of radius $r$ is $O(r)$. The tensor norm uses the
+small weighted flux itself, not its derivative. This gives the two bounds.
+\end{proof}
+
+\subsection{The oscillatory residual and the two costs}\label{costs}
+
+We use the physical dual norm from \eqref{thin}. Here is \eqref{anti}
+with the two remainder terms separated.
+Let $X_i=k_i/|k_i|^2$ and
+$\mathcal D_i C=\Div_\eps(C\otimes X_i)$. For disjoint patches,
+\begin{align*}
+ &\frac{\sqrt\tau}{n^2/\eps}
+ \left\|\frac{U^2}{a}\sum_i C_i\ee^{iK_i\Psi_i}\right\|_{H^{-1}}
+ \le \left(\sum_i\frac{\|C_i/|k_i|\|_2^2}{K_i^2}\right)^{1/2}\\
+ &\quad+\left(\sum_i\frac{\|\mathcal D_i C_i/|k_i|\|_2^2}{K_i^4}\right)^{1/2}
+ +C\sqrt{1+s}
+ \left(\sum_i\frac{\|\mathcal D_i^2 C_i\|_2^2}{K_i^4}\right)^{1/2}.
+\end{align*}
+Indeed, apply the identity
+\[
+ C_i\ee^{iK_i\Psi_i}=
+ \frac{\Div_\eps(C_i\otimes X_i\ee^{iK_i\Psi_i})
+ -(\mathcal D_iC_i)\ee^{iK_i\Psi_i}}{iK_i}
+\]
+twice, then use the two estimates in Lemma \ref{local}. Square the
+disjoint amplitudes before taking the dual norm. No orthogonality in
+$H^{-1}$ and no common frequency is assumed.
+
+\step{The gradient}
+For the first family, \eqref{edge} and $|k|\le 3|\kappa|/2$ give
+\[
+ n^{-2}\norm{\nabla_\eps v_p}_2
+ \le C\cP_0M^{-1/2}+\sqrt\eps\,\cP.
+\]
+The leading term uses $\sqrt{\eps_j}K/n_j^2=M^{-3/2}$. The disjoint
+patches occupy a bounded volume, so this estimate has no mesh-count
+factor. The background gradient is bounded in normalized $L^2$ by
+\eqref{endbounds} and the slow-profile estimates. The mean correction
+costs $\eps\cP$. Thus the original construction has the gradient bound
+in \eqref{aim}. No small-gradient claim is made for the second family.
+
+\step{Twice the frequency}
+In $\Div_\eps(v_p\otimes v_p-\eps Q)$, a phase derivative on
+$A\otimes A$ vanishes because $A\cdot k=0$. Every other phase derivative
+cancels a factor $K_i^{-1}$. The remaining coefficients are $\eps\cP$
+with one polynomially bounded spatial derivative. One integration by
+parts gives a physical dual cost at most
+$C\sqrt{1+s}\sqrt\eps\,\cP$.
+
+\step{The linear terms}
+Consider
+\begin{equation}\label{lin}
+ \eps(D_0+1-\beta)v_p+(v_m\cdot\nabla_\eps)v_p
+ +(v_p\cdot\nabla_\eps)v_m+\nabla_\eps P_p .
+\end{equation}
+For a column of cylindrical components define
+$\mathcal Lb=(-2Fb_\theta,(2F+qF_q)b_r,W_qb_r)$. The angular frame
+derivative gives $(-Fb_\theta,Fb_r,0)$, and differentiation of the
+background gives $(-Fb_\theta,(F+qF_q)b_r,W_qb_r)$, apart from terms
+with $\eps\partial_Z$. After extracting $\sqrt{2\eps}$, the leading
+cosine coefficient is
+\begin{equation}\label{linearcoeff}
+ \partial_HA+\mathcal LA+\zeta_i\chi_Mkp_b.
+\end{equation}
+The remaining coefficients, after restoring $\sqrt{2\eps}$, are
+$O(\eps\cP)$ with one polynomially bounded spatial derivative. This
+includes the factor $\eps/\eps_j-1$, amplitude drift, the mean correction,
+the transport of the phase using \eqref{adv}, and the terms with $B/K_i$.
+Indeed the extra radial transport is $(v_m)_r\dq$ with coefficient
+$O(\eps\cP)$, and the extra angular and axial transports have the same bound.
+When they hit the phase, the resulting factor is at most $K_i\eps\cP$.
+Thus after restoring $\sqrt{2\eps}$, phase transport costs $O(\eps\cP)$
+in amplitude. Differentiating $B$ in fast time or differentiating the
+pressure amplitude costs at most $\sqrt\eps K_i^{-1}\cP$.
+One normalized spatial derivative preserves these bounds, since it acts
+on coefficients, not on the extracted sinusoid. One integration by parts
+therefore gives dual cost at most $C\sqrt{1+s}\sqrt\eps\,\cP$.
+
+For the first family, the frozen equation and the mesh comparison reduce
+\eqref{linearcoeff} to
+\begin{equation}\label{switch}
+ \zeta_iM^{-1}\chi_0'(H_f/M)b
+ +O\bigl(\cP_1(d+K_i^{-1}+\eps)\bigr).
+\end{equation}
+On the switching support $|k|\ge|\kappa|/2$, so \eqref{edge} gives
+$|b|/(M|k|)\le\cP_0M^{-2}$. The leading inverse derivative term therefore
+costs at most
+\[
+ C\frac{n_j^2}{\sqrt{\eps_j}K}
+ \frac{\cP_0}{M^2}\le C\cP_0M^{-1/2}.
+\]
+This is where the wave-vector gain is used. The mesh term costs at most
+$Cn^{-20}$ by the choice of $D_5$. The terms with $K_i^{-1}$ or $\eps$,
+and the second integration-by-parts remainder, cost at most
+$C\sqrt{1+s}\sqrt\eps\,\cP$.
+
+\step{The second-family viscosity}
+Put $\mu=\nu/(aU)=\nu\eps n^{-4}$. For a second-family slot include
+$-\mu\Delta_\eps v_p$ in \eqref{lin}. Since
+$\mu(s_j)K_i^2=\gamma_i$ and $|\kappa|=1$, the leading cosine coefficient
+gains $\mu K_i^2|k|^2A=\gamma_iA+O(\cP_1(d+K_i^{-1}+\eps))$.
+The frozen viscous equation cancels this term together with
+\eqref{linearcoeff}. The switching cost is bounded by a pre-$M$
+polynomial divided by $M$.
+
+Keep the viscosity of $K_i^{-1}B\sin(K_i\Psi)$ in divergence form.
+Its physical dual cost is at most
+\[
+ C\nu n^{-2}\sqrt\eps\,
+ \norm{\nabla_\eps(K_i^{-1}B\sin(K_i\Psi))}_2
+ \le\sqrt\eps\,\cP.
+\]
+For the $A$ term, the nonleading product-rule terms contain at most one
+factor $K_i$ before multiplication by $\mu$. They cost $O(\eps\cP)$
+after restoring $\sqrt{2\eps}$. This uses two derivatives of $A$ and
+avoids a claim about four derivatives of $B$. The full second-family
+viscosity is therefore retained in the cancellation, rather than
+estimated by a small gradient bound.
+
+\step{Closing the estimates}
+Lemmas \ref{mean} and \ref{local} bound the mean cost by
+\[ C\sqrt{1+s}(n^{-8}+\sqrt\eps\,\cP).\]
+The preceding estimates cover
+every other term in \eqref{res}. The specified order of $D_1,\ldots,D_5$,
+followed by $\delta$, makes the total physical force cost $O(n^{-1})$ uniformly over
+cycles and terminal branches. For the original construction the gradient
+bound also gives \eqref{aim}. For a terminal branch the conclusion is the
+same force bound with the full viscosity included, but not the small
+gradient bound. This order of choices refines the convention of Section
+\ref{units}. Values at the cycle joins do not affect these estimates.
+
+\section{The singular time and the defect}\label{finish}
+
+We first identify the two traces at the singular time. We then smooth the
+fields without changing either trace or the force estimates. The same smoothing
+will later be applied to the terminal constructions.
+
+\step{Concentration}
+Let $v$ and $P$ be the normalized velocity and pressure constructed above.
+The quantities $qF^0$ and $W^0$ are uniformly bounded. The slow perturbation
+tends to zero uniformly, and the remaining velocity terms are
+$O(\sqrt\eps\,\cP)$. The normalized pressure is also uniformly bounded.
+Indeed $\int(F^0)^2\,\dd x\le\int_0^1 f_0^2\,\dd y$ by the cutoff, and the slow
+perturbation is small in $C^3$ on a bounded interval. The other pressure
+terms tend to zero uniformly. Both fields are supported in a fixed normalized
+cylinder. By \eqref{cost}, their physical versions satisfy
+\begin{equation}\label{tail-integrability}
+ \int_{\T^3}(|Uv|^3+|U^2P|^{3/2})\,\dd X\le CU,
+ \qquad
+ \int_{1-\tau_0}^1 U\,\dd t=\frac{\tau_0^\beta}{\beta}.
+\end{equation}
+The normalized leading energy density is $x(F^0)^2+(W^0)^2/2$.
+The axial cutoff tends to one at each $|Z|<1$. Dominated convergence,
+integration in $x,\theta$, and contraction of the physical support give
+\begin{equation}\label{atom}
+ \tfrac12|Uv(t)|^2\,\dd X\rightharpoonup E_*\delta_0,
+ \qquad E_*=3\pi\int_{-1}^1(1-Z^2)^{10}\,\dd Z>0.
+\end{equation}
+The physical support lies in a ball of radius $CL$, since $a/L\to0$.
+The velocity is bounded in $L^2$. Its pairing with an arbitrary $L^2$ test
+therefore tends to zero by absolute continuity of the integral of the
+test function squared. Thus its weak $L^2$ trace is zero, although the
+incoming energy is $E_*$.
+
+\step{Force bounds and initial rest}
+Write $v,p_0$ for the physical fields before smoothing and set
+\[
+ g_{\mathrm{raw}}=\dt v+\Div(v\otimes v)+\nabla p_0-\nu\Delta v.
+\]
+The estimates \eqref{aim} and integration by parts for viscosity give
+\begin{equation}\label{better}
+ \|g_{\mathrm{raw}}(t)\|_{H^{-1}}+\|\nabla v(t)\|_2
+ \le C_{\delta,\nu}\tau^{-1/2+\delta}.
+\end{equation}
+For a fixed finite $B\ge1$, the explicit formulas also give
+$\|g_{\mathrm{raw}}(t)\|_2\le C\tau^{-B}$ at nonswitching times.
+Only finitely many derivatives, inverse lengths, inverse times and inverse
+polynomial cutoffs occur. The axis is regular because $F,W$ are functions of
+$x$, $V=O(x)$, and the corrections vanish near the axis. Interpolation gives
+\[
+ \|g_{\mathrm{raw}}(t)\|_{H^{-1+\eta}}
+ \le C\tau^{-(1-\eta)(1/2-\delta)-\eta B}.
+\]
+Choose $0<\eta<1$ with $\eta\le\delta/[4(B+1)]$. The exponent is at most
+$1/2-3\delta/4$, and its product with $2+\eta$ is strictly less than one.
+Thus the force belongs to $L^{2+\eta}_tH^{-1+\eta}_x$, with a uniform
+integrable tail majorant.
+
+Choose $s_0$ large. On the first cycle multiply velocity and pressure by
+the same smooth scalar, zero near the beginning and one from the midpoint.
+Recalculate the force and extend the fields by zero to earlier times.
+The added terms have compact time support before $1$ and bounded spatial
+$L^2$ norms. This cutoff does not increase the gradient norm. Since $v$ is
+solenoidal and supported in one chart, testing its divergence against
+cutoff coordinate functions shows that its spatial mean is zero.
+
+\step{A common smoothing}
+We describe a smoothing procedure for the present fields and for any
+countable family of terminal fields satisfying the following conditions.
+All fields have the same local regularity and common initial rest. On every
+compact interval before $1$, all sufficiently late terminal fields agree
+with the limiting fields. Each terminal field vanishes near $1$. The support
+and size bounds in \eqref{tail-integrability} hold uniformly, as do the
+force tail bounds just proved. These conditions will be verified in
+Section~\ref{approxsec}.
+
+On a compact interval in $(0,1)$, velocity is continuous into $C^2$ and
+piecewise continuously differentiable into $L^2$, with bounded derivative.
+Pressure is continuous into $C^1$. Only finitely many joins occur. At cycle
+boundaries the waves and their spatial derivatives vanish. The cycle
+integral defining the velocity correction vanishes as a spatial function,
+and the radial pressure integral agrees from both sides. Thus the
+piecewise time derivative is the weak derivative.
+
+Fix $0<\zeta<1$ and put $r=2+\eta$. Choose a nonnegative smooth partition of
+unity $\{\theta_k\}_{k\ge1}$ on $(0,1)$ whose compact supports admit
+locally finite compact enlargements. For example, use normalized translates
+of a bump in the coordinate $\log(t/(1-t))$. On each enlargement only
+finitely many distinct pairs occur. Convolve each pair in time and periodic
+space with the same nonnegative unit-mass kernel of radius $d_k$ on piece
+$k$. Take $d_k$ smaller than the distance to the complement of the
+enlargement and smaller than one quarter of the minimum of $t$ and $1-t$
+on that piece.
+
+For each pair let $w_k,z_k$ be its velocity and pressure convolution errors.
+Choose the common radius on piece $k$ so that, for every pair,
+\begin{align}
+ \|w_k(t)\|_{C^2}+\|z_k(t)\|_{C^1}
+ &\le \zeta2^{-k}
+ \min_{\supp\theta_k}\frac{\tau^2}{1+\|v(t)\|_{C^2}},\label{smooth1}\\
+ \|\theta_k\dt w_k\|_{L^r_tL^2_x}
+ +\|\theta_k' w_k\|_{L^r_tL^2_x}
+ &\le \zeta2^{-k}.\label{smooth2}
+\end{align}
+Uniform continuity of the spatial derivatives gives \eqref{smooth1} and
+the weight-derivative term. For the other term, the time derivative of
+the convolution is the convolution of the weak derivative. The latter
+converges at every continuity time in $L^2$ and is uniformly bounded on
+the enlargement. Dominated convergence applies. Finiteness of the distinct
+pairs permits one radius for all of them.
+
+Sum the convolutions with the weights $\theta_k$. Denote the total errors by
+$w,z$. Then
+\begin{align*}
+ \|w(t)\|_{C^2}+\|z(t)\|_{C^1}
+ &\le \frac{\zeta\tau^2}{1+\|v(t)\|_{C^2}},\\
+ \|\dt w\|_{L^r_tL^2_x}&\le\zeta.
+\end{align*}
+The time-derivative errors have uniformly vanishing tails. To see this,
+first discard a geometric tail of indices, then take time close enough to
+$1$ that the remaining finitely many weights vanish. Expanding convection
+and using the pointwise bound gives
+\[
+ \|\Div((v+w)^{\otimes2}-v^{\otimes2})
+ +\nabla z-\nu\Delta w\|_2\le C_\nu\zeta\tau^2.
+\]
+Hence the change in force lies in $L^r_tL^2_x$ and has uniformly vanishing
+tails. Smoothing preserves divergence and spatial mean. It also preserves
+eventual equality on compact intervals. If a terminal field vanishes for
+$1-t<h_j$, its smoothing vanishes for $1-t<4h_j/5$. Near $t=0$ the sampled
+times are at most $5t/4$, so common initial rest is preserved.
+
+The smoothed velocity and unprojected pressure remain supported in a ball
+of radius $C\tau^\beta$ near $1$. The spatial convolution radius is at
+most $\tau/4$, and the sampled values of $1-t$ are at most $5\tau/4$.
+The errors tend to zero in spatial supremum norm. In particular,
+\[
+ \left\|\frac{|v+w|^2-|v|^2}{2}\right\|_{L^1}
+ \le \frac{\|w\|_2}{2}(2\|v\|_2+\|w\|_2)\longrightarrow0.
+\]
+Thus both traces and the bounds \eqref{tail-integrability} are unchanged.
+
+\step{The force near the event}
+The constructed force is unbounded near $(1,0)$. To see this without
+adding any new velocity, take the circle $Z=0$, $q=n^{-D_1}$. The choice
+$\delta D_1<1/2$ will be imposed below. For large $s$, this circle and a
+neighborhood miss the wave patches and velocity corrections. Indeed its
+$y=q^2/2$ lies below the radial cutoff, and the mesh is much finer than
+$n^{-D_1}$. The axial shape $w$ also vanishes there. Thus the unsmoothed
+velocity is pure swirl, $UqF e_\theta$, with $F=f_0(x)$ at $Z=0$.
+
+Average the angular component of its force around the circle. Pressure
+gradients have zero average, and the convection of pure swirl is radial.
+At fixed physical position,
+\[
+ (\dt v)_\theta=\frac{Uq}{\tau}
+ \bigl[(1-\beta+\alpha)f_0(x)+2\alpha x f_0'(x)\bigr].
+\]
+The bracket tends to a nonzero constant because $f_0(0)\ne0$. The angular
+component of the vector Laplacian equals
+\[
+ Uq\left[a^{-2}(4f_0'(x)+2xf_0''(x))
+ +L^{-2}F_{ZZ}(x,0)\right].
+\]
+The viscous term is smaller by $O_\nu(\tau/a^2)=O_\nu(n^{-4})$.
+On each partition piece impose one additional smoothing condition for the
+limiting field: the sum of the time derivative errors on these circles,
+including derivatives of the weights, is bounded by $2^{-k}$ on piece $k$.
+The circle family on the compact enlarged interval lies in a smooth
+pure-swirl region, so uniform convergence of convolution derivatives permits
+this further decrease of the radius. The convection and viscous errors are
+$O_\nu(\zeta\tau^2)$ by the $C^2$ bound. Angular averaging also removes
+the pressure adjustment after projection. The absolute average of the
+projected force is therefore at least $cUq/\tau$ for large $s$. This
+diverges, and the circles shrink to zero.
+
+\step{Projection and the equation across the jump}
+Let $u,\widetilde p$ denote the smoothed limiting fields and set
+\[
+ g_{\mathrm{raw}}=\dt u+\Div(u\otimes u)+\nabla\widetilde p-\nu\Delta u.
+\]
+Its spatial mean vanishes, by periodicity and the zero mean of $u$.
+Extend these fields by zero at and after $1$. Test the equation up to
+$b<1$ and send $b\uparrow1$. The boundary pairing of $u(b)$ tends to zero
+by its weak trace. The other terms converge by the bounds above. Thus no
+time atom enters the momentum equation.
+
+For each nonzero Fourier frequency $\xi=2\pi k$, project
+$\widehat g_{\mathrm{raw}}(\xi)$ onto $\xi^\perp$, and call the result
+$\widehat f(\xi)$. Put the constant mode equal to zero. The discarded
+part is $\nabla\pi$, where
+\[
+ \widehat\pi(\xi)=-\frac{i\xi\cdot\widehat g_{\mathrm{raw}}(\xi)}{|\xi|^2},
+ \qquad \widehat\pi(0)=0.
+\]
+Set $p=\widetilde p-\pi$. The projection contracts every $H^s$ norm, and
+Parseval gives
+\[
+ \|\pi\|_2\le\sqrt{1+(2\pi)^{-2}}\,
+ \|g_{\mathrm{raw}}\|_{H^{-1}}.
+\]
+Consequently $p\in L^{3/2}_{t,x}$. Fourier decay and repeated integration
+by parts show that the projection is smooth on compact intervals before
+$1$. It preserves rest and exact agreement there.
+
+\step{Energy balance}
+Put $e_u=|u|^2/2$. On the smooth interval, multiplication by $u$ gives
+the local energy identity. Its flux is integrable because
+$u\in L^3$ and $p\in L^{3/2}$. For a smooth test function $\varphi$,
+\[
+ \left|\int_{1-\gamma}^1\langle f,\varphi u\rangle\,\dd t\right|
+ \le C_\varphi\|f\|_{L^2H^{-1}(1-\gamma,1)}
+ \|u\|_{L^2H^1(1-\gamma,1)}\longrightarrow0.
+\]
+The product rule on $\varphi u$ gives the constant. Integrating the smooth
+identity up to $b<1$ and using \eqref{atom}, then moving the boundary term
+to the right, gives
+\begin{equation}\label{localenergy}
+ \dt e_u+\Div((e_u+p)u)-\nu\Delta e_u+\nu|\nabla u|^2
+ =f\cdot u-E_*\delta_{(1,0)}.
+\end{equation}
+Integrating in time gives \eqref{strict} for every pair of endpoints. For
+$s<1\le t$ retain the incoming energy $E_*$, while for $1\le s\le t$ all
+terms vanish. This includes $s=t=1$. The weak trace gives weak continuity,
+and \eqref{better} gives the energy class and the strong energy inequality.
+Before smoothing the total viscous loss is at most
+$C_{\delta,\nu}e^{-2\delta s_0}$. The smoothing changes its square-root
+norm by at most $C\zeta$. First take $s_0$ large and then $\zeta$ small.
+This proves Theorem~\ref{result}. \hfill$\square$
+
+\section{Realizing the loss by smooth viscous dissipation}\label{approxsec}
+
+At a late cycle boundary we decrease the profile amplitude to zero. Its
+positive work is supplied by a second family of waves whose leading
+viscosity balances centrifugal growth. The first family still transfers
+the remaining momentum at small cost. All constants and scale choices below
+are uniform in the selected boundary.
+
+\subsection{A decreasing amplitude and its work}
+
+Let $s_*$ be a cycle boundary and $r_*=s-s_*$. Set $a_*=1$ for
+$r_*\le0$ and $a_*=0$ for $r_*\ge1$. For $0<r_*<1$ put
+\[
+ D_*=\frac{\exp(-1/r_*)}{(1-r_*)^2},\qquad
+ a_*=\exp\left(-\int_0^{r_*}D_*(v)\,\dd v\right).
+\]
+Put $D_*=0$ before the transition. The function $D_*$ is increasing, so
+$1-a_*\le\int_0^{r_*}D_*\le D_*$. Near $r_*=1$, integration from $1/2$
+gives $\int_0^{r_*}D_*\ge e^{-2}((1-r_*)^{-1}-2)$. Every derivative of
+$a_*$ is $a_*$ times a function of at most polynomial growth in
+$(1-r_*)^{-1}$ near $1$. Hence $a_*$ is flat there. At zero, $D_*$ is flat.
+In particular $|\ds a_*|\le C\sqrt{a_*}$ uniformly in $s_*$.
+
+Set $Y^a=a_*Y^0$. All four moment conditions \eqref{mom} persist. Choose
+the axial cutoff $\xi$ in \eqref{interior} to be a square of a nonnegative
+smooth cutoff, and put $\omega=\xi\chi(n^{40}a_*)^2$. On the support of
+$\omega$ the axial profile is uncut. Its energy and energy flux are
+$a_*^2E$ and $-\beta Za_*^3E$, with $E=3h/2$, $h=l^{10}$. For
+$B=\int_0^x\cR(Y^a)\,\dd y$, the integrated identity \eqref{integrals}
+and integration by parts give
+\begin{align}
+ \int Y_x^a\cdot B\,\dd x&=a_*^2E\Lambda,\label{required}\\
+ \Lambda&=2D_*-\beta(1-a_*)(1-20Z^2/l)\ge D_*.
+ \nonumber
+\end{align}
+The last inequality uses $1-a_*\le D_*$ and $\beta<1$.
+
+On $a_*\ge n^{-40}/2$, the lower bound on the integral of $D_*$ gives
+$(1-r_*)^{-1}\le 2+e^2(40\log n+\log2)$ in the transition. Near its
+beginning, with $I(r)=\int_0^rD_*(v)\,\dd v$,
+\[
+ \frac{I(r)}{D_*(r)}=r^2(1-r)^2
+ \int_0^\infty\frac{e^{-w}}{(1-r+rw)^2}\,\dd w.
+\]
+Every fixed derivative of the integrand for $0\le r\le1/2$ is dominated
+by $C_m(1+w)^me^{-w}$. Thus $(1-a_*)/D_*$ extends smoothly from the right
+at zero. Since $\Lambda/D_*\ge1$ and has polynomial bounds with its fixed
+derivatives on the retained region, $\sqrt\Lambda$ extends smoothly by
+zero before the transition: $\sqrt{D_*}$ is flat there. No division by
+$D_*$ is made at the endpoint.
+
+The discarded vector $(1-\omega)\cR(Y^a)$ lies where either
+$l\le4n^{-4}$ or $a_*\le2n^{-40}$. The pointwise bounds used in
+\eqref{endbounds} cost at most $C(a_*+|\ds a_*|)/l$. Integrating the
+square against the normalized measure costs $C\int l^8\,\dd l$ near an
+axial end. On the amplitude collar it costs at most $Cn^{-20}$ in norm.
+Therefore
+\[
+ \|\mathcal M(1-\omega)\cR(Y^a)\|_2\le Cn^{-18}.
+\]
+
+\step{A band of positive work}
+Choose a compact interval near $y=1$ on which $w=0$ and
+$f_0>0$, $f_0'<0$, $f_0+yf_0'<0$. It exists because the supports of the
+three shapes for $w$ are compactly contained in $(0,1)$ and
+$f_0'/f_0=(y-2/53)^{-1}-50/(1-y)$. Retain a slightly larger interval with
+the same inequalities. On this band write $H_a=a_*/\sqrt h$. The quantities
+$F^a$, $-S^a_\theta$ and $-G^a_\theta$ are comparable to $H_a$, while
+the axial shear components vanish. In particular
+\[
+ \gamma_0=\sqrt{-2F^aG^a_\theta},\qquad
+ c_0=\frac{\gamma_0}{2F^a}
+\]
+are positive, and $c_0$ is a function of $y$ bounded above and below.
+Choose a nonzero smooth bump $\zeta$ in the smaller band and put
+\[
+ J_d=\int\zeta(y)^2(-2yf_0'(y))c_0(y)\,\dd y>0.
+\]
+Then $\int\zeta^2(-S^a_\theta)c_0\,\dd x=a_*\sqrt h\,J_d$. Define
+\begin{equation}\label{pay}
+ c_d=\zeta\sqrt\omega
+ \sqrt{\frac{3a_*\sqrt h}{2J_d}}\sqrt\Lambda,
+ \qquad B^d=(-q^2c_d^2c_0,0).
+\end{equation}
+Use the specified smooth factors for the square roots and extend by zero.
+This definition never divides by $a_*$ at zero. On the retained region
+$H_a$ and its reciprocal have polynomial bounds. Direct substitution gives
+\[
+ \int Y_x^a\cdot B^d\,\dd x=\omega a_*^2E\Lambda,
+ \qquad \int Y_x^a\cdot(\omega B-B^d)\,\dd x=0.
+\]
+
+\step{The first family and the order of scales}
+Remove radial strips of $y$-width $2u$, where $u=n^{-D_1}$. The work
+band misses the strips. By \eqref{endbounds} and boundedness of $\ds a_*$,
+integration up to $x$ gives $|B_1|\le Cx^2/(\sqrt h\,l)$ and $|B_2|\le Cx/l$.
+Thus $|\mathcal W B|\le C\sqrt h/l$ and $|Y_x^a\cdot B|\le Ca_*/l$.
+The strips have total $x$ length at most $4uh$. The removed weighted
+flux costs $C\sqrt u$ in $L^2$, and the lost work costs $Ca_*uh/l$.
+On a fixed nonnegative restoration bump $\zeta_r$ away from both edges where
+$f_0'\ne0$, the divisor $\int\zeta_r|Y_x^a|^2\,\dd x$ is at least
+$ca_*^2h^{-2}$. The weighted supremum of $\zeta_rY_x^a$ is at most
+$Ca_*h^{-5/2}$ since $q\asymp\sqrt h$. Multiplying this by the lost work
+and dividing by the divisor bounds the correction
+by $Cu\sqrt h/l\le Cu$. Both powers of $a_*$ cancel. The lost work has
+the factor $\omega$, so extend the correction by zero off the cutoff.
+Never divide by $a_*$ where it is zero. Take $D_1\ge24$.
+
+Apply the commutator construction to the resulting compact flux. Multiply
+its enlarged cutoff by a smooth factor equal to one for $n^{40}a_*\ge1$
+and zero for $n^{40}a_*\le1/2$. The first-order perturbation in the collar
+is included even where the compact flux vanishes. The inverse square of
+$|Y_x^a|$ costs at most $4n^{80}$ times the former bound. The same loss
+applies to the inverse leading radial derivative in \eqref{poly}. On each
+polynomial piece its degree is at most $201$. Choose $D_2$ before $D_3$
+so that all relevant perturbation derivatives are smaller than half the
+$cn^{-80}$ derivative lower bound. Also require
+$|F-F^a|+|S-S^a|\le n^{-100}$ and mean-equation error at most $Cn^{-12}$.
+The estimates have the form $C(1+D_2)n^{p-D_2}$, with $p$ fixed before
+$D_2$, so this choice is possible.
+
+The resulting sublevel set has normalized measure at most
+$C(n^{80}\lambda)^{1/201}$, using the whole volume when $n^{80}\lambda>1$.
+If $\|b_*\|_\infty\le Cn^{u_0}$, cutting off the first family at
+$|S\cdot G|\lesssim n^{-D_3}$ costs at most
+$Cn^{u_0+(80-D_3)/402}$ in $L^2$. Take
+$D_3>80+402(u_0+12)$. The resulting mean equation retains the primitive
+$T+B^d$, not $T$ alone. The first nine colors realize $T$ as before.
+
+\subsection{A viscously balanced wave}
+
+On the enlarged work band, restricted to $l>(5/2)n^{-4}$ and
+$a_*> n^{-40}/2$, put $d=-S/|S|$ and $e=Jd$. Thus $S\cdot e=0$.
+Define
+\begin{equation}\label{growth}
+ \gamma=\sqrt{-2F d_\theta(G\cdot d)},\qquad
+ c=\frac{\gamma}{2F d_\theta},\qquad
+ b=(1,cd),\quad p_b=-G\cdot e.
+\end{equation}
+The perturbation bound above gives $|d-(1,0)|\le Cn^{-100}/H_a$.
+The two positive factors in $\gamma^2$ are comparable to $H_a$ and differ
+from their unperturbed values by $O(n^{-100})$. Subtracting squares and
+dividing then gives
+\[
+ |\gamma-\gamma_0|\le Cn^{-100},\qquad
+ |cd-(c_0,0)|\le Cn^{-100}/H_a.
+\]
+On the cutoff, $\Lambda\le C((1+\log n)^2+n^4)$ and
+$c_d^2\le Ca_*\sqrt h\,\Lambda$. Hence
+\begin{equation}\label{directionerror}
+ \|c_d^2(cd-(c_0,0))\|_\infty
+ \le Cn^{-100}h\Lambda\le Cn^{-96}.
+\end{equation}
+All factors and their required inverses have polynomial bounds on the
+enlarged band. With $\kappa=(0,e)$, the frozen equations are
+\begin{equation}\label{damped}
+ \gamma b_r-2Fb_\theta=0,\quad
+ \gamma b_{\rm tan}+Gb_r=-ep_b,\quad b\cdot\kappa=0.
+\end{equation}
+The first equation follows from the definition of $c$. The $d$ and $e$
+components of the second follow from $\gamma^2$ and $p_b$. Taking the
+scalar product with $b$ yields
+$\gamma(1+c^2)=-cS\cdot d>0$. This is the required extraction sign.
+No coefficient in this family divides by $S\cdot e$.
+
+Use the other nine colors, retaining every patch meeting the support of
+$c_d$ at the cycle start. Evaluate the frozen data at the patch center and
+multiply both $b$ and $p_b$ by
+\[
+ c_d(q_i,Z_i,s_j)
+ \left(D_c\big/\int_{-1}^1\chi_0(v)^2\,\dd v\right)^{1/2}.
+\]
+For this family use
+\begin{equation}\label{dissfreq}
+ K_i=n_j^2\eps_j^{-1/2}\sqrt{\gamma/\nu}.
+\end{equation}
+Use the phase \eqref{phase}, the solenoidal curl \eqref{curl}, and the
+pressure \eqref{prwave} with this $K_i$. Here $H_f$ denotes the fast time
+within the slot, while $h=l^{10}$ remains the profile width. The contribution
+of this slot to the full cycle average of the leading radial-tangential product is
+$\zeta_i^2c_d^2cd$ at the frozen data. By \eqref{directionerror}, the
+desired mean correlation is $b^0+(c_d^2c_0,0)$ up to $Cn^{-96}$ in the
+weighted primitive norm. Use the full stress tensor $Q$ of both families
+in \eqref{corrector} and \eqref{radial}. The mean calculation then applies
+to $T+B^d$. Its correction uses five spatial derivatives of the profiles:
+three derivatives of $Q$, followed by the radial and axial operations in
+the correction. All have polynomial bounds.
+
+\step{Localization and viscosity}
+We record the estimates needed for both families, including distinct
+frequencies. On a patch set $k_i=\nabla_\eps\Psi_i$ and
+$X_i=k_i/|k_i|^2$. For a column $C_i$, put
+$\mathcal D_iC_i=\Div_\eps(C_i\otimes X_i)$. If $|k_i|\ge1/2$, two
+integrations by parts, with disjoint patch supports squared before taking
+norms, give
+\begin{align*}
+ \frac{J(\sum_i C_i e^{iK_i\Psi_i})}{n^2/\eps}
+ &\le\left(\sum_i\frac{\|C_i/|k_i|\|_2^2}{K_i^2}\right)^{1/2}\\
+ &\quad+\left(\sum_i\frac{\|\mathcal D_iC_i/|k_i|\|_2^2}{K_i^4}\right)^{1/2}\\
+ &\quad+C\sqrt{1+s}
+ \left(\sum_i\frac{\|\mathcal D_i^2C_i\|_2^2}{K_i^4}\right)^{1/2},
+\end{align*}
+where $J(g)=\sqrt\tau\|(U^2/a)g\|_{H^{-1}}$. This uses the restriction
+estimate \eqref{thin} on the final remainder. It does not assume
+orthogonality in $H^{-1}$ and also applies at frequency $2K_i$.
+
+Write $d_{\rm mesh}=n_j^{-D_5}$ and let $\cP_1$ be fixed after $D_4$ but
+before $D_5$. The phase estimates give, for each family,
+\[
+ |k_i-\kappa_i|+|\partial_{H_f}(k_i-\kappa_i)|
+ \le\cP_1(d_{\rm mesh}+K_i^{-1}+\eps),
+ \qquad |\mathcal B\Psi_i|_{C^1}\le\eps\cP_1.
+\]
+These follow by differentiating the phase at fixed normalized coordinates.
+In particular the axial term is annihilated by $D_0$. The projection
+error $A-\zeta_i\chi_0(H_f/M)b$ obeys the same bound before derivatives
+hit the mesh cutoff. Derivatives of the coefficients after phase removal
+have polynomial bounds. The bounded normalized volume and disjointness
+within a color prevent any factor equal to the number of patches.
+
+Let $\mu=\nu/(aU)=\nu\eps n^{-4}$. Retain the full second-family
+viscosity as $-\Div_\eps(\mu\nabla_\eps v_p)$ in the residual. For this
+family $\mu(s_j)K_i^2=\gamma$. In the $A$ part of \eqref{amplitudes}, the
+leading cosine coefficient of $-\mu\Delta_\eps v_p$, after extracting
+$\sqrt{2\eps}$, is $\mu K_i^2|k_i|^2A$. Its difference from $\gamma A$
+is bounded by $\cP_1(d_{\rm mesh}+K_i^{-1}+\eps)$. The remaining terms
+involve $\Delta A$, $2K_i k_i\cdot\nabla A$, and
+$K_i(\Div k_i)A$, and cost $\sqrt\eps\,\cP$ after the inverse derivative
+estimate. For the $K_i^{-1}B$ term retain the \emph{entire} viscosity in
+divergence form. Its physical dual cost is bounded by
+\[
+ \nu n^{-2}\sqrt{2\eps}\,
+ \|\nabla_\eps(K_i^{-1}B\sin(K_i\Psi_i))\|_2
+ \le\sqrt\eps\,\cP.
+\]
+This avoids taking four derivatives of $B$. It does not assert that the
+gradient of the second family is small.
+
+The frozen equations cancel the remaining leading coefficient, except
+$\zeta_iM^{-1}\chi_0'(H_f/M)b$. Its first inverse-derivative cost is
+bounded by $\cP_0/M$ in the second family. In the first family the factor
+$|\kappa_i|^{-1}$ on the switching interval gives $\cP_0/\sqrt M$.
+The first-family gradient has the same bound. Apart from the mesh error
+of at most $Cn^{-20}$, the other oscillatory errors cost at most
+$C\sqrt{1+s}\sqrt\eps\,\cP$. In the double-frequency stress, the phase
+derivative on $A\otimes A$ vanishes because $A\cdot k_i=0$. Every other
+phase derivative cancels at least one factor $K_i^{-1}$.
+
+Let $b\ge1$ bound the frozen inputs by $Cn^b$, uniformly in the branch.
+Take $D_4>12b+20$. Next take $D_5$ larger than the support-margin
+exponents plus two and larger than every pre-mesh variation exponent plus
+$21+5D_4$. This includes the mean-stress comparison. Only after these
+choices bound all remaining factors by $Cn^p$, with $p\ge1$, and choose
+\[
+ 0<\delta<\min\left\{\frac1{100},\frac1{20(p+21)},
+ \frac1{30D_1}\right\}.
+\]
+Then $\sqrt\eps\le n^{-1/(20\delta)}$ and
+$\sqrt{1+s}\sqrt\eps\,n^p\le C_\delta n^{-20}$. The mean field has
+bounded normalized gradient. The second-family gradient need not be small.
+Including its viscosity in the cancellation gives, uniformly in $s_*$,
+\begin{equation}\label{terminal-force}
+ \|g_{\mathrm{raw}}(t)\|_{H^{-1}}
+ \le C_{\delta,\nu}\tau^{-1/2+\delta}.
+\end{equation}
+The crude $L^2$ bound $C\tau^{-B}$ also holds uniformly after increasing
+$B$. All derivatives of $a_*$ needed here are bounded, and every division
+occurs above an inverse-polynomial threshold. Choose $\eta$ after $B$ as
+in Section~\ref{finish}. The common force-tail majorant is
+$C\tau^{-1/2+3\delta/4}$ in $H^{-1+\eta}$.
+
+\subsection{Convergence}
+
+Choose cycle boundaries $s_*\to\infty$. Use the same parameters, start
+time, phase origin, grid, and deterministic tie-breaking for the limit and
+all endings. The controls use the current profiles. The mean correction
+uses data for one complete cycle. Thus a branch at a cycle boundary
+preserves every earlier cycle, including its correction. Before the branch,
+$a_*=1$, $\Lambda=0$, and the second family vanishes.
+
+Put $N=n(s_*+1)$. For $1-r_*<c/\log N$, with
+$c<e^{-2}/50$, the lower bound on $\int D_*$ gives
+$a_*<N^{-40}/4$ for large $N$. Since $n(s)/N\le e^\delta$ for
+$s\le s_*+1$ and $\delta<1/100$, this implies $n^{40}a_*<1/2$.
+Nearby cycle lengths $D_cM\eps_j$ are
+$o(1/\log N)$ uniformly as $s_*\to\infty$. Every cycle meeting the last
+half of that interval starts inside the collar $n^{40}a_*<1/2$.
+There are no pulses or cycle corrections there. Since $a_*$ and all its
+derivatives vanish at $r_*=1$, continuation by zero, including pressure,
+has the local regularity required in Section~\ref{finish}.
+
+The common normalized velocity, pressure and support bounds hold because
+$a_*\le1$ and the additions are $O(\sqrt\eps\,\cP)$. Together with
+\eqref{terminal-force} and the uniform crude bound, these verify the three
+conditions for the common smoothing. Apply that smoothing and then project
+each force. Each ending is smooth and vanishes near $1$. The fields agree
+exactly with the limit on every compact interval before $1$ for all
+sufficiently late endings. The common tail bounds give
+\[
+ f_j\to f\quad\text{in }L^{2+\eta}_tH^{-1+\eta}_x,
+ \qquad u_j\to u\quad\text{in }L^3_{t,x}.
+\]
+
+For each ending the smooth energy identity on $[0,2]$ gives
+\[
+ \nu\|\nabla u_j\|_{L^2_{t,x}}^2
+ =\int_0^2\langle f_j,u_j\rangle\,\dd t
+ \le C\|f_j\|_{L^2H^{-1}}\|\nabla u_j\|_{L^2_{t,x}}.
+\]
+Poincar\'e's inequality applies because the velocity has zero spatial mean.
+The gradients are therefore bounded in $L^2$. Testing against smooth
+functions and integrating by parts identifies their weak limit as
+$\nabla u$. Strong force convergence then gives convergence of the work.
+By \eqref{strict}, the total masses of the gradient measures converge to
+$\nu\|\nabla u\|_2^2+E_*$.
+
+For a continuous test subtract its value at $(1,0)$. On $[0,1-\gamma]$
+the two gradient measures agree for all sufficiently large $j$. On the
+remaining interval the common velocity supports shrink to the origin, so
+the difference of the test from its value at $(1,0)$ is uniformly small.
+The measure masses are bounded. Sending $\gamma\downarrow0$ proves
+\[
+ \nu|\nabla u_j|^2\,\dd X\,\dd t\rightharpoonup
+ \nu|\nabla u|^2\,\dd X\,\dd t+E_*\delta_{(1,0)}.
+\]
+This argument uses velocity support, not support or convergence of the
+projected pressures. It proves Theorem~\ref{approx}. \hfill$\square$
+
+
+\section*{Acknowledgments}
+This work was produced with material assistance from Beyond, a research system operated by Nth Research Collective.
+Beyond assisted with the construction, the literature search, the development and checking of the proofs, and the text.
+The author accepts full responsibility for all mathematical claims and proofs. This preprint has not been peer reviewed.
+
+\begin{thebibliography}{9}
+\bibitem{cl} A. Cheskidov and X. Luo,
+Anomalous dissipation, anomalous work, and energy balance for the Navier--Stokes equations,
+\emph{SIAM J. Math. Anal.} \textbf{53} (2021).
+\href{https://doi.org/10.1137/20M1354076}{DOI}, \arx{1910.04204}.
+
+\bibitem{oai} OpenAI, \emph{Finite time blowup for Navier--Stokes} (2026).
+\href{https://openai.com/index/navier-stokes-solution/}{Announcement and manuscript}.
+\bibitem{lr} Z. Lei and X. Ren,
+\emph{A simplified proof of finite-time blowup of Navier--Stokes with smooth forcing} (2026).
+\arx{2611.41379}.
+
+\end{thebibliography}
+\end{document}
