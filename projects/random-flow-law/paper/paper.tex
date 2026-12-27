@@ -114,10 +114,951 @@ express scalar dissipation through a conditional variance along backward
 trajectories. We use this identity for the lower bounds. The endpoint
 estimators instead use independent forward trajectories.
 
-\input{../identification.tex}
-\input{../trials.tex}
-\input{../degree.tex}
-\input{../detectors.tex}
+\section{What a single path law determines}\label{flow}
+
+Write $\T^d=\R^d/\Z^d$ with volume one. Fix $0<T<\infty$, $D>0$
+and $0\le M<\infty$. Let $K_M$ consist of measurable velocities on
+$[0,T]\times\T^d$ with $|u|\le M$, modulo space-time null sets.
+Equip it with the weak star topology of $L^\infty$. This ball is
+compact and metrizable since $L^1$ is separable. The condition
+$\operatorname{div}_x u=0$ in distributions defines a closed subset
+$K_M^0$. Write $\mathsf P$ for the spatial orthogonal projection
+in $L^2$ onto divergence-free fields, including constants.
+
+Draw $u$ from a probability measure $\mu$ on $K_M$. Given $u$, run
+\begin{equation}\label{tracer}
+ dY_t=u(t,Y_t)\,dt+\sqrt{2D}\,dW_t,\qquad Y_0\sim\nu,
+\end{equation}
+where $W$ is standard Brownian motion and $\nu$ is any fixed law,
+including a point mass. Denote the conditional law on continuous
+paths by $Q^u_{D,\nu}$ and the observed law by
+$\mathcal T_{D,\nu}\mu=\int Q^u_{D,\nu}\,\mu(du)$.
+
+\begin{theorem}\label{oneflow}
+The observed law determines the joint law of $(\mathsf Pu,Y)$.
+On probabilities on $K_M^0$, the map $\mathcal T_{D,\nu}$ is an
+affine homeomorphism onto its image for weak convergence of measures.
+The image is a compact simplex with extreme points exactly the laws
+$Q^u_{D,\nu}$ for $u\in K_M^0$.
+
+Thus for incompressible flows the path law from one fixed point
+determines continuously the joint law of any finite number of paths
+in the same flow, with arbitrary fixed starting points, positive
+diffusivities and conditionally independent noises.
+\end{theorem}
+
+The idea is to give extra weight to paths that travel round the
+torus in a short time. Subtract that trip from the path. Its duration
+controls the change in the remaining path law, but its length controls
+the signal. In the limit the signal records circulation. We average
+over the location of the trip before taking moments, so we need no
+trace of a rough velocity on a specified curve.
+
+\subsection{Adding and subtracting a trip}
+Choose jointly Borel representatives by taking limits of smooth
+approximate identities after zero extension in time. Use zero where
+the limit fails. Each approximation is continuous in the field and
+the evaluation point by weak star convergence and continuity of
+translations in $L^1$. Positive normalized kernels preserve the bound.
+
+We give the bounded case of Girsanov's formula used here. For bounded
+progressively measurable $b$, put
+\[
+ R_t=\exp\left(\int_0^t b_s\cdot dW_s-\tfrac12\int_0^t|b_s|^2ds\right),
+ \qquad X_t=W_t-\int_0^t b_s\,ds .
+\]
+It\^o's formula gives $dR=Rb\cdot dW$. Stopping when $R$ reaches
+an integer level and applying the same formula to $R^2$ gives
+$\E R_{t\wedge\tau}^2\le e^{t\|b\|_\infty^2}$ by Gronwall.
+Thus $R$ is a martingale by uniform integrability. For every real
+vector $p$, the product $R_t\exp(\mathrm i p\cdot X_t+|p|^2t/2)$
+is also a martingale: the drift cancels and the same stopped bound
+applies up to a fixed factor. Under density $R_T$ the conditional
+characteristic functions therefore give independent Gaussian increments
+of $X$ with Brownian covariance. The initial law stays unchanged.
+
+For each field, this change of measure gives existence and
+uniqueness in law. Indeed the stochastic exponential for adding
+$u/\sqrt{2D}$ to the Brownian driver is a martingale by boundedness.
+Removing the drift on any solution gives the reverse change. Substitution
+of the shifted driver into the exponential gives the reciprocal density,
+now determined by the free path. Indeed its lifted displacements give
+the free driver and the stochastic integral is an $L^2$ limit of
+adapted step integrals on that path space. Thus the path law is equivalent to the
+driftless law. Positive-time Brownian densities and Fubini imply
+zero occupation time for space-time null sets, so the representative
+does not matter. We prove continuity of the law kernel below without
+using identification.
+
+For a deterministic step velocity $v$, set $\ell_t=\int_0^t v_s\,ds$.
+Suppose each trip ends at its starting point modulo the lattice:
+$v$ vanishes outside disjoint intervals of total duration $\eta$,
+and its integral on each interval belongs to $\Z^d$. Put $L=\int_0^T|v_t|dt$.
+The path gives the weight
+\[
+ H_v(Y)=\exp\left\{\frac1{2D}\int_0^T v_t\cdot dY_t
+                  -\frac1{4D}\int_0^T |v_t|^2dt\right\}.
+\]
+The first integral uses increments of any continuous lift. Define
+\[
+ A_v(u,Y)=\frac1{2D}\int_0^T v_t\cdot u(t,Y_t+\ell_t)\,dt.
+\]
+For every measurable $|F|\le1$ we claim
+\begin{equation}\label{loopshift}
+ \left|\E[H_v(Y)F(Y-\ell)]-\E[e^{A_v(u,Y)}F(Y)]\right|
+ \le e^{ML/(2D)}\sqrt{e^{2M^2\eta/D}-1}.
+\end{equation}
+Condition on $u$. Replacing $dY_t$ by $dY_t-u(t,Y_t)dt$ in
+$H_v$ gives the density adding drift $v$. Under this new law
+$X=Y-\ell$ has drift $u(t,x+\ell_t)$. The factor left over from
+$H_v$ is exactly $e^{A_v(u,X)}$. To pass from the original law to
+the law of $X$, the Brownian drift change $b$ has squared integral
+at most $2M^2\eta/D$, since it vanishes off the trips. Its density
+$R$ satisfies $\E R^2\le e^{2M^2\eta/D}$: the square equals the
+stochastic exponential for $2b$ times $\exp(\int|b|^2)$.
+Apply Cauchy--Schwarz to $R-1$ and use $|A_v|\le ML/(2D)$.
+This proves \eqref{loopshift} after averaging over $u$.
+
+\subsection{Moments of spatial averages}
+For $k\in\Z^d$ define
+\[
+ Z_k(t,x)=\exp\left\{\frac1{2D}\int_0^1 k\cdot u(t,x+rk)\,dr\right\}.
+\]
+This defines a space-time equivalence class by translation invariance
+and Fubini. We show that the observed law gives
+\begin{equation}\label{probes}
+ \E\left[F(Y)\prod_{j=1}^m\int_0^T\!\int_{\T^d}
+ g_j(t,x)Z_{k_j}(t,x)\,dx\,dt\right]
+\end{equation}
+for every finite list of integer vectors and real Borel tests
+$|g_j|\le1$. Repetitions are allowed.
+
+For $a\in[0,1)^d$ take the polygon $\gamma$ through
+$0,a,a+k,k$ on three equal time intervals in $[0,1]$.
+Run it in $[t,t+h]$ with velocity $\gamma'(r)/h$ at $t+hr$.
+Its contribution to $2DA_v$ is
+\[
+ \int_0^1\gamma'(r)\cdot u(t+hr,Y_{t+hr}+\gamma(r))\,dr.
+\]
+In $L^1$ over the joint law and $dt\,da$ on $0\le t\le T-h$,
+we can replace $t+hr$ by $t$ in both places with error tending to zero.
+Indeed for fixed $u,Y,a,r$ this is translation by $hr$ of the
+bounded measurable function $s\mapsto u(s,Y_s+\gamma(r))$ extended by zero.
+Translation is continuous in $L^1(ds)$. Dominated convergence applies
+since $|\gamma'|\le3(\sqrt d+|k|)$. This convergence uses each fixed
+mixing law, not a uniform translation estimate over $K_M$.
+Now the outward and return segments
+cancel by periodicity. The remaining integral is $2D\log Z_k(t,Y_t+a)$.
+
+Take one trip per factor. Integrate \eqref{loopshift} over all
+$(t_j,a_j)$ with the intervals disjoint and contained in $[0,T]$.
+In place of $F$ use the path function
+\[
+ X\longmapsto F(X)\prod_j g_j(t_j,X_{t_j}+a_j).
+\]
+The left expectation with $H_v$ is observable, including the subtraction
+of $\ell$ in this function. All parameter integrals are measurable
+by the finite increment formula and Fubini. Their absolute integrability
+follows from the tilt above, which gives $\E H_v\le e^{ML/(2D)}$.
+Here $L\le\sum_j(2\sqrt d+|k_j|)$ and $\eta=mh$.
+The comparison error vanishes. The exponential on the right has
+bounded argument, so the preceding $L^1$ limit applies to the sum
+of the trip contributions. The excluded parameter volume tends to
+zero, and the limiting integrand is bounded. Changing variables
+$x_j=Y_{t_j}+a_j$ modulo one now gives \eqref{probes}.
+
+Choose a countable complete bounded real trigonometric basis in
+space-time, rescaling each test to have supremum at most one.
+Every finite list of tested coordinates has compact range up to
+closure since $|\log Z_k|\le M|k|/(2D)$. Polynomial approximation on
+the containing box and arbitrary path indicators $F$ give its joint
+law with $Y$. Hilbert coordinates generate the Borel sets, so this
+determines all the $Z_k$ jointly in $L^2$ together with $Y$.
+On the indicated range the logarithm is Lipschitz for each fixed $k$.
+Thus we also know the joint law of $2D\log Z_k$.
+
+\subsection{Which velocities do the trips see?}
+Use spatial Fourier coefficients with phase $e^{-2\pi i p\cdot x}$.
+Translation by $rk$ and integration in $r$ give
+\[
+ 2D\widehat{\log Z_k}(t,p)=\mathbf1_{\{p\cdot k=0\}}\,k\cdot\widehat u(t,p)
+ \quad\text{in }L^2(0,T).
+\]
+For $p\ne0$ choose $i$ with $p_i\ne0$. The vectors
+$p_i e_j-p_j e_i$ for $j\ne i$ span $p^\perp$.
+For $p=0$ the coordinate windings give the entire time-dependent mean.
+Fourier reconstruction therefore yields the joint law of $(\mathsf Pu,Y)$.
+On $K_M$ the weak star and $L^2$ Borel sets agree: Hilbert coordinates
+are weak star continuous and the countable coordinates generate the
+$L^2$ Borel sets. Conversely, approximate $L^1$ tests by $L^2$ tests
+and use metrizability and separability of the compact ball.
+
+\subsection{Continuity}
+Let $H_a$ be the heat semigroup at diffusivity $D$ and $P^u_{s,t}$
+the transition operators of \eqref{tracer}. The change of measure
+factors at deterministic times by independent Brownian increments.
+For clarity, one can first use smooth drifts and then mollify a
+bounded drift. The approximants converge almost everywhere and hence
+in mean square along Brownian paths from every fixed start by positive-time
+densities. The stochastic integrals converge by the It\^o isometry.
+The densities converge in $L^1$ by the uniform second moment bound
+above. This gives Borel transition kernels as pointwise limits.
+The Markov identity passes to the limit for bounded Borel tests by
+total variation convergence on paths and bounded convergence for the
+later transition kernel.
+
+Apply It\^o's formula to $H_{t-r}f(Y_r)$ up to $t-\epsilon$.
+For continuous $f$, uniform heat approximation and
+$\|\nabla H_a\|_{\infty\to\infty}\le C_D a^{-1/2}$ give
+\[
+ P^u_{s,t}f=H_{t-s}f+
+ \int_s^t P^u_{s,r}(u(r,\cdot)\cdot\nabla H_{t-r}f)\,dr.
+\]
+The derivative bound follows by integrating the absolute gradient
+of the Euclidean Gaussian before periodization. The formula extends
+to bounded Borel tests by bounded pointwise convergence and the
+monotone class theorem, since the differentiated kernel is integrable.
+
+Iterate on the leftmost transition operator. The term with $n$
+drift factors and the remainder at that order are each bounded by
+\[
+ \|f\|_\infty(M C_D)^n
+ \frac{\Gamma(1/2)^n(t-s)^{n/2}}{\Gamma(1+n/2)}.
+\]
+Indeed, both initial operators $H_{r_1-s}$ and $P^u_{s,r_1}$ are
+contractions. Repeated beta integration of
+$\prod_{i=1}^n(r_{i+1}-r_i)^{-1/2}$ on
+$s<r_1<\cdots<r_n<r_{n+1}=t$ gives the displayed ratio with its time power.
+These bounds are summable. Each heat term integrates components of
+$u^{\otimes n}$ against an $L^1$ kernel, even from a point, since the
+first heat kernel has mass one and the same derivative bounds apply
+in absolute value. Finite sums of product kernels approximate it in
+$L^1$, with integration error at most $M^n$ times the approximation error.
+Thus every term is weak star continuous. The same proof works for
+products of continuous observation tests by inserting this series in
+each successive time gap. This proves finite-dimensional convergence.
+The Brownian modulus of continuity plus $M$ times the time increment
+gives uniform tightness.
+
+Consequently $u\mapsto Q^u_{D,\nu}$ is weakly continuous, as is
+integration of this kernel against the mixing law. On $K_M^0$ we
+have injectivity. Compactness of the space of mixing laws gives the
+continuous inverse. Affineness transports the probability simplex
+and its point masses. Finite products of conditional path laws are
+continuous in the field, so integrating them against the recovered
+law proves the last assertion of Theorem~\ref{oneflow}.
+
+\subsection{Limits of identification}
+Positive diffusivity gives the change of path measure and a positive
+transition density for the reference motion. Boundedness controls the
+likelihood ratios and puts the exponential moments problem on a compact
+interval. Incompressibility rules out the gradient component that
+closed trips cannot see.
+
+Without incompressibility, start at zero and put
+\[
+ h_\pm(t,x)=1\pm c e^{-4\pi^2D(T-t)}\sin(2\pi x_1),\qquad 0<c<1.
+\]
+Both solve the backward heat equation and equal one at $(0,0)$.
+By It\^o's formula their terminal values tilt Brownian motion to
+the bounded gradient drifts $2D\nabla\log h_\pm$. Their equal mixture
+is Brownian motion, since the two densities average to one.
+At $D=0$ in dimension at least two, the shear
+$e_1\sin(2\pi x_2)$ and zero both keep a particle at the origin.
+The uniform velocity bound controls both the change of measure and
+the compact moment problem. Without any integrability restriction even
+the spatially constant velocity $e_1/t$ lacks a finite drift integral
+from zero. We make no claim that boundedness is necessary for uniqueness.
+
+\section{One path or two pairs of endpoints?}\label{trials}
+
+Fix $D,T,M>0$, $d\ge2$ and a smooth nonconstant real dye $f$.
+Subtract its mean and choose axes so $\partial_1 f\not\equiv0$.
+In a field $u\in K_M^0$ the dye evolves by
+\[
+ \partial_t\theta+u\cdot\nabla\theta=D\Delta\theta,\qquad \theta(0)=f.
+\]
+We estimate the mean energy lost to diffusion,
+\[
+ j(\mu)=\int J_D(u)\,\mu(du),\qquad
+ J_D(u)=D\int_0^T\|\nabla\theta(t)\|_2^2\,dt.
+\]
+Each of $n$ independent experiments draws a new field with law $\mu$.
+Within an experiment all particles share the field, with independent
+uniform starts and independent Brownian motions. Risk means the infimum
+over estimators of the supremum over probabilities on $K_M^0$ of expected
+absolute error. Write $R_1(n)$ for one continuous track per experiment
+and $R_2(n)$ for the starts and finishes of two particles.
+
+\begin{theorem}\label{pairs}
+For all sufficiently large $n$,
+\[
+ R_1(n)\ge c/\log n,\qquad R_1(n)\to0,\qquad
+ c n^{-4/(8+d)}\le R_2(n)\le C n^{-4/(8+d)}.
+\]
+Any fixed number $b\ge2$ of particles gives the same endpoint rate.
+With one particle the endpoint risk stays bounded away from zero.
+All lower bounds hold for mixtures of smooth shears. The positive
+constants depend only on $D,T,M,d,f$ and, where applicable, $b$.
+\end{theorem}
+
+The lower bounds use two different losses of information. Endpoints
+hide the time of a randomly shifted pulse. A continuous track records
+the time but rarely crosses between distant strips during a short pulse.
+
+\subsection{Two descriptions of the remaining dye}
+Let $S_t$ denote heat evolution at diffusivity $D$. Given $u$, start
+$Z^1,Z^2$ at the same uniform point with independent noises and drift
+$-u(T-t,x)$. Write $\E_u$ for expectation given the field. Then
+\begin{align}
+ \int\theta(T,y)\phi(y)\,dy&=\E_u[f(Y_0)\phi(Y_T)],\label{signed}\\
+ J_D(u)&=\tfrac12(\|f\|_2^2-\|\theta(T)\|_2^2)
+ =\tfrac14\E_u|f(Z_T^1)-f(Z_T^2)|^2.\label{dyeid}
+\end{align}
+The second formula is a scalar fluctuation--dissipation identity
+\cite{de}. Here is a justification for our rough fields.
+
+First suppose that the velocity is smooth.
+Project the equation and initial data onto frequencies $|p|\le N$,
+giving a linear ordinary differential system. Differentiate in space
+up to order $k$ and test against the corresponding derivatives. The
+projection drops out of each pairing. Transport of the highest derivative
+integrates to zero. All remaining products have a bounded derivative
+of $u$ and at most $k$ derivatives on the scalar. Hence
+$\partial_t\|\theta_N\|_{H^k}^2\le C_k\|\theta_N\|_{H^k}^2$ with the
+sum-of-derivatives norm. Gronwall gives uniform bounds for every $k$.
+The equation gives the same bounds for each time derivative by induction,
+using two more spatial orders per step. Cauchy--Schwarz on Fourier
+coefficients thus gives uniformly small high-frequency tails in every
+fixed derivative. The finitely many low modes are equicontinuous.
+Diagonal extraction gives smooth convergence along a subsequence and
+the limit solves the equation by passage in each Fourier mode.
+
+Condition on the additive noise. Subtracting
+the noise leaves an ordinary differential equation with translated
+divergence-free velocity. Its flow preserves volume by the Jacobian
+equation. Running the inverse map from $y$ uses velocity $-u(T-t,x)$
+and the reversed increments $W_{T-t}-W_T$, which form a Brownian motion
+in law. Thus a change of variables gives \eqref{signed} with density
+$\E_u[f(Z_T^1)\mid Z_0^1=y]$. This density equals $\theta(T,y)$
+by It\^o's formula for $\theta(T-t,Z_t^1)$. Both final positions
+are uniform. Conditional independence given their common start gives
+the last equality in \eqref{dyeid}. Testing the equation against
+$\theta$ gives the energy equality.
+
+Convolve the velocity to obtain smooth divergence-free $u_i$ with
+the same bound converging in space-time $L^2$. The representation
+at every time bounds $|\theta_i|$ by $\|f\|_\infty$. For
+$v=\theta_i-\theta_j$, integration by parts puts the derivative in
+the forcing term on $v$. Young's inequality gives
+\[
+ \|v(t)\|_2^2+D\int_0^t\|\nabla v\|_2^2\,ds
+ \le D^{-1}\|f\|_\infty^2\int_0^t\|u_i-u_j\|_2^2\,ds.
+\]
+This gives a limit in $C_tL^2_x\cap L^2_tH^1_x$ solving the equation
+in distributions since $u_i\theta_i\to u\theta$ in $L^2$.
+For uniqueness, the difference at equal drift has time derivative in
+$L^2_tH^{-1}_x$. Spatial Fourier truncation gives the energy identity
+by passing to the limit in the dual pairing. The transport term vanishes
+by $H^1$ approximation in space and boundedness of $u$. The path laws
+in both directions converge at every starting point by Section~\ref{flow}.
+Integrating over starts proves both formulas, first for continuous
+$\phi$ and then for bounded Borel $\phi$ by equality of measures.
+Uniform marginals also pass to the limit.
+
+In particular $J_D$ is continuous for the weak star topology by
+\eqref{dyeid}, since reversal is weak star continuous. In fact every
+continuous real $G$ on $K_M^0$ admits uniformly consistent estimation
+of $\int G\,d\mu$ from one track per draw. The functions
+$u\mapsto\E_u F(Y)$ for bounded continuous $F$ form a dense linear
+subspace of $C(K_M^0)$. Otherwise Hahn--Banach and the representation
+of continuous linear functionals give a nonzero signed measure
+annihilating them. Its positive and negative parts have equal mass
+by $F=1$. Normalizing gives distinct probabilities with identical path
+laws, contrary to Theorem~\ref{oneflow}. Approximate $G$ within
+$\epsilon$ and average the corresponding $F$ to get risk at most
+$\epsilon+\|F\|_\infty/\sqrt n$. This proves the consistency assertion.
+
+\subsection{Estimating a squared norm}
+For integer $K\ge1$, set
+\[
+ H_K(z)=\sum_{|p|\le K}e^{2\pi i p\cdot z},\qquad
+ B_K=f(Y_0^1)f(Y_0^2)H_K(Y_T^1-Y_T^2),
+\]
+where $p\in\Z^d$. The statistic is real. By \eqref{signed} and
+conditional independence its conditional mean is
+$\sum_{|p|\le K}|\widehat\theta(T,p)|^2$. Its conditional second moment
+is at most $\|f\|_\infty^4\|H_K\|_2^2\le CK^d$ by uniformity at time $T$.
+
+For smooth fields, testing against $-\Delta\theta$ and absorbing the
+Laplacian by Young's inequality gives
+$\frac{d}{dt}\|\nabla\theta\|_2^2\le(M^2/D)\|\nabla\theta\|_2^2$.
+Hence the gradient norm stays uniformly bounded. For projection onto
+frequencies above $K$, variation of constants with $\lambda=4\pi^2 DK^2$
+gives
+\[
+ \|\Pi_{>K}\theta(T)\|_2\le e^{-\lambda T}\|f\|_2+
+ M\int_0^T e^{-\lambda(T-t)}\|\nabla\theta(t)\|_2\,dt\le CK^{-2}.
+\]
+The last bound passes to the limit in $L^2$. Thus the missing squared
+mass is $O(K^{-4})$. Averaging $(\|f\|_2^2-B_K)/2$ gives risk at most
+$C(K^{-4}+K^{d/2}/\sqrt n)$. Choose $K\asymp n^{1/(8+d)}$.
+
+\subsection{A pulse whose time one pair of endpoints cannot reveal}
+Fix smooth nonzero $0\le w\le1$ supported inside $(0,1)$. For large
+$K$ and small fixed $0<\eta<1$, let $\mathcal Q$ contain the integer
+vectors satisfying
+\[
+ 1\le q_1\le\eta K,\quad K<q_2\le2K,\quad
+ 1\le q_i\le K\ (i>2),\qquad \gcd(q_1,q_2)=1.
+\]
+No two are parallel. We have $|\mathcal Q|\ge cK^d$ since at most
+$\sum_{r=2}^K(\eta K/r)(K/r+1)\le 3\eta K^2/4+O(K\log K)$
+pairs fail coprimality, using $\sum_{r\ge2}r^{-2}\le1/4+\int_2^\infty t^{-2}dt$.
+Choose $q$ uniformly and independently choose $\phi$ uniformly on
+$[0,2\pi)$. Set $a=(q_2,-q_1,0,\ldots,0)/\sqrt{q_1^2+q_2^2}$
+and $h=K^{-2}$. Compare the two smooth shears
+\begin{equation}\label{pulse}
+ u_l(t,x)=Ma\,w((T-t)/h-l)\cos(2\pi q\cdot x+\phi),\qquad l=0,1.
+\end{equation}
+At fixed $q,\phi$ write $p_l(x,y)$ for the density of the two endpoints
+of one particle. Averaging the transition during the pulse over phase
+gives a translation-invariant operator, since translation shifts the
+uniform phase. It commutes with heat evolution, an average of translations.
+The total heat time outside the pulse is $T-h$ in both cases. Hence
+$\E_\phi p_0=\E_\phi p_1=:\bar p$ for every $q$.
+
+Write $G_t$ for the heat kernel. Running the inverse map as above gives,
+with $s_l=(l+1)h$,
+\begin{align*}
+ p_l(x,y)&=\E G_{T-s_l}(y+\sqrt{2D}W_{s_l}-a L_l-x),\\
+ L_l&=M\int_{lh}^{s_l}w(s/h-l)
+ \cos(2\pi q\cdot(y+\sqrt{2D}W_s)+\phi)\,ds .
+\end{align*}
+Indeed $q\cdot a=0$, so advection does not affect the phase.
+Since $|L_l|\le Mh$ and $T-s_l\ge T/2$, positivity and the bounded
+gradient of the heat kernel give
+\begin{equation}\label{pulsebounds}
+ p_l\ge c_T>0,\qquad \|p_l-G_T(y-x)\|_\infty\le Ch.
+\end{equation}
+
+\paragraph{Separation of the targets.}
+Integrate against $f(x)$ and expand $S_{T-s_l}f$ to first order in
+$-aL_l$. The constant term averages to $S_T f(y)$. Replacing the
+gradient by $\nabla S_T f(y)$ costs $O(h^{3/2})$ since its derivatives
+are bounded and $\E|W_{s_l}|=O(\sqrt h)$. The Taylor remainder is
+$O(h^2)$. Taking the Gaussian mean in $L_l$ gives uniformly
+\begin{align*}
+ \theta_l(T,y)&=S_T f(y)-Mh b_l(a\cdot\nabla S_T f(y))
+ \cos(2\pi q\cdot y+\phi)+O(h^{3/2}),\\
+ b_l&=e^{-l\alpha}\int_0^1 w(r)e^{-\alpha r}\,dr,
+ \qquad \alpha=4\pi^2 D|q|^2h.
+\end{align*}
+The phase means agree. Thus subtracting $S_T f$ before
+squaring preserves the contrast. The difference
+of phase-averaged squared norms, first minus second, is
+\[
+ \tfrac12 M^2h^2(b_0^2-b_1^2)\|a\cdot\nabla S_T f\|_2^2+O(h^{5/2}).
+\]
+Here $\alpha$ stays in a compact subinterval of $(0,\infty)$, so
+$b_0^2-b_1^2$ stays positive uniformly. Heat multipliers never vanish,
+so $\|\partial_1 S_T f\|_2>0$. Choose $\eta$ small enough that
+$|a-e_1|\|\nabla S_T f\|_2\le\|\partial_1 S_T f\|_2/2$.
+By \eqref{dyeid} the targets differ by at least $ch^2$ after averaging
+over $q$. Fixing one large $K$ proves impossibility for one endpoint pair.
+
+\paragraph{Distance between endpoint laws.}
+For fixed $b\ge2$ let $P_l=\E_{q,\phi}p_l^{\otimes b}$ denote the joint
+density. Expand in $\bar p$ and $r_l=p_l-\bar p$. In the difference,
+terms with no $r_l$ cancel and those with one vanish after phase averaging.
+For each remaining subset of factors, the phase-averaged contribution
+at fixed $q$ has $L^2$ norm at most $C_bh^2$ by \eqref{pulsebounds}.
+Translate both endpoints of one selected $r_l$ factor by $z$.
+As a function of $z$ it has frequencies only at nonzero multiples of
+$q$, since translation adds $2\pi q\cdot z$ to its phase and the
+constant term was removed. The other factors do not move. Averaging
+over phase preserves this frequency restriction. Thus different $q$
+give orthogonal terms, by integrating their inner product over translations.
+Summing over the finitely many subsets yields
+\[
+ \|P_0-P_1\|_2\le C_bh^2|\mathcal Q|^{-1/2},\qquad
+ \chi^2(P_0,P_1):=\int (P_0-P_1)^2/P_1\le C_b K^{-8-d}.
+\]
+For $n$ independent draws, $1+\chi^2$ raises to the $n$th power by
+factorization. Total variation is at most half the square root of
+chi-square by Cauchy--Schwarz. Taking $K=\lceil A n^{1/(8+d)}\rceil$
+for large fixed $A$ keeps total variation below $1/2$. Integrating
+the sum of absolute errors on the common part of two laws gives at
+least their target separation times one minus total variation. Hence
+the larger risk is at least a quarter of the separation.
+
+\subsection{What a continuous path misses}
+For any fixed finite number of strips we can choose smooth nonnegative
+profiles $A_i(x_2)$ with separated supports and sum at most $M$ so that
+on a closed interval $L\subset(0,T)$ of positive length,
+\begin{equation}\label{positiveheat}
+ \langle B_s(A_i),B_s(A_j)\rangle>c_*>0\quad(i\ne j),\qquad
+ B_s(A)=S_s(A\,\partial_1 S_{T-s}f).
+\end{equation}
+At $s=T/2$ choose a slice $x_2=z$ where the derivative is not
+identically zero. For unit-mass bumps concentrating near $z$, heat
+kernel continuity gives convergence in $L^2$ to the heat convolution
+of the slice measure weighted by this derivative. It is nonzero since
+heat multipliers never vanish and Fourier coefficients determine finite
+measures. Choose disjoint bumps close enough to this common limit
+after convolution. Scale them down and use continuity in $s$.
+
+Use two such profiles $A,B$. Divide backward time into intervals
+$I_i=[ih,(i+1)h]$, $h=T/m$, keeping those contained in $L$.
+Write $w_i(s)=w((s-ih)/h)$. For independent fair signs $\xi_i$ compare
+the ensembles $\tau=\pm1$ given by
+\[
+ u(T-s,x)=e_1\sum_i\xi_i w_i(s)(A(x_2)+\tau B(x_2)).
+\]
+Condition on the vertical path of a forward tracer. It is free Brownian
+motion on the circle from a uniform start. Unless a time interval
+visits both supports, changing the signs on intervals visiting $B$
+couples the complete tracks exactly. This preserves the conditional
+sign law. Crossing a gap of width $r>0$ requires a lifted displacement
+from the interval start of at least $r/2$ at some time. Applying the
+exponential Brownian martingale stopped at that level in either direction
+gives probability at most $2e^{-r^2/(16Dh)}$. Thus the total variation
+of the single-track laws is at most $2m e^{-c_0/h}$.
+
+To compute the contrast, take free Brownian paths $Z^1,Z^2$ at
+diffusivity $D$ from the same uniform point with independent noises.
+Set $a_i^r=\int_{I_i} w_i(s)A(Z^r_{s,2})\,ds$ and define $b_i^r$
+using $B$. The reversed endpoints are $Z_T^r-e_1 X_r$ where
+$X_r=\sum_i\xi_i(a_i^r+\tau b_i^r)$. By \eqref{dyeid},
+\[
+ j_\tau=\tfrac12\left(\|f\|_2^2-
+ \E f(Z_T^1-e_1 X_1)f(Z_T^2-e_1 X_2)\right).
+\]
+Expand the product through degree three. Odd degrees vanish by sign
+symmetry. Only paired indices survive in a fourth moment, so
+$\E_\xi X_r^4\le3(mM^2h^2)^2=O(h^2)$, bounding the expected remainder.
+In degree two only equal indices survive. Same-path differences contain
+$a_i^r b_i^r$, bounded by $M^2h^2$ and zero except on a crossing.
+Thus with $F_r=\partial_1 f(Z_T^r)$ the mixed term gives
+\[
+ j_+-j_-=-\sum_i\E F_1F_2(a_i^1 b_i^2+b_i^1 a_i^2)+O(h^2).
+\]
+Write $\beta=\int_0^1w$. The Markov property gives
+\[
+ \E[F_r a_i^r\mid Z_0^r=x]=\int_{I_i} w_i(s) B_s(A)(x)\,ds
+ =h\beta B_{ih}(A)(x)+o(h).
+\]
+Continuity gives uniformity in $i,x$. The same holds for $B$. Conditional independence
+and \eqref{positiveheat} give at least $ch^2$ per summand before the
+minus sign. There are order $1/h$ summands. Hence $|j_+-j_-|\ge ch$.
+Take $m=\lceil C_0\log n\rceil$ with $c_0 C_0/T>2$. Coupling all
+experiments gives total variation at most $2nm e^{-c_0/h}=o(1)$.
+The common-part argument proves the remaining lower bound in
+Theorem~\ref{pairs}.
+
+\section{The exact number of tracers for a polynomial rate}\label{which}
+
+Keep the experiment of Section~\ref{trials}. The attainable values
+$I=J_D(K_M^0)$ form a compact interval by continuity and convexity
+of the field class. The pulse contrast shows that it has positive length.
+For $g\in C(I)$ the new target is $\int g(J_D(u))\,\mu(du)$.
+A polynomial rate means worst-case expected absolute error $O(n^{-a})$
+for some $a>0$.
+
+\begin{theorem}\label{hierarchy}
+For each fixed integer $b\ge1$ the following are equivalent:
+\begin{enumerate}
+\item The target admits a polynomial rate from $b$ continuous tracks per draw.
+\item It admits a polynomial rate from their endpoints alone.
+\item On $I$, $g$ is a polynomial of degree at most $\lfloor b/2\rfloor$,
+including the zero polynomial.
+\end{enumerate}
+Otherwise even the continuous-track risk is at least
+$c(\log n)^{-2(b+1)}$ for all sufficiently large $n$, already for
+mixtures of smooth fields. The constant can depend on $b,g$ and the
+fixed parameters of Section~\ref{trials}. One continuous track per draw
+still gives uniform consistency for every such continuous target.
+\end{theorem}
+
+Thus the $q$th moment needs exactly $2q$ particles for polynomial
+accuracy. No fixed number suffices for a nontrivial Laplace transform.
+The upper bound explains the number two: each squared norm uses a
+pair. For the converse we first rule out degree above $b$ by stirring
+at the last instant. Moving the stirring earlier allows diffusion to
+couple pairs of regions. This halves the degree bound.
+
+\subsection{Products and parity}
+For a monomial of degree $1\le q\le b/2$, multiply the estimates
+$(\|f\|_2^2-B_K)/2$ from $q$ disjoint pairs in each experiment.
+By conditional independence the conditional mean is $J_D(u)^q+O(K^{-4})$
+and the second moment is $O(K^{dq})$, uniformly in the field.
+Average over draws and take $K\asymp n^{1/(8+dq)}$. Linear combinations
+give the polynomial claim since constants need no observations.
+Tracks include endpoints. The consistency argument in Section~\ref{trials}
+applies to $G=g\circ J_D$.
+
+For the lower bounds, insert $m>b$ pulses in separated closed regions
+during one interval of length $h$. Give pulse $i$ a sign $\xi_i$.
+Allow a common smooth base velocity, keeping total speed at most $M$.
+Compare uniform sign vectors conditioned on product $+1$ or $-1$.
+Their marginals on every proper subset agree. The total variation
+between the two laws of $b$ complete tracks is at most
+\begin{equation}\label{manyrare}
+ C e^{-c/h}.
+\end{equation}
+Indeed under the common free Brownian law the likelihood factors into
+a base term and one factor per sign. The cross products of distinct
+pulses vanish in the squared drift. If no particle visits a region,
+its factor is one, as follows by stopping the stochastic integrals
+at first entry. Thus the averaged likelihoods agree unless the tracks
+visit every region. Then one particle visits two regions. Its drift
+contributes at most $Mh$ to the displacement. The Brownian maximum
+bound of Section~\ref{trials} gives \eqref{manyrare} under either law
+for small $h$, uniformly for fixed separation and $b$.
+
+For a function of the signs put
+\[
+ [F]_* = 2^{-m}\sum_{\xi\in\{-1,1\}^m} F(\xi)\prod_i\xi_i .
+\]
+The two conditional means differ by $2[F]_*$. If $|[F]_*|\ge c'h^l$
+for all small $h$, choose $h=c''/\log n$ with $0<c''<c$.
+The distance for $n$ draws tends to zero by \eqref{manyrare}.
+The common-part argument gives risk at least a constant times
+$(\log n)^{-l}$. The fields can depend on $h$.
+
+\subsection{Terminal stirring}
+We need a way to vary dissipation independently in many small regions.
+For a smooth base field write $\vartheta=\theta(T)$ and set
+\[
+ W_{ij}=\partial_i\vartheta\,\partial_j\Delta\vartheta
+        -\partial_j\vartheta\,\partial_i\Delta\vartheta .
+\]
+Where one component is nonzero, any sufficiently small ball admits a
+smooth divergence-free velocity $v$ supported there with
+$\int\Delta\vartheta\,v\cdot\nabla\vartheta\ne0$. Indeed take
+$v=e_i\partial_j\psi-e_j\partial_i\psi$ for a nonnegative bump there.
+Integration by parts gives $-\int\psi W_{ij}$.
+
+We first compute the effect of such velocities. For a smooth family
+$u_y$ of smooth fields and fixed separated smooth velocities $v_i$,
+add on $[T-h,T]$ the pulse
+$w((t-T+h)/h)\sum_i\xi_i v_i$. Denote the resulting dissipation by
+$F_h(y,\xi)$. For every integer $N\ge2$,
+\begin{align}
+ F_h(y,\xi)&=J_D(u_y)+d_0(y,h)+\sum_i\xi_i d_i(y,h)+O(h^{N+1}),
+ \label{localpulse}\\
+ d_0&=O(h^2),\qquad d_i=h^2 c_i(y)+O(h^3)\quad(i\ge1),\notag\\
+ c_i(y)&=2D\left(\int_0^1(1-r)w(r)\,dr\right)
+ \int\Delta\vartheta_y\,v_i\cdot\nabla\vartheta_y .\notag
+\end{align}
+The estimates hold in any fixed $C^k$ norm in $y$ on compact parameter
+intervals. The first change for a single real amplitude $z$ is
+$zh^2 c_1+O(h^3)$, also after differentiation in $z$ on bounded sets.
+
+Here are details of the expansion. Smooth spatial and parameter
+derivatives of the scalar are uniformly bounded to any fixed order.
+Indeed in the reversed representation from Section~\ref{trials},
+subtract the Brownian path and differentiate the ordinary integral
+equation. At each order the highest derivative enters linearly with
+coefficient bounded by the spatial gradient of the velocity. The other
+terms involve bounded derivatives of the velocity and lower derivatives
+of the flow. Induction and Gronwall give bounds independent of the
+noise and $h$, since no pulse time derivative occurs. The same bounds
+allow differentiation under expectation. The equation gives all time
+derivatives needed for the unperturbed family.
+
+In time $s=(t-T+h)/h$ the evolution operator in the equation is
+\[
+ h\left(D\Delta-u_y(T-h+hs)\cdot\nabla-w(s)\sum_i\xi_i v_i\cdot\nabla\right).
+\]
+Iterate its integral equation through order $N$. The remaining integral
+contains $N+1$ factors of $h$ and uses at most $2(N+1)$ additional
+spatial derivatives. Taylor expand the base coefficients and the initial
+scalar at $T-h$ about $T$. Each coefficient uses only derivatives at
+the same spatial point. Even after squaring the gradient, products
+involving two distinct profiles vanish by separation. Powers of each
+sign reduce to one or the sign. Relative to the unperturbed solution,
+the scalar changes in $C^1_x$ by
+\[
+ -h\left(\int_0^s w(r)\,dr\right)\sum_i\xi_i v_i\cdot\nabla\vartheta_y+O(h^2).
+\]
+Integrate the gradient cross term over $h\,ds$ and integrate by parts
+in space to obtain \eqref{localpulse}.
+
+\begin{lemma}\label{regularflow}
+For every interior $y_0\in I$ there is a smooth family $u_y$ near
+$y_0$ of smooth solenoidal fields with speed strictly below $M$,
+$J_D(u_y)=y$ and $W$ nonzero somewhere at $y_0$.
+\end{lemma}
+\begin{proof}
+First, the terminal scalar of any smooth field is nonconstant.
+Its mean remains zero. While $E=\|\theta\|_2^2>0$, set
+$R=\|\nabla\theta\|_2^2/E$ and $V=-\Delta\theta-R\theta$.
+Since $V$ is orthogonal to $\theta$,
+\[
+ E'=-2DRE,\qquad R'=2\langle V,-DV-u\cdot\nabla\theta\rangle/E
+ \le M^2 R/(2D).
+\]
+Thus $R$ stays bounded and $E$ cannot reach zero.
+
+Join smooth fields with dissipation on opposite sides of $y_0$ by a
+straight segment $u_s$, $0\le s\le1$. Convolution and slight contraction
+give such endpoints with strict speed margin. We perturb the whole
+segment to avoid fields with $W$ identically zero.
+
+At each fixed $s$, choose two distinct points with nonzero terminal
+gradient. At each point take centered orthonormal local coordinates
+with first axis along this gradient. The two evaluations of $W_{12}$
+in the respective frames have independent velocity derivatives.
+Indeed a smooth pulse of unit time integral with spatial profile $v$
+immediately before $T$ gives terminal first variation tending to
+$-v\cdot\nabla\vartheta$ in $C^3$ as its duration shrinks. This follows
+by differentiating the first-order scalar expansion above at amplitude
+zero and dividing by $h\int_0^1 w$, using three spatial derivatives.
+Use disjoint neighborhoods and take $v=(\partial_2\psi,-\partial_1\psi,0,\ldots)$
+with $\psi=x_2^4/24$ near the point, smoothly cut off inside its chart.
+The limiting variation has zero gradient there and its
+$\partial_2\Delta$ derivative equals $-\partial_1\vartheta$.
+Thus the limiting derivative matrix is diagonal with nonzero entries
+$-(\partial_1\vartheta)^2$. Short fixed pulses give rank two.
+
+By compactness select finitely many such pairs of directions, denoting
+all directions by $v_1',\ldots,v_p'$. In the family
+$u_s+\sum_\alpha z_\alpha v_\alpha'$ one selected evaluation pair
+still has rank two in $z$ at each $(s,z)$ for all sufficiently small
+$|z|$, by openness and compactness. Extend $s$ slightly at the ends.
+On each rank-two open set the common zeros of that pair form a smooth
+manifold of dimension $p-1$. Its projection to $\R^p$ has measure zero:
+cover by countably many compact chart pieces with Lipschitz maps.
+Covering a bounded parameter piece by $O(\epsilon^{1-p})$ cubes of
+side $\epsilon$ gives image volume $O(\epsilon)$. Thus some arbitrarily
+small common $z$ avoids identically zero $W$ along the segment while
+preserving the speed margin and the endpoint inequalities.
+
+Some member now realizes $y_0$. Choose a local velocity there with
+nonzero integral as above. By \eqref{localpulse} a sufficiently short
+fixed pulse gives nonzero amplitude derivative of dissipation at zero.
+The inverse function theorem gives the desired family.
+\end{proof}
+
+\subsection{Testing a continuous function without differentiating it}
+Set $m=b+1$. In the lemma's family choose $m$ separated balls where
+one component of $W$ is nonzero at $y_0$. Choose corresponding profiles
+small enough to respect the speed bound. Shrink the interval so all
+$c_i$ are nonzero there. For any smooth test $\varphi$ compactly
+supported inside it we claim
+\begin{equation}\label{distributional}
+ \lim_{h\downarrow0} h^{-2m}\int\varphi(y)[g(F_h(y,\cdot))]_*\,dy
+ =\left\langle g^{(m)},\varphi\prod_i c_i\right\rangle .
+\end{equation}
+The derivative on the right is distributional.
+
+Fix signs and write $a(y)=F_h(y,\xi)-y$. For smooth $g$, Taylor
+expansion followed by integration by parts gives
+\[
+ \int\varphi(y)g(y+a(y))\,dy
+ =\sum_{r=0}^m\frac{(-1)^r}{r!}\int g(y)(\varphi a^r)^{(r)}(y)\,dy
+ +O(\|g\|_\infty h^{2m+2}).
+\]
+Indeed the integral remainder uses $g^{(m+1)}(y+t a(y))$ against
+$\varphi a^{m+1}(1-t)^m/m!$ for $0\le t\le1$. Move each derivative
+onto the weight by applying $B\mapsto-\partial_y(B/(1+t a'))$.
+The denominator exceeds $1/2$ for small $h$. Since
+$\|a\|_{C^{m+2}}=O(h^2)$, the resulting weight is $O(h^{2m+2})$
+on a fixed compact set. Uniform approximation now gives the same
+estimate for continuous $g$.
+
+Use \eqref{localpulse} with $N=2m$. In $[a^r]_*$ for $r<m$ only
+errors of order $O(h^{2m+1})$ remain, since fewer than $m$ factors
+cannot contain every sign. For $r=m$ the leading term is
+$m!h^{2m}\prod_i c_i$. These statements hold in $C^m$, proving
+\eqref{distributional}.
+
+If $g$ is not polynomial of degree at most $b$, its $m$th derivative
+cannot vanish throughout the interior. Otherwise local mollification
+gives polynomials of degree at most $b$ on compact subintervals.
+This finite-dimensional space is closed, and overlap and continuity
+give one polynomial on $I$. At a point in the support of the derivative,
+the lemma supplies an interval where we can divide any test by
+$\prod_i c_i$. Thus some test gives a nonzero limit. For every small
+$h$ the absolute top coefficient at some $y$ in its support is at least
+$ch^{2m}$, by bounding the integral by the supremum times $\|\varphi\|_1$.
+Equation~\eqref{manyrare} gives the required obstruction.
+
+\subsection{Earlier stirring and the factor of two}
+It remains to exclude polynomials of degree $b/2<q\le b$ with leading
+coefficient $a_q\ne0$. Use $m=2q$ strips from \eqref{positiveheat}.
+For $s_0$ interior to $L$ take
+\[
+ u(T-s,x)=e_1 w((s-s_0)/h)\sum_{i=1}^{2q}\xi_i A_i(x_2).
+\]
+In the free-path formula of Section~\ref{trials} the displacements
+now equal $X_r=\sum_i\xi_i a_i^r$ with
+$a_i^r=\int_{s_0}^{s_0+h}w((s-s_0)/h)A_i(Z^r_{s,2})\,ds$.
+Except on an event of probability $O(e^{-c/h})$, each free path visits
+at most one strip. For fixed paths outside that event the product of
+dye values depends on at most two signs. Expanding in the orthogonal
+basis of sign products and using boundedness on the exceptional event gives
+\[
+ J_D(u)=d_\emptyset+\sum_i d_i\xi_i+\sum_{i<j}d_{ij}\xi_i\xi_j+O(e^{-c/h}).
+\]
+Taylor expansion through degree two has error $O(h^3)$ since $|X_r|\le Mh$.
+Same-path products for distinct strips require a crossing. The two
+cross-path products each enter with factor $-1/2$ by \eqref{dyeid}.
+Conditioning on the common start as in Section~\ref{trials} gives
+\[
+ h^{-2}d_{ij}\longrightarrow
+ -\left(\int_0^1w\right)^2\langle B_{s_0}(A_i),B_{s_0}(A_j)\rangle<0.
+\]
+To include all $2q$ signs requires $q$ disjoint pairs. Hence
+\[
+ [g(J_D(u))]_* = a_q q!\sum_{\mathcal M}
+ \prod_{\{i,j\}\in\mathcal M}d_{ij}+O(e^{-c/h}),
+\]
+where the sum runs over perfect matchings. After division by $h^{2q}$
+every matching has the same nonzero limiting sign. The parity bound
+gives risk at least $c(\log n)^{-2q}$, completing Theorem~\ref{hierarchy}.
+
+\section{Joint and separate endpoint measurements}\label{bits}
+
+We again estimate $j(\mu)$. A detector receives exact starting and
+finishing positions and can use private randomness. Before each new
+draw the experimenter can choose settings using $n$, past reports and
+fresh independent randomness, but no information about the current
+field or particles. The settings are known to the experimenter.
+A joint detector sees both particles and returns one bit. In the
+separate design each of $b$ detectors sees only its own particle and
+returns one of at most $L$ labels. Responses are independent given
+the endpoints and settings. The detectors can share settings.
+
+\begin{theorem}\label{binary}
+With a joint binary detector the optimal worst-case expected absolute
+error has order $n^{-4/(8+d)}$. For separate detectors on fixed
+$b\ge2$ particles it has order
+\[
+ \max\{n^{-4/(8+d)},(nL)^{-4/(8+2d)}\}.
+\]
+The constants are uniform in integers $L\ge2$, even when $L$ varies
+with $n$. They can depend on $b,D,T,M,d,f$.
+\end{theorem}
+
+Thus separate detectors need at least order $n^{d/(8+d)}$ labels
+per particle to keep the full rate. A joint detector can test proximity
+directly. Its one-bit output does not mean fixed internal precision.
+
+\subsection{A joint test}
+The Fej\'er kernel $F_m(t)=m^{-1}|\sum_{a=0}^{m-1}e^{2\pi iat}|^2$
+has coefficients $(1-|j|/m)_+$ by counting pairs. It has integral
+one and maximum $m$. Thus
+\[
+ V(z)=\prod_{i=1}^d(2F_{2K}(z_i)-F_K(z_i))
+\]
+has multipliers in $[0,1]$ equal to one on $|p|_\infty\le K$.
+Its $L^1$ norm is at most $3^d$ and its supremum norm at most $(5K)^d$.
+For endpoints $(x_j,y_j)$, put $A=\|f\|_\infty$,
+$B=f(x_1)f(x_2)V(y_1-y_2)$ and $H=A^2(5K)^d$.
+As in Section~\ref{trials}, the conditional mean of $B$ differs from
+$\|\theta(T)\|_2^2$ by at most $CK^{-4}$.
+With a fair sign setting $s$, return a bit $U$ of mean $(sB)_+/H$.
+Given the endpoints, $2HsU$ has mean $B$ and second moment $2H|B|$.
+Uniform independent final positions given the field give $\E|B|\le A^2 3^d$.
+Thus the same cutoff and averaging as for $B_K$ give the full rate.
+Exact endpoints can simulate any such design, giving the converse.
+
+\subsection{Separate tests}
+We estimate the squared Fourier mass on $|p|_\infty\le K$ using two
+particles. The omitted mass is at most $CK^{-4}$. Suppose first
+$L\ge2\cdot4^d$. Let $B$ be the largest integer in $[1,K]$ with
+$2(4B)^d\le L$ and let $R=\lceil K/B\rceil$. Choose independent
+uniform settings $r\in\{0,\ldots,R-1\}^d$, $\phi\in[0,2\pi)$
+and $\omega\in\{0,1\}$. Each frequency in the cube belongs to one
+residue class $p=r+Rm$, with $|m|_\infty\le\lceil K/R\rceil\le B$.
+
+Particle $j$ reports a sign $s_j$ of conditional mean
+\[
+ A^{-1}f(x_j)\cos(2\pi r\cdot y_j+\phi+(j-1)\omega\pi/2).
+\]
+Independently given endpoints and settings it reports a point $z_j$
+on the torus grid of denominator $4B$, with probabilities at $z$ given by
+\[
+ (4B)^{-d}\prod_{i=1}^d F_{2B}(R y_{j,i}-z_i).
+\]
+These sum to one. For $|m|_\infty\le B$ the conditional mean of
+$e^{2\pi i m\cdot z_j}$ is $c_m e^{2\pi i Rm\cdot y_j}$, where
+$c_m=\prod_i(1-|m_i|/(2B))\ge2^{-d}$. Indeed the grid sum retains
+only frequencies congruent to $m_i$ modulo $4B$, hence only $m_i$
+in the kernel support. Taking $m=0$ proves normalization.
+
+Use the statistic
+\[
+ 4A^2 R^d s_1s_2\,\operatorname{Re}\left[
+ \mathrm i^\omega\sum_{m:\,|r+Rm|_\infty\le K}
+ c_m^{-2} e^{2\pi i m\cdot(z_1-z_2)}\right].
+\]
+Put $t=2\pi r\cdot(y_1-y_2)$ and $v=2\pi Rm\cdot(y_1-y_2)$.
+Phase averaging the two cosines gives $\cos(t-\omega\pi/2)/2$.
+Grid averaging cancels $c_m^{-2}$ and gives $\cos(v+\omega\pi/2)$.
+Including the factor four and averaging $\omega$ gives
+$\cos t\cos v-\sin t\sin v=\cos(t+v)$. Averaging $r$ cancels $R^d$.
+Now \eqref{signed} gives the desired conditional mean.
+
+Given field and settings, the grid points are independent uniform
+by terminal uniformity. The sign product squares to one. Orthogonality
+on the grid for the distinct $m$ bounds the second moment by
+$CR^{2d}B^d\le C(K^d+K^{2d}/L)$, since $B^d\asymp\min(K^d,L)$.
+For smaller $L$ choose one uniform frequency in the cube and a common
+uniform phase. Use only the signs with this frequency and $\omega=0$.
+Multiply their product by $2A^2(2K+1)^d$. Phase averaging gives the
+same required mean, and the second moment is $O(K^{2d})$, sufficient
+since $L<2\cdot4^d$. Apply \eqref{dyeid} to the sample average.
+Taking $K\asymp\min(n^{1/(8+d)},(nL)^{1/(8+2d)})$ makes both
+$K^{d/2}/\sqrt n$ and $K^d/\sqrt{nL}$ at most $CK^{-4}$.
+
+\subsection{Why separate tests lose information}
+The exact endpoint lower bound still applies. For the second bound
+use the pulse ensembles \eqref{pulse}. Fix the settings. We show that
+the chi-square divergence between report laws for one draw is at most
+\begin{equation}\label{separate}
+ C_b L K^{-8-2d}.
+\end{equation}
+In the expansion of $P_0-P_1$ from Section~\ref{trials}, fix a subset
+of at least two residual factors. Use one such particle as the row
+variable and all remaining particles as the column variable. The
+contribution defines an integral operator between the corresponding
+$L^2$ spaces with volume measure. Before averaging over $q$ its kernel
+has norm in $L^2$ at most $C_b h^2$. The operators for distinct $q$
+have orthogonal ranges, and so do their adjoints. Indeed on each side
+we can translate the endpoints of a residual particle, which gives only
+nonzero multiples of $q$ as translation frequencies. Thus the sum acts
+on orthogonal input subspaces with orthogonal outputs. Its operator
+norm is at most the largest individual norm by Pythagoras. The averaged
+operator $K_*$ therefore has norm at most $C_b h^2/|\mathcal Q|$.
+
+For a local detector with response probabilities $p_a(z)$ at endpoint
+pair $z$, put $w_a=\int p_a(z)\,dz$ and discard zero weights. The map
+\[
+ Uf(a)=w_a^{-1/2}\int f(z)p_a(z)\,dz
+\]
+is a contraction into Euclidean space by Cauchy--Schwarz and
+$\sum_a p_a=1$. The product detector on the other particles gives
+another contraction $V$ with product weights. The contribution to
+report differences divided by the square root of the product of all
+weights is the matrix $UK_*V^*$. It has at most $L$ rows, so the sum
+of squared entries is at most $L\|K_*\|_{\rm op}^2$. This sum does not
+depend on how the label array is ordered. Sum the arrays over subsets
+by the triangle inequality. The denominator probability for each tuple
+is at least $c_T^b$ times its product weight by \eqref{pulsebounds}.
+This proves \eqref{separate} since $h=K^{-2}$ and $|\mathcal Q|\ge cK^d$.
+
+Even for adaptive settings, the likelihood ratio of the record is
+the product of the conditional report ratios. The setting rules cancel
+given the history. Under the denominator law each new ratio has
+conditional second moment at most $1+C_b LK^{-8-2d}$ by \eqref{separate}.
+Iterating conditional expectation raises this bound to the $n$th power.
+Choose $K=\lceil A_0(nL)^{1/(8+2d)}\rceil$ with $A_0$ sufficiently
+large. Total variation is then at most $1/2$. The same $cK^{-4}$
+target separation proves the remaining bound in Theorem~\ref{binary}.
+
 
 \section*{Acknowledgments}
 This work was produced with material assistance from Beyond, a research
