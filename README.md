@@ -81,6 +81,7 @@ Read the papers. Run the checks. Challenge the results.
 | [One diffusing tracer's path law determines the law of a bounded incompressible random flow on a torus](projects/random-flow-law/) | Probability; fluid dynamics | Preprint | [Publication](https://doi.org/10.5281/zenodo.25692951) |
 | [The spherical zone-inradius conjecture for arbitrary widths and its equality cases](projects/zone-inradius/) | Metric geometry | Preprint | [Publication](https://doi.org/10.5281/zenodo.25695255) |
 | [Counting syzygies with a lightest body in the middle in the Newtonian three-body problem](projects/syzygy-count/) | Celestial mechanics; dynamical systems | Preprint | [Publication](https://doi.org/10.5281/zenodo.25695483) |
+| [The joint path law of r particles determines the random drift law exactly when (r + 1)α ≥ 1](projects/particle-threshold/) | Probability; stochastic analysis | Preprint | [Publication](https://doi.org/10.5281/zenodo.25696449) |
 
 ## Beyond
 

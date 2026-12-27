@@ -1,0 +1,2084 @@
+\documentclass[11pt,letterpaper,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.12in,headheight=15pt,headsep=17pt,footskip=32pt]{geometry}
+\usepackage{microtype,enumitem}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdfauthor={Ian D'Ambrosio},pdftitle={The joint path law of r particles determines the random drift law exactly when (r+1) alpha >= 1}}
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength\parskip{2pt}
+\setlength\parindent{15pt}
+\setcounter{tocdepth}{1}
+\allowdisplaybreaks[2]
+\emergencystretch=2em
+\newtheorem{thm}{Theorem}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{example}[thm]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\B}{\mathsf B}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\dd}{\,d}
+\newcommand{\vol}{\mathrm{vol}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\diver}{\operatorname{div}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\law}{\operatorname{Law}}
+\newcommand{\sym}{\operatorname{Sym}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eqtag}[1]{\textup{(\ref{#1})}}
+\newcommand{\lead}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\title[The particle threshold for random drifts]{The joint path law of $r$ particles determines the random drift law exactly when $(r+1)\alpha\ge 1$}
+\author[Ian D'Ambrosio]{Ian D'Ambrosio\\[3pt]Nth Research Collective}
+\date{27 December 2026}
+\begin{document}
+\begin{abstract}
+On a closed connected Riemannian manifold of positive dimension, consider $r$ particles with independent noises and a common random drift.
+Their joint path law on the infinite future determines the drift law throughout our class exactly when $(r+1)\alpha\ge1$.
+We assume uniform bounds on all spatial derivatives and temporal continuity.
+The scalar potential of the gradient part is $\alpha$-H\"older in time.
+Below the threshold, mutually singular stationary mixing laws give identical labelled equilibrium path laws on the whole line.
+Above the threshold and at equality, one infinite binary record suffices under stationarity, ergodicity and a generic sensor assumption.
+The proof gives a criterion for restricted Laplace tests on H\"older paths in terms of the least degree of a vanishing polynomial.
+\end{abstract}
+\maketitle
+
+\section*{Introduction}
+A clock rings at random. Each time, choose one of $r$ diffusing particles
+uniformly and toss a coin whose bias depends on its position. Keep just the
+bit. Throw away the time, the position and the name of the particle.
+Even the space in which this happens and the bias function can be unknown.
+
+We compare stationary ergodic models whose biases both belong to the generic classes in Theorem~\ref{main}.
+One infinite string determines the particle count, the manifold, its metric, the bias and the drift law up to isometry when
+\[
+ \boxed{\qquad (r+1)\alpha\ \ge\ 1 .\qquad}
+\]
+Here $\alpha$ measures time regularity of the scalar potential in the gradient
+part of the drift. The clock is Poisson with known rate, the diffusivity is
+known and Section~\ref{sec:model} gives the uniform spatial bounds.
+All particles see the same field and have independent molecular noise.
+The reconstruction uses limiting frequencies of finite words. It identifies a law, not the realized drift.
+We give no statistical rate for finite records.
+
+\lead{Why this exponent?}
+Interpolation predicts the threshold. On intervals of length $h$, the first unmatched term costs $O(h^{(r+1)\alpha})$ per interval.
+Summing over $O(1/h)$ intervals gives no decay at equality.
+A particle can test one spatial value over a short interval, so $r$
+particles together can match all terms through degree $r$ in a test of
+small changes in the potential. The first missing degree is
+$r+1$, and at the exact scale where its errors accumulate one can read the
+error itself by amplifying a test on a shrinking interval. Below that scale
+we can construct two laws whose difference requires $r+1$ factors at
+the very same instant to detect.
+
+\lead{What if every particle is filmed continuously?}
+When $(r+1)\alpha<1$, two mutually singular, stationary mixing laws of
+gradient drifts can give exactly the same joint law of the $r$ labelled
+continuous paths on the whole real line. This happens even on a known circle
+with spatially analytic forces. One more particle distinguishes the two laws.
+For these laws an extra particle, even with the bit sensor, reveals
+more than perfect tracking of all the others.
+
+\lead{Can a force leave no trace at all?}
+On a fixed circle one can prescribe any positive rate of mutual information
+between a particle and its environment while the particle has exactly the
+law of free Brownian motion. The field is stationary, mixing and analytic in
+space. Its time modulus is bounded by a constant times
+$\sqrt{h\log(e/h)}$. A bound by a constant times $\sqrt h$ would force the
+field to vanish. Two particles suffice to identify its law from bits
+(Theorem~\ref{free}).
+
+\section{The experiment and the threshold}\label{sec:model}
+Let $M$ be a smooth closed connected Riemannian manifold of positive
+dimension $d$. We use normalized volume, $\Delta=\diver\nabla$, and time
+units in which the clock has rate one. Conditional on a random vector field
+$b$, the particles are independent diffusions with generator
+\begin{equation}\label{gen}
+                 L_t^b=\Delta+b(t,\cdot)\cdot\nabla .
+\end{equation}
+They see the \emph{same} sample of $b$. The coefficient of $\Delta$ fixes
+the scale of the unknown metric. A field is identified with its time path
+in the space of smooth vector fields, with local uniform convergence in time
+in all spatial $C^j$ norms. All laws use the Borel sigma fields.
+
+\lead{The class.}
+Fix $o\in M$ and write
+\begin{equation}\label{hodge}
+ b=A+2\nabla\phi,\qquad \diver A=0,\qquad \phi(t,o)=0 .
+\end{equation}
+This is unique by solving $2\Delta\phi=\diver b$ with the given
+normalization. The continuous dependence in smooth spatial topology follows
+from elliptic regularity on the closed manifold. In class $\cD_\alpha$,
+$0<\alpha\le1$, $A,\phi$ are continuous in time with values in $C^\infty$,
+and there are deterministic finite constants $C_j,H$ such that almost surely
+\begin{align}
+ \sup_t\big(\|A(t)\|_{C^j}+\|\phi(t)\|_{C^j}\big)&\le C_j
+                 &&(j=0,1,\ldots),\label{bound}\\
+ \|\phi(t)-\phi(u)\|_\infty&\le H|t-u|^\alpha
+                 &&(|t-u|\le1). \label{holder}
+\end{align}
+The bounds need not be known and may differ between models. Changing $o$
+at most doubles $H$. No time modulus beyond continuity is imposed on $A$.
+All these conditions are Borel by countable tests. In particular, for
+a solenoidal field one can take $\alpha=1$. The law of $b$ is equivalent
+to the law of the ordinary two-parameter flow it generates. Indeed the
+ODE solution maps depend continuously on the field on bounded time
+windows by Gronwall's inequality, and $b(t,x)$ is the right derivative
+at $s=t$ of the flow from $(t,x)$ to time $s$. Thus equality of flow
+laws implies equality of field laws by taking difference quotients in
+charts at countably many points and times.
+
+\lead{Two initializations.}
+In a \emph{launched} experiment time starts at zero, with a prescribed
+tuple $\mathbf x=(x_1,\ldots,x_r)$, repetitions allowed. We compare the
+laws of records. In a \emph{stationary} experiment the law of $b$ on
+$\R$ is stationary and ergodic for the real translation action. Given
+$b$, each particle has the unique law on the whole line with transitions
+\eqref{gen}, obtained by starting in the remote past. Existence and
+uniqueness are proved in Section~\ref{sec:rigid}. Its position at zero
+can depend on $b$. The particles are conditionally independent on the
+entire line.
+
+\lead{The observation.}
+Let $f:M\to(0,1)$ be smooth. At successive times $T_n$ of an independent
+Poisson process on $(0,\infty)$, retain a bit $D_n$. Given paths and times,
+the bits are independent with
+\begin{equation}\label{coin}
+ \PP(D_n=1\mid Y,T)=S(T_n),\qquad
+ S(t)=r^{-1}\sum_{a=1}^r f(Y_t^a).
+\end{equation}
+This implements the uniform hidden choice on page one. In particular
+there is one common string. By generic we mean membership in the explicit
+residual set of Section~\ref{sec:geometry}, simultaneous for all $r$.
+Both models being compared must satisfy that condition.
+
+\begin{thm}[The particle threshold]\label{main}
+Within $\cD_\alpha$ the following statements hold.
+For every conclusion from bits, assume that both sensors satisfy
+\textup{(G1)--(G3)} of Section~\ref{sec:geometry} on their respective manifolds.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The law of the string always determines $r$, $M$ with its metric,
+and $f$ up to a common isometry. It determines the law of the labelled
+paths, allowing a permutation of the initial tuple in the launched case.
+\item If $(r+1)\alpha\ge1$, the joint law of the labelled paths on
+$[0,\infty)$ determines the full law of $b$ in the corresponding
+experiment. Thus so does the string law, up to the same isometry.
+In the stationary case the limiting frequencies of all finite words in
+\emph{a single string} almost surely suffice.
+\item If $(r+1)\alpha<1$, on every such $M$ there are two mutually
+singular stationary mixing laws of gradient fields with identical
+$r$-path laws on $\R$. There are also two mutually singular launched
+field laws for each prescribed tuple, with identical $r$-path laws
+on $[0,\infty)$ and drifts zero after time one. In each pair the
+$(r+1)$-path laws differ. All the examples can be spatially real analytic
+on the flat circle.
+\end{enumerate}
+\end{thm}
+
+Here mixing means $\PP(E\cap\theta_t^{-1}F)\to\PP(E)\PP(F)$ for all
+measurable events of the field. The launched pair may depend on the tuple.
+The stationary assertion uses the equilibrium initialization above.
+The one-string assertion comes with a single Borel reconstruction
+rule (Proposition~\ref{decode}). It is a statement about infinite data.
+It gives neither a rate of statistical convergence nor the particular
+realization of the drift. A constant sensor, for example, would give no
+spatial information.
+
+\lead{Consequences.}
+The least sufficient number in the worst case is
+$\max\{1,\lceil1/\alpha\rceil-1\}$. One particle suffices at $1/2$ and
+two at $1/3$. The laws below the threshold can be chosen in
+$\cD_\beta$ for any $\max\{\alpha,1/(r+2)\}<\beta<1/(r+1)$.
+The extra particle then works by part (ii). A generic sensor has no
+nonidentity symmetry preserving it, as follows from the separating
+coordinates in Section~\ref{sec:geometry}. Hence the distinction also
+holds for the bit laws with that same sensor.
+
+\lead{Organization.}
+Sections~\ref{sec:transform}--\ref{sec:diagonal} prove the underlying
+degree theorem for restricted Laplace transforms. Sections~\ref{sec:actions}--\ref{sec:rigid}
+apply it to diffusions, including the exact finite-time ambiguity.
+Sections~\ref{sec:polymer}--\ref{sec:stationary} construct the indistinguishable
+laws. Sections~\ref{sec:geometry}--\ref{sec:bits} recover the geometry
+and the path law and justify single-record recovery.
+Section~\ref{sec:free} treats the case of a perfectly Brownian observed
+law. A comparison with earlier work follows the proofs.
+
+\lead{Where the number $r+1$ comes from.}
+Fix $m$ sites and a spare basepoint. The numbers of particles assigned
+to the $m$ sites form the integer simplex of total size at most $r$.
+Evaluations there determine a polynomial through degree $r$. In a short
+interval of length $h$, the first unaccounted term in an exponential
+test is therefore of size $O(h^{(r+1)\alpha})$. There are order $1/h$
+intervals. This calculation predicts the line in Theorem~\ref{main}
+but leaves open both the behavior on the line and whether an error below
+it can actually come from two positive probability laws. These are the
+two parts of the next theorem.
+
+
+\section{A degree theorem for path laws}\label{sec:transform}
+Work on $[0,1]$ by time rescaling. Put $\cX_m=\{X\in C([0,1],\R^m):
+X(0)=0\}$. A step function $p$ with value $p_I$ on each interval $I$
+of a finite partition tests a path by
+\[
+ J_p(X)=\sum_I p_I\cdot\Delta_I X,\qquad
+ \Delta_{[u,v]}X=X(v)-X(u).
+\]
+Endpoint conventions for $p$ have no effect. Write $[X]_\alpha$ for the
+usual H\"older seminorm. Let $S\subset\R^m$ contain $0$ and span $\R^m$.
+Define
+\[
+ d(S)=\min\{\deg P:P\ne0\text{ a real polynomial on }\R^m,\ P|_S=0\},
+\]
+using $+\infty$ for the empty minimum. Thus $d(S)\ge2$.
+
+\begin{thm}[Degree theorem]\label{degree}
+For finite positive measures $\rho$ on $\cX_m$ carried by
+$[X]_\alpha\le B$ for some finite $B$, the quantities
+\begin{equation}\label{restricted}
+                 \int e^{J_p(X)}\dd\rho(X),\qquad p\text{ taking values in }S,
+\end{equation}
+determine $\rho$ for the entire class if and only if $\alpha d(S)\ge1$.
+If $\alpha d(S)<1$, there are mutually singular probability measures
+with identical data in every such ball of positive radius.
+\end{thm}
+
+For the particle problem the important example is
+\[
+ S_{r,m}=\{a\in\N_0^m:\textstyle\sum_i a_i\le r\}.
+\]
+Here $\N_0$ denotes the nonnegative integers. The polynomials
+$\prod_i\binom{p_i}{a_i}$, $a\in S_{r,m}$, give a triangular evaluation
+matrix with diagonal one when ordered by total degree. They form a basis
+through degree $r$. The polynomial $\prod_{j=0}^r(p_1-j)$ vanishes on
+the set, so $d(S_{r,m})=r+1$.
+
+\lead{The scalar prototype.}
+If $S=\{0,1\}$, the observations allow multiplication, on distinct
+intervals, of terms $1+p(e^{\Delta X}-1)$ for arbitrary real $p$.
+For small increments their logarithms begin with
+\[
+         p\Delta X-\tfrac12(p^2-p)(\Delta X)^2 .
+\]
+The linear terms add exactly. At $1/2$-H\"older regularity the second
+terms need not go away. On a cell of length $\delta$ take
+$p=z/\sqrt\delta$ after the first limiting operation. The linear
+term then grows at most linearly in $z$, and the residual quadratic
+term can be separated by its faster growth. To do this inside a mixing
+law we will recover \emph{all joint moments} of local averages of the
+exponentials before sending $z$ to infinity.
+
+\subsection{Interpolation leaves a tensor at equality}
+Suppose $\alpha d(S)\ge1$. Choose a finite integer $k\ge2$ with
+$1/k\le\alpha$ and $k\le d(S)$. Two candidate measures have the same mass
+by $p=0$. Discard the trivial zero case and normalize to probabilities.
+Use one common bound $B$ on $[X]_{1/k}$.
+Choose nodes $a_i\in S$ unisolvent for polynomials of degree $\le k-1$,
+including $0$. Indeed the evaluation functionals span the dual by the
+definition of $d(S)$, and the evaluation at $0$ extends to a basis among
+them. Let $\ell_i$ be the corresponding Lagrange polynomials.
+With Euclidean tensor inner product put
+\[
+ R(p)=\frac{p^{\otimes k}-\sum_i\ell_i(p)a_i^{\otimes k}}{k!}.
+\]
+For bounded $p$, Taylor expansion and interpolation through degree $k-1$
+give, uniformly for small $v$,
+\begin{equation}\label{interp}
+ \log\left(\sum_i\ell_i(p)e^{a_i\cdot v}\right)
+       =p\cdot v-\ip{R(p)}{v^{\otimes k}}+O(|v|^{k+1}).
+\end{equation}
+The sum is positive near $v=0$ since it equals $1$ there. To see the
+error after taking logarithms, subtract $e^{p\cdot v}$ before dividing
+by it, then use $2k\ge k+1$.
+
+Let $\cP_n$ denote the dyadic intervals of length $h=2^{-n}$, and put
+$Q_n(t)=(\Delta_I X)^{\otimes k}/h$ on $I\in\cP_n$. This takes values in
+symmetric tensors and is bounded by $B^k$. For the two candidates, extract a
+common subsequence along which the joint laws of $(X,Q_n)$ converge on the
+compact product of the H\"older ball in the uniform topology and the
+$L^\infty$ ball in the weak star topology. The latter is metrizable by
+separability of $L^1$. Call the limiting pair $(X,Q)$, using the same
+notation under either candidate. Its first marginal is the original law.
+
+For any fixed dyadic step function $p$ with \emph{arbitrary} vector values,
+multiply the sums in \eqref{interp} over the cells at level $n$ refining
+$p$, with $v=\Delta_I X$. Its integral is known by expanding and using
+\eqref{restricted}. The total remainder in the logarithm is $O(h^{1/k})$,
+and the other terms in that logarithm are bounded for fixed $p$. The two
+models therefore agree on
+\begin{equation}\label{twisted}
+ \E e^{L_p},\qquad
+ L_p=J_p(X)-\int_0^1\ip{R(p(t))}{Q(t)}\dd t .
+\end{equation}
+Indeed the expectations of the interpolated products agree at each finite
+level. The conclusion holds for every fixed $p$ on that same subsequence,
+by continuity of each limiting test. For strictly smoother paths $Q_n$ goes to zero uniformly
+under the stronger bound. At equality we must determine its contribution.
+
+\subsection{Reading the error from the tests}
+We now treat the limiting laws as fixed. We can use the strong $L^1$
+topology for $Q$ when taking a \emph{second} limit. This changes no
+measurable information. On the bounded ball the $L^1$ norm of a difference
+from a fixed function is Borel for the weak star topology by duality
+against a countable dense family of bounded simple tests, and $L^1$ is
+separable. The reverse measurability follows by truncating the $L^1$
+functions used to test weak star convergence.
+
+For $\delta=2^{-j}$ write $I_\delta(t)$ for the containing cell and
+\[
+ v_\delta(t)=\delta^{-1/k}\Delta_{I_\delta(t)}X,\qquad
+ \eta_\delta(\dd t,\dd v)=dt\,\delta_{v_\delta(t)}(dv).
+\]
+Here $\delta_v$ denotes the unit point mass at $v$. The first marginal
+is Lebesgue measure and $|v|\le B$. By tightness pass
+to a common further sequence along which $(X,Q,\eta_\delta)$ converges in
+law to $(X,Q,\eta)$ for each of the models, using strong $L^1$ for $Q$
+and weak convergence of measures for $\eta$. Indeed the $(X,Q)$ marginal
+is fixed and the last space is compact. No joint convergence of the
+original $Q_n$ in strong topology is required.
+
+Fix a dyadic $p$. If $I$ is a single $\delta$-cell refining $p$ and $z$ is
+fixed, the change in $L_p$ on adding $\delta^{-1/k}z\one_I$ to $p$ is
+\begin{equation}\label{pulse}
+ z\cdot v_\delta|_I
+  -\frac{1}{k!}\ip{z^{\otimes k}}{\overline Q_I}
+  +O_{p,z,B}(\delta^{1/k}),\qquad
+ \overline Q_I=\delta^{-1}\int_I Q(t)\dd t .
+\end{equation}
+In fact $p^{\otimes k}/k!$ is the top homogeneous part of $R$ and
+$\delta(\delta^{-1/k})^{k-1}=\delta^{1/k}$. All the tests used here
+are already known by \eqref{twisted}, for each $\delta$ separately.
+In particular \eqref{interp} is never used with a test value growing
+as its own mesh shrinks.
+
+For $z\in\Q^m$ define a positive measure by
+\[
+ H_z(dt)=\int
+ \exp\left(z\cdot v-\frac{1}{k!}\ip{z^{\otimes k}}{Q(t)}\right)\eta(dt,dv).
+\]
+We claim that the two models agree on
+\begin{equation}\label{momH}
+ \E\left[e^{L_p}\prod_{a=1}^l \int w_a\dd H_{z_a}\right]
+\end{equation}
+for all finite lists of rational vectors and continuous time weights $w_a$.
+To verify this, integrate the known expectation in \eqref{twisted} with
+pulses as in \eqref{pulse} on the cells of $t_1,\ldots,t_l$, weighted by
+$\prod_a w_a(t_a)\,dt_a$. Use only distinct cells. On those cells the
+changes add, with uniformly bounded exponent and vanishing error. One
+can restore the omitted tuples in the resulting product integral at cost
+$O(\delta)$ since their volume is at most $\binom l2\delta$.
+Replace each cell average by $Q(t_a)$. The integrated error is bounded
+by a constant times the expected $L^1$ error of dyadic averaging, which
+vanishes by approximation by continuous functions and bounded convergence.
+
+Finally the map
+\[
+ (Q,\eta)\longmapsto
+ \int w(t)\exp\left(z\cdot v-\ip{z^{\otimes k}}{Q(t)}/k!\right)\eta(dt,dv)
+\]
+is continuous on these spaces with the stated bounds and first marginal.
+Indeed, on the bounded ranges in question the integrand is Lipschitz
+in the tensor with some constant $C$. Since every time marginal is $dt$,
+replacing $Q$ by $Q'$ costs at most $C\|Q-Q'\|_1$ for every $\eta$.
+Approximate a fixed $Q$ in strong $L^1$ by continuous tensors projected
+onto the same closed ball. Each approximation gives a weakly continuous
+function of $\eta$, and the bound gives uniform convergence. The same
+bound for varying $Q$ gives joint continuity. The factor $e^{L_p}$ is
+bounded continuous as well.
+This proves \eqref{momH}.
+
+Each $H_z$ has a deterministic mass bound depending on $z$. Thus
+\eqref{momH} determines the joint law of the countable list $(H_z)$ under
+the finite measure with weight $e^{L_p}$, by compact moment determinacy
+applied to integrations against a countable dense set of weights. But for
+almost every $t$, simultaneously for all rational $z$,
+\begin{equation}\label{readerror}
+ \lim_{n\to\infty}n^{-k}\log\frac{dH_{nz}}{dt}(t)
+               =-\ip{z^{\otimes k}}{Q(t)}/k!.
+\end{equation}
+Indeed disintegrate $\eta$ over time. The logarithm contributed by the
+conditional average of $\exp(nz\cdot v)$ is between $\pm n|z|B$.
+Dyadic differentiation supplies measurable versions of all the densities.
+Polarization gives the whole symmetric tensor, measurably as an $L^1$
+element, for instance by forming its dyadic averages and passing to
+the $L^1$ limit.
+
+We now know the law of $Q$ under the weight $e^{L_p}$.
+Integrating $\exp(\int\ip{R(p)}{Q}\dd t)$ under it gives $\E e^{J_p(X)}$.
+The ordinary Laplace transforms of all dyadic increments now agree.
+They determine the bounded finite-dimensional laws, and continuity gives
+the path law. This proves the positive assertion of Theorem~\ref{degree}.
+
+
+\section{A signed measure on the time diagonal}\label{sec:diagonal}
+The reverse direction needs actual finite measures on uniformly regular
+paths. A formal derivative of a point mass would give the right algebra
+but would not do this. We first give a finite-dimensional estimate that
+keeps the total variation cost nearly independent of the number of cells.
+
+To see the issue, suppose for a moment there are $D$ disjoint groups of
+variables and one wants a density for which the sum of $D$ mixed
+derivatives has small $L^1$ norm. Use a single random parameter $t$ for
+all groups. If each mixed derivative acts like differentiation in $t$,
+their sum on the conditional product acts like \emph{one} derivative by
+the product rule. Integration by parts then charges only the density of
+$t$. The next lemma makes this simulation accurate enough with positive
+compactly supported densities. A tree of such parameters will handle
+groups sharing variables.
+
+\subsection{One local density}
+Write $D_m=\partial_1\cdots\partial_m$. Constants in the next two lemmas
+may depend on the fixed integer $k$, and may increase from line to line.
+\begin{lemma}\label{local}
+For every sufficiently large integer $L$ there is a common
+$\lambda>0$ with $\lambda^{-1}\le C L^C$ such that, for
+$1\le m\le k+1$ and $s=\pm1$, there are smooth probability densities
+$g(x\mid t)$ supported inside $(-1,1)^m$, $|t|\le1$, satisfying
+\begin{equation}\label{density}
+ \|\partial_t g-s\lambda D_m g\|_1\le C e^{-cL}.
+\end{equation}
+All spatial derivatives using each coordinate at most once and the first
+parameter derivative have $L^1$ norm at most $CL^C$, uniformly in $t$.
+\end{lemma}
+
+\begin{proof}
+Put $G(x)=\exp(-L|x|^2)$ and $\lambda=(10L)^{-(k+1)}/8$.
+On $[-1,1]$ the ratio of the $a$th derivative of $e^{-Lu^2}$ to itself
+has modulus at most $(10L)^a$ for $0\le a\le L+1$. The ratios start at
+$1,-2Lu$ and obey
+$H_{a+1}=-2LuH_a-2LaH_{a-1}$, which proves the bound inductively.
+On the cube let
+\[
+            U=\sum_{j=0}^L \frac{(s\lambda t)^j}{j!}\,D_m^j G .
+\]
+The sum of the absolute values of terms after the first is at most
+$(e^{1/8}-1)G$. The same derivative bound shows that derivatives using
+each coordinate at most once are bounded by $CL^C G$, as is $\partial_t U$.
+In $(\partial_t-s\lambda D_m)U$ only the last differentiated spatial
+term remains, bounded by $(1/8)^{L+1}G/L!$.
+Multiply by a fixed smooth cutoff in the open cube, between zero and
+one and equal to one on the half cube. All commutator terms have $L^1$
+norm at most $CL^C e^{-L/4}$. The integral of the cut off function is
+comparable to $L^{-m/2}$, and its derivative in $t$ is exponentially
+small since the integral of a compactly supported mixed derivative is
+zero. Normalization proves the lemma.
+\end{proof}
+
+\subsection{A sum of many derivatives}
+For each of $k$ slots $j$ choose a level $l_j\in\{0,\ldots,N\}$ with
+maximum $N$. Give that slot a variable $x_{j,J}$ at each $J\in\cP_{l_j}$.
+Write $J_j(I)$ for the ancestor containing $I\in\cP_N$, allowing equality.
+
+\begin{lemma}\label{tree}
+For arbitrary signs $\epsilon_I\in\{-1,1\}$ there is a smooth probability
+density $g_*$ supported inside the open unit cube $|x_{j,J}|<1$ such that
+\begin{equation}\label{treeest}
+ \left\|\sum_{I\in\cP_N}\epsilon_I
+       \left(\prod_{j=1}^k\partial_{x_{j,J_j(I)}}\right)g_*
+       \right\|_1\le C(N+2)^C .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Keep the distinct occupied dyadic levels and join each node to its
+ancestor at the preceding occupied level. All leaves have the same
+depth. Add one parent above the entire forest, even if the first level
+contains many nodes. Give that parent only a scalar $z_*$ with a fixed
+smooth probability density $g_0$ compactly supported in $(-1,1)$.
+
+At an ordinary node $v$ group the raw variables there into a vector $x_v$.
+Give each internal ordinary node one more scalar $z_v$. Conditional on
+the scalar $t$ of its parent, use Lemma~\ref{local} for $(x_v,z_v)$ at an
+internal node, with sign $+1$, and for $x_v$ at a leaf, with its sign
+$\epsilon_I$. Children are independent given the scalar. Take
+$L=\lceil C_0(N+2)\rceil$ with $C_0$ sufficiently large. Integrate out all
+the scalars to obtain $g_*$. For each finite tree this is a smooth density
+of the required support.
+
+Here are the error estimates. Let $P_v(\cdot\mid t)$ be the raw density
+of the subtree given its parent scalar, and $\partial_v$ the product of
+the raw derivatives at $v$. Let $D_v$ be the sum over paths from $v$ to
+a leaf of the products of these operators including both ends, weighted
+by the leaf signs. If a path contains $a$ ordinary nodes, then
+\begin{equation}\label{induct}
+ D_v P_v=(-1)^{a-1}\lambda^{-a}\partial_t P_v+E_v,\qquad
+ \sup_t\|E_v\|_1\le C L^C e^{-cL}\,n_v ,
+\end{equation}
+where $n_v$ counts nodes in the subtree. The constants can depend on
+$a\le k$. At a leaf this follows by division in \eqref{density}. At an
+internal node, writing $w$ for its children, use
+\[
+ P_v=\int g_v(x_v,z\mid t)\prod_w P_w(\cdot\mid z)\dd z,\qquad
+ D_v=\partial_v\sum_w D_w .
+\]
+The main terms from the children give their common coefficient times
+$\partial_z\prod_w P_w$. Integrating by parts moves this derivative onto
+$\partial_v g_v$, with a minus sign. By \eqref{density} the resulting
+mixed derivative there equals $\lambda^{-1}\partial_t g_v$ up to an
+$L^1$ error bounded by $CL^C e^{-cL}$. The child errors cost at most
+$\|\partial_v g_v\|_1\sum_w\sup_z\|E_w\|_1$, with all other conditional
+densities integrating to one. There are at most $k$ stages, so the factors
+polynomial in $L$ remain polynomial. This proves \eqref{induct}.
+
+At the added parent the main terms again combine into a \emph{single}
+derivative of a product. Integration by parts costs at most
+$\lambda^{-a}\|g_0'\|_1$, where $a$ is the common height below that parent.
+The total error is bounded by $CL^C e^{-cL}k2^N$. The choice of $C_0$
+absorbs the exponential count. This proves \eqref{treeest}.
+\end{proof}
+
+\subsection{Realization of a polynomial}
+\begin{prop}\label{signed}
+Let $P$ be a nonzero polynomial of degree $k$ on $\R^m$ with $P(0)=0$.
+If $0<\beta<1/k$, then in every ball $[X]_\beta\le B$ with $B>0$
+there are a probability $\mu$ and a nonzero finite real signed measure
+$\nu$ of mass zero on $\cX_m$ such that for every step function $p$
+\begin{equation}\label{diagonal}
+ \int e^{J_p(X)}\dd\nu(X)
+   =\left(\int_0^1 P(p(t))\dd t\right)\int e^{J_p(X)}\dd\mu(X).
+\end{equation}
+\end{prop}
+
+\begin{proof}
+First take $k$ separate coordinates and $P(p)=p_1\cdots p_k$.
+Use the unnormalized Haar functions $h_{n,J}$ at level $n\ge0$, equal
+to $+1,-1$ on the two halves of $J\in\cP_n$ and zero outside. Include
+level $-1$ with $J=[0,1]$ and $h_{-1,J}=1$. For slot $j$ put
+\[
+ c_{j,n,J}=|J|^{-1}\int_J p_j(t)h_{n,J}(t)\dd t,\qquad
+ U_{n,J}(t)=|J|^{-1}\int_0^t h_{n,J}(u)\dd u .
+\]
+Then $J_{p_j}(U_{n,J})=c_{j,n,J}$.
+
+For each ordered tuple $\mathbf n=(n_1,\ldots,n_k)$, $n_j\ge-1$, take
+$l_j=\max(0,n_j)$ and $N=\max_j l_j$. The tuple's contribution to the
+integral of the product of the Haar expansions is
+\begin{equation}\label{haar}
+ 2^{-N}\sum_{I\in\cP_N}\epsilon_I\prod_{j=1}^k c_{j,n_j,J_j(I)},\qquad
+ \epsilon_I=2^N\int_I\prod_j h_{n_j,J_j(I)}(t)\dd t .
+\end{equation}
+If there is a nonconstant finest Haar factor, all such factors on $I$
+are identical and all strictly coarser ones are constant there. Thus
+either all signs are zero or they are all $\pm1$. The all-constant
+case has sign one. Drop the zero tuples.
+
+For each retained tuple independently choose its block of variables
+$x^{\mathbf n}$ with density $g_{\mathbf n}$ from Lemma~\ref{tree}. Set
+\begin{equation}\label{pathseries}
+ X_j=\sum_{\mathbf n} a_{\mathbf n,j}
+       \sum_{J\in\cP_{l_j}}x^{\mathbf n}_{j,J}U_{n_j,J},\qquad
+ a_{\mathbf n,j}=\varepsilon\,2^{-\beta l_j}(N+2)^{-k-3}.
+\end{equation}
+The inner sum is bounded by one and Lipschitz with constant $2^{l_j}$,
+since the nonconstant primitives vanish at both ends of their supports.
+It has $\beta$-seminorm at most $2\,2^{\beta l_j}$. At most $(N+2)^k$
+tuples occur for each $N$, so the series converges uniformly in
+$\beta$-norm for all choices of variables. Take $\varepsilon>0$ small
+enough for the prescribed ball. Denote the resulting law by $\mu$.
+
+Write $D_{\mathbf n}$ for the sum of mixed derivatives in
+\eqref{treeest}. Replace one block density in the product law by
+\[
+       (-1)^k\frac{2^{-N}}{\prod_j a_{\mathbf n,j}}\,
+                          D_{\mathbf n}g_{\mathbf n}.
+\]
+Push this signed measure forward by \eqref{pathseries} and sum over
+the replaced block. This defines $\nu$ in total variation, since each
+norm is at most
+\[
+ C\varepsilon^{-k}(N+2)^C\,2^{-N(1-k\beta)}
+\]
+by \eqref{treeest}. Integration by parts in the replaced block multiplies
+the original transform by precisely \eqref{haar}. The other blocks
+retain their original probability law. To sum the contributions, truncate
+every Haar expansion after the same level. The partial sums are dyadic
+averages converging almost everywhere to the step functions and bounded
+by their supremum norms. Their product integrals converge by domination,
+and the signed series converges absolutely on each test because $J_p$ is
+bounded on the path ball. This gives \eqref{diagonal}.
+
+For a general polynomial, use one independent construction per monomial
+of positive degree, of the appropriate number of slots. Map each slot
+to the coordinate of its factor, adding paths in coinciding coordinates,
+and sum the independent paths. Shrink each ball beforehand so their
+image sum fits the required ball. For the signed measure replace a single
+monomial's law by its signed measure, weight by its coefficient and sum
+these replacements. The product formula for independent transforms yields
+\eqref{diagonal}. At $p=0$ the signed mass is zero, and a constant $p$
+with $P(p)\ne0$ proves nonvanishing.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{degree}]
+Choose a polynomial of minimal degree vanishing on $S$, and take
+$\alpha\le\beta<1/d(S)$ in Proposition~\ref{signed}. The positive and
+negative parts of $\nu$ have the same strictly positive mass. Dividing
+by that mass gives the asserted pair.
+\end{proof}
+
+
+\section{From a mixture of paths to deterministic actions}\label{sec:actions}
+Let $T>0$ and use a fixed launched tuple. Write $\B_x$ for the law of
+Brownian motion with generator $\Delta$ started at $x$, and set
+\begin{equation}\label{pot}
+ V_b=\tfrac12\diver b+\tfrac14 |b|^2,\qquad
+ \cA_b(\gamma)=\int_0^T
+  \left(\tfrac12\ip{b(t,\gamma(t))}{\dot\gamma(t)}
+                        -V_b(t,\gamma(t))\right)\dd t
+\end{equation}
+for piecewise smooth curves. The next argument compares laws to Brownian
+motion on the same manifold, so geometric terms common to both disappear.
+It also handles drifts with only continuous time dependence.
+
+\begin{lemma}[Testing with a moving density]\label{trap}
+The mixed $r$-path law on $[0,T]$ determines
+\begin{equation}\label{action}
+             \E_b\exp\left(\sum_{a=1}^r\cA_b(\gamma_a)\right)
+\end{equation}
+for every tuple of piecewise smooth curves starting at $\mathbf x$.
+\end{lemma}
+\begin{proof}
+For one particle the density of the diffusion law relative to $\B_x$ is
+\begin{equation}\label{girs}
+ G_b(Y)=\exp\left(\tfrac12\int b^\flat\circ dY-
+                              \int_0^T V_b(t,Y_t)\dd t\right).
+\end{equation}
+Here $b^\flat$ is the metric dual one-form. Indeed the Brownian martingale
+integral has bracket $2\int |b|^2dt$ and the Stratonovich correction
+to its covariant It\^o integral is $\int\diver b\,dt$. This gives
+\eqref{girs} by Girsanov's theorem. For time-continuous forms the integral
+in this formula is defined by this correction or equivalently by smooth
+time approximation in $C^1$ in space. Such convergence holds in probability
+also under equivalent laws. Jointly measurable versions, when needed under
+a mixing measure, follow by simple stochastic integral approximations in
+the product of that measure with Wiener measure. Equivalently $b\mapsto
+G_b$ is continuous into $L^1(\B_x)$, by the It\^o isometry and exponential
+moment bounds on bounded sets.
+
+Choose a piecewise smooth spatial vector field $w_t$ whose flow from $x$
+traces $\gamma$. It exists by local extensions of the tangent vectors in
+charts and a finite partition of the time interval. For $0<e<T/2$ first
+run free Brownian motion up to time $e$. On $[e,T]$ let
+\[
+ \sigma(t)=T(t-e)/(T-e),\qquad
+ w^e_t=\sigma'(t)w_{\sigma(t)}.
+\]
+Transport the Brownian density at $e$ by the ordinary flow of $w^e$ and
+denote the resulting positive smooth spatial densities by $\rho_t^e$.
+The heat kernel is smooth and strictly positive for positive times by the
+heat equation and strong maximum principle. Use on this interval the
+diffusion with drift
+\[
+                 w_t^e+\nabla\log\rho_t^e .
+\]
+For fixed $e$ it is bounded, hence the full testing law $R_e$ is equivalent
+to $\B_x$. Its marginal densities on this interval are $\rho_t^e$ since
+the forward equation reduces to
+$\partial_t\rho_t^e=-\diver(\rho_t^e w_t^e)$. Uniqueness follows by
+duality with the backward equation. They concentrate uniformly in time
+on $\gamma(t)$ as $e\downarrow0$, by concentration at $x$ at time $e$,
+uniform continuity of the ordinary flow and $\sigma(t)-t\to0$ uniformly.
+
+On the interval $[e,T]$ the reversed process has drift
+$-w^e+\nabla\log\rho^e$ at the corresponding forward times. For clarity,
+if $L$ is the forward generator and $L^*$ its volume adjoint, the
+backward transition over a small interval acts on $a$ by propagating
+$a\rho$ with the adjoint and dividing by the arrival density. Expansion
+gives generator $(L^*(a\rho)-aL^*\rho)/\rho$, which gives this drift.
+This computation on each smooth time interval proves the reversed
+martingale problem by the Markov property.
+
+For a one-form $u^\flat$ write $M^+,M^-$ for its forward and reversed
+martingale integrals over this interval, reversing the time argument of
+$u$ in the latter. Subtract the two Stratonovich formulas, using that the
+line integral reverses sign. This gives
+\begin{equation}\label{fb}
+ \int_e^T u^\flat\circ dY
+     =\int_e^T\ip{u}{w^e}(t,Y_t)\dd t+\tfrac12(M^+-M^-).
+\end{equation}
+Each bracket is $2\int_e^T|u(t,Y_t)|^2dt$. The formula first holds for
+smooth forms by symmetric sums, then for continuous time dependence by
+approximation for each $e$. In particular all exponential moments of
+the absolute value of this integral for $u=b$ are uniformly bounded in
+$e,b$, by the exponential martingale bound and Cauchy--Schwarz. The
+initial segment is Brownian, with the same conclusion, and its integral
+tends to zero in probability.
+
+To obtain convergence to the deterministic line integral, fix $b$.
+For any $\eta>0$ choose a smooth function $a(t,y)$ with
+$|\nabla a(t,\gamma(t))-b(t,\gamma(t))|\le\eta$ uniformly. Local linear
+functions in charts give the required differential at one time, hence
+within $\eta$ in a time neighborhood, and a smooth time partition of
+unity combines them. For $u=\nabla a$ the ordinary Stratonovich chain
+rule gives the limit by concentration of the endpoint and time marginals,
+including the integral of $\partial_t a$. For $u=b-\nabla a$, the limit
+superior of $\E_{R_e}\int_e^T |u|^2dt$ is at most $T\eta^2$. Formula
+\eqref{fb} bounds the $L^2$ error by a constant times $\eta$ in the
+limit, and the deterministic line integral of the difference satisfies
+the same bound. Send $\eta$ to zero. The $V_b$ term converges by marginal
+concentration as well. Thus under $R_e$, $G_b$ tends in probability to
+$e^{\cA_b(\gamma)}$, with all fixed positive moments bounded uniformly
+in $e,b$ for the chosen curve.
+
+Take independent such testing laws for the curves. The integral of the
+observed density relative to product Wiener measure against the product
+testing law is known, since the latter is equivalent to product Wiener
+measure. By Tonelli it is the mixing average of the products of the
+testing expectations of $G_b$. Uniform integrability and domination
+give \eqref{action}.
+\end{proof}
+
+\subsection{What can be measured on a finite window}
+Define the scalar path
+\begin{equation}\label{Z}
+ Z_b(t,y)=\phi(t,y)-\phi(0,y)+
+            \int_0^t\big(V_b(u,y)-V_b(u,o)\big)\dd u ,
+ \qquad \cI_b=(A,Z_b).
+\end{equation}
+Then $Z_b(t,o)=0$. On a shifted interval the initial time in this
+formula is shifted too. This integrated form does not differentiate
+$\phi$ in time. Given a tuple of terminal points $\mathbf y$, put
+\begin{equation}\label{W}
+ W_b(\mathbf y)=
+ \exp\left(\sum_{a=1}^r[\phi(T,y_a)-\phi(0,x_a)]
+                         -r\int_0^T V_b(t,o)\dd t\right).
+\end{equation}
+
+\begin{prop}\label{finite}
+If $(r+1)\alpha\ge1$, the $r$-path law on $[0,T]$ from $\mathbf x$
+determines the joint law of $\cI_b$ and those same paths. Two such
+path laws agree exactly when the joint laws of $\cI_b$ and the terminal
+tuple agree.
+\end{prop}
+
+\begin{proof}
+\emph{Circulations.}
+Fix the curves in \eqref{action}. Insert a trip from a point of the first
+curve to a piecewise smooth loop, go around the loop an arbitrary
+nonnegative integer number of times, and return by the reverse connector.
+Use a shrinking time interval at the chosen time $t$. To rejoin the old
+curve one can traverse its replaced short arc in the remainder of the
+interval. The extra action converges to the repetition number times
+$\tfrac12\oint b(t)^\flat$. Indeed the line lengths are bounded for
+each fixed test, time continuity freezes the form and the connector
+integrals cancel. The time integral over the shrinking interval vanishes.
+This works one-sided at endpoints, and several loops at one time can be
+concatenated. Uniform bounds justify dominated convergence for every
+fixed finite choice of loops and repetitions.
+
+Thus under the weight of \eqref{action} we know all joint nonnegative
+integer moments of the exponentials of half the circulations. Each finite
+list lies in a compact positive box. Taking logarithms after moment
+determination recovers the weighted circulation law. A countable family
+suffices, using dense times and piecewise smooth loops dense in piecewise
+$C^1$ topology, obtained for example by chart approximation with a
+countable choice of subdivisions and vertices. Equivalently take a
+countable dense subset of the space of $C^1$ loops, using smoothing of
+corners. The circulations equal those of $A$. Equality of all of them
+for two solenoidal fields makes their dual difference exact at each time,
+by path integration from $o$, and its potential harmonic, hence constant.
+Continuous injective maps from a Polish space into a countable product
+of real lines have Borel inverse on their image by Lusin--Souslin.
+Apply this to the solenoidal path space. We can now test with any bounded
+Borel function of $A$ and remove the factor
+$\exp(\tfrac12\sum_a\int_{\gamma_a} A^\flat)$ by division, bounded for
+each tuple of curves on the union of the two model classes with their
+fixed bounds.
+
+\emph{Waiting at sites.}
+Partition $[0,T]$ into finitely many intervals $I$. During each, let each
+particle stay at an arbitrary site $q_{a,I}$, using rapid connecting arcs
+at the joins and at the initial and terminal times to respect $\mathbf x$
+and $\mathbf y$. For frozen time the gradient line integral on a connecting
+arc is the endpoint difference of $\phi$. Taking the limit as above,
+these differences telescope. After removal of the $A$ term the observable
+integrals are
+\begin{equation}\label{sit}
+ \E_b\left[F(A) W_b(\mathbf y)
+      \exp\left(-\sum_{I,a}\Delta_I Z_b(\cdot,q_{a,I})\right)\right]
+\end{equation}
+for every bounded Borel $F$. For example a wait from $u$ to $v$ contributes
+$\phi(u,q)-\phi(v,q)-\int_u^v V_b(t,q)\dd t$, with the $o$-term placed
+in $W_b$. This derivation uses no time derivative of $\phi$.
+
+Choose $m$ test sites and the additional site $o$. The numbers waiting at
+the former can be any member of $S_{r,m}$ on each interval. Apply
+Theorem~\ref{degree} to the vector of negatives of $Z_b$ at the $m$
+sites, under the finite weight $\one_{\{A\in E\}}W_b(\mathbf y)$.
+The time rescaling and the bounded integral in \eqref{Z} preserve the
+required H\"older bound. Taking a countable dense family of sites gives
+the full $\cI_b$ law weighted by $W_b(\mathbf y)$ for every $\mathbf y$.
+Indeed continuous spatial values determine the functions and the inverse
+on the smooth path space is Borel.
+
+\emph{Removal of the weight.}
+If $\cI_{b'}=\cI_b$, then $u=\phi'-\phi$ is continuously differentiable
+in time by \eqref{Z}, and
+\[
+ \partial_tu+V_{b'}-V_b=c(t),\qquad c(t)=V_{b'}(t,o)-V_b(t,o).
+\]
+Since $b'=b+2\nabla u$, the potential difference is
+$\Delta u+b\cdot\nabla u+|\nabla u|^2$. Consequently
+\begin{equation}\label{doob}
+ h(t,z)=\exp\left(u(t,z)-\int_0^t c(s)\dd s\right),\qquad
+ (\partial_t+L_t^b)h=0,\qquad b'=b+2\nabla\log h .
+\end{equation}
+It\^o's formula or \eqref{girs} gives for the product path laws
+$P_b,P_{b'}$ from $\mathbf x$
+\[
+ \frac{dP_{b'}}{dP_b}(Y)=\prod_a\frac{h(T,Y_T^a)}{h(0,x_a)}
+                    =\frac{W_{b'}(Y_T)}{W_b(Y_T)}.
+\]
+In particular the finite path kernel $K_b(dY)=P_b(dY)/W_b(Y_T)$ is
+constant on each fiber of $\cI$. It is Borel by \eqref{girs}.
+
+For precision, under the average of two candidate environment laws
+disintegrate given $\cI=i$, with marginal $\tau(di)$. Write each candidate
+as its bounded density relative to this average. Given $i$, integrate
+that density times $W_b(\mathbf y)$ under the conditional law to get
+$w_j(i,\mathbf y)$ for candidate $j$. The weighted laws just identified
+give $w_1=w_2$ $\tau$-almost everywhere for every fixed $\mathbf y$.
+A countable dense set and continuity in $\mathbf y$ give equality for
+all $\mathbf y$ off one null set. The conditional average $K_i$ of $K_b$
+equals $K_b$ on the fiber almost surely. The joint laws of the invariant
+and the paths therefore agree, since they are
+\[
+                  \tau(di)\,w_j(i,Y_T)\,K_i(dY).
+\]
+Conversely equality of the joint laws of invariant and endpoint makes
+$w_1,w_2$ equal almost everywhere for $\tau(di)$ times the terminal
+pushforward of $K_i$. The same formula gives equality of the path laws.
+\end{proof}
+
+
+\section{The effect of an infinite future}\label{sec:rigid}
+
+\begin{lemma}[Uniform forgetting]\label{forget}
+For all drifts satisfying a common supremum bound there is $q<1$
+such that every one-unit transition contracts total variation distances
+of probability laws and oscillations of bounded functions by a factor
+at most $q$. The same holds for a
+fixed number of independent coordinates given the drift, with possibly
+different $q$.
+\end{lemma}
+\begin{proof}
+The free one-unit heat kernel on the compact connected manifold has
+positive minimum $a$. By Girsanov the second moment under the drifted
+law of the inverse likelihood on a unit interval is at most a uniform
+constant $C$, by the bounded bracket of the stochastic logarithm.
+Cauchy--Schwarz gives for every set $E$
+\[
+       P^b_{t,t+1}(x,E)\ \ge\ C^{-1}a^2\vol(E)^2 .
+\]
+Either $E$ or its complement has volume at least $1/2$. Applying the
+bound to either of two rows gives their total variation distance
+(in the supremum over events convention) at most
+$q=1-a^2/(4C)$. The two contractions follow by integrating bounded
+functions with range in $[0,1]$ and by duality. Use the same argument
+on the product manifold for several particles.
+\end{proof}
+
+For each two-sided deterministic field the arrival laws from ever earlier
+starting times are Cauchy in total variation, independently of initial
+distribution, by Lemma~\ref{forget}. The limits are consistent with
+the transitions. They give a unique law on continuous two-sided paths by
+the consistent finite-window laws. This assignment is measurable by
+taking the limits from integer times, and commutes with real translations
+by uniqueness. For $r$ particles the unique such law with product
+transitions is the product of the single-particle laws.
+
+\begin{proof}[Proof of Theorem~\ref{main}\textup{(ii)} for path data]
+For a launch, Proposition~\ref{finite} at all integer $T$ determines
+the entire law of $(A,Z_b)$ on the half-line, by consistency of
+restriction. This pair determines $b$ pointwise on the field space.
+Indeed if two fields have the same pair, use \eqref{doob} up to any $T$.
+For fixed $t<T$, $h(t)=P^b_{t,T}h(T)$ by It\^o's formula.
+The ratio $\max h(T)/\min h(T)$ is bounded independently of $T$ by
+\eqref{bound}, since the time-only factor cancels. Hence
+\[
+ \frac{\osc h(t)}{\min h(t)}
+ \le q^{\lfloor T-t\rfloor}
+             \left(\frac{\max h(T)}{\min h(T)}-1\right).
+\]
+Sending $T$ to infinity forces $h(t)$ spatially constant. Thus $b'=b$.
+The inverse is Borel on the image by Lusin--Souslin, applied to the
+Borel space of paths satisfying the bounds (one can also just require
+bounded $b,\phi$ and local smooth spatial continuity for this injection).
+
+For stationary trajectories, disintegrate the observed path law at
+the initial tuple $Y_0$. Given $b$ and $Y_0$, the future transition law
+is that of a launch. Thus for almost every tuple the launched assertion
+recovers the conditional law of the future field. Integrating over
+tuples gives its unconditional law and stationarity supplies the entire
+two-sided law.
+\end{proof}
+
+\lead{Why waiting matters.}
+On a fixed finite interval no finite $r$ suffices for arbitrary smooth
+gradient mixtures. For example let $\psi$ be a nonconstant smooth
+Laplacian eigenfunction, scaled to have supremum norm at most one, and
+$h_\lambda(t)=1+\lambda e^{(T-t)\Delta}\psi$ for $|\lambda|\le1/2$.
+This is positive and backward caloric. For $b_\lambda=2\nabla\log h_\lambda$
+the joint path density relative to Brownian motion is
+\[
+         \frac{\prod_a(1+\lambda\psi(Y_T^a))}
+                     {\prod_a h_\lambda(0,x_a)} .
+\]
+Choose two different probabilities on the parameter interval with matching
+moments through order $r$, by taking the two normalized signs of a
+nonzero null vector of the evaluation matrix of $1,\lambda,\ldots,\lambda^r$
+at $r+2$ distinct points. Reweight both by the denominator and normalize.
+The normalizers agree, and the displayed formula gives identical path
+laws. The drifts are distinct for distinct $\lambda$, as is seen at $T$.
+This ambiguity has a different origin from the one constructed next.
+
+\section{Random potentials and the lower bound}\label{sec:polymer}
+We give a path model for which the degree in Theorem~\ref{degree} has
+a direct spatial meaning. Let $g=(g_1,\ldots,g_m)$ be smooth real
+functions on $M$, vanishing at $o$, with values spanning $\R^m$.
+Use a continuous $X:[0,T]\to\R^m$ with $X(0)=0$, and write
+$F(t,z)=X(t)\cdot g(z)$. Define a positive, generally unnormalized
+Brownian path kernel from $x$ by
+\begin{equation}\label{energy}
+ K_X^{\rm path}(x,dY)=
+      \exp\left(-\int_0^T g(Y_t)\cdot dX(t)\right)\B_x(dY).
+\end{equation}
+We denote its terminal operator by $K_X$. The integral is defined componentwise
+by integration by parts. On $[s,t]$ it is
+\begin{equation}\label{ibp}
+       F(t,Y_t)-F(s,Y_s)-\int_s^t X(u)\cdot dg(Y_u),
+\end{equation}
+with an ordinary It\^o integral against the semimartingale $g(Y)$.
+It is additive and invariant under adding a constant to $X$.
+For bounded $\|X\|_\infty$ and bounded duration the log weight has
+uniform exponential moments of its absolute value at all fixed orders,
+by the bounded drift and bracket in It\^o's formula for $g(Y)$.
+
+\begin{lemma}[Normalization]\label{norm}
+For a positive smooth terminal function $a$ let $h(t,z)$ be the expected
+weight from $(t,z)$ to $T$ times $a(Y_T)$. Then
+\[
+ h=e^F v,\quad
+ \partial_t v+\Delta v+2\nabla F\cdot\nabla v+
+                 (\Delta F+|\nabla F|^2)v=0,\qquad v(T)=e^{-F(T)}a .
+\]
+The normalized path law $K_X^{\rm path}(x,dY)a(Y_T)/h(0,x)$ is a
+diffusion with drift $b=2\nabla\log h$. Its invariant in \eqref{Z} is
+\begin{equation}\label{recoverX}
+                    A=0,\qquad Z_b(t,z)=F(t,z).
+\end{equation}
+Uniform bounds on duration, $\|X\|_\infty$, all spatial derivatives
+of $a$ including order zero, and $1/\min a$ give uniform spatial $C^j$
+bounds on $h,v,1/h,1/v$ for every $j$, and on $\partial_t v$.
+A uniform $\beta$-H\"older bound on $X$ thus gives a uniform such time
+bound on $b$ in every spatial $C^j$.
+\end{lemma}
+
+\begin{proof}
+The last integral in \eqref{ibp} has drift $\Delta F$ and martingale
+bracket density $2|\nabla F|^2$. Exponentiating its martingale part
+changes the Brownian drift to $2\nabla F$ and leaves the scalar potential
+$\Delta F+|\nabla F|^2$. Feynman--Kac gives the stated equation and a
+positive lower bound as well as an upper bound for $v$.
+
+Here are details on regularity for continuous $X$. Approximate it uniformly
+by smooth paths. For smooth data use the classical linear parabolic
+existence theorem on a closed manifold
+\cite[Proposition 2.3 and Remark 2.4]{MM}. In reversed time the equation
+has the form $\partial_s v=\Delta v+B\cdot\nabla v+C v$ with uniformly
+bounded spatial derivatives of the coefficients of every order.
+For each smooth approximation, extend the lower order coefficients
+smoothly beyond the interval and cut them off there. The principal
+tensor $g^{-1}$ stays fixed, so the cited result applies with order two.
+Apply $\partial_s-\Delta-B\cdot\nabla$ to
+$\sum_{i=0}^j|\nabla^i v|^2$. Commuting covariant derivatives past the
+Laplacian gives curvature and its derivatives times derivatives of $v$
+of order at most $i$ in the $i$th commutator. Differentiating the transport
+and scalar terms after the leading transport cancels also costs order
+at most $i$. The squared norm rule contributes $-2|\nabla^{i+1}v|^2$.
+Thus the result is bounded above by a constant times the sum itself.
+The maximum principle gives the claimed spatial bounds. The equation
+then bounds the time derivatives in each spatial norm. Compactness,
+the time-integrated equation and uniqueness by the maximum principle give
+the result for continuous $X$ and continuous dependence for convergent
+data in these norms. Formula \eqref{ibp} also passes to the limit by
+It\^o isometry and uniform exponential moments.
+
+The density process with terminal weight $a$ equals the weight up to
+$t$ times $h(t,Y_t)/h(0,x)$, by conditioning. Substituting
+\eqref{ibp} cancels the possibly rough endpoint $F(t,Y_t)$.
+It\^o's formula for the remaining logarithm gives martingale integrand
+$\nabla F+\nabla\log v$ against the Brownian martingale part, hence drift
+$2\nabla\log h$ by Girsanov. Finally
+\[
+ V_b=\Delta\log h+|\nabla\log h|^2=\frac{\Delta h}{h}
+                    =-\partial_t\log v .
+\]
+Insert $\phi(t,z)=\log h(t,z)-\log h(t,o)$ in \eqref{Z} to obtain
+\eqref{recoverX}. The bounds on inverses and the time claim follow by
+the lower bounds and the product rule.
+\end{proof}
+
+\begin{thm}[Spatial degree rule]\label{spatial}
+On $[0,1]$ draw $X$ from an unknown law in a bounded $\alpha$-H\"older
+ball with $X(0)=0$. Given $X$, run $r$ independent paths from a prescribed
+tuple by normalizing \eqref{energy} with terminal function one. Put
+\[
+              S_g=\{-g(z_1)-\cdots-g(z_r):z_a\in M\}.
+\]
+The path law determines the law of $X$ throughout this class exactly
+when $\alpha d(S_g)\ge1$. In the failure regime there are two mutually
+singular probabilities $\mu_+,\mu_-$ on the path ball such that
+\begin{equation}\label{rawidentity}
+ \int \bigotimes_{a=1}^r K_X^{\rm path}(x_a,dY^a)\dd\mu_+(X)
+ =
+ \int \bigotimes_{a=1}^r K_X^{\rm path}(x_a,dY^a)\dd\mu_-(X)
+\end{equation}
+as finite measures, simultaneously for every starting tuple.
+\end{thm}
+\begin{proof}
+For the positive direction use Lemma~\ref{trap} and the waits leading
+to \eqref{sit}. That formula itself needs no threshold. Since $A=0$
+and $Z_b=X\cdot g$, the resulting tests are precisely \eqref{restricted}
+for $S_g$ under the fixed weight $W_b(\mathbf y)$, choosing a single
+terminal tuple. This weight is positive and a known Borel function of
+$X$ by Lemma~\ref{norm}. Theorem~\ref{degree} determines the weighted law,
+and division recovers the desired law.
+
+If $\alpha d(S_g)<1$, choose the singular pair given by
+Theorem~\ref{degree}. For a fixed tuple of continuous paths and a uniform
+partition with left endpoints $t_i$, test with
+$p=-\sum_a g(Y_{t_i}^a)$ on the corresponding cells. Equality holds
+before any Brownian integration. The exponents converge in Brownian
+$L^2$ for each $X$ to the product log weight in \eqref{rawidentity}.
+Indeed discrete integration by parts replaces $X$ in the last integral
+of \eqref{ibp} by its right endpoint step approximation, deterministic
+under this conditioning. The exponential moment bounds hold uniformly
+also for these approximations. We therefore have $L^1$ convergence of
+weights under either mixing measure times the product Brownian law.
+This proves \eqref{rawidentity} for all starts.
+
+For a fixed launch, reweight each $\mu_\pm$ by
+$\prod_a K_X\one(x_a)$ and normalize. The normalizers agree by
+\eqref{rawidentity}. Under these probabilities the normalized path laws
+agree and the probabilities remain singular.
+\end{proof}
+
+\subsection{An explicit choice of functions}
+Take a nonconstant smooth $u$ with $u(o)=0$ and
+\[
+                     g=(u,u^2,\ldots,u^m).
+\]
+Its image spans by the Vandermonde determinant. For $r<m$ the first
+$r+1$ power sums $s_j$ of $r$ real numbers satisfy the nonzero polynomial
+relation
+\begin{equation}\label{newton}
+ [z^{r+1}]\exp\left(\sum_{j=1}^{r+1}
+                  (-1)^{j-1}s_j z^j/j\right)=0 .
+\end{equation}
+In fact the exponential agrees through order $r+1$ with the product of
+the $r$ factors $1+u_a z$. The coefficient of $s_1^{r+1}$ in the relation
+is $1/(r+1)!$. Replacing $s_j$ by the negatives of the tested coordinates
+gives $d(S_g)\le r+1$. Conversely $S_g$ contains an invertible linear
+image of $S_{r,m}$ by choosing $m$ independent values and padding with
+$o$. Hence $d(S_g)=r+1$. For $r\ge m$, vary $m$ distinct values in the
+interior of the interval $u(M)$ and pad with zeros. The Jacobian of the
+first $m$ power sums is an invertible scaled Vandermonde matrix. Thus $S_g$
+has interior and $d(S_g)=\infty$.
+
+Here the exact number of particles is
+$\min\{m,\max(1,\lceil1/\alpha\rceil-1)\}$.
+For the launched lower bound in Theorem~\ref{main}, take $m=r+1$ and
+$\max\{\alpha,1/(r+2)\}<\beta<1/(r+1)$ in Theorem~\ref{spatial}.
+Use the reweighted laws there and extend their drifts by zero after time
+one. This preserves regularity since the terminal function is one.
+The extensions have the same observed law by the common free continuation.
+Formula \eqref{recoverX} reads $X$ from the drift by evaluating at $m$
+sites, so the field laws are mutually singular.
+
+\lead{Analyticity on the circle.}
+Choose $u(\vartheta)=\sin\vartheta$, with $o=0$. The same analyticity
+argument will apply to the blocks below. If $g$ consists of trigonometric
+polynomials and $a$ has a bounded holomorphic extension to a strip,
+then $h(t,\cdot)$ is holomorphic there. Indeed use $Y_s=z+\sqrt2 B_{s-t}$
+in \eqref{ibp}, with real standard Brownian $B$. The log weight is a
+finite trigonometric sum in $z$ with random coefficients formed from
+bounded terms and stochastic integrals with bounded brackets. On any
+bounded substrip the supremum of the modulus of that sum has finite
+exponential moments of every order, uniformly under the given bounds.
+Thus the expectation is holomorphic by dominated integration.
+The positive lower bound on the real line and uniform derivative bounds
+on smaller strips give a common narrower zero-free strip. This proves
+real analyticity of $2\nabla\log h$.
+
+
+\section{Indistinguishable mixing environments}\label{sec:stationary}
+We now prove the stationary part of Theorem~\ref{main}(iii).
+Simply repeating the launched examples would be unjustified. The next
+starting points depend on the preceding intervals and the normalizations
+in Theorem~\ref{spatial} depend on those points. We use the identity
+\emph{before} normalization and normalize from the infinite future.
+
+\subsection{A common observed transition}
+Retain $m=r+1$, $\beta$, $u$, $g$ and the mutually singular
+$\mu_\pm$ in \eqref{rawidentity}. An interval has mark
+$\xi=(\ell,X)$ with base measure $d\ell\,\mu_\pm(dX)$, $4\le\ell\le5$.
+Write $g_*=(g,u^{m+1})$. Choose a smooth $\psi$ positive on $(1,2)$
+and zero outside, and on $[0,\ell]$ use the cumulative coefficient
+\[
+ U_\xi(t)=\left(X\big(\min\{1,\max\{0,t-2\}\}\big),
+                       \int_0^t\psi(s)\dd s\right).
+\]
+The last coordinate will locate the intervals from the drift. During
+$[2,3]$ the random part is active. There is free heat evolution for at
+least a unit of time at each end. Use \eqref{energy} with $(U_\xi,g_*)$,
+and denote its path kernel and terminal operator by $K_\xi^{\rm path}$
+and $K_\xi$.
+
+For every fixed duration and starting tuple the two averages of the
+product path kernel are equal. This follows by splitting at 2 and 3,
+applying \eqref{rawidentity} given the positions at 2 and continuing
+with the same free path kernels. Additivity of \eqref{ibp} justifies the
+splitting. Moreover $K_\xi$ has a continuous volume kernel $k_\xi$ with
+\begin{equation}\label{minor}
+       0<c\le k_\xi(x,y)\le C,\qquad
+       \sup_{\xi,x,y}|\nabla_x^i\nabla_y^j k_\xi(x,y)|<\infty
+                  \quad(i,j\ge0).
+\end{equation}
+Indeed put a unit heat kernel on the left and right of the middle
+operator. The middle total masses at every start are uniformly bounded
+above by the exponential estimate after \eqref{ibp} and below by
+Jensen's inequality. The free kernels have positive minimum and bounded
+derivatives. This proves \eqref{minor}, with continuity also following
+by dominated convergence.
+
+On $M^r$ let $K$ be the common average of $K_\xi^{\otimes r}$ over marks
+and durations. It has a positive continuous eigenfunction $H$ with
+eigenvalue $\lambda>0$. To see this, normalize $Kf$ by its volume integral
+on the convex set of continuous nonnegative $f$ with integral one.
+The resulting continuous map has relatively compact range by
+\eqref{minor} and Arzel\`a--Ascoli, so Schauder's fixed point theorem
+applies. Its fixed point has positive minimum. Define the joint transition from a tuple $\mathbf x$ to a marked path
+ending at $\mathbf y$ by
+\begin{equation}\label{perron}
+ d\ell\,\mu_\pm(dX)
+    \left(\bigotimes_{a=1}^r K_\xi^{\rm path}(x_a,dY^a)\right)
+                       \frac{H(\mathbf y)}{\lambda H(\mathbf x)} .
+\end{equation}
+The eigenvalue equation makes it a probability. Dropping $X$ leaves the
+same transition including the duration and the entire tuple of paths
+for either choice of sign. The joint transition of duration and endpoint
+has density bounded below by some $c_0>0$ against $d\ell\,d\vol^r$.
+
+The endpoint chain has a unique invariant probability by uniform
+minorization and total variation contraction. Run the stationary
+two-sided chain indexed by the integers, including the marks and path
+segments of \eqref{perron}. Denote its law by $P^\circ_\pm$. The
+boundary at the start of segment zero is provisionally at time zero.
+Write $\xi_n=(\ell_n,X_n)$. The marginal law of each $X_n$ is equivalent
+to $\mu_\pm$, by the strict bounds on the endpoint kernels and $H$.
+
+\subsection{Giving time a stationary origin}
+Concatenate the segments and move the origin into segment zero with the
+usual stationary weighting. For bounded measurable observables $D$ of
+the marked configuration and paths define
+\begin{equation}\label{suspend}
+       \E_\pm D=\frac{\E^\circ_\pm\int_0^{\ell_0}
+                        D(\theta_s\omega)\dd s}{\E^\circ_\pm\ell_0},
+\end{equation}
+where $\theta_s$ puts the origin at time $s$. This is stationary. For
+a further shift by $t>0$, the change in the numerator is the difference
+between the expected integrals on $[\ell_0,\ell_0+t]$ and $[0,t]$, zero
+by integer-index stationarity. The complete unmarked particle paths
+have identical laws by the equality of the transitions after dropping
+$X$.
+
+We include a mixing argument to exclude any persistent phase variable.
+Use as state at a real time the current entire marked segment with its
+path tuple and its age. This is a stationary Markov process. Until the
+segment ends the age increases deterministically, then \eqref{perron}
+chooses the next segment from the endpoint. This follows from
+\eqref{suspend}, since its weighting and choice of age use only the
+current segment. From any state let $v\in[0,5]$ be the time remaining.
+After the end and ten more complete segments, the joint law of the sum
+of their ten lengths and the resulting starting tuple dominates
+$c_0^{10}$ times the density of a sum of ten independent uniforms on
+$[4,5]$ times volume. This follows by successive use of the lower bound
+and integration over intermediate endpoints. The sum density is continuous
+and strictly positive on $(40,50)$, by convolution. At time $48$ we
+can therefore minorize the law of a fresh segment and its age $a$ for
+$0<a<1$ by a common positive multiple of the law obtained using a volume
+start, transition \eqref{perron} and uniform age. Indeed the required
+sum is $48-v-a\in[42,48]$ and the segment cannot have ended by age one.
+Thus the time-48 transition has uniform minorization. Iteration gives
+uniform convergence to stationarity in total variation, also at intermediate
+times by contraction. The Markov property gives mixing first for bounded
+time windows separated by a growing gap and then for all events by
+approximation. Every measurable translation-equivariant factor is
+therefore mixing.
+
+\subsection{Conditioning on the marks}
+We show that the apparently coupled law \eqref{perron} really gives
+independent particles given a single random drift. The order of the two
+operations is important. Averaging the raw kernels first allowed us to
+choose a common $r$-particle eigenfunction $H$. After conditioning on the
+marks, $H$ occurs only at a remote terminal boundary. Forgetting that
+boundary will turn the conditional kernels back into products.
+
+For any sequence of marks let
+\[
+ h_n=\lim_{L\to\infty}
+       \frac{K_{\xi_n}\cdots K_{\xi_{n+L-1}}\one}
+                 {(K_{\xi_n}\cdots K_{\xi_{n+L-1}}\one)(o)} .
+\]
+Here and below the index denotes a segment boundary. The limit exists
+uniformly in space, has uniform positive upper and lower bounds, and
+\begin{equation}\label{relate}
+                   K_{\xi_n}h_{n+1}=c_n h_n,\qquad c_n>0 .
+\end{equation}
+To prove this, for a kernel satisfying \eqref{minor} and $g>0$ the ratio
+$K_\xi f/K_\xi g$ is the average of $f/g$ against rows dominating
+$(c/C)g\,d\vol/\int g\,d\vol$. Its oscillation is at most
+$(1-c/C)\osc(f/g)$ and its range lies between the old extremes.
+Compare products of length $L$ and $L'>L$ by normalizing the extra tail
+at $o$. That tail has values between $c/C$ and $C/c$. The first $L$
+operators reduce the oscillation of its ratio to the product with terminal
+one geometrically. Division by the ratio at $o$ proves the uniform Cauchy
+claim. Passing to the limit gives \eqref{relate}. The first operator
+then gives uniform smooth bounds of all orders by \eqref{minor}.
+
+Work first with the integer-index law. Given all the past up to boundary
+$n$, including the current tuple $\mathbf x$, and the next $L$ marks,
+the conditional law on that first segment is the product path kernel
+multiplied by
+\begin{equation}\label{conditional}
+ \frac{G_{n+1,L}(\mathbf y)}
+      {K_{\xi_n}^{\otimes r}G_{n+1,L}(\mathbf x)},\qquad
+ G_{n+1,L}=K_{\xi_{n+1}}^{\otimes r}\cdots
+                          K_{\xi_{n+L-1}}^{\otimes r} H .
+\end{equation}
+The formula follows by multiplying \eqref{perron}, cancelling the
+intermediate $H$ factors and integrating future paths. It is a version
+of conditioning because the finite list of marks has a positive density
+relative to the base product measure given the past. The same oscillation
+argument on $M^r$ with bounds $c^r,C^r$ shows that replacing terminal
+$H$ by one in $G_{n+1,L}$ changes the normalized expression by a relative
+error tending uniformly to zero. Indeed the ratio has oscillation at most
+$(1-c^r/C^r)^{L-1}\osc H$ and minimum at least $\min H$. With terminal
+one the message is a tensor product. The conditional laws therefore
+converge to
+\begin{equation}\label{product}
+ \bigotimes_{a=1}^r\left(
+         K_{\xi_n}^{\rm path}(x_a,dY^a)
+                  \frac{h_{n+1}(Y^a_{\ell_n})}{K_{\xi_n}h_{n+1}(x_a)}
+                     \right) .
+\end{equation}
+By increasing-sigma-field martingale convergence, tested on a countable
+determining family of segment events, this is the conditional law given
+all marks and the past. This holds simultaneously at all integer
+boundaries. The weighting and age choice in \eqref{suspend} depend only on
+marks and an auxiliary uniform variable, so given the marked partition
+the same conditional assertion holds there too.
+
+On segment $n$ use Lemma~\ref{norm} with $U_{\xi_n},g_*$ and terminal
+function $h_{n+1}$ to define the drift $b$. At the right boundary its
+value is $2\nabla\log h_{n+1}$, and the next left value is the same by
+\eqref{relate}. The same holds for all spatial derivatives. The bounds of
+that lemma give the class $\cD_\beta$ uniformly, also across boundaries
+by splitting an increment there. On the circle the terminal functions
+have uniform holomorphic bounds on any fixed bounded strip by the unit
+heat kernel at the left in \eqref{relate}, using its exponentially
+decaying Fourier coefficients and the uniform normalizations. Thus the
+analyticity argument after \eqref{newton} applies.
+
+Given the marked partition, \eqref{product} and Lemma~\ref{norm} give
+product diffusion transitions on the whole line. Indeed the conditional
+finite products from each boundary are obtained by iteration, and within
+segments the normalized kernels have the stated Markov transitions.
+By uniqueness from Lemma~\ref{forget}, the conditional law is the
+product of the entrance laws for this $b$. It depends on the partition
+only through $b$, hence is still that product given $b$ alone.
+
+\subsection{The fields really differ}
+The construction of $b$ from marked segments commutes with translations,
+so both laws are stationary mixing. To check singularity, compute
+\eqref{Z} on the line with integrals based at zero, allowing negative
+times. By \eqref{recoverX} and additivity, the increments on every
+segment are the increments of $U_{\xi_n}\cdot g_*$. Evaluate at $m+1$
+sites giving an invertible matrix. The derivative of the last recovered
+coordinate is positive exactly on the intervals $(s_n+1,s_n+2)$ where
+$s_n$ are the segment starts. This identifies those starts, after which
+the other coordinates give $X_n$ by increments on $[s_n+2,s_n+3]$.
+These operations are Borel, using difference quotients and rational
+tests on the open positivity intervals. The block containing zero has
+$X$ in a fixed full $\mu_+$-measure set of zero $\mu_-$-measure under
+the plus construction, and outside it under the minus construction.
+Length weighting preserves this assertion. The laws of the fields are
+mutually singular, even though their full observed path laws coincide.
+Theorem~\ref{main}(ii) for path data at exponent $\beta$ distinguishes
+them with one additional particle. This completes part (iii).
+
+
+\section{Recognizing a manifold through a crowd}\label{sec:geometry}
+We first assume that the law of the single continuous process $S$ in
+\eqref{coin} is known. Section~\ref{sec:bits} will recover it from bits.
+Write $\Gamma(a,b)=\ip{\nabla a}{\nabla b}$, and define the functions
+\begin{equation}\label{coordinates}
+     F_0=f,\qquad F_{j+1}=\Gamma(f,F_j),\qquad
+     F=(F_0,F_1,\ldots).
+\end{equation}
+Use the product topology for countably many real coordinates. A point is
+called regular here if $df$ does not vanish there.
+
+\subsection{The generic condition}
+Use the following class of sensors.
+\begin{enumerate}[label=\textup{(G\arabic*)}]
+\item $f$ is Morse and the values at its distinct critical points
+are linearly independent over the rationals.
+\item For any finite list of distinct regular points $z_i$, the vectors
+$F(z_i)$ have no nonzero integer linear combination vanishing in
+coordinates $1,2,\ldots$.
+\item For any finite list of distinct regular points $z_i$,
+$\sum_i dF(z_i)v_i=0$ with $v_i\in T_{z_i}M$ implies all $v_i=0$.
+\end{enumerate}
+At a critical point $F_j=0$ for $j\ge1$ and $dF_j=0$ for all $j$,
+by induction in \eqref{coordinates}. Thus (G1)--(G2) imply unique
+representation of each finite sum of $F$ values by its multiset.
+In particular $F$ is an embedding as a compact topological space and an
+immersion on the regular set.
+
+\begin{lemma}\label{generic}
+The class \textup{(G1)--(G3)} is residual in $C^\infty(M,(0,1))$.
+\end{lemma}
+\begin{proof}
+We give details of the transversality used here. For any fixed list
+length and jet order $q$, finitely many smooth perturbations suffice
+to vary the jets at every tuple of distinct points independently.
+Embed the compact manifold smoothly in Euclidean space by Whitney's
+theorem. At any point suitable ambient linear coordinates are local
+coordinates on $M$, so polynomials of degree at most $q$ realize its
+jets. At a given tuple choose a linear functional with distinct values.
+Univariate Hermite interpolation in that functional supplies a polynomial
+equal to one to order $q$ at one point and zero to order $q$ at the
+others, of degree at most $(q+1)$ times the list length minus one.
+Multiplying by the local polynomial gives the claim using the fixed
+space of ambient polynomials up to the resulting degree bound.
+
+In such a perturbation family suppose a smooth vector of $D$ tests is
+submersive in the perturbations on the specified open domain in parameters
+and configurations, of configuration dimension $n<D$. The zero locus
+there is a manifold of dimension strictly less than the parameter
+dimension, so its projection has Lebesgue measure zero by Sard's theorem.
+Arbitrarily small perturbations thus avoid the zeros. To obtain open
+dense conditions, restrict potential bad configurations to compact ones
+with mutual distances at least $1/j$, and when regularity is required,
+$|df|\ge 1/j$ at the indicated points. These closed inequalities and
+compactness make the avoidance condition open in $f$. Take the countable
+intersection over $j$, tuple sizes and integer tests. The perturbations
+can stay in $(0,1)$ by compactness.
+
+Morse functions are open dense by the Morse theorem on generic functions
+(equivalently transversality of the first jet to the zero differential).
+For an integer relation among critical values at $l$ distinct points
+use the $ld$ first differential tests and the one value relation,
+independent in the jets. This proves (G1), working in local frames.
+
+At a regular point put $p=\nabla f$. We have $F_1=|p|^2$, and for $a\ge2$
+the term of top order in $F_a$ is
+$2\nabla^a f(p,\ldots,p)$, all other terms involving lower derivatives.
+This follows by differentiating once along $p$ at each step. In local
+coordinates one may equally take the symmetric top partial derivatives,
+putting the connection terms in lower orders. For a nontrivial integer
+relation at $l$ distinct regular points, test its coordinates
+$1,\ldots,ld+1$. At a point with nonzero coefficient, variation of the
+first derivative along $p$ and then of each successive highest derivative
+is triangular with nonzero diagonal. The tests are submersive, giving
+(G2).
+
+For (G3) take a unit tuple of tangent vectors, $\sum|v_i|^2=1$, over
+the $l$ distinct points. The configuration dimension is $2ld-1$.
+Use coordinates $1,\ldots,2ld$ of the claimed zero vector. At a point
+with $v_i\ne0$, the top variation of $dF_a(v_i)$ for $a\ge1$ is
+$2\nabla^{a+1} f(p,\ldots,p,v_i)$ in the top jet. The functional on
+symmetric tensors is nonzero since a covector can be nonzero on both
+$p$ and $v_i$. Triangularity gives submersivity again, proving (G3).
+\end{proof}
+
+\subsection{Counting without the labels}
+For a function $a$ on $M$ write $\bar a(\mathbf z)=r^{-1}\sum_i a(z_i)$.
+On the product manifold
+$\Gamma_{M^r}(\bar a,\bar b)=r^{-1}\overline{\Gamma(a,b)}$.
+For smooth functions of the particle tuple the quadratic covariation
+satisfies
+\begin{equation}\label{bracket}
+            \tfrac12\,\frac{d}{dt}[a(Y),b(Y)]_t
+                                   =\Gamma_{M^r}(a,b)(Y_t).
+\end{equation}
+This holds conditionally on the drift and hence under the mixed law.
+The right side is continuous. These operations determine joint process
+laws from those of the arguments. On every compact interval the
+realized covariation sums converge uniformly in probability to the
+bracket, and ordinary difference quotients recover its continuous
+derivative, one-sided at endpoints. At each finite stage the limiting
+joint law is uniquely specified, and consistency gives the whole list.
+
+Starting with $S$, iterate the operation \eqref{bracket} with $S$ as
+the first argument. This recovers the processes $B_j=r^{-j}\bar F_j(Y)$
+even before $r$ is known. It also recovers the matrix of pairwise
+half-bracket derivatives of the $B_j$. At a tuple having $l$ distinct
+regular positions the rank of that matrix is $ld$, counting the rank
+as the supremum of finite submatrix ranks. In fact it is a Gram matrix
+of the differentials. Each distinct regular point contributes a
+$d$-dimensional image in the differential of the summed coordinate map.
+The images are independent by (G3), multiplicity does not change their
+span, and critical points contribute zero. The nonzero scaling of
+individual rows by powers of $r$ does not affect rank.
+
+At any fixed positive time the joint support of the coordinates and
+matrix is their entire compact image on $M^r$. The particle tuple has
+full support by equivalence to Brownian motion over positive time for
+each drift and each start. In particular support includes tuples with
+coincidences, whether or not the process ever visits them. The smallest
+positive rank on this support is $d$ and the largest is $rd$. This
+determines both integers. Rescaling now gives the summed coordinates
+$\sum_i F_j(z_i)$ and their product-manifold Gram matrix
+$\sum_i\Gamma(F_j,F_k)(z_i)$ on that same support.
+
+\subsection{Finding the diagonal}
+The rank-zero coordinate set consists of all $r$-fold sums of the finite
+set $C$ of critical value vectors $(f(z),0,0,\ldots)$. Each multiset sum
+is unique by (G1). To recover $C$, observe that the smallest first
+coordinate sum is $r$ times its smallest member. Given the first few
+members, delete all sums made exclusively from them. The smallest
+remaining first coordinate is the next member plus $r-1$ times the
+smallest. Iterate until the sums are exhausted.
+
+Let $G$ denote the unknown set of vectors $F(z)$ at regular points.
+The coordinates at rank $d$ are exactly
+\begin{equation}\label{layers}
+                   \bigcup_{j=1}^r\big(jG+C_{r-j}\big),
+\end{equation}
+where $jG$ denotes scalar multiplication and $C_a$ denotes sums of
+$a$ critical value vectors, $C_0=\{0\}$. We claim this determines $G$
+among admissible models. If $r=1$ the claim is immediate. Otherwise
+suppose $v\in G\setminus G'$ for two candidates. In the second model
+$rv=jv'+c$ with $v'\in G'$, $c\in C_{r-j}$, $j<r$. If $v'$ belonged
+to $G$ this would contradict unique representation in the first model.
+Hence $v'\in G'\setminus G$. But coordinate $1$ of $v'$ is at least
+$r/(r-1)$ times that of $v$, which is positive since $F_1=|\nabla f|^2$.
+Alternation contradicts boundedness. Interchanging the roles proves the
+claim. Thus the compact single-point image $G\cup C$ is known, and at
+the tuple with all entries equal to $z$ the Gram matrix divided by $r$
+gives $\Gamma(F_i,F_j)(z)$.
+
+The common image identifies the manifolds homeomorphically, preserving
+$f$ and the regular sets. At a regular point choose $d$ coordinates
+with invertible Gram matrix. They are local coordinates in both models
+with the same inverse metric matrix, namely their Gram matrix. This gives
+a Riemannian isometry on the regular set. For $d\ge2$ the intrinsic distance there equals ambient
+distance between regular points. A minimizing geodesic can be detoured
+around the finitely many removed points on small coordinate spheres
+at arbitrarily small total extra cost, by local metric comparison.
+For $d=1$ lengths of the open regular arcs are preserved, hence also of
+their closures by taking limits along them. Subdivision at the finitely
+many critical points therefore preserves lengths of minimizing arcs
+in both directions. In either case the homeomorphism preserves distances
+everywhere by continuity and is a smooth isometry by Myers--Steenrod.
+
+\subsection{Why labels can be restored even after collisions}
+By (G1)--(G2) the map from unordered $r$-tuples to the summed coordinates
+is a continuous injection of a compact space and has continuous inverse
+on its image. We now know the law of the unordered path, including the
+initial multiset. In a launch choose the same ordering of that multiset
+for each candidate. In stationary operation condition on the initial
+multiset and put the positions in a fixed Borel order, permuting the
+paths accordingly. Given $b$ and these positions the future law is the
+product of the launched laws. This follows from conditional independence
+and identical entrance laws. Ties can be broken by the old indices.
+Restoring an independent uniform permutation restores the original
+exchangeable law.
+
+It remains to show that for fixed ordered starts, the unordered path law
+determines the labelled path law for an arbitrary mixture. Work on
+$[0,T]$ with reference law the independent Brownian motions from the ordered
+starts. Each conditional product likelihood in \eqref{girs} is measurable,
+up to completion, with respect to the unordered paths. We prove this
+for the only delicate part, its martingale integral.
+
+Let $U_j(\mathbf z)=\sum_i F_j(z_i)$. Under the reference law
+\[
+ N^j_t=U_j(Y_t)-U_j(Y_0)-\int_0^t\sum_i\Delta F_j(Y_s^i)\dd s
+\]
+is an observable continuous martingale. For fixed deterministic $b$ the
+covector $\omega_t$ on $M^r$ with components $b(t,z_i)^\flat$ is
+equivariant under permutations. Wherever some $rd$ of the $dU_j$
+are a basis, express $\omega_t$ in the first such basis from a countable
+enumeration. The choice and coefficients are Borel and permutation
+invariant, by solving with the Gram matrix and the inner products with
+$\omega_t$. A basis exists at every tuple of distinct regular positions
+by (G3). The excluded tuples occupy zero Lebesgue time almost surely by
+the positive-time Brownian densities and Fubini, also in dimension one.
+
+Retain just the first $n$ bases in the enumeration and use the selected
+expansion only where all its coefficients are at most $n$ in modulus,
+putting zero elsewhere. Integrating this form against the Brownian
+martingale part is a finite sum of integrals against $N^j$ with bounded
+predictable coefficients observable from the unordered paths. Indeed
+Borel functions of time and the continuous adapted unordered process
+are predictable, and the $N^j$ remain martingales in that smaller
+filtration. The approximating covectors are either exactly $\omega_t$
+or zero. By the It\^o isometry and domination the integrals converge in
+$L^2$ to the required martingale integral. This proves measurability
+without assigning names when two particles meet.
+
+The remaining log likelihood term $-\tfrac14\int\sum_i|b(t,Y_t^i)|^2dt$
+is symmetric as well. Mixtures preserve the measurability, for example
+by Bochner integration in the closed $L^1$ subspace of unordered-path
+functions, using the $L^1$ continuity after \eqref{girs}. Two such
+densities with identical restrictions to that sigma field agree.
+Apply this for each integer horizon and, in the stationary case, for
+almost every initial multiset. This proves the labelled path assertion
+from the law of $S$.
+
+
+\section{What survives erasing the clock}\label{sec:bits}
+\begin{lemma}\label{poisson}
+For any random continuous $[0,1]$-valued signal $S$ on the half-line,
+the law of the bits in \eqref{coin} determines the law of $S$.
+\end{lemma}
+\begin{proof}
+Choose increasing positive indices $n_1,\ldots,n_l$, put $n_0=0$ and
+$m_j=n_j-n_{j-1}$. The probability that all selected bits are one is
+the integral of the bounded continuous function
+\[
+ G(u)=\E\prod_{j=1}^l S(u_1+\cdots+u_j)
+\]
+on the positive orthant against
+$\prod_{j=1}^l e^{-u_j}u_j^{m_j-1}du_j/(m_j-1)!$, by independence and
+the gamma laws of the successive gaps. All positive integer lists
+$(m_1,\ldots,m_l)$ are possible. To see why these integrals determine $G$, observe that
+the Laplace transform of a bounded difference is analytic when the real
+parts of all arguments are positive, and all derivatives at $(1,\ldots,1)$
+vanish. It vanishes everywhere there by analytic continuation, so Fourier
+uniqueness after exponential damping gives equality almost everywhere.
+Continuity extends this to all nonnegative gaps. Allowing zero gaps
+gives all powers at repeated times. The compact moment problem gives
+all finite-dimensional laws, which determine the continuous process.
+\end{proof}
+
+We prove the claim for a single string, taking care that ergodicity under
+real translations need not imply ergodicity of a fixed discrete time step.
+First the stationary joint process of $b$ and its particles is ergodic.
+Indeed condition on $b$. For bounded functions $D,E$ of the field and
+paths in finite windows, the difference
+\[
+ \E[D(E\circ\theta_t)\mid b]
+       -\E[D\mid b]\,\E[E\circ\theta_t\mid b]
+\]
+tends uniformly in $b$ to zero as the windows separate, by conditioning
+at the first window's end and using Lemma~\ref{forget} for the product
+transitions over the gap. The second conditional factor is
+$\E[E\mid b]\circ\theta_t$ by translation covariance. Taking Ces\`aro
+averages and using the mean ergodic theorem on the field gives the
+product of the means. Approximation in $L^2$ by bounded window
+functions proves the same assertion for arbitrary $L^2$ functions,
+which implies ergodicity.
+
+Consider now the state consisting of the entire two-sided sample seen
+from a Poisson tick. Its successive states form a stationary Markov
+chain on the sample space with transition operator
+\[
+            Pf(\omega)=\int_0^\infty e^{-s} f(\theta_s\omega)\dd s.
+\]
+The first positive tick has the stationary distribution by independence.
+For $Pf=f$ in $L^2$, stationarity gives
+\[
+ \int_0^\infty e^{-s}\|f\circ\theta_s-f\|_2^2\,ds=0 .
+\]
+Thus $f$ is invariant in $L^2$ under almost all positive shifts, hence
+under all shifts by taking differences of two shifts from this full
+measure set. Ergodicity makes it constant. Adjoin an independent fresh
+uniform variable to each state to toss the coin. A fixed function for
+this augmented transition must be independent of that variable since
+the transition averages it out, so is again constant.
+
+For completeness, a shift-invariant event of the one-sided stationary
+chain has conditional probability given the states up to index $n$ equal
+to a function of state $n$ alone, the same function for all $n$, by
+invariance and the Markov property. This function is fixed by the
+transition and hence constant. Martingale convergence shows the event
+has probability zero or one. Thus the bit process, a factor of the
+augmented chain, is stationary ergodic. Birkhoff's theorem for the
+countably many finite word indicators recovers all cylinder probabilities
+simultaneously from a single string. Lemma~\ref{poisson} and
+Section~\ref{sec:geometry} now complete Theorem~\ref{main}.
+
+\begin{cor}[Starting the recorder out of equilibrium]\label{noneq}
+If the field is stationary ergodic and the particles instead start at
+any prescribed tuple at time zero, the same limiting word frequencies
+almost surely recover the stationary string law. In the regime
+$(r+1)\alpha<1$ there are two mutually singular stationary mixing field
+laws such that for every prescribed tuple the corresponding launched
+continuous $r$-path laws on $[0,\infty)$ are mutually absolutely
+continuous. Thus no almost sure distinction of these field laws from
+one such record is possible, even with all positions and times.
+\end{cor}
+\begin{proof}
+For each $b$ the distribution of the tuple at time one from any
+initialization is equivalent to volume, by Girsanov and strict positivity
+of the product heat kernel. Hence the laws of the paths from time one
+onward for either initialization are equivalent for the same environment
+law, by conditioning on $b$ and that tuple. The assertion about frequencies
+follows by adjoining the independent sampling randomness and discarding
+finitely many bits.
+
+For the two stationary laws in Section~\ref{sec:stationary}, the path
+law from time one in equilibrium is identical. For each sign, the
+launched full path law is equivalent to the following extension of its
+launched tail law obtained by attaching free Brownian bridges on $[0,1]$ from the
+prescribed tuple to the tuple at time one. Indeed, given $b$ and that
+tuple the initial segment is independent of the subsequent path and
+its law is equivalent to the Brownian bridge law, by disintegration of
+the strictly positive finite-time likelihood. The null sets in the
+endpoint may depend on $b$ and are null under the conditional endpoint
+law, which suffices by integration. The two launched tail laws are
+equivalent by the first paragraph. Attaching the same bridge kernel
+preserves equivalence. This proves the claim.
+\end{proof}
+
+
+\subsection{A single measurable rule for unknown manifolds}\label{sec:decode}
+We make the sense of recovery precise beyond pairwise identifiability.
+The coordinates
+\eqref{coordinates} give the following intrinsic description of a model.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item $r$ and the compact image $F(M)$, with its distance specified by
+the compact graph of $(F(x),F(y))\mapsto d_M(x,y)$. The sensor is
+coordinate zero.
+\item The probability law of the sequence of compact graphs
+\begin{equation}\label{code}
+ \left\{\left(t,F(x),\left(dF_j(x)b(t,x)\right)_{j\ge0}\right):
+                 |t|\le n,\ x\in M\right\},\qquad n=1,2,\ldots .
+\end{equation}
+\end{enumerate}
+This is a description up to isometry. The distance graph determines the
+Riemannian manifold up to smooth isometry by Myers--Steenrod. On a fixed
+representative the graph map from fields is continuous and injective,
+by (G3) on the dense regular set and continuity at the remaining points.
+Lusin--Souslin gives its measurable inverse there. We use the standard
+Borel spaces of compact subsets of Polish spaces, with the Hausdorff
+metric for a bounded compatible complete metric, and of probability
+measures on Polish spaces.
+
+\begin{prop}\label{decode}
+There is a single Borel map of infinite binary strings to descriptions
+of this form, allowed a default output on exceptional strings, which is
+almost surely correct for every stationary ergodic model in
+Theorem~\ref{main} with $(r+1)\alpha\ge1$. It needs none of $r,d,\alpha$
+or the bounds as inputs.
+\end{prop}
+\begin{proof}
+We give the measurability details because the sensor and the underlying
+space both vary. There are only countably many diffeomorphism types
+to parametrize. Here is one verification. Embed each compact manifold
+in a Euclidean space and group by ambient and intrinsic dimensions
+and a positive lower bound $1/j$ for a tubular radius on which nearest
+point projection is smooth. Such a radius exists by compactness.
+Represent each embedded manifold by its compact graph of points and
+tangent planes in the product with the Grassmannian. Near any one such
+graph in the Hausdorff topology, projection of the nearby manifold onto
+the fixed one is a local diffeomorphism, by continuity of the fixed
+projection differential and closeness of tangent planes. It is a finite
+covering by compactness and connectedness. Conversely nearest projection
+to the nearby manifold exists on the fixed one by the common radius.
+The composition on the fixed manifold is homotopic to the identity by
+projecting the straight segments to the nearby points back to the fixed
+manifold. Thus the covering induces a surjection on fundamental groups
+and has one sheet. Diffeomorphism classes are therefore open within
+each group, and there are only countably many by second countability.
+
+On representatives take parameters $r$, smooth metric, sensor and a law
+of $(A,\phi)$ satisfying \eqref{hodge}--\eqref{holder} at exponent
+$1/(r+1)$ with a fixed basepoint on each representative. Require
+stationarity only, which is Borel by invariance under rational translations
+and continuity. These form a standard Borel parameter space. The
+bounds are countable conditions, using for each norm an integer bound
+holding with probability one. The sensor conditions are Borel by
+the compact exhaustion in Lemma~\ref{generic}, using all successive
+finite coordinate lists for tests of infinite equalities. More explicitly,
+on each compact configuration domain, if no common zero exists, some
+finite initial list already has no common zero by nested compactness.
+Background metrics can be used to normalize the tangent tuples.
+The description above is Borel in the parameters by continuous dependence
+of the coordinates and the distance on the smooth data and Borel
+integration of probability kernels.
+
+The stationary string law is Borel as well. For a fixed finite time window
+and fixed starting point, the diffusion law varies weakly continuously
+under smooth metric convergence and local uniform smooth spatial
+convergence of the time-dependent drift. To check this, embed the fixed
+manifold in Euclidean space and apply the generator to the coordinate
+functions and their products. Drift and bracket densities are uniformly
+bounded along a convergent sequence, yielding fourth moments of increments
+bounded by $C|t-s|^2$ on the window by the martingale moment inequality.
+Tightness follows, and every limit solves the limiting martingale problem
+by testing smooth functions and bounded continuous functions of earlier
+positions. Uniqueness follows from smooth spatial ellipticity on the
+compact manifold, or from Brownian uniqueness and Girsanov. Products
+give the same conclusion for the tuple. Now take the pointwise limit
+from earlier integer launch times by Lemma~\ref{forget}, integrate against
+the field law, and integrate the continuous sensor products at the
+random times, exhausting the positive time axis by bounded windows.
+These operations give Borel cylinder probabilities.
+
+Write $D$ for the map from parameters to string laws and $C$ for the map
+to descriptions. The preceding identification argument for laws used no
+ergodicity, so $C$ is constant on fibers of $D$. For any member $U$ of
+a countable separating base of the target, $D(C^{-1}U)$ and
+$D(C^{-1}U^c)$ are disjoint analytic sets. The Lusin separation theorem
+gives a Borel set separating them. Taking all membership bits of these
+separators and inverting the Borel injection of the target into bit
+sequences by Lusin--Souslin gives a Borel function recovering $C$ from
+$D$ on its range, with an arbitrary default elsewhere. Finally, the
+limits of the word frequencies give the string law by a Borel map
+(the cylinder probability embedding has Borel inverse). Composing proves
+the assertion.
+\end{proof}
+
+\section{A free Brownian path with any information rate}\label{sec:free}
+The distinction between identifying a law and learning about a
+realization is especially sharp at the first threshold. We use natural
+logarithms for mutual information.
+
+\begin{thm}\label{free}
+On the fixed unit circle $\R/(2\pi\mathbb Z)$, for every $R>0$ there is
+a stationary mixing, spatially rotation-invariant law of nonzero gradient
+drifts, real analytic in space, such that
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item in equilibrium a single particle has exactly the law of stationary
+Brownian motion of generator $\Delta$ on the entire real line,
+\item for some finite deterministic $C_j$, the bounds \eqref{bound} hold
+and for $0<h\le1$,
+\[
+       \sup_t\|b(t+h)-b(t)\|_{C^j}\le C_j\sqrt{h\log(e/h)}
+                         \qquad(j\ge0),
+\]
+\item for every $T>0$ its mutual information with the entire field is
+\[
+         I(b;Y_{[0,T]})=I(b;Y_0)+RT,\qquad I(b;Y_0)<\infty .
+\]
+\end{enumerate}
+Two particles identify the field law in this class by Theorem~\ref{main},
+even from the single generic bit string. At $r=1$, replacing the displayed
+modulus by $C_j\sqrt h$ would force the field to be zero if \textup{(a)}
+holds.
+\end{thm}
+
+\begin{proof}
+\emph{A random interval of forcing.}
+Put $\omega(h)=\sqrt{h\log(e/h)}$ for $0<h\le1$ and $\omega(0)=0$.
+Let $B$ be a real standard Brownian motion on $[0,1]$. Stop at the
+infimum of the times $t$ for which some $s<t$ satisfies
+$|B_t-B_s|>4\omega(t-s)$, capped at 1, calling the result $\tau$.
+This is a stopping time in the usual filtration by testing strict
+violations at rational pairs before any fixed time and using right
+continuity. L\'evy's uniform modulus theorem gives $\tau>0$ almost surely,
+since the limiting upper ratio for small increments is $\sqrt2$.
+Continuity gives the bound through the stopping time, and monotonicity
+of $\omega$ gives it also for the stopped path. For $0\le a\le1$ set
+\[
+          M_t=a B_{t\wedge\tau},\qquad
+          X(t)=(M_t,\tfrac12 a^2(t\wedge\tau)).
+\]
+The second coordinate is half the quadratic variation of the first.
+For every bounded deterministic step function $p$, the exponential
+martingale identity gives
+\begin{equation}\label{freeexp}
+          \E\exp\left(-\int p\dd M
+                    -\tfrac12\int p^2\dd [M]\right)=1 .
+\end{equation}
+Only bounded integrands against Brownian motion up to a bounded time
+are used here.
+
+Independently choose a uniform angle $\zeta$ and use the spatial
+functions $g=(u,u^2)$, $u(x)=\sin(x-\zeta)$. In \eqref{energy} there
+is no need for these functions to vanish at the basepoint. In this case
+\eqref{recoverX} simply reads $Z_b=F-F(\cdot,o)$. For each fixed
+$\zeta$ and start, the average of the raw path kernel is exactly
+Wiener measure. Indeed take $p$ equal to the successive left endpoint
+values of $u$ along a fixed path in \eqref{freeexp}, then pass to the
+limit in product $L^1$ exactly as in the proof of \eqref{rawidentity}.
+
+\emph{Stationarity and the modulus.}
+Apply the construction of Section~\ref{sec:stationary} with $r=1$,
+the same random durations, these independent base marks $(B,\zeta)$
+and this random potential active on $[2,3]$ only. Omit the locating
+coordinate entirely. A comparison law is the zero potential. The common
+averaged terminal operator is the uniform average of the heat operators
+at the chosen durations, so $H=1$ and $\lambda=1$ in \eqref{perron}.
+The unmarked transition is exactly a uniform duration and free Brownian
+motion on that duration. The invariant endpoint distribution is volume.
+Consequently \eqref{suspend} gives stationary Brownian motion. Conditional
+on the partition the unmarked path has the same stationary Brownian law
+by the heat semigroup property. The minorization and conditioning arguments
+of Section~\ref{sec:stationary} apply without a locating coordinate,
+since the conditional product law depends only on $b$.
+Rotation invariance follows by simultaneous rotation of every path and
+angle in the construction. The normalization at $o$ of the future
+functions only changes a scalar, immaterial to the drift.
+
+The proof of Lemma~\ref{norm} gives the claimed modulus directly,
+since $\log v$ is uniformly Lipschitz in time in each $C^j$ and the
+rough part is $F$. The finite number of pieces crossed by any increment
+of length at most one changes only the constant. The analytic extension
+argument at the end of Section~\ref{sec:polymer} applies with bounds
+uniform in the angle. When $a>0$, on each active interval
+$u-u(o),u^2-u(o)^2$ are linearly independent and $[M]_1>0$ almost
+surely. Thus the invariant has nonzero increments, so the drift cannot
+be identically zero on the interval. This holds also under the stationary
+weighting, since the mark marginals at boundaries are equivalent to the
+base measure.
+
+\emph{The information rate.}
+For any such field the position at zero given $b$ has a density with
+uniformly bounded $L^2$ norm. Indeed over the preceding unit interval
+Cauchy--Schwarz, the uniform Brownian second moment bound for \eqref{girs}
+and the free heat kernel upper bound give
+$|\E[w(Y_0)\mid b]|\le C\|w\|_{L^2(\vol)}$.
+This implies finite relative entropy with respect to volume and hence
+finite $I(b;Y_0)$. By the chain rule for relative entropy, since the
+observed path law is free Brownian motion, conditional Girsanov gives
+\begin{equation}\label{rate}
+ I(b;Y_{[0,T]})-I(b;Y_0)
+     =\tfrac14\E\int_0^T |b(t,Y_t)|^2\dd t
+     =T\,R(a),\qquad R(a)=\tfrac14\E|b(0,Y_0)|^2 .
+\end{equation}
+Indeed the log likelihood under the conditional drifted law is a
+mean-zero martingale plus the displayed energy. The factor $1/4$ comes
+from diffusivity one. For $a>0$ the rate is positive. Otherwise by
+stationarity the energy integral would vanish on every bounded interval.
+Given $b$, every time marginal is equivalent to volume by unit-time
+Girsanov. Continuity would force $b$ identically zero almost surely.
+
+We justify continuity of $R(a)$, including at zero. In the boundary
+description use \eqref{suspend} to average the energy over segment zero.
+Replace its future function $h_1$ by the normalized product of the next
+$L$ kernels applied to one. The error in supremum norm tends to zero
+geometrically uniformly in $a$ by the ratio argument leading to
+\eqref{relate}, with common constants by the stopped bound. It tends
+to zero in each fixed spatial norm by applying the first smooth kernel
+to the shorter tail and using \eqref{minor} and the lower bounds on
+normalizers. Lemma~\ref{norm}, or its linear equation applied to the
+difference of terminal data, then gives uniform convergence of the
+drifts on segment zero. For fixed $L$ the expectation is continuous in
+$a$. Indeed start from volume, the common base marks and free paths
+for these finitely many segments. The joint density is the product of
+their raw weights by \eqref{perron}. Each log weight is polynomial in
+$a$ by \eqref{ibp}, and the products have bounded second moments
+uniformly in $a$ by successive conditioning. The finite future functions
+and the drift are continuous in $a$ by Lemma~\ref{norm}, with fixed
+marks and durations. Uniform integrability proves the assertion, and
+the mean duration is constant. Thus $R$ is continuous with $R(0)=0$
+and $R(1)>0$.
+
+\emph{Changing the scale on the same circle.}
+For an integer $n\ge1$ form the drift
+\[
+                          b_n(t,x)=n b(n^2t,nx).
+\]
+It remains a gradient and satisfies the same type of bounds, with
+constants allowed to depend on $n$. Its law is stationary mixing by
+time scaling and passage to a factor, and is rotation invariant.
+Project its equilibrium particle by $x\mapsto nx$ and change time back
+by $n^2$. Given $b$, the resulting transitions are those for $b$ by
+the generator formula, and the entrance law is unique. Thus the
+projected motion before changing time back has the law of free Brownian
+motion run at speed $n^2$. The lift has the law of ordinary stationary
+Brownian motion. To see this, the conditional particle law for $b_n$
+is invariant under all deck rotations by uniqueness. On any finite
+interval the projection and initial sheet determine the continuous
+lift uniquely, and sheet rotations make the conditional initial sheet
+uniform given the projection. The same is true for free stationary
+Brownian motion and its projection, proving equality of path laws.
+Formula \eqref{rate} now gives rate $n^2R(a)$. Choose $n$ large enough
+and then $a$ by the intermediate value theorem.
+
+Finally the modulus in (b) implies every exponent $\beta<1/2$, so two
+particles suffice. The pure square-root bound for $b$ in every spatial
+norm implies \eqref{holder} with $\alpha=1/2$ by the continuous elliptic
+projection in \eqref{hodge}. Comparison with zero drift in
+Theorem~\ref{main} proves the last assertion.
+\end{proof}
+
+
+\lead{Why the initialization in Theorem~\ref{free} is essential.}
+Suppose a stationary field satisfying the continuity and spatial bounds
+of Section~\ref{sec:model} is sampled independently of the initial
+position, and from every prescribed point the averaged path law is free.
+For any smooth arc $\gamma$ compress its traversal into $[0,T]$. By
+Lemma~\ref{trap} the expected exponential action is one. Let $T\downarrow0$
+and use bounded convergence to obtain
+\[
+          \E\exp\left(\tfrac12\int_\gamma b(0)^\flat\right)=1 .
+\]
+The reversed arc gives the same identity with opposite sign under the
+same field law. Since $\cosh z\ge1$ with equality only at zero, the
+integral vanishes almost surely. Use countably many coordinate segments
+and continuity to get $b(0)=0$ almost surely. Stationarity and continuity
+give $b=0$. In the rotation-invariant example even one prescribed point
+would imply all points by symmetry. The distinction is that the
+equilibrium position carries information about the field before recording
+begins.
+
+\section{Relation to earlier work}\label{sec:prior}
+\lead{Trajectory inversion.}
+Adelman and Enriquez \cite{AE} studied what one trajectory of a walk in
+an i.i.d.\ environment reveals about its law. Gross \cite{Gross} studied
+the reconstruction of scenery on a torus using Brownian motion with
+drift. On a flat torus, D'Ambrosio \cite[Theorem~1]{DA} recovers the joint law of the solenoidal projection and one tracer from its path law.
+That result uses a finite interval, a fixed initial law and bounded drifts measurable in time.
+It gives the full drift law for incompressible fields.
+We adapt its circulation argument to smooth spatial fields on manifolds and include the details here.
+Circulation vanishes in our gradient examples. To identify this part we use simultaneous observations and the infinite future.
+
+Le Jan and Raimond \cite{LJR,LJRc} study stochastic flows through compatible Feller semigroups at all particle orders.
+We fix one order. Our particles share a time-dependent field, so averaging over that field need not give a Markov process.
+
+\lead{Which tests suffice?}
+For diffuse nonnegative random measures, one fixed positive Laplace parameter suffices when the test set varies as in Kallenberg \cite[Theorem~3.4]{K}.
+Kallenberg credits M\"onch (1970) for a weaker formulation and Kallenberg and Grandell (1973) for independent results \cite[p.~37]{K}.
+The cumulative path of such a measure on an interval is nondecreasing.
+Our paths need not have bounded variation. Even in one dimension, two test values need not determine their law.
+
+Cuesta-Albertos, Fraiman and Ransford \cite{CFR} studied determining sets
+of one-dimensional projections and their algebraic obstructions.
+Theorem~\ref{degree} uses a single exponential value per chosen step
+test. Time subdivision makes the \emph{degree} of a vanishing polynomial
+decisive, including for finite sets of test values. The grouped-sample
+problem for finite mixtures \cite{VS} also asks for a least group size.
+Here the mixing law can be nonatomic and the group size is governed by
+regularity of the paths being mixed.
+
+\lead{Bridges and random potentials.}
+The action \eqref{pot} is related to the Onsager--Machlup functional
+\cite{Zeitouni}. We use an equivalent test diffusion and marginal
+concentration to extract an average of exponential actions. Deterministic
+diffusions sharing bridges and their reciprocal characteristics have
+a substantial theory, including \cite{RT}. Proposition~\ref{finite}
+recovers the joint distribution of integrated invariants and endpoints
+inside a mixture. Positive random transfer operators and infinite polymer
+measures appear in Bakhtin and Khanin \cite{BK}, and size bias by the
+partition function in Berger and Lacoin \cite{BL}. Here the normalization
+in \eqref{perron} preserves an exact equality of observed laws and leads
+to conditionally independent equilibrium diffusions.
+
+\lead{Imperfect observations.}
+Shapiro and Silverman \cite{SS} studied alias-free random sampling.
+Clark and Crisan \cite{CC} studied when a diffusion state can be known
+from continuous observations of a function of it, including information
+from quadratic variations. Here the number of particles, the space and
+the function are all unknown. Only the averaged response enters the bit
+law, and labels need to be recovered at the level of laws. Prokaj,
+R\'asonyi and Schachermayer \cite{PRS} studied how stochastic integration
+can hide a constant drift. Theorem~\ref{free} keeps the observation equal
+to the position itself and places the randomness in a smooth spatial
+field with a prescribed information rate.
+
+\section*{Acknowledgments}
+This work was produced with material assistance from Beyond, a research system operated by Nth Research Collective.
+Beyond assisted with the literature search, the development and checking of the proofs and the text.
+The author accepts full responsibility for all mathematical claims and proofs. This preprint has not been peer reviewed.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{AE} O. Adelman and N. Enriquez.
+Random walks in random environment: What a single trajectory tells.
+\emph{Israel J. Math.} \textbf{142} (2004), 205--220.
+\href{https://arxiv.org/abs/math/0304091}{Author version}.
+
+\bibitem{BK} Y. Bakhtin and K. Khanin.
+Localization and Perron--Frobenius theory for directed polymers.
+\emph{Mosc. Math. J.} \textbf{10} (2010), 667--686.
+\href{https://www.mathnet.ru/eng/mmj398}{Journal record}.
+
+\bibitem{BL} Q. Berger and H. Lacoin.
+The continuum directed polymer in L\'evy noise.
+\emph{J. \'Ec. polytech. Math.} \textbf{9} (2022), 213--280.
+\href{https://doi.org/10.5802/jep.182}{doi 10.5802/jep.182}.
+
+\bibitem{CC} J. M. C. Clark and D. Crisan.
+The identification of diffusions from imperfect observations.
+\emph{Probab. Theory Related Fields} \textbf{194} (2026), 2025--2053.
+\href{https://doi.org/10.1007/s00440-025-01454-w}{doi 10.1007/s00440-025-01454-w}.
+
+\bibitem{CFR} J. A. Cuesta-Albertos, R. Fraiman and T. Ransford.
+A sharp form of the Cram\'er--Wold theorem.
+\emph{J. Theoret. Probab.} \textbf{20} (2007), 201--209.
+\href{https://doi.org/10.1007/s10959-007-0060-7}{doi 10.1007/s10959-007-0060-7}.
+
+\bibitem{DA} I. D'Ambrosio.
+One diffusing tracer's path law determines the law of a bounded incompressible random flow on a torus.
+Preprint, version 2 (2026). \href{https://doi.org/10.5281/zenodo.25692951}{doi 10.5281/zenodo.25692951}.
+
+\bibitem{Gross} R. Gross.
+Brownian motion can feel the shape of a drum.
+\emph{Stochastic Process. Appl.} \textbf{167} (2024), 104233.
+\href{https://doi.org/10.1016/j.spa.2023.104233}{doi 10.1016/j.spa.2023.104233}.
+
+\bibitem{K} O. Kallenberg.
+\emph{Lectures on Random Measures}. Institute of Statistics Mimeo Series 963 (1974).
+\href{https://www4.stat.ncsu.edu/~boos/library/mimeo.archive/ISMS_1974_963.pdf}{Original scan}.
+
+\bibitem{LJR} Y. Le Jan and O. Raimond.
+Flows, coalescence and noise. \emph{Ann. Probab.} \textbf{32} (2004), 1247--1315.
+\href{https://doi.org/10.1214/009117904000000207}{doi 10.1214/009117904000000207}.
+
+\bibitem{LJRc} Y. Le Jan and O. Raimond.
+Flows, coalescence and noise. A correction. \emph{Ann. Probab.} \textbf{48} (2020), 1592--1595.
+\href{https://doi.org/10.1214/19-AOP1394}{doi 10.1214/19-AOP1394}.
+
+\bibitem{MM} C. Mantegazza and L. Martinazzi.
+A note on quasilinear parabolic equations on manifolds.
+\texttt{arXiv:1010.0733v2}.
+
+\bibitem{PRS} V. Prokaj, M. R\'asonyi and W. Schachermayer.
+Hiding a constant drift.
+\emph{Ann. Inst. H. Poincar\'e Probab. Statist.} \textbf{47} (2011), 498--514.
+\href{https://doi.org/10.1214/10-AIHP363}{doi 10.1214/10-AIHP363}.
+
+\bibitem{RT} S. Roelly and M. Thieullen.
+Duality formula for the bridges of a Brownian diffusion: Application to
+gradient drifts. \emph{Stochastic Process. Appl.} \textbf{115} (2005),
+1677--1700. \href{https://doi.org/10.1016/j.spa.2005.04.010}{doi 10.1016/j.spa.2005.04.010}.
+
+\bibitem{SS} H. S. Shapiro and R. A. Silverman.
+Alias-free sampling of random noise.
+\emph{J. Soc. Indust. Appl. Math.} \textbf{8} (1960), 225--248.
+\href{https://doi.org/10.1137/0108013}{doi 10.1137/0108013}.
+
+\bibitem{VS} R. A. Vandermeulen and C. D. Scott.
+An operator theoretic approach to nonparametric mixture models.
+\emph{Ann. Statist.} \textbf{47} (2019), 2704--2733.
+\href{https://doi.org/10.1214/18-AOS1762}{doi 10.1214/18-AOS1762}.
+
+\bibitem{Zeitouni} O. Zeitouni.
+On the Onsager--Machlup functional of diffusion processes around non
+$C^2$ curves. \emph{Ann. Probab.} \textbf{17} (1989), 1037--1054.
+\href{https://doi.org/10.1214/aop/1176991255}{doi 10.1214/aop/1176991255}.
+\end{thebibliography}
+\end{document}
