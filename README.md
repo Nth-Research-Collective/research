@@ -74,6 +74,7 @@ Read the papers. Run the checks. Challenge the results.
 | [The probability of convex position and the number of lattice polytopes in every dimension](projects/parabolic-windows/) | Probability; convex geometry | Preprint | [Publication](https://doi.org/10.5281/zenodo.25675335) · [Paper](projects/parabolic-windows/paper/paper.pdf) |
 | [Finitary isomorphism of finite Bernoulli shifts at the square-root moment](projects/local-moment-transport/) | Ergodic theory; information theory | Preprint | [Publication](https://doi.org/10.5281/zenodo.25677281) · [Paper](projects/local-moment-transport/paper/) |
 | [A first moment criterion for Maxwell density jumps in hard-core fluids with competing interactions](projects/maxwell-density-jump/) | Statistical mechanics; mathematical physics | Preprint | [Publication](https://doi.org/10.5281/zenodo.25677584) |
+| [What the median reveals about ancestry in branching Brownian motion with selection](projects/front-genealogy/) | Probability; branching processes | Preprint | [Publication](https://doi.org/10.5281/zenodo.25680886) |
 
 ## Beyond
 

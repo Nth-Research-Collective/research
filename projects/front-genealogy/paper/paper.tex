@@ -1,0 +1,3128 @@
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage[letterpaper,margin=1.1in]{geometry}
+\usepackage{amssymb,mathtools,microtype}
+\usepackage[hidelinks,pdfauthor={Ian D'Ambrosio},pdftitle={What the median reveals about ancestry in branching Brownian motion with selection}]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\V}{\operatorname{Var}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\la}{\lambda}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\oo}{o_{\Prob}(1)}
+\newcommand{\bX}{\mathbf X}
+\newcommand{\bq}{\mathbf q}
+\newcommand{\bp}{\mathbf p}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Dr}{\mathcal D}
+\newcommand{\sF}{\mathcal F}
+\newcommand{\rr}{\mathrm r}
+\newcommand{\dif}{\mathrm d}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\supp}{\operatorname{supp}}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{2em}
+
+\title[The median and the genealogy of $N$-BBM]{What the median reveals about ancestry in branching Brownian motion with selection}
+
+\author[Ian D'Ambrosio]{Ian D'Ambrosio\\ Nth Research Collective}
+\thanks{Email: \texttt{ian@nthresearch.org}}
+\date{December 27, 2026}
+
+\begin{document}
+\begin{abstract}
+We study the joint law of front displacement and ancestry in branching
+Brownian motion that keeps the $N$ rightmost particles. Brunet, Derrida,
+Mueller and Munier predicted how a front jump determines the fraction
+of descendants of one family. We ask how much of the genealogy
+one can predict from the median alone.
+Start with stationary gaps and observe a fixed interval on the
+$(\log N)^3$ time scale. The centered median and the ancestral partitions
+of a fixed uniform terminal sample converge jointly in finite-dimensional
+distributions. At each jump of height $y$ of the limiting median, mark
+each current ancestral block independently with probability $1-e^{-y}$.
+Reading backwards, merge the marked blocks. This gives the
+Bolthausen--Sznitman coalescent at time $\pi^2 t$ for elapsed backward time $t$.
+For any fixed finite set of times, the median path alone predicts the
+partition vector as well as the entire unnamed ranked history and sampled ranks.
+The expected total variation distance between the two conditional laws
+tends to zero.
+\end{abstract}
+\maketitle
+
+\section{Two observations of the same population}
+Suppose the limiting front jumps forward by $\log 2$. If two lineages
+reach this jump going backwards, each joins the same family with
+probability $1/2$, independently of the other. They therefore merge
+at this jump with probability $1/4$. The jump reveals the chance of
+a merger, not its outcome.
+
+Brunet, Derrida, Mueller and Munier predicted this relation in
+\cite[arXiv v1, (89)]{bdgene}. Brunet and Derrida used it for speed bias \cite{bias}.
+Brunet, Derrida, Mueller and Munier also predicted the logarithmic
+correction to the speed and the leading variance and higher cumulant
+rates \cite{bdphys}. In our units the predicted front shift $y$ gives
+the family fraction $1-e^{-y}$. Berestycki, Berestycki and Schweinsberg
+\cite[pp.~7--8]{bbs} credit Bertoin and Le Gall \cite{blg} with identifying
+the Bolthausen--Sznitman genealogy of Neveu's branching process.
+Here we must identify the mergers from particle positions.
+Theorem~\ref{joint} proves the joint rule for the selected Brownian system. Its proof follows
+inherited colours and the front position in the same population.
+An event that increases the total weighted mass from $z$ to $(1+r)z$
+adds $rz$ to one colour. The logarithm of the total mass gives the
+displacement $\log(1+r)$. The added fraction of the new mass is
+$r/(1+r)$. These are two observations of one event in the limit.
+
+Theorem~\ref{posterior} asks whether observing every ranked path
+reveals more. This does not follow from joint convergence. For example,
+a vanishing perturbation of a measurement can encode a binary choice
+in its last recorded digit. We must control what the observer can infer
+before taking the limit. We first bound the effect of disclosing the
+sampled ranks. We then approximate the conditional law by a rule that
+uses only median increments on a deterministic grid.
+
+\paragraph{Independent and concurrent work.}
+On 22 December 2026 Blake Stone \cite{stonegene} claimed convergence of
+the finite-dimensional laws of the sampled partitions to those of the
+Bolthausen--Sznitman coalescent. His result allows a deterministic
+initial wait of order $(\log N)^2\log\log N$ and is uniform over
+deterministic starts. He also claims convergence of moments of the
+time to a common ancestor for a fixed sample in equilibrium.
+His genealogy argument also uses the same rare families, with the same
+intensity and marking fraction after conversion of units.
+In the companion file \cite[(8.1)]{stonetail} he claims
+an exponential tail for the time to a
+common ancestor of a uniform pair. This differs from conditioning
+on the ranked paths and allowing the observer to choose the ranks.
+The stationary addendum \cite{stonefront} claims joint $W_1$ convergence
+of finite vectors of centered log-mass, quantile and minimum increments.
+It also gives static shape offsets in every fixed $L^p$, $p>0$.
+For arbitrary starts after an initial wait it gives weak convergence
+of the log-mass increments.
+Stone's separate result \cite{stonestart} also concerns nonstationary starts.
+For each fixed quantile, he claims convergence at finitely many positive
+times to Maillard's process plus a quantile offset, after removing the
+linear motion and an initial shift. He states this uniformly for his
+broad Good deterministic configurations and reports an extension to
+arbitrary deterministic starts after burn-in, with the shift measured then.
+On 26 December 2026 Qian Peng and Peiwei Wu posted a manuscript
+on the genealogy limit \cite{pengwu}. Their Theorems A and B cover
+finite-dimensional partition laws for a fixed uniform sample after
+an initial wait from coincident positions. They also give a short-time
+second-moment measure for family sizes and a Poisson marking construction
+for the partitions. In our time units both
+groups obtain the clock $\pi^2 t$.
+The author describes the original work on the overlapping results as
+independent and concurrent. The dates alone do not establish independence.
+The private draft PDF records a creation time of 26 December 2026 at 14:20 UTC.
+Peng and Wu's initial deposit dates to 17:28 UTC that day.
+We substantially revised the proofs after reading both groups' work.
+We claim no priority for any overlapping result, including the genealogy
+limit, marking mechanism, displacement marginal and third-order speed.
+Even the two marginal laws together do not specify how the median and
+ancestry depend on one another or what the rest of the ranked history adds.
+We found neither joint assertion in the manuscripts by Stone and by
+Peng and Wu (through version 2.3.0) that we examined.
+Our literature search was incomplete.
+
+B\'erard and Gou\'er\'e \cite{bg} proved the leading speed correction for
+a related branching walk with selection. For $N$-BBM from deterministic
+positions, Groisman and Soprano-Loto \cite[Theorem~1.1(1)]{gs}
+proved that the maximum divided by time converges almost surely and in
+$L^1$ to a deterministic speed. As $N$ grows, this speed tends to
+$\sqrt{2}$ in their units, or $1$ in ours. Stone
+\cite{stonespeed} states the expansion through the constant term at order
+$(\log N)^{-3}$, using a companion discrete theorem. In our units his
+constant is $\pi^2(\gamma_S-\log(2\pi^2))$, where
+\[
+ \gamma_S=\lim_{s\downarrow0}\left(s^{-1}\mathbb E\log(1+sD)-\log(1/s)\right),
+ \qquad D=\lim_{t\to\infty}\sum_u(-X_u(t))e^{X_u(t)}.
+\]
+Here $X_u(t)=\sqrt2\,y_u(t)-2t$ for unrestricted rate-one branching
+Brownian motion from zero. Our expression uses $\gamma+\log A$ from
+\eqref{cons} in place of $\gamma_S$. We have not independently checked
+the identity between these definitions.
+
+Wu and Peng \cite{wupeng} obtain $2\pi^2 j!\zeta(j)$ for the long-time
+cumulant rate of order $j\ge2$ of the signed mass of the stochastic
+Fisher--KPP front after multiplication by $(\log N)^3$ and passage to the limit.
+The analogous question in
+Theorem~\ref{transport} concerns a different dynamics. Each birth removes
+the leftmost particle, so the population stays exactly $N$.
+
+\section{Model and results}
+
+Each of $N$ particles performs independent standard Brownian motion, splits
+into two at rate $1/2$, and passes its labels to both children. At each split
+delete the leftmost of the resulting $N+1$ particles. Which duplicate is
+deleted in a tie is immaterial. Write $Q_N$ for the median (either fixed
+middle rank), and set
+\[
+ h=\log N,\quad L=h+3\log h,\quad k=\pi/L,\quad
+ \mu=(1-k^2)^{1/2},\quad S=L^3 .
+\]
+All large-$N$ formulas concern sufficiently large $N$. Write $w_L$ for the
+survival probability at distance $x$ from killing at zero of ordinary
+branching Brownian motion with drift $-\mu$ and the same splitting rule. Put
+\begin{equation}\label{cons}
+ A=\lim_{L\to\infty}e^{\mu L}w_L'(0),\qquad C_*=\frac{A}{2\pi^2},\qquad
+ v_*=\pi^2(\gamma+\log C_*),
+\end{equation}
+where $\gamma$ is Euler's constant. The positive finite limit follows from
+the survival theorem of Berestycki, Berestycki and Schweinsberg
+\cite{surv}. This specifies the additive constant without a choice of
+origin for a critical wave.
+
+\begin{theorem}[The joint limit]\label{joint}
+Start the gaps in their invariant law, or start from any configurations,
+possibly random, and wait a deterministic time $a_N$ with
+$a_N/L^{5/2}\to\infty$. One can take $a_N=0$ both in the invariant case and
+for independent initial positions with density proportional to
+$e^{-x}\sin(kx)$ on $(0,L)$.
+On any fixed interval $[0,T]$ the finite-dimensional distributions of
+\[
+ Q_N(a_N+St)-Q_N(a_N)-\mu St
+\]
+converge to those of a L\'evy process $Y$ starting at zero, of mean
+$v_*t$, with no Gaussian part and jump intensity
+\begin{equation}\label{jump}
+ \pi^2\dd t\,\frac{ \dd r}{r^2},\qquad y=\log(1+r),\qquad 0<r<\infty .
+\end{equation}
+At time $a_N+ST$ sample any fixed number of different particles uniformly.
+Jointly, the partitions by common ancestor at earlier observation times
+converge to the following backward process. Conditional on the jumps,
+independently mark each current block at each jump with probability
+$r/(1+r)$ and merge the marked blocks. Marks use fresh randomness.
+Thus a specified set of $j\ge2$ among $b$ blocks merges at rate
+\[
+ \pi^2\int_0^1 p^{j-2}(1-p)^{b-j}\dd p
+ =\pi^2\frac{(j-2)!(b-j)!}{(b-1)!}.
+\]
+These are the Bolthausen--Sznitman rates with clock $\pi^2t$.
+The genealogy alone holds back to time zero also when all particles start
+at the same point, sampled at $ST$ with $T>0$.
+\end{theorem}
+
+The joint statement includes multiple observation times on either side of
+any sample partition. For the partitions it also gives convergence of the
+vector of all pairwise merger times censored at the horizon, by evaluating
+their joint survival functions. On the fixed $S$ scale the asserted convergence to the jump process is only finite-dimensional.
+
+\begin{theorem}[What the median reveals]\label{posterior}
+Take the joint regime of Theorem \ref{joint} on $[0,T]$, $T>0$.
+Use a uniform ordered sample of fixed size without replacement at $T$.
+Let $G$ be its vector of ancestor partitions at finitely many fixed
+times. The observer knows the sampled ranks $J$ and the entire ranked
+history $\HH$, including the times and ranks of every split, but no
+names. Let $M_N$ denote just the centered median process in
+Theorem \ref{joint}. Then
+\begin{equation}\label{suff}
+ \E\left\|\calL(G\mid\HH,J)-\calL(G\mid M_N)\right\|_{\rm TV}
+ \longrightarrow 0 .
+\end{equation}
+Here $\calL(\cdot\mid\cdot)$ denotes conditional law. There is an
+explicit approximation using only a grid of median measurements.
+Take any deterministic subdivisions containing all observation times
+and the endpoints, with mesh $a\downarrow0$. Work backwards over the
+intervals. For each forward increment $y$ of $M_N$,
+apply the independent mark rule of Theorem \ref{joint} with
+probability $1-e^{-y}$ if $y>\eta$, doing nothing otherwise.
+Write $D_{a,\eta}$ for the resulting distribution of $G$. Then
+\begin{equation}\label{decoder}
+ \lim_{\eta\downarrow0}\limsup_{a\downarrow0}\limsup_{N\to\infty}
+ \E\left\|\calL(G\mid\HH,J)-D_{a,\eta}\right\|_{\rm TV}=0 .
+\end{equation}
+The posterior probability that two lines are still distinct at time
+zero therefore converges in distribution to
+\[
+     \prod_{0<t\le T}\big[1-(1-e^{-\Delta Y_t})^2\big].
+\]
+\end{theorem}
+
+For example, the last random variable has first two moments
+$e^{-\pi^2 T}$ and $e^{-5\pi^2 T/3}$ by the Poisson formula.
+It lies strictly between zero and one almost surely, since the sum
+of squared marking probabilities is finite and positive. Thus a full
+record of all ranked motions leaves genuine uncertainty, and the
+median retains the predictive information about this sample tree.
+This goes beyond convergence in joint distribution. An arbitrarily
+small feature of a measured path could in principle encode the entire
+tree without altering that convergence.
+
+\begin{theorem}[Infinite-time transport]\label{transport}
+For each fixed $N$ from deterministic initial data, let
+\[
+ v_N=\lim_{u\to\infty}u^{-1}\E Q_N(u),\qquad
+ D_N=\lim_{u\to\infty}u^{-1}\V Q_N(u).
+\]
+Both limits exist and are independent of the configuration. The speed
+also holds almost surely. As $N\to\infty$,
+\[
+ v_N=\mu+\frac{v_*}{L^3}+o(L^{-3}),\qquad
+ D_N=\frac{\pi^4}{3 L^3}+o(L^{-3}).
+\]
+More generally, for every fixed integer $n\ge2$, the cumulant
+rate exists and satisfies
+\[
+ \lim_{u\to\infty}\frac{\kappa_n(Q_N(u))}{u}
+       =\frac{ \pi^2 n!\,\zeta(n)+o(1)}{L^3}.
+\]
+These assertions hold for any rank at fixed $N$. In addition, in gap
+equilibrium, for every sequence of integers $m_N\to\infty$,
+\[
+ \frac{Q_N(m_N S t)-Q_N(0)-v_N m_N S t}{\sqrt{m_N}}
+ \quad\Longrightarrow\quad \frac{\pi^2}{\sqrt3}\,W(t)
+\]
+in finite-dimensional laws, with $W$ standard Brownian motion.
+For the translation coordinate $B$ defined below, taken in the
+laboratory frame, this convergence holds as processes on compact
+time intervals in the Skorokhod $J_1$ topology.
+\end{theorem}
+
+A direct test of both theorems is a relation between measurements at
+opposite time scales. In the invariant gap process let $T_2$ be the
+time back to the common ancestor of two uniformly sampled particles.
+We prove $D_N\E T_2\to\pi^2/3$ in Section \ref{pair}, including the
+tail estimate needed to pass to the mean.
+
+The Brownian selection conjecture originates in the noisy front and
+genealogy predictions of Brunet, Derrida, Mueller and Munier
+\cite{bdphys,bdgene}. Berestycki, Berestycki and Schweinsberg
+\cite{bbs} proved the coalescent limit with a prescribed absorbing wall and
+fluctuating population. Maillard \cite[Theorem 1.1]{maillard} starts, in our binary case,
+with independent positions of density proportional to $e^{-x}\sin(kx)$ on $(0,L)$.
+For each fixed quantile he proved finite-dimensional convergence after
+subtracting the linear motion at speed $\mu$ on the $h^3$ time scale.
+The limit is a L\'evy process plus the initial limiting quantile.
+His comparison changes the
+genealogical tree. The order of limits for $D_N$ is a second issue,
+since finite-time weak convergence does not bound accumulated correlations.
+Theorem \ref{speedcond} below also gives the coalescents predicted
+by Brunet and Derrida \cite{bias} for speed bias, by conditioning
+on an interval of displacements in the large-population limit.
+Our results concern the fixed-size Brownian model itself. They do not
+assert a theorem for discrete-generation random walks with arbitrary jump
+laws.
+
+
+\paragraph{Plan.}
+Give each family a colour. Test each colour with a different translate
+of the same survival function. Motion and branching then cancel in
+the drift of the product over particles. Only deletion remains.
+We need the colour of the leftmost particle only after averaging in
+time. Near the left edge the population constraint fixes the intercept
+of a linear profile whose slope comes from the first sine mode.
+This determines the average deletion term. In Section \ref{marked}
+we invert the resulting equation. A single jump both moves the front
+and gives one family a positive fraction of the population.
+
+Section \ref{memory} asks how the terminal rank affects the law of
+an ancestor when we know the ranked paths. Section \ref{postproof}
+uses the loss of this dependence to compare two assignments of names
+to the same paths. The median records the sizes of the large jumps.
+The comparison tells us what uncertainty remains about the mergers.
+
+The same loss of dependence controls long-time fluctuations. Moving
+one initial particle changes a future rank through its descendants.
+For an increment we subtract the responses at two times. Their
+difference decays fast enough to sum the correlations that enter
+each cumulant rate. Finally, Section \ref{conditioned} returns to
+the limiting jump process and conditions on the displacement.
+\section{The front coordinate and the survival product}\label{products}
+
+Work in the frame moving at $\mu$. Write $u$ for physical time,
+$t=u/S$ for scaled time, $X_j$ for positions and $m$ for their minimum.
+For any nonempty finite cloud define $B$ by
+\[
+ q(x)=e^{\mu(x-L)}\left(2+\frac{\sin(k[x]_0^L)}k\right),
+ \qquad \sum_j q(X_j-B)=1,
+\]
+where $[x]_0^L$ clips $x$ to $[0,L]$. The logarithmic derivative
+of $q$ lies between $1/3$ and $2$ away from the corners for large $L$.
+Indeed its distance from $\mu$ is at most $1/2$. Thus the equation
+has a unique solution. Monotonicity in each position and translation
+covariance imply the Lipschitz bound with constant one for the maximum
+norm. Since $q(L)=2$ and $Nq(4\log L)>1$, for $N$ particles
+\begin{equation}\label{bm}
+ X_{\max}\le L+B,\qquad m\le B+4\log L .
+\end{equation}
+
+\subsection{Fixing the wave translation}
+For $x\ge0$ let $w_L(x)$ be the survival probability from one particle
+at $x$, with drift $-\mu$, binary splitting at rate $1/2$, absorption
+at zero and no selection. It solves
+\[
+ w''-2\mu w'+w-w^2=0,\qquad w(0)=0,\quad w(+\infty)=1.
+\]
+The process at time $2t$ divided in space by $\sqrt2$ has rate one,
+standard Brownian variance and drift $-\sqrt2\mu$. Thus in
+\cite[Theorems 1 and 3]{surv} the distance parameter is $L/\sqrt2$
+and $2-2\mu^2=2\pi^2/L^2$. In particular $w_L(L+s)$ converges to
+their limiting wave at $s/\sqrt2$, with no free translation. The
+convergence is locally uniform by monotonicity and continuity of the
+limit. With $C_{\rm surv}$ the coefficient in their Theorem 3,
+\begin{equation}\label{wave}
+ w_L(x)\sim A e^{\mu(x-L)}\frac{\sin(kx)}k,
+ \qquad A=\pi C_{\rm surv}/\sqrt2,\quad x>0,\quad L-x\to\infty .
+\end{equation}
+
+We need the equation even for negative arguments. Put
+$g(x)=e^{-\mu x}w_L(x)$ and $d=w_L'(0)$. Then
+\[
+ g(x)=d\frac{\sin(kx)}k+
+ \int_0^x\frac{\sin(k(x-s))}k e^{\mu s}g(s)^2\dd s .
+\]
+At $x=1$ the integral is $O(e^{-2\mu L})$ by monotonicity of $w_L$
+and \eqref{wave}. Hence $e^{\mu L}d\to A$. On a negative interval
+$[-a,0]$ let $M$ denote the supremum of $|g(x)|/(1+|x|)$.
+The integral divided by $1+|x|$ is bounded by
+$M^2\int_{-\infty}^0 e^{\mu s}(1+|s|)^2\dd s\le C M^2$.
+Since $M\le d+C M^2$ and $M$ starts at zero, continuity gives
+$M\le2d$ for all large $L$. Differentiating the formula also bounds
+$|g'|$ by $d+CM^2$. Thus the continuation exists on the entire
+negative half-line and satisfies
+\[
+ |w_L(x)|\le Ce^{\mu(x-L)}(1+|x|)\quad(x\le0),\qquad
+ e^{\mu L}w_L(x)\to A x e^x\quad\text{locally on }\mathbb R .
+\]
+For the positive part of each compact interval use the same integral
+formula and monotonicity at its right endpoint.
+
+On $[1,L]$ we have $w_L\asymp q$. Indeed along any sequence either
+the distance to $L$ has a bounded subsequence, where tip convergence
+applies, or it tends to infinity, where \eqref{wave} applies.
+On $[0,1]$ use monotonicity at one to obtain $w_L\le Cq$.
+For $s\ge0$ we also have $1-w_L(L+s)\le e^{-cs}$ for small fixed
+$c>0$. The operator $\partial_s^2-2\mu\partial_s-w_L(L+s)$ annihilates
+the deficit and sends the exponential to a negative function since
+$\inf_{L\text{ large}}w_L(L)>0$. Apply the maximum principle at a
+putative positive maximum of their difference, using decay at infinity.
+
+\subsection{The effect of deletion}
+For inherited colours $i(j)$ and fixed translates $b_i$ write
+$f_j=1-w_L(X_j-b_{i(j)})$ and $F_{\mathbf b}=\prod_j f_j$.
+The survival equation cancels the drift from branching and motion.
+Only deletion remains. With $I$ the colour at the minimum, the
+scaled drift is
+\begin{equation}\label{dr}
+ G_{\mathbf b}=\frac{NS}2 F_{\mathbf b}
+ \left(N^{-1}\sum_j f_j\right)\frac{w_L(m-b_I)}{1-w_L(m-b_I)} .
+\end{equation}
+For the martingale part $M_{\mathbf b}$ we have, uniformly over
+starting states and fixed choices of translates,
+\begin{equation}\label{ui}
+ \E\left(\int_0^T |G_{\mathbf b}|\dd t\right)^2+
+ \E[M_{\mathbf b}]_T\le C_T .
+\end{equation}
+For a common translate $b$ write $F_b$. This product detects the
+location of the front: for $R\ge1$,
+\begin{equation}\label{levels}
+ B\le b-R\implies F_b\ge1-Ce^{-R/3},\qquad
+ B\ge b+R\implies F_b\le Ce^{-cR} .
+\end{equation}
+
+We record the product bounds used at entry. Put $f=1-w_L$. Its equation
+is $f''-2\mu f'+f^2-f=0$. In the product, motion cancels splitting
+before deletion. A split of particle $j$ gives the extra factor
+$F_{\mathbf b}f_j(1/f_{\min}-1)$ from deletion. The minimum refers to
+position, not to the smallest factor. This formula also covers a split
+at the minimum. Pairwise ties have zero physical duration between
+successive splits, and independent split clocks avoid them almost surely.
+Summing at rate $S/2$ gives \eqref{dr}. The negative continuation gives
+$0<f\le1+Ce^{-\mu L}$, so the product, and each product with one
+factor removed, is at most 2 for large $N$. Cancellation of $f_{\min}$
+therefore gives $|G|\le CNS$ for each fixed $N$. The local martingale
+is a true martingale on each fixed interval. On $\{G<0\}$ the extra
+factor $|w_L(m-b_I)|\le Ce^{-\mu L}$ gives $G\ge-C$.
+
+For $V_s=\int_s^T|G|\dd t$, the product bound and the negative drift
+bound give $\E[V_s\mid\mathcal F_s]\le D=2+2CT$. The identity
+$V_s^n=n\int_s^T|G_t|V_t^{n-1}\dd t$, conditional Fubini, and induction
+give $\E[V_s^n\mid\mathcal F_s]\le n!D^n$. For a martingale starting
+at zero, the product identity then gives
+$\E[M]_T=\E M_T^2\le8+4D^2$. These estimates hold for each fixed
+translate vector and starting state. They do not bound a supremum over
+translate vectors.
+
+For a common translate $b$ let $y_j=X_j-b$ and $Q=\sum_jq(y_j)$.
+The logarithmic derivative bounds for $q$ give
+$Q\le e^{-R/3}$ when $B\le b-R$ and $Q\ge e^{R/3}$ when
+$B\ge b+R$. In the first case the terms with $y_j\ge0$ contribute
+at most $CQ$ to the sum of positive wave values by strip comparison
+and the bound $w_L\le1$ beyond the strip. For $y_j<0$ put
+$D=b-B$ and $z_j=X_j-B$. The continuation bound gives
+\[
+ |w_L(y_j)|\le C e^{\mu(y_j/2-L)}
+ \le C e^{-\mu D/2}\bigl(e^{-\mu L}+q(z_j)\bigr).
+\]
+Indeed $e^{\mu z_j/2}\le 1+e^{\mu z_j}$. Since $\sum_j q(z_j)=1$
+and $Ne^{-\mu L}=O(L^{-3})$, these terms cost at most $Ce^{-R/3}$.
+Drop factors above one to obtain $F_b\ge1-Ce^{-R/3}$.
+In the second case, if some
+$y_j\ge L+R/6$, the tip deficit gives $F_b\le2Ce^{-cR/6}$.
+Otherwise $w_L\ge ce^{-R/6}q$ on $[1,L+R/6]$, by strip comparison
+up to $L$ and monotonicity beyond it. The terms below 1 contribute
+at most $Nq(1)=O(L^{-3})$ to $Q$. Thus
+$F_b\le2\exp(-ce^{R/6})$. This proves \eqref{levels}.
+When $|B-b|\le1$, $Q\in[e^{-2},e^2]$ and all $y_j\le L+1$.
+The same comparison gives $\sum_j(w_L(y_j))_+\ge c$. The product of
+factors above one is $\exp(O(L^{-3}))$, so $F_b$ stays below one by a
+fixed amount. Tip convergence also gives $f\ge c'>0$ on this range,
+and the negative arguments contribute at most $CNe^{-\mu L}$ to
+the absolute wave sum. Thus $-\log F_b\le C(Q+L^{-3})/c'$ and
+$F_b$ stays above zero by a fixed amount.
+
+
+\begin{lemma}[Upward excursions]\label{up}
+From $B(0)=0$, for fixed $T$ and $1\le a\le L/10$,
+\[
+ \Prob\{\sup_{u\le TS}B(u)\ge a\}\le C_T e^{-c_T a} .
+\]
+\end{lemma}
+\begin{proof}
+Put $J=L+a+5$ and take a smooth cutoff $0\le\chi\le1$ equal to
+one above zero and zero below $-1$. Sum the weights
+\[
+ h_a(x)=\chi(x)e^{\mu(x-L)}\frac J\pi\sin\frac{\pi(x+2)}J
+\]
+and stop at the first crossing of $a$ by $B$. Before stopping,
+$x\le L+a$ by \eqref{bm}. The weights are nonnegative, so deletion
+only decreases the sum. On $x\ge0$ the motion and splitting operator
+$\tfrac12\partial_x^2-\mu\partial_x+\tfrac12$ multiplies the weight
+by $\tfrac12\pi^2(L^{-2}-J^{-2})\le C(a+1)/S$. On the cutoff interval
+each error is at most $Ce^{-\mu L}$. The sum of these errors is at
+most $C/S$.
+
+On $[0,L+a]$ the sine factor including $J/\pi$ is comparable to
+$\min(x+2,L+a+3-x)$. Thus initially $h_a(x)\le C(a+1)q(x)$ for
+$x\le L$, also on the cutoff interval. At crossing all positions
+still satisfy $x\le L+a$, since a split does not increase the maximum.
+For $x\ge0$ in this range the same minimum dominates a constant times
+$2+\sin(k[x-a]_0^L)/k$. Hence $h_a(x)\ge c e^{\mu a}q(x-a)$ there.
+The sum of $q(x-a)$ at crossing is at least one even with overshoot,
+and negative positions contribute at most $Nq(0)=O(L^{-3})$.
+
+Gronwall's inequality bounds the expected stopped sum by
+$C(a+1)e^{C(a+1)t}$ for scaled $t\le1$. Comparison at crossing gives
+the required bound for a small absolute time $t_0>0$. Divide $[0,T]$
+into $n$ intervals of length at most $t_0$. A crossing requires an
+increase of at least $a/n$ from some interval's left endpoint within
+that interval. Recenter there and sum the conditional bounds, using
+the trivial bound one for $a<n$.
+\end{proof}
+
+\section{The lower edge and downward excursions}
+
+For any colour, or for the whole population, define the tilted tail and
+measure using the original population size $N$:
+\[
+ U(x)=N^{-1}e^{\mu x}\#\{j:X_j>x\},\qquad
+ \nu=N^{-1}\sum_j e^{\mu X_j}\delta_{X_j}=\mu U-\partial_x U.
+\]
+In physical time, in the sense of distributions,
+\begin{equation}\label{tail}
+ dU=\left(\tfrac12 U''+\tfrac12 k^2 U
+ -\tfrac12 e^{\mu x}\one_{\{m>x\}}\one_{\{I\ {\rm in\ colour}\}}\right)\dd u+dM.
+\end{equation}
+To obtain this identity, test against $\phi$, apply It\^o's formula to
+$\int_{-\infty}^{X_j}e^{\mu x}\phi(x)\dd x$, and subtract the tail of
+the deleted particle. At a split of the minimum, the deleted copy has
+the same position and colour as the pre-split minimum.
+
+Call a state regular with constant $R$ if, recentered at $B$,
+$U(x)\le R(1+x)$ for $0\le x\le L/4$. We allow fixed changes in the
+regularity constant.
+
+\begin{lemma}[Smoothing]\label{smooth}
+Suppose $\sup B\le a$, where $0\le a\le L/20$, on a physical interval
+starting at zero of length at most $TS$. Except on an event of probability
+$O_T(e^{-cL})$,
+\[
+ U_u(x)\le C e^{\mu a}(1+x)\qquad
+ (0\le x\le L/3,\quad u\ge 3L^2).
+\]
+From a regular start with $B(0)=0$, the bound on $[0,L/10]$ holds
+from time zero with a constant depending on $R$. In particular, in the
+corresponding ranges, $m(u)\le 2a+C$.
+\end{lemma}
+\begin{proof}
+We first shift positions by $a$. The shifted coordinate $B$ is at most
+zero and the shifted tail is $e^{-\mu a}U(y+a)$. For a regular start,
+this tail is at most $C_R(1+y)$ on $[0,L/5]$. Indeed,
+$y+a\le L/4$ there and $e^{-\mu a}(1+a+y)\le C(1+y)$.
+We prove the required estimates in this shifted frame. Below $a$ in
+the original frame we use $U(x)\le e^{\mu x}$.
+
+Let $\kappa$ be a nonnegative smooth probability density supported in
+$(0,1)$, and write $V$ for the convolution of $U$ with $\kappa$ in
+the spatial variable. Since the unweighted tail is nonincreasing,
+$V(x)\ge e^{-1}U(x)$. Let $M$ be the corresponding integrated
+martingale. We stop on crossing level one by $B$. This
+does not stop any path under consideration.
+
+For derivatives of orders zero through three, the Brownian coefficient
+and each compensated split jump are bounded by $Ce^{\mu x}/N$ per
+relevant particle. A particle is relevant only above $x-2$. A deletion
+that changes the convolution also has its parent above $x-2$. Thus the
+bracket rate is at most
+\[
+ C e^{\mu x}U(x-2)/N.
+\]
+Before this stop the weight identity gives
+$U(y)\le e^{\mu(L+1)}/(2N)\le CL^3$. Indeed every particle above
+$y$ contributes at least $2e^{\mu(y-1-L)}$ to the defining sum.
+Doob's inequality, integration over $[-2,0.65L]$, and the unit-interval
+bound $\sup |f|^2\le2\int(f^2+(f')^2)$ give, with the stated exception,
+\[
+ \sup_{u\le TS,\,-2\le x\le0.65L}
+ (|M_u(x)|+|M'_u(x)|+|M''_u(x)|)\le\varepsilon,
+ \qquad \varepsilon=e^{-cL}.
+\]
+The tested identity and its spatial derivatives also give smooth
+versions of these martingales. For each inherited colour use the same
+bound with the \emph{whole} tail on the right. A parent of another
+colour can cause a deletion.
+
+Put $W=V-M+\varepsilon$. Then $W\ge0$ and
+\[
+ \partial_u W\le \tfrac12 W''+\tfrac12 k^2W+C\varepsilon.
+\]
+For fixed $0<\alpha<\beta<0.65$, the weight identity also gives
+\begin{equation}\label{edge-integrals}
+ \int_{\alpha L}^{\beta L}W(y)\dd y\le CL^2,\qquad
+ \int_0^{L/2}(1+y)W(y)\dd y\le CL^3.
+\end{equation}
+For the first bound, integrate the contribution of each particle.
+The sine factor in $q$ is of order $L$ until the particle reaches
+$(1+\beta)L/2$. Beyond that point, the exponential loss absorbs the
+factor $L$. For the second bound, split particle positions at $3L/4$.
+Below the split, the sine factor supplies the required factor
+$1+y$. Above it, exponential loss gives the bound. The added
+martingale error is absorbed into the constants.
+
+We next obtain a pointwise bound in the interior. Rescale space by $L$,
+time by $L^2$, and $W$ by $L$. On a compact interior interval, the
+rescaled spatial integral is bounded by \eqref{edge-integrals}. Multiply
+the subsolution by a nonnegative smooth cutoff that equals one near the
+observation point. In the Gaussian representation, the cutoff adds
+$-\partial_x(\eta'W)+\eta''W/2$. Its support stays away from the
+observation point, so the Gaussian and its first derivative are
+uniformly bounded there over the preceding rescaled unit of time.
+Write the subsolution inequality as an equality with a nonnegative
+slack subtracted. The convolution of that slack with the nonnegative
+cutoff and Gaussian is nonpositive and can be discarded. The bounded
+integral controls the remaining terms. The bounded potential changes
+only the constant. Consequently $W(L/2)\le CL$ after time $L^2$.
+For a regular start the same argument gives $W(L/6)\le C_RL$ from
+time zero: use a cutoff supported in $(0,L/5)$ and use the initial
+supremum bound when the elapsed time is less than $L^2$.
+
+On $[0,b]$, with $b=L/2$ or $b=L/6$, we have $W(0)\le C$.
+A suitable multiple of $\cos(kx)+L\sin(kx)$ dominates the boundary
+values and is at most $C(1+x)$. To absorb the forcing add
+\[
+ \frac{2C\varepsilon}{k^2}
+ \left(\frac{\cos(k(x-b/2))}{\cos(kb/2)}-1\right).
+\]
+This is nonnegative, solves the stationary forced equation, and is
+$O(L^2\varepsilon)$. For regular data, enlarge the multiple to dominate
+the initial values on $[0,L/6]$.
+
+For arbitrary data, start the comparison at time $L^2$ on $[0,L/2]$.
+The remaining initial contribution has zero boundary values. After a
+further time $L^2$, its Dirichlet kernel with potential is at most
+$Cxy/L^3$. This follows from the sine series and
+$|\sin(n\pi x/b)|\le n\pi x/b$. The second bound in
+\eqref{edge-integrals} makes the contribution at most $Cx$.
+The parabolic comparison principle proves the shifted estimates.
+Shifting back proves the displayed tail bounds. Below the minimum,
+$U(x)=e^{\mu x}$. Comparing this with the tail bound at $x=2a+C$
+gives the minimum estimate. For the regular case, use the shifted
+bound at $y=a+C_R<L/6$ when the corresponding original point lies
+outside $[0,L/10]$.
+\end{proof}
+
+\paragraph{A shorter wave.}
+An upper bound on the minimum lets lines above a fixed level evolve
+without selection. A shorter survival wave gives a product that is
+small initially and close to one after a large downward excursion.
+We smooth its correction near the tip, so no derivative jump is needed.
+
+\begin{lemma}[Downward excursions]\label{down}
+For $1\le d\le L/10$, $B(0)=0$ and fixed $T$,
+\[
+ \Prob\{\inf_{u\le TS}B(u)<-d\}\le C e^{-cd}
+\]
+from a regular start. From an arbitrary start this holds for
+$d\ge C_0\log L$. Constants may depend on $T$ and, in the regular
+case, on $R$. In either case the excursion in absolute value has all
+fixed moments uniformly bounded in the regular case and
+$O((1+\log L)^p)$ for the $p$th moment otherwise.
+\end{lemma}
+\begin{proof}
+It is enough to consider large $d$. Set
+\[
+ b=-d/2,\quad -1\le K\le d/8+2,\quad J=L+b-K,\quad
+ \mu'=\sqrt{1-\pi^2/J^2},\quad \delta=\mu-\mu'.
+\]
+Then $0<\delta\le Cd/S$. Let $w=w_J$ and choose $z_0$ with
+$w(z_0)=1/2$. Choose a smooth nonincreasing $\chi$ that is one on
+$(-\infty,0]$, zero on $[1,\infty)$, and takes values in $[0,1]$.
+Define, for $z\ge0$,
+\[
+ \phi(s)=-\int_s^1\chi(t)\dd t,\qquad
+ A(z)=(1-D\delta)e^{\delta\phi(z-z_0)},\qquad
+ v(K+z)=A(z)w(z).
+\]
+Choose $D$ large and fixed. For large $L$, $v$ increases from zero and
+stays below one. Its residual divided by $v$ is
+\[
+ \delta\chi'+\delta^2\chi^2-2\mu\delta\chi
+ +2\delta(\chi-1)\frac{w'}w+(1-A)w,
+\]
+where $\chi$ and $\chi'$ are evaluated at $z-z_0$. Below $z_0$ the
+residual is at least $-2\delta v$, and $v\le1/2$. Above $z_0$,
+$w'/w\le1$ for large $L$. A sufficiently large $D$ therefore makes
+the residual nonnegative. Thus
+\begin{equation}\label{sub}
+ v''-2\mu v'+v-v^2\ge-2\delta v\one_{\{v\le1/2\}}.
+\end{equation}
+For the derivative bound put $p=w'$. The equation gives
+$p'\ge 2\mu'p-1/4$. If $p$ ever exceeded $1/(8\mu')$, comparison
+with the solution of the equality would force exponential growth,
+contrary to $w\le1$. Thus $w'/w\le1/(4\mu')<1$ above $z_0$.
+
+For free branching killed at $K$, write $P=\prod(1-v)$. Killing at $K$
+does not change $P$. By \eqref{sub}, its drift is at most
+$2\delta P\log(1/P)$, since $v/(1-v)\le2[-\log(1-v)]$ when
+$v\le1/2$. We use the following stopped form of this estimate. For
+any stopping time $\tau\le H$,
+\begin{equation}\label{os}
+ \E P_\tau\le P_0^{\exp(-2\delta H)}.
+\end{equation}
+To prove it, set $r(u)=e^{2\delta(u-H)}$. The continuous martingale
+correction and the split remainder for $P^{r(u)}$ are nonpositive by
+concavity. The remaining drift is at most
+\[
+ P^r\{r'\log P+2\delta r\log(1/P)\}=0.
+\]
+Stop first at a population cutoff and a positive lower cutoff for $P$.
+The finite forest on a compact interval has finitely many births and
+bounded paths almost surely, so its product has a positive pathwise
+lower bound. Bounded convergence removes the cutoffs. Finally
+$P_\tau\le P_\tau^{r(\tau)}$. This also covers extinction, where
+$P=1$.
+
+We record the weight comparisons used below. Put $t=L+b=K+J$.
+The wave asymptotic \eqref{wave}, tip convergence, and monotonicity
+give, for large $d$ uniformly over the stated range of $K$,
+\begin{align}
+ v(x)&\le Cq(x-b) &&(x\ge K),\label{edge-upper}\\
+ v(x)&\ge c e^{d/8}q(x) &&(K+1\le x\le L-d/4),\label{edge-lower}\\
+ v(x)&\ge c &&(x\ge L-d/3).\label{edge-high}
+\end{align}
+For example, on $K\le x\le t-1$ the shorter wave is comparable to
+$e^{\mu(x-t)}\min(x-K,t-x)$. The factor $A$ is bounded between
+two positive constants because $\delta L=O(L^{-1})$. The two right
+endpoint distances in $v(x)$ and $q(x-b)$ agree. For \eqref{edge-lower},
+the exponential gain is $e^{\mu d/2}$ and the distance factors cost
+at most $C(1+d)$. On $[t-1,L-d/4]$, use $v\ge c$ and the upper
+bound on $q$. At a time when $B\le-d$, \eqref{edge-upper} and the
+lower logarithmic derivative of $q$ give
+\begin{equation}\label{edge-drop}
+ \sum_i v(X_i)\le C e^{-d/6}
+\end{equation}
+for any subpopulation above $K$.
+
+\paragraph{A short interval.}
+Let its length be at most $\tau_*S$, where $\tau_*>0$ is fixed below.
+First take $K=d/10$ and suppose at least half the initial $q$-mass
+lies above $K+1$. Until the minimum exceeds $K$, the descendants that
+stay above $K$ are literally present in the selected population.
+Continue their killed free trees independently of later selection.
+At a downcrossing before the minimum exception, \eqref{edge-drop}
+gives $P\ge1-Ce^{-d/6}$.
+
+If no initial particle lies above $L-d/4$, the mass test and
+\eqref{edge-lower} give $P_0\le\exp(-ce^{d/8})$. Otherwise choose
+one particle above that level and grow its free tree for $d/1000$
+physical units. Except with probability $Ce^{-cd}$, all its paths stay
+above $L-d/3$ and its terminal count is at least $e^{d/4000}$.
+Put $h=d/1000$. Conditional on the free tree, each terminal lineage
+follows a Brownian motion with drift $-\mu$. To leave the region it
+must have a downward Brownian fluctuation of at least $d/12-h$.
+Every earlier particle has a terminal descendant in this free tree.
+Reflection and a union bound therefore cost at most
+\[
+ 2\exp\{h/2-(d/12-h)^2/(2h)\}\le 2e^{-d}.
+\]
+The terminal count has
+the geometric law with mean $e^{d/2000}$. During preparation, one
+such path prevents a drop because $X_{\max}\le L+B$. At the end,
+\eqref{edge-high} gives $P\le\exp(-ce^{d/4000})$.
+If the interval ends during preparation, confinement alone suffices.
+
+Otherwise apply \eqref{os} from the prepared configuration, stopping
+at the first subsequent time $P\ge1/2$ or at the interval end. Choose
+$\tau_*$ so that $2\delta\tau_*S\le d/8000$, also for $K=-1$ below.
+The crossing probability is then at most $Ce^{-cd}$. This proves the
+short estimate on the event that the minimum exception has not occurred.
+The argument uses no conditioning on future selection.
+
+For an arbitrary start with $d\ge C_0\log L$, the upward estimate
+and \eqref{bm}, with upper threshold $d/40$, bound the minimum
+exception by $Ce^{-cd}$ after increasing $C_0$. If the mass test fails,
+the mass below zero is $O(L^{-3})$ and
+$Nq(K+1)\le C(1+d)e^{\mu(d/10+1)}L^{-3}$. Hence at least
+$M=\lfloor Ne^{-d/4}\rfloor$ particles are nonnegative. Indeed the
+mass in $[0,K+1]$ is at least $1/3$, while $M q(K+1)<1/3$ for
+large $L$. Compare them with $M$ particles started at zero and killed
+at $-1$.
+
+Pair the smaller population with the leading particles of the selected
+population in descending order. Share paired Brownian increments and
+birth clocks between events, and reassign pairs after events. Keep each
+pair fixed through Brownian crossings. Its position gap stays constant,
+so sorting both lists again preserves domination at each rank. A paired
+birth preserves the order after truncation when the smaller count is
+at most $N$. Extra selected births and kills in the smaller population
+also preserve it. Fresh increments and clock memorylessness preserve
+both laws. For this comparison use $K=-1$ in the shorter wave. The
+initial bound is
+\[
+ -\log P_0\ge c M e^{\mu d/2}/(NS)\ge c e^{d/8}
+\]
+after increasing $C_0$. At a downcrossing, rank domination and the
+increasing majorant in \eqref{edge-upper} give \eqref{edge-drop} for
+the smaller population. It remains to bound overflow.
+
+In coordinates $y=x+1$, stop the smaller system on its first hit of
+$L$ or when its count reaches $N$. Lower killing occurs at zero. Put
+\[
+ g(y)=e^{\mu y}\frac{L+2}{\pi}
+ \sin\frac{\pi(y+1)}{L+2},\qquad
+ \lambda=\frac12\left(\frac{\pi^2}{L^2}-\frac{\pi^2}{(L+2)^2}\right).
+\]
+On $[0,L]$, $g\ge2/\pi$, $g(1)\le2e$, and
+$g(L)\ge2e^{\mu L}/\pi$. The drifted Brownian generator plus the
+birth rate sends $g$ to $\lambda g$. Hence
+$e^{-\lambda u}\sum g$ is a nonnegative supermartingale up to the
+stop. Count the hitting particle before removal. Localization and
+Fatou's lemma justify optional stopping. Since $\lambda S$ is bounded
+and $e^{\mu L}$ is comparable to $NL^3$,
+\[
+ \Prob\{\hbox{overflow or upper hit before }TS\}
+ \le \frac{C_T M}{\min(N,e^{\mu L})}\le C_Te^{-d/4}.
+\]
+Before an upper hit, this stopped system agrees with the system killed
+only at $-1$. The stopped product estimate proves the short bound in
+the failed-mass case as well.
+
+\paragraph{Restarts.}
+Divide $[0,TS]$ into a fixed number $n$ of intervals of length at most
+$\tau_*S$. For arbitrary starts apply the short estimate at threshold
+$d/n$ after recentering. A union bound proves the claim for
+$d\ge nC_0\log L$.
+
+For a regular start, choose $R_0>100(1+C_0)$ and positive thresholds
+$d_j$ in geometric progression with ratio $R_0$ and sum $d$. It is
+enough to consider $d_1$ above a fixed constant. Set $a=d_1/R_0$.
+The upward and smoothing estimates exclude an event of probability
+$Ce^{-cd_1}$ outside which, in the original frame,
+\[
+ B\le a,\qquad m\le2a+C_R,\qquad
+ U(x)\le C_Re^{\mu a}(1+x)\quad(0\le x\le L/10).
+\]
+Before any assigned drop, the starting translation $h$ of interval
+$j$ satisfies $-d_j/(R_0-1)\le h\le a$. For
+$d_j\ge C_0\log L$ use the arbitrary-start short estimate. Otherwise,
+throughout the interval,
+\[
+ m-h\le2a+C_R+d_j/(R_0-1)<d_j/10
+\]
+for sufficiently large $d_1$.
+
+At its start, bound the relative $q$-mass below $d_j/10+1$ by
+partitioning the nonnegative relative positions into unit bins. In
+the bin starting at $\ell$, the fraction of particles is at most
+$C_Re^{-\mu(\ell+h)+\mu a}(1+a+|h|+\ell)$, using the smoothing bound
+at $\ell+h-1$ when this is nonnegative and the population bound
+otherwise. The unit offset includes particles at the left endpoint,
+even when the initial configuration has ties.
+Multiply by $Nq(\ell+1)\le CL^{-3}e^{\mu\ell}(1+\ell)$ and sum.
+Negative relative positions contribute at most $Nq(0)=O(L^{-3})$.
+Thus the mass below the test level is at most
+\[
+ C_RL^{-3}e^{\mu(a+d_j/(R_0-1))}(1+a+d_j)^3=o(1).
+\]
+The exponent is at most $(\log L)/10$ by the choice of $R_0$.
+The mass test therefore holds at the start. Apply the short estimate
+on the intersection with the future minimum bound, without conditioning
+the free trees on that bound. A union bound costs $Ce^{-cd_1}$.
+If all intervals succeed, their total drop is at most $d$.
+
+Finally, the free forest maximum has a polynomial moment bound over
+$[0,TS]$, by Gaussian reflection and the first moment $Ne^{TS/2}$.
+For a lower bound, follow an initial leader and switch to a surviving
+particle at deletion. Each switch has nonnegative position gain, and
+the Brownian part has bracket $u$. The initial leader lies between
+zero and $L$ up to an additive constant, and
+$X_{\max}-L\le B\le X_{\max}+O(1)$. These estimates give polynomial
+moments of both excursions. Cauchy--Schwarz at $L/10$ makes the excess
+moment contribution negligible. Integrating the exponential bounds
+below $L/10$ gives the stated moment estimates.
+\end{proof}
+
+\section{From the tip to the population}\label{profile}
+
+For each colour put
+\[
+ Z_i=\frac{2\pi}{L^2}\int_0^L\sin(kx)\nu_i(\dd x),\quad
+ Z=\sum_i Z_i,\qquad H_N=\frac{1}{L^3}\int_{\R}\nu(\dd x).
+\]
+Here $H_N$ includes all colours. When $B$ is bounded and $H_N=o(1)$,
+for fixed translates,
+\begin{equation}\label{convert}
+ B=\log(Z/(2\pi^2))+o(1),\qquad
+ F_{\mathbf b}=\exp(-\textstyle\sum_i C_*e^{-b_i}Z_i)+o(1).
+\end{equation}
+Indeed $H_N=o(1)$ forces $L-X_{\max}\to\infty$. A fixed shift of the
+clipped sine divided by $k$ costs $O(1)$ inside the weight. Terms below
+any fixed cutoff cost $O(L^{-3})$ for both the sine weight and the wave.
+Apply \eqref{wave} to the remaining terms and expand the logarithm.
+The largest individual wave value tends to zero. Finally use
+$NL^3e^{-\mu L}\to1$.
+
+\subsection{Heat estimates}
+Fix $H>1$ and $T<\infty$ before taking $N$ large. Stop at $B>H$.
+Put $\ell=L+H+4$, $D=(0,\ell)$, and
+$P_s=e^{k^2s/2}p_s^D$. Let $0\le\chi\le1$ be smooth, zero below $1/4$ and one
+above 1. The dynamics of $\langle\nu_i,\chi\phi\rangle$ have linear term
+$\langle\nu_i,\chi(\phi''+k^2\phi)/2\rangle$, error
+$\langle\nu_i,\chi'\phi'+\chi''\phi/2\rangle$, and deletion drift
+$-e^{\mu m}\chi(m)\phi(m)\one_{\{I=i\}}/2$.
+For a time-dependent test add its time derivative. The physical bracket
+rate before stopping is bounded by
+\begin{equation}\label{brack}
+ \frac{C}{N}\int e^{\mu y}(|\chi\phi|^2+|((\chi\phi)'+\mu\chi\phi)|^2)
+ \dd\nu(y)+\frac{C}{N}e^{2\mu m}|\chi(m)\phi(m)|^2 .
+\end{equation}
+This follows by squaring the Brownian, birth, and deletion changes.
+In particular the integrand is bounded by a constant times
+$e^{\mu y}(|\chi\phi|^2+|(\chi\phi)'|^2)$.
+
+Write $d(x)=\min(x,\ell-x)$. For $L^2\le s\le TS$, the sine expansion
+gives
+\[
+ P_s(y,x)\le C_{H,T}d(y)d(x)L^{-3}.
+\]
+For a derivative in either variable replace its distance factor by 1.
+Indeed factor out the first exponential, which is at most
+$\exp(C_Hs/L^3)$. The remaining series is dominated by
+$C\sum_{n\ge1}n^2e^{-c(n^2-1)}$, using
+$|\sin(n\pi y/\ell)|\le n\pi d(y)/\ell$.
+For $0<s\le L^2$, the reflected Gaussian series gives
+\begin{equation}\label{gauss}
+ P_s(y,x)\le Cs^{-1/2}e^{-(x-y)^2/(Cs)}
+ (1\wedge d(x)/\sqrt s)(1\wedge d(y)/\sqrt s).
+\end{equation}
+For a derivative in $y$, replace the last factor by $s^{-1/2}$.
+The corresponding first and mixed derivatives are bounded by the
+Gaussian with a factor $Cs^{-j/2}$ for $j$ derivatives. To see this,
+absorb the derivative polynomial into a wider Gaussian. Image distances
+dominate $|x-y|$ and increase by $2\ell$ along four rays. Half the
+exponent sums uniformly for $s\le L^2$. Integrating from the nearest
+boundary over distance at most $\sqrt s$ supplies each distance factor,
+again with a wider Gaussian. The tilt $e^{k^2s/2}$ is bounded here.
+
+The initial distance integral is controlled uniformly after a restart
+with $B\le H$, even with arbitrary gaps. Monotonicity gives
+$\sum_jq(X_j-H)\le1$, and the logarithmic derivative bound gives
+$\sum_jq(X_j)\le e^{2H}$. For $y\le L$,
+$d(y)\le H+4+\min(y,L-y)$, and for $y>L$, $d(y)\le H+4$.
+The clipped sine and its constant term therefore give
+\[
+ \int\chi(y)d(y)\nu_0(\dd y)\le C_HL^3.
+\]
+
+Let $\E^\circ$ denote expectation with the indicator of survival before
+the stop. Uniformly for $L^2\le u\le TS$ and $1\le x<\ell$,
+\begin{equation}\label{mean}
+ \E^\circ\nu_u([x,x+1])\le C_{H,T}(1+d(x)),\qquad
+ \E^\circ H_N(u)\le C_{H,T}/L.
+\end{equation}
+The first estimate concerns only the occupied part of the interval.
+Ignore intervals strictly above $L+H$. For the rest choose a smooth bump
+equal to one on $[x,x+1]$ and supported within distance $1/2$ of it,
+with its restriction inside the strip. Propagate it backwards with $P$.
+Before the upper stop all particles lie below $\ell-3$. Extend the test
+smoothly outside that region. At the stop subtract the entire terminal
+value of the stopped process, not its left limit. This is a nonnegative
+loss even at a birth, since the maximum does not jump up. The stopped
+stochastic integral includes the birth jump and has zero mean. Additional
+earlier stops are allowed. Drop the nonpositive deletion term.
+
+The initial contribution is $O(1+d(x))$ by the distance integral and the
+long-time kernel. At the lower cutoff the tilted mass is bounded by the
+population size after normalization. For $1\le s\le L^2$ and $x>4$,
+use the mixed derivative from the boundary when the target coordinate
+is at most $\sqrt s$. Otherwise use the first derivative directly, since
+$s^{-1}\le z s^{-3/2}$ for $z>\sqrt s$. Integrate in the cutoff
+coordinate from zero for the kernel itself. This gives a time integral
+bounded by
+\[
+ C\int_0^\infty(1+x)s^{-3/2}e^{-cx^2/s}\dd s\le C.
+\]
+For $s<1$ and $x>4$ the Gaussian distance bound suffices. For $x\le4$
+use the odd periodic extension of the smooth bump for $s\le1$. For
+$1\le s\le L^2$ use the mixed derivative, integrating from the boundary for the
+kernel. The part after $L^2$ costs $C(1+d(x))$ by the first-mode bound.
+Below 1 the total tilted measure is bounded. Summation gives the bound
+on $H_N$. For predictable integration replace the strict survival
+indicator by the pre-stop indicator almost everywhere in physical time.
+This follows from Fubini and does not condition on survival.
+
+\begin{lemma}[Entry]\label{entry}
+From any starting configuration there is a time $u_N\le L^{5/2}$,
+chosen independently of the evolution, at which the state recentered
+at its own $B$ is regular with one universal constant and has
+$H_N=o(1)$, except with probability $O(L^{-c})$. The time may be
+uniform on a finite deterministic list.
+\end{lemma}
+\begin{proof}
+Recenter initially at zero. By Lemmas \ref{up} and \ref{down}, throughout
+the interval to $L^{5/2}$, $|B|\le C\log L$ except with probability
+$O(L^{-2})$. Put $J=\lfloor\sqrt L/5\rfloor$ and choose $I$ uniformly
+from $1,\ldots,J$, independently of the process. Use the window
+$[5(I-1)L^2,5IL^2]$ and set $u_N=5IL^2$. For each integer
+$b$ in the preceding range enlarged by two, the expected number of
+windows where $F_b$ oscillates by more than a fixed $\eta$ is $O_\eta(1)$.
+Variation above $\eta/2$ costs at most $2/\eta$ times total variation.
+For the martingale, an oscillation above $\eta/2$ requires an increment
+from the left endpoint above $\eta/4$. Sum Doob's bounds over disjoint
+increments and use \eqref{ui}.
+
+Choose $\eta$ to be half the fixed product gap at the start. Except with
+additional probability $O(\log L/\sqrt L)$, the nearest integer $b$ to
+the starting value of $B$ keeps $F_b$ away from both endpoints throughout
+the chosen window. The level bounds then give $|B-b|\le A$ there for a
+fixed $A$. Condition on the window index and on the past at its start,
+not on this last event. Restart in the $b$ frame with upper stop $A+1$.
+Write $\tau$ for the elapsed time to this stop. In the new frame,
+conditionally on the index and that past, \eqref{mean} gives
+\[
+ \Prob\{\tau>5L^2,\ H_N(5L^2)>L^{-1/3}\}
+ \le L^{1/3}\E^\circ H_N(5L^2)\le C_A L^{-2/3}.
+\]
+The bound holds for every starting state in this frame with
+$|B(0)|\le1/2$. Thus averaging costs no factor $J$ or count of levels.
+Lemma \ref{smooth}
+costs $O(e^{-cL})$ and supplies its bound there. On recentering by
+$h=B-b$, the mass becomes $e^{-\mu h}H_N$, and the tail becomes
+$e^{-\mu h}U(x+h)$. For $x\le L/4$ use the trivial exponential bound
+when $x+h<0$ and smoothing up to $L/3$ otherwise. This proves the
+entry estimate uniformly over the initial spacings.
+\end{proof}
+
+\subsection{Identification at a physical observation time}
+
+\begin{prop}[Population profile]\label{bulk}
+From regular states with $B(0)=0$, at any deterministic scaled times
+$t_N\to t\ge0$ with $St_N\ge L^{5/2}$, $H_N(St_N)\to0$ in probability and the colour tails
+in the moving frame satisfy, locally uniformly in $x$ in probability,
+\begin{equation}\label{profiles}
+ U_i(x)=\frac{Z_i}{Z}
+ \begin{cases}
+ e^x,&x\le\log Z,\\
+ Z(1+x-\log Z),&x\ge\log Z
+ \end{cases}
+ +\oo .
+\end{equation}
+$Z$ is tight and bounded away from zero in probability. On every bounded
+physical time interval around the observation the limiting deletion
+measure for colour $i$, in the sense of integration in physical time,
+is $(Z_i/Z)\delta_{\log Z}$ at each time, with weights and location
+evaluated at observation. The same limits hold with the observation
+shifted by any bounded physical time.
+\end{prop}
+\begin{proof}
+Put $u=St_N$. Even if $t=0$, the interval of radius $2L^2\log L$
+about $u$ lies inside $[L^2,(t+1)S]$ for large $N$. This is the only
+lower bound on the observation time that we use.
+Fix $H$ and then $K>2H+C_R+1$, with $K>1$. Stop at
+either $|B|>H$ or $m>K$. The excursion bounds and regular smoothing,
+which starts at time zero, make the exit probability tend to zero in the
+successive limits $N\to\infty$ and $H\to\infty$. Every fixed physical
+window about $u$ lies before $(t+1)S$ for large $N$. The deletion
+measures are
+\[
+ \one_{\{I(u+s)=i\}}\delta_{m(u+s)}(\dd x)\dd s.
+\]
+The asserted convergence is against bounded continuous tests on each
+fixed time window.
+
+For the following tests move $\chi$ to be zero below $K+1$ and one above
+$K+2$. Deletion then vanishes. Retain the original cutoff in \eqref{mean}.
+If $|f|+|f'|\le D(1+\ell-y)/L^3$ for $y\ge3L/4$, and $f,f'$ have
+polynomial bounds elsewhere, the expected pre-stop bracket rate after
+$L^2$ is bounded by
+\[
+ CD^2L^{-3}\sum_{j\ge0}(1+j)^3e^{-\mu j}
+ +\hbox{an exponentially small term}.
+\]
+Indeed birth and Brownian squares give the integral in \eqref{brack}.
+Below $3L/4$ use the pathwise mass bound $C_HL^3$. Above it group by
+the integer part of $\ell-y$ and apply \eqref{mean}. The normalized
+$n$th sine satisfies these bounds with $D=Cn$, including a bound linear
+in $n$ on the lower region.
+
+In particular define
+\[
+ \widehat Z_i=\frac{2\pi}{\ell^2}\int_D\chi(y)
+ \sin(\pi y/\ell)\nu_i(\dd y).
+\]
+The clipped sine is Lipschitz, so its difference from $Z_i$ is
+$O_{H,K}(H_N+L^{-3})$. The eigenvalue difference and the cutoff give
+drift $O_{H,K}(1/S)$. At the cutoff both the normalized sine and its
+derivative are $O_K(L^{-3})$, while the coordinate weight bounds the
+normalized sine integral by $C_H$. The expected pre-stop bracket rate
+is $O(1/S)$ by the
+preceding estimate. Put $b_L=L^2\log L$. Over an interval of length
+$4b_L$, the stopped martingale increment has expected squared supremum
+at most $C_{H,K}b_L/S$ by Doob's inequality. The drift contributes at
+most $C_{H,K}b_L/S$ in absolute value. Since $b_L/S=(\log L)/L$,
+we obtain vanishing oscillation throughout
+$[u-2b_L,u+2b_L]$ on surviving paths. This interval starts after $L^2$
+for large $N$. At $u$, \eqref{mean} and \eqref{convert} put the sum of
+the projections in a compact subinterval of $(0,\infty)$ depending on
+$H$, except for a probability bounded by the exit probability plus
+$o_{H,K}(1)$. Thus we obtain tightness away from both endpoints, not
+a deterministic bound independent of the stopping levels.
+
+We now obtain a pointwise slope bound in every local limit. Let $g$ be a
+smooth probability density in $[j,j+1]$, with fixed integer $j>2K+8$.
+For any fixed physical offset $s$, propagate $g$ backwards by $b_L$ from
+$u+s$. Its first sine term at $u+s-b_L$ is the projection there times
+\[
+ e^{(k^2-\pi^2/\ell^2)b_L/2}
+ \int \frac{\ell}{\pi}\sin(\pi x/\ell)g(x)\dd x,
+\]
+which tends to $\int xg(x)\dd x$. The higher modes relative to the
+positive first kernel cost $o(1)$, since
+\[
+ \sum_{n\ge2}n^2e^{-(n^2-1)\pi^2b_L/(2\ell^2)}\longrightarrow0.
+\]
+The integrated cutoff error is bounded independently of $j$ and $g$ in
+the limit. Up to lag $L^2$ its bound is
+\[
+ C_K\int_0^\infty(1+j)v^{-3/2}e^{-cj^2/v}\dd v\le C'_K.
+\]
+The later part is $O_j(b_L/L^3)$. For $y\ge3L/4$ and lag at most $L^2$,
+the propagated test and its derivative cost
+$C_j(1+\ell-y)v^{-3/2}e^{-cL^2/v}$. The long kernel gives the same
+required bound with $D=C_j$. Elsewhere use a smooth extension for fixed
+$g$. The bracket estimate therefore makes the stochastic error $o(1)$.
+The width of $g$ affects this estimate only before the limit. It need
+not be uniform in the width.
+
+Let $z_i$ be a subsequential projection limit. For each fixed $g$ and
+each rational $s$, the preceding estimates give
+\begin{equation}\label{slope}
+ \left|\langle\nu_i,g\rangle-z_i\int xg(x)\dd x\right|\le C_{H,K}.
+\end{equation}
+Here the constant is independent of $j$ and of the probability density
+$g$. The projection oscillation interval above covers every fixed $s$.
+
+Fix $M$ and set $a=u-M$. The total tilted mass is $L^3H_N$. Its
+branching drift is $k^2/2$ times that mass, and deletion only decreases
+it. Localization and Fatou make the discounted mass a nonnegative
+supermartingale. Thus, for every $\varepsilon>0$,
+\[
+ \Prob\{a<\tau,\ \sup_{[a,a+2M]}H_N>\varepsilon\}
+ \le e^{k^2M}\E[\one_{\{a<\tau\}}H_N(a)]/\varepsilon
+ =O((L\varepsilon)^{-1}).
+\]
+This uses no conditional law at the first large value. Together with
+the projection comparison and Doob's inequality, it gives uniform
+approximation of $Z_i$ by its observation value on every fixed physical
+window. We do not take a supremum over backward martingales.
+
+For compactness, suppose convergence fails with probability bounded away
+from zero on localized paths. Select bad paths along a subsequence.
+Impose smoothing, projection estimates, and the preceding propagated
+estimates at rational offsets for a countable dense set of smooth bumps
+on rational intervals. Also impose vanishing martingale increments on
+compact time intervals for a countable smooth test family dense locally
+in $C^2$. The bracket estimate in Lemma \ref{smooth} gives
+$O_{\rm test}(1/N)$ for these tests. Each finite list has vanishing
+failure probability on surviving paths. A diagonal choice enforces all
+limits without conditioning a martingale on a future event.
+
+Extract projection limits $z_i$, local weak-* limits of
+$r_i=\one_{\{I=i\}}\one_{\{x\le m\}}$, and local weak tail limits
+uniform in physical time on compact intervals. Indeed, for each test,
+subtract its martingale increment from the left endpoint. Equation
+\eqref{tail} and $U_i\le e^{\mu x}$ give a uniformly bounded Lipschitz
+family after this subtraction. Extract uniform limits by diagonalization
+and restore the vanishing increments. The same local bound extends
+convergence to all compactly supported continuous tests and bounds the
+limit densities by $e^x$. The limits satisfy, for
+$s\in\R$,
+\begin{equation}\label{ob}
+ 2\partial_s U_i=U_i''-e^xr_i,\quad
+ 0\le U=\sum_iU_i\le e^x,\quad 0\le r=\sum_i r_i\le1.
+\end{equation}
+Also $r=0$ for $x>K$.
+
+The tails and their first spatial derivatives are jointly continuous.
+For completeness, write $\mathcal D=\partial_s-\partial_x^2/2$ and
+$f_i=-e^xr_i/2$. On an interior rectangle take a smooth cutoff $\eta$
+equal to one nearby and compactly supported in a larger rectangle. Then
+\[
+ \mathcal D(\eta U_i)=\eta f_i+
+ (\eta_s+\eta_{xx}/2)U_i-\partial_x(\eta_xU_i).
+\]
+Convolve with the forward free heat kernel. This identity holds in
+distributions by smoothing the compactly supported product, integrating
+from before its support, and passing to the limit. The cutoff derivative
+terms are smooth inside the smaller rectangle. For $\eta f_i$, the
+kernel and its spatial derivative have spatial $L^1$ norms 1 and
+$C/\sqrt s$ at lag $s$. Translation continuity in $L^1$ gives joint
+continuity. The representative agrees at every time with the weak
+limits by continuity against spatial tests. The same identity with zero
+source gives smoothness wherever the equation is homogeneous.
+
+Write $U_{i,N}$ for the prelimit tail. The function
+$e^{-\mu x}U_{i,N}(s,x)$ decreases in $x$ in the weak sense.
+On a mesh cell its values lie between the averages on the next and
+previous cells, respectively. These averages converge uniformly in
+time on compact intervals. Indeed, approximate each cell indicator by
+continuous tests in $L^1$ and use the local bound on the tails.
+The uniform continuity of $e^{-x}U_i$ on a slightly larger rectangle
+then gives uniform convergence on compact rectangles as the mesh shrinks.
+Hence $r=0$ wherever $U<e^x$: a positive deficit excludes a minimum to
+the right. The limiting tails grow at most linearly on the right by
+Lemma \ref{smooth}. For every smooth compactly supported $g$ we have
+\[
+ \langle\nu_{i,N},g\rangle
+ =\int U_{i,N}(s,x)(\mu g(x)+g'(x))\dd x
+ \longrightarrow \int (U_i-\partial_xU_i)(s,x)g(x)\dd x.
+\]
+The identity follows by integrating up to each particle position.
+Thus the limit measure has continuous nonnegative density
+$\nu_i=U_i-\partial_xU_i$ at every time.
+Apply \eqref{slope} at rational times to probability bumps in every
+rational subinterval of $(j,j+1)$. Shrink those intervals to each
+noninteger point. Continuity supplies integer points and all real times.
+Consequently $|\nu_i(s,x)-z_ix|\le C_{H,K}$ far to the right, uniformly
+in time. This pointwise bound does not follow from unit-bin masses alone.
+The exact inversion
+\[
+ U_i(s,x)=\int_0^\infty e^{-y}\nu_i(s,x+y)\dd y
+\]
+follows from $\nu_i=U_i-\partial_xU_i$. Smoothing rules out the boundary
+term. Thus $U_i(s,x)=z_ix+O(1)$ uniformly on the right and in time.
+
+Put $z=\sum_i z_i>0$, $a=\log z$, and let $V$ be the uncoloured
+profile in \eqref{profiles}. Its derivative is continuous at $a$, so
+its second derivative has no atom there. The difference $w=U-V$ is
+bounded on the whole line uniformly in time. On $U>V$ necessarily
+$x>a$, because $U\le e^x$, and $\mathcal Dw=-e^xr/2\le0$. On $U<V$,
+$r=0$ and $\mathcal Dw\ge0$. Apply $\mathcal D$ to
+$\sqrt{w^2+\varepsilon^2}$ after local mollification. Remove the
+mollification at fixed $\varepsilon$ using local $L^1$ convergence of
+the sources, then send $\varepsilon$ to zero. Thus $|w|$ is a bounded
+heat subsolution.
+
+Compare on $(-D,\infty)$ from time $s-M$. The boundary costs at most
+$e^{-D}$ and the initial bound is multiplied by Brownian survival above
+$-D$ for time $M$. For a direct comparison first mollify the subsolution
+on the full plane and impose a right boundary. Its hitting probability
+vanishes as that boundary tends to infinity for fixed $M$. Send $M$ and
+then $D$ to infinity. Thus $U=V$, and \eqref{ob} gives
+$r=\one_{\{x<a\}}$ almost everywhere.
+
+On $x>a$ the continuous nonnegative densities $\nu_i$ sum to
+$z(x-a)$ and are caloric. Subtract $z_i(x-a)$. Their differences are
+bounded uniformly in time by the slope estimate. Start a Brownian motion
+at $x>a+\varepsilon$ and stop at $a+\varepsilon$ or time $M$, imposing
+a finite right boundary first. At the left boundary both terms lie in
+$[0,z\varepsilon]$. Survival to time $M$ costs at most
+$C(x-a)/\sqrt M$ by reflection. Send the right boundary to infinity,
+then $M\to\infty$, then $\varepsilon\downarrow0$. Each difference is
+zero. On the left the densities sum to zero. Integration identifies
+all tails, and the equation gives $r_i=(z_i/z)r$.
+
+Finally, the prelimit measure $-\partial_xr_i$ is exactly physical time
+measure times the point mass at $m$ when $I=i$, and zero otherwise.
+Its vague limit is $(z_i/z)\delta_a\dd s$. To rule out mass escape,
+choose a smooth compactly supported spatial cutoff with values in
+$[0,1]$ equal to one near $a$. Test
+first with smooth time cutoffs approximating the fixed interval. The
+endpoint error is bounded by the lengths of the discarded strips because
+each time marginal is dominated by $\dd s$. The sum of cutoff integrals
+tends to the full interval length. This also excludes escape to minus
+infinity. It gives weak convergence for bounded continuous deletion tests
+after clipping above $K$, but makes no claim about the colour at one
+deterministic time. The identified limits contradict the selected bad
+paths. Remove localization to prove the proposition.
+\end{proof}
+
+\section{The marked evolution}\label{marked}
+
+We work in the frame moving at speed $\mu$.  The estimates in
+Sections \ref{products}--\ref{profile} are used throughout.  In
+particular, the deletion-measure convergence in Proposition
+\ref{bulk} is a statement about integration over physical time, not
+about the colour of the minimum at one split.
+
+Suppose first that the initial states are regular, that $B(0)$ is
+bounded, that $H_N(0)\to0$, and that the initial colour vector
+converges to $\mathbf z\ge0$ with $z=\sum_i z_i>0$.  A bounded
+recentring preserves the required regularity.  Put
+\[
+ \lambda_i=C_*e^{-b_i},\quad f_\lambda(\mathbf z)=e^{-\lambda\cdot\mathbf z},
+ \quad p_i=z_i/z .
+\]
+The operator on positive exponential tests is
+\begin{equation}\label{gen}
+ \calL f_\lambda=\pi^2 f_\lambda\sum_i
+       \lambda_i z_i\log(\lambda_i z/C_*),
+\end{equation}
+with value zero at $z=0$.  We first derive its forward equation.
+
+\paragraph{Two origins.}
+Let $D_L(x)=\sin(k[x]_0^L)/k$ and $c_N=NS e^{-\mu L}$.
+Then $D_L$ is one-Lipschitz and $c_N\to1$.  Direct substitution
+in the definitions of $q$, $Z$ and $H_N$ gives, for every real $b$,
+\[
+ \sum_jq(X_j-b)=c_N e^{-\mu b}
+       \left\{\frac{Z}{2\pi^2}+E_b\right\},\qquad
+ |E_b|\le(2+|b|)H_N .
+\]
+Each particle contributes $e^{\mu(X_j-L)}/c_N$ to $H_N$.
+Thus $H_N\to0$ forces $L-X_{\max}\to\infty$.  For bounded $B$,
+the displayed identity at $b=B$ gives
+\[
+ Z=2\pi^2 e^B+o(1).
+\]
+The limiting deletion location is instead $\log Z$.  These two
+origins differ by $\log(2\pi^2)$.
+
+For bounded $b_i$, the wave estimate and its boundary normalization
+give, uniformly on the positive side away from the tip,
+\[
+ w_L(X_j-b_i)=(A+o(1))e^{\mu(X_j-b_i-L)}D_L(X_j-b_i).
+\]
+The sum of the absolute negative-side contributions is $O(S^{-1})$.
+The positive sum is bounded by the displayed coordinate identity.
+Its largest summand tends to zero, since
+$D_L(x)\le L-x$ on $[0,L]$ and $L-X_{\max}\to\infty$.
+Expanding the logarithm of the product therefore proves the second
+part of \eqref{convert}, including when some colour masses vanish.
+
+\paragraph{Averaging the deletion drift.}
+At a split of colour $j$, the extra factor before deletion is
+$1-w_L(X_j-b_j)$.  The wave equation cancels the motion and
+pre-deletion branching drift.  Deleting the minimum divides by its
+factor, including when the minimum itself splits.  This gives exactly
+\eqref{dr}. For clarity, first bound $|B|$ by a fixed $H$ through
+$(t+1)S$. Lemma \ref{down} and the upward estimate make the failure
+probability arbitrarily small. Include the smoothing event of Lemma
+\ref{smooth} after subtracting $h=B(0)$. Take $K$ large enough to
+bound $m$ there and larger than $H+\log(2\pi^2)+1$.
+To apply Proposition \ref{bulk} in the original coordinates, note that
+subtracting $h$ multiplies $H_N$ by $e^{-\mu h}$ and changes $Z_i$ to
+$e^{-\mu h}(Z_i+O(|h|H_N))$ by the Lipschitz bound on $D_L$.
+Adding $h$ back therefore restores the predicted deletion location
+up to $o_P(1)$ and leaves the limiting proportions unchanged.
+For varying bounded $h$, take subsequences on which $h$ converges.
+
+On $m\le K$, for fixed $K$ and $b_i$,
+\[
+ NS\frac{w_L(m-b_i)}{1-w_L(m-b_i)}
+       = A(m-b_i)e^{m-b_i}+o(1)
+\]
+uniformly down to $m=-\infty$.  The negative continuation gives
+the uniform tail bound $C(1+|x|)e^{x/2}$ after multiplication by
+$NS$.  On a bounded-$B$ localization the sum of the absolute wave
+values is bounded.  Hence the average factor in \eqref{dr} is
+$1+O(N^{-1})$.  The denominator at the minimum differs from one
+by $O_{K,\mathbf b}(e^{-\mu L})$.
+
+Write $G(v)$ for \eqref{dr} evaluated at physical time $v$.
+For $0\le s\le t$ put $u=Ss$ and
+$\bar G(s)=\int_0^1 G(u+r)\,\dd r$. Localize through $(t+1)S$.
+Fubini gives
+\[
+ \int_0^t(\bar G(s)-G(Ss))\,\dd s
+ =\frac1S\int_0^1\left(\int_{St}^{St+r}G(v)\,\dd v
+             -\int_0^rG(v)\,\dd v\right)\dd r .
+\]
+On a fixed localization, the integrated error from replacing this
+average by the original scaled-time integral is bounded by the two
+endpoint strips, each of width $S^{-1}$.  On the complement,
+\eqref{ui} and Cauchy--Schwarz bound the expected absolute error by
+$C_T$ times the square root of the complement probability.  The
+same argument removes a short initial scaled interval.
+
+At each fixed $s>0$, the maximal estimate for $H_N$ in the proof
+of Proposition \ref{bulk} gives $\sup_{0\le r\le1}H_N(u+r)=o_P(1)$
+on surviving paths. The projection oscillation estimate there gives
+$\sup_{0\le r\le1}|Z_i(u+r)-Z_i(u)|=o_P(1)$ on the same event.
+Thus we can replace $F_{\mathbf b}(u+r)$ by
+$f_\lambda(\mathbf Z(u))$ inside the average with error $o_P(1)$.
+Indeed, the remaining factors together are bounded on the localization.
+Only the minimum and its colour still vary in the leading term.
+Proposition \ref{bulk} now applies to the continuous
+deletion tests $(x-b_i)e^{x-b_i}$, extended by zero at $-\infty$
+and clipped above $K$. The clipping does not affect the prediction
+with probability tending to one on the localization, since
+$\log Z=B+\log(2\pi^2)+o_P(1)$ there at $u$.
+On the localization, the averaged drift
+differs in probability by $o(1)$ from
+\[
+ \frac A2 f_\lambda\sum_i p_i z e^{-b_i}(\log z-b_i)
+ =\pi^2 f_\lambda\sum_i\lambda_i z_i
+        \log(\lambda_i z/C_*).
+\]
+The right side extends continuously by zero at $z=0$ and is bounded
+for fixed positive $\lambda_i$.  Integrate the bounded localized
+error in expectation first.  Then remove the complement using
+\eqref{ui}.  No uniform integrability assertion at an individual
+split is used.
+
+\paragraph{Extraction of the forward law.}
+For every strictly positive integer vector $\lambda$, the preceding
+localization and \eqref{ui} give a common modulus of continuity up
+to an arbitrarily small error.  On a scaled interval of length
+$\delta$, the bound has the form
+$C_K\delta+C_T\Pr(\hbox{localization fails})^{1/2}$.
+Choose the failure tolerance first and then $\delta$.  A diagonal
+extraction gives uniform limits of all these expected products.
+If $t_N\to t>0$, then $St_N/L^{5/2}=L^{1/2}t_N\to\infty$.
+Apply Proposition \ref{bulk} after subtracting $h=B(0)$.
+In that frame $H_N(St_N)=o_P(1)$ and the total mass is tight
+and bounded away from zero in probability. Restoring the frame
+multiplies the total by $e^{\mu h}$ up to $o_P(1)$. This factor
+and its reciprocal are bounded. Each colour mass lies between
+zero and the total, so the vector is tight. By \eqref{convert}
+and localization of $B$, its Laplace transform differs from the
+expected product by $o(1)$. Indeed the survival probabilities on
+the positive half-line lie in $[0,1]$. On the negative half-line
+the continuation has absolute value at most $Ce^{-\mu L}$, since
+$(1+|x|)e^{\mu x}$ is uniformly bounded there for large $N$.
+Thus even outside the localization,
+\[
+ |F_{\mathbf b}|\le (1+Ce^{-\mu L})^N\le \exp(Cc_N/S).
+\]
+
+The positive integer transforms determine any such law.  Indeed,
+set $u_i=e^{-z_i}$.  They are the polynomial moments of the measure
+weighted by $\prod_i u_i$ on the closed cube.  Polynomial density
+determines that weighted measure.  Division on the open region
+$u_i>0$ recovers the original probability measure.  A finite
+subsequential mass law has total probability one there.  The same
+argument applies to the deterministic initial vector.
+
+Write $\rho_t$ for these limiting laws, with $\rho_0=\delta_{\mathbf z}$.
+For $t_j\to t\ge0$, take a subsequential limit of the images of
+$\rho_{t_j}$ on the compact cube. Continuity of the integer transforms identifies its
+weighted measure with that at $t$.  Division already recovers
+probability one, so no mass escapes to a zero face.  Thus the mass
+laws are weakly continuous, including at zero.  Bounded convergence
+in time now gives, initially for positive integer parameters,
+\begin{equation}\label{forward}
+ \rho_t(f_\lambda)=f_\lambda(\mathbf z)+
+       \int_0^t\rho_s(\calL f_\lambda)\,\dd s .
+\end{equation}
+In fact, fix any $\lambda_i>0$ and set $b_i=\log(C_*/\lambda_i)$.
+The integer tests already give weak convergence along the extracted
+subsequence at every positive time. Thus the endpoint expectations
+for these new translates converge by the same product bound and
+\eqref{convert}, including at the initial state. In the integrated
+drift, \eqref{gen} is bounded and continuous, so bounded convergence
+again applies after the averaging estimate. Taking expectations in
+\eqref{dr} now gives \eqref{forward} without further extraction.
+For $t_N\to t>0$ the same endpoint argument applies. The extra
+drift interval costs $O_K(|t_N-t|)$ on the localization, and
+\eqref{ui} controls its complement as before.
+
+\subsection{Inversion and uniqueness}
+
+On exponential tests the operator in \eqref{gen} is also
+\begin{align}
+ \calL f={}&\beta\,\mathbf z\cdot\nabla f+
+ \pi^2\int_0^\infty\sum_i p_i
+ \left[f(\mathbf z+rz\mathbf e_i)-f(\mathbf z)
+ -rz\one_{\{r\le1\}}\partial_i f(\mathbf z)\right]
+       \frac{\dd r}{r^2},\label{intgen}\\
+ &\beta=\pi^2(\log C_*+\gamma-1).\nonumber
+\end{align}
+For $a>0$, integration by parts gives
+\[
+ \int_0^\infty\frac{e^{-ar}-1+ar\one_{\{r\le1\}}}{r^2}\,\dd r
+ =a\left[-1+\int_0^\infty
+ \frac{\one_{\{r\le1\}}-e^{-ar}}r\,\dd r\right]
+ =a(\log a+\gamma-1).
+\]
+The last equality follows by scaling and
+$-\Gamma'(1)=\gamma$.  Substitution with $a=\lambda_i z$
+establishes \eqref{intgen}.
+
+We extend \eqref{forward} to the tests needed below.  For a twice
+continuously differentiable bounded function $h$ on the closed
+orthant, write
+\[
+ D(h)=\sup_{\mathbf x}\bigl(|h|+z|\nabla h|+z^2|\nabla^2 h|\bigr),
+ \qquad z=\sum_i x_i.
+\]
+Let $J$ denote the integral in \eqref{intgen}, including $\pi^2$.
+Along a jump segment the total mass is at least $z$.  Taylor's
+formula bounds its compensated part by $Cr^2D(h)$ for $r\le1$.
+For $r>1$ the two function values cost at most $2D(h)$.
+Consequently $\|Jh\|_\infty\le CD(h)$, and the same norm controls
+the radial drift.
+
+Take $h$ smooth with bounded support on the closed orthant.  With
+$u_i=e^{-x_i}$, the function
+$H(\mathbf u)=h(-\log u_1,\ldots,-\log u_d)/\prod_i u_i$
+extends smoothly by zero near each face $u_i=0$.  Approximate $H$
+in $C^2$ on the cube by polynomials $P_m$.  Then
+$e^{-z}P_m(e^{-x_1},\ldots,e^{-x_d})$ is a finite sum of allowed
+positive integer exponential tests.  Its error in $D$ tends to zero,
+since $(1+z^2)e^{-z}$ is bounded.  This proves the forward identity
+for $h$.
+
+For completeness, tensor Bernstein polynomials provide the $C^2$
+approximation.  A derivative of order at most two replaces sample
+values by the corresponding mesh-$1/m$ forward differences.  After
+multiplication by $m^{|\alpha|}$, each difference averages the
+corresponding derivative over successive mesh increments.  The
+remaining factorial multiplier tends to one.  The sampling points
+have independent binomial coordinates and mean squared distance
+$O_d(m^{-1})$ from $\mathbf u$, uniformly on the cube.  Uniform
+continuity of the derivatives proves convergence through the faces.
+
+Let $l=\log z$, let $g$ be a polynomial on the simplex, and take
+$h(\mathbf x)=z^{i\theta}g(\mathbf x/z)$.  Multiply by
+$\psi((\log z)/R)$, where $\psi$ is smooth, compactly supported,
+and equals one near zero.  Extend the product by zero at the origin.
+It vanishes in a neighbourhood of the origin for each fixed $R$.
+An absent colour causes no singularity: only the total mass occurs
+in the denominator.  The cutoff tests have uniformly bounded
+$D$ for $R\ge1$: derivatives of $\log z$ and $x_i/z$ cost at most
+$C/z$ and $C/z^2$ at orders one and two.  At each positive mass the
+values and first two derivatives eventually agree with those of $h$.
+After division by $r^2$, the jump bounds give the integrable majorant
+$C\min(1,r^{-2})$ independently of the state and $R$.  Apply dominated
+convergence first in $r$, then against $\rho_s(\dd\mathbf x)\,\dd s$.
+Each time marginal gives the origin probability zero.  Thus the forward
+identity holds for $h$.
+
+At a jump, write $y=\log(1+r)$ and $p=r/(1+r)$.  The proportions
+become $\mathbf p'_i=(1-p)\mathbf p+p\mathbf e_i$, with parent $i$
+chosen with probability $p_i$.  The mean linear change of the
+proportions is zero.  Also
+\[
+ \int_0^\infty\frac{\log(1+r)-r\one_{\{r\le1\}}}{r^2}\,\dd r=1.
+\]
+For this identity integrate by parts on each side of $1$: the jump
+of the numerator gives one, while the remaining logarithmic
+integrals are $-\log2$ and $\log2$.  Therefore the generator on
+$e^{i\theta l}g(\mathbf p)$ is $e^{i\theta l}$ times
+\begin{equation}\label{matrix}
+ i\theta v_*g+\pi^2\int_0^\infty
+ \left[e^{i\theta y}\sum_i p_i g(\mathbf p'_i)-g
+              -i\theta y g\right]\frac{\dd r}{r^2}.
+\end{equation}
+
+For a monomial of degree $n$, independently mark each factor with
+probability $p$.  Unmarked factors retain their colours.  Marked
+factors request one common parent colour, drawn from $\mathbf p$.
+Zero and one mark reproduce the original monomial after averaging.
+Two or more marks give zero for incompatible requested colours and
+otherwise replace their factors by one parent factor.  Hence the
+degree does not increase.  At zero the integrand in the monomial
+basis is $O_{n,\theta}(r^2)$, and at infinity it is
+$O_{n,\theta}(1+y)$.  The finite matrix is therefore well defined.
+Its integral equation has the unique matrix-exponential solution.
+Fourier uniqueness in $l$ determines the finite measures weighted
+by each polynomial $g$.  Polynomial density on the compact simplex
+then determines the joint law, without a moment assumption on $l$.
+
+For a check on the common clock, take $g=p_1p_2$.  The parent
+average changes it to $(1-p^2)p_1p_2$.  Relative to the scalar
+Fourier exponent, the additional exponent is
+\[
+ -\pi^2\int_0^1(1-p)^{-i\theta}\,\dd p
+ =-\frac{\pi^2}{1-i\theta}.
+\]
+At $\theta=0$ the pair rate is $\pi^2$.  Independent displacement
+and merger clocks instead give $-\pi^2$ at every $\theta$.
+
+Conversely, retain jumps $r\ge\delta$ in \eqref{jump}.  Add their
+log jumps, subtract their integrated log jump, and add drift $v_*$.
+Read the points backwards and independently mark each current block
+with probability $p$.  The Poisson series, including the uniform
+order of point times conditional on their count, gives the truncated
+matrix exponential.  The omitted centered displacement has variance
+at most $\pi^2t\delta$.  The probability of an omitted merger is at
+most $\pi^2t\binom n2\delta$. At each point draw fresh independent
+uniforms for all $n$ indices. Mark a block if the uniform at its
+least index is below $p$. The expected number of points in time $t$
+with at least two uniforms below $p$ is at most
+$\pi^2t\binom n2\int_0^1 p^2\,\dd p/p^2$.
+Only these finitely many points can change any partition.
+Removing the cutoff gives the stated joint
+experiment.  The finite matrices converge in norm, so their
+exponentials are continuous in elapsed time and initial proportions,
+including zero proportions.
+
+\subsection{Sampling and new labels}
+
+Let $c>0$ solve $(1+c)e^{-c}=1/2$, and put
+$m_0=\log(2\pi^2)+c$.  Call a state ready when, after recentering
+at $B$, its regularity constants are tight, $H_N\to0$, and its
+median tends to $m_0$.  These conditions depend only on gaps.  The
+coordinate identity gives total projection $2\pi^2+o_P(1)$ in that
+frame.  Each projection summand is bounded by
+$C(L-X)e^{-\mu(L-X)}$ on the strip and vanishes outside it.
+Consequently the maximum normalized particle projection tends to zero.
+
+Start a transition from deterministic ready states whose initial
+proportions tend to $\mathbf p$, and let its duration divided by $S$
+tend to $t>0$.  The profile and conversion give, in the initial
+frame,
+\[
+ B_{\rm end}=\log Z_{\rm end}-\log(2\pi^2)+o_P(1),\qquad
+ Q_{\rm end}=\log Z_{\rm end}+c+o_P(1).
+\]
+For the median use the limiting untilted tail, equal to one to the
+left of $\log Z$ and to $(1+y)e^{-y}$ at $\log Z+y$ for $y>0$.
+Apply the profile at $c\pm\epsilon$ and use tightness of $\log Z$.
+The empirical frequency of each inherited colour is its projection
+proportion plus $o_P(1)$: on $|\log Z|\le D$, use the profile at
+$-D-1$, then send $D$ to infinity.
+
+The end state is ready.  A bounded shift multiplies $H_N$ by a
+bounded factor, while smoothing on $[0,L/3]$ and the trivial negative
+tail bound give regularity after recentering.  The Lipschitz property
+of $D_L$ shows that shifting the projections, after removal of the
+common exponential factor, costs at most $C_DH_N$ in total absolute
+error.  Their sum stays bounded away from zero in probability.
+
+For a polynomial $g$ of degree at most $n$, let $K_t(\theta)g$ be
+the limiting expectation of the terminal polynomial multiplied by
+$e^{i\theta(Q_{\rm end}-Q_{\rm start})}$.  The initial total mass
+equals $2\pi^2+o(1)$ and the median relation cancels its logarithm.
+Thus $K_t(\theta)=e^{tA_\theta}$, where $A_\theta$ is the matrix
+in \eqref{matrix}.  The convergence is uniform on states with a
+fixed regularity bound and with $H_N$ and the median error bounded
+by a sequence tending to zero.  Otherwise choose violating states,
+extract convergent proportions on the compact simplex, and apply
+the deterministic transition and matrix continuity.  The same
+contradiction proves uniformity for durations converging to $t$ and
+for output readiness.  For random ready inputs choose a slowly
+decreasing error threshold and discard large regularity constants
+last.
+
+Fix the sample size $n$.  At each partition observation before the
+terminal sample, independently give each particle a uniform label in
+$\{1,\ldots,n\}$, independently across particles and times.  Append
+the label to the existing tuple.  If $a_j$ are normalized weights of
+particles with an old tuple $c$, the new mass for $(c,h)$ has
+conditional mean $\sum_j a_j/n$ and variance at most
+$\sum_j a_j^2/n$.  The denominator is the total over all tuples.
+The maximum particle weight tends to zero, so every new tuple mass
+equals the old mass divided by $n$, up to $o_P(1)$.  A union bound
+handles the fixed set of tuples.  No division by an old tuple mass
+is needed.
+
+Take the ordered union of observation times with $0$ and $T$.
+Products of terminal tuple frequencies describe an ordered sample,
+with error at most $\binom n2/N$ by coupling sampling with and
+without replacement.  Work backwards across the finite grid.  Each
+interval applies the corresponding matrix $K_t(\theta)$.  At a
+label boundary substitute $p_{(c,h)}=p_c/n$.  In the marking
+expansion, incompatible tuple requests give zero, and compatible
+merged requests retain one tuple.  Thus the substitution charges
+$1/n$ once per current block for its requested last label and then
+removes that label.  A merger requires agreement only of labels that
+have not yet been removed.
+
+To justify this recursion, start with the terminal draw monomial.
+Replace empirical frequencies by projection proportions using the
+profile at the last endpoint. The error tends to zero in $L^1$
+since the monomial is bounded. Suppose the remaining test at the
+right endpoint of an interval is a fixed polynomial in the proportions.
+Condition on the labelled population and its past at the left endpoint,
+after any new labels there. The Fourier factors for earlier intervals
+are measurable and have modulus one. By the Markov property and the
+uniform transition estimate, the conditional expectation of the current
+Fourier factor times the test equals $K_t(\theta)g$ up to $o(1)$ in
+$L^1$. Here $t$ is the interval length and $g$ the remaining polynomial.
+At a label boundary the variance bound above and uniform continuity
+justify the substitution in this new polynomial in $L^1$. The resulting
+test is again a fixed polynomial. The tower property thus adds only
+finitely many vanishing errors, without conditioning on future increments.
+This identifies all mixed
+Fourier transforms for the label experiment, including increments
+on both sides of a partition observation.
+
+Conditional on the unlabelled tree and sample, let $\pi$ be the
+true ancestor partition and $\sigma$ the equality partition of the
+labels at one observation.  Then
+\[
+ K(\pi,\sigma)=\one_{\{\pi\text{ refines }\sigma\}}
+                  \frac{(n)_{|\sigma|}}{n^{|\pi|}}.
+\]
+The numerator counts injections of the blocks of $\sigma$ into the
+labels.  In refinement order this matrix is triangular with positive
+diagonal.  Independent labels at $k$ observations give its $k$-fold
+tensor power.  This remains true after weighting by any bounded
+function of the unlabelled positions.  Invert the fixed matrix after
+taking limits of the label probabilities.  Fourier uniqueness gives
+the candidate displacement law on each true-partition event.
+Summing over partitions gives convergence of the unconditional
+characteristic functions to that of the Poisson construction.
+Hence the displacements are tight by the continuity theorem.
+Every joint subsequential limit has the identified transforms
+on the finite set of partition histories, which proves convergence.
+The terminal partition is discrete.
+For $T=0$ no earlier partition needs identification.
+
+Finally $\dd r/r^2=\dd p/p^2$.  A specified set of $j\ge2$ among
+$b$ blocks merges at rate
+\[
+ \pi^2\int_0^1p^{j-2}(1-p)^{b-j}\,\dd p
+ =\pi^2\frac{(j-2)!(b-j)!}{(b-1)!}.
+\]
+The equality follows by repeated integration by parts.  Joint
+survival tests for censored pair times are finite partition tests.
+They determine the limiting law on the compact cube, including any
+atom at the censoring horizon.
+
+\paragraph{Entry and the sine preparation.}
+For arbitrary starts begin Lemma \ref{entry} at $a_N-2L^{5/2}$.
+The waiting assumption makes this time nonnegative eventually.
+Choose its window index independently before the evolution, and
+condition at the selected endpoint only on the past and the index.
+The remaining physical duration to $a_N$ is between $L^{5/2}$ and
+$2L^{5/2}$. Apply Proposition \ref{bulk} with $t=0$ to the recentered
+state. Its conclusion and smoothing give readiness uniformly over
+these durations and regular states with the entry constant. Otherwise
+a deterministic violating sequence would contradict the proposition
+or the smoothing bound. Invariance gives readiness at zero by
+running the invariant gaps through the same preparation interval.
+Existence of the invariant gap law is a separate finite-$N$ input.
+
+For the independent sine density, the normalizer is
+$C_L=(1+k^2)/(k(1+e^{-L}))$. Since $(1-\mu)L=o(1)$, the factor
+$e^{(\mu-1)x}$ tends uniformly to one on the strip. Thus
+\[
+ \E H_N\le C_L L/L^3=O(L^{-1}),\qquad
+ \E Z=(1+o(1))\frac{2\pi C_L}{L^2}\int_0^L\sin^2(kx)\dd x\to1.
+\]
+Independence and the sine bound
+give
+\[
+ \operatorname{Var}Z\le
+ \frac{4\pi^2C_L}{NL^4}\int_0^L e^{(2\mu-1)x}\sin^3(kx)\,\dd x
+ =O(L^{-3}).
+\]
+Indeed $\sin(kx)\le\pi(L-x)/L$, $2\mu-1\ge1/2$, and
+$e^L/N=O(L^3)$. Thus $Z\to1$ in probability. To locate $B$ without
+assuming its tightness, put $b_0=-\log(2\pi^2)$. At the fixed shifts
+$b=b_0\pm\epsilon$ the coordinate sum $\sum_j q(X_j-b)$ tends in
+probability to $e^{\mp\epsilon}$, since $H_N\to0$ in probability.
+Monotonicity brackets $B$ between these shifts with probability
+tending to one. Thus $B\to b_0$ in probability.
+The density converges to $xe^{-x}$ by
+domination by $Cxe^{-x}$.  Binomial variance at $c\pm\epsilon$
+gives convergence of the median to $c$ before recentering.  At
+integers $j\le L/3$ the tail probability is at most
+$C(1+j)e^{-j}$.  Chebyshev bounds the probability that its empirical
+value exceeds twice this bound by $Ce^j/N$.  Summing over these
+integers and interpolating by monotonicity gives regularity after the
+bounded recentering.  This proves readiness at time zero.
+
+\paragraph{Comparison with Maillard.}
+Take odd $N$ so that the median ranks agree. With binary offspring,
+\cite[Theorem 1.1]{maillard} uses the same rate $1/2$, initial law
+and linear centering. Subtracting the initial median removes the
+constant $c$ above. The two clocks differ, and finite-dimensional
+convergence alone does not permit moving the observation times.
+Instead let $X_N(u)$ be the median displacement minus $\mu u$,
+$h=\log N$ and $b_N=(L/h)^3$. For bounded continuous $f$,
+\[
+ \int_0^T\E f(X_N(L^3t))\dd t
+ = b_N^{-1}\int_0^{b_N T}\E f(X_N(h^3s))\dd s.
+\]
+Since $b_N\to1$, replacing $b_N$ by one on the right costs $o(1)$.
+Dominated convergence identifies the integrated expectations of the
+two limits for every $T$. Stochastic continuity identifies their
+one-time laws, hence their laws as L\'evy processes. In particular,
+if $c_M$ denotes the drift in \cite[(1.2)]{maillard}, compensating
+only jumps of height at most one, then
+\[
+ v_*=c_M+\pi^2\int_1^\infty \frac{ye^y}{(e^y-1)^2}\dd y.
+\]
+
+\subsection{Founders at one point}\label{founders}
+
+Suppose all founders start at zero, and shift coordinates so that
+their common position is $x_0=3\log L$.  Set $T_L=L^{5/2}$ and
+$K=x_0-1$.  We first bound $B$ below throughout $[0,T_L]$ in
+probability.  Start $\lfloor\eta N\rfloor$ independent branching
+systems at $x_0$, killed at $K$ and at $L$.  Pair every lower
+particle with a different selected particle at least as far right.
+Use common Brownian increments and split clocks for pairs.  Restore
+the pairing in sorted order after events.  An extra upper split cannot
+decrease an upper rank.  A paired split preserves domination before
+the $N$ largest upper particles are kept, provided the lower count
+does not exceed $N$.  A lower absorption only removes a lower
+particle.  Thus rank domination holds until lower overflow.
+
+Write $a=L-K$.  By conjugating the branching heat equation, the
+expected density per founder at $y$ is
+$e^{\mu(x_0-y)}$ times the tilted Dirichlet kernel on $(K,L)$.
+Here $a/L\to1$ and its first exponent is nonpositive.  The kernel
+estimates give expected population at most $C(1+s)^{-3/2}$ for
+$1\le s\le L^2$ and at most $CL^{-3}$ afterwards. Indeed, writing
+$v=y-K$, the half-line reflection formula bounds the short-time
+kernel by
+\[
+ e^{k^2s/2}(2\pi s)^{-1/2} e^{-(v-1)^2/(2s)}(1-e^{-2v/s})
+ \le C v s^{-3/2}.
+\]
+For $s\ge L^2$, bound the two sines in mode $j$ by $j\pi/a$
+and $j\pi v/a$. The exponential factor is at most
+$e^{-(j^2-1)\pi^2/2}$, giving $Cv/L^3$ after summation.
+In both bounds the integral of $v e^{\mu(1-v)}$ is uniformly finite.
+For $s\le1$
+use the free kernel.  Integrating the birth rate through $T_L$
+gives at most $C$ births per founder in expectation.  For
+$\eta<1/2$, Markov's inequality bounds lower overflow by $C\eta$.
+The upper absorption is part of the lower process.  No upper-hit
+flux estimate is needed.
+
+For each lower particle set
+\[
+ h(y)=\frac{e^{\mu y}\sin(\pi(y-K)/a)}{NL^2},\quad
+ W(s)=\sum h(y),\quad
+ \rho=\frac{\pi^2/a^2-k^2}{2}.
+\]
+The branching generator sends $h$ to $-\rho h$, and $h$ vanishes
+at both absorbing boundaries.  Localization and the bracket bound
+below show that $e^{\rho s}W(s)$ is a martingale.  Its initial value
+tends to $\pi\eta$, and $\rho T_L=O(\log L/\sqrt L)$.
+
+The expected bracket through $T_L$ is $O(\eta T_L/L^3)$.  To see
+this, the bracket rate is the sum of $h'^2+h^2/2$, up to the
+bounded time factor.  On $y\ge3L/4$, the expected tilted measure in
+a unit interval is at most $C\eta(1+L-y)$.  For short times use the
+Dirichlet kernel bound
+\[
+ C(1+L-y)s^{-3/2}e^{-cL^2/s}
+\]
+and $e^{\mu x_0}\le CL^3$; for long times use the first-mode
+bound.  The multiplier from the squared weight is at most
+$Ce^{\mu y}(1+L-y)^2/(NL^6)$.  Sum the resulting geometric series
+from the top.  Below $3L/4$ this multiplier is exponentially
+small even after polynomial losses, while the expected total tilted
+mass is at most $C\eta L^3$ by free-kernel domination up to $L^2$
+and the first-mode bound afterwards.  These estimates also justify
+the martingale by localization.
+
+For fixed $\eta$, Doob's inequality gives
+$\inf_{s\le T_L}W(s)\ge\pi\eta/2$ with probability tending to one.
+Since $\sin(\pi(y-K)/a)\le C\min(y,L-y)/L$, we have $h(y)\le Cq(y)$.
+On no overflow, rank domination and monotonicity of $q$ give
+$\sum_jq(X_j)\ge c\eta$ throughout the interval.  The logarithmic
+derivative bounds for $q$ then bound $B$ below by a constant
+depending only on $\eta$.  First let $N\to\infty$ and then let
+$\eta\downarrow0$.  This proves the lower bound in probability.
+
+For the largest founder contribution, $B(0)=O(\log\log L)$ in
+these coordinates.  Choose $H=C\log\log L$ large enough that
+Lemma \ref{up} makes the stop at $B>H$ have probability $o(1)$.
+Use $\ell=L+H+4$ and the stopped projection $\widehat Z$ of the
+proof of Proposition \ref{bulk}, separately for each founder.
+Use the original fixed lower cutoff of \eqref{mean}, not the one
+above the stopped minimum. For $3L/4\le y\le\ell$ the initial contribution
+to the expected tilted mass on $[y,y+1]$ before stopping is at most
+\[
+ C L^3 x_0(1+\ell-y)
+ \begin{cases}
+ s^{-3/2}e^{-cL^2/s},&0<s\le L^2,\\
+ L^{-3}e^{C(1+H)T_L/S},&L^2<s\le T_L.
+ \end{cases}
+\]
+Indeed the initial tilted mass is at most $L^3$. Integrate the
+mixed kernel derivative from both endpoints for short times and
+use the sine series afterwards. For the cutoff source the corresponding
+bound is $C(1+\ell-y)$ times
+\[
+ \int_0^{L^2}s^{-3/2}e^{-cL^2/s}\,\dd s
+ +T_LL^{-3}e^{C(1+H)T_L/S}=O(1).
+\]
+Here the cutoff coordinate stays bounded, so the same mixed derivative
+controls the kernel and its first derivative in that coordinate.
+The bracket sum near the top thus costs at most
+$C(1+x_0)e^{\mu(H+4)}L^{-3}$ per unit time.
+Below $3L/4$ the total tilted mass is polynomial in $L$ by the
+upper stop and the definition of $B$. Summing the Brownian and birth bracket estimates over
+founders gives
+\[
+ \E\sum_i[ M_i]_{T_L}\le
+ C\frac{(\log L)^C}{\sqrt L}+o(1).
+\]
+The deletion-square contribution occurs in one founder at a time
+and is exponentially small by \eqref{bm}.  Each initial projection
+is $O((1+\log L)/N)$.  Its upper drift is at most
+$C(1+H)\widehat Z_i/S+C/S$.  Doob's inequality gives
+$\E\sum_i\sup_{s\le T_L}|M_i(s)|^2=o(1)$.  Gronwall's inequality
+then yields
+\[
+ \max_i\sup_{s\le T_L}\widehat Z_i(s)=o_P(1).
+\]
+
+At the entry endpoint let $b=B$.  On $-d\le b\le H$, remove the
+common factor $e^{-\mu b}$ from the projections after recentering.
+The total recentered sine projection tends to $2\pi^2$ by conversion
+in the $b$ frame.  Multiplication back by $e^{\mu b}$ gives a lower
+bound $\pi^2e^{-d}$ with probability tending to one.  On entry
+success, $H_N$ in the original frame is at most
+$e^H L^{-1/3}$ up to a fixed constant.  Changing sine length and
+translating the clipped arguments costs at most
+$C(1+H+d)H_N$ after summing absolute errors over founders. Indeed,
+the function $a\sin(\pi[x]_0^a/a)/\pi$ is uniformly Lipschitz in
+both arguments. Its derivative in $a$ on $0<x<a$ is
+$(\sin u-u\cos u)/\pi$ with $u=\pi x/a$. The normalization
+factor $(L/\ell)^3$ differs from one by $O((1+H)/L)$ and multiplies
+a function bounded by $C L$. The
+cutoff costs $O(L^{-3})$, because affected particles have bounded
+original position and the sine there is $O(L^{-1})$.  Hence the
+largest normalized founder projection tends to zero, first with
+fixed $d$ and then with $d\to\infty$.
+
+Assign independent uniform labels in $\{1,\ldots,n\}$ to the
+founders at zero and carry them to entry.  Conditional on founder
+weights, the variance of each label proportion is bounded by the
+largest normalized founder weight.  Each label therefore has
+proportion $1/n+o_P(1)$.  Entry regularity and $H_N=o_P(1)$ suffice
+for the first positive-time transition with Fourier parameter zero.
+Its elapsed time divided by $S$ tends to the first positive grid time.
+Thus founder labels act as a label boundary at time zero.  The same
+fixed-matrix inversion proves the last assertion of Theorem
+\ref{joint}.  This argument makes no displacement assertion from
+the coincident configuration.
+
+\section{Ancestry given the ranked paths}\label{memory}
+
+Include all splitting times and splitting ranks in the ranked history,
+but not the particle names. Conditional on this history, let $K_{t,s}$
+be the stochastic matrix whose row $i$ is the law of the ancestor rank
+at $s$ of rank $i$ at $t$. Rank one is the rightmost particle. Order newborn
+duplicates by an independent fair choice. Put
+\[
+ \Delta(K)=\max_{i,j}\frac12\sum_l|K_{il}-K_{jl}|.
+\]
+In the coupling used below for transport, at positive deterministic
+times the derivative along an initial interpolation follows the
+ancestral line almost surely at each interior parameter. Thus $\Delta$ bounds
+the difference between two conditional mean derivatives for initial
+perturbations in $[0,1]$.
+
+\begin{theorem}[Uniform loss of ancestral information]\label{forget}
+There exists $\rho<1$ such that for all sufficiently large $N$, every
+initial configuration and every integer $j\ge1$,
+\[
+ \E\Delta(K_{jS,0})\le \rho^j.
+\]
+In fact, for every fixed $v>0$,
+\begin{equation}\label{instant}
+ \lim_{N\to\infty}\sup_{\rm starts}\E\Delta(K_{vS,0})=0.
+\end{equation}
+In particular the bound is uniform over pairs of ranks chosen after
+viewing all the ranked paths.
+\end{theorem}
+
+\begin{proof}
+We first prove the conditional composition and ordering properties.
+Fix a finite horizon. The splits can be generated by a rate $N/2$ clock
+and independent uniform choices of the splitting rank. Condition on
+this schedule. Between splits use independent Brownian increments from
+the ranks at the start of the segment. At a split, duplicate the parent
+rank and delete the last rank. The resulting backward rank map is
+nondecreasing, including when the last rank splits.
+
+Insert finitely many cuts, including the split times. The law of each
+piece factors into the law of its ranked path and the conditional law
+of its name assignment given that path. The next piece starts from the
+ranked endpoint and uses fresh increments. Multiplying these conditional
+laws shows that, given the complete ranked history, the hidden maps of
+the pieces are independent. Their one-lineage matrices therefore
+multiply. The same assertion holds simultaneously for a countable family
+of such cuts. The cuts can depend on the split schedule and on independent
+auxiliary randomness. This statement does not assert independence of two
+lineages within one piece.
+
+We next prove the ordered-minor property without discarding approximate
+matchings. On a Brownian segment starting at a positive time, there is
+almost surely no triple collision. For three particles, the two
+differences form a nonsingular linear transform of a standard planar
+Brownian motion. For that standard motion, started at radius $r>0$, the
+probability of hitting radius $\varepsilon$ before radius $R$ is
+$\log(R/r)/\log(R/\varepsilon)$. Send $\varepsilon$ to zero and then
+$R$ to infinity. Split endpoints have at most a double tie almost surely.
+Thus, on each compact segment, the minimum span of three consecutive
+ranks is positive. For $N=2$ no triple condition is needed.
+
+Include the segment endpoints and all dyadic subdivisions in a countable
+family of cuts. By uniform continuity, on every sufficiently fine
+subdivision, the gaps that vanish in any one cell form disjoint adjacent
+pairs. Otherwise two adjacent gaps would vanish in that cell and a
+triple span would be arbitrarily small. The gaps that touch zero are
+observable from the ranked path. On such a cell, continuity prevents
+exchange across every other gap. To avoid selecting a stopping time
+with future information, fix two adjacent starting ranks in advance.
+Swap the increments of their two particles after their first meeting
+in the cell, doing nothing if they never meet there.
+The strong Markov property preserves the law, the ranked path, and the
+other pairs' terminal assignments. On the observable event that the
+touching gaps are disjoint and include this gap, the two particles
+stay in these two ranks as a set. They meet and their terminal
+assignments reverse. The Brownian endpoint before any split has
+distinct positions almost surely.
+This also applies to a pair tied at the cell's initial endpoint. Invariance
+under each separate swap gives independent fair assignments for the
+disjoint pairs conditional on the ranked cell. Singleton assignments are
+fixed. These identities hold for all deterministic cells on one
+full-measure set, before the sufficiently fine subdivision is selected.
+
+The conditional one-lineage matrix of such a cell is block diagonal,
+with singleton blocks and blocks whose four entries are $1/2$. Every
+two-by-two ordered minor is nonnegative. The same holds for a split map.
+Cauchy--Binet proves the property for their product and hence for every
+segment beginning at a positive time. Initial ties of any multiplicity
+need only be handled by a stochastic matrix before the first positive
+cut. We use ordered minors only after a positive cut. If $p$ and $q$
+are two rows of such a matrix with $p$ above $q$, then
+$p_iq_j\ge p_jq_i$ for $i<j$. Cross multiplication shows, also in the
+presence of zeros, that $p_i-q_i$ cannot be strictly negative before it
+is strictly positive. Their total variation distance is therefore the
+largest difference on a prefix of ranks. The probability of ancestry in
+an upper rank prefix is nonincreasing down the current ranks.
+
+We now prove a short-block estimate. Put
+\[
+ \delta=(\log L)^{-4},\qquad a=\delta S,\qquad
+ r_-=\frac{\sqrt\delta}{100},\quad
+ r_+=\frac{\delta^{1/3}}{100},\quad \epsilon=\delta^2.
+\]
+In particular $L^2=o(a)$ and $L^{5/2}=o(a)$. We prove the stronger
+shrinking-block estimate
+\[
+ \sup_{\rm starts}\E\Delta(K_{5a,0})\le1-c\sqrt\delta
+ \quad\text{for all sufficiently large }N.
+\]
+The scale matters. Each block saves only order $\sqrt\delta$, but
+there are order $1/\delta$ blocks per unit of scaled time. Their
+product will absorb even the cost of a spatial diameter of order $L$.
+
+Choose the entry time $\sigma$ from the finite independent list in Lemma
+\ref{entry}. On entry recenter at the current $B$ and measure subsequent
+times from $\sigma$. Entry fails with probability $o(1)$, uniformly in the
+starting configuration after averaging over the independent index. Do
+not require this estimate for each index. Choose fixed $H$ and then
+$K>2H+C_R+1$. Lemmas \ref{up}--\ref{down} and the regular-start part of
+Lemma \ref{smooth}, applied with horizon $S$ from $\sigma$, make the combined
+probability of entry failure, $|B|>H$, $m>K$, or smoothing failure less
+than a prescribed small constant. Here $4a\le S$ for large $N$. All
+subsequent mean and martingale estimates stop at the first exit from
+$|B|\le H$, $m\le K$. The stopped driving martingales include their
+stopping jumps. We discard failed paths only after taking expectations.
+We never condition a martingale on survival.
+
+We first obtain central mass and an upper mass bound from the full
+population. Set $\ell=L+H+4$ and take a smooth cutoff $\chi$ that is
+zero below $K+1$ and one above $K+2$. Define
+\[
+ W_n(u)=L^{-2}\left\langle\nu_u,
+       \chi\sin(n\pi\,\cdot/\ell)\right\rangle.
+\]
+Deletion does not affect this test before the stop. Its linear drift is
+$-((n\pi/\ell)^2-k^2)W_n/2$, and the cutoff drift is bounded by
+$Cn/S$. Indeed the tilted mass in the fixed cutoff region is bounded,
+and the sine and its derivative there are $O(n/L)$. The coordinate
+weight gives $|W_n|\le Cn$. It also gives $W_1\ge c$ at time $L^2$ on
+the surviving event, except with probability $o(1)$. For the last claim,
+$\sum q(X_i)\ge e^{-2H}$ on $|B|\le H$; the clipped sine is dominated
+by a constant multiple of the first sine on $(0,\ell)$, apart from the
+constant term in $q$ and the cutoff region. Their contribution is
+$O(H_N+L^{-3})$, and \eqref{mean} gives
+$\E[\one_{\{L^2<\tau\}}H_N(L^2)]=O(L^{-1})$.
+
+For $u\ge L^2$, \eqref{brack} and \eqref{mean} bound the expected
+pre-stop bracket rate of $W_n$ by $Cn^2/S$. In detail, at distance $z$
+below $\ell$ the normalized sine and its derivative are bounded by
+$Cn(1+z)/L^3$. Summing the unit-bin bound gives
+\[
+ \frac{Cn^2e^{\mu\ell}}{NL^6}
+ \sum_{j\ge0}(1+j)^3e^{-\mu j}\le\frac{Cn^2}{S}.
+\]
+Below a fixed fraction of $L$ the coordinate bound and the exponential
+weight give a smaller contribution. Over $[L^2,4a]$ the forcing costs
+$Cn\delta$. Doob's inequality and integration by parts against the
+monotone exponential propagator bound the expected supremum of the
+stochastic convolution by $Cn\sqrt\delta$. The first mode has bounded
+growth, while modes $n\ge2$ decay at rate at least $cn^2/L^2$.
+
+Test at $2a$ against a fixed smooth nonzero bump taking values in $[0,1]$ and supported
+in $(1/4,1/2)$ after scaling space by $L$. Its first sine coefficient
+is bounded below and $\sum n|a_n|<\infty$ uniformly in $N$. The higher
+initial modes cost $O(e^{-c\delta L})$. The forcing and noise tend to
+zero. Hence the normalized tilted mass on this central bump exceeds a
+fixed $c_0>0$, apart from an $o(1)$ error on surviving paths. Split the
+ranks at the first prefix containing half this mass. The largest single
+normalized contribution is at most $e^{\mu L/2}/(NL^2)=o(1)$, so each
+side receives at least $c_0/3$. Use a fixed threshold on failure and give
+the two groups different inherited colours.
+
+Fix a smooth nonzero $0\le\psi\le1$ supported in $(1/3,2/3)$. Consider
+the tests $g(x)=\psi(x/r_-)$, $\psi((1-x)/r_+)$ and
+$\psi(x/\epsilon)$. Write $r$ for the width of the test. We prove that,
+with total probability at least $3/4$ after including all requirements
+below, both colours satisfy throughout $[3a,4a]$
+\begin{equation}\label{both}
+ L^{-2}\langle\nu_i,g(\cdot/L)\rangle\ge cr^2.
+\end{equation}
+Start at $2a$ with the central particles of each colour, and kill their
+descendant trees at first exit from $(K,L-D)$, where
+$D=(\log L)^2$. Before the stop these are literal subtrees. Put
+$J=L-D-K$ and
+\[
+ V_n=L^{-2}\left\langle\nu_i^{\rm kill},
+       \sin(n\pi(\cdot-K)/J)\right\rangle,
+ \qquad \lambda_n=\frac{(n\pi/J)^2-k^2}{2}.
+\]
+The drift is $-\lambda_nV_n$. There is no boundary jump because the
+sine vanishes at the killing boundaries. For large $N$, $\lambda_1>0$.
+The first mode at $2a$ is at least a fixed positive constant for each
+colour, since the first sine is bounded below on the central support.
+The coordinate weight bounds all initial $|V_n|$ by a fixed constant.
+
+The expected pre-stop bracket over an interval of length at most $2a$
+is bounded by
+\begin{equation}\label{mn}
+ C_{H,K}n^2(1+D)e^{-\mu D}.
+\end{equation}
+To see this, use the full population to dominate the killed trees and
+apply \eqref{mean} at elapsed times at least $L^2$ after entry. At
+$y=L-D-z$, the normalized sine and its derivative are at most
+$Cn(1+z)/L^3$. The unit-bin mean is $O(1+D+z)$. Summation gives
+$\sum_{z\ge0}(1+z)^2(1+D+z)e^{-\mu z}=O(1+D)$, and $S$ cancels
+the remaining factor $L^{-3}$. This calculation uses the pre-stop
+indicator, not a conditional distribution given survival.
+
+For each test the sine coefficients on $(K,L-D)$ satisfy
+\[
+ |a_n|\le Cr(1+nr)^{-4},\qquad cr^2\le a_1\le Cr^2.
+\]
+The support remains inside the interval because $D+K=o(rL)$ even for
+$r=\epsilon$. The first inequality follows from support length and four
+integrations by parts. The second follows from the linear behavior of
+the first sine at the relevant endpoint. On $[3a,4a]$ the higher initial
+modes, divided by $r^2$, cost at most $Ce^{-c\delta L}/r^3=o(1)$.
+Moreover $2a\lambda_1=O(\delta(D+K))=o(1)$. Multiply by
+$e^{\lambda_1(u-2a)}$ and integrate by parts in each stochastic
+convolution. Doob's inequality, \eqref{mn}, and
+$\sum n|a_n|\le C/r$ bound the expected supremum of the noise divided
+by $r^2$ by
+\[
+ C\frac{\sqrt{1+D}e^{-\mu D/2}}{r^3}=o(1).
+\]
+The bound is uniform over the three widths. It proves \eqref{both} for
+both colours, with additional failure $o(1)$.
+
+We also need observable upper bounds for the first two tests. For the
+lower test, integration by parts in $\nu=\mu U-\partial_xU$ and the
+smoothing estimate give $L^{-2}\langle\nu,g(\cdot/L)\rangle\le Cr_-^2$.
+For the upper test, expand on $(0,\ell)$ using the full modes $W_n$.
+The first coefficient is $O(r_+^2)$, and the higher modes after time $a$
+cost $O(e^{-c\delta L}/r_+)$. The cutoff and stochastic errors have
+expected supremum at most $C(\delta+\sqrt\delta)/r_+$ by the bounds
+above and $\sum n|a_n|\le C/r_+$. Thus, by Markov's inequality, the
+upper test is at most $C\delta^{1/6}L^2$ throughout $[3a,4a]$, with
+an arbitrarily small prescribed fixed failure probability by increasing
+$C$. Fix that constant before taking $N$ large.
+
+We next show that every ancestral path reaching $4a$ visits
+$(r_-L,(1-r_+)L)$ during $[3a,4a]$, with an additional $o(1)$ failure
+on the preceding event. The third test gives at each time in that
+interval at least $N e^{-2\epsilon L}$ particles above zero. Indeed its
+lower mass bound gives at least $c\epsilon^2L^2N e^{-\epsilon L}$
+particles there, which is larger for large $L$.
+
+Let $h=10\epsilon L$. At every integer $j\in[3a,4a]$, extend all $N$
+particles as independent free trees until $j+h+3$, coupling selection
+by pruning. A deleted tree never reenters. The expected number of free
+paths is $Ne^{(h+3)/2}$. Reflection and the first-moment bound give
+\[
+ \Prob\{\text{some path oscillates by more than }r_-L/3\}
+ \le4N\exp\left((h+3)/2-\frac{r_-^2L^2}{128(h+3)}\right).
+\]
+The deterministic drift is included in this bound for large $L$.
+The exponent dominates $\log N$ because $r_-^2/\epsilon\to\infty$.
+The independent geometric family sizes from the positive particles have
+mean total at least $Ne^{3\epsilon L}$ and relative variance at most
+$e^{2\epsilon L}/N$. Thus their total exceeds $N$ at $j+h$, apart from
+probability at most $4e^{2\epsilon L}/N$. These bounds hold given the
+state at $j$, whenever its positive count is sufficient. Summing over
+$O(S)$ integer starts still gives $o(1)$. These extensions need not
+be independent across starts. For each start retain the actual selected
+paths and supply fresh free trees at deletions.
+
+On the complementary event a descendant of a positive particle is
+deleted by $j+h$. At that deletion the minimum is above $-r_-L/3$.
+Every later surviving line descends from a particle present at deletion,
+and the oscillation bound keeps it above $-r_-L$ until $j+h+3$. Taking
+$j=\lfloor t-h\rfloor$ covers every $t$ in the final half of $[3a,4a]$.
+
+A line that avoids the open middle during that half-interval must stay
+in one of the closed strips $[-r_-L,r_-L]$ or
+$[(1-r_+)L,L+H+1]$. The lower strip has at most $N$ founders. The
+upper strip has at most $e^{2r_+L}$ founders, since $B\le H$ and the
+$q$-weight of each such particle bounds their number. Enlarge the
+strips by a negligible amount to handle closed endpoints. A free tree
+started in a strip of width $w$ has at most
+\[
+ C\exp\left(w+\frac{k^2-\pi^2/w^2}{2}v\right)
+\]
+expected descendants confined there for time $v=a/2$. This follows by
+conjugating the drifted Dirichlet heat kernel and integrating its sine
+series, using $v/w^2\to\infty$. Here $w\le2rL+O(1)$. The negative
+exponent dominates the logarithm of the founder count and the drift
+cost: $\delta/r_-^2=10^4$ and $\delta/r_+^3=10^6$. The remaining
+exponents are at most $-cL$ and $-c\delta^{1/3}L$, respectively.
+Apply this estimate at the midpoint without conditioning on the later
+minimum bound. Markov's inequality proves the visit assertion.
+
+Choose the fixed localization and upper-test constants so that the
+combined good event $G$ has probability at least $3/4$ for large $N$.
+Condition on the independent entry index and the entire ranked history.
+At least half these histories have conditional probability of $G$ at
+least $1/2$. On such a history the total upper bounds hold, since they
+are observable. At every rational time in $[3a,4a]$, the conditional
+expected mass of each colour in each test is at least half its lower
+bound on $G$. The upper-group probability is monotone down the ranks.
+In detail, let $w_j$ be the observed nonnegative weights in the lower
+test and $p_j$ the upper-group probability at the cut. For a middle
+rank $i$, every positive weight has $j>i$. Hence
+\[
+ p_i\sum_j w_j\ge\sum_j w_jp_j\ge c r_-^2L^2,
+ \qquad \sum_jw_j\le C r_-^2L^2.
+\]
+This bounds $p_i$ away from zero. For the upper test all positive
+weights have $j<i$. Applying the same argument to $1-p_j$ gives a lower bound
+$cr_+^2/\delta^{1/6}=c\sqrt\delta$ for the other colour there. The
+assertions hold simultaneously at the countably many cuts.
+
+For a terminal rank, trace its conditional backward chain on increasing
+finite sets of these rational cuts, and stop at its first middle visit.
+On $G$ continuity of the ancestral position gives a visit at a rational
+cut. Thus the conditional probability of a visit tends to at least
+$1/2$. At the finite stopping index, conditional composition gives the
+row from that cut back to $2a$. We do not condition the chain transition
+on $G$. Each terminal row consequently gives mass at least
+$c\sqrt\delta$ to each side of the threshold at $2a$.
+For a prefix inside the upper group, the larger of two row probabilities
+is at most $1-c\sqrt\delta$. For a longer prefix, the smaller is at
+least $c\sqrt\delta$. The prefix identity for ordered minors therefore
+gives
+\[
+ \Delta(K_{\sigma+4a,\sigma+2a})\le1-c\sqrt\delta
+\]
+on at least half the histories.
+
+It remains to relate this random interior segment to the fixed endpoint.
+For every index in the finite independent list, $\sigma+4a\le5a$ for large
+$N$. On a common full-measure set conditional composition gives
+\[
+ \Delta(K_{5a,0})\le\Delta(K_{\sigma+4a,\sigma+2a}).
+\]
+Both padding matrices are stochastic. The full-block conditional matrix
+does not change when the independent index is disclosed. Average first
+over the index and then over the process. This proves the shrinking-block
+estimate. No estimate for the unused terminal time is required.
+
+For stochastic matrices, $\Delta(PQ)\le\Delta(P)\Delta(Q)$. Indeed
+$\Delta(P)$ is the largest oscillation of $Pf$ over $0\le f\le1$.
+Apply this to $Qf$, subtract its minimum and divide by its oscillation,
+with the constant case immediate. For duration $vS$, partition into
+$m=\lfloor v/(5\delta)\rfloor$ deterministic blocks and a remainder.
+Each block diameter depends on its ranked segment. Conditional on the
+past at its left endpoint, the shrinking-block estimate holds for every
+starting configuration. Integrating the last factor first and repeating gives
+\[
+ \sup_{\rm starts}\E\Delta(K_{vS,0})
+ \le(1-c\sqrt\delta)^{\lfloor v/(5\delta)\rfloor}.
+\]
+This tends to zero for each fixed $v>0$. For integer $j\ge1$, one
+threshold on $N$ gives the bound $\rho^j$ with, for example,
+$\rho=1/2$. The bound is pointwise in the selected pair after the
+history is observed. This proves the theorem.
+\end{proof}
+
+\subsection{The time to a common ancestor}\label{pair}
+Equal posterior marginals alone do not imply a merger. We use independent
+colours to bound actual distinct ancestors.
+
+\begin{prop}\label{pairprop}
+Let $R_{t,s}$ be the largest, over all pairs of different ranks at $t$,
+of the conditional probability given the ranked history that their
+ancestors at $s$ differ. Uniformly over starting configurations,
+for all large $N$ and integers $j\ge1$,
+\[
+ \E R_{jS,0}\le C e^{-cj}.
+\]
+In gap equilibrium a fixed uniform sample has joint convergence of all
+moments of its pairwise ancestral times divided by $S$ to the moments
+of the coalescent in Theorem \ref{joint}.
+\end{prop}
+
+\begin{proof}
+Use scaled times in this proof. Give independent fair bits to the ranks
+at time 1. At time 2 draw one uniform particle independently and call
+its bit the reference bit. Let $P$ and $Q$ be the fractions of ones at
+times 2 and 3. By the marked transition law in Section \ref{marked},
+uniformly over initial states after the wait, their limits satisfy
+$\E[Q\mid P]=P$ and $2\E[P(1-P)]=e^{-\pi^2}/2$. These identities are
+the degree-one and two-draw equations. Indeed, the limiting fraction
+starts at $1/2$ and is a martingale. A mark of fraction $p$ at state
+$x$ sends the fraction to $(1-p)x+pI$, with $I$ Bernoulli of mean $x$.
+Thus the conditional mean of $x(1-x)$ after the mark is
+$(1-p^2)x(1-x)$. The decay rate is
+$\int_0^1 p^2\pi^2p^{-2}\,dp=\pi^2$.
+Given the two bit populations,
+independent uniform draws disagree with probability $P(1-Q)+(1-P)Q$.
+Its limiting expectation is $2\E[P(1-P)]$. Therefore the probability that
+the reference bit differs from the bit of an independent uniform
+particle at time 3 tends to $e^{-\pi^2}/2$. Uniformity means that the
+same limit holds along every sequence of initial configurations.
+
+Select the pair attaining $R_{3,0}$ by a fixed rule from the ranked
+history, before inspecting the bits or assignments. Conditional on
+the history and all assignments, distinct ancestors at time 1 have
+different bits with probability $1/2$. Survival back to time 0 implies
+distinct ancestors at time 1. Hence $\E R_{3,0}$ is at most twice the
+probability that the selected terminal bits differ.
+
+Now retain the ranked history and the reference draw, but condition on
+assignments and bits only through time 2. By segment independence the
+last interval still has backward kernel $K_{3,2}$. For either selected
+rank, its conditional chance of
+having the nonreference bit is at most the conditional expectation of
+the fraction of nonreference bits at time 3 plus $\Delta(K_{3,2})$.
+This compares a row with the uniform average of all rows. A union bound
+therefore gives
+\[
+ \E R_{3,0}\le
+ 4\Prob\{\text{reference and uniform terminal bits differ}\}
+ +4\E\Delta(K_{3,2}).
+\]
+The first term tends uniformly to $2e^{-\pi^2}$ and the second tends
+uniformly to zero by \eqref{instant}. Thus for all large $N$ the
+left side is at most $1/2$.
+
+Given ranked segments, the backward transitions of an ordered pair,
+killed when the two ancestors merge, compose by the same conditional
+independence used above. Their maximum row sums are submultiplicative.
+At each deterministic cut the expectation of the next three-block
+maximum is at most $1/2$ for every initial state. Integrating successively
+gives $\E R_{jS,0}\le2^{-\lfloor j/3\rfloor}$, which proves the first
+assertion with fixed positive $C,c$.
+
+Extend the stationary gap process and its reproduction assignments to
+negative times by consistency of stationary finite intervals. For a
+sample of fixed size $n$, the probability that some pair still has
+distinct ancestors after $j$ blocks is at most
+$\binom n2 2^{-\lfloor j/3\rfloor}$. This gives uniform integrability
+of every fixed power of the maximum pair time. The finite-horizon
+convergence in Theorem \ref{joint} gives convergence of censored pair
+times. Remove the censoring with this tail bound. Products of fixed
+powers are dominated by a power of the maximum, so all mixed moments
+converge as stated.
+In particular $\E T_2/S\to1/\pi^2$, the mean of the limiting
+exponential time for a pair. Theorem~\ref{transport} gives
+$S D_N\to\pi^4/3$. Multiplying gives $D_N\E T_2\to\pi^2/3$.
+\end{proof}
+
+In particular, for the time $T_n$ back to the common ancestor of a
+uniform sample of $n$ in equilibrium,
+\begin{equation}\label{physratio}
+ \frac{\E T_2}{S}\to\frac{1}{\pi^2},\qquad
+ \frac{\E T_3}{\E T_2}\to\frac54,\qquad
+ \frac{\E T_4}{\E T_2}\to\frac{25}{18}.
+\end{equation}
+Stone \cite{stonegene} also states both ratios. His companion
+file \cite{stonetail} uses the uniform pair tail to pass to means.
+In units of the limiting mean pair time the total merger rate with $b$
+blocks is $b-1$, and the rate of a merger of size $j$ is
+$b/[j(j-1)]$. Write $t_b$ for the limiting mean in these units.
+Conditioning on the first merger gives $t_1=0$, $t_2=1$ and
+\[
+ t_b=\frac{1}{b-1}\left(1+\sum_{j=2}^b\frac{b}{j(j-1)}t_{b-j+1}\right).
+\]
+Thus $t_3=1/2+(3/2)/2=5/4$ and
+$t_4=1/3+(2(5/4)+(2/3)\cdot1)/3=25/18$.
+Together with Theorem \ref{transport}, this gives the displacement and
+ancestry relation
+\[
+ D_N\,\E T_2\longrightarrow\frac{\pi^2}{3},
+\]
+proposed in \cite[arXiv v1, (25) and (95)]{bdgene}, with variance per unit time as the diffusion
+convention.
+
+\section{Predicting ancestry from the median}\label{postproof}
+
+We prove Theorem \ref{posterior} in scaled time, after any initial
+wait in the joint regime. Append independent uniform labels from
+$\{1,\ldots,n\}$ to each particle's inherited colour at each of the
+$k$ observation times strictly before $T$. Initially there is one
+colour. At $T$ the sample partition is deterministic. We first predict
+a specified word of $n$ terminal colours. Two issues arise. The observer
+knows the sampled ranks, and the median reveals a jump size but not the
+colour of its parent.
+
+\subsection{Disclosing the sampled ranks}
+For a step $[s,t]$ without an interior label assignment let $P_s,P_t$
+be the population frequencies after any assignment at $s$ and before
+any assignment at $t$. Write $\mathcal C_s$ for the entire ranked
+history $\HH$ through $T$ together with all assignments of names and
+labels through $s$. For every fixed step of positive length,
+\begin{equation}\label{condmean}
+ \E\max_j\left|\Prob\{j\text{ at }t\text{ carries }i\mid
+ \mathcal C_s\}-P_s(i)\right|\longrightarrow0 .
+\end{equation}
+Indeed, for $0<b<t-s$, every row back to $s$ is a mixture of rows
+from $s+b$ back to $s$. On the set of ranks carrying $i$ at $s$,
+their uniform average gives $\E[P_{s+b}(i)\mid\mathcal C_s]$.
+Thus the left side of \eqref{condmean} is at most
+\[
+ \E\Delta(K_{s+b,s})+\E|P_{s+b}(i)-P_s(i)|.
+\]
+Conditional Jensen gives the second term. This removes the future
+ranked history before we use the marked transition law. The first
+term tends to zero by Theorem \ref{forget} for each fixed $b$.
+To use Section \ref{marked}, note that at a positive step endpoint
+the profile identifies empirical and projection frequencies up to
+$o_P(1)$. Appending a label preserves this agreement: conditional
+variances are bounded by $1/N$ for empirical frequencies and by the
+largest normalized weight for projections. At time zero the old
+vector has just one entry, so no initial coloured profile is needed.
+Apply the transition before conditioning on future ranks, with $b$
+fixed. The limiting second moment of
+$P_{s+b}(i)-P_s(i)$ is
+\[
+ (1-e^{-\pi^2 b})\E[x_i(1-x_i)],
+\]
+where $x$ is the limiting starting vector. Indeed a single draw has
+mean $x_i$, and two draws request one common colour with probability
+$1-e^{-\pi^2 b}$. Send $b$ to zero. This proves \eqref{condmean} and
+in particular $\E[P_t-P_s\mid\mathcal C_s]\to0$ in $L^1$.
+
+Choose $b>0$ so that the final interval $[T-b,T]$ contains no
+assignment. Condition on $\mathcal C=\mathcal C_{T-b}$. Let $X_j$
+indicate colour $i$ at terminal rank $j$, write $m_j=\E[X_j\mid
+\mathcal C]$, and let $d_{jl}$ be the conditional probability of
+a common ancestor at $T-b$. Then
+\[
+ \E[X_j X_l\mid\mathcal C]\le m_j m_l+d_{jl}.
+\]
+Start from the known assignment and propagate this inequality forward
+on the disjoint-pair cells in the proof of Theorem \ref{forget}.
+For two members of an exchange pair the joint product and $d_{jl}$
+do not change. An exchange with probability $q$ increases the product
+of means by $q(1-q)(m_j-m_l)^2$. For distinct pairs all three terms
+use the same independent mixtures. Duplication and deletion select
+the inequality for the two parents, or give $d_{jl}=1$ for a common
+parent. This last bound also covers the diagonal.
+
+Take two independent copies conditional on $\mathcal C$. Let $Z_i$
+be the fraction of ranks carrying $i$ in both. Squaring the preceding
+bound and using $0\le m_j,d_{jl}\le1$ gives
+\[
+ \E[Z_i\mid\mathcal C]=N^{-1}\sum_j m_j^2,\qquad
+ \V(Z_i\mid\mathcal C)\le 3N^{-2}\sum_{j,l}d_{jl}.
+\]
+The expected upper bound tends to $3(1-e^{-\pi^2 b})$ by Theorem
+\ref{joint}, since the diagonal costs at most $3/N$. Thus by
+\eqref{condmean}, $Z_i-P_{T-b}(i)^2$ tends to zero in $L^1$ as
+$N\to\infty$ and then $b\downarrow0$.
+
+For the word $(i_1,\ldots,i_n)$ put $f(x)=\prod_l x_{i_l}$.
+Let $R$ be its probability given $\mathcal C,J$. Averaging $R$ and
+$R^2$ over $J$ gives the conditional expectations given $\mathcal C$
+of $f(P_T)$ and $f(Z)$, respectively, up to $\binom n2/N$. Indeed
+the two copies share the sampled ranks, and this error bounds repeats
+in independent draws. These expectations differ from $a=f(P_{T-b})$
+and $a^2$ by terms tending to zero in $L^1$ in the same limits.
+Here we used the frequency second moment above for the last interval.
+Expand $\E(R-a)^2$ to see that it tends to zero. Project onto
+$(\HH,J)$ and replace $a$ by $f(P_T)$ with the same limiting error.
+Since $J$ is independent of the assignments and history, the word
+probability given $(\HH,J)$ differs from $\E[f(P_T)\mid\HH]$ by
+$o(1)$ in $L^1$. Neither expression now depends on $b$.
+
+\subsection{The short-time jump law}
+Write $\nu$ for the image of $\pi^2\dd r/r^2$ under $w=\log(1+r)$.
+Put $p(w)=1-e^{-w}$ and $v_i(x,w)=x+p(w)(e_i-x)$ for $w>0$.
+Let $(y,z)$ be the displacement and terminal frequencies in the
+limiting marked transition of duration $u$ from $x$. A single jump
+places $z$ at one of the vertices $v_i(x,y)$. To measure deviations
+from this description, weight the transition by its squared change:
+\[
+ H_x(y,z)=|z-x|^2+1-e^{-y^2},\qquad
+ \lambda_{u,x}=u^{-1}H_x\,\calL_x(y,z).
+\]
+As $u\downarrow0$ and $x\to x_0$, these finite measures converge
+weakly to
+\begin{equation}\label{weightedjump}
+ \nu(\dd w)\sum_i (x_0)_i H_{x_0}(w,v_i(x_0,w))
+       \delta_{v_i(x_0,w)}(\dd z).
+\end{equation}
+
+Test against $e^{i\theta y}g(z)$ for a polynomial $g$. For the
+weight $|z-x|^2$ differentiate the matrix semigroup in \eqref{matrix}
+at time zero with polynomial $|z-x|^2g(z)$. For the other weight
+write $e^{-y^2}=\E e^{iGy}$ with $G$ normal of variance two and mean
+zero. Subtract the tests at frequencies $\theta$ and $\theta+G$.
+Their initial values cancel. On each fixed degree space the generator
+at frequency $\xi$ has norm at most $C(1+\xi^2)$ in the supremum
+norm on the simplex. Indeed the averaged linear frequency change
+in $z$ vanishes since $\sum_i x_i(v_i-x)=0$. The remaining terms
+near zero are bounded by $C(1+\xi^2)w^2$ by Taylor's formula and
+equivalence of polynomial norms on this space. At infinity use
+$C(1+|\xi|w)$. The semigroup contracts that norm by its probability
+representation. Integrating its derivative gives the same generator
+bound on the difference quotient after subtraction of the initial
+value. This permits Gaussian averaging, also for moving $x$.
+
+Both weights and their first derivatives vanish at $(0,x)$. Only
+the jump term survives, giving exactly \eqref{weightedjump}. Its
+mass is finite since the weight is $O(w^2)$ at zero. These tests
+include total mass. They imply tightness in $y$: average
+$1-\cos(\theta y)$ over $|\theta|\le d$ to dominate $1/2$ on
+$|y|\ge2/d$, then send $d$ to zero using the limiting transform.
+The simplex is compact. Fourier uniqueness and polynomial density
+identify every subsequential limit.
+
+\subsection{Replacing one step}
+Fix a median grid and threshold $\eta>0$. Process the steps backwards
+from $f$. At each step the current polynomial $g$ is a nonnegative
+combination of draw monomials of degree at most $n$, with coefficient
+sum at most one. For the observed centered median increment $y$ use
+\[
+ U_y g(x)=\begin{cases}
+ g(x),&y\le\eta,\\
+ \sum_i x_i g(v_i(x,y)),&y>\eta .
+ \end{cases}
+\]
+Use the polynomial representative from the common-parent expansion in
+Section \ref{marked}, rather than expanding the formula off the simplex.
+For each monomial, a marked subset gives at most one surviving monomial.
+Its coefficient is the probability of that subset. The empty subset
+retains the original monomial since $\sum_i x_i=1$. Thus the degree
+and the coefficient sum do not increase. At a label assignment substitute $x_c/n$ for
+each new coordinate $(c,h)$. This preserves the class too. Actual
+frequencies differ from this substitution by $O(N^{-1/2})$ per
+coordinate in mean by conditional variance. The class has uniformly
+bounded first and second derivatives on the simplex, independent of
+the number of steps. Thus these finitely many substitutions cost
+$o(1)$ in mean for a fixed grid.
+
+For a step with $x=P_s,z=P_t$ write
+\[
+ g(z)=U_y g(x)+B\cdot(z-x)+E .
+\]
+For $y\le\eta$ use $B=\nabla g(x)$, so $|E|\le C|z-x|^2$.
+For $y>\eta$ put
+\[
+ B_i=\frac{g(v_i(x,y))-g(v_1(x,y))}{p(y)}.
+\]
+This is bounded uniformly since the vertex distances are at most
+$\sqrt2 p(y)$. Indeed,
+\[
+ B\cdot(v_j-x)=p(y)\bigl(B_j-\textstyle\sum_i x_iB_i\bigr)
+ =g(v_j)-U_y g(x).
+\]
+The affine expression therefore agrees with $g$ at every vertex,
+so $|E|\le C\min_i|z-v_i(x,y)|$. Even though $g$ depends on later
+increments, $B$ is $\mathcal C_s$-measurable. Thus
+\[
+ \E|\E[B\cdot(z-x)\mid\HH]|\le C\E|\E[P_t-P_s\mid\mathcal C_s]|=o(1)
+\]
+by \eqref{condmean}. No estimate on the absolute frequency change
+itself is needed here.
+
+For the two remainder bounds pass first to the marked limit on the
+fixed grid. We pass only the bounds, not the random polynomial, to
+this limit. Each bound depends only on $(x,y,z)$. Given the limiting
+starting frequencies $x$, the pair $(y,z)$ has the marked transition
+law by Section \ref{marked}. The limiting displacement has no atom: condition on at
+least one jump in a finite band of continuous heights, then enlarge
+the band until the empty probability tends to zero. Thus the threshold
+does not affect convergence. In the limit divide each bound by $H_x$
+and apply \eqref{weightedjump}, adjoining $x$ as a deterministic
+coordinate. Above $\eta$ the ratio is bounded for fixed $\eta$ and
+vanishes on the jump vertices. Below the threshold the ratio is
+bounded by $C$ and its only additional possible discontinuity is
+$(0,x)$, a null point of the limit. Both ratios therefore integrate
+to their limiting values against the weighted measures. Uniformly
+over starting frequencies the upper limit of the expected absolute
+remainder bound divided by $u=t-s$ is at most
+\[
+ 2C\int_{(0,\eta]}p(w)^2\nu(\dd w)=2C\pi^2(1-e^{-\eta}),
+\]
+since $|e_i-x|^2\le2$. Uniformity follows by taking a convergent
+subsequence of starting vectors in any proposed violation.
+
+\subsection{Recovering partitions}
+Telescope the conditional expectations backwards. Each step compares
+the current polynomial evaluated at the terminal frequencies with its
+update at the starting frequencies. The bounds above do not depend
+on its random coefficients. The final evaluation at the single initial
+colour gives exactly the word probability for the decoder with
+independent labels. First let $N\to\infty$ on each fixed grid. This
+removes the conditional linear terms and label substitution errors
+without requiring a rate. For each $\epsilon>0$, the uniform remainder
+estimate bounds the limiting cost on any sufficiently short step by
+\[
+ (t-s)\big[2C\pi^2(1-e^{-\eta})+\epsilon\big].
+\]
+The length cutoff works for all steps since there are only $k+1$
+possible colour spaces. Thus even for unequal subdivisions, after
+letting the mesh and then $\epsilon$ tend to zero,
+the upper limit of the mean absolute error per word is at most
+$2C\pi^2 T(1-e^{-\eta})$, since the interval lengths sum to $T$.
+
+Sum over words for each equality pattern. Both the true and decoded
+partition laws give their corresponding pattern laws by right
+multiplication by $K^{\otimes k}$, with the label matrix of Section
+\ref{marked}. Indeed the auxiliary labels remain independent given
+the unlabelled tree, history and sampled ranks. Invert this matrix.
+With the maximum absolute row sum norm the upper limit of the expected
+total variation error is at most
+\[
+ n^{kn}\|K^{-1}\|_\infty^k C\pi^2 T(1-e^{-\eta}).
+\]
+This proves \eqref{decoder}. Projection onto the median history costs
+at most another copy of the error by conditional Jensen, proving
+\eqref{suff}.
+
+For two lines the decoder multiplies $1-p(y)^2$ over detected steps.
+At fixed grid its law converges by Theorem \ref{joint} and absence
+of threshold atoms. Almost surely the limiting path has finitely many
+jumps above $\eta$ and none equal to $\eta$. On shrinking grids the
+increments containing these jumps tend to their heights, counting a
+jump at the right endpoint. Any extra detections have a subsequence
+whose endpoints approach a common time. By the one-sided limits a
+further subsequence has increment tending to zero or to a jump of
+size at least $\eta$. The latter requires straddling a listed jump,
+which excludes an extra detection. Finally the expected sum of the
+omitted $p^2$ is $\pi^2 T(1-e^{-\eta})$. This bounds the product
+error by telescoping. Testing bounded Lipschitz functions and using
+\eqref{decoder} proves the asserted posterior limit.
+
+\section{Taking the long-time limit first}
+
+We prove Theorem \ref{transport}. An initial shift of one particle
+affects future positions through its descendants. The effect on an
+increment is a difference of two such responses. Thus the diameter
+of the ancestral kernel controls the sensitivity of future increments.
+We first estimate the cost of changing the initial configuration.
+
+\subsection{The stationary diameter}
+Berestycki and Tough \cite[Theorem 1.1]{bt} proved exponential mixing
+of the gaps for fixed $N$, with a unique invariant law $\pi_N$.
+They also identified the limiting stationary empirical profile as
+$N\to\infty$ \cite[Theorems 1.2 and 1.4]{bt}. The fixed-$N$ mixing
+bound alone gives no uniform time scale for ancestry.
+We recall a coupling proof of the fixed-$N$ bound. First,
+require no splits for one time unit, a displacement in $[5,6]$ for
+the initial leader and displacements in $[-1,0]$ for all others.
+Break initial ties by rank. During the next unit require exactly $N$
+free leaves from this leader, no other splits outside its family, and
+all paths within one of their positions at time one. This event has
+positive probability independent of the start. For example, condition
+on the finite branching trees and keep each Brownian segment within
+$1/(2N)$ of its origin during the second unit. Selection removes only
+outsiders. In particular, assign the same free trees by initial rank
+to two systems, with fresh trees at each two-unit trial. On this event
+both final configurations consist of the same leader family up to
+translation, whatever the two initial shapes. Thus the
+two-unit transition dominates a fixed positive multiple of one gap
+law. It contracts total variation strictly, so iteration gives a unique
+fixed probability. Every time transition preserves this probability
+by commutation. The same argument gives exponential convergence from
+every start, with constants depending on $N$.
+
+Write $D$ for the spatial diameter. In laboratory coordinates let $U$
+be the largest absolute displacement from a root along any free path
+over $4L$ time units. Reflection and the expected number of leaves give
+\[
+ \Prob(U>z)\le 4N\exp(2L-z^2/(8L)),\qquad \|U\|_p\le C_p L
+\]
+for fixed $p\ge1$ and large $N$, by integration above $8L$.
+Let $F$ mean that the initial leader has at most $N$ free leaves.
+The pure birth law is geometric with parameter $e^{-2L}$, as follows
+by solving $\partial_t f=(f^2-f)/2$, $f(0,s)=s$, for its generating
+function. Thus $\Prob(F)\le Ne^{-2L}$. Off $F$, selection must delete
+a member of that family. At the first such deletion the minimum is at
+least the initial maximum minus $U$. Each remaining path moves at most
+$2U$ thereafter. The final maximum is at most the initial maximum plus
+$U$. Hence
+\[
+ D(4L)\le 4U+{\bf1}_F D(0).
+\]
+Starting with zero diameter, iteration bounds the $p$-norm at all
+multiples of $4L$ by $4\|U\|_p/(1-\Prob(F)^{1/p})$, since each new
+forest is independent of the past. Pass to equilibrium with truncated
+moments and then remove the truncation. This proves
+$\|D\|_{L^p(\pi_N)}\le C_p L$. For any fixed $N$ the same argument
+with interval length one and $\Prob(F)<1$ gives bounded moments from
+any deterministic start, uniformly in time. Between endpoints the
+diameter increases by at most twice the corresponding free maximum.
+
+\subsection{Separating two groups of increments}
+Use moving coordinates and set $A_j=B((j+1)S)-B(jS)$. For every
+fixed $p\ge1$,
+\begin{equation}\label{mom}
+ \E_{\pi_N}\sup_{0\le s\le S}|B(s)-B(0)|^p\le C_p .
+\end{equation}
+Indeed, the independent choice of time in Lemma \ref{entry} preserves
+the stationary gap law. Thus regularity at time zero fails with
+probability $O(L^{-c})$. Conditional on the initial state, Lemmas
+\ref{up} and \ref{down} bound the moment by $C_p$ on regular states
+and by $C_p(1+\log L)^p$ otherwise. The latter cost times the failure
+probability stays bounded.
+
+Let $X,Z$ be products of altogether $n$ increments in equilibrium,
+with repetitions allowed. Suppose $q\ge0$ whole unused blocks separate
+the last factor of $X$ in time from the first of $Z$. We claim
+\begin{equation}\label{mix}
+ |\E XZ-\E X\,\E Z|\le C_n e^{-c_n q}.
+\end{equation}
+For $q=0$ use \eqref{mom}. For $q\ge1$, reset time at the end of
+the earlier group. Let $G(x)$ be the expected later product from a
+sorted vector $x$, with $m$ factors in that product. For another
+sorted vector $y$ put $w=y-x$, $d=\|w\|_\infty$. The key estimate is
+\[
+ |G(y)-G(x)|\le C_m d(1+\log L)^{m-1} e^{-c q(\log L)^2}.
+\]
+
+Interpolate by $x+\theta w$, $0\le\theta\le1$. Use common split
+times and split ranks. Between consecutive splits use common Brownian
+paths indexed by rank at the start of the interval. Sorting, duplicating
+and deleting the lowest rank preserve the sup norm bound on changes.
+At each observation time every position is piecewise affine in $\theta$
+with finitely many pieces almost surely. At a fixed parameter, positions
+just before splits and at positive deterministic observation times have
+no ties almost surely, by the fresh Gaussian increments. Each observed
+position therefore has derivative equal to $w$ at its ancestral rank
+at time zero. The order of the two newborns is immaterial since they
+inherit the same derivative.
+
+The coordinate $B$ is monotone and translation covariant, hence
+one-Lipschitz in the sup norm. For $N\ge2$ its gradient almost surely equals
+\[
+ \partial_i B=\frac{q'(X_i-B)}{\sum_l q'(X_l-B)}.
+\]
+Indeed, $X_i-B<L$ by $q(L)=2$. On the other corner $X_i=B$,
+the equation $\sum_l q(X_l-X_i)=1$ fixes at most one value of
+any other coordinate with the rest held fixed. This set has measure
+zero by Fubini. The sorted positions have a density at each positive
+observation time for each fixed parameter. Thus implicit differentiation
+applies, and the positive derivatives of $q$ give a probability vector.
+The gradient depends only on the ranked positions. Given the ranked
+history, the conditional mean derivative at $t\ge qS$ is consequently
+\[
+ \nabla B(t) K_{t,qS}K_{qS,0}w .
+\]
+Here $\nabla B(t)$ denotes the row gradient at the observed configuration.
+Thus the conditional mean derivative of each increment has absolute
+value at most $2d\Delta(K_{qS,0})$. All other factors in the product
+rule are measurable given that history.
+
+The product is absolutely continuous along the segment. Its derivative
+is integrable jointly in the randomness and the parameter: each factor
+changes by at most $2d$, and all moments at $x$ are finite. Integrate
+the conditional bound using Cauchy--Schwarz and $\Delta^2\le\Delta$.
+The remaining $m-1$ factors have product norm in $L^2$ at most
+$C_m(1+\log L)^{m-1}$ by H\"older and the arbitrary-start estimates
+at their respective left endpoints. The shrinking blocks give
+\[
+ \E\Delta(K_{qS,0})\le(1-c\sqrt\delta)^{\lfloor q/(5\delta)\rfloor}
+ \le e^{-c' q(\log L)^2},\qquad \delta=(\log L)^{-4}.
+\]
+This proves the key estimate. Take $x$ to be the actual configuration
+at the cut and $y$ an independent stationary shape, both with minimum
+zero. Translation does not affect $G$. Now $\|d\|_2\le C L$ and
+$\|X\|_2\le C_n$. Apply the estimate to $\E[X(G(x)-G(y))]$.
+Since $q\ge1$, the exponential absorbs $L(1+\log L)^{m-1}$ uniformly,
+which proves \eqref{mix}.
+
+\subsection{Summing the cumulants}
+Write $r=\max j_i-\min j_i$. For $n\ge2$ we have
+\begin{equation}\label{cumb}
+ |\kappa(A_{j_1},\ldots,A_{j_n})|\le C_n e^{-c_n r}.
+\end{equation}
+For $r>0$ split at a largest index gap, of size at least $r/(n-1)$.
+This leaves at least $r/(n-1)-1$ unused blocks. The subtraction of
+one changes only the prefactor in the exponential bound.
+In the joint cumulant polynomial replace each crossing moment by the
+product of its two parts. This gives the cumulant of groups on independent
+copies, hence zero. Each replacement costs the stated bound by
+\eqref{mix}, since all other moments are bounded by \eqref{mom}.
+For $r=0$ use \eqref{mom} alone.
+
+Extend the stationary increment sequence to integer indices and put
+\[
+ c_{n,N}=\sum_{j_2,\ldots,j_n\in\mathbb Z}
+ \kappa(A_0,A_{j_2},\ldots,A_{j_n}),\qquad c_{1,N}=\E A_0
+\]
+where the sum applies for $n\ge2$. At most $(2r+1)^{n-1}$ relative
+tuples have span at most $r$. Each tuple occurs $(m-r)_+$ times, so
+absolute summability even with a span factor gives
+\begin{equation}\label{cumlinear}
+ \kappa_n\left(\sum_{j=0}^{m-1}A_j\right)=m c_{n,N}+O_n(1).
+\end{equation}
+At each fixed finite set of endpoints, the median minus $B$ tends
+to the same constant in probability by stationary readiness from
+Section \ref{marked}, which uses both Proposition \ref{bulk} and \eqref{convert}.
+Thus Theorem \ref{joint} gives convergence of the increments to those
+of $Y$, with convergence of moments by \eqref{mom}. Only the tuple
+with all indices zero survives by independence. Dominated convergence
+and the Poisson exponent give
+\[
+ c_{1,N}\to v_*,\qquad c_{n,N}\to
+ \pi^2\int_0^\infty \log^n(1+r)\frac{\dd r}{r^2}
+ =\pi^2 n!\,\zeta(n)\quad(n\ge2).
+\]
+Indeed integration by parts and $y=\log(1+r)$ give the integral
+$n\int_0^\infty y^{n-1}/(e^y-1)\,\dd y$ before the factor $\pi^2$.
+Expand the denominator's reciprocal as $\sum_{k\ge1}e^{-ky}$ and
+integrate the nonnegative terms.
+
+\paragraph{From stationary blocks to ranks.}
+Here we fix $N$. Constants can depend on $N$ and the deterministic
+initial configuration. Write $h=S$ and $a=\mu$ for large $N$.
+For small $N$ use $h=2$, $a=0$ and the maximum instead of $B$.
+Write $H$ for this choice of coordinate in the laboratory frame.
+Set $A_j=H((j+1)h)-H(jh)-ah$. At $u=mh+r$, $0\le r<h$,
+each laboratory rank $R$ satisfies
+\[
+ R(u)-au=H(0)+\sum_{j<m} A_j+D_m(r),\qquad
+ D_m(r)=R(u)-H(mh)-ar.
+\]
+Give the last variable index $m$, even when $r=0$.
+All these increments have moments of every order uniformly in the
+index and in $r$. Indeed $H$ lies between the extreme ranks up to
+a fixed additive constant by monotonicity and translation covariance.
+The starting diameter and the largest absolute displacement in the
+free forest over $h$ therefore bound the increments up to constants.
+The latter maximum has a Gaussian tail by counting terminal descendants
+whose ancestral paths cross a level, and applying Brownian reflection.
+The fixed-$N$ diameter estimate controls the former.
+
+To compare two groups of variables, cut at the end of the earlier
+group's last block. Draw an independent shape with the same law as
+the shape at the cut. Drive both futures by the same fresh forests.
+The second future is independent of the earlier group. If the gap
+before the later group contains $q$ disjoint two-unit trials, the
+probability that the shapes still differ is at most $(1-p_N)^q$,
+where $p_N>0$ is the probability of the common reset event.
+Once the shapes agree, all later increments agree by translation
+invariance. For products $U,V$ of the earlier and later variables,
+write $V'$ for the second copy. Then
+\[
+ |\E(UV)-\E U\E V|\le
+ \|U\|_4\|V-V'\|_4(1-p_N)^{q/2}.
+\]
+This proves the fixed-$N$ version of \eqref{mix} without conditioning
+any moments on a reset. It gives the span bound \eqref{cumb} also
+for the terminal variable and for deterministic starts.
+
+Instead start the second copy at time zero in stationarity. The same
+estimate compares moments with least index $j$ to stationary moments
+with error $C_{N,n}e^{-c_Nj}$. The polynomial formula gives the same
+bound for cumulants. Taking the geometric mean with the span bound
+gives a summable error: for least index $j$ and span $d$ there are
+at most $(1+d)^n$ ordered tuples. Terms containing $D_m(r)$ have
+one index fixed and hence sum to $O_{N,n}(1)$ by the span bound
+alone. For order one use the bounded first moment of $D_m(r)$.
+Thus the physical rates are $a+c_{1,N}/h$ and $c_{n,N}/h$ for $n\ge2$,
+with stationary coefficients defined using the chosen block length.
+The same summation proves their existence for small $N$.
+The fourth centered moment is $O_N(1+u^2)$ by the second and fourth
+cumulant bounds. Markov's inequality and Borel--Cantelli give the
+almost sure speed at integer times. The diameter and free forest
+bounds over unit intervals give the same speed at all times.
+
+Finally suppose $m=m_N\to\infty$ under stationarity. For partial
+sums of $A_j-c_{1,N}$ divided by $\sqrt m$ on the grid $j/m$,
+\eqref{cumb} bounds cumulants of order $n\ge3$ of each fixed linear
+combination by $O_n(m^{1-n/2})$, with constants depending on the
+combination. The covariance of two disjoint consecutive sums is
+$O(1)$ before normalization by summable span, and \eqref{cumlinear}
+gives the variances. The method of moments gives Brownian
+finite-dimensional limits with variance rate $\pi^4/3$. The fourth
+moment of any centered sum of $b\ge1$ consecutive increments is at
+most $C b^2$ by \eqref{cumlinear}. Linear interpolation thus has
+fourth increment moment at most $C|t-s|^2$ (inside one mesh interval
+use linearity, then split at its endpoints). Kolmogorov's criterion
+gives tightness on compact intervals. Actual within-block fluctuations
+of $B$ after centering have the same limit, since the maximum over
+$O(m)$ blocks divided by $\sqrt m$ tends to zero in probability by
+\eqref{mom} with $p>2$. At any fixed collection of times, a median
+in place of $B$ costs $O_{\Prob}(1)$ before division, by
+Proposition \ref{bulk} in stationarity. This proves the last assertion
+of Theorem \ref{transport}.
+
+\section{The tree at an atypical speed}\label{conditioned}
+
+Brunet and Derrida \cite{bias} derived a family of coalescents by
+biasing speed in a solvable model and predicted its appearance much
+more widely. In the Brownian system we can condition directly on an
+observed displacement window. Write
+\[
+ \Pi(\dd y)=\pi^2\frac{e^y}{(e^y-1)^2}\dd y,\qquad
+ K(\theta)=v_*\theta+
+ \int_0^\infty(e^{\theta y}-1-\theta y)\Pi(\dd y),\quad\theta<1 .
+\]
+Here $\Pi$ is the image of the jump intensity per unit time in
+\eqref{jump}.
+
+\begin{theorem}\label{speedcond}
+Fix any $a\in\R$ and bounded interval $I$ of positive length.
+Let $\theta<1$ solve $K'(\theta)=a$.
+In the joint regime of Theorem \ref{joint} condition on
+$M_N(T)-aT\in I$. Take $N\to\infty$ first, then $T\to\infty$.
+At fixed backward times from $T$ the sample genealogy converges
+to the coalescent in which a specified set of $j\ge2$ out of $b$
+blocks merges at rate
+\[
+ \pi^2\int_0^1 p^{j-2}(1-p)^{b-j-\theta}\dd p .
+\]
+The probability of the conditioning event satisfies
+\[
+ \lim_{N\to\infty}\Prob\{M_N(T)-aT\in I\}
+ \ \sim\
+ \frac{e^{-T(\theta a-K(\theta))}}{\sqrt{2\pi T K''(\theta)}}
+ \int_I e^{-\theta x}\dd x\qquad (T\to\infty).
+\]
+\end{theorem}
+
+\begin{proof}
+We first take the population limit. Write $Y$ for the limiting
+displacement. Its law at each positive time has a continuous density,
+as we show below. Thus neither endpoint of the conditioning interval
+has positive mass. Theorem~\ref{joint} gives convergence of the
+numerator for every prescribed partition history at finitely many
+times, and of the denominator. The density estimate below gives a
+positive limiting denominator for every $T>0$.
+
+We now work entirely in the limiting experiment. The compensated
+Poisson formula gives $\log\E e^{sY_t}=tK(s)$ for $s<1$.
+Indeed, first keep only jumps above $\epsilon$ and compensate them.
+The discarded centered part has variance $t\int_0^\epsilon y^2\Pi(\dd y)\to0$.
+Choose $q>1$ with $qs<1$. The truncated formula at $qs$ bounds
+the $q$th moments of the exponentials uniformly, since the integrand
+in $K(qs)$ is nonnegative and integrable. This justifies the limit.
+In particular $K''(s)=\int y^2e^{sy}\Pi(\dd y)>0$.
+The density of $\Pi$ is asymptotic to $\pi^2/y^2$ at zero and to
+$\pi^2e^{-y}$ at infinity. Hence $K'(s)-K'(0)=
+\int y(e^{sy}-1)\Pi(\dd y)$ tends to $-\infty$ and $+\infty$
+at the two ends of its domain, by monotone convergence. This proves
+existence and uniqueness of $\theta$.
+
+Change measure on $[0,T]$ by $\exp\{\theta Y_T-TK(\theta)\}$.
+Under this measure the increments remain independent. Subtraction
+of the two cumulant exponents replaces $\Pi(\dd y)$ by
+$e^{\theta y}\Pi(\dd y)$ and gives mean rate $a$. To see the change
+of jump law directly, take any finite collection of disjoint time
+and height rectangles bounded away from height zero. The exponential
+weight factors over their independent Poisson restrictions and the
+complement. On a rectangle $D$, the normalized factor is
+\[
+ \prod_{(t,y)\in D}e^{\theta y}
+ \exp\left\{-\int_D(e^{\theta y}-1)\dd t\,\Pi(\dd y)\right\},
+\]
+where the product runs over its points. Multiplication of the Poisson
+series gives the new intensity on each rectangle. These restrictions
+determine the jump process. The change of
+measure depends only on the path, so it leaves the conditional law
+of all marks unchanged.
+
+Let $f_t$ denote the new density of $Y_t-at$ and set
+$\sigma^2=K''(\theta)$. We claim that
+\[
+ \sup_x\left|\sqrt t f_t(x)-
+ \frac{e^{-x^2/(2t\sigma^2)}}{\sqrt{2\pi\sigma^2}}\right|\to0.
+\]
+Indeed the negative logarithm of the modulus of the characteristic
+function at frequency $u$ is
+$t\int(1-\cos(uy))e^{\theta y}\Pi(\dd y)$.
+Integrate over $0<y<(1+|u|)^{-1}$ and use
+$1-\cos(uy)\ge c u^2y^2$ there. The result is at least
+$ctu^2/(1+|u|)$. This proves integrability for every $t>0$,
+also at zero tilt. In fact the exponential decay at infinity gives
+a density analytic on the real line by Fourier inversion in a strip.
+It cannot vanish throughout any open interval because its integral is one.
+At frequency $u/\sqrt t$ the characteristic
+functions converge to $e^{-\sigma^2u^2/2}$ by the second moment
+expansion. For $t\ge1$ they are bounded by
+$\exp\{-cu^2/(1+|u|)\}$. Fourier inversion and dominated convergence
+prove the claim uniformly in $x$.
+
+Undoing the tilt gives the limiting event probability as
+\[
+ e^{-T(\theta a-K(\theta))}\int_I e^{-\theta x}f_T(x)\dd x.
+\]
+This proves the stated equivalent. Fix $h$ larger than all requested
+backward times. Put $Z=Y_T-Y_{T-h}-ah$. Relative to the tilted law
+of the last $h$ units and their marks, the original conditional law
+has density
+\[
+ \frac{\int_I e^{-\theta x} f_{T-h}(x-Z)\dd x}
+      {\int_I e^{-\theta x} f_T(x)\dd x}.
+\]
+This follows by integrating out the independent initial increment.
+The ratio tends to one for each fixed $Z$ and is uniformly bounded
+for large $T$. The tilted law of this segment does not depend on $T$
+after translation. Thus convergence holds in total variation.
+
+Finally, a jump of size $y$ selects each block with probability
+$p=1-e^{-y}$. In this variable the tilted intensity per unit time
+is $\pi^2 p^{-2}(1-p)^{-\theta}\dd p$. Multiplication by
+$p^j(1-p)^{b-j}$ gives the stated rate. It is integrable since
+$j\ge2$ and $\theta<1$. Thus only finitely many effective mergers
+occur on a bounded interval for a fixed sample.
+\end{proof}
+
+
+In units of the mean pair time this is a probability measure
+$(1-\theta)(1-p)^{-\theta}\dd p$ for the $\Lambda$-coalescent.
+It ranges from the binary coalescent in the limit $\theta\to-\infty$
+to a single star merger in the limit $\theta\uparrow1$, by weak
+convergence of these measures to point masses at zero and one
+respectively. The unbiased case has $\theta=0$. This statement uses
+the large-population limit first. The unconditional transport theorem
+uses the opposite order.
+
+\section{Further remarks}
+The limiting front determines the probability of a merger. A jump
+of size $y$ uses a Bernoulli parameter $1-e^{-y}$.
+Theorem \ref{posterior} concerns a fixed number of deterministic
+partition times and uniformly sampled ranks, averaged over those
+ranks. It gives neither a uniform claim for specially chosen tuples
+of ranks nor total variation convergence for exact merger times.
+At fixed $N$, the full record includes a finite list of possible
+merger times. The limiting process may also merge several blocks at
+once whereas a finite system has binary splits.
+The constant $\pi^2$ in the clock uses the
+splitting rate in Section 1. For standard Brownian motion with binary
+splitting at rate one, use the rate-$1/2$ process at time $2u$ and
+divide positions by $\sqrt2$. The genealogical clock doubles and
+the leading variance rate is unchanged.
+
+
+\section*{Acknowledgments}
+This work was produced with material assistance from Beyond, a research system operated by Nth Research Collective.
+Beyond assisted with the literature search, the development and checking of the proofs, and the text.
+The author accepts full responsibility for all mathematical claims and proofs.
+This preprint has not been peer reviewed.
+
+\begin{thebibliography}{99}
+
+\bibitem{stonegene}
+B. Stone. Actual hard-selection branching Brownian genealogy:
+direct continuum transfer and exponential-tail mechanism.
+GitHub, \texttt{blakestone-x/math}, commit \texttt{d93bb8dc5cab}, 22 December 2026.
+\bibitem{stonefront}
+Blake Stone repository (byline: Research review addendum).
+Stationary fluctuation means and static shape offsets for actual
+hard-selection branching Brownian motion.
+GitHub, \texttt{blakestone-x/math}, commit \texttt{704ef3198a7d}, 22 December 2026.
+\bibitem{stonespeed}
+Blake Stone research program. Exact third-order speed of the actual
+$N$-branching Brownian motion: a population-slack skeleton sandwich.
+GitHub, \texttt{blakestone-x/math}, commit \texttt{fab6d2ec2009}, 22 December 2026.
+\bibitem{pengwu}
+Q. Peng and P. Wu. The Bolthausen--Sznitman coalescent in exact-size
+Brunet--Derrida systems. Zenodo, 26 December 2026,
+doi:10.5281/zenodo.25663445. See also version 2.3.0,
+doi:10.5281/zenodo.25673099.
+\bibitem{wupeng}
+P. Wu and Q. Peng. Long-time cumulants of the stochastic logistic
+Fisher--KPP front. Zenodo, version 1.1.0, 2026,
+doi:10.5281/zenodo.25666489.
+
+\bibitem{bdphys}
+E. Brunet, B. Derrida, A. H. Mueller and S. Munier.
+A phenomenological theory giving the full statistics of the position
+of fluctuating pulled fronts. \emph{Phys.\ Rev.\ E} \textbf{73}
+(2006), 056126. \href{https://doi.org/10.1103/PhysRevE.73.056126}{doi:10.1103/PhysRevE.73.056126}.
+\bibitem{bdgene}
+E. Brunet, B. Derrida, A. H. Mueller and S. Munier.
+Effect of selection on ancestry: an exactly soluble case and its
+phenomenological generalization. \emph{Phys.\ Rev.\ E} \textbf{76}
+(2007), 041104. \href{https://arxiv.org/abs/0704.3389v1}{arXiv:0704.3389v1}.
+\bibitem{surv}
+J. Berestycki, N. Berestycki and J. Schweinsberg.
+Survival of near-critical branching Brownian motion.
+\emph{J. Stat. Phys.} \textbf{143} (2011), 833--854.
+\href{https://arxiv.org/abs/1009.0406}{arXiv:1009.0406}.
+\bibitem{bbs}
+J. Berestycki, N. Berestycki and J. Schweinsberg.
+The genealogy of branching Brownian motion with absorption.
+\emph{Ann. Probab.} \textbf{41} (2013), 527--618.
+\href{https://arxiv.org/abs/1001.2337}{arXiv:1001.2337}.
+\bibitem{maillard}
+P. Maillard. Speed and fluctuations of $N$-particle branching
+Brownian motion with spatial selection. \emph{Probab. Theory
+Related Fields} \textbf{166} (2016), 1061--1173.
+\href{https://arxiv.org/abs/1304.0562}{arXiv:1304.0562}.
+\bibitem{stonetail}
+B. Stone. Companion source file \texttt{N-BBM-Forward-FV-and-Tail-Review-1652.tex},
+opening section \href{https://github.com/blakestone-x/math/blob/d93bb8dc5cabc08f9332d90fed86830304749abf/science/computational-time/manuscripts/actual-NBBM-genealogy-1724/N-BBM-Forward-FV-and-Tail-Review-1652.tex}{``Forward finite-palette generator and true genealogies.''}
+GitHub, \texttt{blakestone-x/math}, commit \texttt{d93bb8dc5cab}.
+\bibitem{bt}
+J. Berestycki and O. Tough. Selection principle for the $N$-BBM.
+\href{https://arxiv.org/abs/2407.05792v1}{arXiv:2407.05792v1} (2024).
+\bibitem{stonestart}
+Blake Stone research program. \href{https://github.com/blakestone-x/math/blob/d93bb8dc5cabc08f9332d90fed86830304749abf/science/computational-time/manuscripts/actual-NBBM-good-startup-fluctuations-1745/Actual-N-BBM-Good-Startup-Fluctuations.tex}{Finite-time fluctuations of actual hard-selection BBM from arbitrary broad Good configurations}.
+GitHub, \texttt{blakestone-x/math}, commit \texttt{d93bb8dc5cab}, 22 December 2026.
+\bibitem{bias}
+E. Brunet and B. Derrida.
+How genealogies are affected by the speed of evolution.
+\emph{Philos.\ Mag.} \textbf{92} (2012), 255--271.
+\href{https://doi.org/10.1080/14786435.2011.620028}{doi:10.1080/14786435.2011.620028}.
+\bibitem{blg} J. Bertoin and J.-F. Le Gall. The Bolthausen--Sznitman coalescent and the genealogy of continuous-state branching processes. Probab. Theory Related Fields 117 (2000), 249--266. DOI: 10.1007/s004400050006.
+\bibitem{bg} J. B\'erard and J.-B. Gou\'er\'e. Brunet--Derrida behavior of branching-selection particle systems on the line. Commun. Math. Phys. 298 (2010), 323--342. DOI: 10.1007/s00220-010-1067-y.
+\bibitem{gs} P. Groisman and N. Soprano-Loto.
+Rank Dependent Branching-Selection Particle Systems.
+\href{https://arxiv.org/abs/2008.09460v2}{arXiv:2008.09460v2} (2020).
+\end{thebibliography}
+\end{document}
