@@ -1,0 +1,370 @@
+\section{From particles to a density jump}\label{sec:particles}
+
+We pass from the particle model to the separation lemma.  The reference
+interaction is $V=v+w$ throughout.  Empty strips remove the short-range
+interaction between fresh subcubes, but they do not remove the tail $w$.
+We keep the tail as a summable residual.  We also keep positive singular
+interactions across subcube faces as a separate nonnegative penalty.  The
+finite-range persistence result in \cite{Goel} provides a precedent for this
+part of the argument.
+
+The thermodynamic results of Section~\ref{sec:thermo} supply the inputs used
+below.  In particular, $f$ is lower semicontinuous and bounded below on
+$[0,r]$.  If $n/L^d\to s$, then
+\[
+ \limsup_{L\to\infty}L^{-d}\log Z_L(n)\le -f(s).
+\]
+At every finite point of $f$, there are matching lower witnesses for all
+large real $L$, even with a fixed boundary strip left empty.  The pressure
+has the grid variational formula of Section~\ref{sec:thermo}.  Its two
+one-sided field derivatives are densities of grid optimizers with
+deterministic spatial averages, and each has a translation-ergodic Gibbs
+realization.  Every translation-ergodic equilibrium law is also such an
+optimizer.  The physical canonical free energy is the convex dual of the
+pressure.  The base measure $\nu$ is unnormalized and factors over disjoint
+sets.
+
+\subsection{The particle score}
+
+Assume first that $\int_0^\infty t^d w(t)\,dt<\infty$.  Take any sequence of
+positive real $R\to\infty$.  We use either $\alpha\to\alpha_0>0$ and $A=1$,
+or $\alpha\to\infty$ and $A=\alpha$.  In the latter case assume that $v$ is
+finite almost everywhere outside the core.  Put
+\[
+ \lambda=h/A\to t,\quad \gamma=\alpha/A,\quad T=AR^d,\quad
+ N=\lfloor\sqrt R\rfloor,\quad l=R/N.
+\]
+Eventually $A\ge1$ and $\gamma$ is bounded above and away from zero.  Divide
+space by $R$ and write $Q_i=i+[0,1)^d$.  Each site contains $N^d$ subcubes
+$C$ of physical side $l$.  If $C$ contains $n_C$ particles, set
+$s_C=n_C/l^d$ and let $s(x)=s_C$ on the corresponding scaled subcube.  Then
+$u_i=\int_{Q_i}s$ is the particle count in the physical site divided by
+$R^d$.  Repeating a subcube with gaps of width $a$ gives
+$s_C\le r(1+a/l)^d$.
+
+Let $m_l$ be the number of counts with positive free weight $Z_l(n)$.
+The empty count is included, and packing gives $\log m_l=O(\log l)$.
+In each subcube choose uniformly among these counts, then choose the free
+conditional canonical law.  Let $\pi$ be the product law in one site.
+We impose all hard constraints separately.  On an allowed count sector,
+the log density of this subcube law relative to $\nu$ is
+\[
+ -H_C^V-\log Z_l(n_C)-\log m_l,
+\]
+where $H_C^V$ counts each internal unordered pair once.
+
+The entropy change needs care when $v$ has positive singularities.  At a
+fixed stage the list of positive weights is finite.  Finite physical entropy
+and finite mean energy imply absolute continuity relative to $\pi$ on each
+finite grid box.  The law avoids infinite energies and null count sectors,
+and the reference density is positive on the remaining set.  Integrating the
+log density gives the entropy change, including its specific limit.
+
+Conversely, let $Y$ be the sum of positive terms of $V$ internal to the
+individual subcubes of one site.  It does not include cross-subcube pairs.
+Packing and the finite range of $v^-$ bound the absolute sum of internal
+negative terms at each fixed stage.  The reference density therefore gives
+$E_\pi e^{Y/2}<\infty$.  If the specific divergence of $P$ against $\pi$
+is finite, product superadditivity gives finite one-site divergence.  Compare
+the one-site law with the tilt by $e^{(Y\wedge L)/2}$ and send $L$ to
+infinity.  This yields
+\[
+ \frac12 E_P Y\le D(P_0\Vert\pi)+\log E_\pi e^{Y/2}.
+\]
+Thus the reverse entropy change is valid when the cross-subcube penalty
+below is finite.  Infinite divergence or penalty gives score $-\infty$.
+No infinite positive pair term is subtracted from an infinite divergence.
+
+Define
+\[
+ W_l(n)=\frac{\log Z_l(n)}{Al^d}+\lambda\frac n{l^d}
+       +\frac\gamma2\left(\frac n{l^d}\right)^2.
+\]
+The maximum and the deficit are
+\[
+ M_l=\max_{Z_l(n)>0}W_l(n),\qquad G_l(n)=M_l-W_l(n).
+\]
+For $K(x,y)=J(x-y)(s(x)-s(y))^2$, put
+\begin{align*}
+ g_i&=N^{-d}\sum_{C\subset Q_i}G_l(n_C)
+       +\frac\gamma4\int_{Q_i\times Q_i}K(x,y)\,dx\,dy,\\
+ D_{j-i}&=\frac\gamma2\int_{Q_i\times Q_j}K(x,y)\,dx\,dy
+       \quad(j\ne i),\\
+ e_i&=g_i+\frac12\sum_{j\ne i}D_{j-i}.
+\end{align*}
+The support of $J$ fixes an integer site radius $m$ for the nonzero $D_z$.
+Take $m$ large enough also for the range of $v$ at late stages.
+
+Let $U_i$ contain every finite $v^+$ pair across different subcubes,
+divided by $T$ and shared equally between its endpoint sites.  Infinite
+terms remain hard constraints.  Thus $U_i\ge0$.  We do not bound $U_i$ by
+a face area.  For example, a pair at distance $a+\varepsilon$ across a face
+can cost $1/\varepsilon$ when $v(x)=1/(|x|-a)$ for $a<|x|<a+1$.
+
+The local residual $b_i$ contains the positive score from $v^-$ across
+different subcubes.  Disjoint balls of radius $a/2$ bound the number of
+centers near each face by $Cl^{d-1}$ and the number of partners per center
+by a constant.  Hence this part is uniformly $O(1/(Al))$.
+
+Add to $b_i$ the exact attractive score minus its spread version.  The exact
+term, with endpoint sharing, is
+\[
+ \frac{\gamma}{2R^{2d}}\sum_{p\in RQ_i}\sum_{q\ne p}
+ J((p-q)/R),
+\]
+and the spread term is
+\[
+ \frac\gamma2\int_{Q_i\times\mathbb R^d}J(x-y)s(x)s(y)\,dx\,dy.
+\]
+Inserting the omitted diagonal costs at most $CR^{-d}$.  Each subcube pair
+has equal mass in the two formulas, at most $CN^{-2d}$ before the kernel.
+For a fixed relative subcube displacement $z$ there are $N^d$ first
+subcubes.  The error is therefore at most
+\[
+ CR^{-d}+CN^{-d}\sum_z
+ \operatorname{osc}_{(z+[-1,1]^d)/N}J=o(1).
+\]
+For the convergence, choose a rectangular partition of an enclosing box
+whose Darboux upper and lower sums differ by less than $\varepsilon$.
+Expanded mesh boxes meeting partition faces have normalized count
+$O_\varepsilon(1/N)$.  On the others, the oscillation is bounded by that of
+the partition cell.  The ordinary mesh boxes inside those cells are disjoint
+and have volume $N^{-d}$ each.  Letting $\varepsilon\downarrow0$ proves the
+claim without continuity of $J$.
+
+Measurable versions do not change these integrals or the particle laws.
+For $J$ use the limit of suprema on shrinking open balls.  This version
+agrees with $J$ at continuity points and retains the needed Darboux bounds.
+For $v$ use an even Borel version with the same bounds, range and core.
+At fixed $R$, null displacement sets remain null after scaling.  Integrating
+one coordinate excludes them for internal pairs.  For a fixed locally finite
+exterior, the corresponding exceptional set is a countable union of null
+sets for each interior coordinate.
+
+By evenness and site stationarity, the two square terms in
+$2s(x)s(y)=s(x)^2+s(y)^2-(s(x)-s(y))^2$ have equal expectations in the spread
+integral.  For the second square term, split $y$ into sites, translate by
+the site index, exchange variables and sum over the opposite index.  Since
+$\int J=1$, the spread score gives the quadratic term in $W_l$ minus the
+gradient terms in $e_i$.  This uses no stationarity under subcube shifts.
+
+Finally let $b_{i,z}$ be minus the cross-subcube $w$ energy divided by $T$,
+for endpoints in sites $i$ and $i+z$, with factor $1/2$ for ordered pairs.
+The case $z=0$ is included.  These are actual pair costs, not products of
+mean densities.  If $j\le |p-q|<j+1$, the first center is within $j+1$ of a
+subcube face.  Packing bounds the number of such centers in a site by
+$CR^d\min(1,(j+1)/l)$.  A thickened shell bounds partners by
+$C(j+1)^{d-1}$.  For each of the finitely many $|z|_\infty\le2$,
+\[
+ \|b_{i,z}\|_\infty\le
+ \frac{C}{Al}\sum_{j\ge0}(j+1)^d w(j)=O(1/(Al)).
+\]
+For $j\ge2$ compare the sum with the integral over $[j-1,j]$ using
+monotonicity.  For $k=|z|_\infty\ge3$ the distance is at least $Rk/2$, so
+$\|b_{i,z}\|_\infty\le CR^d w(Rk/2)/A$.  There are at most $Ck^{d-1}$
+offsets at distance $k$.  Comparison on $[R(k-1)/2,Rk/2]$ gives
+\begin{equation}\label{eq:particle-tail}
+ \sum_z(1+|z|_\infty)\|b_{i,z}\|_\infty
+ \le \frac C{Al}+\frac C{AR}\int_R^\infty t^d w(t)\,dt=o(1).
+\end{equation}
+The norms are over admissible inputs.  The near estimate is per offset,
+not an interchange of a supremum with an infinite sum.  For example,
+$w(t)=(1+t)^{-d-1}\log^{-2}(e+t)$ has a finite first moment but a divergent
+second moment.  Replacing the exponent $2$ by $1$ makes the first moment
+diverge, and this estimate no longer applies.
+
+Write $\mathcal D_\pi(P)$ for relative entropy per site against the product
+of the site law $\pi$.  The entropy change and the preceding identities give
+\begin{equation}\label{eq:particle-score}
+ \frac{p_R(\alpha,h)}A=M_l+\frac{\log m_l}{Al^d}
+ +\sup_P\left\{-\frac{\mathcal D_\pi(P)}T+
+ E_P\left[-e_0-U_0+b_0+\sum_z b_{0,z}\right]\right\},
+\end{equation}
+where the supremum is over admissible grid-stationary laws.  In particular,
+the count-mixture term has a plus sign.  To check the normalization, put
+$\pi_0=e^{-R^d}\nu$ for the one-site Poisson probability.  For finite scores,
+\[
+ \mathcal D_{\pi_0}(P)=\mathcal D_\pi(P)+R^d
+ -E_P\sum_{C\subset Q_0}
+ \bigl(H_C^V+\log Z_l(n_C)+\log m_l\bigr).
+\]
+This follows by integrating $\log(d\pi/d\pi_0)$ in finite boxes and dividing
+by the number of sites.  The term $R^d$ cancels the Poisson normalization in
+the grid formula.  The count factor then contributes
+$+\log m_l/(Al^d)$ because $R=Nl$.  The exponential moment above justifies
+the reverse change.  Cross-face positive costs remain in $U$.
+
+\subsection{Contacts and local tests}
+
+In the bounded-strength case put
+$\Phi_t(s)=ts+\alpha_0s^2/2-f(s)$.  In the cold case put
+$\Phi_t(s)=ts+s^2/2$.  Let $M$ be the maximizing set on $[0,r]$.
+We first show that $M_l\to\max\Phi_t$.  For the upper bound, take a
+convergent subsequence of maximizing densities and use the canonical upper
+bound.  In the cold case the linear bound on negative energy and
+$\nu(\text{all})=e^{l^d}$ give $\log Z_l(n)\le Cl^d$ uniformly.
+For the lower bound use the empty-strip witnesses at each contact.  Cold
+contacts can only be $0$ and $r$ by strict convexity.  To reach $r$, choose
+finite points $s_j\to r$.  For each fixed $j$, the strip witnesses eventually
+have density within $1/j$ of $s_j$ and normalized log weight at least
+$-1/j$ after division by $A$.  Increase $j$ only after each threshold holds.
+No relation between $R$ and $\alpha$ is needed.
+
+The same subsequence argument gives, for every $\varepsilon>0$, an eventual
+constant $c(\varepsilon)>0$ such that
+\begin{equation}\label{eq:particle-deficit}
+ \operatorname{dist}(s_C,M)\ge\varepsilon
+ \quad\Longrightarrow\quad G_l(n_C)\ge c(\varepsilon).
+\end{equation}
+Otherwise a limiting density of violating counts would maximize $\Phi_t$.
+
+For each contact $a_c$, choose one common witness count in every subcube.
+Take independent canonical laws conditioned on leaving an empty boundary
+strip in each subcube. Its width exceeds both the range of $v$ and the
+core diameter. Call the resulting site law $\sigma_c$, and
+write $Z_l^{\rm in}$ for its restricted subcube weight.  It is compatible
+with every admissible neighbor.  Every $U$ term touching a fresh site
+vanishes, as does the short-range interaction between fresh subcubes.
+The tail $w$ need not vanish there and remains in
+\eqref{eq:particle-tail}.  All internal density differences vanish.  Each
+subcube contributes $\log(m_lZ_l/Z_l^{\rm in})$ to the divergence, so
+\begin{align*}
+ \frac{D(\sigma_c\Vert\pi)}T+E_{\sigma_c}g_i
+ &=M_l-\left(\frac{\log Z_l^{\rm in}}{Al^d}+\lambda s_C+
+              \frac\gamma2s_C^2\right)
+   +\frac{\log m_l}{Al^d}=o(1).
+\end{align*}
+The product of these laws for one contact gives a lower bound $-o(1)$ on the
+supremum in \eqref{eq:particle-score}.  Nonnegativity and the residual
+estimates give the upper bound $o(1)$.  Thus the normalized pressure tends
+to $\max\Phi_t$, even when $M$ is infinite.
+
+Now suppose that $M$ is finite and has at least two elements.  Put
+$L_c=\int_{Q_i}(s-a_c)^2$.  The fresh error tends to zero.  Jensen gives
+$(u_i-a_c)^2\le L_c$, and
+\[
+ |s(x)-s(y)|^2\le2|s(x)-a_c|^2+2|s(y)-a_c|^2
+\]
+gives the bond bound required by Lemma~\ref{lem:sep}.  The site costs are
+bounded at each fixed stage.
+
+We verify the local tests even when $J$ is annular.  Let $B$ be one unit
+site or two face-sharing sites.  A positive lower Darboux sum gives a ball
+of radius $\rho$ on which $J\ge j_0>0$; its center need not be zero.  Put
+$v_*=|B(0,\rho/2)|$ and choose an integer
+$n>2\sqrt{d+3}/\rho$.  Let $\gamma_*>0$ be a lower bound for $\gamma$ at
+late stages.  Then
+\begin{equation}\label{eq:annular-variance}
+ \int_B(s-\bar s_B)^2\le C_*\sum_{Q_i\subset B}e_i,
+ \qquad C_*=\frac{2^{d+3}n^2}{j_0v_*\gamma_*}.
+\end{equation}
+Indeed, set $F(x)=\int J(x-y)(s(x)-s(y))^2\,dy$.  When
+$|x-x'|<\rho/2$, the two translated reflected balls of partners overlap in
+volume at least $v_*$.  Averaging the two-step square inequality over this
+overlap bounds $(s(x)-s(x'))^2$ by
+$2(F(x)+F(x'))/(j_0v_*)$.
+
+Take independent uniform points $X,Y$ in $B$ and divide their segment into
+$n$ equal steps.  Each subdivision point lies in $B$ and has density at
+most $2^d/|B|$: one coefficient in its convex combination is at least
+$1/2$, so condition on the other point and change variables.  Each step has
+length below $\rho/2$.  Cauchy--Schwarz bounds the squared endpoint
+difference by $n$ times the sum of squared step differences.  Taking
+expectations and multiplying by $|B|/2$ bounds the variance integral by
+$2^{d+1}n^2\int_B F/(j_0v_*)$.  The gradient part of the site score sum is
+$(\gamma/4)\int_B F$, which proves \eqref{eq:annular-variance}.  Partners
+outside $B$ are essential.  For a normalized indicator of
+$3\sqrt d<|x|<4\sqrt d$, the integral over $B\times B$ alone vanishes even
+for a nonconstant profile.
+
+The variance bound and \eqref{eq:particle-deficit} give the first uniform
+test in Lemma~\ref{lem:sep}.  For an explicit choice, suppose
+$\min_c L_c\ge\tau$.  If the one-site variance is at least $\tau/8$, the
+site cost is at least $\tau/(8C_*)$.  Otherwise the site mean is at distance
+at least $\sqrt{7\tau/8}$ from each contact.  At least half the site lies
+within $\sqrt\tau/2$ of that mean.  On that set the profile is at least
+$\sqrt\tau/4$ from every contact.  If $b_\tau>0$ is the eventual deficit
+bound at that distance, one can take
+$\kappa_\tau=\min\{\tau/(8C_*),b_\tau/2\}$.  If no such counts exist, the
+second case is impossible.
+
+For the second test let $\Delta$ be the minimum contact spacing and take
+$s_0=\Delta^2/16$.  Nearest sites with errors below $s_0$ for distinct
+labels have mean difference at least $\Delta/2$.  Their two-site variance
+is at least half its square.  Their combined cost is therefore at least
+$\Delta^2/(8C_*)$ by \eqref{eq:annular-variance}.
+
+The penalty $U$ does not satisfy the lemma's bond bound.  Apply the product
+comparison in the proof of Lemma~\ref{lem:sep} with $-U$ in the score.
+An unreplaced bond has both endpoints from one selected copy.  For each
+endpoint share, the selection identity and nonnegativity bound the weighted
+retained cost by the original share on the unerased set.  The same argument
+holds for within-site penalties.  Truncate each term first and pass to the
+limit by monotone convergence.  Every other $U$ term vanishes because a
+fresh site has empty strips.  Thus the erased nonnegative penalty is added
+to the left side of the lemma's replacement inequality.  Its proof is
+otherwise unchanged.  The weighted residual
+\eqref{eq:particle-tail} meets the lemma's tail extension.
+
+Consequently, for every such sequence and every optimizer with deterministic
+spatial density,
+\begin{equation}\label{eq:particle-exclusion}
+ \operatorname{dist}(E_Pu_0,M)^2+\operatorname{Var}_P(u_0)\longrightarrow0.
+\end{equation}
+The cubic averages of $u_i$ are the physical cube densities.  In
+particular, every translation-ergodic equilibrium density approaches $M$.
+No contact curvature or rate of contact growth enters this conclusion.
+
+\subsection{Pressure and jump endpoints}
+
+The limiting pressure formula also holds when the first moment diverges.
+For $B>0$ put $w_B(t)=w(t)1_{t\le B}$ and let $f_B$ and $p_R^B$ be the
+corresponding quantities.  The shell estimate of Section~\ref{sec:thermo}
+gives $\epsilon_B\to0$ such that truncation adds between zero and
+$n\epsilon_B$ to each allowed log weight.  A zero weight remains zero.
+The same bound holds with the Kac term present, uniformly in its strength
+and range.  Density windows therefore give, in the extended sense,
+\[
+ f_B(s)\le f(s)\le f_B(s)+s\epsilon_B,
+ \qquad 0\le p_R^B(\alpha,h)-p_R(\alpha,h)\le r\epsilon_B.
+\]
+For the first inequality, bound densities in a window by $s+\delta$ and
+then shrink the window.  The finite domains agree.  The proposed limiting
+pressures differ by at most $r\epsilon_B$ as well.  Apply the pressure limit
+above at fixed $B$ and let $B\to\infty$.  Thus, for every summable tail,
+\begin{equation}\label{eq:maxwell-pressure}
+ \lim_{R\to\infty}p_R(\alpha,h)
+ =\max_{0\le s\le r}\{hs+\alpha s^2/2-f(s)\}.
+\end{equation}
+The convergence also holds along convergent fields.  The limit has a corner
+at a two-contact field, including when the first moment diverges.  That
+corner alone does not imply a finite-$R$ derivative gap.
+
+Return to a finite first moment and either scaling used above.  Suppose that
+the limiting contact set $M$ is finite.  For consecutive contacts
+$a_-<a_+$ put $s_0=(a_-+a_+)/2$.  Along the chosen sequence write
+$P_j(x)=p_{R_j}(\alpha_j,A_jx)/A_j$.  Minimize $P_j(x)-s_0x$ on
+$[t-1,t+1]$.  The limiting function has its unique minimum at $t$: the two
+contact lines give excess at least $(a_+-a_-)|x-t|/2$.  Pressure convergence
+along convergent fields and compactness force every minimizer $x_j$ to tend
+to $t$.  Eventually it is interior, and convexity gives
+\[
+ P_j'(x_j-)\le s_0\le P_j'(x_j+).
+\]
+These are the original density derivatives at $h_j=A_jx_j$.  They are
+densities of deterministic-average optimizers.
+By \eqref{eq:particle-exclusion}, the lower derivative is at most
+$a_-+o(1)$ and the upper derivative is at least $a_+-o(1)$.  Both midpoint
+inequalities are eventually strict.  Monotonicity of one-sided derivatives
+makes the crossing field unique for this midpoint.  Different gaps can share
+a jump.  If there are exactly two contacts, the two derivatives converge to
+$a_-$ and $a_+$ respectively.
+
+The thermodynamic results give translation-ergodic Gibbs realizations of
+these endpoint densities.  The physical canonical free energy is
+$h_js-p_{R_j}(\alpha_j,h_j)$ throughout the subgradient interval, because
+$h_j$ attains the dual supremum there.  For fixed strength, a sequence of
+failures at arbitrarily large real ranges would contradict the preceding
+argument.  This proves the finite-first-moment direction of
+Theorem~\ref{th:criterion}, including its endpoint convergence and affine
+interval. Section~\ref{sec:round} proved the divergent-moment assertion.

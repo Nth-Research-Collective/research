@@ -1,0 +1,187 @@
+\section{Divergent first moment}\label{sec:round}
+
+We prove the divergent-moment part of Theorem~\ref{th:criterion}.  Fix
+$R,\alpha>0$ and $h\in\mathbb R$, and suppose that
+\[
+ \int_0^\infty t^d w(t)\,dt=\infty.
+\]
+The reference potential is $V=v+w$.  Write
+$v_0(x)=v(x)-\alpha R^{-d}J(x/R)$ for the entire finite-range part of
+the interaction, including the attraction.  Constants below can depend on
+$R,\alpha,h$ and the fixed interaction.  We use unit grid cells and the
+variational formula of Proposition~\ref{prop:thermo-grid}.
+
+The argument replaces a maximizing law by independent blocks, then clears
+their boundary strips.  The bounded positive tail gives a covariance
+estimate.  Its normalized weights detect fluctuations of the invariant
+density, while their total mass is too large for such fluctuations to
+persist.  This independent-block mechanism has a lattice counterpart in
+\cite{GSI}; see also \cite{BCK} for background on the interface-moment
+threshold.
+
+Let $P$ be a maximizing grid law, and let $X_i$ be the number of centers in
+cell $i\in\mathbb Z^d$.  Packing gives a uniform bound on $X_i$.  Put
+\[
+ Y=X_0-E_P X_0,\qquad
+ C_z=E_P\bigl[Y(X_z-E_P X_0)\bigr].
+\]
+We first estimate the cost of making blocks independent.  The covariances
+$C_z$ need not be nonnegative, so we retain their signs throughout.
+
+\subsection{The block comparison}
+
+Choose an integer $b$ larger than the core diameter and the range of $v_0$.
+For an integer $L>2b$, tile the grid by cubes of $L^d$ cells with a uniform
+random offset in $\{0,\ldots,L-1\}^d$.  At a fixed offset, take independent
+samples of the corresponding cube marginal of $P$.  Empty the inner strip
+of width $b$ in every cube, then average over offsets.  Call the resulting
+stationary law $P_L$.  It is admissible: retained centers in different
+blocks are farther apart than the core diameter.  The samples before
+clearing need not be mutually admissible.
+
+The entropy-rate increase from $P$ to $P_L$ is at most $C/L$.  Indeed, the
+relative entropy of the retained marginal against its product Poisson
+reference is at most that of the full cube marginal.  Emptying the strip
+adds its volume to this upper bound.  The full cube divergence is at most
+$L^d\mathcal D_\pi(P)$ by the supremum formula in
+Section~\ref{sec:thermo}.  At a fixed offset, independence and coverage of
+finite windows by whole blocks give the rate bound.  Convexity of relative
+entropy preserves it under the offset average.  The strip occupies $O(L^{-1})$
+of the cells, so the field term also changes by at most $C/L$.
+
+Every surviving $v_0$ pair lies in one block and keeps its original joint
+law.  Assign half of each old pair energy to each endpoint cell.  Every
+missing pair touches the cleared strip: a pair crossing blocks has an
+endpoint in the strip because the range is less than $b$.  Discarding a
+positive pair can only improve the score.  Packing bounds the sum of the
+negative pair costs at each strip cell, so the loss in the short-range
+score is at most $C/L$.  In particular, this argument does not require a
+surface bound on positive singular pair costs.
+
+For the tail $w$ we compare energies \emph{before} clearing.  This is safe
+even for incompatible samples because $w$ is bounded.  Clearing can only
+decrease the nonnegative tail energy.  For cells separated by $z$, the
+probability of belonging to different blocks is
+\begin{equation}\label{eq:round-disconnect}
+ d_L(z)=1-\prod_{j=1}^d(1-|z_j|/L)_+.
+\end{equation}
+This follows by counting offsets in each coordinate.  Within a block the
+joint law is unchanged.  Across blocks, independence changes the expected
+count product from $E_P X_0X_z$ to $(E_P X_0)^2$, a saving of $C_z$.
+
+Set $a_0=\sqrt d$ and
+\[
+ \Delta_{a_0}(z)=w((|z|-a_0)_+)-w(|z|+a_0).
+\]
+For points in cells separated by $z$, their pair cost differs from
+$w(|z|)$ by at most $\Delta_{a_0}(z)$.  Bounded cell counts therefore
+bound the error in the difference of the two tail expectations by
+$C\sum_z d_L(z)\Delta_{a_0}(z)$.  The term $z=0$ vanishes because
+$d_L(0)=0$.
+
+For every fixed $a_0>0$ we have the summability estimate
+\begin{equation}\label{eq:round-shell}
+ \sum_{z\in\mathbb Z^d}(1+|z|)\Delta_{a_0}(z)<\infty.
+ \tag{S}
+\end{equation}
+To see this, write $w(r)=\int_0^{w(0)}\mathbf 1_{\{w(r)>s\}}\,ds$.
+For $s>0$, the superlevel set is an initial interval with finite radius
+$t_s$, with either endpoint convention.  A difference of its two
+indicators requires $\bigl||z|-t_s\bigr|\le a_0$.  The disjoint unit
+cubes centered at these lattice points fit in a shell of fixed thickness
+around radius $t_s$.  Subtracting ball volumes bounds their number by
+$C(1+t_s)^{d-1}$.  Their weighted count is at most $C(1+t_s)^d$.  Finally,
+\[
+ \int_0^{w(0)}t_s^d\,ds
+ =d\int_0^\infty t^{d-1}w(t)\,dt<\infty.
+\]
+This also covers jumps of $w$ and uses no continuity assumption.
+
+Since $d_L(z)\le |z|_1/L$, the comparison error is $O(L^{-1})$ by
+\eqref{eq:round-shell}.  The same estimate and comparison with unit cubes
+give $\sum_z w(|z|)<\infty$, so the relevant tail sums converge absolutely.
+The score of $P_L$ cannot exceed that of $P$.  Hence, with
+$W_L(z)=d_L(z)w(|z|)$,
+\begin{equation}\label{eq:round-gain}
+ \frac12\sum_{z\in\mathbb Z^d}W_L(z)C_z\le\frac{C}{L}.
+ \tag{G}
+\end{equation}
+The factor $1/2$ counts unordered pairs.  This is an upper bound on the
+signed saving, not a bound on its absolute value.
+
+\subsection{The invariant density}
+
+Let $S_L=\sum_z W_L(z)$.  We claim that $LS_L\to\infty$.  On the unit cube
+centered at $z$,
+\[
+ \bigl||x|w(|x|)-|z|w(|z|)\bigr|
+ \le \sqrt d\,w(|z|)+(|z|+\sqrt d)\Delta_{\sqrt d}(z).
+\]
+The sum of these errors is finite by \eqref{eq:round-shell}.  The divergent
+integral therefore implies $\sum_z |z|w(|z|)=\infty$.  For each fixed $z$,
+$Ld_L(z)\to |z|_1$.  Taking first a finite sum and then enlarging it gives
+$LS_L\to\infty$.
+
+For a unit coordinate step $e$, the weights also satisfy
+\begin{equation}\label{eq:round-shift}
+ \sum_z|W_L(z+e)-W_L(z)|
+ \le \frac1L\sum_z w(|z+e|)
+     +\frac1L\sum_z |z|_1\Delta_1(z)
+ \le \frac{C}{L}.
+\end{equation}
+The first term uses $|d_L(z+e)-d_L(z)|\le1/L$.  The second uses
+$d_L(z)\le |z|_1/L$ and the monotonicity of $w$.  Its finiteness follows
+from \eqref{eq:round-shell} with $a_0=1$.
+
+Let $U_z$ be the unitary grid shift on $L^2(P)$, and define
+\[
+ A_L=\frac1{S_L}\sum_z W_L(z)U_z.
+\]
+For all sufficiently large $L$ this is a contraction, and it fixes every
+grid-invariant function.  By \eqref{eq:round-shift}, for every $F\in L^2(P)$,
+\[
+ \|A_L(F-U_eF)\|_2\le\frac{C\|F\|_2}{LS_L}\longrightarrow0.
+\]
+The closed span of coordinate differences is the orthogonal complement of
+the invariant functions, as in Section~\ref{sec:thermo}.  Thus $A_L$
+converges strongly to the invariant projection $\Pi$.  Dividing
+\eqref{eq:round-gain} by $S_L$ and passing to the limit gives
+\[
+ 0\le\frac12\|\Pi Y\|_2^2
+ =\lim_{L\to\infty}\frac12\langle Y,A_LY\rangle\le0.
+\]
+Consequently every maximizing law has constant limiting empirical density
+in mean square: the cubic count averages converge to $E_PX_0$.
+
+Two maximizing densities cannot differ.  If they did, their equal mixture
+would also maximize, by affinity of the score on finite mixtures in
+Section~\ref{sec:thermo}.  Conditional on the mixture component, its cubic
+count average has the corresponding mean.  Its variance is therefore at
+least one quarter of the squared density gap, contradicting the preceding
+conclusion for the mixture.
+
+Proposition~\ref{prop:thermo-grid} says that both one-sided derivatives of
+$p_R(\alpha,h)$ are maximizing densities.  They agree at the arbitrary field
+$h$, so the pressure is differentiable everywhere in $h$.  Its derivative
+is continuous: secant slopes to two fixed nearby endpoints bound all
+intermediate derivatives from below and above.  First let the intermediate
+field approach $h$, then bring the endpoints to $h$.  Every
+translation-invariant Gibbs law is a grid stationary Gibbs law and hence a
+maximizer by Proposition~\ref{prop:thermo-grid}.  All such laws therefore
+have the same intensity.  This conclusion does not assert uniqueness of
+the Gibbs law.
+
+\begin{remark}
+The stationary random translate of the two checkerboard count patterns has
+$C_e=-1/4$ for each unit step $e$.  It illustrates why the covariance
+estimate cannot be applied term by term.  No Gibbs property is asserted
+for this example.
+
+For $w(t)=(1+t)^{-d-1}\log^{-1}(e+t)$, the truncated first moment grows
+only as $\log\log L$, but $LS_L$ still diverges.  The argument needs no
+rate for convergence of $A_L$.  If the logarithm has exponent two instead,
+the first moment is finite and $LS_L\le\sum_z |z|_1w(|z|)<\infty$.
+Then division of \eqref{eq:round-gain} does not give the vanishing bound
+used above.  The nonempty two-contact examples for both exponents appear in
+Section~\ref{sec:thermo}.
+\end{remark}

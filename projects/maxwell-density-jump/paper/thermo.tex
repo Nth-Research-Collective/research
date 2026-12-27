@@ -1,0 +1,471 @@
+\section{Thermodynamics on a grid}\label{sec:thermo}
+
+We collect the thermodynamic facts used below.  The canonical free energy
+in this section is that of the reference potential $V=v+w$.  For the grid
+variational principle we instead fix $\alpha,R>0$ and use the full potential
+\[
+ W(x)=V(x)-\alpha R^{-d}J(x/R).
+\]
+All constants in the grid argument can depend on these fixed parameters.
+The proof first constructs the canonical free energy from free boxes.  It
+then proves the grid variational principle, attainment, and the Gibbs
+equivalence.  Finally, it relates the grid optimizers to continuum ergodic
+states.  In particular, continuum ergodicity is never assumed to imply grid
+ergodicity.
+
+\subsection{Measurable versions and packing estimates}
+
+We use Borel versions of the potentials.  To obtain one for $v$, replace
+each rational level set by a Borel set equal to it outside a null set, and
+reconstruct the function from its rational cuts.  Restore the lower bound,
+the hard core, and the zero outside the stated range.  Taking the maximum
+with the reflection makes the result even without changing it almost
+everywhere.
+
+For $J$ we use the upper regularization
+\[
+ J^*(x)=\inf_{t>0}\sup_{|x-y|<t}J(y).
+\]
+It is upper semicontinuous, even, nonnegative, bounded, and has the same
+support bound as $J$.  On the interior of a rectangle in a Darboux
+partition, its values lie between the infimum and supremum of $J$ there.
+Thus the integral of $J^*-J$ is at most every Darboux gap, and $J^*=J$
+almost everywhere.  To check Riemann integrability of $J^*$, enclose the
+finitely many partition faces in strips of arbitrarily small total volume.
+Away from those strips the original oscillation bounds apply.  Inside them
+the uniform bound suffices.  Hence $J^*$ has integral one.  We retain the
+name $J$ for this version.
+
+At each fixed $R$, the exceptional set of displacements for the full
+potential is null.  For a fixed locally finite exterior, the exceptional
+positions of an interior point form a countable union of null sets.  The
+same holds for internal pairs by integration in one coordinate.  Therefore
+the free weights and the conditional kernels agree as measures before and
+after this replacement.  Only pairs touching the region enter its kernel.
+Every Gibbs law has finite restrictions absolutely continuous with respect
+to the free configuration measure.  The same is true for a law of finite
+Poisson entropy rate.  Exhaustion by countably many cubes shows that such
+laws almost surely have no exceptional pair.  No exceptional set uniform
+in $R$ is needed.
+
+Write $B_L=[0,L)^d$.  Let $\nu$ be the unnormalized configuration measure
+whose restriction to $n$ points is $dx_1\cdots dx_n/n!$.  Energies count
+unordered pairs.  The hard core bounds the number of points in $B_L$ by
+$r(L+a)^d$, by periodic repetition with gaps of width $a$.  Disjoint balls
+of radius $a/2$ also show that a unit shell of integer inner radius $j$
+contains at most $C(j+1)^{d-1}$ centers.  Consequently the negative part of
+the energy is at most $Cn$ for $n$ centers.  The positive tail beyond
+distance $b$ from any center is at most
+\begin{equation}\label{eq:thermo-tail}
+ \epsilon_b=C\sum_{j\ge\lfloor b\rfloor}(j+1)^{d-1}w(j)
+ \longrightarrow 0.
+\end{equation}
+The convergence follows by comparison with the radial integral on
+$[j-1,j]$ for $j\ge2$.  The finite-range attractive term in $W$ changes
+the constants but not this tail estimate.  We choose $b$ larger than its
+range whenever we apply the estimate to $W$.
+
+\subsection{Canonical free energy}
+
+Let $Z_L(n)$ be the free canonical weight in $B_L$ for $V$, and set
+\begin{equation}\label{eq:thermo-f-def}
+ -f(s)=\inf_{\delta>0}\limsup_{L\to\infty}
+ \max_{|n/L^d-s|<\delta}L^{-d}\log Z_L(n),\qquad 0\le s\le r.
+\end{equation}
+An absent weight has logarithm $-\infty$.  Extend $f$ by $+\infty$ outside
+$[0,r]$.  The free log weight is at most $Cn+L^d$, because
+$\nu(B_L)=e^{L^d}$.  Inclusion of a half-size density window at each
+sufficiently close point proves upper semicontinuity of $-f$.  Thus $f$ is
+lower semicontinuous and bounded below.  The same definition bounds every
+subsequential limiting log weight from above by $-f(s)$ when its densities
+tend to $s$.
+
+\begin{lemma}\label{lem:thermo-canonical}
+The function $f$ is convex and $f(0)=0$.  At every $s$ with $f(s)<\infty$
+there are free-box witnesses for all sufficiently large real side lengths,
+with an empty boundary strip of any prescribed fixed width, densities tending
+to $s$, and log weights per volume tending to $-f(s)$.  If $v$
+is finite almost everywhere outside the core, then $f$ is finite on $[0,r)$.
+For every sequence $n/L^d\to s$ with $0<s<r$ and $f$ finite in a
+neighborhood of $s$,
+\[
+ L^{-d}\log Z_L(n)\longrightarrow-f(s).
+\]
+\end{lemma}
+
+\begin{proof}
+Fix a finite point $s$.  Choose $b\to\infty$ above the short range and any
+prescribed strip width.  By the definition of $f$, choose a witness of side
+$l\ge b^2$, density within $1/b$ of $s$, and log weight per volume at
+least $-f(s)-1/b$.  Tile a large cube by copies separated by gaps of width
+$b$, and keep an empty strip of width $b$ outside the array.  At fixed $b,l$
+the occupied fraction tends to $(l/(l+b))^d$.  The free weights multiply:
+the choices of which labeled particles enter each disjoint cell cancel the
+factorials.  The cross energy is at most the total count times $\epsilon_b$.
+The density error and the loss in log weight per volume therefore tend to
+zero as $b\to\infty$.  Increase integer $b$ only after the bounds hold for
+every larger $L$ with an additional error $1/b$.  This gives witnesses for
+all large real $L$.  Filling two slabs in prescribed volume fractions with
+two such arrays, separated by an empty gap, proves concavity of $-f$.
+
+For $n/L^d\to0$, stability and the elementary factorial bound give
+\[
+ Z_L(n)\le e^{Cn}\frac{L^{dn}}{n!},\qquad
+ \log(n!)\ge n\log n-n\quad(n>0).
+\]
+Thus the upper limiting log weight per volume is at most zero.  For the
+lower bound, put one center in each of $n$ prescribed small cubes on a
+lattice of fixed spacing greater than the short range plus twice the cube
+diameter.  There are enough cubes for all large $L$.  The multinomial factor
+cancels $1/n!$, and the shell estimate bounds the energy by $Cn$.  This
+also covers $n=0$, and proves $f(0)=0$.
+
+Suppose $v$ is finite almost everywhere outside the core and fix $s<r$.
+Choose a packing with upper density greater than $s$.  Large pieces,
+periodically repeated with gaps, retain density above $s$ along a
+subsequence.  Slight dilation retains density above $s$ and makes all
+separations strictly greater than $a$.  Take centers away from the faces
+of a sufficiently large fixed cube, and allow independent small
+displacements.  Their density remains above $s$ after fixed gaps are added.
+Almost every displaced list has finite energy, by integrating one coordinate
+of each pair.  Its free weight is positive.  Repeating this cube costs a
+bounded tail energy per center, so $f$ is finite at a density above $s$.
+Convexity and $f(0)=0$ give finiteness at $s$.
+
+For the exact-count assertion, integrating one allowed insertion gives
+\[
+ nZ_L(n)\le L^d e^C Z_L(n-1).
+\]
+Choose all-size witnesses at $s+\delta$ and delete points until the target
+count is reached.  For small fixed $\delta$, all intermediate counts are
+at least $sL^d/2$ for large $L$.  The resulting loss per volume is at most
+$C_s(\delta+o(1))$.  Let $\delta\downarrow0$, using continuity of a finite
+convex function in the interior, which follows from its two bounding secant
+slopes.  The upper bound follows from the definition of $f$.  No exact-count
+assertion is made at a packing endpoint.
+\end{proof}
+
+Let $\Xi_L^V(h)=\sum_n e^{hn}Z_L(n)$.  The count list has polynomial size.
+Taking its largest term and using the preceding witnesses gives
+\begin{equation}\label{eq:thermo-reference-pressure}
+ p^V(h)=\lim_{L\to\infty}L^{-d}\log\Xi_L^V(h)
+       =\max_{0\le s\le r}\{hs-f(s)\}.
+\end{equation}
+Moreover $f(s)=\sup_h\{hs-p^V(h)\}$, including at the endpoints.  For
+completeness, take $y<f(s)$ and the closest point of the closed epigraph of
+$f$ to $(s,y)$.  It exists after restricting to a large ball.  Differentiating
+along the segment to any other epigraph point gives strict separation.  The
+separating vector has nonpositive vertical component.  If that component is
+zero, subtract a sufficiently small positive vertical component.  The strict
+separation remains valid because $f$ is bounded below.  Normalize the
+vertical component to $-1$ and obtain $hs-p^V(h)>y$.
+
+\subsection{The grid variational principle}
+
+Fix a cell side $l>0$.  A grid law is stationary under $l\mathbb Z^d$.
+Let $n_i$ be the count in cell $i$, and let $U_i$ be the energy within
+that cell plus half its interactions with all other cells, for the full
+potential $W$.  Work with laws satisfying the hard constraints.  The
+negative parts of $U_i$ are bounded, while their positive expectations can
+be infinite.  Put $\pi=e^{-l^d}\nu$ in one cell, and let $D$ denote
+relative entropy.  For a stationary law $P$ set
+\[
+ \mathcal D_\pi(P)=\lim_{N\to\infty}\frac{D(P_{Q_N}\Vert\pi^{Q_N})}{|Q_N|},
+\]
+where $Q_N$ is a cube of $N^d$ grid sites.  This limit is the supremum of
+the finite-cube ratios.  Indeed, relative entropy is superadditive over
+disjoint sets against a product measure: the difference is mutual
+information.  Tiling a large cube by fixed cubes and dropping the remainder
+gives the lower bound.  The definition of the supremum gives the upper bound.
+
+\begin{proposition}\label{prop:thermo-grid}
+For every real $h$, the free pressure $p_R(\alpha,h)$ exists and
+\begin{equation}\label{eq:thermo-grid-score}
+ l^d p_R(\alpha,h)=\max_P\left\{
+ l^d+hE_Pn_0-E_PU_0-\mathcal D_\pi(P)\right\}.
+\end{equation}
+The maximum is over admissible grid stationary laws.  Both one-sided
+derivatives of $p_R$ are attained as densities $E_Pn_0/l^d$ of grid
+ergodic maximizers.  A grid stationary law is a maximizer if and only if it
+is a Gibbs law for $W$ and field $h$.
+\end{proposition}
+
+\begin{proof}
+The packing, witness, and largest-summand arguments above also apply to
+$W$: its negative part is finite range and bounded per center, while its
+positive long tail is $w$.  They give existence of its free pressure, denoted
+by $p_R(\alpha,h)$.
+
+Let $G_Q$ be the free grand law on a finite grid cube $Q$, and let $H_Q$
+be its internal energy.  For a law $P$ with finite score, absolute
+continuity and admissibility give
+\begin{equation}\label{eq:thermo-relative-identity}
+ D(P_Q\Vert G_Q)=D(P_Q\Vert\pi^Q)-l^d|Q|-hE_Pn_Q
+       +E_PH_Q+\log\Xi_Q(h).
+\end{equation}
+For a fixed cutoff $b$ above the short range, the expected cross energy at
+distances at most $b$ is $O_b(|\partial Q|)$.  Each boundary site has a
+finite expected absolute pair sum by stationarity, finite score, and the
+bound on negative energy.  The remaining cross energy is at most
+$C|Q|\epsilon_b$.  Hence $E_PH_Q/|Q|\to E_PU_0$.  Divide
+\eqref{eq:thermo-relative-identity} by $|Q|$ and pass to the limit.  The
+nonnegative left side gives the upper bound in
+\eqref{eq:thermo-grid-score}.
+
+For the reverse bound, put independent copies of $G_Q$ on grid cubes of
+side $N$, separated by $g$ empty grid cells, where $gl>b$.  Average over
+the $(N+g)^d$ possible grid offsets.  Cross energy costs at most
+$C\epsilon_b$ per site.  The entropy per site is at most
+\[
+ \frac{D(G_Q\Vert\pi^Q)+((N+g)^d-N^d)l^d}{(N+g)^d}.
+\]
+To see this, sum divergence over independent periods, bound cut periods by
+full periods using marginalization, and use convexity for the offset
+average.  The finite-box divergence and mean absolute energy are finite:
+the negative part is bounded, and $xe^{-x}$ is bounded for $x\ge0$.  The
+score is at least $\log\Xi_Q(h)/(N+g)^d-C\epsilon_b$.  Let $N\to\infty$
+at fixed $b,g$, then let $b\to\infty$.
+
+We next prove attainment, including for fields in a compact interval.
+Packing bounds the count per cell.  A uniform lower score bound therefore
+gives a uniform entropy-rate bound.  On a fixed finite cube, the densities
+$r_j$ of a maximizing sequence against the product $\pi$ satisfy
+$\int r_j\log r_j\le C_Q$.  Their mass on $r_j>M>1$ is at most
+$(C_Q+1/e)/\log M$.  For each cube and integer $M\ge2$, take a common
+subsequence along which $r_j\wedge M$ converges weakly in $L^2$.  The
+$L^2$ spaces have countable dense sets from rational rectangles on sorted
+finite point lists.  A diagonal argument on coefficients in an orthonormal
+basis gives weak limits.  These limits increase almost everywhere, by
+testing their differences on events.  The tail bound shows that their
+increasing limit integrates to one and gives convergence against every
+bounded measurable local test.
+
+The limiting marginals are consistent, stationary, and admissible.  To
+construct the law, enumerate the cells and use ratios of successive finite
+marginal densities as conditional densities, taking density one on
+exceptional pasts.  A sorted finite list can be coded in $[0,1)$ by a count
+prefix and interlaced binary digits of its scaled coordinates, using
+terminating zeros at dyadic points.  The image and inverse are Borel.  Invert
+each conditional distribution function with a fresh uniform variable,
+using the empty list on the null exceptional set.  The finite-dimensional
+laws then agree by induction.  The needed independent uniforms can be made
+by splitting the binary digits of one uniform variable into disjoint
+infinite subsequences.
+
+Finite-box divergence is lower semicontinuous for these limits because
+\[
+ D(\mu\Vert\lambda)=\sup_{F\ \mathrm{bounded\ measurable}}
+ \left\{E_\mu F-\log E_\lambda e^F\right\}.
+\]
+The upper bound follows from nonnegativity of divergence against the tilted
+law, and truncated log densities give equality.  Taking the supremum of
+finite-cube ratios proves lower semicontinuity of the entropy rate.  The
+positive energy is lower semicontinuous by bounded local truncations.  The
+negative energy and count are bounded local observables on admissible laws.
+Thus a maximizing subsequence converges to a maximizer.  The same argument
+works when the fields converge within a compact interval.
+
+Every maximizing density is a supporting slope of the pressure.  Let
+$h_j\downarrow h$ with $h_j>h$.  Densities of maximizers at $h_j$ dominate
+the secant slopes from $h$.  A subsequential limit is a maximizer at $h$ by
+the compactness just proved and the uniform count bound.  Hence the right
+derivative is a maximizing density.  Reversing the inequalities gives the
+left derivative.
+
+Fix either extreme maximizing density.  The optimizers with that density
+form a face.  In fact the score is affine on finite mixtures: in a finite
+cube, the difference between mean component divergence and mixture
+divergence is information about the component index, bounded by its finite
+entropy.  Finite score of a mixture with positive weights also gives finite
+component scores, using this bound and energy integrability.  Successively
+maximize probabilities of events from a countable determining algebra of
+local events on this face.  Each step leaves a nonempty sequentially compact
+face.  Limits of choices from the nested faces give a law in every face,
+and the determining algebra makes that law unique.  A split by a nontrivial
+grid invariant event, including an event invariant modulo null sets, gives
+two distinct stationary conditional laws in every face.  This is impossible.
+Thus the chosen extreme density has a grid ergodic maximizer.
+
+It remains to prove the Gibbs equivalence.  The kernel in a bounded region
+uses $\nu$, the field, and all pairs touching the region, including pairs
+with the fixed exterior.  The empty configuration has weight one.  Packing,
+bounded attraction, and the summable tail make the kernel well defined for
+admissible exteriors.  Factoring $\nu$ and separating the pairs touching a
+smaller region prove kernel consistency.
+
+First suppose that $P$ is a grid stationary Gibbs law.  For a grid cube
+$Q$, the density of its conditional kernel relative to $G_Q$ is bounded
+above, uniformly in the admissible exterior, by
+\begin{equation}\label{eq:thermo-one-sided}
+ \exp\{C_b|\partial Q|+C|Q|\epsilon_b\}.
+\end{equation}
+Exterior attraction improves the numerator by at most a surface exponential.
+For the denominator, keep an empty strip of width greater than $b$ just
+inside the boundary.  Adding the exterior to the remaining free box costs at
+most $C|Q|\epsilon_b$ in energy.  Removing the strip from the free box
+costs at most a surface exponential: drop positive terms touching it, bound
+its counts and attractive terms by packing, and integrate its base measure.
+This proves \eqref{eq:thermo-one-sided}.  There is no corresponding lower
+bound: an exterior center can forbid a positive volume of insertions.
+
+The upper bound survives mixing over exteriors.  In every fixed cube it
+gives finite expected positive energy by comparison with the free weight.
+The finite-box log-density identity then gives finite divergence against
+$\pi^Q$.  Stationarity and the tail estimate give finite $E_P|U_0|$.
+Moreover \eqref{eq:thermo-one-sided} bounds $D(P_Q\Vert G_Q)/|Q|$ by
+$C_b|\partial Q|/|Q|+C\epsilon_b$.  Send the cube size to infinity and
+then $b$ to infinity.  The relative-entropy identity now proves equality
+in \eqref{eq:thermo-grid-score}.
+
+Conversely, let $P$ be an optimizer.  The same identity gives
+$D(P_Q\Vert G_Q)=o(|Q|)$.  Fix an inner grid cube $I$ and a bounded test
+$F$ depending on $I$ and a fixed finite exterior neighborhood.  For $b$
+above the short range, choose a grid collar around $I$ that contains the
+neighborhood and every point within distance $b$ of $I$.  Let $K_b$ be the
+interior kernel with the tail beyond $b$ removed.  Pack $m_Q$ disjoint
+translates of the enlarged cube in $Q$, with $m_Q/|Q|$ bounded below for
+each fixed $b$.  Define
+\[
+ L_t=tF-\log K_b(e^{tF}),\qquad t\in\mathbb R,
+\]
+where $K_b$ integrates only the inner variables.
+
+Given the complement of the inner cubes, the conditional law under $G_Q$
+has density at most $\exp(C_I m_Q\epsilon_b)$ relative to the product of
+the collar kernels.  The collars give identical hard constraints and no
+retained interaction between distinct inner cubes.  All discarded pairs
+touch an inner cube and have distance greater than $b$.  Their total energy
+lies between zero and $C_I m_Q\epsilon_b$, including pairs between inner
+cubes.  Normalization gives the stated ratio.  This compares two interior
+laws with the same hard constraints, not a kernel with the free law.
+
+For each fixed exterior, the product expectation of the exponential of the
+sum of the translated $L_t$ is one.  The entropy inequality therefore gives
+\[
+ m_Q E_PL_t\le D(P_Q\Vert G_Q)+C_I m_Q\epsilon_b.
+\]
+Divide by $m_Q$ and send $Q$ to infinity at fixed $b$.  The same ratio
+estimate for one inner cube bounds the change in the log kernel integral by
+$C_I\epsilon_b$ when the tail is restored.  Let $b\to\infty$.  For the full
+kernel $K$,
+\[
+ E_P\bigl[tF-\log K(e^{tF})\bigr]\le0\qquad(t\in\mathbb R).
+\]
+Equality holds at zero.  Differentiation there gives $E_PF=E_PKF$; the
+derivative of the log integral is bounded by $\|F\|_\infty$.  Products of
+inner event indicators and finite exterior event indicators extend this
+identity to all exterior events by uniqueness on the cylinder algebra.
+Thus $K$ is the conditional law.  For an arbitrary bounded Borel region
+inside $I$, factor the kernel on $I$ once more to obtain its conditional
+identity.  This completes the Gibbs equivalence and the proof.
+\end{proof}
+
+For later changes of reference measure, we record the normalization in
+\eqref{eq:thermo-grid-score}.  Suppose $R=Nl$ and partition one $R$-cell
+$Q_0$ into $l$-cells $C$.  Let $H_C^V$ be the internal reference energy,
+and let $m_l$ be the number of count sectors with $Z_l(n)>0$.  Write $\rho$
+for the product over $C\subset Q_0$ of the uniform mixtures of these
+canonical laws, and let $\pi_0=e^{-R^d}\nu$ on the whole $R$-cell.  For a
+stationary law with finite scores and the required integrability,
+\begin{equation}\label{eq:thermo-normalization}
+ \mathcal D_{\pi_0}(P)=\mathcal D_\rho(P)+R^d-
+ E_P\sum_{C\subset Q_0}
+ \bigl(H_C^V+\log Z_l(n_C)+\log m_l\bigr).
+\end{equation}
+Indeed, the logarithm of $d\rho/d\pi_0$ is $R^d$ minus the displayed sum.
+Integrate the log ratio in each finite box and divide by the site count.
+Zero-weight sectors have zero probability under an admissible law with
+finite Poisson divergence.  The reverse change requires integrability of
+the positive internal energy.  No infinite positive energy is subtracted
+from an infinite divergence.  The $R^d$ in
+\eqref{eq:thermo-normalization} cancels the $R^d$ in the grid score.  In
+particular, division of the count term by $AR^d$ gives
+$\log m_l/(Al^d)$.
+
+\subsection{Continuum translations and density}
+
+\begin{corollary}\label{cor:thermo-continuum}
+The two one-sided derivatives of $p_R(\alpha,h)$ are intensities of
+translation-invariant, translation-ergodic Gibbs laws.  For any
+translation-invariant, translation-ergodic Gibbs law, cubic averages
+of $n_i/l^d$ converge in mean square to its intensity. The same conclusion
+holds for a grid ergodic law, with its corresponding mean density.
+\end{corollary}
+
+\begin{proof}
+Average a grid ergodic optimizer over uniform shifts in $[0,l)^d$.  Kernel
+identities survive by translation covariance and integration.  Uniform
+measure on the offset torus gives translation invariance.  Integrating the
+translated counting measure over offsets and summing over cells gives
+intensity $E_Pn_0/l^d$.
+
+For an event invariant modulo null sets under every translation, countability
+of the grid gives grid invariance in almost every shifted law.  Its
+probability in each such law is zero or one.  This probability as a
+function of the offset agrees almost everywhere with each of its translates.
+Integrating over the translation and the offset shows that its values at
+two independent uniform offsets agree almost surely.  The averaged law is
+therefore translation ergodic.
+
+For any admissible grid stationary law, the cubic averages of $n_i/l^d$ converge
+in $L^2$ to a grid invariant variable.  To see this, take the closed span
+of differences $F-F\circ\theta_i$ for coordinate shifts.  Its orthogonal
+complement consists of invariant functions.  Averages of each difference
+vanish in norm by cancellation on opposite faces, and the averages are
+contractions.  The result follows by orthogonal decomposition.  A minimizing
+sequence for the distance to the closed span is Cauchy by the parallelogram
+identity, and variation along the span proves orthogonality of its residual.
+Grid ergodicity makes the limit constant.
+
+For a translation-invariant law, the same limiting variable is invariant
+under every fixed real shift.  Packing bounds the difference between counts
+in a cube and in its shift by a surface-order quantity.  Translation
+ergodicity therefore also makes the limit constant.  No grid ergodicity is
+inferred from continuum ergodicity.
+\end{proof}
+
+\subsection{A nonempty two-contact example}
+
+Take $d=2$, let $v$ consist only of a unit hard core, and take
+$J$ equal to the normalized indicator of the unit disk.  Let
+\[
+ w(t)=(1+t)^{-3}\log(e+t)^{-q},\qquad q\in\{1,2\}.
+\]
+The required radial integral is finite for both choices.  The first-moment
+integrand is comparable at infinity to $1/(t\log^q t)$, so that moment
+diverges for $q=1$ and converges for $q=2$.
+
+The square packing gives $r>0$, and Lemma~\ref{lem:thermo-canonical}
+gives finite $f$ below $r$.  For all sufficiently large $\alpha$, the
+function $g(s)=f(s)-\alpha s^2/2$ at $r/4$ lies strictly above the chord
+between its values at $0$ and $r/2$.  Minimize
+\[
+ h\longmapsto\max_{0\le s\le r}\{hs-g(s)\}-hr/4.
+\]
+The two outer points force this function to tend to infinity at both ends,
+so a minimum exists.  At a minimum, the extreme maximizing densities bracket
+$r/4$.  Indeed, along increments tending to zero from above, every limit
+of displaced maximizers is a current maximizer by upper semicontinuity.  The
+right difference quotient of the maximum before subtracting $hr/4$ lies
+between the largest current maximizer and a displaced maximizer. The left
+argument uses the smallest current maximizer.
+The middle point cannot maximize because it lies strictly above the chord.
+Thus there are at least two contacts.
+
+Only countably many strengths admit three or more contacts at any field.
+For the joint pressure
+\[
+ \max_s\{hs+\alpha s^2/2-f(s)\},
+\]
+each maximizing $s$ gives the supporting slope vector $(s,s^2/2)$.  Three
+distinct vectors span a triangle with nonempty interior, and every point of
+that triangle is a supporting slope.  Triangles at distinct parameter
+points have disjoint interiors. Indeed, write $P(x)$ for this maximum at
+$x=(h,\alpha)$. A common slope $u$ at $x\ne y$ forces equality in both
+support inequalities, so $u\cdot(y-x)=P(y)-P(x)$. Only the intersection
+of the triangles must lie on this line. Their interiors therefore contain
+distinct rational points. Outside
+the resulting countable set, every sufficiently large strength gives
+exactly two contacts at the minimizing field.  Thus $M(\alpha,h)$ has
+exactly two points for these choices.  This construction applies to both
+tails and does not use the persistence result.

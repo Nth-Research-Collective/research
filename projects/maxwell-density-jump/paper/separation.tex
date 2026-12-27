@@ -1,0 +1,443 @@
+\section{Separation without a curvature bound}\label{sec:sep}
+
+The separation argument uses a replacement comparison.  A random mask keeps
+regions assigned to each contact and erases the rest.  Independent copies
+then supply the retained spins.  The first-covering construction and its
+entropy comparison follow \cite{Goel}.  The estimates below keep the weight
+of each label, including labels whose weight tends to zero.
+
+\begin{lemma}[Separation]\label{lem:sep}
+Fix $d\ge2$, an integer $m\ge1$, and distinct real numbers
+$a_1,\ldots,a_k$, where $2\le k<\infty$.  Distances on $\mathbb Z^d$ use
+the maximum norm.  Nearest neighbors differ by one signed coordinate vector.
+At each stage let the spins take values in a standard Borel space with
+reference probability $\pi$.  Impose translation-invariant site and pair
+constraints of range at most $m$.  Let
+\[
+ e_i=g(X_i)+\frac12\sum_{0<|z|\le m}D_z(X_i,X_{i+z}),
+\]
+where $g$ and the $D_z$ are nonnegative, measurable and bounded at each
+stage, and $D_z(x,y)=D_{-z}(y,x)$.  Write $\mathcal D_\pi(P)$ for the
+relative entropy per site against the product reference.  Suppose that $P$
+maximizes
+\[
+ F(P)=-\frac{\mathcal D_\pi(P)}T-E_P(e_0+U_0)
+       +E_Pb_0+\sum_z E_P B_z(X_0,X_z)
+\]
+over admissible stationary laws.  Here $U_i\ge0$ is a sum of within-site
+and pair penalties of range at most $m$, with pair terms shared equally between
+their endpoint sites.  The penalty can be unbounded.  Each of its terms
+vanishes if either of its endpoints is replaced by a fresh spin as below.
+The local residual $b_i$ depends on spins within distance $m$ of $i$ and
+$|b_i|\le\eta$.  The tail terms satisfy
+\[
+ \epsilon:=\sum_{z\in\mathbb Z^d}(1+|z|)\|B_z\|_\infty\longrightarrow0,
+\]
+where the norms are taken over admissible configurations and $z=0$ is
+allowed.  Assume also that $T\to\infty$ and $\eta\to0$.
+
+For each label $c$ let $L_c$ and $u$ be measurable functions of one spin.
+Suppose that fixed constants $B,C<\infty$ satisfy
+\[
+ (u(x)-a_c)^2\le L_c(x)\le B,
+ \qquad D_z(x,y)\le C\bigl(L_c(x)+L_c(y)\bigr)
+\]
+for every label and admissible argument.  Assume the following conditions.
+\begin{enumerate}
+\item For every $s>0$, there is $\kappa_s>0$ such that, eventually,
+$\min_c L_c(X_i)\ge s$ implies $e_i\ge\kappa_s$.  For fixed
+$s_0,\gamma>0$, eventually every nearest pair $i,j$ with
+$L_c(X_i)<s_0$ and $L_{c'}(X_j)<s_0$ for distinct labels satisfies
+$e_i+e_j\ge\gamma$.
+\item For each label $c$ there is a fresh law $\sigma_c$ that is admissible
+with itself and with every admissible neighbor, and
+\[
+ \frac{D(\sigma_c\Vert\pi)}T+E_{\sigma_c}(g+L_c)\le\eta.
+\]
+\end{enumerate}
+If the cubic spatial averages of $u$ converge in probability to a
+deterministic constant, then
+\[
+ \operatorname{dist}(E_Pu,\{a_1,\ldots,a_k\})^2
+ +\operatorname{Var}_P(u)\longrightarrow0.
+\]
+\end{lemma}
+
+\begin{proof}
+All logarithms are natural.  Constants denoted by $C$ and $c$ are positive
+and depend only on the fixed dimension, range, labels and model bounds,
+unless a subscript specifies another dependence.  Their values can change
+between displays.  Put $\bar\eta=\eta+\epsilon$.
+
+The product of a fresh law is an admissible stationary competitor.  The
+bond bound and the fresh-law condition give it score at least $-C\bar\eta$.
+All costs are nonnegative and the residual has absolute mean at most
+$\bar\eta$.  Thus
+\begin{equation}\label{eq:sep-energy}
+ |F(P)|\le C\bar\eta,\qquad
+ \frac{\mathcal D_\pi(P)}T+E_P(e_0+U_0)\le C\bar\eta.
+\end{equation}
+In particular, all finite-box input divergences are finite.  Indeed,
+relative entropy is superadditive on disjoint sets against a product
+reference.  The difference for two sets is their mutual information.  Tiling
+a large cube with fixed cubes and discarding the remainder shows that the
+cubic entropy rate is the supremum of the normalized finite-cube
+divergences.  For a finite-alphabet stationary mask, subadditivity and a
+boundary remainder give its entropy rate.
+
+\medskip\noindent
+\emph{The weighted replacement estimate.}
+Let a finite-valued mask $M$, jointly stationary with the spins, partition the sites into
+$A_1,\ldots,A_k$ and an erased set $E$.  It can depend on the entire input.
+Put $p_c=P(0\in A_c)$ and omit zero weights.  Assume
+\[
+ E[L_c(X_0)\mid 0\in A_c]\le l\quad(p_c>0).
+\]
+Let $\partial A_c$ be the sites of $A_c$ within distance $2m$ of its
+complement, and set
+\[
+ r=\sum_c P(0\in\partial A_c),\qquad
+ s=\sum_c E[1_{\{0\in\partial A_c\}}L_c(X_0)].
+\]
+We prove
+\begin{equation}\label{eq:sep-A}
+ E[1_{\{0\in E\}}(e_0+U_0)]
+ \le C\{s+(l+\bar\eta)r+\bar\eta P(0\in E)\}+\frac{h(M)}T.
+\tag{A}
+\end{equation}
+No term on the right divides by a label weight.  This matters even for one
+site: selecting a Bernoulli success of probability $p$ costs $\log(1/p)$
+after conditioning, but its weighted cost is only $p\log(1/p)$.
+
+Fix $c$ with $p_c>0$.  Take independent copies $(X^t,M^t)$ of the joint
+input, and let $N_i$ be the first index for which $i\in A_c$ in that copy.
+All $N_i$ are finite simultaneously almost surely.  Put fresh independent
+$\sigma_c$ spins on the set $H_c$ of sites having a different winning index
+within distance $m$.  At every other site use the spin from its winning
+copy.  The resulting law $P^c$ is stationary and admissible: two interacting
+old spins have the same winning index, and fresh spins are compatible with
+all admissible neighbors.  The input masks need not have independent sites.
+
+For any nonnegative function $f$ of one copy, the geometric series gives
+\begin{equation}\label{eq:sep-selection}
+ p_c E f(X^{N_i},M^{N_i})
+ =E[1_{\{i\in A_c\}}f(X,M)].
+\end{equation}
+Set $Z_i=L_c(X_i^{N_i})$.  If $0<|i-j|\le2m$, then
+\begin{align}
+ p_c E[1_{\{N_i<N_j\}}(1+Z_i)]
+ &\le E[1_{\{i\in\partial A_c\}}(1+L_c(X_i))],
+ \label{eq:sep-early}\\
+ E[1_{\{N_i<N_j\}}Z_j]&\le l\,P(N_i<N_j).
+ \label{eq:sep-late}
+\end{align}
+For the first estimate, the earlier winning copy covers $i$ but not $j$.
+For the second, split according to $N_i=t<N_j$.  That event depends only
+on the first $t$ masks.  The later copies are independent of them, and the
+conditional mean error of the first later copy covering $j$ is at most $l$.
+We do not condition on the final replacement pattern.  The two orientations
+of these estimates give
+\begin{equation}\label{eq:sep-H}
+ \sum_c p_c P(0\in H_c)\le Cr.
+\end{equation}
+
+We next compare entropies without charging the entropy of the stopped list
+of copies.  For a finite cube $Q$, reveal the masks on
+$Q^+=Q+[-m,m]^d$ until every site of $Q^+$ has been covered.  The stopped
+list is countable valued.  Each list specifies separate mask events for the
+copies, so their conditional spin laws remain independent.  It also fixes
+which spins are retained.  Forgetting the list cannot increase the mean
+divergence, by convexity.
+
+Order $Q$.  For a mask value $w=M_{Q^+}$, let $d_i(w)$ be the expected
+divergence from $\pi$ of the spin at $i$ conditional on $w$ and all earlier
+spins in $Q$.  For any fixed subset of $Q$, its conditional divergence is
+at most the sum of $d_i(w)$ over that subset.  Indeed, the chain rule
+expresses it through shorter conditional pasts.  Each such conditional law
+is a mixture of full-past conditional laws, and divergence is convex.  The
+required densities exist because each positive mask atom has a conditional
+box law dominated by $P_Q$ divided by its atom probability.
+
+Drop the retained-subset restriction in these nonnegative sums.  Apply
+\eqref{eq:sep-selection} and sum over labels.  A site belongs to at most one
+$A_c$ in a copy.  Hence the weighted old-spin charge is at most
+\[
+ \sum_{i\in Q}E d_i
+ =D(P_Q\Vert\pi^Q)+I(X_Q;M_{Q^+})
+ \le D(P_Q\Vert\pi^Q)+H(M_{Q^+}).
+\]
+Add the fresh-spin divergences, divide by $|Q|$, and take the cube limit.
+The fixed enlargement changes no entropy rate.  We obtain
+\begin{equation}\label{eq:sep-17}
+ \sum_c p_c\mathcal D_\pi(P^c)
+ \le\mathcal D_\pi(P)+h(M)
+   +\sum_c p_cP(0\in H_c)D(\sigma_c\Vert\pi).
+ \tag{17}
+\end{equation}
+Neither the mean stopping time nor the entropy of the stopped list appears.
+
+For the energy, the selection identity bounds retained site terms and
+old-old bonds by their original contributions at unerased centers.  Extra
+conditions can be dropped because the terms are nonnegative.  Fresh site
+costs and fresh endpoint errors contribute at most $C\eta r$ after weighting.
+For an old endpoint next to a fresh endpoint, compare their winning indices.
+They agree since the old endpoint was not replaced. A site
+within distance $m$ of the fresh endpoint has a different index.  Drop every
+other condition and apply the same estimates to that witness, now at
+distance at most $2m$.  This bounds the old endpoint error by the boundary
+error plus $l$ times the boundary probability.  Summing the finitely many
+choices yields
+\begin{equation}\label{eq:sep-18}
+ \sum_c p_c E_{P^c}e_0
+ \le E[1_{\{0\notin E\}}e_0]+C\{s+(l+\eta)r\}.
+ \tag{18}
+\end{equation}
+In particular, this estimate does not condition an old spin on surviving
+replacement.
+
+For $U$, truncate each nonnegative within-site or pair term.  A retained
+term has its endpoints in one winning copy.  Apply the selection identity
+to each endpoint share and drop the retention condition.  Every term touching
+a fresh spin vanishes.  Monotone convergence then gives
+\[
+ \sum_c p_c E_{P^c}U_0\le E[1_{\{0\notin E\}}U_0].
+\]
+No absolute bound on $U$ is used.  If no replacement occurs within
+distance $m$ of the center, its local residual comes from the selected
+center copy.  Thus its weighted discrepancy from
+$E[1_{\{0\notin E\}}b_0]$ is at most $C\eta r$.
+
+For the tail, join $0$ to $z$ by a nearest-neighbor path of length at most
+$d|z|$.  If the endpoint winning indices differ, some step starts in $H_c$.
+By stationarity and the union bound, the weighted probability of an index
+change or a replacement at either endpoint is at most
+$C(d|z|+2)r$.  Otherwise the pair agrees with the selected center copy.
+The selection identity and absolute summability bound the total weighted
+discrepancy by $C\epsilon r$.
+
+Combine these estimates with \eqref{eq:sep-17} and the fresh-law condition.
+The weighted score is at least
+\[
+ F(P)+E[1_{\{0\in E\}}(e_0+U_0-b_0-\textstyle\sum_z B_z)]
+ -C\{s+(l+\bar\eta)r\}-h(M)/T.
+\]
+Optimality bounds it above by $(1-P(0\in E))F(P)$.  The bounds on $F(P)$
+and the residual prove \eqref{eq:sep-A}.  It also holds when all weights
+vanish.
+
+\medskip\noindent
+\emph{The cost of an incorrect tile.}
+Choose a uniform independent offset modulo $K$ and tile the lattice by cubes
+of side $K$.  Expectations of covariant site quantities equal expected tile
+averages: sum over offsets and translate the input.  Put $a=1-1/d$.
+Decrease $s_0$ if necessary so that $2\sqrt{s_0}$ is less than the minimum
+spacing between labels.  A site with error below $s_0$ has a unique mark.
+Fix $0<\delta<s_0/2$.  A tile is good if some mean label error is at most
+$\delta$.  That label marks more than half its sites and is unique.  Let
+$I$ contain every bad tile and both ends of each nearest good pair with
+different labels.
+
+There is a constant $c_0>0$, independent of $\delta$ and $K$, such that
+each bad tile, or the union of a conflicting pair, satisfies
+\begin{equation}\label{eq:sep-10}
+ \sum_{i\in Q}e_i\ge c_0\delta^a K^{d-1},
+ \tag{10}
+\end{equation}
+once $K$ is sufficiently large for the fixed $\delta$.  To see this, put
+$v=\delta K^d/(4(B+1))$.  If a bad tile has at least $v$ sites whose
+minimum error is at least $\delta/4$, their cost is at least
+$\kappa_{\delta/4}v$.  Choose $K$ so that this exceeds the displayed lower
+bound.  Otherwise, every label faces at least $v$ sites marked differently.
+If not, its mean error is at most $\delta/4+2Bv/K^d<\delta$.  The most
+frequent mark occupies at least $(K^d-v)/k$ sites.  In a conflicting pair,
+either good mark occupies at least $K^d/2$ sites and faces at least that
+many sites with the other mark.  Thus a mark splits the box into two sets,
+with smaller size $b\ge c\delta K^d$ and $b\le |Q|/2$.
+
+Take a uniform point in the smaller set. Delete each coordinate in turn.
+The resulting entropies sum to at least $(d-1)\log b$. Expand the
+projection entropies in coordinate order.  Conditioning on all preceding
+coordinates only decreases each term, and each coordinate occurs $d-1$
+times.  Since entropy is at most the logarithm of support size, some
+projection occupies at least a fraction $(b/|Q|)^a$ of its face, since
+the face sizes multiply to $|Q|^{d-1}$. Full
+lines occupy at most $b/|Q|$ of that face.  The difference is at least
+$(1-2^{-1/d})(b/|Q|)^a$.  Each remaining nonempty line crosses either an
+edge between different marks or an edge with an unmarked endpoint.  Such an
+edge costs at least $\min(\gamma,\kappa_{s_0})$ in endpoint costs.  A site
+is counted at most $2d$ times.  This proves \eqref{eq:sep-10}.
+
+Connect tiles of $I$ by steps of length at most three and call the resulting
+sets original components.  For each tile in a stationary union of original
+components, choose a witness box from \eqref{eq:sep-10} by a fixed direction
+order.  The witness lies in the union.  A tile belongs to at most $1+2d$
+witnesses.  Translating each possible witness to the origin and summing
+therefore gives the same lower bound in expectation with this fixed loss.
+
+\medskip\noindent
+\emph{Removing small components.}
+For each integer $n\ge1$, construct a mask at scale $n$.  Start from
+singletons of $I$.  In round $j=1,\ldots,n$, simultaneously connect groups
+of mass at least $j$ at distance at most $Dj^2$, for an integer $D\ge100$.
+Mass means number of tiles.  Include infinite components.  A group that is
+too small in a round never changes again.  Let $I_n$ be the union of final
+groups of mass at least $n$, and let $q=P(0\in I_n)$ in tile coordinates.
+Round one makes $I_n$ a union of whole original components.  A final group of
+mass $j<n$ has distance greater than $Dj^2$ from every other final group of
+at least its mass: both were active in round $j$.
+
+Temporarily assign label $1$ to bad tiles.  Assign every nonzero nearest-edge
+difference of the integer labels to its incident original component.  This
+assignment is unique.  On an elementary square, all nonzero differences
+belong to the same component.  The differences assigned to each component
+therefore integrate to an integer primitive: elementary-square commutations
+and backtracking leave path integrals unchanged.  For a finite component,
+normalize the primitive to zero outside its bounding rectangle enlarged by
+one.  That exterior is connected when $d\ge2$: keep one coordinate outside
+while moving another beyond its upper face, then move all coordinates to a
+common exterior corner.  Every exterior edge has zero assigned difference.
+
+Subtract the primitives of \emph{all} original components outside $I_n$,
+then map integers to labels by a fixed map that fixes the original labels.
+The sum is locally finite: each such component has fewer than $n$ tiles and
+diameter at most $3n$.  Corrected labels are constant on nearest-connected
+parts of $I_n^c$.  For a small group of mass $j$, the union of the enlarged
+rectangles of its original components lies within distance $4j$ of the
+group and has at most $C_dj^d$ tiles.  Call the tiles in these rectangles
+exceptional.  They avoid $I_n$ and its distance-one neighbors.  Outside
+$I_n$, every nonexceptional tile is good and keeps its original label.
+
+Fix $j<n$ and a label $c$. For each mass-$j$ group, consider the union of
+its enlarged rectangles. If it contains a tile of corrected label $c$,
+choose the lexicographically first such tile in this union.
+Center a cube of radius $\lfloor Dj^2/5\rfloor$ there.  The cubes are
+disjoint for this mass and avoid $I_n$, since
+$8j+2Dj^2/5<Dj^2$.  Each cube has constant corrected label $c$.  Spread
+one unit from each exceptional tile of that group with label $c$ uniformly
+over its cube. An overlap between unions can only increase the outgoing
+count. Each recipient receives at most $C_dD^{-d}j^{-d}$ at this mass. Expected
+outgoing and incoming charges agree by summing over displacements and using
+stationarity.  Sum over exact masses.  Since $d\ge2$,
+\[
+ P(0\text{ exceptional, label }c)
+ \le C_dD^{-d}P(0\notin I_n,\ \text{label }c).
+\]
+Both labels here are corrected labels.
+Choose $D$ so that $C_dD^{-d}\le\delta$.  This estimate holds for each
+label separately, however small its weight.
+
+Let $U$ be the sites in tiles of $I_n$.  For an integer
+$K/8\le t\le K/4$, erase all sites within distance $t$ of $U$.  Retain all
+other sites by their corrected tile labels.  Take $K>40(m+1)$.  Each tile
+outside $I_n$ retains a central fraction bounded below by a fixed positive
+constant.  Its total label error is at most $\delta K^d$ unless it is
+exceptional, and is always at most $BK^d$.  The preceding estimate gives
+$l\le C\delta$ for every positive retained label weight.  The bounded
+neighborhood of each erased tile and the witness estimate give
+\begin{equation}\label{eq:sep-mask-cost}
+ P(0\in E)\le Cq,\qquad
+ E[1_{\{0\in E\}}e_0]\ge c\delta^a q/K.
+\end{equation}
+
+Every site in $\partial A_c$ lies at distance in $(t,t+2m]$ from $U$.
+Otherwise a coordinate path inside its radius-$2m$ cube avoids erasure
+and keeps the corrected label.  These boundary sites lie in good neighbor
+tiles of $I_n$ with their original labels.  Such tiles have total fraction
+at most $Cq$ and total mean error at most $C\delta q$.  Each site occurs for
+at most $2m$ choices of $t$.  Averaging selects a deterministic width with
+\begin{equation}\label{eq:sep-boundary}
+ r+s/\delta\le Cq/K.
+\end{equation}
+
+\medskip\noindent
+\emph{Mask entropy.}
+The required entropy estimate is
+\begin{equation}\label{eq:sep-14}
+ h(M)\le C_DK^{-d}q\left(1+\frac1n\log\frac1q\right),
+ \tag{14}
+\end{equation}
+with the right side interpreted as zero when $q=0$.  Fix $n$ before taking
+the volume limit.  Run the grouping on $I$ restricted to a cube of $V$
+tiles.  Keep old graph edges and insert edges between active tiles within
+the round distance.  The graph components are exactly the groups.  Activity
+in round $j$ means that the preceding graph contains a connected set of
+$j$ vertices through the tile.  This test explores at most $j-1$ graph
+steps.  Induction gives a finite input dependence radius for each round and
+for final membership.  Thus a collar of $o(V)$ tiles suffices to correct
+the restriction.  If $N$ is the recorded mass in groups of size at least
+$n$, then $E N/V\to q$.
+
+In each recorded group retain merging links in round order, discarding
+cycles, to form a spanning tree.  Fix the tie choices.  There are at most
+$N/n$ roots.  With $x=E N/(nV)$, coordinate subadditivity, concavity of
+binary entropy and the bound $H_2(x)\le x\log(e/x)$ give root entropy at
+most $Vx\log(e/x)$.
+
+Given the roots, describe each tree in root order by depth-first traversal.
+One bit distinguishes descent from return, and return at the root ends the
+tree.  On descent give the signed displacement in binary, with each
+magnitude length prefixed in unary.  The code is uniquely parsed and
+prefix free for fixed roots.  A round-$j$ link costs at most
+$C_D(1+\log j)$ bits.  Charge its cost at the merger to the smaller current
+tree, whose size $b$ is at least $j$, equally over its vertices.  Each
+charged vertex then belongs to a tree at least twice as large.  Grouping
+the possible $b$ by powers of two bounds the total charge per vertex by
+$C_D\sum_{h\ge0}(1+h)2^{-h}<\infty$.  Including return bits, the code
+length is at most $C_DN$.  Its mean length times $\log2$ bounds conditional
+entropy: prefix intervals are disjoint, and comparison with their normalized
+weights gives the claim by nonnegativity of divergence.
+
+Record exact membership in the collar with raw bits.  At most $\log k$ per
+complementary component records the remaining labels.  Deleting vertices
+gives at most $1+2d\#(I_n\cap Q)$ complementary components in a tile
+cube $Q$.  A fixed enlargement determines erasure in the desired window,
+and the offset has bounded entropy.  Divide by site volume, take the limit,
+and use $(\log n)/n\le1$ to obtain \eqref{eq:sep-14}.
+
+\medskip\noindent
+\emph{Choice of scales and the limit.}
+Insert \eqref{eq:sep-mask-cost}, \eqref{eq:sep-boundary} and
+\eqref{eq:sep-14} into \eqref{eq:sep-A}.  For $q>0$, multiply by $K/q$:
+\[
+ c\delta^a\le C\delta+CK\bar\eta+
+ \frac{C_D}{TK^{d-1}}
+ \left(1+\frac1n\log\frac1q\right).
+\]
+First choose $\delta$ so small that $C\delta\le c\delta^a/4$.  This uses
+$a<1$, not a curvature bound.  Fix $D$ as above, then choose $K$ for the
+witness and collar estimates.  Advance the stage until the two marking
+thresholds and the neighbor bound hold, and until each of the two remaining
+constant terms costs at most $c\delta^a/4$.  For every $n$,
+\begin{equation}\label{eq:sep-qn}
+ q_n\le\exp\left(-\frac{c\delta^a T K^{d-1}n}{4C_D}\right),
+\end{equation}
+with the same conclusion when $q_n=0$.  The entropy-rate limit was taken
+separately for each fixed $n$.  No finite-volume error is divided by a
+vanishing $q_n$.
+
+Every original component of size at least $n$ lies in $I_n$.  Therefore,
+by countability, no original component is infinite almost surely.  The
+probability that a tile is covered by an enlarged rectangle of a size-$j$
+original component is at most $(8j+1)^dq_j$, by stationarity and the
+distance bound.  For fixed scales the sum over $j$ tends to zero as the
+stage advances, by \eqref{eq:sep-qn} and $T\to\infty$.  Almost surely only
+finitely many such rectangles meet a given tile: finitely many components
+of each fixed size can do so, and the sum of their probabilities is finite.
+
+Subtract every original-component primitive and apply the same map back to
+labels.  The gradient vanishes before the map, so the resulting label
+$C_*$ is spatially constant and translation invariant on the marked space.
+Outside all enlarged rectangles, each tile is good with this label.  Hence
+\[
+ E|u_0-a_{C_*}|^2
+ \le\delta+B\sum_{j\ge1}(8j+1)^dq_j.
+\]
+The same bound holds for any cubic average of $u$ by convexity and
+stationarity.  Since $u$ is uniformly bounded, the assumed convergence in
+probability of those averages to a deterministic constant also holds in
+mean square.  Stationarity identifies that constant with $E_Pu$.  Thus the
+same bound controls the squared distance of $E_Pu$ to the label set.  The
+triangle inequality in mean square bounds $\operatorname{Var}_P(u)$ by
+four times the same right side.  Take the stage limit superior first, with
+$\delta,D,K$ fixed, and then let $\delta\downarrow0$.
+\end{proof}
