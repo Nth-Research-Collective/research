@@ -1,0 +1,156 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title[One tracer and a random flow]{One diffusing tracer's path law determines the law of a bounded incompressible random flow on a torus}
+\author[Ian D'Ambrosio]{Ian D'Ambrosio\\[3pt]\normalfont\small Nth Research Collective\\\texttt{ian@nthresearch.org}}
+\date{December 27, 2026}
+\hypersetup{pdfauthor={Ian D'Ambrosio},pdftitle={One diffusing tracer's path law determines the law of a bounded incompressible random flow on a torus}}
+\begin{document}
+\begin{abstract}
+What can one tracer tell us about a random velocity field?
+On a flat torus, fix a positive diffusivity, a starting point and a finite positive observation time.
+The distribution of the continuous path determines the entire space-time law of a uniformly bounded incompressible field, up to null sets.
+We reweight paths that wind around the torus in a short time to recover joint laws of circulations.
+The result gives no statistical rate.
+In dimension $d\ge2$, consider independent flow draws with independent uniform tracer starts.
+Estimating mean dye dissipation to worst-case expected absolute error $\delta$ can require $\exp(c/\delta)$ draws with one continuous track each.
+Two particles in each flow need only order $\delta^{-(8+d)/4}$ draws using their starts and finishes. This order is sharp.
+For the $q$th moment, exactly $2q$ particles per draw are necessary and sufficient for a polynomial rate.
+\end{abstract}
+\maketitle
+
+\section{A path law and a sample of paths}
+
+Imagine releasing a particle from the same point in each of many
+independent realizations of a flow. The particle follows the local
+velocity plus Brownian motion. We never observe the velocity itself.
+Even if we knew the probability of every path event, how could we
+recover the dependence between velocities far apart at the same time?
+
+The distinction between a path and its law matters here. Any two
+bounded drifts give equivalent path measures from the same point.
+One observed path cannot distinguish them with certainty. Yet even
+after averaging over a random incompressible drift, the path measure
+determines the entire mixing law. Theorem~\ref{oneflow} needs no
+smoothness, stationarity or Gaussian hypothesis on the velocity.
+
+Consider first a spatially constant velocity $u(t,x)=b(t)$ on the
+unit torus. At a fixed time a contractible loop has zero circulation.
+A loop once around the first coordinate has circulation $b_1(t)$.
+For a spatially varying velocity, moving the loop across the torus
+reveals averages along parallel lines. To see why these suffice,
+consider the shear $(a(t)\cos(2\pi x_2),0)$ in two dimensions.
+Horizontal loops at heights zero and $1/2$ give opposite values of
+$a(t)$. In general, a winding perpendicular to a spatial frequency
+preserves that Fourier mode of the velocity component along the winding.
+Incompressibility removes exactly the missing longitudinal component.
+
+Section~\ref{flow} shows how to obtain these data from the path law.
+A change of measure sends the particle around a loop. Subtracting
+the imposed motion leaves a path whose law differs little from the
+original one. The remaining weight measures circulation. Several
+short trips on one path yield mixed moments, which retain dependence
+across locations and times. The construction uses very rare events.
+
+\subsection{Finite samples}
+We study a smooth nonconstant initial dye transported and diffused
+for the same time at the same diffusivity as the tracers. In this
+experiment the starts are independent uniform points. The target
+is the mean decrease in half the squared $L^2$ norm of the dye.
+Each draw supplies a new field. Only particles within a draw share it.
+
+Theorem~\ref{oneflow} gives no statistical rate.
+With one continuous track per draw, the worst-case expected absolute
+error tends to zero but cannot decay faster than $c/\log n$ in $n$
+draws. This is a lower bound, not a matching rate. Two particles
+change the problem: their endpoint pairs estimate a squared norm
+directly. Theorem~\ref{pairs} gives the sharp rate $n^{-4/(8+d)}$
+for these data. Two constructions explain the gap. A single track
+rarely visits two distant regions in a short time. A single endpoint
+pair can also lose the time of a pulse exactly.
+
+Theorem~\ref{hierarchy} characterizes which continuous functions of
+dissipation have expectations estimable at a polynomial rate. With
+$b$ particles, they are precisely the polynomials of degree at most
+$\lfloor b/2\rfloor$ on the attainable interval. Theorem~\ref{binary}
+then asks how much endpoint information one must retain. A joint
+yes-or-no test keeps the full rate for the mean. Separate tests
+need a growing number of possible responses per particle.
+
+\subsection{Related work}
+Discrete models already illustrate how a path can identify a mixing
+measure. Diaconis and Freedman~\cite{df} characterize mixtures of
+Markov chains under recurrence and partial exchangeability.
+Enriquez and Sabot~\cite{es} relate walks in independent site
+environments to reinforced walks through mixed moments.
+Adelman and Enriquez~\cite{ae} recover the environment distribution
+from a typical infinite walk under hypotheses on the range and
+returning directions. Here we use the distribution of a finite-time
+path, with no independence assumptions across sites or times.
+
+The use of closed paths recalls the role of curl in the work of
+Roelly and Thieullen~\cite{rt} on bridges of a fixed diffusion.
+Here repeated trips in a shrinking time interval reveal moments
+under a mixture over different drifts.
+Vandermeulen and Scott~\cite{vs} ask how many samples per group
+identify a finite mixture. Our threshold concerns estimation at
+a polynomial rate, not identification. An inverse logarithm also
+appears in the lower bound of Nickl and Titi~\cite{nt}. They observe
+noisy velocities to recover a fixed Navier--Stokes initial condition.
+
+Borggaard, Glatt-Holtz and Krometis~\cite{bgk} study a fixed unknown
+velocity using noisy concentration data. Our observations are trajectories
+and the velocity itself varies between draws. Drivas and Eyink~\cite{de}
+express scalar dissipation through a conditional variance along backward
+trajectories. We use this identity for the lower bounds. The endpoint
+estimators instead use independent forward trajectories.
+
+\input{../identification.tex}
+\input{../trials.tex}
+\input{../degree.tex}
+\input{../detectors.tex}
+
+\section*{Acknowledgments}
+This work was produced with material assistance from Beyond, a research
+system operated by Nth Research Collective. Beyond assisted with the
+literature search, the development of the proofs, and the
+text. The author accepts full responsibility for all mathematical claims
+and proofs. This preprint has not been peer reviewed.
+
+\begin{thebibliography}{9}
+\bibitem{ae} O. Adelman and N. Enriquez.
+Random walks in random environment: what a single trajectory tells.
+\href{https://arxiv.org/abs/math/0304091}{arXiv:math/0304091} (2003).
+\bibitem{bgk} J. Borggaard, N. Glatt-Holtz and J. Krometis.
+On Bayesian consistency for flows observed through a passive scalar.
+\emph{Ann. Appl. Probab.} \textbf{30} (2020), 1762--1783.
+\bibitem{df} P. Diaconis and D. Freedman.
+De Finetti's theorem for Markov chains.
+\emph{Ann. Probab.} \textbf{8} (1980), 115--130.
+\bibitem{de} T. D. Drivas and G. L. Eyink.
+A Lagrangian fluctuation--dissipation relation for scalar turbulence.
+Part I. Flows with no bounding walls.
+\emph{J. Fluid Mech.} \textbf{829} (2017), 153--189.
+\bibitem{es} N. Enriquez and C. Sabot.
+A note on edge oriented reinforced random walks and RWRE.
+\href{https://arxiv.org/abs/math/0204315}{arXiv:math/0204315} (2002).
+\bibitem{nt} R. Nickl and E. S. Titi.
+On posterior consistency of data assimilation with Gaussian process priors:
+the 2D Navier--Stokes equations. arXiv:2307.08136 (2023).
+\bibitem{rt} S. Roelly and M. Thieullen.
+Duality formula for the bridges of a Brownian diffusion: application to gradient drifts.
+\emph{Stochastic Process. Appl.} \textbf{115} (2005), 1677--1700.
+\bibitem{vs} R. A. Vandermeulen and C. Scott.
+On the identifiability of mixture models from grouped samples.
+arXiv:1502.06644 (2015).
+\end{thebibliography}
+\end{document}
