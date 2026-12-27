@@ -1,0 +1,1831 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Ian D'Ambrosio},pdftitle={Counting syzygies with a lightest body in the middle in the Newtonian three-body problem}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\e}{\varepsilon}
+\newcommand{\half}{\tfrac12}
+\newcommand{\ang}{\operatorname{ang}}
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\norm}[1]{\lvert #1\rvert}
+\newcommand{\sect}[1]{\section{#1}}
+\newcommand{\subsect}[1]{\subsection{#1}}
+\setlength{\emergencystretch}{1em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\begin{document}
+\title[Counting syzygies]{Counting syzygies with a lightest body in the middle in the Newtonian three-body problem}
+\DeclareRobustCommand{\contactline}{\normalfont\small Nth Research Collective}
+\author[Ian D'Ambrosio]{Ian D'Ambrosio\\[3pt]\contactline}
+\date{December 27, 2026}
+\begin{abstract}
+For any three positive Newtonian masses, choose a body of minimum mass.
+At zero angular momentum and any fixed negative energy, every finite
+number of alignments occurs between equilateral triple collisions, with
+that body in the middle every time. This answers Montgomery's 2007 counting
+question. On complete collision-free orbits every finite run of the
+chosen letter occurs, but an infinite run is impossible even in one
+direction. The set of itineraries is nonclosed for every mass
+triple. A run lasts a bounded physical time and its length forces
+exponentially small size at one end. We determine the sharp exponent and the limiting ratios of successive sizes and time intervals. For release from rest we
+compute the exponential decay rate of the area of initial shapes
+giving at least $n$ such letters first. The proofs use a concave function
+of size and shape and continuation of a nonzero shooting degree. We also show that the equilateral motion has the uniquely
+shortest lifetime, separated by a positive gap from all others.
+\end{abstract}
+\maketitle
+
+\sect{Two questions about alignments}
+
+
+Put $G=1$, remove translations and work in the center-of-mass frame. The
+equations and the energy are
+\[
+ \ddot q_i=\sum_{j\ne i}m_j\frac{q_j-q_i}{|q_j-q_i|^3},
+ \qquad H=\frac12\sum_i m_i|\dot q_i|^2-U,\qquad
+ U=\sum_{i<j}\frac{m_im_j}{|q_i-q_j|}.
+\]
+All masses are positive. We impose $J=\sum m_i q_i\times\dot q_i=0$.
+A noncollinear configuration with $J=0$ moves in a fixed plane. Indeed the normal
+velocity components are annihilated by the three independent rows consisting
+of the masses and the two mass-weighted in-plane coordinates. We use an
+oriented plane and write $\times$ for the scalar cross product.
+
+A \emph{syzygy} is a collinear instant. Its letter is the label of the middle
+body. We exclude identically collinear solutions. At a collision-free syzygy
+the crossing is transverse. In coordinates along the line let $v_i$ be the
+normal velocities. Tangency to collinearity means $v_i=c+d q_i^{\parallel}$.
+Linear and angular momentum force $c=d=0$, giving an identically collinear
+solution by uniqueness.
+
+The itinerary lists every letter in order, including repetitions. A block
+is consecutive. We use classical trajectories with distinct positions in
+the interior. A binary collision, if counted separately in a regularized
+itinerary, interrupts a block of ordinary syzygies. Throughout, a prescribed
+word has no unrecorded collisions between its letters.
+
+Montgomery \cite[Discussion. Open questions]{M07} asks which numbers of syzygies occur
+between triple collisions and whether every finite number occurs.
+Problem 4 in \cite{ACS} asks about all bi-infinite words, all periodic
+words and all finite words between equilateral triple collisions. We
+distinguish the number of letters from their order. In particular,
+adjacent equal letters are never cancelled. Theorem \ref{th:life}
+answers a further question on the same page of \cite{M07} concerning
+the minimum lifetime, with binaries regularized.
+
+\begin{theorem}[The counting question]\label{th:count}
+Fix any positive masses, $H<0$, $J=0$, and choose any index $i$ with
+$m_i=\min_j m_j$. For each integer $n\ge0$ there is a solution from
+equilateral triple ejection to equilateral triple collision, collision-free
+in between, whose entire word is $i^n$. For positive even $n$ it can
+start its second half from rest. For odd $n$ it can have time reversal
+symmetry combined with reflection across the line at its central syzygy.
+\end{theorem}
+
+Here equilateral refers to the limiting shape after division by
+$\rho=\sqrt{I}$, where $I=\sum m_j|q_j|^2$. The two ends can have
+opposite orientations. The case $n=0$ is the equilateral homothetic solution.
+
+\begin{theorem}[Finite and infinite runs]\label{th:main}
+Keep the hypotheses on masses, energy, momentum and letter.
+For each $n\ge1$ some complete collision-free solution has a block $i^n$.
+There are positive constants $C,c$ depending only on the masses such
+that on any regular segment with a block of $n\ge3$ such letters at
+$t_1<\cdots<t_n$,
+\[
+ t_n-t_1\le C |H|^{-3/2},\qquad
+ \min\{\rho(t_1),\rho(t_n)\}\le C |H|^{-1}\exp(-cn).
+\]
+In particular an infinite constant tail of that letter is impossible.
+The optimal $c$ is $\gamma$ in \eqref{eq:rate}, with matching upper
+and lower bounds up to constant factors in Theorem \ref{th:rate}.
+\end{theorem}
+
+Corollary \ref{cor:pattern} gives the corresponding local law. Deep
+in either monotone branch of a run, in the direction of decreasing
+$W$ defined in \eqref{eq:con}, successive sizes have limiting ratio
+$e^{-2\gamma}$ and successive time intervals have ratio $e^{-3\gamma}$.
+
+Here completeness means existence for all real times. It follows that for \emph{each fixed mass triple} the first two questions
+in Problem 4 have negative answers. Even the constant periodic sequence
+of a lightest body has no complete realization. Moreover the set of
+complete itineraries, indexed by $\mathbb Z$ with any choice of origin,
+is not closed in the product topology. Center longer and longer blocks
+at zero to obtain a missing limit. Thus no list of forbidden finite
+blocks, of any cardinality, can characterize this set. Theorem
+\ref{th:count} resolves the count question in full. It gives prescribed
+constant words for a lightest body, leaving the general finite-word
+classification open.
+
+\paragraph{Earlier results.}
+Montgomery \cite{M02,M07} proved occurrence theorems for syzygies.
+For equal masses, the even counts on the isosceles brake line go
+back to Sim\'o \cite{Simo}, as described in \cite[Section 9]{HHMT}. Kaplan, Levi and Montgomery \cite{KLM} describe repeated letters and
+oscillations near isosceles collapse. For the isosceles spiral rate,
+see the account of Devaney's calculation \cite{Dev} in \cite[Section 9]{HHMT}.
+For both historical attributions we consulted the survey, not the originals.
+
+Moeckel \cite[p.~239]{M83} reports infinitely many equilateral
+ejection--collision orbits for certain isosceles mass triples.
+Infinitely many orbits need not give every crossing count.
+For the earlier work on heteroclinic orbits and dynamics near triple
+collision see also \cite{M84,M89}. We could not check those two
+originals and make no priority claim relative to them.
+Moeckel and Montgomery \cite[Section 2.1]{MM} already give every
+sufficiently large count at zero angular momentum between equilateral
+triple collisions. They take two equal base masses and assume nonreal
+eigenvalues at the corresponding Euler point. This includes equal masses.
+The apex is in the middle each time. Our counting theorem removes the
+lower threshold and allows arbitrary positive masses with the chosen
+lightest body in the middle. Separately, they realize reduced classes at small nonzero angular
+momentum for near-equal masses. The reduced question at zero angular
+momentum is separate. Wu \cite{Wu} has already claimed counterexamples
+to all three unrestricted assertions of Problem 4 by forbidding three
+consecutive occurrences of a \emph{heavy} body in a dominant-mass regime.
+No result of that preprint is used here.
+
+Dubiel \cite{Dub} states a result that implies negative answers to the
+first two questions for each mass triple. We use only the statement
+for comparison, not the proof. His result concerns collision-free
+motions on a forward half-line in the center-of-mass frame at negative
+energy and zero angular momentum.
+If $\min(m_1,m_2)\le m_3$, body 1 or 2 lies in the middle at arbitrarily
+late times. Thus the obstruction to a constant tail of 3 already covers
+a tied minimum. It does not cover a strict minimum, for example
+$(m_1,m_2,m_3)=(2,3,1)$.
+
+\paragraph{Idea of the proof.}
+Two Jacobi angles confine an entire run to a sector. There a fourth
+root of a shape coordinate, multiplied by size, is strictly concave.
+This controls both long flights and the singular ends of a shooting
+problem. We compute its degree at equal masses using a scalar oscillator
+and an independent transverse comparison. Compactness transports the
+degree to arbitrary masses. Section \ref{sec:brake} uses the
+expansion rates in two distinct directions near Euler collapse to
+measure the set of triangles that begin a long run when released from rest.
+
+
+\sect{A sector for a lightest body}\label{sec:sector}
+
+Relabel so that $i=1$. Unless specified otherwise all estimates here and
+below can be made uniform on compact families of positive masses with
+$m_1\le m_2,m_3$. Put $\mu_{ij}=m_i m_j/(m_i+m_j)$ and $M=\sum m_i$. Use mass Jacobi vectors
+\[
+ X=\sqrt{\mu_{23}}(q_3-q_2),\qquad
+ Y=\sqrt{\frac{m_1(m_2+m_3)}{M}}
+ \left(q_1-\frac{m_2q_2+m_3q_3}{m_2+m_3}\right).
+\]
+Then $\rho^2=|X|^2+|Y|^2$. The shape sphere has coordinates
+\[
+ S=(u,v,z)=\rho^{-2}(|X|^2-|Y|^2,\,2X\cdot Y,\,2X\times Y),\qquad |S|=1 .
+\]
+Use $e=(1,0,0)$. For a pair $p=ij$ write $d_p=|q_i-q_j|$.
+There is an equatorial unit vector $b_p$ for its binary collision such that
+\begin{equation}\label{eq:aff}
+ \begin{gathered}
+ d_p^2=\frac{\rho^2}{2\mu_p}(1-b_p\cdot S),\qquad C_p=m_i m_j\sqrt{2\mu_p},\\
+ U=\rho^{-1}V(S),\qquad V(S)=\sum_p C_p(1-b_p\cdot S)^{-1/2}.
+ \end{gathered}
+\end{equation}
+Indeed the change of mass Jacobi coordinates acts orthogonally on the
+two columns. The squared length of its first vector, divided by
+$\rho^2$, is affine in $(u,v)$ with constant $1/2$ and linear part
+of norm $1/2$. We have $b_{23}=-e$. For $p=1j$ with remaining index $k$,
+\[
+ c_p=e\cdot b_p=\frac{m_j M-m_1m_k}{m_j M+m_1m_k}>0
+\]
+by evaluating $u$ at $q_1=q_j$. The two such vectors lie on opposite
+sides of $e$. The relations below follow from
+$M I=\sum_p m_i m_j d_p^2$ and $\mu_{23}\ge \mu_{12},\mu_{13}$.
+\begin{equation}\label{eq:balance}
+ \sum_p (m_i+m_j)b_p=0,\qquad
+ C_{23}\ge\sum_{p=12,13} c_p C_p .
+\end{equation}
+For the inequality take the $e$ component, using
+$C_p=\sqrt2(m_i+m_j)\mu_p^{3/2}$.
+
+With $T$ denoting kinetic energy, the equations at $J=0$ are
+\begin{equation}\label{eq:shape}
+ \ddot\rho=\rho|\dot S|^2/4-V/\rho^2,\qquad
+ (\rho^2\dot S)'=\frac4\rho\nabla V-\Lambda S,\qquad
+ \Lambda=\frac4\rho S\cdot\nabla V+\rho^2|\dot S|^2.
+\end{equation}
+Here gradients are ambient using \eqref{eq:aff}. Direct differentiation gives
+\[
+ 2T=|\dot X|^2+|\dot Y|^2=\dot\rho^2+\rho^2|\dot S|^2/4+J^2/\rho^2.
+\]
+Local variations of size and shape lift to variations of $X,Y$ by
+fixing the direction of a nonzero Jacobi vector in a local chart and
+retaining the reference rotation. The last term has zero first variation
+along $J=0$. Varying $T+V/\rho$ gives \eqref{eq:shape}.
+Conversely the missing rotation is recovered by integrating its velocity
+from $J=0$, since its coefficient is $\rho^2$. The angular Euler--Lagrange
+equation is conservation of $J$, so this lift solves Newton's equations.
+
+\subsect{Confinement between crossings}
+
+Write $P_p=b_p\cdot S$ and put
+\[
+ \mathcal C=\{S\in\mathbb S^2:\ u-c_pP_p>0\quad(p=12,13)\}.
+\]
+On the equatorial plane the two inequalities cut out the open wedge
+between the rays $b_{12},b_{13}$ containing $e$. In particular $u>0$
+throughout $\mathcal C$, and $u\ge\min(c_{12},c_{13})$ on its equator.
+The equatorial arc is exactly letter 1, as is seen by moving body 1
+along the segment from 2 to 3.
+
+\begin{lemma}[Sector]\label{lem:sector}
+From the first to the last crossing of a run of 1's the shape is in
+$\mathcal C$. This holds also on the open intervals from an equilateral
+ejection to a first 1 and from a last 1 to an equilateral collision.
+\end{lemma}
+\begin{proof}
+For $p=1j$ write $x=q_j-q_1$, $y=q_k-q_1$,
+$\alpha=m_j/(m_1+m_j)\ge1/2$, and $Y_*=y-\alpha x$.
+The inequality $u-c_pP_p>0$ is $x\cdot Y_*<0$. Indeed the latter
+dot product divided by $\rho^2$ is linear in $(u,v)$ by the orthogonal
+Jacobi change and vanishes on the ray $b_p$. Its sign at $e$ fixes
+the choice of half-plane.
+
+On a noncollinear interval choose the orientation so the angle $\phi$
+from $x$ to $Y_*$ lies in $(0,\pi)$. Its limiting values are $\pi$ at
+a letter 1 and at least $\pi/2$ at an equilateral end. For
+$\mu=\mu_{1j}$, $\nu=m_k(m_1+m_j)/M$,
+\[
+ P=\left((\mu |x|^2)^{-1}+(\nu|Y_*|^2)^{-1}\right)^{-1},
+ \qquad P\dot\phi=-\mu x\times\dot x
+\]
+by $J=0$. Newton's equations give
+\begin{equation}\label{eq:torque}
+ (P\dot\phi)'=-\mu m_k (x\times y)
+                 (|y-x|^{-3}-|y|^{-3}).
+\end{equation}
+At a minimum below $\pi/2$ this is negative, since
+\[
+ |y-x|^2-|y|^2=(1-2\alpha)|x|^2-2|x||Y_*|\cos\phi<0 .
+\]
+At an interior minimum of $\pi/2$ the same contradiction holds unless
+$\alpha=1/2$. In this case $\phi=\pi/2,\dot\phi=0$ gives the constant
+angle solution of \eqref{eq:torque} for the given length functions.
+Uniqueness contradicts the adjacent letter 1.
+\end{proof}
+
+\subsect{The concave function}
+
+\begin{lemma}\label{lem:con}
+In $\mathcal C$, for some $\kappa>0$ depending only on the masses,
+\begin{equation}\label{eq:con}
+ W=\rho u^{1/4},\qquad \ddot W\le -\kappa W/\rho^3 .
+\end{equation}
+This estimate holds at all energies.
+\end{lemma}
+\begin{proof}
+For a function $g$ of $u$, substitution of \eqref{eq:shape} gives
+\[
+ (\rho g)''=\rho\left[(g/4-ug')|\dot S|^2+g''\dot u^2\right]
+  +\rho^{-2}\left[4g'(V_u-uS\cdot\nabla V)-gV\right].
+\]
+For $g=u^{1/4}$ the first bracket is nonpositive. We need a lower
+bound for
+\[
+ uV-(V_u-uS\cdot\nabla V)
+ =\frac12\sum_p C_p
+       \frac{u(2-P_p)-e\cdot b_p}{(1-P_p)^{3/2}} .
+\]
+The fraction for $23$ equals $\sqrt{1+u}$. For either other pair it
+is at least $-c_p$. This is immediate if $P_p\le0$. If $P_p>0$,
+use $u\ge c_pP_p$ to bound the numerator below by $-c_p(1-P_p)^2$.
+By \eqref{eq:balance} the entire expression is at least
+$C_{23}(\sqrt{1+u}-1)/2\ge \kappa u$. This proves \eqref{eq:con}.
+\end{proof}
+
+
+\sect{Time and size of a run}\label{sec:duration}
+
+Newtonian scaling $q(t)\mapsto\lambda q(t/\lambda^{3/2})$ divides
+$H$ by $\lambda$ and preserves zero angular momentum. We begin at $H=-1$.
+
+\begin{lemma}[Uniform time bound]\label{lem:time}
+A regular interval in $\mathcal C$ has bounded length in physical time
+at $H=-1$. Any interval without a syzygy also has bounded length.
+\end{lemma}
+\begin{proof}
+Let $l$ be the shortest distance. By $U\ge1$, $l\le D$ for a constant
+$D$. We recall the matrix comparison (cf.\ \cite{Tsy}).
+Write $Z=[X\ Y]$ and $d_p=|Z a_p|$ with fixed vectors $a_p$.
+Then $\ddot Z=-ZA$ with $A=\sum_{p=ij} m_i m_j d_p^{-3}a_p a_p^t$.
+Between syzygies $B=Z^{-1}\dot Z$ is symmetric since
+$\dot Z Z^t$ is symmetric by $J=0$. Thus $B'=-A-B^2$ and
+$(\tr B)'\le-c_0-(\tr B)^2/2$, with $c_0>0$ by the bound on $l$.
+Integration after taking an arctangent proves the second assertion.
+
+We show that there exist $L,T_0$ such that any interval in the sector
+with $\rho\ge L$ has length at most $T_0$. Otherwise take intervals
+with both their lengths and the minimum size tending to infinity.
+The short pair is fixed on each interval and contains 1, since $u>0$
+forces $d_{23}$ comparable to $\rho$. Write $x$ for its separation vector
+and $Y_*$ for the exterior Jacobi vector as in Lemma \ref{lem:sector}.
+Then $x\cdot Y_*<0$, and, with $A_*=m_1+m_j$,
+\[
+ \ddot x=-A_* x/l^3+O(l/\rho^3),\qquad
+ |\ddot Y_*|=O(\rho^{-2}).
+\]
+The first error is a difference of exterior forces, estimated by the
+mean value theorem. In the middle half of each interval choose a point
+with $\ddot l>-A_*/(2l^2)$. Otherwise $0<l\le D$ would have its second
+derivative bounded above by a negative constant for arbitrarily long
+times, contradicting the midpoint concavity estimate.
+
+Use the chosen length $l$ and its $3/2$ power as units. Scaled velocities
+are bounded by energy. The radial acceleration formula gives squared
+scaled tangential speed at least $A_*/2-o(1)$. Pass to limiting masses,
+initial inner data and exterior direction along a subsequence. The inner
+limit is a nonradial Kepler motion with nonpositive energy, since in
+original units
+\[
+ \mu_{1j}|\dot x|^2/2-m_1m_j/l\le H+O(1/\rho).
+\]
+On every compact scaled interval the limiting motion avoids collision
+and ordinary continuous dependence applies. Indeed the exterior
+distance in scaled units tends to infinity, its initial speed is bounded,
+and its acceleration tends uniformly to zero, so its direction freezes.
+The intervals exhaust the line since $l\le D$. The entire Kepler motion
+would thus lie in a closed half-plane through its focus. This is impossible
+for an ellipse or a nonradial parabola, the latter sweeping angle $2\pi$
+over the whole line.
+
+Fix such a large $L$. On a component of $\rho>L$ with both endpoints
+at $L$, $|Y_*|$ is bounded by its endpoint maximum plus $C T_0^2/L^2$
+by subtracting the chord. This bounds $\rho$ there. Discarding at most
+$T_0$ at each end of the original interval therefore leaves $\rho\le L'$
+for a fixed $L'$. Now $W>0$ and $\ddot W\le-\kappa W/(L')^3$ bound
+the remaining length by Sturm comparison. All arguments allow varying
+masses in the compact family specified above.
+\end{proof}
+
+\subsect{What a near binary can do}
+
+In the notation of Lemma \ref{lem:sector}, put $l=|x|$ and
+$A_*=m_1+m_j$. Assume $H\le0$ on a sector arc with each end either
+a letter 1 or an equilateral triple collision.
+
+\begin{lemma}\label{lem:peri}
+Uniformly on each compact family of positive masses with $m_1$ minimal,
+there are constants $\eta,\delta,c_0>0$ such that at every interior
+time with $l/\rho<\eta$,
+\begin{equation}\label{eq:slow}
+ |\dot l|\sqrt l\le\delta\quad\Longrightarrow\quad
+ l^2\ddot l\le-c_0 .
+\end{equation}
+The ratio $l/\rho$ has no interior local minimum below $\eta$.
+Moreover $l/\rho$ is uniformly bounded below at all \emph{interior}
+syzygies of the arc.
+\end{lemma}
+\begin{proof}
+Allow the masses to vary in that family. In each contradiction sequence
+pass to a subsequence with fixed pair and convergent masses. The limiting
+masses are positive and still satisfy the weak ordering. Reduced masses
+and their reciprocals stay bounded. Thus the kinetic energy controls
+both relative velocities with a common constant. The distant body's
+force and its first spatial derivative at distance $R$ are bounded by
+$C/R^2$ and $C/R^3$, respectively, with a common $C$.
+
+Take a sequence of interior points with $l/\rho\to0$ and use length
+and time units $l,l^{3/2}$ evaluated at the points. Thus $l=1$ there,
+$\rho\to\infty$ and scaled velocities are bounded by energy.
+If $\dot l\to0$ in these units, we claim that the scaled inner angular
+momentum tends to zero. Otherwise a subsequence has a nonradial
+Kepler limit of nonpositive energy relative to a fixed outer direction,
+just as in Lemma \ref{lem:time}.
+
+This limit starts with zero radial speed. Choose orientation and
+time direction so the lift of the angle from $x$ to $Y_*$ starts in
+$[\pi/2,\pi]$ and decreases. The comparison angle reaches $\pi/4$ in
+finite scaled time, since an ellipse winds and a parabola starting
+at periapsis sweeps $\pi$ in either time direction in the limit.
+Its angular derivative is strictly negative up to that time. By
+continuous dependence the same strict decrease holds for sufficiently
+late members of the sequence up to the earlier of the comparison
+time and the end of the arc. A regular end would require return to
+$\pi$. A triple end is impossible by separation on the compact
+comparison arc. Reaching the comparison time violates $x\cdot Y_*<0$.
+This proves the claim. The radial acceleration therefore equals
+$-A_*+o(1)$ in scaled units, giving \eqref{eq:slow} by contradiction.
+At a minimum of $l/\rho$ we would have $\dot l=l\dot\rho/\rho=o(1)$
+and $\ddot l\ge l\ddot\rho/\rho\ge-o(1)$ by \eqref{eq:shape}, since
+$U$ is bounded in these units. Shrinking $\eta$ proves the second assertion.
+
+Finally suppose such a sequence occurs at interior letters 1. In
+the same scaled units choose the time direction with $\dot l\le0$
+and follow the solution toward the next letter 1 or arc endpoint.
+Initially $|Y_*|=N\to\infty$. While $|Y_*|\ge N/2$ and $l\le1$,
+the length $l$ strictly decreases after the start by \eqref{eq:slow}.
+Moreover
+\[
+ |\dot l|^2\ge c_1(1/l-1),\qquad c_1=\min(\delta^2,2c_0).
+\]
+Indeed, as a function of $l$, $b=|\dot l|^2$ has derivative
+$2\ddot l\le-2c_0/l^2$ while $b\le\delta^2/l$. Starting below this
+threshold, integrate toward larger lengths up to the first equality
+or up to length 1. Either case gives the bound, which is immediate
+above the threshold. Thus elapsed time is at most
+$\int_0^1[c_1(1/l-1)]^{-1/2}\dd l$, a fixed constant. Bounded initial
+exterior speed and $|\ddot Y_*|\le C/N^2$ preclude reaching $N/2$
+in this time. Since the arc is regular in the interior, the next
+event must therefore be another letter 1, with $l$ decreasing over
+the gap. An equilateral end is impossible under these bounds.
+
+On this gap $P$ in \eqref{eq:torque} is comparable to $l^2$.
+With $\psi=\pi-\phi$, the exterior inverse cubes differ by at most
+$Cl/N^4$, so
+\[
+ |(P\dot\psi)'|\le C N^{-3}l^2|\psi| .
+\]
+Integration against $\psi$, which vanishes at both ends, yields
+$\int l^2\dot\psi^2\dd t\le C N^{-3}\int l^2\psi^2\dd t$.
+Integrating $\dot\psi$ from the start and using monotonicity of $l$
+and Cauchy--Schwarz gives
+$\int l^2\psi^2\dd t\le(\Delta t)^2\int l^2\dot\psi^2\dd t$.
+This is impossible for large $N$, proving the lemma.
+\end{proof}
+
+It follows that on the portion from the second to the penultimate
+letter of any run, all $d_p/\rho$ are uniformly bounded below. Indeed
+apply the minimum assertion between these letters, using
+$d_{23}/\rho\ge1/\sqrt{2\mu_{23}}$. The same uniform separation
+holds on the entire open arc for a nonempty constant word between
+equilateral triple collisions.
+
+
+\sect{Shooting to a triple collision}\label{sec:compact}
+
+To prove Theorem \ref{th:count} use $m_1=1$, $m_2,m_3\ge1$, since
+a common mass factor is absorbed by a time change. Vary $(m_2,m_3)$
+along the straight segment from $(1,1)$ to the prescribed pair.
+A main issue is that a crossing could disappear at a collision as the
+masses vary. We prove compactness with the number of crossings fixed.
+
+\subsect{Equations at size zero}
+
+Set $\dd t=\rho^{3/2}\dd s$, $a=\sqrt\rho\,\dot\rho$, $w=S'$,
+where primes now denote $\mathrm d/\mathrm ds$. Write $D_s$ for
+covariant differentiation on the unit sphere. Equations \eqref{eq:shape}
+give
+\begin{equation}\label{eq:mcg}
+ \begin{split}
+ \rho'&=a\rho,\qquad S'=w,\qquad D_s w=4\nabla_{\mathbb S^2}V-aw/2,\\
+ a'&=|w|^2/8+H\rho,\qquad
+ a^2/2+|w|^2/8=V+H\rho .
+ \end{split}
+\end{equation}
+This is the McGehee time change. The equations are regular at $\rho=0$
+away from binary shapes. We record two facts about rest points.
+
+First, the two equilateral shapes $L^\pm$ are the only absolute minima
+of $V$, with common value $V_L$. Indeed, $V$ as a function of $(u,v)$
+is strictly convex with positive definite Hessian by \eqref{eq:aff},
+since the $b_p$ span the equatorial plane. Its gradient vanishes at
+equal distances by \eqref{eq:balance}. Thus these are the only critical
+shapes off the equator. They have positive definite spherical Hessian.
+At either point with $a_L=-\sqrt{2V_L}$ and $\rho=0,w=0$, eliminate
+$a$ by the negative square root in \eqref{eq:mcg}. The radial eigenvalue
+is $a_L$ and the two shape pairs solve
+$\lambda^2+a_L\lambda/2-4d=0$ for Hessian eigenvalues $d>0$. Each pair
+has one negative root and one positive root. The stable eigenspace
+projects isomorphically onto $(\rho,S)$. Consequently the local stable
+manifold is a smooth graph
+\begin{equation}\label{eq:graph}
+ w=\mathcal G(\rho,S;H,m)
+\end{equation}
+in local coordinates. We give the parameter argument below.
+Here $m$ denotes the masses. The equations extend to small negative
+$\rho$ for this application. The graph includes every forward orbit
+staying sufficiently near the rest point, and points on a sufficiently
+small part of it stay close and converge. Charts and neighborhoods can
+be taken uniformly over compact parameter sets.
+
+To see this, translate each equilibrium to zero and freeze the linear
+part $B$ at one reference parameter. For the stable and unstable
+projections $P,Q$ the block equations above give
+\[
+ \|e^{Bt}P\|+\|e^{-Bt}Q\|\le M e^{-2\delta t}\quad(t\ge0)
+\]
+for some $M,\delta>0$. Write the field as $By+f(y)$, suppressing the
+parameters. The remainder vanishes at zero. Its derivative is arbitrarily
+small on a small ball for parameters near the reference value.
+Cut it off smoothly outside that ball, leaving the half ball unchanged.
+The cutoff derivative costs only a fixed factor since $|f(y)|\le
+|y|\sup\|Df\|$. Denote the resulting Lipschitz bound by $\epsilon$.
+
+Prescribe $Py(0)=h$. A bounded forward path must satisfy
+\begin{align*}
+ y(t)={}&e^{Bt}h+\int_0^t e^{B(t-r)}P f(y(r))\dd r\\
+ &-\int_t^\infty e^{B(t-r)}Q f(y(r))\dd r .
+\end{align*}
+Here $t$ denotes rescaled time. Variation of constants gives the second
+integral by sending the unstable terminal condition to infinity.
+Conversely differentiation recovers the equation. In the uniform norm
+and in $\sup_{t\ge0} e^{\delta t}|y(t)|$, the integral operator has
+Lipschitz constant at most $2M\epsilon/\delta<1/2$ for small enough
+$\epsilon$. Iteration from zero therefore converges in both norms to
+the same unique path. Its weighted norm is at most $2M|h|$.
+For small $h$ this path never reaches the cutoff.
+
+Call the right side $T(y,p)$, with $p$ collecting $h$ and the parameters.
+On bounded continuous paths with the uniform norm, uniform Taylor
+estimates and the integrable kernels give smoothness of $T$.
+Subtracting fixed point equations gives local Lipschitz dependence on
+$p$, since the path term absorbs at most half the difference.
+Taylor expansion now gives derivative $(I-D_yT)^{-1}D_pT$.
+The geometric series gives the inverse, and induction gives smoothness.
+At the reference equilibrium the variation in $h$ is $e^{Bt}\Delta h$.
+Thus the inverse function theorem at time zero gives the asserted graph
+over $(\rho,S)$. A finite cover gives uniform neighborhoods on compact
+parameter sets. On overlaps the graphs agree after shrinking, since
+each small path stays in both characterizing neighborhoods.
+
+Second, at an equatorial critical shape in the sector, the linear
+height equation oscillates near collapse. In the notation of
+Lemma \ref{lem:time}, at such a shape with size one the occupied line
+in the column index space is an eigenline of $A$ with eigenvalue $V$.
+Indeed shape criticality gives criticality on the size sphere by composition.
+Homogeneity then gives $\ddot Z=-VZ$. Write $\nu$ for the other eigenvalue.
+From \eqref{eq:aff},
+\[
+ 4 S\cdot\nabla V=\sum_{p=ij}(m_i+m_j)d_p^{-3}-2V=\nu-V .
+\]
+Rescale the outer separation to 1 and write $r=d_{12}$, $t=d_{13}$,
+so $r+t=1$. Both eigenvalues scale by the same factor. Denote them
+now by $\lambda,\nu_*$. Subtracting collinear accelerations gives
+\begin{align*}
+ \lambda&=m_2+m_3+r^{-2}+t^{-2}\\
+ &= (1+m_2)/r^3-m_3(t^{-2}-1)/r
+  = (1+m_3)/t^3-m_2(r^{-2}-1)/t .
+\end{align*}
+Subtract $\lambda$ from the trace to find
+\[
+ \frac{\nu_*}{\lambda}
+ =\frac1\lambda\left(\frac{m_2+t}{r^3}+\frac{m_3+r}{t^3}\right)
+ > \frac{m_2+t}{m_2+1}+\frac{m_3+r}{m_3+1}\ge\frac32 .
+\]
+The last inequality uses $m_2,m_3\ge1$. The exact height equation is
+\begin{equation}\label{eq:height}
+ z''+(a/2)z'+\big(|w|^2+4S\cdot\nabla V\big)z=0.
+\end{equation}
+Setting $\zeta=\rho^{1/4}z$ subtracts $a'/4+a^2/16$ from the last
+coefficient and removes the first derivative. At an equatorial collapse
+rest point the new coefficient is $\nu-V-V/8>0$.
+There are only finitely many critical points on any compact equatorial
+arc away from binaries, since the restriction is analytic and tends to
+infinity at the binary endpoints of each component.
+
+\subsect{Two shooting surfaces}
+
+For even $n=2j>0$ or odd $n=2j+1$ use the following initial data at
+$s=0$, always with $\rho=1$, $a=0$.
+\[
+ \begin{array}{c|c|c}
+  & S & w\\ \hline
+ \text{even} & z>0 & 0\\
+ \text{odd} & \text{equator of letter 1} & (0,0,h),\ h>0
+ \end{array}
+\]
+Restrict to $H<0$ as determined by \eqref{eq:mcg}. Both surfaces have
+dimension two. Use $(u,v)$ for the even disk and equatorial angle and
+$h$ for the odd surface. The angle lies in $(-\pi/2,\pi/2)$ since
+$u>0$. Time reversal, combined in the odd case with $z\mapsto-z$,
+extends the positive half to the negative half. In the odd case the
+actual velocities at the initial instant are normal to the collinear
+configuration. Size and equatorial shape derivatives vanish, hence the
+two longitudinal Jacobi derivatives vanish. Thus the symmetry lifts to
+physical reflection across that line.
+
+Call an initial point a \emph{hit of count $j$} if the positive
+half-orbit ends at an equilateral triple collision, has precisely $j$
+crossings in $s>0$, all of letter 1, and no other collisions.
+Its terminal sign is $(-1)^j$ with positive initial hemisphere. We
+require convergence in \eqref{eq:mcg} to the corresponding rest point.
+We will produce such hits. Their reflected full orbits have the desired
+word. In what follows fix one parity and admissible $j$.
+
+
+\begin{lemma}[Compactness of the shots]\label{lem:compact}
+The set of hits, including the mass parameter along the segment,
+is compact. Convergence to the prescribed rest point is uniform on
+this set in the sense that for each neighborhood all these forward
+orbits stay in it after a common finite $s$.
+\end{lemma}
+
+\begin{proof}
+By reflection and Lemma \ref{lem:sector} each entire open orbit lies
+in the sector. By Lemma \ref{lem:peri} and the equilateral endpoint
+values of $d_p/\rho$, all normalized distances have a uniform positive
+lower bound. Indeed a small global minimum for either $1j$ is impossible,
+and $d_{23}/\rho$ is bounded below by $u>0$ and \eqref{eq:aff}.
+In particular $V$, its derivatives on these shapes, $|H|$, $|a|$ and
+$|w|$ are bounded. The bound on $H$ uses the initial size one.
+
+In fact $H$ stays away from zero. If a sequence had $H\to0$, use the
+physical time identity
+\begin{equation}\label{eq:lj}
+ \ddot I=4H+2U .
+\end{equation}
+On any fixed time interval before collision, $\rho^{3/2}\le1+Ct$
+by the bound on $a$. Hence $\ddot I>0$ there for all sufficiently late
+members of the sequence. Since $I(0)=1$, $\dot I(0)=0$, the collision
+times would tend to infinity. But $\dot W(0)=0$ for both shooting
+surfaces, and $W$ is positive, decreasing and concave thereafter.
+For any $t>0$ before collision, integrating \eqref{eq:con} and using
+the tangent line yields, with $T$ the collision time,
+\begin{equation}\label{eq:remain}
+ T-t\le \frac{W(t)}{-\dot W(t)}
+       \le\left(\kappa\int_0^t\rho(\xi)^{-3}\dd\xi\right)^{-1}.
+\end{equation}
+Taking $t=1$ contradicts divergence of $T$.
+
+Lemma \ref{lem:time} and scaling now bound $T$ uniformly, hence also
+$\rho$. By \eqref{eq:lj} and $\dot I=2\sqrt\rho\,a$ vanishing at both
+ends of the half-orbit,
+\[
+ \int_0^T\frac{\dd t}{\rho}\le C,\qquad
+ \int_0^\infty \rho\dd s=\int_0^T\frac{\dd t}{\sqrt\rho}\le C,\qquad
+ \int_0^\infty |w|^2\dd s\le C .
+\]
+The last bound follows by integrating the $a$ equation.
+
+Take a convergent subsequence of mass parameters and initial data in
+the closures of the shooting surfaces. On each bounded $s$ interval
+the orbits converge by regularity of \eqref{eq:mcg} and the uniform
+bounds, with $\rho$ positive there. All three integral bounds pass
+to the limit (for the first use $\dd t/\rho=\sqrt\rho\,\dd s$).
+It follows that $\rho,w\to0$ by uniform continuity and $a$ has a
+limit by its equation. The limiting forward orbit tends to a rest
+point. Indeed each accumulation point belongs to an invariant limit
+set with $\rho=w=0$, so is critical by \eqref{eq:mcg}. These points
+are finite in number by the critical shape description above and
+the limit set is connected. The limiting $a$ is negative by the
+energy equation and $\rho\to0$.
+
+It cannot be an equatorial rest point. Such a point in the closed
+sector away from binaries has letter 1. By \eqref{eq:height} the
+transformed coefficient would be bounded below by a positive constant
+on the limit orbit for all large $s$. On a sufficiently long fixed
+interval, the same bound with a factor $1/2$ would hold for the
+approximating orbits, forcing more than $j$ zeros by Sturm comparison.
+This argument works even if the limit is identically collinear.
+Thus the limit approaches an equilateral rest point. In particular
+the central shapes in the even case cannot tend to the equator and
+the initial speed in the odd case cannot tend to zero, since either
+would give an identically collinear limit.
+
+It remains to exclude late crossings lost in this convergence.
+Fix a large $s_0$ and let $t_0$ be the corresponding physical time
+on each orbit. The denominator integral in \eqref{eq:remain} equals
+$\int_0^{s_0}\rho^{-3/2}\dd s$. It converges for fixed $s_0$ to the
+corresponding integral on the limit orbit, and the latter tends to
+infinity as $s_0\to\infty$. Thus $T-t_0$ is arbitrarily small for
+large $s_0$ and all sufficiently late members. On those tails
+\[
+ \int_{s_0}^\infty \rho\dd s\le C\sqrt{T-t_0},\qquad
+ \int_{s_0}^\infty |w|^2\dd s
+ =8\left(a_L-a(s_0)-H\int_{s_0}^\infty\rho\dd s\right).
+\]
+Both integrals are small since $a(s_0)$ on the limit orbit tends to the same
+limiting value of $a_L$ for either orientation. Bounded derivatives
+give uniform smallness of $\rho,w$ there, and the equation for $a$
+gives uniform closeness to $a_L$. Energy then confines $V$ near
+its absolute minimum. By compactness this confines the shape to
+disjoint small neighborhoods of the two equilateral shapes. Continuity
+and the specified terminal sign select just one of these neighborhoods.
+
+Hence all crossings occur on a common compact $s$ interval along
+this subsequence. Transversality preserves the count, including the
+simple initial zero in the odd case. The letters persist because
+normalized binary collision has been excluded. This proves compactness
+and, by the same subsequence argument, uniform entry and stay.
+\end{proof}
+
+\subsect{The degree to be computed}
+
+Choose a common sufficiently late time $s_*$ by Lemma \ref{lem:compact}.
+Near the compact set of hits define a map to $\R^2$ by following the
+initial conditions to $s_*$ and taking
+\begin{equation}\label{eq:residual}
+ \mathcal F=w-\mathcal G(\rho,S;H,m)
+\end{equation}
+in coordinates $(u,v)$ on the terminal hemisphere, with the corresponding
+velocity components. We use the branch $a<0$ here. Shrink the neighborhood so solutions
+exist up to $s_*$ with exactly the specified crossings through that time.
+This uses transversality and continuity on compact intervals. Make
+the terminal neighborhood small enough that the stable graph converges
+without further crossings. Thus the zeros in this neighborhood are
+exactly the hits. Conversely all hits lie in the graph at $s_*$.
+
+Take a relatively open bounded neighborhood of this compact zero set
+in the parameter cylinder, with closure inside the domain just described.
+We only need the parity of a planar winding number. In each slice
+enclose all zeros in the interior of a finite union of closed grid
+rectangles contained in the slice. A fine grid suffices by compactness.
+Along the exposed edges, oriented with the interior on the left, sum
+the changes of argument of $\mathcal F$. Divide by $2\pi$ and take
+the parity. This is the mod-two degree used below.
+
+Indeed, subdivide each edge until each image lies in an open half-plane
+bounded by a line through zero. Local arguments give the same changes
+under refinement since branches differ by constants. The oriented ends
+balance at each vertex, so the sum is an integer multiple of $2\pi$.
+It varies continuously under deformations avoiding boundary zeros,
+since the same subdivisions work locally. A zero-free closed cell
+contributes zero by contraction to a point. To compare two enclosures,
+refine to a common grid. Each cell belonging to only one enclosure is
+zero-free even on its boundary, since every zero is interior to both.
+Summing the signed boundary changes of these cells cancels internal
+edges and proves independence. In particular nonzero degree forces a zero.
+
+The degree of each two-dimensional slice at zero is
+constant along the parameter interval. To see this for varying slices,
+at any parameter enclose its compact zero set in a smaller open set
+with closure in that slice. Nearby slices contain this closure and
+have no zeros outside the smaller set by compactness. Excision and
+homotopy invariance on the fixed set apply, with degree zero for an
+empty slice. It remains to compute the degree at equal masses.
+
+
+\sect{Why the transverse direction contributes degree one}
+
+At equal unit masses let $D_i=d_{jk}^2/\rho^2$ where
+$\{i,j,k\}=\{1,2,3\}$. The $D_i$ have the form $1+e_i\cdot S$ with
+$e_1=e$ and $e_2,e_3$ at angles $\pm2\pi/3$ to $e$.
+Inside $\mathcal C$ we have
+\[
+ p=D_1-D_2>0,\quad q=D_1-D_3>0,\quad D=p+q=3u,\quad p-q=\pm\sqrt3 v .
+\]
+These inequalities follow directly from the wedge description.
+Let $\mathcal L f=\frac{\mathrm d}{\mathrm dt}(\rho^2\dot f)+\Lambda f$.
+Projection of \eqref{eq:shape} gives
+\begin{equation}\label{eq:diff}
+ \begin{gathered}
+ \mathcal L(D_i-D_j)=\frac{\beta_{ij}}\rho(D_i-D_j),\\
+ \beta_{ij}=3\frac{D_j^{-3/2}-D_i^{-3/2}}{D_i-D_j}
+ =\frac92\int_0^1((1-t)D_i+t D_j)^{-5/2}\dd t .
+ \end{gathered}
+\end{equation}
+Dots denote physical time derivatives and subscripts denote
+differentiation in the new variable $\sigma$ defined by
+\[
+ k=\frac{p-q}{p+q},\qquad \frac{\dd\sigma}{\dd t}=\frac1{\rho^2D^2}.
+\]
+Cancellation of $\Lambda$ gives
+\begin{equation}\label{eq:ratio}
+ k_\sigma=2\rho^2(q\dot p-p\dot q),\qquad
+ k_{\sigma\sigma}=2\rho D^2 p q(\beta_{12}-\beta_{13})=A k,\qquad A>0.
+\end{equation}
+Indeed the integral in \eqref{eq:diff} is strictly decreasing in $D_j$
+with strictly negative derivative, so the difference is $D_3-D_2=Dk$
+times a smooth positive factor, even at equality.
+
+\begin{proposition}[Rigidity]\label{prop:rigid}
+At equal masses every nonempty constant word between equilateral triple
+collisions forces an isosceles solution with the prescribed middle body
+as apex.
+\end{proposition}
+\begin{proof}
+The sector contains the whole open arc by Lemma \ref{lem:sector}.
+At either equilateral end $t_*$ we have $|\dot\rho|\le C/\sqrt\rho$
+by energy. Thus $\rho\le C'|t-t_*|^{2/3}$ and $\sigma$ runs over the
+entire line since $D$ is bounded above. By \eqref{eq:ratio},
+$(k^2)_{\sigma\sigma}=2k_\sigma^2+2A k^2\ge0$. Since $|k|<1$, this
+forces $k=0$. Then $v=0$, so $X\perp Y$. Their lines of motion are fixed, since writing $X=f e_*$, $Y=g\mathcal J e_*$
+with $e_*$ unit, $f>0$ and $\mathcal J$ a quarter turn gives
+$J=(f^2+g^2)e_*\times\dot e_*=0$.
+\end{proof}
+
+At the equal-mass endpoint of the homotopy, all hits are therefore
+on the line $v(0)=0$ of their shooting surface. On either surface
+we can use $v(0)$ as a transverse coordinate near this line.
+The equations, the local graph and the two shooting surfaces respect
+$v\mapsto-v$. Thus the second component $\mathcal F_v$ of
+\eqref{eq:residual} vanishes identically on the line.
+
+\begin{lemma}\label{lem:trans}
+At each equal-mass hit, $\partial\mathcal F_v/\partial v(0)\ne0$.
+\end{lemma}
+\begin{proof}
+Otherwise the transverse variation would be tangent at $s_*$ to the
+local stable graph. Indeed the first component of the residual has
+zero transverse derivative by reflection, and $H$ also has zero
+transverse derivative. The varied shape and its $s$ derivative would
+then remain bounded to $s=\infty$, by exponential contraction of
+tangent vectors on the local stable manifold.
+
+On the other hand, along this variation $\xi=\delta k$ satisfies
+$\xi_{\sigma\sigma}=A\xi$ on the reference hit. Variations of the
+time change contribute zero since the reference $k$ vanishes
+identically. We have $\xi(0)\ne0$ and $\xi_\sigma(0)=0$, the latter
+because the initial equatorial components have zero velocity on
+both shooting surfaces. Changing the sign of the variation if necessary, $\xi_\sigma$ is positive
+and strictly increasing at positive times. Yet the variation of the
+first identity in \eqref{eq:ratio}, written as
+\[
+ k_\sigma=2\sqrt\rho\left(q\,\frac{\dd p}{\dd s}-p\,\frac{\dd q}{\dd s}\right),
+\]
+tends to zero, since the bracket vanishes on the reference orbit and
+its variation is bounded. This contradiction proves the lemma.
+\end{proof}
+
+It follows that the mod-two degree is the one-dimensional degree of
+$\mathcal F_u$ on the isosceles line. More explicitly, cover the compact
+set of line hits by a finite union of disjoint open intervals with
+endpoints off the set and closures in the domain of the residual.
+Take thin rectangles on which $\mathcal F_v/v(0)$ extends continuously
+with constant nonzero sign on each rectangle. Homotope this quotient
+to its sign and then replace the first component by its restriction
+to the line. The zeros throughout are exactly the line hits. The
+degree on each rectangle now counts a sign change of the scalar
+residual between the two endpoints. Indeed, interpolate the scalar
+function linearly between its endpoint values by a straight-line
+homotopy. No boundary zero occurs. Equal signs give winding zero,
+and opposite signs give a rectangle winding once in one orientation
+or the other. Summing modulo two proves the assertion.
+
+
+\sect{The scalar degree and the counting theorem}\label{sec:shoot}
+
+We use the reflection and crossing count of Moeckel and Montgomery
+\cite[Section 2.1]{MM}. Here we need the parity of the shooting degree
+for each count, including the smallest ones.
+
+Use scalar coordinates in this section only. The base bodies are at
+$(\pm X,y_b)$ and the apex at $(0,y_b+Y)$, with $y_b=-Y/3$,
+$X>0$. Choose the order of the base so the sign of $Y$ is the sign
+of the height $z$. Put $\chi=Y/X$. The sphere coordinate on the
+meridian is $u=(3-\chi^2)/(3+\chi^2)$. In particular the open sector on this
+meridian is $|\chi|<\sqrt3$. Its only crossings are of letter 1 at $\chi=0$.
+
+On the even shooting line the data can be scaled to $X=1$ with
+both physical velocities zero. On the odd line they scale to $X=1$,
+$\dot X=0,\chi=0,\dot Y>0$. In that case the parameter $\dot Y$
+after scaling is a fixed positive multiple of the former initial
+height speed, since the initial shape is fixed. These are smooth
+line coordinates in a neighborhood of every hit. Scaling leaves
+the shape, its McGehee velocity and the time $s$ unchanged.
+
+
+\subsect{An increasing energy for the shape variable}
+
+Set $d_*=\sqrt3$, use $\mathrm dt=X^{3/2}\dd\tau$, and write $b=-\sqrt X\dot X$,
+$p=\chi'$ with primes in this section denoting $\tau$ derivatives. Directly
+from Newton's equations,
+\[
+ \ddot X=-\frac{1}{4X^2}-\frac{X}{(X^2+Y^2)^{3/2}},\qquad
+ \ddot Y=-\frac{3Y}{(X^2+Y^2)^{3/2}}.
+\]
+In particular $\mathrm d(X^2\dot \chi)/\mathrm dt=X\ddot Y-Y\ddot X=-f(\chi)/X$ with the
+function below. Changing time gives
+\begin{equation}\label{eq:shoot}
+ \begin{split}
+ X'&=-b X,\qquad b'=A(\chi)-b^2/2,\qquad A(\chi)=1/4+(1+\chi^2)^{-3/2},\\
+ \chi'&=p,\qquad p'=b p/2-f(\chi),\qquad
+ f(\chi)=\chi\big(2(1+\chi^2)^{-3/2}-1/4\big).
+ \end{split}
+\end{equation}
+Thus $f$ has the sign of $\chi$ on $0<|\chi|<d_*$. Put
+\[
+ F(\chi)=\left(2-\frac{2}{\sqrt{1+\chi^2}}-\frac{\chi^2}{8}\right),\qquad
+ E=\frac12p^2+F(\chi),\qquad E'=b p^2/2.
+\]
+The barrier height at either end of $[-d_*,d_*]$ is $B=5/8$.
+
+Start at $X=1,b=0$. Until the first exit from $|\chi|<d_*$, $b$ is
+positive for $\tau>0$, bounded above by $\sqrt{2A(0)}$, and bounded
+below away from zero after unit time by scalar comparison with
+$b'=1/4-b^2/2$. An exit at finite time is transverse by uniqueness at
+$(\pm d_*,0)$ in the $(\chi,p)$ variables. If there is no exit, the solution
+exists for all positive $\tau$ (the last equation grows at most linearly
+in $p$), and $E\le B$. Indeed, once $E>B$, $|p|$ stays bounded below
+until exit.
+
+For nonzero initial shape data with no exit, $\int_1^\infty p^2\dd\tau$
+is finite. Since $p'$ is bounded, $p\to0$. Every limit point of
+$(\chi,p,b)$ has $f(\chi)=0$. Indeed, translate time to a convergent sequence of states
+and use continuous dependence for a fixed short interval, on which the
+limit has $p$ identically zero. The possibility $\chi=0$ is excluded by
+$E\ge E(0)>0$. Thus $\chi\to d_*$ or $\chi\to-d_*$, and there are only
+finitely many zeros. Also $X\to0$ exponentially, so physical time
+to the equilateral triple collision is finite. The sign of $\chi$ at that
+end specifies the orientation.
+
+On such a nonexit trajectory, $b\to\sqrt{2A(d_*)}$ by scalar comparison.
+Since $\rho/X$ is a smooth positive function of $\chi$ near either end,
+the time $s$ tends to infinity and the McGehee state converges to the
+required collision rest point by the energy equation. Conversely every
+line hit stays strictly inside this strip by the sector lemma. Thus,
+for the prescribed count, nonexits are precisely the zeros in the
+degree calculation.
+
+
+\subsect{Shooting without skipping a count}
+
+Consider two connected parameter intervals of initial data,
+both with $X=1,b=0$.
+\[
+ \begin{array}{c|cc|c}
+   & \chi(0)&p(0)&\text{range}\\ \hline
+ \text{even}&h&0&0<h<d_*\\
+ \text{odd}&0&h&0<h<h_*
+ \end{array}
+\]
+Choose $5/4<h_*^2<15/2$.
+All energies $H$ are negative. In the odd family at time zero the
+physical kinetic and potential terms are $h^2/3$ and $5/2$.
+Count zeros in \emph{positive} $\tau$ before exit or over the whole
+positive half-orbit if there is no exit. Call this integer $N(h)$.
+
+First, $N$ is unbounded near $h=0$ in both families. At $\chi=p=0$ one
+has $b'=A(0)-b^2/2$ and $b\to\sqrt{2A(0)}$. The linear shape equation
+$\chi''-b \chi'/2+f'(0)\chi=0$ becomes, on setting $\zeta=X^{1/4}\chi$,
+\[
+ \zeta''+\left(f'(0)+b'/4-b^2/16\right)\zeta=0.
+\]
+The coefficient tends to $7/4-A(0)/8>0$. Sturm comparison gives
+infinitely many simple zeros of each nontrivial linearized solution.
+Differentiating in $h$ on fixed compact time intervals gives arbitrarily
+many before exit for small $h>0$.
+
+Second, the odd family has an open interval with $N=0$ and exit, by
+taking $h^2>2B$. The even family has an open interval with $N=1$ and
+exit. To see this take $h\uparrow d_*$. While $\chi>0$, $p$ is negative
+after the start and decreasing, so the first zero occurs. The time to
+reach $d_*/2$ tends to infinity by continuous dependence at the stationary
+shape. On the passage from $d_*/2$ to zero, $b$ is bounded below by a
+positive constant and $|p|\ge\sqrt{2(F(h)-F(d_*/2))}$. Since the gain
+in $E$ equals $\int(b/2)|p|\,|\mathrm d \chi|$ along a monotone passage, the gain
+is bounded below independently of $h$ near $d_*$. Hence $E>B$ by the
+first zero and exit follows with no further zero.
+
+Third, at an exit parameter $N$ is locally constant by transversality.
+At a nonexit parameter with count $j$, all sufficiently close parameters
+have count $j$ or $j+1$. Indeed choose a late time after the last zero
+where $|\chi|>3d_*/4$ and $E$ is as close to $B$ as desired. Nearby
+trajectories reach this time with the same count and the same strict
+bounds, using the simplicity of the initial zero in the odd family.
+If another zero is attained, on the way to it there is a passage from
+$|\chi|=d_*/2$ to zero. The same lower bound on the energy gain applies,
+since $b$ is uniformly positive and $E$ is already close to $B$.
+Choose the initial deficit smaller than that gain. The extra zero is
+then followed by exit, proving the local assertion.
+
+\subsect{The sign on the two sides of the stable graph}
+
+Fix the target $j$. A nearby parameter with an extra zero exits, as
+just proved. We verify more precisely that the scalar residual has
+opposite signs for exits of count $j$ and $j+1$ near the target hits.
+
+Reflect the terminal scalar coordinate if needed, setting
+$y=(-1)^j \chi$, $p_y=(-1)^j p$, so the target is $y=d_*$. At a common
+late $s_*$, near the compact set of hits, $y$ is close to $d_*$ and
+strictly below it. In the original normalization of size and energy,
+the restriction of \eqref{eq:graph} is a graph
+$p_y=P_*(\rho,y,H)$, because $\dd\tau/\dd s=(\rho/X)^{3/2}$ is
+positive and smooth and the sphere coordinate $(3-y^2)/(3+y^2)$
+has strictly negative derivative here. The sign of $\mathcal F_u$
+is therefore the negative of the sign of $p_y-P_*$.
+
+The graph has $P_*(\rho,d_*,H)=0$ by homothetic collapse and
+$\partial_yP_*<0$ near the rest point by the negative shape eigenvalue
+in \eqref{eq:mcg}. In particular $P_*>0$ just below $d_*$. While in
+the chart, the sign of the difference from the graph is preserved by
+uniqueness and local invariance. Above the graph, $y$ increases and
+exits at $d_*$. Below the graph it cannot reach $d_*$ with positive
+speed and must turn back or already be moving back.
+
+For detail, choose a small velocity cutoff $\delta>0$ within the
+chart and then a strip $d_*-\eta<y<d_*$ so narrow that $P_*<\delta/2$
+and $F(y)+\delta^2/2>B$. Take $s_*$ sufficiently late and the
+neighborhood of hits sufficiently small. While in this strip with
+$|p_y|\le\delta$ the solution stays in the collision chart. In fact $X$
+decreases, $\rho/X$ stays bounded, and $b'=A(y)-b^2/2$ keeps $b$
+close to its positive limiting value by scalar comparison. These
+conditions give closeness in the original variables by the smooth
+change of coordinates at the end. Departure through $p_y=\delta$
+forces exit at $d_*$ by the energy bound, and through $p_y=-\delta$
+forces motion back toward zero. Indefinite residence would put the
+point on the stable graph. Below the graph, upon moving back with
+$p_y<0$ and $0<y<d_*$, one has $p_y'<0$, so zero is reached.
+The energy gain proved above then forces exit. This proves the sign
+assertion, including its consistency across all components of the
+set of hits.
+
+\subsect{Parity of the number of sign changes}
+
+Off the compact set of nonexits of count $j$, label a parameter
+by whether $N\le j$ or $N>j$. This label is locally constant there
+by the local alternatives above, including at nonexits of other
+counts. Near $h=0$ the label is $N>j$, and near the other end of
+each parameter interval it is $N\le j$. In the odd family the omitted
+higher speeds of negative physical energy have $h^2>2B$ and exit
+with count zero, so there are no omitted hits.
+
+Cover the target set by finitely many disjoint intervals as in the
+transverse argument, with endpoints close enough to the set that the
+sign assertion applies. This is possible by compactness, taking
+finite unions of small intervals and merging any touching ones.
+On the complement the label does not change within any component.
+Thus an odd number of the intervals have different labels at their
+two ends. On each, the mod-two degree of the scalar residual is one
+exactly when the endpoint signs differ, by the interval formula for
+degree. The total degree is one.
+
+\begin{proof}[Completion of Theorem \ref{th:count}]
+Lemma \ref{lem:trans} and the calculation above give degree one on
+the equal-mass slice of \eqref{eq:residual}. By Lemma \ref{lem:compact}
+and the continuation argument following it, the prescribed masses
+also have degree one. A hit therefore exists. Reflection gives exactly
+$2j$ or $2j+1$ crossings according to the shooting surface. The
+interior has no collisions, since the graph gives a regular limiting
+shape and the finite part of the shot is regular. The equilateral
+homothetic solution supplies zero. Scaling gives each negative energy.
+\end{proof}
+
+
+\sect{The sharp exponential rate}\label{sec:rate}
+
+We identify a single rate which governs the largest possible endpoint
+scale of a long run. The Euler shape $E$ is the equatorial critical
+point on the letter 1 arc. It is unique and nondegenerate along the arc.
+Indeed each summand of $V$ there is a positive multiple of the cosecant
+of a half-angle measured from its binary point, taking the angle in
+$(0,2\pi)$. Each is strictly convex with positive second derivative,
+and $V$ diverges at both endpoints. Write $V_E=V(E)$ and put
+\begin{equation}\label{eq:rate}
+ A_E=\sqrt{2V_E},\qquad
+ \omega=\sqrt{4E\cdot\nabla V(E)-V_E/8},\qquad
+ \gamma=\frac{\pi A_E}{2\omega}.
+\end{equation}
+The expression under the square root for $\omega$ is positive by
+Section \ref{sec:compact}. If the masses have not been normalized,
+one may divide each by $m_1$ when computing the ratio $A_E/\omega$,
+since scaling all masses together scales $V$ and its derivatives by
+the same constant. For equal masses the eigenvalue ratio
+$\nu/V_E$ there is $24/10$, giving $\gamma=\pi\sqrt{20/51}$.
+
+\begin{theorem}[Sharp exponential law]\label{th:rate}
+Fix the masses and $H<0$, with $J=0$. For $n\ge3$ let $R_n$ be the
+supremum of $\min(\rho(t_1),\rho(t_n))$ over all blocks $1^n$ on
+complete collision-free solutions, with body 1 of minimum mass.
+Then for positive constants depending only on the masses,
+\begin{equation}\label{eq:sharp}
+ C_1 e^{-\gamma n}\ \le\ |H| R_n\ \le\ C_2 e^{-\gamma n}.
+\end{equation}
+The upper bound applies also to individual regular segments without
+any continuation hypothesis.
+\end{theorem}
+
+\subsect{Time spent near rest points}
+
+Take $H=-1$ and restrict a run to the interval from the second through
+the penultimate syzygy. On this interval $V$ and its derivatives are
+bounded by Lemma \ref{lem:peri}, so $\rho\le V$ and $a,w$ are bounded.
+By Lemma \ref{lem:time} its physical duration is bounded. Just as in
+Lemma \ref{lem:compact}, integration of \eqref{eq:lj} with bounded
+endpoint $\dot I=2\sqrt\rho\,a$ and then of \eqref{eq:mcg} gives
+\begin{equation}\label{eq:integral}
+ \int(\rho+|w|^2)\dd s\le C .
+\end{equation}
+The same bounds hold on the entire positive half of the symmetric
+hits constructed in Theorem \ref{th:count}, uniformly in $j$. Indeed
+the estimates through \eqref{eq:remain} and the subsequent integral
+bounds in Lemma \ref{lem:compact} did not use $j$. Scaling to $H=-1$
+changes size by a factor bounded above and below.
+
+In the resulting compact set of states the only rest points at
+$\rho=0$ in the closed sector are the two signs of $a$ at $E$ and
+at each $L^\pm$. The time spent outside any fixed neighborhoods of
+these points is uniformly bounded in $s$. To prove this, each unit
+interval starting outside those neighborhoods must consume a fixed
+positive amount of \eqref{eq:integral}. Otherwise passage to a limit
+would give $\rho=w=0$ on the unit interval and hence a rest point at
+its beginning. Integrate this lower bound over the indicated starting
+times and interchange the integrals, allowing one unit at a finite end.
+All speeds in $s$ are bounded on the compact set.
+
+At the incoming Euler point $P=(0,E,-A_E,0)$, in the order
+$(\rho,S,a,w)$, the energy-restricted vector field is hyperbolic.
+The radial eigenvalue is $-A_E$. The longitudinal Hessian is positive,
+giving real shape eigenvalues of opposite sign as in Section
+\ref{sec:compact}. Reflection across the equator decouples the
+height direction, whose eigenvalues by \eqref{eq:height} are
+$A_E/4\pm i\omega$. We will use the following elementary consequence.
+On any interval lying in a sufficiently small fixed ball about $P$,
+\begin{equation}\label{eq:local}
+ \int \operatorname{dist}((\rho,S,a,w),P)\dd s\le C .
+\end{equation}
+Indeed in a smooth chart write $x'=B x+g(x)$ with $|g|\le\epsilon|x|$.
+Integrate the stable projection from the left end and the unstable
+projection from the right. Their linear kernels are bounded by
+$C e^{-c|s-t|}$. Integration over the interval bounds $\int |x|$ by a
+constant times the endpoint norms plus $C'\epsilon\int|x|$. A small
+enough ball allows absorption.
+
+On such an interval of length $D$ the number of crossings satisfies
+\begin{equation}\label{eq:phase}
+ N=\omega D/\pi+O(1),\qquad
+ \log\frac{W_{\rm start}}{W_{\rm end}}=A_E D+O(1).
+\end{equation}
+In fact $\zeta=\rho^{1/4}z$ satisfies $\zeta''+Q\zeta=0$ with
+$Q=\omega^2+O(\operatorname{dist}(\cdot,P))$ by \eqref{eq:height}.
+The continuous phase defined by $(\zeta,\zeta'/\omega)=R(\sin\theta,\cos\theta)$
+has $\theta'=\omega+(Q-\omega^2)\sin^2\theta/\omega$.
+It is increasing in the ball. Integrate and use \eqref{eq:local}.
+The second formula follows in the same way from
+$(\log W)'=a+u'/(4u)$, since $u(E)>0$.
+
+\subsect{The upper bound}
+
+Orient each monotone branch of $W$ on the restricted interval toward
+decreasing $W$, reversing velocities if necessary. The outgoing Euler
+point has a neighborhood excluded by $(\log W)'\le0$. Take disjoint
+small outer balls about all rest points, with the ball about $P$
+as in \eqref{eq:local}, and concentric smaller inner balls. Only
+boundedly many components of visits to the outer ball about $P$
+can meet its inner ball. Except at an endpoint, each such visit
+requires travel through the intervening annulus at bounded speed,
+and total time outside the inner balls is bounded.
+
+Only boundedly many crossings occur outside these selected visits.
+Indeed the coefficient $Q$ is bounded on the compact state set,
+so distinct zeros are uniformly separated in $s$ by Sturm comparison.
+At any such crossing the state lies outside the inner Euler balls
+and is a fixed distance from all the Lagrange balls, since $z=0$.
+A short interval around each such crossing therefore avoids all
+balls of half the inner radii, by the speed bound. Take these
+intervals disjoint and use the time bound outside the smaller balls.
+
+Sum \eqref{eq:phase} over the selected visits. The other parts can
+only decrease $W$. Thus on a branch with $N$ letters,
+\[
+ \log(W_{\rm start}/W_{\rm end})\ge (\pi A_E/\omega)N-O(1).
+\]
+One branch contains at least $(n-2)/2$ letters. Its starting $W$
+is bounded. On the full interval the minimum of $W$ occurs at an
+end by concavity, so one of the original extreme letters has
+$W\le C\exp(-\gamma n)$. At a syzygy $\rho\le C W$ in this sector.
+The degenerate restricted interval for $n=3$ uses just the bound
+on $W$ at the second letter. This proves the upper estimate.
+
+\subsect{Matching runs}
+
+Consider the symmetric hits after normalization to $H=-1$.
+Stop the positive half at its $j$th positive crossing for $j\ge1$.
+We show that before this stop the time in $s$ outside the selected
+Euler visits is bounded independently of $j$. It suffices to exclude
+arbitrarily late approaches to Lagrange rest points before the stop.
+
+Suppose such approaches occur at $s_k\to\infty$ along a sequence of
+hits. Since $\rho$ is bounded above, the denominator in
+\eqref{eq:remain} is at least $c s_k$ at the corresponding physical
+times. Thus the remaining physical times tend to zero. The tail
+estimates in Lemma \ref{lem:compact} give $\int_{s_k}^\infty \rho\dd s\to0$
+and $a(s_k)\le a_L+o(1)$ by \eqref{eq:mcg}. Only an incoming
+Lagrange point is possible. But then $a(s_k)\to a_L$ and also
+$\int_{s_k}^\infty|w|^2\dd s\to0$. As in that lemma the whole tail
+stays close to an equilateral shape, contradicting the remaining
+crossing. This proves the asserted exclusion for some fixed small
+balls and all sufficiently large $s$.
+
+Consequently, up to the stop, the selected visits account for all
+but bounded time. Write $s_j$ for the stopping time. The first
+formula in \eqref{eq:phase} gives $j=\omega s_j/\pi+O(1)$.
+By \eqref{eq:local}, integration of $(\log\rho)'=a$ gives
+$\log\rho(s_j)=-A_E s_j+O(1)$, using bounded initial log size.
+The two extreme sizes are equal by reflection and $n=2j$ or $2j+1$.
+They are therefore bounded above and below by fixed positive
+multiples of $e^{-\gamma n}$. Lemma \ref{lem:generic} below allows
+arbitrarily close approximation of these finite segments by complete
+orbits, including rescaling to the same energy. This proves
+Theorem \ref{th:rate} and the quantitative assertions of Theorem
+\ref{th:main}.
+
+
+\subsect{The local pattern inside every long run}
+
+The preceding proof also gives a limiting ratio which does not require
+maximizing an endpoint size. It is a statement about consecutive
+alignments of the actual orbit.
+
+\begin{corollary}\label{cor:pattern}
+Split a run at the maximum of $W$, allowing an empty branch.
+On either branch order crossings in the direction of decreasing $W$
+and write $\rho_k$ for their sizes and $\Delta_k$ for the positive
+physical time between crossings $k$ and $k+1$. For crossings with
+the numbers of letters on \emph{both} sides on that branch tending
+to infinity, the shapes tend to $E$ and
+\[
+ \frac{\rho_{k+1}}{\rho_k}\longrightarrow e^{-2\gamma},
+ \qquad
+ \frac{\Delta_{k+1}}{\Delta_k}\longrightarrow e^{-3\gamma}.
+\]
+This holds along any sequence of such blocks for fixed masses.
+\end{corollary}
+\begin{proof}
+Normalize to $H=-1$ and discard the two extreme letters of the full
+run. Use the chosen direction of time. The upper-bound proof shows
+that outside any fixed small ball about $P$ only boundedly many letters
+occur on a decreasing branch. Thus there are earlier and later letters
+on the branch whose states approach $P$, by taking the closest state
+to $P$ on each side. We may choose the earlier one from the first
+half of the preceding letters and the later one from the last half
+of the following letters. By the uniform separation of zeros in $s$,
+their $s$ distances from the observed crossing tend to infinity.
+
+At the earlier letter $\rho\to0$. On the interval up to the later one
+the remaining physical duration tends to zero. Indeed the earlier
+letter has a following unit of $s$ on which $\rho$ stays small by
+boundedness of $a$. The physical time of this unit tends to zero,
+and $\int \rho^{-3}\dd t=\int \rho^{-3/2}\dd s$ over the unit diverges.
+Estimate \eqref{eq:remain} applies from the earlier letter to the later
+one, since its proof only needs initial $\dot W\le0$ and positivity
+throughout. By Cauchy--Schwarz and the bound for $\int\dd t/\rho$,
+the integral of $\rho$ in $s$ over this interval tends to zero.
+The endpoint values of $a$ both tend to $-A_E$, so \eqref{eq:mcg}
+gives $\int |w|^2\dd s\to0$ as well.
+
+Center time at the observed letter. Every limit on compact $s$ intervals
+therefore has $\rho=w=0$ throughout and is an equatorial rest point
+in the closed sector. Its $a$ is $-A_E$, so it is $P$. This gives
+convergence to $P$ on compact intervals. Although height itself tends
+to zero, the phase equation used to prove \eqref{eq:phase} has speed
+converging uniformly to $\omega$. Thus the next two crossings have
+$s$ offsets tending to $\pi/\omega$ and $2\pi/\omega$.
+The ratio $\rho(s)/\rho(0)$ tends uniformly to $\exp(-A_Es)$ on these
+intervals by integration. The first limit follows, and integrating
+$\dd t=\rho^{3/2}\dd s$ over the two gaps gives the second.
+\end{proof}
+
+
+\sect{From an orbit segment to a complete itinerary}\label{sec:ext}
+
+We give the measure argument because full phase-space null sets alone
+give no conclusion on the hypersurface $J=0$.
+
+\begin{lemma}\label{lem:generic}
+For arbitrary positive masses, every nonempty open set of planar initial conditions
+relative to $J=0$, $H<0$ contains complete collision-free orbits. Every
+noncollinear such orbit has infinitely many syzygies in each direction.
+Consequently a finite block with regular transverse crossings on a
+negative-energy segment occurs on a complete orbit, at any chosen negative
+energy after rescaling.
+\end{lemma}
+\begin{proof}
+Use orthonormal mass Jacobi coordinates $Q=(X,Y)\in\R^4$ and velocities
+$V$, so $T=|V|^2/2$, $I=|Q|^2$ and $J=(\mathcal J Q)\cdot V$, with
+$\mathcal J$ the simultaneous quarter turn. By Liouville's theorem the
+flow preserves the smooth measure on the regular level $J=0$ given by
+\[
+ \frac{\mathrm d^4Q}{|Q|}\,\mathrm d^3 V\big|_{(\mathcal J Q)^\perp}.
+\]
+Indeed this is the disintegration of volume in the conserved coordinate
+$J$, with invariance on the specified level by smoothness in local charts.
+Work on a bounded time horizon with $-C\le H\le-c<0$, and let $l$ be
+the smallest mutual distance. Then $l\le C_1$ and $|V|\le C_2/\sqrt l$.
+
+For completeness, every finite future singularity here is a triple or a
+separated binary collision. Since $I''=4H+2U$ is bounded below, $I$ has
+a limit, possibly infinite. If it tends to infinity, the pair at distance
+$\le C_1$ is eventually unique and fixed. The vector to the distant third
+body from that pair's center of mass has bounded acceleration and cannot
+diverge in finite time. If $I$ tends to a positive finite value, then
+$l\to0$. Otherwise, along a sequence approaching the singular time,
+all distances exceed some fixed $\epsilon>0$. Bounded inertia bounds
+the positions in the center-of-mass frame. The bound on $U$ and energy
+conservation bound all velocities on this sequence. The states thus lie
+in a compact subset of the collision-free phase space. Local existence
+gives a common positive continuation time there, extending the solution
+past the singular time. Again the close pair is eventually fixed, and the exterior
+Jacobi velocity is bounded. The remaining case $I\to0$ is total collapse.
+
+For a nonnegative phase function the integral of its time integral
+over initial data, stopping at the singularity or horizon, is bounded
+by the horizon times its phase integral on the energy window. This
+follows by change of variables on the open domain of each time map
+and Tonelli's theorem. Use first
+\[
+ \eta^{-1}\mathbf1_{\{\eta<|Q|<2\eta\}}\,|V|
+\]
+for small $\eta>0$. Its time integral is at least one on a passage across
+the shell. The three-dimensional velocity shell at each $Q$ has volume
+$O(l^{-1/2})$, since the squared speed ranges over a bounded interval.
+The phase integral is bounded by
+\[
+ C\eta^{-2}\int_{|Q|<2\eta} l^{-1}\dd^4 Q=O(\eta).
+\]
+Here each pair distance is the norm of a surjective linear map into
+$\R^2$, so the rescaled integral is finite.
+
+For a separated binary use the Jacobi vector $X$ of the pair,
+and impose $1/M\le |Y|\le M$, $|\dot Y|\le M$ on the shell
+$\eta<|X|<2\eta$. Use the same integrand with this shell.
+Eliminate the component of $\dot Y$ perpendicular to $Y$ by $J=0$,
+at cost $1/|Y|$. For each bounded radial exterior speed the remaining
+velocity region in $\dot X$ has area $O_M(1)$, since the quadratic form
+$|\dot X|^2+(X\times\dot X)^2/|Y|^2$ lies in an interval of bounded
+length and its eigenvalues are at least one. Thus the phase integral
+is $O_M(\eta^{-1}\eta^2\eta^{-1/2})=O_M(\sqrt\eta)$.
+Pass to $\eta\downarrow0$ along a sequence and use Fatou's lemma,
+then exhaust in $M$, horizons and energy windows. Both singular sets
+are null, also backwards. Every nonempty relative open set has positive
+measure.
+
+Lemma \ref{lem:time} now gives infinitely many syzygies in each
+direction on every complete noncollinear orbit. Analyticity excludes
+a finite accumulation.
+Finally, transversality and compact-interval continuous dependence
+preserve a prescribed finite block, including the absence of extra
+zeros between its letters. Use the relative open set just obtained,
+then the scaling $q(t)\mapsto\lambda q(t/\lambda^{3/2})$, which divides
+energy by $\lambda$ and preserves $J=0$.
+\end{proof}
+
+\begin{proof}[Completion of Theorem \ref{th:main}]
+Take the solution from Theorem \ref{th:count} for a positive count.
+Choose a compact regular segment containing all its crossings in its
+interior. Lemma \ref{lem:generic} realizes the block on a complete
+collision-free orbit. The bounds in Sections \ref{sec:duration} and \ref{sec:rate} give
+the duration and size estimates. In particular, an infinite run
+on a complete orbit would have a finite accumulation of zeros.
+
+In fact a regular infinite run cannot even accumulate at a finite
+singular endpoint. Suppose there is such a run, directed forward,
+and set $H=-1$. Starting at the second letter, all compact-state
+bounds and \eqref{eq:integral} hold to the end by applying them to
+successively longer blocks. Uniform separation of zeros in $s$
+implies infinite forward $s$ length. As in Lemma \ref{lem:compact},
+$\rho,w\to0$, $a$ has a negative limit and the state approaches a
+rest point. Infinitely many equatorial crossings force that point
+to be $P$. But on the resulting tail the integrable bound
+\eqref{eq:local} gives $\int |Q-\omega^2|\dd s<\infty$ for the
+transformed height equation. For a nonzero solution its amplitude
+$R=(\zeta^2+(\zeta'/\omega)^2)^{1/2}$ satisfies
+$|(\log R)'|\le |Q-\omega^2|/\omega$, so is bounded below there.
+This contradicts $\zeta=\rho^{1/4}z\to0$ and
+$\zeta'=\rho^{1/4}(z'+az/4)\to0$.
+\end{proof}
+
+\sect{The shortest lifetime and an isolation gap}\label{sec:life}
+
+Immediately after asking about counts, Montgomery \cite{M07}
+asks whether the equilateral solution minimizes the length of the
+maximal time interval. In this section only, include collinear motions
+and use the usual continuation through binary collisions. The elementary
+minimum is related to Gordon's fixed-time action principle for Kepler
+orbits \cite{Gordon}. We claim no priority for the lower bound.
+The point here is the positive gap above the minimum.
+We prove a stronger isolation statement.
+
+\begin{theorem}\label{th:life}
+For fixed positive masses, $J=0$ and $H=-h<0$, the shortest maximal
+lifetime is
+\[
+ T_L=\frac{\pi V_L}{\sqrt2\,h^{3/2}},\qquad
+ V_L=\frac{(\sum_{i<j}m_i m_j)^{3/2}}{\sqrt M}.
+\]
+Only the equilateral homothetic motion attains it. There exists
+$\delta>0$, depending only on the masses, such that every other
+maximal solution has lifetime at least $(1+\delta)T_L$.
+\end{theorem}
+
+\subsect{Endpoints and integral identities}
+
+For clarity we justify the endpoint facts used here.
+In mass Jacobi coordinates based on an isolated close pair, regard the
+inner vector as a complex number $X$. The Levi-Civita change
+$X=\xi^2$, $\Pi=2\bar\xi\dot X$ preserves the canonical one-form
+off zero. On the prescribed energy level multiply the Hamiltonian
+minus its level by $|\xi|^2$, so $\dd t=|\xi|^2\dd\lambda$.
+The new Hamiltonian near an isolated binary has form
+\[
+ |\Pi|^2/8-c+|\xi|^2\big(|P_Y|^2/2+h-U_{\rm ext}(\xi^2,Y)\big),
+ \qquad c>0,
+\]
+with $U_{\rm ext}$ smooth there, $Y$ the exterior vector and $P_Y$
+its momentum. At $\xi=0$ the velocity $\mathrm d\xi/\mathrm d\lambda$
+is nonzero on this level. The continuation is unique up to the sign
+of the lift and gives $|X|\asymp|t-t_b|^{2/3}$ locally. In particular
+$U$ is locally integrable, $\dot I$ is continuous and \eqref{eq:lj}
+holds in the integral sense across the event. So do the integrated
+$a$ equation and energy identities used below, since $\rho>0$ there
+and kinetic energy is locally integrable. The shape is locally absolutely
+continuous in physical time. For a collinear solution choose any
+containing plane.
+
+The only finite maximal endpoints are total collisions. Indeed the
+argument in Lemma \ref{lem:generic} using $\ddot I\ge-4h$ still applies.
+If $I$ has a finite positive limit and no continuation exists, the same
+pair must stay close with distance tending to zero and bounded exterior
+velocity. In the lifted variables $\Pi$ is bounded by the new energy
+identity. At a finite limiting $\lambda$ regular continuation follows.
+An infinite limiting $\lambda$ with $\xi\to0$ is impossible, since
+$\mathrm d\xi/\mathrm d\lambda=\Pi/4$ has norm bounded below and
+bounded derivative there. This also excludes accumulation of binaries
+at positive finite size. If $I\to\infty$, the bounded exterior
+acceleration again gives a contradiction.
+
+Consider then an orbit of finite lifetime $T$, with $I\to0$ at both
+ends. Near the future end $\ddot I>0$ since $U\ge V_L/\rho$.
+Thus $\dot I$ increases to a nonpositive finite limit. Integrating
+\eqref{eq:lj} implies $\int U\dd t<\infty$ there. In particular
+$\int \rho\dd s=\int\dd t/\sqrt\rho<\infty$. Now $a$ is negative
+there and $a'\ge-h\rho$, so $a$ has a finite limit and $\dot I=2\sqrt\rho\,a$
+tends to zero. The past argument is identical after reversal.
+The time $s$ has infinite extent both ways by $\rho'=a\rho$.
+Integration of \eqref{eq:mcg} gives $\int|w|^2\dd s<\infty$.
+Taking sequences with $w\to0$ at the two ends and using energy gives
+\[
+ a(-\infty)\ge A_L,\qquad a(+\infty)\le -A_L,\qquad A_L=\sqrt{2V_L}.
+\]
+Here $V_L$ follows by evaluating $V$ at equal distances using
+$M I=\sum m_i m_j d_{ij}^2$.
+
+\subsect{The minimum}
+
+Integrating \eqref{eq:lj} and using energy gives
+$\int U\dd t=2hT$ and $\int T_{\rm kin}\dd t=hT$.
+Use a second time $\dd\tau=\dd t/\rho$ of total length $B$ and
+put $x=\sqrt\rho$. Then $x$ vanishes at both ends and
+\[
+ B\le 2hT/V_L,\qquad \int_0^B x^2\dd\tau=T,\qquad
+ \int_0^B x_\tau^2\dd\tau=\tfrac14\int\dot\rho^2\dd t\le hT/2 .
+\]
+Thus $x\in H^1_0(0,B)$, and the Dirichlet inequality gives
+$B\ge\pi\sqrt{2/h}$. Combining the bounds proves $T\ge T_L$.
+The radial equilateral solution obeys
+$\dot\rho^2/2=V_L/\rho-h$, giving the stated time by integration.
+Equality requires $V=V_L$ throughout, hence fixed equilateral shape
+and no rotation by $J=0$.
+
+\subsect{Why other motions cannot approach the minimum}
+
+By scaling set $h=1$. Suppose a sequence of other solutions has
+$T\to T_L$. Then $B\to\pi\sqrt2$ and the radial Dirichlet inequality
+approaches equality. On rescaling the domains to $[0,1]$, the
+functions $x$ converge uniformly to the positive first sine mode with
+the limiting normalization. Indeed the $H^1$ bound gives uniform
+subsequential convergence, lower semicontinuity gives equality for
+the limit, and the norm and nonnegativity fix the multiple.
+In the original $\tau$ coordinates the comparison mode is
+$\sqrt{V_L}\sin(\pi\tau/B)$. Consequently
+\[
+ \int \rho\dd s=\int_0^B x\dd\tau\longrightarrow 2A_L,
+ \qquad
+ \int_0^B(V-V_L)\dd\tau=2T-BV_L\longrightarrow0 .
+\]
+The integrated $a$ equation and its endpoint inequalities give
+\[
+ 0\le \tfrac18\int |w|^2\dd s
+ =a(+\infty)-a(-\infty)+\int\rho\dd s\longrightarrow0,
+ \qquad |a|\le A_L+o(1)
+\]
+uniformly. In fact $a(-\infty)-a(+\infty)$ lies between $2A_L$
+and $\int\rho\dd s$, so both endpoint bounds approach equality.
+Integrating from either end gives the uniform estimate.
+
+For fixed $\epsilon>0$ let $D$ be the times when $V\ge V_L+\epsilon$,
+including binary points. Its $\tau$ measure tends to zero, so
+$\int_D \rho\dd s=\int_D x\dd\tau\to0$. On $D$, energy gives
+$\epsilon\le |w|^2/8+\rho+o(1)$ almost everywhere. Hence its $s$
+measure tends to zero, and Cauchy--Schwarz gives
+$\int_D |w|\dd s\to0$. The entire shape curve must lie arbitrarily
+close to one equilateral point. Indeed it meets the complement of $D$,
+and passage from $V\le V_L+\epsilon$ to $V\ge V_L+2\epsilon$ costs
+a fixed positive spherical length inside $D$ by separation of the two
+closed sets. Take $\epsilon$ small and use the two isolated minima.
+
+Finally, near either minimum $L$, set $f=1-S\cdot L$. Then
+\[
+ \frac{\mathrm d}{\mathrm dt}(\rho^2\dot f)
+ =\rho^2|\dot S|^2(S\cdot L)
+   -\frac4\rho L\cdot\nabla_{\mathbb S^2} V\ge0 ,
+\]
+strict if $S\ne L$. This follows from the positive definite Hessian
+at $L$, since the tangential projection of $L$ points toward $L$
+along the short geodesic. For the curves now confined near $L$,
+energy bounds $w$, so $\rho^2\dot f=-\sqrt\rho\,w\cdot L$ tends to
+zero at both ends. Monotonicity forces the equilateral motion
+throughout, a contradiction. This proves the gap and Theorem \ref{th:life}.
+
+
+\sect{The area of a brake cylinder}\label{sec:brake}
+
+Moeckel, Montgomery and Venturelli \cite{MMV} study the passage from
+rest to the first syzygy. For equal masses, Umehara and Tanikawa
+\cite{UT} address free fall near the equilateral homothetic collision.
+We could not check their full text for overlap with the area estimate.
+
+Drop the three bodies from rest. Modulo scale and rotation, initial
+triangles of positive orientation form the upper hemisphere. Let
+$\mathcal B_n$ consist of the points whose first $n$ syzygies are all
+of type 1, with no collision through these crossings. This is the
+constant-word cylinder in the terminology of \cite{HHMT}. We find
+the exponential rate of its full spherical area. This involves a
+second eigenvalue in addition to the spiral rate.
+
+Use equatorial longitude $x$ measured from $E$ and height $z$, so
+area is $\dd x\dd z$. On the arc containing $E$ put
+\[
+ d=\partial_{xx}V(E)>0,\qquad
+ \alpha=A_E/4,\qquad \beta=\alpha+\sqrt{\alpha^2+4d},
+ \qquad D_n=n\pi/\omega .
+\]
+Thus $\alpha$ is the real part of the height eigenvalues and
+$\beta>\alpha$ is the expanding longitudinal eigenvalue at $P$.
+
+\begin{theorem}\label{th:brake}
+For any positive masses with $m_1$ minimal, the sets $\mathcal B_n$
+shrink to $E$ in the sense that they eventually lie in every
+neighborhood of $E$. There are constants $0<c<C$ such that, for
+all sufficiently large $n$,
+\begin{align*}
+ &z\le C e^{-\alpha D_n}\quad\text{throughout }\mathcal B_n,\\
+ &\operatorname{diam}\{x:(x,z)\in\mathcal B_n\}\le C e^{-\beta D_n}
+     \quad\text{for every nonempty slice},\\
+ &\operatorname{length}\{x:(x,z)\in\mathcal B_n\}\ge c e^{-\beta D_n}
+     \quad\text{if }0<z<c e^{-\alpha D_n}.
+\end{align*}
+In particular, with comparison constants independent of $n$,
+\[
+ \operatorname{area}(\mathcal B_n)\asymp
+           \exp\left(-\frac{\pi(\alpha+\beta)}{\omega}n\right).
+\]
+The same order holds for probability under any initial density
+continuous and strictly positive at $E$ with respect to spherical area.
+\end{theorem}
+
+For equal masses, $\alpha/\omega=\sqrt{5/51}$ and
+$\beta/\omega=(\sqrt5+\sqrt{237})/\sqrt{51}$. Indeed $V_E=5/\sqrt2$
+and differentiation in \eqref{eq:aff} gives $d/V_E=29/20$.
+The height exponent $\pi\sqrt{5/51}$ corresponds to the factor
+discussed for the isosceles initial conditions in \cite[Section 9]{HHMT}.
+The area exponent for equal masses is
+$\pi(2\sqrt5+\sqrt{237})/\sqrt{51}$.
+The second exponent controls the width at fixed height, without
+assuming that horizontal sections are intervals.
+
+\subsect{Uniform residence near the Euler point}
+
+Use $H=-1$ by starting at $\rho=V(S)$, $a=w=0$. Reflect through
+the initial time to obtain a full run of length $2n$. From the
+initial instant to the $(n-1)$st forward crossing, we have the
+uniform compact bounds and integral estimate \eqref{eq:integral}
+of Section \ref{sec:rate}. In particular $W$ decreases since its
+initial derivative is zero. Fix a small ball about $P$ throughout
+which $a<a_L-\epsilon$ for some $\epsilon>0$. This is possible
+because $V_E>V_L$. For large $n$ let $s^+$ be the last crossing
+inside this ball up to and including the $(n-1)$st. Its index is
+$n-O(1)$ by the upper-bound proof of Theorem \ref{th:rate}.
+In particular $s^+\to\infty$ uniformly by separation of zeros.
+
+The total time in $s$ up to $s^+$ outside any fixed small
+neighborhood of $P$ is bounded. To verify this, an approach to
+either sign of a Lagrange rest point at times $s_i\to\infty$ before
+$s^+$ is impossible. Indeed \eqref{eq:remain} with the endpoint at
+$s^+$ shows that the remaining physical length tends to zero, since
+$\rho$ is bounded above. As before, the bound on $\int\dd t/\rho$
+then gives $\int_{s_i}^{s^+}\rho\dd s\to0$. Thus
+$a(s^+)\ge a(s_i)-o(1)\ge a_L-o(1)$, a contradiction.
+This excludes fixed small Lagrange neighborhoods at all sufficiently
+late times, by contradiction with shrinking neighborhoods. The
+outgoing Euler point is excluded by monotonicity of $W$. The time
+bound outside neighborhoods of all rest points in Section
+\ref{sec:rate} now gives the assertion. Using the bounded number
+of selected visits and \eqref{eq:phase} we obtain
+\[
+ s^+=D_n+O(1).
+\]
+
+In fact for every sufficiently small ball $U$ about $P$ there
+exists $K$ such that all these trajectories stay in $U$ on
+$[K,D_n-K]$ for large $n$. Otherwise center time at an offending
+state whose distances in $s$ from both ends of $[0,s^+]$ diverge.
+The bounded time outside every neighborhood of $P$ gives an earlier
+and a later state approaching $P$, both with times tending to
+infinity and at diverging time distances from the center. As above,
+the integral of $\rho$ between them tends to zero. The two endpoint
+values of $a$ force the integral of $|w|^2$ to tend to zero too.
+A compact-interval limit about the offending state is therefore a
+rest point with $a=-A_E$, necessarily $P$. This proves the claim.
+
+We also have convergence of the initial shapes to $E$. For any
+subsequential limit of the initial data, the last residence assertion
+forces its forward orbit to tend to $P$. Such an orbit must be
+collinear. Indeed $\zeta=\rho^{1/4}z$ and $\zeta'$ tend to zero,
+whereas for a nonzero solution the oscillator norm
+\[
+ R=\sqrt{\zeta^2+(\zeta'/\omega)^2},\qquad
+ |(\log R)'|\le |Q-\omega^2|/\omega
+\]
+cannot tend to zero by \eqref{eq:local}. On the equatorial arc a
+release from rest away from $E$ moves strictly away from it by
+$\frac{\mathrm d}{\mathrm dt}(\rho^2\dot x)=4V_x/\rho$ and strict convexity.
+Thus the limiting release is at $E$.
+
+\subsect{Two expansion rates and a lower bound on width}
+
+Work near $P$ on $H=-1$ with $a$ eliminated by the negative square
+root. Use coordinates $\rho,x,x',z,z'$ about $P$, making a constant
+linear change of the longitudinal pair to eigen-coordinates $F,G$
+for rates $\beta$ and $\beta_-=\alpha-\sqrt{\alpha^2+4d}<0$.
+Specifically $F=(x'-\beta_-x)/(\beta-\beta_-)$ and $G=x-F$.
+Put the height pair in real rotation-dilation coordinates. Denote
+the combined state by $y=(F,Y)$ with $Y$ collecting everything else.
+In the resulting Euclidean norm the linear part $B$ on $Y$ has
+symmetric part at most $\alpha$ times the identity.
+
+For a fixed large time $s_0$ the map from initial $(x_0,z_0)$ to
+$y(s_0)$ is smooth near the Euler release. Its $x_0$ derivative
+there has nonzero $F$ component and can be made as close in direction
+to the $F$ axis as desired by taking $s_0$ large. In fact the variation
+is purely longitudinal by equatorial reflection and $V_x(E)=0$.
+Its longitude $b$ satisfies
+\[
+ b''+(a/2)b'=4db,\qquad b(0)=1,\quad b'(0)=0
+\]
+along Euler homothety. It is positive and increasing. The logarithmic
+derivative obeys $p'=4d-ap/2-p^2$ with $p\ge0$ and $a\to-A_E$.
+Comparison with the two constant bounding coefficients gives
+$p\to\beta$. Hence, after shrinking the initial neighborhood,
+differences at fixed $z_0$ satisfy $|\Delta Y|\le|\Delta F|/2$
+and $|\Delta F|\asymp|\Delta x_0|$ at $s_0$, by integration of the
+derivatives with $\partial_{x_0}F$ of fixed sign.
+
+As long as two such trajectories stay in a sufficiently small ball
+about $P$, their difference satisfies the linearized equation at
+$P$ plus a term of norm at most
+$C(|y_1|+|y_2|)|\Delta y|$. The cone $|\Delta Y|\le|\Delta F|$
+is forward invariant there. On its boundary the upper derivative
+of $|\Delta Y|-|\Delta F|$ is at most
+$(\alpha-\beta+C\sup |y_i|)|\Delta F|<0$ for distinct states.
+In the cone the logarithmic derivative of $|\Delta F|$ differs from
+$\beta$ by at most $C(|y_1|+|y_2|)$. Thus \eqref{eq:local} yields
+\begin{equation}\label{eq:exp}
+ |\Delta F(s)|\asymp e^{\beta(s-s_0)}|\Delta x_0| .
+\end{equation}
+Also the oscillator norm satisfies
+\begin{equation}\label{eq:osc}
+ R(s)\asymp z_0,\qquad \rho(s)\asymp e^{-A_E(s-s_0)},\qquad
+ |z(s)|+|z'(s)|\asymp z_0 e^{\alpha(s-s_0)}
+\end{equation}
+for $z_0>0$. Indeed on $[0,s_0]$ the coefficient is uniformly bounded
+and $R(0)=\rho(0)^{1/4}z_0$. Thereafter integrate the logarithmic
+bound on $R$ and $\rho'=a\rho$, using \eqref{eq:local} for both errors.
+Constants may depend on the fixed $s_0$.
+
+Choose $s_0\ge K$ as above. Applying \eqref{eq:exp} and \eqref{eq:osc}
+at $D_n-K$ gives the diameter and height upper bounds. For the lower
+bound choose a box inside the same ball with
+$0\le\rho\le r_0$, $|F|,|G|\le r$ and height-pair norm at most $r$.
+Choose $r_0$ small first and take $s_0$ large enough that the Euler
+release has $\rho(s_0)<r_0/2$ and the derivative property holds.
+We can now take $r$ arbitrarily small. Indeed for each fixed $\rho$
+the transverse vector field vanishes on the radial Euler line, so
+in the box the errors in the $F,G$ equations are $O((r_0+r)r)$.
+At $F=\pm r$ the field therefore points strictly outwards and at
+$G=\pm r$ strictly inwards. The radius decreases. Keep the box so
+small that every equatorial crossing in it is of type 1.
+
+Take $r$ sufficiently small for the local inverse in $F$ at $s_0$.
+At each sufficiently small fixed $z_0$ an interval of initial
+longitudes maps across $-r\le F\le r$, starting strictly inside
+the other bounds. At $z_0=0$
+the height pair is zero and $|G|\le r/2$ over the interval by the
+derivative estimate relative to the Euler release. The strict bounds
+persist for small $z_0$ by continuity. The trajectories up to $s_0$
+remain regular near the Euler homothety and can cross only in letter 1.
+
+Fix $s_f=D_n+C_0$ with $C_0$ large enough that residence in the
+box from $s_0$ to $s_f$ forces at least $n$ crossings by
+\eqref{eq:phase}. For $0<z_0<c e^{-\alpha D_n}$, with $c$ sufficiently
+small, \eqref{eq:osc} prevents any height exit through this time.
+Only exits at $F=\pm r$ remain possible. At fixed $z_0$ map the
+initial interval to the value of $F$ at $s_f$ or at first exit,
+whichever comes first. This map is continuous by strict outward
+crossing and takes the two endpoint values $-r,r$. The points staying
+through $s_f$ therefore map onto $(-r,r)$. On this set the upper
+estimate in \eqref{eq:exp} bounds the Lipschitz constant by
+$C e^{\beta D_n}$. Since a Lipschitz map increases one-dimensional
+measure by at most its Lipschitz constant, the surviving longitudes
+have length at least $c' e^{-\beta D_n}$. They belong to $\mathcal B_n$.
+The cylinders are open by transversality, and integration in $z_0$
+proves the area formula and Theorem \ref{th:brake}.
+
+
+\sect{Further remarks}
+
+For every mass triple the constant itinerary of a chosen lightest body lies in the closure but
+outside the image of the syzygy coding. Even introducing additional
+symbols cannot produce the exact image by a continuous coding from
+a compact shift space, since its image would be compact. The loss
+of compactness has a mechanical signature. When a run grows, at least
+one of the two extreme alignments occurs at exponentially small size.
+A close approach of just two bodies cannot account for the long run.
+
+There is an important distinction between the two existence statements.
+The orbits with a prescribed total number of crossings end in triple
+collision. The complete orbits carry the same finite block, and must
+change letter on both sides. The argument gives no control of their
+other letters. In particular it leaves open the realization of
+general reduced classes at zero angular momentum.
+
+
+\section*{Acknowledgments}
+This work was produced with material assistance from Beyond, a research
+system operated by Nth Research Collective. Beyond assisted with the
+literature search, the development and checking of the proofs, and the text.
+The author accepts full responsibility for all mathematical claims and proofs.
+This preprint has not been peer reviewed.
+
+\begin{thebibliography}{99}\small
+\bibitem{ACS}
+A.~Albouy, H.~E.~Cabral and A.~A.~Santos,
+\emph{Some problems on the classical $n$-body problem},
+Celestial Mech. Dynam. Astronom. \textbf{113} (2012), 369--375,
+Problem 4. \href{https://doi.org/10.1007/s10569-012-9431-1}{doi:10.1007/s10569-012-9431-1}.
+
+\bibitem{Dev}
+R.~L.~Devaney, \emph{Triple collision in the planar isosceles three body problem},
+Invent. Math. \textbf{60} (1980), 249--267.
+\bibitem{Dub}
+J.~Dubiel, \emph{Nobody keeps the middle},
+\href{https://github.com/Dubrzr/three-body-proofs/blob/fc1a01231f0d0351c6cc4f1a4572a57a63f215f7/results/02-nobody-keeps-the-middle/coq/Final.v}{Coq theorem \texttt{horloge}}, revision fc1a012 (2026).
+\bibitem{HHMT}
+I.~Hristov, R.~Hristova, R.~Montgomery and S.~Trettel,
+\emph{Surveying three-body brake orbits}, preprint, December 2026.
+\href{https://arxiv.org/abs/2612.31057}{arXiv:2612.31057}.
+
+\bibitem{KLM}
+S.~R.~Kaplan, M.~Levi and R.~Montgomery,
+\emph{Making the moon reverse its orbit, or, stuttering in the planar
+three-body problem}, Discrete Contin. Dyn. Syst. B \textbf{10} (2008), 569--595.
+\href{https://doi.org/10.3934/dcdsb.2008.10.569}{doi:10.3934/dcdsb.2008.10.569}.
+
+\bibitem{Gordon}
+W.~B.~Gordon, \emph{A minimizing property of Keplerian orbits},
+Amer. J. Math. \textbf{99} (1977),
+\href{https://doi.org/10.2307/2373993}{doi:10.2307/2373993}.
+\bibitem{M83}
+R.~Moeckel, \emph{Orbits near triple collision in the three-body problem},
+Indiana Univ. Math. J. \textbf{32} (1983), 221--240.
+\bibitem{M84}
+R.~Moeckel, \emph{Heteroclinic phenomena in the isosceles three-body problem},
+SIAM J. Math. Anal. \textbf{15} (1984), 857--876.
+\bibitem{M89}
+R.~Moeckel, \emph{Chaotic dynamics near triple collision},
+Arch. Rational Mech. Anal. \textbf{107} (1989), 37--69.
+\bibitem{MMV}
+R.~Moeckel, R.~Montgomery and A.~Venturelli, \emph{From brake to syzygy},
+\href{https://arxiv.org/abs/1109.1089}{arXiv:1109.1089}.
+\bibitem{UT}
+Umehara and Tanikawa, \emph{Orbital distribution arbitrarily close to the
+homothetic equilateral triple collision in the free-fall three-body problem
+with equal masses}, Celest. Mech. Dynam. Astronom. \textbf{74} (1999), 69--94.
+\bibitem{MM}
+R.~Moeckel and R.~Montgomery,
+\emph{Realizing all reduced syzygy sequences in the planar three-body problem},
+Nonlinearity \textbf{28} (2015), 1919--1935.
+\href{https://doi.org/10.1088/0951-7715/28/6/1919}{doi:10.1088/0951-7715/28/6/1919}.
+
+\bibitem{M02}
+R.~Montgomery, \emph{Infinitely many syzygies},
+Arch. Ration. Mech. Anal. \textbf{164} (2002), 311--340.
+\href{https://doi.org/10.1007/s00205-002-0211-z}{doi:10.1007/s00205-002-0211-z}.
+
+\bibitem{M07}
+R.~Montgomery, \emph{The zero angular momentum, three-body problem:
+All but one solution has syzygies}, Ergodic Theory Dynam. Systems
+\textbf{27} (2007), 1933--1946.
+\href{https://arxiv.org/abs/math/0601269}{arXiv:math/0601269}.
+
+\bibitem{Simo}
+C.~Sim\'o, \emph{Analysis of triple collision in the isosceles problem},
+in R.~Devaney and Z.~Nitecki (eds.), Classical Mechanics and Dynamical
+Systems, Marcel Dekker, 1981, 203--224.
+
+\bibitem{Tsy}
+A.~Tsygvintsev, \emph{Velocity syzygies and bounding syzygy moments
+in the planar three-body problem}, C. R. Math. \textbf{362} (2024), 1785--1791.
+\href{https://doi.org/10.5802/crmath.683}{doi:10.5802/crmath.683}.
+\bibitem{Wu}
+C.-Y.~Wu, \emph{A three-letter obstruction to syzygy realization in the
+three-body problem}, preprint, December 2026.
+\href{https://hexagonmath.org/2612.02240}{Hexagon 2612.02240}.
+
+
+\end{thebibliography}
+\end{document}
