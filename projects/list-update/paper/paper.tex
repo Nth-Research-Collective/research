@@ -1,0 +1,1013 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\title[Full-cost randomized list update]{The sharp $8/5$ ratio for pairwise rules\\ in full-cost randomized list update}
+\hypersetup{pdfauthor={Ian D'Ambrosio},pdftitle={The sharp 8/5 ratio for pairwise rules in full-cost randomized list update}}
+\DeclareRobustCommand{\contactline}{\normalfont\small Nth Research Collective}
+\author[IAN D'AMBROSIO]{Ian D'Ambrosio\\[3pt]\contactline}
+\date{December 27, 2026}
+\begin{document}
+\begin{abstract}
+The optimal uniform competitive ratio for pairwise randomized list update
+is $8/5$ when an access costs its full rank. We restrict only the
+probability that one item precedes another. It can depend on both names,
+the initial list, the clock and both items' request times. The proof
+uses the fact that many prescribed comparisons must fit in one random
+order. For unrestricted algorithms we obtain a lower bound of
+$3/2+5/17886$. A five-item game gives a small surplus that survives
+expansion to ordinary lists. Both results allow arbitrary paid exchanges
+and a list-dependent additive constant against an oblivious adversary.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+The cost of finding an item in a list is one plus the number of items
+ahead of it. Each predecessor therefore contributes one unit to the cost.
+Can an algorithm achieve the best possible ratio by deciding how to order
+each pair from the requests to those two items alone?
+
+We determine the best uniform ratio under this restriction in full costs.
+Even with absolute request times, no such rule improves uniformly over
+list sizes on the $8/5$ guarantee of Albers, von Stengel and Werchner
+\cite{COMB}. Whether an unrestricted algorithm can do better remains open.
+
+\subsection{Model and results}
+Start with a list $I$ of $n$ distinct items. Requests arrive one at a
+time, with no advance notice of the horizon. Serving an item in position
+$j$ costs $j$. Immediately afterwards the item can move any distance
+toward the front for free. An adjacent exchange costs one at any time,
+including between revelation and service. The offline optimum
+$\operatorname{OPT}_I$ knows the entire word and follows the same rules
+from the same list \cite{ST}.
+
+An online algorithm has uniform ratio $c$ if for each $I$ some finite
+$B_I$ satisfies
+\[
+ \E C_I(\sigma)\le c\operatorname{OPT}_I(\sigma)+B_I
+\]
+for every finite word $\sigma$ fixed independently of its coins.
+Here $C_I$ is the algorithm's total cost. The algorithm itself can depend
+on $I$. We also use this inequality on a single fixed list.
+
+Call a rule \emph{pairwise} if the following holds for each initial list
+and each pair of names $x,y$. After any two input prefixes of equal
+length with identical occurrence times for $x$ and for $y$, the probability
+that $x$ leads $y$ just before the next revelation is the same.
+We average over all coins, not conditional on any internal state.
+The requirement does not apply separately to each fixed random tape.
+
+\begin{theorem}\label{th:pair}
+The least uniform ratio for pairwise rules is $8/5$.
+\end{theorem}
+
+\begin{theorem}\label{th:all}
+Every uniform ratio for randomized online list update satisfies
+\[
+ c\ge \frac32+\frac5{17886}.
+\]
+On each fixed list of size at least $7100$, every admissible ratio
+is strictly greater than $3/2$.
+\end{theorem}
+
+The numerical gain in Theorem~\ref{th:all} is small, about $0.00028$.
+The uniform bound uses arbitrarily large lists. We do not assert this
+whole gain at $7100$ items. The best upper bound we know remains $8/5$.
+
+\subsection{Two full-cost questions}
+In the partial-cost model an access costs $j-1$. Adding the length of
+the word to both costs can destroy a lower bound on their ratio.
+For instance, a comparison of $16$ units with $10$ becomes a comparison
+of $16+q$ with $10+q$ on a word of length $q$.
+
+Amb\"uhl, G\"artner and von Stengel \cite[Theorem~18]{Projective} proved
+the partial-cost $8/5$ lower bound for distributions over deterministic
+projective rules. For those rules, the projected two-letter word
+determines the comparison once the coins are fixed. They wrote
+\cite[Section~7, p.~21 of arXiv v3]{Projective}:
+\begin{quote}
+An open problem is to extend the lower bound to the full cost model, even though this model is not very natural in connection with projective algorithms. This would require request sequences over arbitrarily many items, and it is not clear whether an approach similar to the one given here can work.
+\end{quote}
+See also Amb\"uhl \cite[p.~56]{Thesis} for the question and the distinction
+between projectivity and a condition on probabilities. In the sources
+we could check, we found no earlier
+statement of the full-cost lower bound in Theorem~\ref{th:pair}.
+
+For unrestricted algorithms, Teia \cite{Teia} gave the $3/2$ lower bound.
+In partial costs, the authors' manuscript of the 2001 paper \cite{AGV}
+reports $1.50084$, and Amb\"uhl \cite[p.~25]{Thesis} gives $1.50115$.
+On page~3 of their June 21, 1999 manuscript, Amb\"uhl, G\"artner and
+von Stengel \cite{AGV} wrote:
+\begin{quote}
+To prove a lower bound above 1.5 for the full cost model we would have to extend our construction to longer lists. Unfortunately, a straightforward extension cannot compensate for the reduction of the competitive ratio by $5/(n + 5)$ (or any term proportional to $1/n$) when considering the full instead of the partial cost model, so this case remains open.
+\end{quote}
+
+Two public claims already cross this threshold in full costs.
+YWGS \cite{YWGS} claims $3/2+1650/149308321$ and also uses a weighted
+five-item game and expansion into blocks. Peng and Wu \cite{PW} claim
+a ratio above $1.500013$ on a list of $45$ billion items. They too use
+five weighted labels, block scans and hidden final orientations. The
+$1.5043848$ claim of cobybAI \cite{Coby} concerns partial costs only.
+We cite these claims without relying on their proofs. Our independent
+argument gives a larger full-cost constant and a smaller sufficient list
+size than the Peng and Wu construction. All calculations below can be
+checked by hand.
+
+\subsection{How the proofs work}
+Section~\ref{sec:upper} gives the matching rule. The difficulty for the
+lower bound is that a random list can correlate its comparisons.
+Section~\ref{sec:comparison} shows that, after removing dependence on
+the spacing of requests, a comparison reduces to a mixture of tests
+of two timestamps. Section~\ref{sec:transfer} selects times that enforce
+this symmetry in the limit. Large groups of items share the cost of
+filling the gaps between selected times.
+
+The unrestricted proof starts afresh in Section~\ref{sec:game}.
+Two possible endings of one word require incompatible orders at their
+common prefix. Section~\ref{sec:expansion} turns this conflict into a
+cost on a large list. A random pass before each game pays for the
+discrepancy between the actual order and the prescribed starting order.
+
+\section{The upper bound: a variant of COMB}\label{sec:upper}
+
+The upper bound is due to Albers, von Stengel and Werchner
+\cite{COMB}. We give a variant with a short proof to specify exactly
+what information the rule uses.
+
+\subsection{Two timestamps}\label{sec:stamps}
+Each item keeps its latest and second latest request times. Initialize
+these by writing the list backwards, each item twice consecutively,
+at times $1-2n,\ldots,0$. Each item uses one of its times as its score.
+The list runs from highest score to lowest. The only parameter is the
+probability $4/5$ of using random scores throughout the run.
+
+\smallskip
+\noindent\fbox{\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
+\small
+\textbf{Two-timestamp rule}\par
+\newcommand{\steptext}[1]{\noindent\hangindent=2em
+\S\ref{sec:stamps}\quad #1\par}
+\steptext{Initialize the times as above. Use the older score for each item.}
+\steptext{Draw one flag $F$ with $\Pr(F=1)=4/5$.}
+\steptext{For each request $x$ at time $t=1,2,\ldots$, serve $x$.}
+\steptext{\quad Replace its older time by $t$.}
+\steptext{\quad If $F=0$, use its now older time as score.}
+\steptext{\quad If $F=1$, choose either time by a fresh fair coin.}
+\steptext{\quad Advance $x$ past all preceding items with lower scores.}
+\end{minipage}}
+\smallskip
+
+The new score is at least the previous latest time. Thus a free advance
+restores the order. Index the coins by item and occurrence. Even for
+fixed coins a pair's order uses only the projected request word and
+initial comparison.
+
+\subsection{Alternating stretches}
+Fix two items $x,y$. Count one miss when the requested item trails the
+other. After $xx$, item $x$ leads surely. After $yyx$, it leads with
+probability $2/5$, since only its latest time suffices. After $xyx$,
+it trails with probability $1/5$: this requires $F=1$, the older $x$
+and the newer $y$. These conclusions hold at the start too, with the
+virtual double of the initial leader.
+
+For the offline comparison, let $(a,b)$ be the minimum partial costs
+ending with $x$ first and $y$ first, respectively. A request to $y$ gives
+\[
+ (1+\min(a,b),\ \min(a+1,b)).
+\]
+Indeed, ending with $x$ first costs at least one from either order:
+one miss if $x$ stays first, or a paid exchange if $y$ leads at service.
+Both costs are attainable. Ending with $y$ first costs one from $x$
+first and zero otherwise. Reverse the roles for a request to $x$.
+
+Start with $x$ first, hence $(0,1)$. After a double $xx$ the costs have
+form $(v,v+1)$ and further $x$'s cost nothing. Take a maximal alternating
+stretch of length $k\ge1$ starting with $y$. Include the next repeat if
+present, then start again from that double. Each odd step of the stretch
+raises the minimum by one and gives a tie. Each even step gives the
+requested item a one-unit advantage without raising the minimum.
+The repeat also gives that advantage at unchanged minimum. Thus the
+minimum rises by $\lceil k/2\rceil$.
+
+The expected misses are $1$ at the first step, $2/5$ at the second
+if present, and $4/5$ at each further alternating step. The repeat
+adds $3/5$ for $k=1$ and $1/5$ otherwise. The total is at most $8/5$
+for $k=1$ and at most $1+2/5+4(k-2)/5+1/5=4k/5$ otherwise.
+Both bounds are at most $(8/5)\lceil k/2\rceil$.
+Sum over stretches and pairs. Every offline path projects to legal pair
+paths, so their separate minima sum to at most its partial cost.
+Adding one unit per request on both sides preserves the ratio.
+
+\section{What comparisons can a random list realize?}\label{sec:comparison}
+
+Suppose two items have request times $X_1<\cdots<X_i$ and
+$Y_1<\cdots<Y_j$. For now, suppose the probability that the first item
+leads depends only on the shuffle of these times. The next section will
+obtain this symmetry by choosing the request times, not by imposing it
+on the algorithm.
+
+There is a constraint even on probabilities for just one pair.
+Every larger family of histories must fit in one random list.
+For example, suppose $X$ leads precisely when the single time of $Y$
+lies inside the two times of $X$. Take $X=(1,4)$, $X'=(3,6)$,
+$Y=(2)$ and $Y'=(5)$. The rule requires
+$X\prec Y\prec X'\prec Y'\prec X$, where $\prec$ means earlier in the list.
+
+\begin{lemma}\label{lem:comparisons}
+Fix positive integers $i,j$. Let $f$ assign a number in $[0,1]$ to
+each shuffle of two increasing tuples of lengths $i,j$.
+Take any finite family of objects of these two types, with all time
+entries distinct across the family. Suppose that for each such family
+there exists a random total order with
+\[
+ \Pr(X\prec Y)=f(\text{shuffle of }X,Y)
+\]
+for every pair of opposite types. Then $f$ is a convex combination of
+the two constants $0,1$ and the tests
+\[
+  {\bf1}\{X_p<Y_q\},\qquad {\bf1}\{X_p>Y_q\}
+  \quad(1\le p\le i,\ 1\le q\le j).
+\]
+\end{lemma}
+
+The coefficients need not describe the algorithm's random choices.
+They describe the table of probabilities for these counts only.
+In particular, we cannot fix the random choices and assume that the
+resulting comparisons depend only on shuffles. We first solve that
+deterministic problem, then construct an approximation that does have
+this property.
+
+\subsection{Tables with values zero and one}
+It suffices here to forbid cycles of the form in the example.
+Call $(p,q)$ pivotal if exchanging adjacent entries $X_p,Y_q$ changes
+the answer in some shuffle. A nonconstant table has a pivot because
+adjacent exchanges connect the shuffles.
+
+Suppose two pivots use different $X$ indices. Lay out two copies of
+the $X$ tuple with each $X_a,X'_a$ close together and wide gaps between
+successive pairs. For the first pivot put $Y_q$ between $X_p,X'_p$.
+Put the other entries of $Y$ in the gaps specified by the witnessing
+shuffle, using exterior gaps too. Adjacency ensures that only the
+pivotal comparison changes between the copies. Choose the order of
+$X_p,X'_p$ so that $X\prec Y\prec X'$. Use the second witness with
+fresh entries $Y'$ to obtain $X'\prec Y'\prec X$. The second split
+uses a different index, so neither choice interferes with the other.
+This gives the forbidden cycle. Interchanging types proves uniqueness
+of the $Y$ index too.
+
+With the pivotal comparison fixed, the remaining shuffles are still
+connected by adjacent exchanges. Indeed, impose that comparison on the
+two chains. To reach a target order, move each next desired entry left
+to its place. Every entry it crosses is incomparable with it, since
+the two orders place them differently. Thus the answer depends only on
+the pivotal comparison, as claimed.
+
+\subsection{A finite selection fact}\label{sec:ramsey}
+We use the finite Ramsey theorem twice. Here is the version we need.
+Color the $k$-subsets of an ordered set with at most $c$ colors.
+A sufficiently large set contains $t\ge k$ points whose $k$-subsets
+all have the same color. For $k=1$, take $c(t-1)+1$ points.
+For $k>1$, let $s$ suffice for $k-1$ and target $t$.
+Select $s$ points successively, always taking the least remaining point.
+At step $a$, group the remaining points by the colors they give when
+adjoined to every selected $(k-1)$-set ending at the new point.
+Keep a largest group. There are at most $c^{\binom{a-1}{k-2}}$ groups.
+To leave one spare point, work backwards from one, multiplying by
+each group bound and adding one. This gives a finite starting size.
+Color each selected $(k-1)$-set by its common extension color on the
+tail retained at its last step. Every later selected point lies in that
+tail. On $t$ points of one derived color, each $k$-set has the color
+of its first $k-1$ points. This proves the assertion by induction.
+For several subset sizes, compose the size bounds backwards and apply
+the selections forwards.
+
+\subsection{From probabilities to tables}
+\begin{proof}[Proof of Lemma~\ref{lem:comparisons}]
+We want the same random answer whenever we place a shuffle at different
+points. Equal probabilities alone do not ensure this. Instead of one
+tuple, take a box of tuples. Use the same random percentile to select
+a representative in every box of one type.
+
+Fix an integer $H\ge2$ and put $D=(2i+2j)H$. Start with $N$ ordered
+points and one object for each increasing tuple of either type.
+Keep the types distinct even when $i=j$. Separate all uses of each
+point into distinct nearby times in any fixed order. The hypothesis
+now gives a random order that realizes $f$ on all opposite-type pairs
+with disjoint original supports.
+
+For each $k\le D$, color every $k$-set by the distribution of the
+relative order of all objects supported there, identifying points by
+rank. To get finitely many colors, round each atom down to a multiple
+of $1/(HB)$, where $B$ bounds the number of possible orders on at most
+$D$ points' worth of objects. By Section~\ref{sec:ramsey}, for large
+enough $N$ we can keep $D$ points homogeneous for every size.
+On two corresponding subsets, probabilities of corresponding events
+differ by at most $1/H$, by summing over atoms. This bound also holds
+with independent auxiliary randomness, by averaging.
+
+Divide the retained points into $2i+2j$ successive cells of size $H$.
+An $X$-box uses $i$ cells and contains the $H^i$ tuples choosing one
+point per cell. Define $Y$-boxes likewise. Draw independent uniform
+$U,V$ in $(0,1)$, independently of the order. Represent each $X$-box
+by its object of rank $\lceil UH^i\rceil$ in the induced order, and
+each $Y$-box by rank $\lceil VH^j\rceil$. For two boxes on disjoint
+cells the comparison has mean $f$ at their shuffle. Indeed, conditional
+on the order the two choices are independent and uniform.
+
+Move one $X$ cell to an unused cell without crossing any other cell of
+the two boxes. Let $Z,Z'$ be the fractions of the old and new boxes
+preceding the $Y$ representative. The common $U$ makes the probability
+of a changed answer exactly $\mathbb E|Z-Z'|$.
+
+Compare $\mathbb E Z^2$ and $\mathbb E ZZ'$. Both ask whether two
+independently sampled uniform tuples precede the $Y$ representative.
+The first experiment samples twice in the old box, the second once
+in each box. In either experiment the chance of any coincident
+coordinates is at most $i/H$. Given no coincidence, the signs comparing
+corresponding coordinates are independent fair signs, except for the
+fixed sign at the moved coordinate in the second experiment.
+Randomly interchange the sampled tuples with probability one half.
+This preserves the event and makes all signs independent and fair:
+conditional on the interchange decision the other signs remain uniform.
+
+For each common sign pattern, the sampled points together with \emph{all}
+points of the $Y$ cells have the same relative positions in both
+experiments. These at most $2i+jH$ points identify both sampled tuples
+and the entire box used for rank selection. Thus the selection bound
+applies, even though the representative depends on the random order.
+Including coincidences gives
+\[
+ |\mathbb E Z^2-\mathbb E ZZ'|\le (2i+1)/H.
+\]
+The same bound holds with $(Z')^2$ in place of $Z^2$. Consequently
+\[
+ \mathbb E|Z-Z'|\le \sqrt{\mathbb E(Z-Z')^2}
+ \le \sqrt{(4i+2)/H}.
+\]
+For a $Y$ move replace $i$ by $j$.
+
+Move the occupied cells of any shuffle to the first $i+j$ cells,
+from left to right, skipping cells already in place. The total number
+of moves over all placements depends only on $i,j$. By the union bound,
+with probability tending to one every placement agrees with the first
+placement of its shuffle. On this event the resulting Boolean table
+forbids alternating four-cycles: the $2i+2j$ entries of any proposed
+witness fit in distinct cells and its four representatives share one
+order. On failure use the zero table. The Boolean argument puts the
+mean table in the stated convex hull. As $H$ grows the mean converges
+to $f$, and a finite convex hull is closed.
+\end{proof}
+
+\section{Many pairs on one clock}\label{sec:transfer}
+
+We prove the pairwise lower bound. A request to $x$ gives a miss
+against $y$ if $y$ leads just before revelation. Each miss costs at
+least one partial-cost unit. Either $y$ still precedes $x$ at service,
+or the algorithm pays to exchange them after revelation. Different
+misses use different units.
+
+The aim is to make almost every pair read the same hard two-letter
+word. We put items in groups and visit one group at a time. This leaves
+two problems. The algorithm sees the clock, so the positions of other
+requests matter. Also, the filler requests used to control the clock
+cost real money. We first select suitable times, then put enough items
+in each group to share the cost of the fillers.
+
+\subsection{Parameters and schedules}\label{sec:schedules}
+Use the following integers, chosen from top to bottom.
+\[
+\begin{array}{ll}
+ K\ge2 & \text{number of copies of the main word}\\
+ M=256K,\quad P=4M+6 & \text{long visit length and copy length per item}\\
+ Q>KP & \text{number of padding choices}\\
+ T=Q+KP+M+1 & \text{phase bound on requests per active item}\\
+ b\ge2,\quad r=bT+1 & \text{groups and required selected layers}\\
+ L\ge r & \text{layers, chosen in Section~\ref{sec:clock}}\\
+ m=bL^2 & \text{active items and slots per layer}
+\end{array}
+\]
+There is one extra item $d$. A phase has $Lm$ request slots. Partition
+the active items uniformly into $b$ ordered groups of size $L^2$.
+Write $X$ for the forward group order and $Y$ for its reverse.
+In each selected layer at most one group is due. Inject the due items
+uniformly into distinct slots, independently between layers. Use $d$
+in all unused slots, including all unselected layers.
+
+First visit the groups in order $X$, reserving $Q-1$ successive selected
+layers per group. Each item independently uses the first $p$ of its
+group's layers, with $p$ uniform on $0,\ldots,Q-1$. After this padding
+choose one of two continuations with equal probabilities.
+
+\smallskip\noindent\textit{Main word.}
+A plain scan $X$ or $Y$ visits each group once in the indicated order,
+using one layer per group. A long scan $H_X$ or $H_Y$ uses $M$ consecutive
+selected layers per group. All group members occur in each such layer.
+Repeat the following word $K$ times:
+\[
+ H_X\,X\quad H_Y\,Y\quad H_X\,X\,X\quad H_Y\,Y\,Y .
+\]
+
+\noindent\textit{Diagnostic word.}
+Visit the groups in an independent uniform order, reserving $M+1$
+selected layers per group. Each item uses the first $\ell$ of these.
+Independently for each item, take $\ell=M+1$ with probability $1/2$,
+and otherwise choose $\ell$ uniformly from $1,\ldots,M$.
+Both schedules fit in $bT$ selected layers.
+
+\subsection{Selecting the clock}\label{sec:clock}
+Fix the past input word $h$ at the start of the phase. Do not condition
+on the algorithm's state. The next experiment uses the algorithm's law
+on hypothetical continuations of $h$.
+
+For $1\le k\le r$ choose $k$ layers in increasing order. For each binary
+word $u$ of length $k-1$, choose two distinct active names $x,y$ uniformly
+in order. Place the letters of $u$ in the first $k-1$ chosen layers,
+one per layer in independent uniform slots. Fill everything else with
+$d$. Observe whether $x$ precedes $y$ just before revelation at an
+independent uniform slot of the last chosen layer. Include the observation
+layer because even a single extra filler can change the pair order.
+
+Round the probability of this event down to a multiple of $1/r$.
+The vector over $u$ gives at most $(r+1)^{2^r}$ colors. By
+Section~\ref{sec:ramsey} we can choose $L$ depending only on $r$ so that
+$r$ layers are homogeneous for all these sizes at once. This choice
+of $L$ precedes the construction of the list because the color bound
+is independent of the list. Use the lexicographically first such set
+for $h$. Denote its rounded probabilities by $f_h(u)$, suppressing $b$.
+
+Consider a uniform pair from distinct groups, called a cross pair.
+Call the item earlier in group order $X$ the item $x$. Conditional on
+the group positions and schedule, the two names are uniform in order:
+we can assign names uniformly after drawing the schedule on positions.
+The slots used by the pair, including the request under consideration,
+are independent uniform slots because the items never share a layer.
+Replace all other requests in the phase before that observation by $d$.
+The clock and both histories stay fixed, so the pairwise assumption
+preserves the probability for each fixed input. The next letter itself
+is still unknown to the algorithm. Thus, on averaging, the probability
+that $x$ leads differs by at most $1/r$ from $f_h(u)$ for the projected
+phase prefix $u$.
+
+\subsection{Why one table suffices}
+Keep $K,Q$ fixed. Along any sequence $b\to\infty$ with arbitrary past
+words, take a subsequence on which $f_h(u)$ converges for each finite
+word $u$. This is possible by diagonal selection since $r\to\infty$.
+Write $f$ for the limit. For each pair of positive counts $i,j$, the
+restriction of $f$ to these counts satisfies Lemma~\ref{lem:comparisons}.
+
+Indeed, take a fixed finite family of tuples with globally distinct
+entries. Assign them uniformly to distinct active names. Use a separate
+selected layer for every entry in chronological order, with independent
+uniform slots. Observe all the names together at one uniform slot of a
+further selected layer. All these layers fit eventually. Fill all other
+slots with $d$. For every opposite-type pair the same replacement
+argument gives its prescribed rounded probability within $1/r$.
+The laws on the finitely many total orders have a convergent subsequence.
+Its limit realizes all the required comparisons simultaneously.
+
+Fix one mixture from Lemma~\ref{lem:comparisons} for each $i,j$.
+The mixture can change with the counts, but not with the shuffle at
+those counts. We now compute expected misses for the limiting table.
+
+\subsection{Recent comparisons in the main word}
+We use the padding and $16$ versus $10$ pattern of \cite{Projective}.
+For a cross pair each copy reads
+\[
+ x^M y^M\,xy\quad y^M x^M\,yx\quad
+ x^M y^M\,xyxy\quad y^M x^M\,yxyx .
+\]
+A recent test puts the later of two timestamps first, using the
+$(a+1)$st latest $x$ and the $(t+1)$st latest $y$, with $0\le a,t<M$.
+First count its misses with fixed offsets in the cyclic word.
+
+Two direct switches from $x^M$ to $y^M$ cost $t+1$ each. After $y^M$
+the two excursions $x y^{M+1}$ and $x y x y^{M+1}$ cost respectively
+\begin{align*}
+ &1+[a=0](t+1),\\
+ &1+[a=0]+[a>0\text{ or }t=0]+[a=0](t+1)+[a=1]t,
+\end{align*}
+where brackets denote indicators. The first $x$ misses. Only $a=0$
+makes the next $y$ miss. The second $x$ hits only if $a=0$ and $t>0$.
+In the longer excursion the final run must pass the second $x$, the
+first $x$, or neither, according as $a=0$, $a=1$, or $a\ge2$.
+For $a=1$ one intervening $y$ already counts toward this passage.
+Adding the same contributions with $a,t$ exchanged accounts for the
+whole cycle. By symmetry take $a\le t$. The totals are
+\[
+\begin{array}{c|ccccc}
+ (a,t)&(0,0)&(0,t\ge1)&(1,1)&(1,t\ge2)&2\le a\le t\\ \hline
+ \text{misses}&16&12+4t&16&12+3t&10+2a+2t
+\end{array}
+\]
+so every recent test costs at least $16$.
+
+To use this count despite changing mixtures, let $J$ be the integers
+from $KP$ to $Q-1$. Write $w_{ij}$ for the weight of all other tests,
+including constants, and set $\beta=Q^{-2}\sum_{i,j\in J}w_{ij}$.
+At each position after copy one and for each $i,j\in J$, exactly one
+pair of padding lengths gives these counts before the request. Subtract
+the preceding main counts, each between zero and $KP$. The resulting
+lengths have joint probability $1/Q^2$. At fixed counts we can therefore
+sum the same mixture over all positions. Copy one supplies enough past
+letters for the cyclic count. Conditional on the main word, expected
+misses are at least
+\[
+ 16(K-1)\big((1-KP/Q)^2-\beta\big).
+\]
+
+\subsection{The other comparisons}
+Conditional on the diagnostic word, fix $i,j\in J$ and
+$1\le\ell,s\le M$. Use padding lengths $i-\ell,j-s$. Consider two
+observations after that padding:
+\[
+\begin{array}{cc}
+ \text{diagnostic prefix}&\text{next letter}\\ \midrule
+ y^s x^\ell & x\\[4pt]
+ x^\ell y^s & y
+\end{array}
+\]
+Each has probability at least $1/(8MQ^2)$. The group order costs a
+factor $1/2$, the first length has probability $1/(2M)$, and the
+second exceeds its displayed offset with probability at least $1/2$.
+No access counts twice: the observed prefix with its padding boundary
+and next request determines the row, lengths and counts.
+
+If either chosen time lies in the padding, the comparison is unchanged
+between rows. A constant also misses once. If both times lie in the
+displayed blocks, an earlier-first test misses twice. Hence each
+nonrecent test misses at least once across the rows. Summing over
+$\ell,s,i,j$ gives at least $M\beta/8$ expected misses. Averaging the
+two continuations and using $M/16\ge8(K-1)$ gives the lower bound
+\[
+ A=8(K-1)(1-KP/Q)^2 .
+\]
+
+For the actual algorithm the bound is $A-o(1)$ per cross pair on
+average, uniformly in $h$ as $b\to\infty$. Otherwise choose histories
+with a fixed deficit and take the subsequence above. The projected
+schedule law is independent of $b$, with at most $2T$ requests and
+finitely many prefixes. The total rounding error is at most $2T/r$.
+Thus the expected misses converge to the count for $f$, a contradiction.
+
+\subsection{Full costs and repetition}
+Offline, move $d$ to the front once for at most $m$ paid exchanges.
+Keep it there. Within the active list move each requested item to the
+front except on plain scans, when the list stays fixed. For a cross
+pair, padding and the diagnostic each cost at most two. Each plain
+scan costs one. A long scan ends in reverse group order, so the next
+long scan starts in its visitation order and costs one per cross pair.
+Only the first can cost two. Hence the mean partial cost per cross pair
+is at most $(10K+3+4)/2$. Within a group each pair costs at most $2T$.
+The full-cost units and the predecessor $d$ cost at most $2Lm$ per phase.
+
+The phase law uses only past input and the known algorithm law. Sample
+all $R$ phases before play, independently of the algorithm's coins.
+Divide the competitive inequality by $R$ times the number
+$\binom b2 L^4$ of cross pairs. First let $R$ grow on this fixed list,
+removing setup and the additive constant. Then let $b$ grow. The ratio
+of within-group to cross pairs is at most $1/(b-1)$, and
+$Lm/m^2=1/(bL)$. Thus a uniform ratio $c$ satisfies
+\[
+ c(5K+7/2)\ge 8(K-1)(1-KP/Q)^2 .
+\]
+Let $Q$ tend to infinity and then $K$ tend to infinity. This proves
+$c\ge8/5$ and completes the pairwise result.
+
+\section{Five items and two incompatible continuations}\label{sec:game}
+
+We now drop the pairwise assumption. The next calculation gives a small
+surplus over $3/2$ in partial cost. We need a surplus that survives the
+expansion to full costs in Section~\ref{sec:expansion}. For this reason
+we give one of the five items half the weight of the others.
+
+Use the initial order $I=abcde$ and weights $(2,2,2,1,2)$. Multiply
+each pair's partial cost by $w_iw_j$ for the two items $i,j$. Write
+$d_w(P,Q)$ for the sum of these products over pairs ordered differently
+in $P,Q$. Write $r_Q(x)$ for the sum of $w_xw_y$ over predecessors $y$
+of $x$ in $Q$.
+
+Cut a path just after each service and its free advance. Assign intervening
+paid exchanges to the next request. For a request to $x$ starting in $P$
+and ending in $Q$ the minimum cost is
+\[
+ d_w(P,Q)+r_Q(x).
+\]
+Indeed, replace the free advance by paid exchanges immediately before
+service. The saving at service exactly covers these payments. Every
+discordant pair must cross, and insertion sorting into $Q$ crosses just
+those pairs once. With a final charge of distance to a target, terminal
+payments cannot help, by the triangle inequality.
+
+Draw a row with probability its mass divided by $48$. Reveal only the
+word, one letter at a time. At termination charge the online player
+$d_w$ to the hidden target. We use the words and targets of
+Amb\"uhl \cite[Table~2.3]{Thesis}. The last column specifies a feasible
+offline path. Pay for shortest paths between successive service orders,
+starting from $I$, and make no free moves. Each path ends at its target.
+\begin{center}\small
+\begin{tabular}{@{}llrrl@{}}
+\toprule
+Word & Target & Mass & Cost & Offline service orders \\
+\midrule
+$d$ & $dabce$ &18&6&$dabce$\\
+$dbe$&$eabcd$&5&24&$I,I,eabcd$\\
+$dbe$&$ebacd$&1&24&$I,bacde,ebacd$\\
+$dbec$&$abcde$&9&32&$I,I,I,I$\\
+$dbec$&$acebd$&1&32&$I,I,acebd,acebd$\\
+$dbec$&$cebda$&8&32&$bcdae,bcdae,cebda,cebda$\\
+$dbed$&$bdace$&1&26&$bdace,bdace,bdace,bdace$\\
+$dbed$&$bdeac$&4&26&$bdace,bdace,bdeac,bdeac$\\
+$dbed$&$deabc$&1&26&$dabce,dabce,deabc,deabc$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, in row six the first order costs $10$ to form. The first
+two accesses cost $4,0$. Moving to $cebda$ costs $14$, and the final
+accesses cost $4,0$. The mass-weighted sum is
+$18\cdot6+6\cdot24+18\cdot32+6\cdot26=984$.
+
+\begin{lemma}\label{lem:game}
+The mass-weighted expected online cost including terminal distance is
+at least $1480=\tfrac32\cdot984+4$.
+\end{lemma}
+\begin{proof}
+Fix the coins. The key is that both continuations of $dbe$ must use
+the same order at that prefix. We bound movement by a linear expression
+that gives $1476$, then show that equality forces contradictory orders.
+
+For each nonempty prefix $s$ let $X_s$ be the column of inversion bits
+relative to $I$ at the cut. Put $X_\emptyset=0$. Use coordinate order
+\[
+ ab,\ ac,\ ad,\ ae,\ bc,\ bd,\ be,\ cd,\ ce,\ de .
+\]
+Write $s^-$ for the parent and $k_s$ for the total mass reaching $s$.
+The cost is at least
+\[
+ \sum_s\left(h_s+4c_sX_s+
+ k_s\sum_{i<j} w_iw_j|X_s^{ij}-X_{s^-}^{ij}|\right).
+\]
+Here $h_s+4c_sX_s$ charges the last request at $s$ with mass $k_s$
+and the target distances for rows ending there with their own masses.
+The constant $h_s$ evaluates these charges at $I$. An inversion of $ij$
+adds $w_iw_j$ to the access cost of $i$ and subtracts it from that of
+$j$. For a target it adds this product if $i$ leads there and subtracts
+it otherwise. Thus, for example, $h_d=48\cdot6+18\cdot6$ and
+$4c_d^{ad}=-2(48+18)$. The full table is
+\begingroup\small\setlength{\arraycolsep}{3pt}\renewcommand{\arraystretch}{1.35}
+\[
+\begin{array}{crrrrrrrrrrrr}
+s&k_s&h_s&\multicolumn{10}{c}{c_s}\\\midrule
+d&48&396&18&18&-33&18&18&-33&18&-33&18&33\\
+db&30&120&-30&0&0&0&30&15&30&0&0&0\\
+dbe&30&508&4&6&3&-36&6&3&-36&3&-36&-18\\
+dbec&18&346&2&-16&1&2&-18&9&0&18&36&0\\
+dbed&6&126&-4&6&-6&-4&6&-1&4&-6&-4&6
+\end{array}
+\]
+\endgroup
+In the same row order choose the following signed coefficients:
+\[
+ F=\begin{pmatrix}
+48&48&24&48&48&24&48&24&48&24\\
+30&13&-3&30&-23&-15&0&-9&30&15\\
+-1&13&-2&30&7&-9&30&-9&30&15\\
+-2&18&-2&-3&18&-9&0&-9&-18&0\\
+5&-6&3&4&-5&3&-6&3&5&-3
+\end{pmatrix}.
+\]
+Each entry satisfies $4|F_s^{ij}|\le k_sw_iw_j$. Hence movement at
+$s$ costs at least $4F_s(X_s-X_{s^-})$ in the weighted sum. Collecting
+terms gives $1496+4\sum_s g_sX_s$, with
+$g_s=c_s+F_s-\sum_{t^-=s}F_t$ and
+\[
+ g=\begin{pmatrix}
+36&53&-6&36&89&6&66&0&36&42\\
+1&0&-1&0&0&9&0&0&0&0\\
+0&7&0&-7&0&0&0&0&7&0\\
+0&2&-1&-1&0&0&0&9&18&0\\
+1&0&-3&0&1&2&-2&-3&1&3
+\end{pmatrix}.
+\]
+At a single node abbreviate $X^{ij}$ to $ij$. By transitivity
+$T_{ijk}=ij+jk-ik\ge0$. The five dot products, adding $5$ to the
+last one only, are
+\begin{align*}
+ &6T_{abd}+30ab+53ac+36ae+89bc+66be+36ce+42de,\\
+ &T_{abd}+8bd,\\
+ &7T_{ace},\\
+ &T_{acd}+T_{ace}+8cd+17ce,\\
+ &T_{abd}+T_{bce}+T_{bde}+2(1-ad)+3(1-cd)+2de .
+\end{align*}
+All are nonnegative integers. Each movement slack is a multiple of
+four since every $k_sw_iw_j$ is divisible by four. Thus to improve
+$1496-4\cdot5=1476$ by four it suffices to exclude simultaneous equality.
+
+In equality a coordinate cannot change when $4|F_s^{ij}|<k_sw_iw_j$.
+At positive saturation it cannot decrease, and at negative saturation
+it cannot increase. At $d$ we have $ac=bc=0$. Both stay zero at $db$
+and $dbe$. At $db$ we have $bd=0$ and $ab=ad$. These three bits stay
+fixed at $dbe$. Write $z=ab=ad$ there. Also $T_{ace}=0$ gives $ce=ae$,
+say with value $u$.
+
+At $dbec$, $cd=ce=0$, so the two tight triangles imply $ad=ac=ae$.
+Neither $ad$ nor $ae$ can change from $dbe$, so $z=u$.
+At $dbed$, instead, $ad=1$, $de=0$ and $ab=z$. Tightness for $abd,bde$
+gives $be=bd=1-z$. Also $ce=u$ is unchanged, and $T_{bce}=0$ gives
+$be\ge u$. Thus $z=u=0$. But at $dbe$, $bc=ce=0$ implies $be=0$,
+which cannot increase on the way to $dbed$. This contradicts $be=1$.
+Averaging over the coins proves the bound.
+\end{proof}
+
+\section{Expansion and the unrestricted lower bound}\label{sec:expansion}
+
+We turn the weighted game of Section~\ref{sec:game} into requests on an
+ordinary list. Each game item becomes a block of items. A random pass before
+the game supplies the distance needed to start the game from any online
+order. The pass inequality keeps a negative terminal charge on the triple
+branch. This sign lets us choose the blocks after the pass, without
+conditioning on which items receive triples.
+
+Throughout this section, distance means the number of pairs ordered
+differently in two lists. A partial access costs the number of predecessors
+of the requested item. Thus full cost is partial cost plus one per request.
+Paid exchanges, including exchanges before service, are included in both
+costs. For a pair of items, its partial cost counts their paid exchanges and
+the accesses at which the other item precedes the requested one.
+
+\subsection{A signed pass}
+We use a pass of Teia's type \cite{Teia}. Instead of converting the
+whole list as in \cite[Section 2.5]{Thesis}, we select a prefix after the pass.
+
+Take a reference list of $n$ items and visit its items from front to back
+in that snapshot. Independently for each item, request it once or three
+times, with equal probability. The reference moves an item to the front on
+the first request of a triple and does not move it on a singleton. Each
+earlier item precedes a later item at the latter's first request, and every
+subsequent request of a triple costs zero. The reference partial cost is
+therefore $\binom n2$. The triples form a prefix of its final list.
+
+\begin{lemma}\label{lem:signed-pass}
+Fix the initial online and reference lists and the past. Let $D$ and $D'$
+be their distances before and after the pass, and let $A$ be the online
+partial cost during the pass. Mark any subset of the triple items, possibly
+using all pass outcomes. Let $S$ be the number of marked pairs that disagree
+after the pass. Then
+\[
+  \E[A+D'-2S]\ge \tfrac32\binom n2+D.
+\]
+\end{lemma}
+
+\begin{proof}
+Fix a pair $x,y$ in reference visitation order. Let $a$ be its online
+partial cost during the pass, and let $I,J$ indicate disagreement at the
+start and end. Let $T$ indicate that $y$ receives a triple. We first prove
+\begin{equation}\label{eq:signed-pair}
+  \E[a+(1-2T)J]\ge \tfrac32+I.
+\end{equation}
+The reference ends with $x$ first if $y$ is a singleton, and with $y$
+first if $y$ is a triple.
+
+For a continuation vector $V=(V_x,V_y)$ indexed by the leading item,
+define
+\[
+  (L_zV)_p=\min_{q\in\{x,y\}}
+       \bigl(\mathbf{1}_{p\ne q}+\mathbf{1}_{q\ne z}+V_q\bigr).
+\]
+This formula permits paid changes before service and free advance at
+service. To see it, replace a free advance across the other item by a paid
+exchange immediately before service. The exchange costs exactly the access
+unit that it saves. Paid exchanges after the final request cannot improve
+any continuation vector used below: its two entries differ by at most one.
+The same observation covers exchanges between request groups.
+
+The first decision at an item is made before its multiplicity is known.
+After that decision, reveal the multiplicity to the online player. This can
+only help it. Just after the first request to $y$, the singleton branch has
+terminal vector $(0,1)$. The triple branch has two requests left and signed
+terminal vector $(-1,0)$. Its continuation vector is
+\[
+  L_y^2(-1,0)=(1,0),\qquad L_y(-1,0)=(0,0).
+\]
+Averaging the branches before the first decision at $y$ gives
+\[
+  V=L_y(1/2,1/2)=(3/2,1/2).
+\]
+At $x$, the corresponding calculation is
+\[
+  L_x^2V=(3/2,5/2),\qquad
+  L_x\bigl((V+L_x^2V)/2\bigr)=(3/2,5/2).
+\]
+Thus the lower bound is $3/2$ if $x$ initially leads and $5/2$ otherwise.
+Multiplicities of other items can be fixed in advance. They are independent
+of those of $x,y$, and their free moves do not change this pair's order.
+This proves \eqref{eq:signed-pair}, including for randomized online play.
+
+The indicator that both items are marked is at most $T$. Since $J\ge0$,
+replacing $T$ by that indicator can only increase the left side of
+\eqref{eq:signed-pair}. Sum over all pairs. This argument does not
+condition on either item being marked.
+\end{proof}
+
+\subsection{Expanding the game}
+
+Fix $m\ge1$ and a reference list $P$ of $9m$ items. Split $P$ into five
+consecutive blocks $a,b,c,d,e$ of sizes $2m,2m,2m,m,2m$. Draw a row of
+the game distribution in Section~\ref{sec:game}. Replace each letter in its
+word by a scan of its block in the order that the block had in $P$. Thus a
+second scan uses the same order as the first.
+
+The reference follows the whole-block service orders in the game path
+table, paying for the adjacent exchanges between blocks. On the last scan
+of each requested block, it independently chooses to keep or reverse the
+block with a fair coin. To reverse it, the reference moves each scanned
+item to the front of its block after service. These choices change the
+terminal reference list, but not the request word. All rows and coins can be
+drawn in advance.
+
+\begin{lemma}\label{lem:block-expansion}
+Fix any initial online list on these $9m$ items, any reference list $P$,
+and any past independent of the new row and coins. Let $A,O$ be the online
+and reference partial costs in the expanded game. Let $D_0,D_1$ be the
+initial and final distances between their lists. Then
+\[
+  \E[A+D_1]+D_0\ge \tfrac32\E O+\tfrac5{96}m^2.
+\]
+\end{lemma}
+
+\begin{proof}
+First suppose that the online list starts at $P$. Choose one representative
+uniformly and independently from each block. Project the online play onto
+these five items. A paid exchange between representatives remains paid,
+and a free move of an unselected item cannot change their relative order.
+Fix the online coins and representatives before drawing the game row.
+Given a game prefix, the simulator
+knows every request in its scans. It therefore gives a valid online strategy
+for the game, even when a representative appears in the middle of a scan.
+Later paid exchanges count before the next letter or in the terminal
+distance. The terminal block order is the row's hidden target.
+
+For blocks $i,j$ of sizes $w_i m,w_j m$, each cross-block pair is selected
+with probability $1/(w_iw_jm^2)$. Its game weight is $w_iw_j$. Multiplying
+the expected weighted game cost by $m^2$ therefore recovers the sum over
+all cross-block pairs. The same identity applies to the reference cost and
+terminal distance. By Lemma~\ref{lem:game}, the expected cross-block excess
+over $3/2$ times the reference cost is at least $4m^2/48$.
+
+For a pair within a scanned block, each scan costs the online player at
+least one: the initially trailing item must be served, unless a paid
+exchange or an earlier free move crosses the pair. An earlier free move
+across the pair itself requires serving that trailing item. The reference
+pays at most one per scan for the pair. On the last scan, its final
+orientation is a fair bit independent of the online observations, given the
+row and all other internal coins. The expected terminal disagreement is
+therefore $1/2$ for each scanned pair. A pair scanned once has nonnegative
+expected excess after this charge. Only block $d$ is scanned twice, with
+probability $6/48$, so the total internal loss is at most
+\[
+  \tfrac12\cdot\tfrac6{48}\binom m2\le \tfrac{m^2}{32}.
+\]
+Subtracting this loss from $4m^2/48$ gives $5m^2/96$.
+
+For an arbitrary initial online order, start a simulator at $P$ and pay
+$D_0$ to transform its list into that order. Carry over the online player's
+internal state and simulate its subsequent actions. The preceding bound
+then gives the stated inequality.
+\end{proof}
+
+\subsection{Repetition and the full-cost limit}
+
+Start both players at the same list of $n$ items. A round consists of the
+signed pass, followed by an expanded game. If the pass has $H$ triples,
+put $m=\lfloor H/9\rfloor$ and mark the first $9m$ items of the reference
+list. They are all triples and form a prefix. If $m=0$, omit the game.
+Otherwise split the marked prefix into blocks as above and play the game.
+Keep the resulting reference list for the next round.
+Cut each pass and game immediately after the last service and free move.
+Charge later payments to the next part, dropping any terminal payments
+for a lower bound.
+
+The request distribution depends only on the reference choices and the
+independent random draws, not on the online player's coins. It is therefore
+an oblivious distribution on finite request words.
+
+Let $D,D',D''$ be the full-list distances at the start of a round, after
+the pass, and after the game. Let $S,Z$ be the marked-pair disagreements
+at the latter two cuts. All costs below are partial costs. The signed pass
+gives expected excess over $3/2$ times its reference cost at least
+$D-\E D'+2\E S$. Delete unmarked items from the online list. This preserves
+the marked pairs' costs and leaves a legal path since all game requests
+are marked. Conditional on the pass, the block expansion gives game
+excess on marked pairs at least
+\[
+  \E\left[\tfrac5{96}m^2-S-Z\right].
+\]
+The reference does not change any other pair during the game. Each
+corrected disagreement on such a pair costs a paid exchange or an access
+with a predecessor. Thus those pairs contribute at least
+\[
+  \E[D'-S-D''+Z].
+\]
+The same inequality applies when $m=0$. Adding the three bounds gives a
+round excess of at least
+\begin{equation}\label{eq:round-excess}
+  D-\E D''+\tfrac5{96}\E m^2.
+\end{equation}
+
+The pass has mean length $2n$. The mean scan counts for
+$a,b,c,d,e$ are $0,5/8,3/8,9/8,5/8$. Hence the expected game length is
+$35m/8$. The game path table gives mean cross-block reference cost
+$984m^2/48$. The expected internal reference cost is at most
+\[
+  \left(2\frac{5+3+5}{8}+\frac9{16}\right)m^2
+  =\frac{61}{16}m^2.
+\]
+Thus the total expected game partial reference cost is at most
+$389m^2/16$.
+
+Here $H$ is binomial with parameters $n,1/2$. For $n\ge18$,
+\[
+  \E m\le\frac n{18},\qquad
+  \left(\frac n{18}-1\right)^2\le\E m^2
+  \le\frac{n^2+n}{324}.
+\]
+The lower bound uses $m\ge H/9-1$ and Jensen's inequality. The upper
+bound uses $m\le H/9$ and $\E H^2=(n^2+n)/4$.
+
+Changing partial costs to full costs subtracts half the request length
+from the excess over $3/2$ times reference cost. Consequently, the expected
+full-cost excess in a round is at least $D-\E D''+a_n$, and the expected
+full reference cost is at most $b_n$, where
+\begin{align*}
+ a_n&=\frac5{31104}(n^2-36n)-\left(1+\frac{35}{288}\right)n,\\
+ b_n&=\frac12n^2+\frac{389}{5184}(n^2+n)+\frac74n.
+\end{align*}
+The bound for $b_n$ also includes one unit per request and rounds its
+linear term upward. For $n\ge7100$ we have
+\[
+ 31104a_n/n=5n-180-323\cdot108=5n-35064>0.
+\]
+
+Fix any such list and any admissible ratio $c$ on that list.
+Let $B$ be its finite
+additive constant. Repeat the round $R$ times. Sum
+\eqref{eq:round-excess}, with the full-cost correction, and
+bound the final distance by $\binom n2$. Since the offline optimum costs no
+more than the reference path, averaging the competitive guarantee gives
+\[
+  R a_n-\binom n2-B
+  \le (c-\tfrac32)\E[\text{total full reference cost}].
+\]
+With $n$ fixed, the left side becomes positive as $R$ grows.
+Thus $c>3/2$. The expected total reference cost is at most $Rb_n$, so
+division by $R$ and the limit $R\to\infty$ yield
+\[
+  c\ge\frac32+\frac{a_n}{b_n}.
+\]
+For a uniform ratio we can now let $n\to\infty$. The leading coefficients give
+\[
+  c\ge\frac32+\frac{5/31104}{1/2+389/5184}
+   =\frac32+\frac5{17886}.
+\]
+This bound applies to every randomized online algorithm in the full-cost
+model, including algorithms with arbitrary paid exchanges.
+
+
+\section*{Acknowledgments}
+This work was produced with material assistance from Beyond, a research
+system operated by Nth Research Collective. Beyond assisted with the
+literature search, the development and checking of the proofs, and the
+text. The author accepts full responsibility for all mathematical claims
+and proofs. This preprint has not been peer reviewed.
+
+\begin{thebibliography}{9}
+\bibitem{COMB} S. Albers, B. von Stengel and R. Werchner.
+\href{https://doi.org/10.1016/0020-0190(95)00142-Y}{A combined BIT and TIMESTAMP algorithm for the list update problem}.
+\emph{Information Processing Letters} 56 (1995), 135--139.
+\bibitem{Thesis} C. Amb\"uhl.
+\href{https://people.inf.ethz.ch/emo/DoctThesisFiles/ambuehl02.pdf}{On the List Update Problem}.
+ETH Z\"urich, Dissertation 14529 (2002). \href{https://doi.org/10.3929/ethz-a-004394113}{doi:10.3929/ethz-a-004394113}.
+\bibitem{AGV} C. Amb\"uhl, B. G\"artner and B. von Stengel.
+\href{https://people.inf.ethz.ch/gaertner/subdir/texts/own_work/lowerb.pdf}{A new lower bound for the list update problem in the partial cost model}.
+\emph{Theoretical Computer Science} 268 (2001), 3--16. Linked manuscript dated June 21, 1999.
+\bibitem{Projective} C. Amb\"uhl, B. G\"artner and B. von Stengel.
+\href{https://arxiv.org/abs/1002.2440}{Optimal lower bounds for projective list update algorithms}.
+\emph{ACM Transactions on Algorithms} 9 (2013), article 31.
+\bibitem{Coby} cobybAI.
+\href{https://github.com/cobybAI/list-update-lower-bound-1.5043}{\texttt{list-update-lower-bound-1.5043}}.
+GitHub repository, December 20, 2026.
+\bibitem{PW} Q. Peng and P. Wu.
+\href{https://doi.org/10.5281/zenodo.25694206}{A lower bound above 3/2 for randomized online list update in the full-cost model}.
+Zenodo, posted December 27, 2026, dated December 28, 2026.
+\bibitem{ST} D. D. Sleator and R. E. Tarjan.
+\href{https://www.cs.cmu.edu/~sleator/papers/Amortized-Efficiency.htm}{Amortized efficiency of list update and paging rules}.
+\emph{Communications of the ACM} 28 (1985), 202--208.
+\bibitem{Teia} B. Teia.
+\href{https://doi.org/10.1016/0020-0190(93)90150-8}{A lower bound for randomized list update algorithms}.
+\emph{Information Processing Letters} 47 (1993), 5--9.
+\bibitem{YWGS} YWGS.
+\href{https://raw.githubusercontent.com/YWGS/list-update-lower-bound/5259182f656e8536eedabf7f345671c414820b86/full_cost_amplification.tex}{A randomized list-update lower bound above $3/2$ in the full cost model}.
+GitHub, December 3, 2026.
+\end{thebibliography}
+\end{document}
