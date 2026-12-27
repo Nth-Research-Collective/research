@@ -1,0 +1,1528 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\curl}{\operatorname{curl}}
+\newcommand{\diver}{\operatorname{div}}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\title[Smooth steady fast dynamos]{Smooth steady fast dynamos in bounded conductors surrounded by vacuum and on every three-manifold}
+\author{Ian D'Ambrosio}
+\hypersetup{pdftitle={Smooth steady fast dynamos in bounded conductors surrounded by vacuum and on every three-manifold},pdfauthor={Ian D'Ambrosio}}
+\makeatletter
+\let\originalauthors\@setauthors
+\renewcommand{\@setauthors}{\originalauthors\par\smallskip
+  \begingroup\centering\small Nth Research Collective\\
+  \texttt{ian@nthresearch.org}\\December 26, 2026\par\endgroup}
+\makeatother
+\date{}
+\begin{document}
+\begin{abstract}
+Every smooth bounded conductor surrounded by vacuum admits a smooth steady no-slip fast dynamo.
+The velocity and one smooth magnetic seed can have support in any prescribed interior ball.
+For any prescribed rate we can choose the pair so that the field grows at least that fast for all sufficiently small positive resistivities.
+Without the support constraint, steady fast dynamos exceeding any prescribed rate are dense among smooth incompressible no-slip velocities.
+Density holds in $C^\alpha\cap W^{1,p}$ for $0<\alpha<1$ and $1\le p<\infty$.
+We also prove density on closed oriented Riemannian three-manifolds and in the compactly supported class on $\R^3$.
+We prove local existence on every Riemannian three-manifold with nonempty interior.
+The proof places a growing ideal mode in a tube.
+A resolvent estimate prevents diffusion and the surrounding flow from destroying its growth.
+\end{abstract}
+\maketitle
+
+\section{A dynamo in a ball}
+
+Fix an open ball in $\R^3$. Choose a smooth velocity and an initial magnetic field supported in the ball.
+Only now choose the shape of a conductor that contains the closed ball.
+Can the same pair produce exponential growth in every such conductor, even with vacuum outside?
+We give a positive answer. The threshold for magnetic diffusion can depend on the conductor.
+
+The question concerns the kinematic induction equation
+\begin{equation}\label{eq:induction}
+ \partial_t B=\curl(v\times B)+\eta\Delta B,\qquad
+ \diver B=\diver v=0,\qquad \eta>0.
+\end{equation}
+The velocity is prescribed and independent of time. There is no magnetic feedback on the fluid.
+A fast dynamo sustains a positive exponential growth rate as the resistivity $\eta$ tends to zero.
+We give a lower bound for every time, with one initial field independent of $\eta$.
+
+Coti Zelati, Sorella and Villringer proved smooth steady fast dynamo action on the flat three-torus \cite{CSVsteady}.
+We follow their two steps. First find a growing mode without diffusion. Then enclose it by a contour on which the diffusive resolvent stays bounded.
+Their Proposition~2.4 and Lemma~2.5 supply the ideas of a rank-one limit for two strong shears and a variable return time.
+We use circular shears in a disk. Each pair of crossing circles gives two contributions of opposite sign.
+Different passage times prevent their cancellation.
+
+The difficulty is that only the tube has a return map. A field can leave the tube by diffusion.
+In vacuum the exterior field also contributes to the energy, although it contributes nothing to dissipation.
+We estimate the resolvent on the whole physical space before taking a limit inside the conductor.
+Inside, a field that oscillates too rapidly to have a nonzero weak limit cannot grow fast enough.
+The proof separates motion across the streamlines from transport along them.
+It keeps track of the time at which stretching across the streamlines feeds the parallel component.
+
+\subsection{Settings and rates}
+All velocities are smooth, real and divergence-free. We first consider three settings:
+\begin{enumerate}
+\item a bounded smooth domain $\Omega\subset\R^3$, with $v=0$ on the boundary,
+\item $\R^3$, with compactly supported velocities,
+\item a closed oriented Riemannian three-manifold.
+\end{enumerate}
+On a manifold we identify vector fields with one-forms by the metric.
+The transport and stretching term is $-[v,B]$, and diffusion is minus $\eta$ times the nonnegative Hodge Laplacian.
+Write $S_{\eta,v}(t)$ for the magnetic evolution on solenoidal fields.
+
+In the bounded case we allow three magnetic conditions. In the vacuum model the field has finite energy on $\R^3$.
+It is globally divergence-free, has zero curl outside $\overline\Omega$ and has matching traces at the interface at positive times.
+The norm $\|B\|_2$ includes the vacuum. We impose Faraday's law across the interface and do not set exterior circulations to zero.
+The two local alternatives, with outward normal $n$, are
+\[
+ B\cdot n=0,\quad n\times\curl B=0
+ \qquad\text{or}\qquad
+ n\times B=0,\quad \diver B=0\quad\text{on }\partial\Omega.
+\]
+For these walls we use the interior norm. We specify the weak realizations below.
+
+For the flow $\Phi_t$ of $v$ put
+\[
+ \Lambda^+(v)=\lim_{t\to\infty}\frac1t\log\sup_x\|D\Phi_t(x)\|,
+ \qquad \Lambda(v)=\max\{\Lambda^+(v),\Lambda^+(-v)\}.
+\]
+The chain rule gives subadditivity of the logarithm and hence existence of the limit.
+
+\begin{theorem}[Density and growth]\label{thm:main}
+Fix any allowed velocity $u$ in one of the three settings. Let $0<\alpha,\eps<1$, $1\le p<\infty$ and $A>0$.
+There is an allowed velocity $v$, zero near the boundary in the bounded case, such that
+\begin{equation}\label{eq:dist}
+ \|v-u\|_{C^\alpha}+\|v-u\|_{W^{1,p}}<\eps,\qquad
+ \vol(\supp(v-u))<\eps.
+\end{equation}
+There are an integer $m$, a relative $C^m$ neighborhood $\mathcal U$ of $v$ and a real smooth solenoidal seed $B_0$ of unit norm.
+The seed has support in an interior coordinate tube.
+There are constants $c,\eta_0>0$ and $a>\max\{A,(1-\eps)\Lambda(v)\}$ such that
+\begin{equation}\label{eq:amp}
+ \|S_{\eta,w}(t)B_0\|_2\ge c e^{at}
+ \quad(w\in\mathcal U,\ 0<\eta<\eta_0,\ t\ge0).
+\end{equation}
+For each such $w,\eta$ the generator has an algebraically simple eigenvalue with real part greater than $a$ and a solenoidal eigenfield.
+For $w=v$ this eigenvalue converges to the growing ideal exponent constructed below as $\eta\downarrow0$.
+The eigenvalue can be real in the bounded and whole-space cases, and on a closed manifold when $u$ has a zero.
+In a bounded conductor all three conditions can use the same $v,B_0,a$.
+\end{theorem}
+
+On $\R^3$ we use uniform norms of derivatives through order $m$ in the neighborhood assertion.
+This is a stronger topology than the one used for density.
+The energy identity bounds the growth rate by $\|\operatorname{sym}\nabla v\|_\infty$.
+Thus arbitrary rates are impossible in a Lipschitz neighborhood. The thresholds in Theorem~\ref{thm:main} are not effective.
+In \eqref{eq:dist} one can replace the H\"older seminorm by the modulus seminorm in fixed charts with denominator $\omega(|x-y|)$.
+Here $\omega$ is increasing, positive off zero and satisfies $h/\omega(h)\to0$ as $h\downarrow0$.
+
+\begin{corollary}[Choice of conductor]\label{cor:ball}
+Both $v$ and $B_0$ can have support in any prescribed interior open ball, with \eqref{eq:dist} for $u=0$ and arbitrarily large rate.
+One Euclidean pair works in $\R^3$ and in every smooth bounded conductor containing the closed ball.
+The threshold, neighborhood and prefactor can depend on the conductor.
+For a round conductor surrounded by vacuum the interior norm alone suffices in \eqref{eq:amp}.
+\end{corollary}
+
+\begin{theorem}[Local existence]\label{thm:any}
+Let $M$ be any smooth Riemannian three-manifold with nonempty interior. Fix $A>0$.
+In an arbitrarily small interior ball there exist a smooth steady solenoidal velocity and a smooth real solenoidal seed, both supported in the ball.
+For Hodge diffusion, \eqref{eq:amp} holds with $w=v$ and $a>A$.
+At every sufficiently small positive diffusivity there is a simple real positive eigenvalue bounded away from zero.
+For an incomplete manifold or a manifold with boundary we allow either the absolute or the relative realization specified below.
+\end{theorem}
+
+In fact, given $0<\eps<1$, the local construction also gives $a>(1-\eps)\Lambda(v)$.
+To see why the same stretching estimate applies, choose a coordinate ball with compact closure in the interior.
+Extend its metric from a neighborhood of the support to a flat torus with a modified metric.
+In the chart take a smooth convex combination with the flat metric, keeping the original metric near the support.
+Extend the velocity by zero. Its flow agrees on that neighborhood with the original flow, since the velocity vanishes near the edge.
+Outside the neighborhood both flows have identity derivative.
+Thus the two stretching exponents agree in each time direction.
+The rate choice below uses the same tube estimate on this closed comparison manifold, not a comparison of the two diffusion operators.
+
+\begin{proposition}[Forward stretching]\label{prop:upper}
+In the three settings of Theorem~\ref{thm:main}, take any allowed $v$ that vanishes near the boundary if present.
+On solenoidal fields,
+\[
+ \limsup_{\eta\downarrow0}\limsup_{t\to\infty}
+ t^{-1}\log\|S_{\eta,v}(t)\|_{2\to2}\le\Lambda^+(v).
+\]
+The coefficient one cannot decrease even for velocities supported in a ball.
+\end{proposition}
+
+On the flat three-torus let $h(v)$ denote the topological entropy of $\Phi_1$.
+For fixed $v,B_0$ write
+\[
+ \gamma_1(\eta)=\liminf_{t\to\infty}t^{-1}\log\|S_{\eta,v}(t)B_0\|_{L^1}.
+\]
+\begin{corollary}[Entropy on the flat three-torus]\label{cor:entropy}
+In Theorem~\ref{thm:main} on $\T^3$ we can choose the velocity and seed so that, for every $1\le q\le2$,
+\[
+ \|S_{\eta,v}(t)B_0\|_{L^q}\ge c e^{at}\qquad (t\ge0,\ 0<\eta<\eta_0),
+\]
+where $a>\max\{A,(1-\eps)h(v)\}$ and
+\[
+ a\le\liminf_{\eta\downarrow0}\gamma_1(\eta)
+ \le\limsup_{\eta\downarrow0}\gamma_1(\eta)\le h(v).
+\]
+For $u=0$ the pair can have support in any prescribed open ball.
+Even with this constraint the supremum of $\liminf_{\eta\downarrow0}\gamma_1(\eta)/h(v)$ over smooth pairs with positive entropy is one.
+\end{corollary}
+\subsection{Related work and plan of the proof}
+Classical geometric examples include the stretching flow of Arnol'd, Zel'dovich, Ruzmaikin and Sokolov \cite{AZRS} and the geodesic flow in constant negative curvature \cite{CL}.
+Benaroya, Enciso and Peralta-Salas \cite[Theorems A and B]{BEP} prove fast dynamo action for generic volume-preserving Anosov fields and for contact and algebraic Anosov fields.
+Their Corollary~2 relates the maximum growth rate to entropy for orientable unstable bundle.
+Here no global hyperbolicity assumption enters, even on the part of the manifold outside the ball.
+
+Coti Zelati, Sorella and Villringer already proved steady fast dynamo action on $\R^3$ \cite[Theorem 1]{Alpha}.
+Their Lipschitz velocity combines infinitely many cells and has unbounded support.
+For each $0<\eta<1$ they choose an initial field that can depend on $\eta$.
+Their exponential lower bound holds for all $t\ge0$ with constants independent of $\eta$.
+Here Theorem~\ref{thm:main} and Corollary~\ref{cor:ball} give smooth compactly supported velocities, one seed for all small $\eta$, arbitrarily large rates and density.
+For zero background the pair fits in a prescribed ball.
+On the torus see Rowan \cite{Rowan} for subsequential growth and Sorella and Villringer \cite{SV} for a limsup result.
+Coti Zelati, Sorella and Villringer gave a time-periodic Lipschitz construction with continuous diffusion \cite[Theorem 1]{CSVperiodic} before their smooth steady result \cite{CSVsteady}.
+Other regimes include smooth random velocities \cite{Random}, ideal induction \cite{Navarro} and even steady Lipschitz velocities with zero entropy \cite{Niebel}.
+Smoothness matters in the entropy bound of Klapper and Young \cite{KY} used here.
+For bounded domains Del Nin, Faraco, Lindberg and Mengual \cite[Theorems 1.3 and 1.7]{DFLM} construct time-dependent Sobolev velocities and weak solutions with growth on a set of times of density one.
+Their perfectly conducting wall differs from matching the field to a vacuum.
+
+Our aim is to put the smooth steady mechanism inside any conductor or manifold, while retaining growth for a fixed seed at every time.
+Section~\ref{sec:tube} constructs a local ideal mode. Section~\ref{sec:placement} inserts the tube and controls all competing stretching rates.
+Sections~\ref{sec:forms} and~\ref{sec:localization} construct the physical evolution and show why a putative large resolvent must leave a signal in the interior.
+Section~\ref{sec:escape} excludes that signal on the contour. Section~\ref{sec:seed} uses the contour to select one magnetic field.
+We finish by comparing its growth with stretching and entropy.
+
+\section{A growing mode in a tube}\label{sec:tube}
+
+We first set the diffusion to zero. Throughout the proof take $s=1/3$.
+We seek a nonzero solenoidal distribution $B$ of order $H^{-s}$ satisfying
+\[
+ L_v B=zB,\qquad L_v B=-[v,B].
+\]
+We need uniqueness up to scale in a small disk of exponents, and we must rule out a generalized eigenfield there.
+We do not require the ideal generator to have a spectral gap.
+
+The tube has a disk section and two successive passages. Each passage rotates a family of circles and then delays the particles by different amounts.
+We first compute which part of the field survives a strong rotation. We then choose the delay and realize both passages by a steady velocity.
+
+\subsection{One twist}
+Choose centers $c_1,c_2$ a unit distance apart in the plane. Let $D$ be the open disk of radius three about their midpoint.
+For $i=1,2$ use action and angle about $c_i$:
+\[
+ I_i=|x-c_i|^2/2,\qquad X_i=J(x-c_i)=\partial_{\theta_i},\qquad
+ dx=\dd I_i\,\dd\theta_i,
+\]
+where $J$ rotates by $\pi/2$. Let $J_i$ be the action interval for radii between $0.9$ and $1.1$.
+The two closed annuli lie in $D$. Each circle of one family meets each of the other family twice and transversely.
+Indeed the sum of the radii exceeds one and their difference in absolute value is less than one.
+
+Choose real $f_i\in C^\infty_c(J_i)$ with $f_i'>0$ on some interval.
+For a large integer $N$ let $T_i$ add $N f_i(I_i)$ to the angle.
+It preserves area. Extend it by the identity to a large flat two-torus containing $D$.
+We write $T_*b=(DT\, b)\circ T^{-1}$ for pushforward.
+On this torus use the complex space
+\[
+ \mathcal X=\{b\in H^{-s}:\diver b\in H^{-s}\},\qquad
+ \|b\|_{\mathcal X}=\|b\|_{H^{-s}}+\|\diver b\|_{H^{-s}}.
+\]
+The divergence will give the vertical component of the field in the tube.
+For smooth inputs let
+\[
+ P_i b=\frac1{2\pi}\int_0^{2\pi}\dd I_i(b)\,\dd\theta_i.
+\]
+
+\begin{lemma}[Angular average]\label{lem:average}
+The map $P_i$ extends boundedly from $\mathcal X$ to $L^2(J_i)$.
+For a fixed smooth weight $p_i$ put
+\[
+ V_i q=p_i f_i'(I_i) X_i q(I_i),\qquad K_i=V_iP_i,
+\]
+with zero extension off the annulus. Then $V_i:L^2(J_i)\to\mathcal X$ is bounded and
+\begin{equation}\label{eq:shear}
+ \|N^{-1}p_i T_{i*}-K_i\|_{\mathcal X\to\mathcal X}\le C N^{-s}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fourier series give $b=H+J\nabla\psi+\nabla\varphi$, where $H$ is constant and both potentials have mean zero.
+Resolving each nonzero frequency parallel and perpendicular to its wave vector gives
+\[
+ |H|+\|\psi\|_{H^{1-s}}+\|\nabla\varphi\|_{H^{1-s}}\le C\|b\|_{\mathcal X}.
+\]
+For the last estimate use $\Delta\varphi=\diver b$.
+On smooth solenoidal fields the average vanishes by the divergence theorem, since $\dd I_i(b)\,\dd\theta_i$ is the outward flux element.
+On the gradient part, angular averaging is bounded in $L^2$.
+Fourier truncation gives density in $\mathcal X$, proving the extension assertion.
+Before multiplication by $p_i$ the field in $V_i$ has zero divergence, since differentiation along $X_i$ is angular.
+Multiplication by a smooth scalar acts on $\mathcal X$ with norm bounded by its $C^2$ norm times a fixed constant.
+Indeed use the product rule for divergence and the $H^{-s}$ multiplier bound by duality and interpolation between orders zero and one.
+
+Drop the subscript and first omit the weight. Composition by $T$ or $T^{-1}$ on $H^r$, $|r|\le1$, costs at most $C(1+N)^{|r|}$.
+Use area preservation at zero, the chain rule at one, interpolation and duality. We recall the Hilbert scale interpolation argument below.
+Since $DT\,J=J(DT)^{-\mathsf T}$,
+\[
+ T_*(J\nabla\psi)=J\nabla(\psi\circ T^{-1}).
+\]
+After division by $N$ the cost is $O(N^{-s})$ in $\mathcal X$, with zero divergence.
+A linear stream function times a cutoff represents $H$ on a disk containing the twist. The remaining solenoidal field is unchanged.
+
+Now let $b=\nabla\varphi$ and $u=\dd I(b)$ on the annulus. Differentiating the rotation $R_{Nf(I)}$ gives
+\[
+ N^{-1}T_* b=N^{-1}R_{Nf(I)}b(T^{-1}x)
+             +f'(I)X(x)u(I,\theta-Nf(I)).
+\]
+The first term, including the unchanged region after normalization, costs $O(N^{-1})$ in $L^2$ for unit input norm.
+In the second term subtract the angular mean of $u$. Denote the resulting term by $D_Nu$.
+It has a uniform $L^2\to L^2$ bound. We claim an $H^1\to H^{-1}$ bound of $C/N$.
+
+For smooth $u$ let $U$ be the mean-zero angular primitive of $u$ minus its mean.
+Fourier division by nonzero angular frequencies gives $\|U\|_{H^1}\le C\|u\|_{H^1}$.
+The chain rule gives
+\[
+ D_Nu=\frac{X}{N}\left[(\partial_I U)(I,\theta-Nf(I))
+       -\partial_I\{U(I,\theta-Nf(I))\}\right].
+\]
+This identity does not divide by $f'$. Multiply the right side by a fixed action cutoff equal to one near $\supp f'$.
+It does not change the difference. Test against an $H^1$ field and move the last derivative onto the coefficients and the test field.
+Area preservation gives the claimed bound. We can cut $u$ off inside the annulus beyond $\supp f'$ and work on a periodic rectangle.
+All cutoffs and coordinate changes are fixed. Interpolation gives the bound $CN^{-s}$ from $H^s$ to $H^{-s}$.
+It applies since $1-s\ge s$.
+
+For the divergence estimate take the whole pushforward, not either summand separately.
+Its normalized divergence is $N^{-1}(\diver b)\circ T^{-1}$ by change of variables.
+Its $H^{-s}$ norm costs $O(N^{s-1})$, and the unweighted limit has zero divergence.
+Multiplying by $p_i$ proves \eqref{eq:shear}.
+\end{proof}
+
+\subsection{Two crossings}
+Choose smooth nonzero $0\le h_i\le1$ compactly supported where $f_i'>0$ in $J_i$.
+On the overlap of the annuli set
+\[
+ e_i=\operatorname{sgn}\dd I_j(X_i)\quad (j\ne i),\qquad
+ b_*=\delta h_1(I_1)h_2(I_2),\quad 0<\delta<1/2.
+\]
+We use two choices of time perturbation $g_i$. Write $\mathrm i=\sqrt{-1}$ and $\sigma_1=1$, $\sigma_2=-1$.
+The table also gives the corresponding weight and crossing coefficient.
+\[
+\begin{array}{c|ccc}
+ &g_i&p_i&C_i\\ \hline
+ \text{oscillatory}&-\sigma_i e_i\arcsin b_*&\exp(-\mathrm i g_i)&\mathrm i\sigma_i\delta/\pi\\
+ \text{real}&-e_i\operatorname{arsinh} b_*&\exp(-g_i)&\delta/\pi
+\end{array}
+\]
+Extend $g_i$ by zero. The signs are locally constant and the supports stay inside the overlap.
+Reflection in the line of centers reverses the signs and preserves $b_*$. Thus both $g_i$ are smooth with integral zero.
+
+Consider the flux of $V_i q$ across a circle of family $j$.
+Use $I_i$ as coordinate on each of the two arcs in the $i$-annulus.
+Since $|\dd I_i(X_j)|=|\dd I_j(X_i)|$, the Jacobian cancels the absolute flux factor.
+The remaining difference of weights at $e_i=1$ and $e_i=-1$ is $2\mathrm i\sigma_i b_*$ or $2b_*$.
+Thus, first for smooth $q$ and then by continuity,
+\[
+ P_jV_i q=C_i h_j\int_{J_i} f_i'h_i q\,\dd I_i.
+\]
+Equal weights give zero instead. This is the reason for varying the return time.
+With $y=V_2h_2$ and $\ell(b)=C_1\int_{J_1}f_1'h_1 P_1 b\,\dd I_1$, we obtain
+\begin{equation}\label{eq:rankone}
+ K_2 K_1=y\ell,\qquad \mu:=\ell(y)=
+ \left(\frac\delta\pi\right)^2\prod_{i=1}^2\int_{J_i} f_i'h_i^2\,\dd I_i>0.
+\end{equation}
+The opposite signs $\sigma_i$ make the product positive also for the oscillatory choice.
+
+\subsection{The equation across a section}
+Fix $T>0$. Take $\lambda=2\pi k$ with $k$ a positive integer in the oscillatory case and $\lambda=\log N$ in the real case.
+For sufficiently large $\lambda$ the passage times
+\[
+ \tau_i(x)=T\big(1+g_i(T_i x)/\lambda\big)
+\]
+are positive. Use two alternating strips $0\le r\le\tau_i(x)$ with velocity $\partial_r$ and volume $dx\,\dd r$.
+The coordinate change across their common section is
+\begin{equation}\label{eq:seam}
+ (x,r)\longmapsto (T_i x,r-\tau_i(x)).
+\end{equation}
+It preserves volume and carries $\partial_r$ to itself. We give a smooth realization in a product tube below.
+
+We cannot take the trace of a general $H^{-s}$ field on the section.
+Instead work in overlapping open flow boxes. The ideal eigenfield equation there says $\partial_r(e^{zr}B)=0$.
+Every test function of zero integral on each vertical fiber is the $r$ derivative of a compactly supported test function, by integration.
+It follows that $B=e^{-zr}(b(x),d(x))$ locally. Uniqueness identifies the coefficients along connected fibers.
+They have local order $H^{-s}$ in $x$. Indeed integration against a smooth compactly supported factor in $r$ has adjoint $u(x)\mapsto u(x)\psi(r)$.
+The product Fourier transform bounds this adjoint on $H^s$. The product map is also bounded at order $-s$ since the joint negative weight is no larger than the horizontal one.
+Cutoffs and smooth coordinate changes on compact subpatches preserve these spaces by interpolation and duality.
+
+Solenoidality gives $\diver b=zd$. At the next base, with $y'=T_i x$, the overlap formula gives
+\begin{align*}
+ b'(y')&=e^{-z\tau_i(x)}DT_i(x)b(x)=:(M_i(z)b)(y'),\\
+ d'(y')&=e^{-z\tau_i(x)}\big(d(x)-\dd\tau_i(x)b(x)\big).
+\end{align*}
+The product rule and area preservation give $\diver b'=zd'$. For $z\ne0$ the horizontal equation therefore gives the vertical one.
+In the unchanged collar, translation has period $2T$. Periodicity forces $B=0$ there for $\re z>0$.
+Thus extension by zero gives $b\in\mathcal X$.
+Conversely, outside the union of the closed annuli the product $M(z)=M_2(z)M_1(z)$ is multiplication by $e^{-2Tz}$.
+Both twists preserve that union. Hence for $\re z>0$ any fixed vector on the auxiliary torus has the required interior support at both bases.
+It gives a unique solenoidal eigenfield by the box formulas.
+
+\subsection{A single simple root}
+Set $Tz=\log N+\mathrm i\lambda+w$ in the oscillatory case and $Tz=\log N+w$ in the real case.
+Fix $0<r_0<1/4$. On $|w-\tfrac12\log\mu|\le r_0$ we have
+\begin{equation}\label{eq:return}
+ \begin{aligned}
+ M(z)&=e^{-2w}y\ell+E(w),\\
+ \|E(w)\|&\le C\left(N^{-s}+\begin{cases}
+ (1+\log N)/\lambda &\text{oscillatory},\\
+ 1/\log N &\text{real}.
+ \end{cases}\right)
+ \end{aligned}
+\end{equation}
+Each factor first applies $N^{-1}e^{-w}p_i T_{i*}$. It then multiplies by
+$\exp(-(\log N+w)g_i/\lambda)$ or $\exp(-w g_i/\lambda)$, respectively.
+Here we used $e^{-\mathrm i\lambda}=1$ in the first case.
+These output multipliers differ from one in $C^2$ by the respective last errors in \eqref{eq:return} when those errors are at most one.
+Apply Lemma~\ref{lem:average} and \eqref{eq:rankone}. The operators are holomorphic in $w$ in operator norm.
+
+Take $N$ large and, in the oscillatory case, $k\ge N$.
+The Neumann series gives $Y(w)=(1-E(w))^{-1}y$. A nonzero fixed vector must satisfy
+\[
+ b=e^{-2w}Y(w)\ell(b),\qquad F(w):=1-e^{-2w}\ell(Y(w))=0.
+\]
+Conversely $Y(w)$ is a nonzero fixed vector at a zero. The limiting function $1-\mu e^{-2w}$ has one simple zero in the disk and none on its boundary.
+Its other zeros differ from the center by nonzero multiples of $\pi\mathrm i$. Uniform convergence and Rouch\'e's theorem give the same count for $F$.
+Write $\mathcal D$ for the closed disk in $z$, $\Gamma$ for its positively oriented boundary and $z_*$ for the root.
+The ideal eigenfield $B_*$ is unique up to scale. In the real case conjugation gives the same root, and we can take $B_*$ real.
+
+There is no solenoidal chain $(L_v-z_*)B_2=B_1$ of order $H^{-s}$ with $B_1$ a nonzero eigenfield.
+Indeed the collar first kills $B_1$ and then $B_2$. In a flow box,
+\[
+ B_2=e^{-z_*r}\big((b_2,d_2)-r(b_1,d_1)\big),\qquad
+ \diver b_2=z_*d_2+d_1.
+\]
+The preceding box argument puts both horizontal coefficients in $\mathcal X$.
+The shift in \eqref{eq:seam} gives horizontal constant term $M_i(z_*)b_2+M_i'(z_*)b_1$, with derivative in $z$.
+After both changes this says
+\[
+ (1-M(z))(b_1+(z-z_*)b_2)=O(|z-z_*|^2).
+\]
+Applying $\ell(1-E(w))^{-1}$ gives $F(w)\ell(b_1+(z-z_*)b_2)$ on the left.
+This has a simple zero since $\ell(b_1)\ne0$ and $\dd w/\dd z=T$. This contradiction excludes the chain.
+
+\subsection{Realization and stretch}
+Use a coordinate $\sigma$ modulo $2T$ on the product tube $D\times(\R/2T\mathbb Z)$.
+In each successive interval of length $T$ take two smooth nonnegative bumps of integral one on disjoint successive subintervals strictly inside.
+During the first bump $\xi_i$, set $\dot\sigma=1$ and $\dot x=\xi_i N f_i X_i$. This realizes $T_i$.
+During the second bump $\zeta_i$, freeze $x$ and set
+\[
+ \dot\sigma=1/\rho,\qquad \rho=1+(T/\lambda)\zeta_i(\sigma)g_i(x).
+\]
+Elsewhere take $\rho=1$ and outside the bumps use unit vertical velocity.
+The vertical speed stays positive. Integrating $\rho$ along the delay gives exactly $\tau_i$, since $x$ is now the output point.
+The density times the velocity has divergence zero and vertical component one.
+Thus in flow coordinates from the base the preserved volume $\rho\,dx\,\dd\sigma$ is $dx\,\dd r$ by the unit base flux.
+Strict monotonicity gives a smooth inverse up to the overlap identifications.
+
+To restore product volume, put $h=1-\rho$. On each horizontal slice $\int h\,dx=0$.
+Take a rectangle compactly in $D$ containing the overlap patches, with axes along and across the line of centers.
+Choose a smooth bump $\chi$ of integral one inside its first coordinate interval. Suppressing $\sigma$, set
+\begin{align*}
+ m(x_2)&=\int_{\R} h(t,x_2)\,dt,\\
+ Y_1(x)&=\int_{-\infty}^{x_1}\big(h(t,x_2)-\chi(t)m(x_2)\big)\,dt,\\
+ Y_2(x)&=\chi(x_1)\int_{-\infty}^{x_2}m(t)\,dt.
+\end{align*}
+The integrals give compact support there and $\diver Y=h$.
+Let $H_l$, $0\le l\le1$, be the horizontal flow in auxiliary time with velocity $Y/(1+l(\rho-1))$.
+The derivative of $H_l^*((1+l(\rho-1))dx\,\dd\sigma)$ vanishes since $\rho-1+\diver Y=0$.
+Push the physical velocity by $H_1^{-1}$. This restores the stated volume and fixes the bases, the twists and the outer collar.
+For every fixed derivative order the generating velocity is $O_T(\lambda^{-1})$ in that norm.
+The same holds for the difference from identity of $H_1$ and its inverse, by integrating the displacement and differentiating the flow equation inductively.
+
+Finally, in flow coordinates the derivative of \eqref{eq:seam} is triangular with diagonal $DT_i,1$ and lower left entry $-\dd\tau_i$.
+Both $DT_i$ and its inverse cost at most $CN$ by the twist formula.
+We have $|\dd\tau_i|\le C_T N/\lambda$ and $|\dd\tau_i(DT_i)^{-1}|\le C_T/\lambda$ at corresponding points.
+Thus each change of strip costs at most $C_T N$ in either direction.
+Between changes the derivative of translation is the identity. Each complete passage takes at least $T(1-C/\lambda)$.
+Only the initial and final coordinate changes cost physical chart constants, bounded on the compact strip closures for fixed parameters.
+Allowing two extra crossings for the endpoints gives
+\begin{equation}\label{eq:tubestretch}
+ \|D\Phi_{\pm t}\|\le C_{T,N,\lambda}\exp\left(\frac{\log(C_T N)}{T(1-C/\lambda)}t\right),\qquad t\ge0.
+\end{equation}
+Any fixed smooth placement changes the prefactor, not the exponent.
+\section{Fitting the tube to a given velocity}\label{sec:placement}
+
+We separate two choices. First control the stretching outside the tube, independently of $N$.
+Then choose the twist strength $N$ and shrink the tube. Shrinking changes its volume but not its passage times.
+When $u$ has a zero we shrink all three dimensions. For a nowhere vanishing field on a closed manifold we can shrink only two.
+
+\subsection{The cost of a local change}
+For an error of supremum $h$, Lipschitz bound $M$ and support volume $V$, the $W^{1,p}$ cost is at most $C(h+M)V^{1/p}$.
+In fixed charts the modulus quotient at distance $r$ is at most $\min(2h,Mr)/\omega(r)$.
+For bounded $M$, first use $r/\omega(r)\to0$ for small distances, then use $h\to0$ and monotonicity for the rest.
+This includes $\omega(r)=r^\alpha$. Allocate a quarter of each budget in \eqref{eq:dist} to each change below.
+There are at most four changes. Each can depend on choices already fixed.
+
+We use closed flux forms to make the changes solenoidal. Write $\nu$ for the volume form in an oriented patch.
+Near a no-slip wall write $\iota_u\nu=\dd r\wedge\gamma(r)+\theta(r)$ in an inward collar, with tangential forms $\gamma,\theta$.
+Closedness gives $\partial_r\theta=\dd_{\partial\Omega}\gamma$, and both forms vanish at zero.
+Thus $\beta=\int_0^r\gamma(t)\,dt$ satisfies $\dd\beta=\iota_u\nu$.
+It and its first two derivatives are respectively $O(r^2),O(r),O(1)$.
+Take a smooth cutoff $\chi$ equal to zero below one and one above two.
+Replace the flux in the collar by $\dd(\chi(r/b)\beta)$.
+The change has size $O(b)$, bounded derivatives of order one and support volume $O(b)$.
+Fix $b$ small. An interior ball now fits in the zero layer.
+
+Near an interior zero choose coordinates of constant volume density, by integrating the original positive density in one coordinate.
+We give the primitive also for later use about a periodic orbit.
+In product coordinates $(x,\sigma)$ put $H_t(x,\sigma)=(tx,\sigma)$, omitting $\sigma$ in a ball.
+For a closed two-form $\gamma$ vanishing at $x=0$ set
+\[
+ \beta_{(x,\sigma)}(Y)=\int_0^1\gamma_{H_t(x,\sigma)}\big((x,0),DH_tY\big)\,dt.
+\]
+Differentiating the pullback in $t$ and integrating gives $\dd\beta=\gamma-H_0^*\gamma=\gamma$.
+The factor $x$ and the bound $\gamma_{H_t}=O(t|x|)$ give $\beta=O(|x|^2)$.
+One derivative costs $O(|x|)$ and two cost $O(1)$.
+Apply the preceding cutoff with $r=|x|$ and $\gamma=\iota_u\nu$ in a ball about the zero.
+The same estimates hold with volume $O(b^3)$. In $\R^3$ take a ball outside $\supp u$ instead.
+For $u=0$ start in the prescribed ball.
+
+\subsection{Insertion in a zero ball}
+In a reference unit ball take a round circle and let $\sigma$ be its azimuth rescaled to period $2T$.
+Use height and squared cylindrical radius minus its central value as transverse coordinates.
+These give constant volume density. A fixed transverse rescaling fits the disk $D$ inside this tube.
+Insert the real construction of Section~\ref{sec:tube}.
+Extend $\partial_\sigma$ on its collar by multiplying it by a transverse cutoff, one through the collar and zero near the enclosing tube boundary.
+This extension preserves volume. Outside the active part of the tube it is independent of $N$.
+
+In volume coordinates in the zero ball send the reference point $x$ to $x_0+d x$ and the velocity $V(x)$ to $d V(x)$.
+This preserves time. The coordinate derivative is $DV(x)$.
+Conversion to the metric derivative costs bounded factors and an additional term bounded by $Cd|V(x)|$ on the fixed coordinate neighborhood.
+Thus the exterior derivative bound is independent of $N$ and $d$.
+Once $N$ is fixed the whole insertion has size $O_N(d)$, bounded first derivatives and volume $O(d^3)$.
+This also works on the manifold of Theorem~\ref{thm:any} in an interior volume chart.
+No orientation outside the chart is needed.
+
+\subsection{Closing a trajectory}
+Suppose now that $u$ never vanishes on a closed oriented manifold.
+If it already has a periodic orbit, skip this step. Otherwise we produce one by a small change in a flow box.
+
+The time-one map has recurrent points. In any open set the points that never return have disjoint forward images of equal measure.
+They form a null set by finite volume. Points with finitely many visits lie in a countable union of inverse images of that null set.
+Apply this to a countable basis.
+Near a recurrent point take flow coordinates $(y,\sigma)$ from a transverse disk, with $u=\partial_\sigma$.
+The map from the section times time is locally invertible by transversality.
+The volume density is independent of $\sigma$, so integrating it in one transverse coordinate gives product volume.
+Late returns near the center yield crossings of the central section near the center by flowing by $-\sigma$.
+
+Take two such crossings well inside a smaller closed section disk, at separation $l$ as small as desired.
+All crossings are distinct by nonperiodicity. The list in this disk between them is finite since each crossing has a uniform positive time without recrossing.
+If an intervening crossing lies within $l/20$ of the joining segment, keep it and the closer endpoint.
+The new length is at most $11l/20$, by comparison with a nearest point on the segment.
+The new segment lies in the $l/20$ neighborhood of the old one by convexity.
+The sum of these enlargements is at most the initial length divided by nine. Hence the segments and their thin neighborhoods stay in the disk.
+The intervening list strictly shortens. We obtain a pair with no intervening crossing within $l/20$ of its segment, now using $l$ for the final length.
+
+Write $a,b$ for the earlier and later coordinates. In a fixed height interval inside the box straddling the section, choose a smooth path
+$p(\sigma)=b+\vartheta(\sigma)(a-b)$, where $\vartheta$ increases from zero to one and is constant near the ends.
+Add the transverse field $J\nabla_y H$ with
+\[
+ H(y,\sigma)=(-Jp'(\sigma))\cdot(y-p(\sigma))\,
+ \zeta\big((y-p(\sigma))/l\big),
+\]
+where $\zeta$ equals one near zero and vanishes outside radius $1/30$.
+The addition equals $p'$ on the path. It joins the later bottom to the earlier top.
+The old trajectory from the earlier top to the later bottom misses the support.
+Indeed an intersection requires an intervening vertical passage whose central crossing lies within $l/30$ of the segment.
+The entire passage lies between the endpoint passages since the old field is vertical throughout the box.
+This contradicts the selection of the pair. Concatenation therefore gives a regular closed trajectory.
+The change is divergence-free, of size $O(l)$ and volume $O(l^2)$.
+All first derivatives are bounded since $p',p''=O(l)$. Fix this change after satisfying its budgets.
+
+\subsection{Shrinking about the closed trajectory}
+Write $2T$ for the least period. Uniqueness makes the orbit embedded.
+Transport an oriented orthonormal normal frame by the normal connection and compensate its return rotation at constant angular speed.
+The corrected frame is smooth and periodic, since continuation by one period gives the same rotation before correction.
+Normal coordinates from this frame give an embedded tube at small radius.
+Indeed they are locally invertible at the zero section. Double points in successively smaller tubes contradict either injectivity of the orbit or local invertibility at a common limit point.
+Flatten volume by integrating the density from zero in one transverse coordinate. The field on the center is still $\partial_\sigma$.
+
+Apply the radial primitive to the flux of the difference from $\partial_\sigma$.
+For fixed $R>3$ cut this difference to zero in $|x|\le Rd$, leaving it unchanged outside $2Rd$.
+The transition costs $O(d)$ in supremum and $O(1)$ in first derivatives, independently of the twist.
+In the inner tube insert the oscillatory construction at transverse scale $d$. It matches $\partial_\sigma$ on an open collar.
+
+Here the choice of oscillatory rather than real delays matters.
+Write $H_1^{-1}(x,\sigma)=(x+u_1(x,\sigma),\sigma)$ for the inverse volume correction from Section~\ref{sec:tube}.
+On a delay interval the corrected velocity is
+\[
+ (a,1+b)=\big((\partial_\sigma u_1)/\rho,1/\rho\big)\circ H_1.
+\]
+Consequently $\|a\|_{C^1}+\|b\|_{C^1}\le C_T/\lambda$ there.
+On a twist interval $b=0$ and $\|a\|_{C^1}\le C_T N$.
+After transverse scaling the perturbation is $(d a,b)$, with derivative blocks
+\[
+ \partial_x a,\quad d\partial_\sigma a,\quad d^{-1}\partial_x b,\quad \partial_\sigma b.
+\]
+Thus $\lambda\ge1/d$ gives size $O_{T,N}(d)$ and first derivatives $O_{T,N}(1)$.
+Both this change and the preceding transition have volume $O_T(d^2)$ for the fixed orbit chart.
+In contrast the real choice $\lambda=\log N$ does not control $d^{-1}\partial_x b$ as $d\downarrow0$ at fixed $N$.
+
+\subsection{Choosing the rate before the radius}\label{sec:gap}
+Use nested transverse circles in the parallel collar. The corresponding tori are invariant, so no trajectory crosses them.
+Let $\kappa$ decrease smoothly from one to zero between two such levels and extend it by zero beyond the tube.
+It is invariant. The velocity never vanishes on $\supp\kappa$.
+The support of $1-\kappa$ has an invariant open neighborhood exterior to a still smaller level.
+On this neighborhood the covariant derivative is bounded by a constant $K\ge1$ fixed before $N,d$.
+This follows from the preceding transition estimates and the fixed background.
+The variational equation gives a derivative bound $e^{Kt}$ for both time directions there, also when restarted along any such orbit.
+In the local manifold case work on the closed comparison manifold described after Theorem~\ref{thm:any}.
+For Euclidean velocities extend by zero to a sufficiently large flat torus, using the prepared zero collar in a bounded conductor.
+
+Inside the larger level use \eqref{eq:tubestretch}. In that exponent replace $\lambda$ by $N$ in the oscillatory case, requiring $k\ge N$.
+Keep $\lambda=\log N$ in the real case. Let $L$ be the maximum of this upper bound and $K$.
+The two regions cover the manifold, so the final velocity satisfies
+\begin{equation}\label{eq:globalstretch}
+ \sup\|D\Phi_{\pm t}\|\le C e^{Lt},\qquad \Lambda(v)\le L.
+\end{equation}
+Only the prefactor can depend on the final radius and the choice of $k$ after $N$.
+The least real part in the closed disk is
+\[
+ m_*=\frac{\log N+\tfrac12\log\mu-r_0}{T}.
+\]
+For fixed $T,K$ we have $L\to\infty$ and $m_*/L\to1$.
+Choose $N$ so large that the root count holds and
+\begin{equation}\label{eq:gap}
+ L>3A,\qquad m_*>\max\{A,(1-\eps/12)L,(1-s)L,4K\}.
+\end{equation}
+Now take $d$ small and, if needed, $k\ge\max(N,1/d)$.
+The estimates above are uniform in this last choice. This proves \eqref{eq:dist} and fixes the ideal mode and contour.
+It remains to show that positive diffusion preserves growth.
+\section{Diffusion in the physical energy space}\label{sec:forms}
+
+An interior cutoff of a magnetic field need not have zero divergence.
+We therefore construct the operator before imposing the divergence constraint.
+In particular we keep the energy outside a conductor in the scalar product, even though no current flows there.
+
+\subsection{The form domains}
+We use complex one-forms, with the first argument of the scalar product linear.
+Write $\delta$ for the codifferential. Use the form and norm
+\[
+ \mathcal E(B,C)=(\dd B,\dd C)+(\delta B,\delta C),\qquad
+ \|B\|_V^2=\|B\|_{L^2}^2+\mathcal E(B,B).
+\]
+In Euclidean coordinates the two terms of the form are the curl and divergence pairings.
+Write $H$ for the $L^2$ closure of the form domain $V$.
+In the vacuum problem put
+\begin{equation}\label{eq:vacspace}
+ V=\{B\in H^1(\R^3):\curl B=0,\ \diver B=0
+                     \text{ in }\R^3\setminus\overline\Omega\}.
+\end{equation}
+In free space take all of $H^1(\R^3)$. In both cases Plancherel gives $\mathcal E(B,B)=\|\nabla B\|_{L^2}^2$.
+Thus $V$ is complete. In \eqref{eq:vacspace} all $L^2$ fields supported in $\overline\Omega$ belong to $H$ by interior approximation.
+The global $H^1$ condition ensures matching traces. The exterior terms in $\mathcal E$ vanish, but those in the scalar product need not vanish.
+
+For the two local walls take $H^1(\Omega)$ with zero normal or zero tangential trace, respectively.
+We record why the form norm is equivalent to $H^1$ for either wall.
+For smooth fields integration by parts gives
+\[
+ \mathcal E(B,B)-\|\nabla B\|_{L^2}^2
+ =\re\int_{\partial\Omega}\big((B\cdot n)\overline{\diver B}
+       -n\cdot((B\cdot\nabla)\overline B)\big)\,dS.
+\]
+For tangent $B$, tangential differentiation of $n\cdot\overline B=0$ bounds the integrand by $C|B|^2$.
+For normal $B$ continue $n$ along normal segments. The normal derivatives cancel and the integrand becomes $(\diver n)|B|^2$.
+For the parallel surfaces $\Sigma_r$ in a fixed small inner collar we have
+\begin{equation}\label{eq:layer}
+ \sup_r\|u\|_{L^2(\Sigma_r)}^2\le C\|u\|_{L^2(\Omega)}\|u\|_{H^1(\Omega)}.
+\end{equation}
+Indeed multiply by a cutoff at the far end and integrate the normal derivative of the squared modulus.
+Use Cauchy--Schwarz and the bounded collar Jacobians. This absorbs the boundary term at the cost of an $L^2$ multiple.
+For density, use a smooth orthonormal frame adapted to the boundary on each patch.
+Reflect zero-trace components oddly and the others evenly in the normal coordinate. Even mollifiers preserve the parities.
+A partition of unity gives approximation in $H^1$ with the trace condition intact.
+This proves completeness and norm equivalence. Integration against the free trace components gives the other wall condition in weak form:
+$n\times\curl B=0$ at the normal-zero wall and $\diver B=0$ at the tangential-zero wall.
+
+On a closed manifold use all $H^1$ forms.
+For Theorem~\ref{thm:any} take in every degree either the minimal or the maximal exterior derivative on $L^2$.
+These mean respectively the graph closure on compactly supported interior test forms and the distributional derivative in the interior with $L^2$ output.
+They define complexes. For the closure apply $\dd$ to a graph approximating sequence and use $\dd^2=0$.
+For the maximal choice use the distributional identity directly.
+In successive degrees put $\delta=\dd^*$ and $V=D(\dd)\cap D(\delta)$.
+This gives the relative realization for the minimal choice and the absolute realization for the maximal choice.
+The intersection contains the interior test forms and is complete by closedness. No orientation is necessary.
+
+\subsection{Interior estimates}
+On each fixed compact interior set the form norm controls $H^1$.
+For smooth fields of compact support, the Hodge Laplacian $\dd\delta+\delta\dd$ equals $\nabla^*\nabla$ plus a smooth curvature endomorphism.
+Indeed in a normal frame the two products of exterior multiplication and contraction sum to the scalar second derivative term.
+The remaining mixed derivatives occur in commutators of covariant derivatives, hence give curvature.
+Integration by parts proves the estimate, and on a closed manifold gives global norm equivalence.
+
+For a general form-domain field localize to a relatively compact chart by a smooth cutoff.
+The product rules control both first-order operators on the product. Mollify its components with a kernel $\rho_h$.
+For a term $a\partial_i$ the commutator with convolution has kernel
+\[
+ (a(x)-a(y))\partial_i\rho_h(x-y)+(\partial_i a)(y)\rho_h(x-y).
+\]
+Its $L^2$ operator norm is uniformly bounded by the $L^1$ bounds for $|x|\,|\nabla\rho_h|$ and $\rho_h$, times a coefficient bound.
+The smooth estimate now gives a uniform $H^1$ bound. Weak compactness gives the assertion.
+Conversely, $H^1$ fields of fixed compact interior support belong to $V$ by smooth approximation.
+
+If $\mathcal E(B,C)=(f,C)$ for all $C\in V$, with $f\in H$, then $B$ is locally $H^2$ in the interior.
+Testing on compactly supported forms gives the Hodge Laplacian there. Its second-order part in coordinates is $-g^{ij}\partial_i\partial_j$ on each component.
+Moving the lower orders to the right and writing the principal part in divergence form gives locally $L^2$ data by the $H^1$ estimate.
+Apply scalar interior regularity \cite[Chapter 4, Theorem 4.27]{Hunter} on smaller balls and use a finite cover on compact sets.
+In particular the estimate is global on a closed manifold.
+
+\subsection{Exact norms for real orders}\label{sec:scale}
+We will differentiate a transport estimate at time zero. For this purpose an unspecified norm equivalence factor is not enough.
+Write $j:V\to H$ for inclusion. The positive contraction $T_0=jj^*$ has zero kernel since $V$ is dense.
+The map $j^*x\mapsto T_0^{1/2}x$ is isometric, since both squared norms equal $(T_0x,x)$.
+Both ranges are dense by injectivity of $j$ and $T_0$. Denote the unitary extension by $U$.
+Then $j=T_0^{1/2}U$, first on the range of $j^*$ and then everywhere.
+By the spectral theorem, with
+\[
+ J=T_0^{-1},\qquad \mathcal A=J-1,
+\]
+we have $V=D(J^{1/2})$ with norm exactly $\|J^{1/2}B\|_H$.
+The nonnegative self-adjoint operator $\mathcal A$ represents $\mathcal E$.
+Indeed $\mathcal E(B,C)=(f,C)$ for all $C\in V$ is equivalent to $B=j^*(f+jB)$ in $V$, or $jB=T_0(f+jB)$ in $H$.
+
+Let $V_r$ have norm $\|B\|_r=\|J^{r/2}B\|_H$, using the power domain for $r\ge0$ and completion for $r<0$.
+Thus $V_0=H$, $V_1=V$. The pivot pairing identifies the dual of $V_r$ with $V_{-r}$.
+To see this, insert opposite powers in the scalar product and take suprema on bounded spectral intervals, then increase the intervals.
+
+Here is the interpolation rule we use. Suppose a linear map $Q$ has consistent bounds $M_i$ from order $a_i$ to order $b_i$, $i=0,1$, on two such scales.
+Write $J'$ for the target operator defining the scale, and let $a(z),b(z)$ interpolate the endpoints affinely.
+For unit vectors $x,y$ with bounded spectral support apply the strip estimate to
+\[
+ \big(QJ^{-a(z)/2}x,(J')^{b(\bar z)/2}y\big).
+\]
+This function is bounded and holomorphic on the open strip, continuous up to its boundary, by spectral truncation.
+The edge bounds are $M_i$ by duality and the unitarity of imaginary powers.
+Divide by $M_0^{1-z}M_1^z$ and multiply by $\exp(\epsilon(z^2-1))$ for $\epsilon>0$.
+The maximum principle on growing rectangles, then $\epsilon\downarrow0$, gives the bound $M_0^{1-\theta}M_1^\theta$ at $0<\theta<1$.
+Use positive upper bounds and take limits if necessary. Taking the supremum over $y$ and completing in $x$ proves the rule.
+
+On closed manifolds we write $H^r$ for these scale spaces.
+For $|r|\le1$ they agree up to norm equivalence with chart Sobolev spaces.
+Indeed apply the rule to localization by a finite smooth partition and to assembly with auxiliary cutoffs equal to one on each support.
+The endpoint estimates at zero and one follow by change of variables and differentiation. Apply the same estimates to adjoints for negative orders.
+The same reasoning transfers compactly supported interior cutoffs between $V_r$ and a closed manifold with matching metric, in either direction.
+In particular the norms are equivalent for fields in a fixed compact interior patch, by choosing cutoffs equal to one there.
+
+On a closed manifold $D(J)=H^2$ in chart notation, with equivalent norms by the interior estimates and the differential expression.
+The inclusion $H^1\to L^2$ is compact by a finite cover and Rellich compactness \cite[Chapter 3, Theorem 3.49]{Hunter}.
+Thus $J^{-1}$ is compact and has an orthonormal eigenbasis in each degree.
+The eigenforms are smooth. Once local $H^{k+1}$ holds, differentiate the equation $k$ times on smaller patches.
+Commutators involve at most $k+1$ derivatives. The same interior estimate gives $H^{k+2}$, and Sobolev embedding gives smoothness.
+On smooth forms $\dd^2=\delta^2=0$ gives commutation of $\dd,\delta$ with $J$ between degrees.
+On each eigenspace the form identity bounds both first derivatives by the square root of the $J$ eigenvalue.
+Orthogonality and completion therefore bound $\dd,\delta$ from order $r$ to $r-1$ for every real $r$.
+For general first-order operators we will also use the bound from $-s$ to $-1-s$.
+Interpolate the formal adjoint bounds from one to zero and two to one, then dualize.
+If the coefficients tend smoothly to zero these operator bounds tend to zero as well.
+\subsection{The induction operator}
+Let $w$ be any allowed velocity. In Theorem~\ref{thm:any} we use only $w=v$ of compact interior support.
+Writing $w^\flat$ for the metric dual, put
+\[
+ K_w B=\delta(w^\flat\wedge B),\qquad
+ G_{\eta,w}=K_w-\eta\mathcal A,\qquad D(G_{\eta,w})=D(\mathcal A).
+\]
+In Euclidean coordinates this induction term is $\curl(w\times B)$, extended by zero in vacuum.
+No slip gives the product zero trace. Its first derivative therefore has no surface term.
+Our estimates on the support of $w$ give boundedness $K_w:V\to H$.
+On the other hand
+\[
+ (K_w B,C)=(w^\flat\wedge B,\dd C),\qquad C\in V.
+\]
+Rellich compactness on the bounded conductor or on interior patches covering the support of $w$ now gives compactness $V\to V_{-1}$.
+In free space this uses the support of each individual $w$, not a common support.
+
+Fix $\eta>0$. The form $\eta\mathcal E(B,C)-(K_w B,C)$ is continuous on $V$.
+Its real part on the diagonal is bounded below by $(\eta/2)\|B\|_V^2-C_{\eta,w}\|B\|_H^2$ by Young's inequality.
+Add a sufficiently large positive multiple of the pivot inner product to make it coercive.
+The associated operator is $-G_{\eta,w}$ plus this shift, since $K_w B\in H$ for $B\in V$.
+The form generation theorem \cite[Section 4]{AE} applies with the dense continuous inclusion $j$.
+Removing the shift gives an analytic semigroup $S_{\eta,w}$ on $H$.
+
+\begin{lemma}\label{lem:meromorphic}
+For $\re z>0$ the operator $z-G_{\eta,w}$ is Fredholm of index zero.
+Its inverse is meromorphic with finite-rank principal parts. Each singular point is an eigenvalue.
+\end{lemma}
+\begin{proof}
+Write $Q(z)=(z+\eta\mathcal A)^{-1}:V_{-1}\to V$.
+The spectral theorem bounds its norm by $\sup_{x\ge0}(1+x)/|z+\eta x|$.
+It is holomorphic by the resolvent identity and a local Neumann series.
+On $V$ put $C(z)=Q(z)K_w$. This is compact and holomorphic, even when $Q(z)$ is not compact.
+
+At any $z_0$ project orthogonally onto a finite-dimensional space $E\subset V$ so that the projection $P$ satisfies $\|(1-P)C(z_0)\|<1/3$.
+Use the span of a finite $1/4$-net for the image of the unit ball.
+On a small disk this norm stays below $1/2$, so $D=1-(1-P)C$ has a holomorphic inverse.
+We have
+\[
+ 1-C=(1-PCD^{-1})D,\qquad
+ 1-PCD^{-1}=\begin{pmatrix}F&Y\\0&1\end{pmatrix}
+ \quad\text{on }E\oplus E^\perp.
+\]
+The kernel dimension is $\dim\ker F$. The range of the matrix consists of $(x,y)$ with $x-Yy\in\operatorname{ran}F$.
+It is closed with codimension $\dim\ker F$.
+Unless $\det F$ vanishes identically, its zeros are isolated and the adjugate formula gives a meromorphic inverse.
+Every negative Laurent coefficient is a finite sum of maps factoring through $E$, even after multiplication by holomorphic factors.
+
+The interior of the singular set is relatively closed: at a limit point the local determinant vanishes on an open subset, hence on its disk.
+For large positive real $z$ the form of $z-G_{\eta,w}$ is coercive and the kernel is zero.
+Thus the index calculation and connectedness exclude an open singular set.
+The inverse between the form spaces is $(1-C)^{-1}Q$.
+For data $f\in H$ the form equation gives $\eta\mathcal A B=f-zB+K_w B\in H$, so $B\in D(\mathcal A)$.
+This applies also to every form null vector. The operator range is the intersection of the form range with $H$.
+Since $H$ is dense in $V_{-1}$, it maps onto the finite-dimensional quotient by that range.
+This proves the index assertion on $H$. A null vector $B$ at $z_0$ satisfies $(z-G_{\eta,w})^{-1}B=B/(z-z_0)$ nearby, so no singularity disappears.
+\end{proof}
+
+\subsection{The solenoidal space}\label{sec:physical}
+Let $H_\sigma$ be the subspace of $H$ orthogonal to gradients.
+On a closed manifold take smooth gradients. In free space and vacuum use gradients on $\R^3$ of finite energy, testing in ambient $L^2$.
+At a normal-zero wall use gradients from $H^1(\Omega)$, and at a tangential-zero wall from $H^1_0(\Omega)$.
+For a general manifold use the range of the chosen degree-zero differential.
+
+For $B\in V$ let $g$ be the orthogonal projection onto the closed span of these gradients.
+We claim $g\in V$, $\dd g=0$ and $\delta g=\delta B$.
+In the two complexes, the gradient closure lies in $\ker\dd$ by closedness and $B-g\in\ker\delta$ by the definition of adjoint.
+This also works on the closed manifold by smooth approximation.
+In Euclidean space the projection has Fourier symbol $\xi\otimes\xi/|\xi|^2$.
+Indeed gradients are longitudinal, and cutting frequencies away from zero and infinity approximates any longitudinal field by gradients.
+This projection preserves $H^1$ and the full divergence. In particular it preserves \eqref{eq:vacspace}.
+
+At the local walls the projection is $g=\nabla u$ where
+\[
+ \int_\Omega\nabla u\cdot\nabla\bar q
+ =\int_\Omega B\cdot\nabla\bar q=-\int_\Omega(\diver B)\bar q
+\]
+for $u,q$ in the indicated scalar space. The last equality uses either $B\cdot n=0$ or the zero trace of $q$.
+In the former case take mean zero on each component. Hilbert space representation in the gradient norm gives existence.
+The Poincar\'e bound follows from compactness: otherwise a sequence of unit $L^2$ norm with vanishing gradients converges along a subsequence to a constant on each component.
+The mean or trace condition makes that constant zero.
+
+For clarity we give the needed boundary regularity argument. Flatten a boundary patch to a half-ball.
+For tests away from the curved sides the equation takes the form $\int a\nabla u\cdot\nabla\bar q=\int f\bar q$ with $a$ smooth symmetric uniformly positive and $f\in L^2$.
+For a tangential translation $\tau_h$ set $D_h=(\tau_h-1)/h$.
+Use $q=-D_{-h}(\chi^2 D_h u)$, where $\chi$ is real, supported away from the curved sides and one on a smaller patch.
+Subtract a constant in the Neumann problem if needed. The translations preserve the flat face and any zero trace there.
+Summation by parts gives the left side
+\[
+ \int\big((\tau_h a)\nabla D_h u+(D_h a)\nabla u\big)\cdot
+ \big(\chi^2\nabla D_h\bar u+2\chi\nabla\chi D_h\bar u\big).
+\]
+Put $X=\|\chi\nabla D_h u\|_{L^2}$ and $Y=\|u\|_{H^1}+\|f\|_{L^2}$ on the patch.
+Integrating along segments bounds the local $L^2$ norm of $D_h u$ by the tangential derivative norm on the larger patch.
+The real left side is at least $cX^2-CY(X+Y)$.
+The same translation estimate on $\chi^2D_h u$ bounds the original test norm by $C(X+Y)$, hence $X\le C'Y$.
+Weak limits give all second derivatives involving a tangential direction in $L^2$.
+The equation now gives $a_{33}\partial_3^2 u\in L^2$, completing the $H^2$ estimate.
+Integration by parts gives the zero normal derivative for the Neumann solution.
+For the Dirichlet solution differentiate the zero trace tangentially, or pass to the limit on parallel slices of $u$ and its first derivatives.
+Thus $g$ has the required trace and the claim follows.
+
+For $(z-G_{\eta,w})B=F\in H_\sigma$ test against $g$.
+Since $(K_w B,g)=0$, we obtain
+\begin{equation}\label{eq:gradtest}
+ (\re z)\|g\|_H^2+\eta\|\delta B\|_{L^2}^2=0.
+\end{equation}
+Hence every right half-plane eigenvector is solenoidal, and the resolvent there preserves $H_\sigma$ wherever it exists.
+This also gives semigroup invariance. For $x\in H_\sigma$, $y\perp H_\sigma$, the Laplace transform of $(S_{\eta,w}(t)x,y)$ vanishes for large real $z$.
+Indeed integration of the semigroup derivative gives the resolvent on domain data, then on $H$ by density and the shifted exponential bound.
+For a large integer $m$, substitute $r=e^{-t}$ at $z=m,m+1,\ldots$.
+The integrable function $r^{m-1}(S_{\eta,w}(-\log r)x,y)$ has all moments zero on $[0,1]$.
+Polynomial density and continuity for $r>0$ give the assertion.
+On solenoidal inputs, expanding $-\nabla^j(w_j B_i-w_i B_j)$ gives the metric dual of $-[w,B]$ in the interior.
+
+\subsection{Faraday's law in the vacuum problem}
+We show that the form retains the global circulation conditions, even if the conductor has handles.
+Use permeability one and neglect displacement current. At positive time let $f=\partial_t B$ for a solenoidal solution.
+Analyticity gives $B\in D(\mathcal A)$ and $f\in H_\sigma$. Thus $\curl f=0$ outside by closure, and $\diver f=0$ globally.
+Put $e=\eta\curl B-w\times B$ in $\Omega$.
+The form equation is
+\begin{equation}\label{eq:faraday}
+ (f,C)_{\R^3}=-(e,\curl C)_\Omega\qquad(C\in V).
+\end{equation}
+This is equivalent to existence of $E\in L^2(\R^3)$ equal to $e$ inside with $\curl E=-f$ globally.
+Such an $E$ gives \eqref{eq:faraday} by $H^1$ approximation on all space and the exterior curl condition on $C$.
+
+For the converse use the Hermitian Fourier multiplier $Q$ with symbol $\mathrm i\xi\times/|\xi|^2$.
+On divergence-free inputs in its domain $\curl Q$ is the identity.
+First $Qf\in L^2$. Indeed $g=\curl f$ is a compactly supported distribution, so $\widehat g$ is smooth near zero by testing against a cutoff times the exponential.
+Since $\xi\cdot\widehat g=0$, taking limits along rays shows $\widehat g(0)=0$.
+Thus $|\widehat g|=O(|\xi|)$ and $|\widehat f|=O(1)$ almost everywhere near zero by transversality.
+Now $|\xi|^{-1}$ is locally square integrable in dimension three. At high frequencies the multiplier is bounded.
+
+Set $E_0=-Qf$. Let $j\in L^2(\Omega)$ be orthogonal to all gradients of $H^1(\Omega)$ functions.
+Its zero extension $j_0$ is divergence-free and belongs to $L^1\cap L^2$.
+Then $C=Qj_0\in H^1$ by boundedness of $\widehat j_0$ near zero and of the differentiated multiplier everywhere.
+We have $\curl C=j_0$, $\diver C=0$, so $C\in V$.
+Equation \eqref{eq:faraday} gives
+\[
+ (e,j)_\Omega=-(f,Qj_0)_{\R^3}=(E_0,j_0)_{\R^3}.
+\]
+The gradient range is closed by the componentwise Poincar\'e estimate.
+Thus $e-E_0=\nabla\varphi$ inside for some $\varphi\in H^1(\Omega)$.
+Reflection in boundary charts and a partition of unity give a compactly supported $H^1$ extension $\widetilde\varphi$.
+Then $E=E_0+\nabla\widetilde\varphi$ has the asserted properties.
+The proof never requires a single-valued exterior magnetic potential.
+
+For example, take a solid torus of revolution disjoint from its axis and let $j=\nabla\theta$ for the azimuthal angle.
+This smooth field has zero curl and divergence and is tangent to the boundary.
+It is orthogonal to single-valued gradients, but it also pairs to zero with every curl of a compactly supported interior test field.
+Testing only with such curls misses this current. In contrast, $C=Qj_0$ gives $(j,\curl C)_\Omega=\|j\|_{L^2(\Omega)}^2>0$.
+\section{Keeping the field in the interior}\label{sec:localization}
+
+Suppose a sequence of fields nearly solves the eigenvalue equation as diffusion vanishes.
+We need a lower bound for the part that survives an interior cutoff, measured in order $-s$.
+The main issue is the small velocity outside the support of the limiting flow.
+It vanishes at the wall, but its derivative need not vanish there.
+
+\begin{lemma}[Truncation at the wall]\label{lem:truncate}
+In each bounded model let $T_M$ multiply by a matrix $M\in C^1(\overline\Omega)$ inside and give zero output outside.
+Then
+\[
+ \|T_M\|_{V_r\to V_r}\le C_r\|M\|_{C^1},\qquad |r|<1/2.
+\]
+\end{lemma}
+\begin{proof}
+Direct interpolation with order one fails in vacuum.
+For the unit ball take the gradient of a smooth function equal to $1/|x|$ for $|x|\ge1/2$ and constant near zero.
+It belongs to $V$, but truncation gives a jump at the sphere.
+
+Normalize $\|M\|_{C^1}=1$. Let $P_k$ be the spectral projection of $\sqrt J$ on $[2^k,2^{k+1})$, $k\ge0$.
+We show
+\begin{equation}\label{eq:bands}
+ \|P_l T_M P_k\|_{H\to H}\le C2^{-|l-k|/2}.
+\end{equation}
+First take $l\ge k$ and $f=P_k f$.
+Then $\|f\|_{H^1(\Omega)}\le C2^k\|f\|_H$.
+By \eqref{eq:layer} its $L^2$ norm within distance $h$ of the boundary is at most $C(h2^k)^{1/2}\|f\|_H$.
+Take $h=c2^{-l}$ with fixed small $c>0$.
+Cut $T_Mf$ smoothly to zero within $h/2$ of the wall, leaving it unchanged beyond $h$.
+The result $g$ belongs to $V$ and satisfies
+\[
+ \|T_Mf-g\|_H\le C(h2^k)^{1/2}\|f\|_H,\qquad
+ \|g\|_1\le C\big(2^k+h^{-1}(h2^k)^{1/2}\big)\|f\|_H.
+\]
+Use $\|P_lg\|_H\le2^{-l}\|g\|_1$. This gives \eqref{eq:bands}.
+For $l<k$ take adjoints. The $H$ adjoint is the same truncation with conjugate transpose matrix, since its output belongs to $H$.
+Multiply \eqref{eq:bands} by $2^{r(l-k)}$.
+The resulting majorant is summable in $l-k$ for $|r|<1/2$.
+The triangle inequality for translates in $\ell^2$ proves the estimate on finite band sums. Spectral truncation gives the result.
+\end{proof}
+
+\subsection{The comparison manifold}
+For the rest of the proof, convergence $w_j\to v$ means convergence in every smooth norm, uniform over the whole space in $\R^3$.
+In Theorem~\ref{thm:any} take $w_j=v$.
+Let $M_c$ be the closed oriented comparison manifold used for \eqref{eq:globalstretch}.
+In the closed setting it is the original manifold. Otherwise choose a smooth compact interior cutoff $\chi$ equal to one near $\supp v$.
+Take its support inside the region of common metric, in the single chart for Theorem~\ref{thm:any}.
+Take $\chi=1$ in the closed setting. Extend $w_j$ to a field $W_j$ on $M_c$ by multiplying by a larger interior cutoff equal to one near $\supp\chi$.
+In the closed setting set $W_j=w_j$.
+Then $W_j\to v$ smoothly on $M_c$, where $v$ also denotes the extended field.
+We do not require the extensions $W_j$ to preserve volume.
+
+\begin{lemma}[Interior retention]\label{lem:retention}
+Suppose $\eta_j\downarrow0$, $z_j\to z$ with $\re z>0$, and $B_j\in D(\mathcal A)\cap H_\sigma$ satisfy
+\[
+ \|B_j\|_{-s}=1,\qquad F_j=(z_j-G_{\eta_j,w_j})B_j\longrightarrow0\quad\text{in }V_{-s}.
+\]
+Write $b_j=\chi B_j$ on $M_c$ and $\mathcal A_c$ for its Hodge Laplacian.
+Then $b_j\in H^2$ and
+\begin{align}
+ 0&<\liminf_j\|b_j\|_{H^{-s}}\le\sup_j\|b_j\|_{H^{-s}}<\infty,\label{eq:retained}\\
+ \eta_j\|b_j\|_{H^1}&\longrightarrow0,\qquad
+ z_j b_j+[W_j,b_j]+\eta_j\mathcal A_c b_j\longrightarrow0\quad\text{in }H^{-s}.\label{eq:near}
+\end{align}
+Moreover $\kappa\diver b_j=0$ and every weak $H^{-s}$ limit is solenoidal and solves $L_v b=zb$.
+\end{lemma}
+
+\begin{proof}
+First suppose only that $\|B_j\|_{-s}$ and $\|F_j\|_{-s}$ are bounded.
+Take the real part of the equation paired with $B_j$ in $H$.
+The transport integral vanishes by volume preservation and the boundary or support condition.
+Stretching costs at most $\|\nabla w_j\|_\infty\|B_j\|_H^2$.
+Suppress indices. For $\eta\le1$ this gives
+\begin{equation}\label{eq:smallenergy}
+ \eta\|B\|_1^2\le C\|B\|_H^2+\|F\|_{-s}\|B\|_s
+ \le C'\|B\|_1^{2s/(1+s)}.
+\end{equation}
+The last inequality interpolates between $-s$ and one, first at zero and then at $s$, by H\"older's inequality in the spectral measure.
+Thus $\|B\|_1\le C\eta^{-(1+s)/2}$, so $\eta\|B\|_1\to0$.
+
+Interior regularity gives $b_j\in H^2$. In the original space $\chi B_j\in D(\mathcal A)$ by interior integration by parts.
+On the common patch the operator is the local Hodge Laplacian. The residual on the right in \eqref{eq:near} is
+\begin{equation}\label{eq:cuterror}
+ \chi F_j+(w_j\chi)B_j+\eta_j[\mathcal A,\chi]B_j,
+\end{equation}
+where $w_j\chi$ is the directional derivative.
+The second coefficient tends to zero in $C^1$ with fixed interior support.
+The last commutator is first order there, so its term tends to zero in $L^2$ by \eqref{eq:smallenergy}.
+Interior transfer from Section~\ref{sec:scale} proves \eqref{eq:near} and the upper bound in \eqref{eq:retained}.
+We have $\kappa\diver b_j=0$ since $\chi=1$ near $\supp v$.
+Every weak limit solves the ideal equation by testing against smooth fields in \eqref{eq:near}.
+Off $\supp v$ this equation reads $zb=0$, so $b$ vanishes there. Near $\supp v$ the cutoff leaves divergence unchanged.
+This proves the limit assertion.
+
+It remains to prove the lower bound. On a closed manifold it is immediate.
+For the Euclidean models put $D=w_j-v$ and let $U_t$ transport each component by composition with the time $-t$ flow of $D$.
+It acts as the identity in vacuum. It maps $V$ onto itself since the wall is fixed pointwise, traces agree across the interface and the exterior is unchanged.
+Volume preservation gives isometry in $L^2$. Applying the same argument to the inverse and using density gives unitarity on $H$.
+
+We need a bound with prefactor one:
+\begin{equation}\label{eq:prefactor}
+ \|U_t f\|_1\le\exp(C\|\nabla D\|_\infty|t|)\|f\|_1.
+\end{equation}
+At a transported point the derivative matrix of $U_t f$ equals $\nabla f$ at the starting point times the inverse flow derivative.
+Its derivative along the trajectory is minus that product times $\nabla D$ at the transported point.
+Curl and divergence are fixed linear combinations of the entries.
+Changing variables along the flow and differentiating the squares bounds the absolute energy derivative by
+$C\|\nabla D\|_\infty\|\nabla U_t f\|_{L^2}^2$.
+The chain rule holds for $H^1$ fields by approximation and the matrices are bounded on bounded time intervals.
+The form norm controls this gradient. Gronwall's inequality gives \eqref{eq:prefactor}.
+Exact interpolation and duality using $U_{-t}$ give the same estimate at order $-s$.
+For $f\in V$ the derivative at zero in $H$ is $Q_D f=-D\cdot\nabla f$ inside and zero outside.
+Indeed integrate along the flow for ordinary smooth $H^1$ approximants in the conductor and use the $L^2$ isometry to pass to the limit.
+Differentiating the squared negative norm from the right now gives
+\[
+ \re(Q_D f,f)_{-s}\le C\|\nabla D\|_\infty\|f\|_{-s}^2.
+\]
+
+Put $H_j=(1-\chi)B_j\in D(\mathcal A)$.
+Multiply the already expanded equation for the solenoidal $B_j$, rather than assuming $H_j$ solenoidal. This gives
+\begin{align*}
+ (z_j-Q_D+\eta_j\mathcal A)H_j-(H_j\cdot\nabla)D
+  &=(1-\chi)F_j-(w_j\chi)B_j\\
+  &\quad-\eta_j[\mathcal A,\chi]B_j.
+\end{align*}
+The right side tends to zero in $V_{-s}$ by the same estimates as for \eqref{eq:cuterror}.
+Lemma~\ref{lem:truncate} bounds the stretching term by $C\|D\|_{C^2}\|H_j\|_{-s}$ there.
+In free space this multiplier estimate follows directly by interpolation and duality.
+Take the real part of the order $-s$ pairing with $H_j$. Positivity of $\mathcal A$ in its spectral scale gives
+\[
+ (\re z_j-C\|D\|_{C^2})\|H_j\|_{-s}^2\le o(1)\|H_j\|_{-s}.
+\]
+Thus $\|H_j\|_{-s}\to0$. On a general manifold with $w_j=v$ only $z_j+\eta_j\mathcal A$ remains on the left of the exterior equation, with the same conclusion.
+Hence $\|\chi B_j\|_{-s}\to1$ in the physical scale. Interior transfer gives the lower bound in \eqref{eq:retained}.
+\end{proof}
+\section{The uniform contour estimate}\label{sec:escape}
+
+We now work on the closed comparison manifold $M_c$.
+Use the exact norms of Section~\ref{sec:scale}, with $J=1+\mathcal A_c$ in each degree.
+In this section write $\|\cdot\|_r$ for the $H^r$ norm and $\|\cdot\|$ for the $L^2$ norm.
+Let $P_t$ denote pushforward of vector fields by $\Phi_t$, the flow of $v$.
+
+Lemma~\ref{lem:retention} does not exclude a sequence that tends weakly to zero.
+We show that such a sequence must grow at two incompatible rates under $P_t$.
+The approximate equation gives the faster rate. For the slower rate we use two scalar transports, one across the streamlines and one along them.
+
+\subsection{A lower bound after a fixed time}
+We first give an energy estimate for the diffusion after a change of coordinates.
+Let $D$ be a smooth second-order operator with uniformly positive scalar principal symbol on the closed manifold.
+The constants below can be taken uniform for a family with common ellipticity and smooth coefficient bounds.
+We claim that for $u\in H^2$,
+\begin{equation}\label{eq:conjugate}
+ \re(Du,J^{-s}u)\ge -C\|u\|_{-s}^2.
+\end{equation}
+For smooth $y$ we first prove
+\begin{equation}\label{eq:twoforms}
+ \re(Dy,y)\ge c\|\nabla y\|^2-C\|y\|^2,\qquad
+ \re(DJy,y)\ge -C\|y\|_1^2.
+\end{equation}
+Writing the principal part in divergence form and absorbing the first-order terms gives the first bound.
+For the second, write $J=\nabla^*\nabla+V_0$ with $V_0$ of order zero.
+One integration by parts bounds $|(DV_0y,y)|$ by $C\|y\|_1^2$.
+For the rest write
+\[
+ (\nabla y,\nabla D^*y)=(\nabla y,\widetilde D\nabla y)+(\nabla y,Ey).
+\]
+Here $\widetilde D$ acts on covariant derivatives, with the principal symbol of $D^*$ in divergence form and the induced connection.
+The third-order symbols cancel, so $E$ has order at most two.
+The first inequality for $\widetilde D$ gives a positive multiple of $\|\nabla^2y\|^2$.
+This absorbs the Hessian term in $C\|\nabla y\|(\|\nabla^2y\|+\|y\|_1)$ and proves \eqref{eq:twoforms}.
+
+For smooth $u$ and $\lambda>0$ put $y=(J+\lambda)^{-1}u$, smooth by interior regularity.
+Adding the bounds in \eqref{eq:twoforms} with weights $\lambda$ and one gives
+\[
+ \re(Du,(J+\lambda)^{-1}u)\ge -C(\|y\|_1^2+\lambda\|y\|^2)
+ =-C(u,(J+\lambda)^{-1}u).
+\]
+Integrate against $\lambda^{-s}\,d\lambda$.
+The scalar integral of $\lambda^{-s}/(x+\lambda)$ is a fixed positive multiple of $x^{-s}$ by scaling.
+For $x\ge1$ the majorant $\lambda^{-s}/(1+\lambda)$ is integrable.
+The spectral theorem gives \eqref{eq:conjugate}, first for smooth fields and then by $H^2$ approximation.
+
+Take the sequence of Lemma~\ref{lem:retention}. Denote the residual in \eqref{eq:near} by $f_j$ and push by the flow of $W_j$, writing $U(t)=P_{j,t}b_j$.
+Fix $T_0>0$. The flows and their inverses converge smoothly on $[0,T_0]$ by their variational equations and compactness.
+The push has generator $-[W_j,\cdot]$ and commutes with that generator. Thus
+\[
+ U'=z_j U+\eta_j D U-P_{j,t} f_j,\qquad D=P_{j,t}\mathcal A_c P_{j,t}^{-1}.
+\]
+The derivative exists in $H^1$ by the flow formula and $H^2$ approximation.
+The fiber matrices cancel in the principal symbol of $D$ because the symbol is scalar.
+The change of covectors is uniformly invertible on this time interval, so \eqref{eq:conjugate} holds uniformly.
+The pushes are uniformly bounded on $H^{-s}$ by the adjoint chain rule and interpolation.
+In particular $U$ is bounded there. Differentiating gives
+\[
+ \frac{d}{dt}\|U\|_{-s}^2\ge 2\re z_j\|U\|_{-s}^2-o_{T_0}(1),
+\]
+where the error is bounded by $C_{T_0}(\eta_j+\|f_j\|_{-s})$.
+Multiply by $e^{-2t\re z_j}$, integrate and take square roots.
+
+To replace $P_{j,t}$ by $P_t$ we need a norm bound, not convergence of the difference in operator norm.
+Write $P_{j,t}=F_*P_t$ where $F$ is the time $t$ map of $W_j$ composed with $\Phi_{-t}$.
+These maps tend smoothly to the identity uniformly on the fixed interval.
+The $L^2$ adjoint of $F_*$ sends $a$ to $\operatorname{Jac}(F)DF^*(a\circ F)$, with metric adjoint $DF^*$.
+Change variables in its squared norms at orders zero and one.
+In fixed charts these are quadratic forms in $a$ and its first derivatives, with coefficients converging uniformly to the original ones by $C^2$ convergence.
+A finite partition and norm equivalence at order one bound the differences by $o(1)$ times the original squared norms.
+Exact interpolation and duality give $\|F_*\|_{-s\to-s}\le1+o(1)$.
+We conclude that
+\begin{equation}\label{eq:fixedlower}
+ \|P_t b_j\|_{-s}\ge e^{t\re z_j}\|b_j\|_{-s}-o_{T_0}(1),\qquad 0\le t\le T_0.
+\end{equation}
+
+\subsection{Transport across and along the streamlines}
+Suppose $b_j\rightharpoonup0$ in $H^{-s}$. We prove
+\begin{equation}\label{eq:core}
+ \limsup_j\|P_n(\kappa b_j)\|_{-s}\le C e^{(1-s)Ln},\qquad n=0,1,\ldots,
+\end{equation}
+with $C$ independent of $n$. Recall that $\kappa$ is invariant and $v$ is nonzero on its support.
+Put $c_j=\kappa b_j$. Compactness gives $b_j\to0$ in $H^{-1-s}$.
+Indeed each bounded spectral interval has finite rank and the high-frequency tail gains the inverse square root of the spectral cutoff.
+Then
+\[
+ \diver c_j\longrightarrow0,\qquad [v,c_j]\longrightarrow0\quad\text{in }H^{-1-s}.
+\]
+The divergence is $\dd\kappa(b_j)$ by Lemma~\ref{lem:retention}. Invariance gives $[v,c_j]=\kappa[v,b_j]$.
+In \eqref{eq:near} the change $W_j-v$ has bracket norm tending to zero from $H^{-s}$ to $H^{-1-s}$ by Section~\ref{sec:scale}.
+The diffusion term tends to zero in $H^{-1}$ and $z_jb_j$ tends to zero in $H^{-1-s}$.
+
+Use the volume form $\nu$ to encode the transverse field by a one-form:
+\[
+ \beta_j=\iota_{c_j}\nu,\qquad \alpha_j=\iota_v\beta_j.
+\]
+Cartan's identity and preservation of $\nu$ give
+\[
+ \dd\alpha_j=\iota_{[v,c_j]}\nu-\iota_v((\diver c_j)\nu)\longrightarrow0\quad\text{in }H^{-1-s}.
+\]
+Thus the transverse information is, up to a small error, the differential of a scalar.
+Indeed the identity $J=1+\dd\delta+\delta\dd$ and commutation between degrees give
+\[
+ \alpha_j=\dd\phi_j+\delta J^{-1}\dd\alpha_j+J^{-1}\alpha_j,
+ \qquad \phi_j=\delta J^{-1}\alpha_j.
+\]
+The potentials are bounded in $H^{1-s}$ by Section~\ref{sec:scale}.
+The last two terms tend to zero in $H^{-s}$, the last by compactness. No period condition is needed.
+
+For scalars write $S_t h=h\circ\Phi_{-t}$, distinct from the diffusive semigroup $S_{\eta,w}$.
+Volume preservation gives unitarity at order zero and \eqref{eq:globalstretch} gives a bound $C e^{L|t|}$ at order one.
+Thus $\|S_t\|_{r\to r}\le C e^{|r|L|t|}$ for $|r|\le1$ by interpolation and duality.
+Since the flow preserves both $v$ and $\nu$, contraction of $P_t c_j$ gives $\Phi_{-t}^*\alpha_j$.
+At each fixed $t$ the pullback of the error still tends to zero in $H^{-s}$.
+The main term is $\dd(S_t\phi_j)$.
+
+Decompose $P_t c_j=h_j(t)v+q_j(t)$ by orthogonal projection, with $q_j(t)$ perpendicular to $v$.
+The supports stay in $\supp\kappa$. Near this compact set the map $q\mapsto\iota_v\iota_q\nu$ is invertible from $v^\perp$ to covectors annihilating $v$.
+It is a rotation and a scaling by $|v|$ in orthonormal coordinates.
+Extend the extraction maps smoothly by a fixed cutoff where $v\ne0$.
+The scalar estimate at order $1-s$ yields
+\[
+ \limsup_j\|q_j(t)\|_{-s}\le C e^{(1-s)Lt},\qquad t\ge0.
+\]
+Only the discarded error used the norm of the full pullback at time $t$.
+
+To bound the parallel part, keep each time at which the transverse part contributes to it.
+Pushing $hv$ gives $(S_t h)v$. Let $Q$ extract the parallel coefficient after pushing one time unit. It is fixed and bounded on $H^{-s}$.
+Iteration gives
+\[
+ h_j(n)=S_n h_j(0)+\sum_{k=0}^{n-1}S_{n-1-k}Qq_j(k).
+\]
+First fix $n$ and take the upper limit in $j$.
+Each term in the sum costs at most $C\exp(sL(n-1-k)+(1-s)Lk)$.
+Summing backwards from $k=n-1$ gives a geometric series with ratio $e^{-(1-2s)L}<1$.
+The initial term costs at most $C e^{sLn}$. This proves \eqref{eq:core}.
+
+\subsection{Transport outside the tube}
+Recall the exterior estimate from Section~\ref{sec:gap}.
+On the invariant neighborhood of $\supp(1-\kappa)$ the derivative bound $e^{Kt}$ holds from every forward point.
+The covariant Hessian of $\Phi_t$ satisfies the first variation equation with a forcing bounded by $C|D\Phi_t|^2$.
+Indeed differentiate $\nabla_t X=\nabla_X v$ in a second initial direction.
+Commuting derivatives gives curvature applied to the two variations and $v$.
+The remaining terms are the Hessian of $v$ applied to the variations and $\nabla v$ applied to the flow Hessian.
+Since the identity map has zero covariant Hessian, variation of constants bounds the latter flow derivative by
+\[
+ C\int_0^t e^{K(t-r)}e^{2Kr}\,dr\le (C/K)e^{2Kt}.
+\]
+Multiply the adjoint $D\Phi_t^*(a\circ\Phi_t)$ of $P_t$ by a fixed smooth cutoff equal to one near $\supp(1-\kappa)$ in this neighborhood.
+The product rule and volume preservation give bounds $Ce^{Kt}$ on $L^2$ and $Ce^{2Kt}$ on $H^1$.
+Interpolation and duality therefore give
+\begin{equation}\label{eq:outside}
+ \|P_t b\|_{-s}\le C e^{2Kt}\|b\|_{-s}
+ \quad(t\ge0,\ \supp b\subset\supp(1-\kappa)).
+\end{equation}
+
+\subsection{The two possible weak limits}
+Take $z_j\to z\in\mathcal D$ in Lemma~\ref{lem:retention}. Pass to a subsequence with $b_j\rightharpoonup b$ and $\|b_j\|_{-s}\to l>0$.
+If $b=0$, use \eqref{eq:fixedlower}, \eqref{eq:core} and \eqref{eq:outside} at each fixed integer $n$.
+They imply
+\[
+ l e^{n\re z}\le C e^{n\max\{(1-s)L,2K\}}.
+\]
+Only now let $n\to\infty$. This contradicts \eqref{eq:gap}.
+
+Thus $b\ne0$. It satisfies $L_v b=zb$ and $\diver b=0$.
+Differentiating against smooth tests gives $P_t b=e^{zt}b$.
+Multiplication by $1-\kappa$ commutes with the push, so \eqref{eq:outside} forces $(1-\kappa)b=0$.
+This argument applies to any such ideal solution in the disk, not just a limit.
+For a generalized eigenfield the same conclusion follows after killing the exterior of its eigenfield.
+Section~\ref{sec:tube} now gives $z=z_*$ and $b$ a multiple of $B_*$, and rules out any chain of length two.
+In particular no nonzero limit is possible on $\Gamma$.
+
+\begin{proposition}[Contour bound]\label{prop:contour}
+For some finite $m$, relative $C^m$ neighborhood of $v$, $\eta_0>0$ and $C<\infty$, the resolvent $R(z)=(z-G_{\eta,w})^{-1}$ exists on $\Gamma$ and
+\begin{equation}\label{eq:contour}
+ \|R(z)F\|_{-s}\le C\|F\|_{-s}\qquad (F\in H_\sigma)
+\end{equation}
+in the physical scale, throughout that neighborhood and for $0<\eta<\eta_0$.
+In Theorem~\ref{thm:any} take just $w=v$.
+\end{proposition}
+\begin{proof}
+Otherwise take counterexamples with $m=j$, distance less than $1/j$ in $C^j$, $\eta_j<1/j$ and proposed bound $j$.
+Pass to a subsequence with decreasing diffusivities and convergent contour points.
+A failed inverse gives a solenoidal eigenvector by Lemma~\ref{lem:meromorphic} and \eqref{eq:gradtest}.
+For a failed estimate divide the resolvent output by its order $-s$ norm.
+In both cases we obtain the normalized sequence of Lemma~\ref{lem:retention}, contrary to the preceding exclusion on $\Gamma$.
+\end{proof}
+\section{One initial field for all small resistivities}\label{sec:seed}
+
+Return to the physical scale $V_r$. A growing eigenvalue by itself says nothing about the growth of a prescribed seed.
+We choose one seed whose spectral projection stays away from zero throughout the neighborhood in Proposition~\ref{prop:contour}.
+We can shrink this neighborhood and decrease $\eta_0$ below.
+
+\subsection{Approximating the ideal mode}
+Use the product coordinates of constant volume density in the tube.
+Extend the components of $B_*$ by zero transversely and convolve with a real smooth compactly supported approximate identity of radius $h$, periodic longitudinally.
+Since the support stays away from the collar, the resulting $F_h$ are smooth solenoidal fields supported in a fixed interior tube for small $h$.
+They satisfy
+\begin{equation}\label{eq:mollify}
+ F_h\to B_*,\qquad (z_*-L_v)F_h\to0\quad\text{in }V_{-s}.
+\end{equation}
+Indeed it suffices by interior transfer to prove convergence in the coordinate $H^{-s}$ norm.
+Extend the smooth coefficients of the bracket to a larger flat torus. For a term $a\partial_l$ the commutator with convolution has Fourier matrix
+\[
+ \mathrm i\xi_l\widehat a(\zeta-\xi)\big[p(h\xi)-p(h\zeta)\big],
+\]
+where $p$ is the Schwartz multiplier of the unscaled mollifier.
+If $|\zeta-\xi|\le|\xi|/2$, use the mean value theorem and boundedness of $|y|\nabla p(y)$ along the scaled segment.
+The factor multiplying $\widehat a$ is bounded by $C|\zeta-\xi|$.
+In the other case boundedness of $p$ gives the same estimate.
+The ratio of Sobolev weights costs at most $C(1+|\zeta-\xi|)^s$.
+Smoothness of $a$ gives a summable convolution majorant, so the commutators are uniformly bounded on $H^{-s}$.
+They tend to zero on smooth inputs, hence on every input by density.
+The multiplication terms follow from strong convergence of convolution and boundedness of smooth multiplication. This proves \eqref{eq:mollify}.
+
+\subsection{A nonzero pairing}
+Write $G=G_{\eta,w}$ and define
+\[
+ \Pi=\frac1{2\pi\mathrm i}\int_\Gamma R(z)\,dz.
+\]
+For smooth solenoidal interior data $F$ and $\zeta\notin\Gamma$ we have
+\[
+ R(z)F=\frac{F-R(z)(\zeta-G)F}{z-\zeta}.
+\]
+The residual is solenoidal. The induction term is a codifferential, and the interior Hodge Laplacian commutes with the codifferential on these data.
+For $\zeta=z_*$ and $F=F_h$, integrate and use \eqref{eq:contour} to get
+\begin{equation}\label{eq:project}
+ \|\Pi F_h-F_h\|_{-s}\le
+ \frac{|\Gamma| C}{2\pi\operatorname{dist}(z_*,\Gamma)}\|(z_*-G)F_h\|_{-s}.
+\end{equation}
+For the real construction use a real $B_*$ and put $H_h=F_h$.
+For the oscillatory construction the conjugate root lies outside the disk since $\lambda=2\pi k$ and $r_0<1/4$.
+With $\zeta=\overline{z_*}$ and $F=\overline{F_h}$ the free integral vanishes.
+Thus the corresponding estimate bounds $\|\Pi\overline{F_h}\|_{-s}$ by a constant times the conjugate residual norm.
+In this case put $H_h=F_h+\overline{F_h}$.
+
+Choose a smooth interior test field $\psi$ in the tube with $\langle B_*,\psi\rangle\ne0$.
+First fix $h$ sufficiently small using \eqref{eq:mollify} for the ideal residuals and the pairing with $F_h$.
+Then make $\eta\mathcal A F_h+(L_v-L_w)F_h$ small in $H$ by decreasing $\eta_0$ and shrinking the neighborhood, controlling at least one derivative of $w$.
+Do the same for conjugate data. By \eqref{eq:project} and duality we can thus ensure
+\begin{equation}\label{eq:pair}
+ |(\Pi H_h,\psi)|\ge\tfrac12|\langle B_*,\psi\rangle|>0.
+\end{equation}
+For the three bounded models take the worst constants and intersect the neighborhoods. Choose $h$ small enough for all three before fixing it.
+Likewise use both complexes for Theorem~\ref{thm:any}, with $w=v$.
+Normalize the nonzero real $H_h$ once in $H$ and call it $B_0$.
+The norm of this compactly supported input does not depend on the wall.
+The pairing gives $\|\Pi B_0\|_{-s}\ge c_0>0$. In particular the resolvent has a pole inside $\Gamma$, hence a solenoidal growing eigenmode.
+
+\subsection{A lower bound at every time}
+For $t\ge0$ we have
+\[
+ \Pi B_0=\frac1{2\pi\mathrm i}\int_\Gamma e^{-tz} R(z)S_{\eta,w}(t)B_0\,dz.
+\]
+Since $B_0\in D(G)$, we can differentiate under the integral sign.
+The new integrand $-e^{-tz}S_{\eta,w}(t)B_0$ is entire, so the derivative vanishes.
+Evaluate at zero. The evolution stays solenoidal, so the contour bound gives
+\begin{equation}\label{eq:alltime}
+ \|S_{\eta,w}(t)B_0\|_H\ge\|S_{\eta,w}(t)B_0\|_{-s}
+ \ge\frac{2\pi c_0}{|\Gamma| C}\,e^{m_*t}.
+\end{equation}
+By \eqref{eq:gap} we can choose $a$ strictly between $\max\{A,(1-\eps)\Lambda(v)\}$ and $m_*$.
+Every enclosed eigenvalue has real part greater than $a$.
+
+\subsection{Multiplicity}
+We prove that the enclosed spectral subspace has dimension one uniformly after a further reduction of the neighborhood and threshold.
+First we give the operator details needed for this assertion.
+Lemma~\ref{lem:meromorphic} and compactness give finitely many poles inside $\Gamma$ with finite-rank residues. Thus $\Pi$ has finite rank.
+The identity $GR(z)=zR(z)-1$ permits integration in the graph norm and gives
+\begin{equation}\label{eq:restricted}
+ G\Pi=\frac1{2\pi\mathrm i}\int_\Gamma zR(z)\,dz.
+\end{equation}
+On $D(G)$ we have $G\Pi=\Pi G$.
+Integrate $R(z)R(w')=(R(w')-R(z))/(z-w')$ on two nearby nested contours with $z$ on the outer one.
+Integrating the first term in $z$ and the second in $w'$ gives $\Pi^2=\Pi$.
+The range is therefore invariant.
+On a generalized eigenvector at $\lambda$ the resolvent is the finite sum of $(G-\lambda)^j/(z-\lambda)^{j+1}$ applied to the vector, up to nilpotence.
+Its integral acts as identity for $\lambda$ inside and as zero for $\lambda$ outside.
+Applying this also to the finite-dimensional restriction to the range shows that the range is exactly the sum of the enclosed generalized eigenspaces.
+They are solenoidal by induction along each chain using \eqref{eq:gradtest}.
+
+If the assertion fails, choose a sequence as in the proof of Proposition~\ref{prop:contour} with spectral subspaces of dimension at least two.
+Choose an invariant two-dimensional subspace and an order $-s$ orthonormal basis starting with an eigenvector, by finite-dimensional triangularization.
+Write
+\[
+ G_j U_j=z_{1j}U_j,\qquad G_j V_j=z_{2j}V_j+c_j U_j.
+\]
+Both eigenvalues tend to $z_*$ by the closed-disk weak limit argument of Section~\ref{sec:escape} applied to eigenvectors.
+Equations \eqref{eq:restricted} and \eqref{eq:contour} give a uniform bound on $|c_j|$.
+Take a subsequence with $c_j\to c$ and simultaneous weak limits $U,V$ after the same interior cutoff as in Lemma~\ref{lem:retention}.
+We know $U\ne0$. For the second vector the forcing is bounded, so \eqref{eq:smallenergy} still gives $\eta_j\|V_j\|_1\to0$.
+Passing to distributions in the cutoff equation gives
+\[
+ (L_v-z_*)V=cU.
+\]
+Off $\supp v$ the field $U$ vanishes, hence so does $V$. Near $\supp v$ the cutoff equals one. Thus $V$ is solenoidal.
+If $c\ne0$ we obtain the forbidden chain. Consequently $c=0$.
+
+Now both sequences are approximate eigenvectors at $z_*$. Their limits are collinear.
+Choose fixed complex coefficients of squared moduli summing to one that cancel these limits.
+The same combination of the original vectors has norm one by orthonormality and residual tending to zero in order $-s$.
+Its localized weak limit vanishes, contradicting Section~\ref{sec:escape}.
+This proves algebraic simplicity. In the real construction complex conjugation preserves the disk and the operator, so the unique eigenvalue is real.
+For fixed $v$ convergence to $z_*$ follows from the same closed-disk argument.
+This proves Theorems~\ref{thm:main} and~\ref{thm:any}.
+
+\subsection{Changing the conductor after fixing the pair}
+Choose the pair in Corollary~\ref{cor:ball} by the whole-space construction, with both supports and the test $\psi$ strictly inside the prescribed ball.
+Fix a smooth conductor containing its closure and fix one wall condition.
+Proposition~\ref{prop:contour} applies in this conductor, but its constant can differ from the whole-space one.
+We must not choose $h$ again.
+
+Fix $z\in\Gamma$. For $\eta_j\downarrow0$ and $w_j\to v$ smoothly, the outputs $R_j(z)B_0$ are bounded at order $-s$ in this conductor.
+By \eqref{eq:smallenergy}, $\eta_j$ times their form norms tends to zero.
+Use an interior cutoff equal to one near the closed ball. Its product with the output is bounded in $H^{-s}$ on a common flat torus by interior transfer.
+In \eqref{eq:cuterror} the first term equals $B_0$, not zero. The second tends to zero by smooth convergence on the cutoff transition.
+The last tends to zero by \eqref{eq:smallenergy}. Thus any localized weak limit $b$ satisfies
+\[
+ (z-L_v)b=B_0,\qquad \diver b=0.
+\]
+Indeed $z\ne0$, so the equation gives $b=0$ off $\supp v\cup\supp B_0$.
+The cutoff preserves divergence near both supports.
+All such limits can be compared on one flat torus by extension from inside the ball.
+The difference of any two, including one from free space, solves the homogeneous equation on that torus.
+By \eqref{eq:outside} its exterior component vanishes, and the return equation \eqref{eq:return} has no nonzero fixed vector on $\Gamma$.
+Hence the scalar pairing with $\psi$ converges to the same value in each setting, by weak subsequence compactness and uniqueness.
+
+The uniform contour bound in each fixed setting permits dominated convergence in the integral for $(\Pi B_0,\psi)$.
+The free-space lower bound from \eqref{eq:pair} after normalization survives in the limit.
+Half that bound holds for all sufficiently small $\eta$ and nearby velocities in the chosen conductor, by the diagonal contradiction of Proposition~\ref{prop:contour}.
+Thus \eqref{eq:alltime} applies with constants allowed to depend on the conductor.
+
+\subsection{Measuring only inside a round ball}
+Rescale the conductor to the unit ball. The solution $B$ lies in $H^1(\R^3)$ at positive times and the seed does also.
+It is globally solenoidal and curl-free outside.
+Reflect its exterior one-form by inversion $I(x)=x/|x|^2$. Set $C=B$ outside and $C=DI^{\mathsf T}(B\circ I)$ inside.
+Since $DI$ is $|x|^{-2}$ times an orthogonal reflection,
+\[
+ \|C\|_{\rm in}^2=\int_{|y|>1}|y|^{-2}|B(y)|^2\,dy\le\|B\|_{\rm out}^2.
+\]
+Here both norms are $L^2$ norms. The pullback is closed on interior annuli by smooth approximation and the chain rule.
+Tangential traces agree at radius one since $DI$ fixes tangent vectors there. Integration by parts cancels the surface terms in the curl.
+There is no contribution at the center. A cutoff changing from zero to one between radii $h$ and $2h$ has gradient of $L^2$ norm $O(h^{1/2})$.
+The error against a smooth test is bounded by that norm times the local $L^2$ norm of $C$ and the test supremum.
+Thus $\curl C=0$ globally. Plancherel gives $(B,C)=0$ because their transforms are perpendicular and parallel to the frequency, respectively.
+It follows that
+\[
+ \|B\|_{\rm out}^2=-(B,C)_{\rm in}\le\|B\|_{\rm in}\|B\|_{\rm out}.
+\]
+The total norm is at most $\sqrt2$ times the interior norm. This proves Corollary~\ref{cor:ball}.
+\section{The cost of stretching}
+
+\begin{proof}[Proof of Proposition~\ref{prop:upper}]
+On a fixed interval $[0,T]$ transport the field at each time to the end of the interval by the ideal flow.
+Only diffusion then changes the transported field. It need not decrease its norm, but the possible increase costs a factor that tends to one.
+
+Let $P_t$ denote pushforward of vector fields by $\Phi_t$, with the identity in the vacuum.
+It acts on the full space $H$ of Section~\ref{sec:forms}. Indeed it preserves $V$ and is bounded in $L^2$ by change of variables.
+It also preserves $D(\mathcal A)$. On a closed manifold this follows from $H^2$ regularity.
+In the other cases $P_t u-u$ for $u\in D(\mathcal A)$ has compact interior support and belongs to $H^2$ by interior regularity.
+Such fields are in $D(\mathcal A)$ by integration by parts.
+
+For $0\le b\le T$ we claim that
+\begin{equation}\label{eq:physicalpush}
+ D_b=P_b\mathcal A P_{-b},\qquad
+ \re(D_b u,u)_H\ge -C_T\|u\|_H^2\quad(u\in D(\mathcal A)).
+\end{equation}
+In the interior the principal symbol is a positive definite quadratic form in the covector times the identity.
+Indeed the change of coordinates transforms the metric, and the two fiber maps cancel in the highest derivatives.
+On compact interior sets ellipticity is uniform in $b$, and all coefficients and their first derivatives are bounded.
+Write the second derivatives in divergence form with the metric connection.
+For fields supported on such a set, integration by parts gives a lower bound
+\[
+ c_T\|\nabla u\|_2^2-C_T\|u\|_2\big(\|\nabla u\|_2+\|u\|_2\big).
+\]
+This proves the claim there and also on a closed manifold.
+
+At a wall we do not need a local formula for the diffusion operator.
+Take real $\chi_1,\chi_2$ with $\chi_1^2+\chi_2^2=1$, equal to $(1,0)$ near $\supp v$ and $(0,1)$ off a compact interior set.
+Use the cosine and sine of a smooth angle. Both multipliers preserve $D(\mathcal A)$ since each differs from a constant by an interior cutoff.
+The commutator $[\mathcal A,\chi_i]$ is the usual interior first-order expression, by integration by parts on the cutoff term.
+Its coefficients vanish near $\supp v$, where the cutoffs are constant.
+Thus $P_b$ commutes with the cutoffs, and conjugation leaves the commutator unchanged.
+Consequently
+\[
+ 2\Big(\sum_i\chi_iD_b\chi_i-D_b\Big)
+ =\sum_i[\chi_i,[\mathcal A,\chi_i]]
+\]
+is bounded on $H$, since the right side has order zero and interior support.
+Also $D_b\chi_2 u=\mathcal A\chi_2 u$. Both $\chi_2 u$ and $\mathcal A\chi_2 u$ vanish near the moving region by the interior formula.
+Use positivity on this term and the interior bound on $\chi_1 u$ to obtain \eqref{eq:physicalpush}.
+The same argument works in free space.
+
+For solenoidal $B\in H$ set $U(t)=P_{T-t}S_{\eta,v}(t)B$.
+At positive times the semigroup takes values in $D(\mathcal A)$.
+On this domain $\partial_b P_b u=P_b(-[v,u])$ in $H$, by the flow formula and local $H^1$ approximation on the moving region.
+This derivative cancels the ideal part of the induction equation, so $U'=-\eta D_{T-t}U$.
+Apply \eqref{eq:physicalpush} to the derivative of $\|U\|_H^2$ and use continuity at zero.
+Volume preservation gives $\|P_T\|\le\sup_x\|D\Phi_T(x)\|$, since the supremum is at least one by the determinant condition.
+We obtain on solenoidal fields
+\begin{equation}\label{eq:block}
+ \|S_{\eta,v}(T)\|_{2\to2}\le e^{\eta C_T T}\sup_x\|D\Phi_T(x)\|.
+\end{equation}
+Iterate on complete intervals of length $T$. On the remaining interval the direct energy estimate costs at most $\exp(T\|\operatorname{sym}\nabla v\|_\infty)$.
+Take the upper logarithmic rate in time and then the upper limit as $\eta\downarrow0$.
+The result is at most $T^{-1}\log\sup_x\|D\Phi_T(x)\|$. Now let $T\to\infty$.
+The lower bound \eqref{eq:amp} for the ball examples exceeds $(1-\eps)\Lambda^+(v)$ in exponential rate, for arbitrarily small $\eps$.
+This proves sharpness.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:entropy}]
+We first compare entropy with two-sided stretching. Put $f=\Phi_1$ and fix an integer $n\ge1$.
+For sufficiently small $r$, the image under $f^n$ of each radius-$r$ ball lies in a translated derivative ellipsoid enlarged by a radius-$r$ ball.
+This follows in Euclidean lifts from uniform continuity of $Df^n$. The threshold for $r$ can depend on $n$.
+If $\sigma_1\ge\sigma_2\ge\sigma_3$ are the singular values at the center, the enclosing box has sides $2r(1+\sigma_i)$.
+Cubes of side $r$ fit inside balls of radius $r$. Thus the number of such balls needed is at most
+\[
+ C\prod_i\max(1,\sigma_i)=C\max(\sigma_1,\sigma_3^{-1})
+ \le C M_n,\qquad M_n=\max_{\pm}\sup_x\|Df^{\pm n}(x)\|.
+\]
+Here $C$ is absolute and the equality uses $\prod_i\sigma_i=1$.
+
+Start with $N_r$ balls covering the torus and repeat this covering of each image for $j$ blocks.
+There are at most $N_r(CM_n)^j$ itineraries. Two points with the same itinerary stay within $2r$ at block times.
+At intermediate times the distance is at most $2r\max_{0\le i<n}\operatorname{Lip}(f^i)$.
+For any separation scale choose $r$ so that this last bound is smaller than the scale.
+Each itinerary then contains at most one member of a separated set over $jn$ iterates.
+Rounding up to a whole block gives the same exponential bound for arbitrary lengths.
+By the separated-set definition, $h(v)\le n^{-1}\log(CM_n)$. Letting $n\to\infty$ gives $h(v)\le\Lambda(v)$.
+
+We next convert growth in negative order to growth in $L^1$.
+Use the velocity and seed of Theorem~\ref{thm:main} and put $B(t)=S_{\eta,v}(t)B_0$, $\delta_0=\eps/12$.
+By \eqref{eq:gap}, \eqref{eq:alltime} and \eqref{eq:block},
+\[
+ \|B(t)\|_{-s}\ge c e^{(1-\delta_0)Lt},\qquad
+ \|B(t)\|_{L^2}\le C e^{(1+\delta_0)Lt}.
+\]
+For the second estimate first fix $T$ with $T^{-1}\log\sup_x\|D\Phi_T(x)\|<(1+\delta_0/2)L$ using \eqref{eq:globalstretch}.
+Then decrease $\eta_0$ so that $\eta_0 C_T<\delta_0 L/2$. The remaining interval costs a fixed factor as before.
+
+Normalize torus volume temporarily. Split the Fourier sum for the squared order $-s$ norm at frequency $R\ge1$.
+Each coefficient is bounded by the $L^1$ norm, and a dyadic shell of radius $r\ge1$ contains at most $Cr^3$ frequencies.
+Summing the weights $(1+|\xi|^2)^{-s}$ below $R$ and using Parseval above it gives
+\[
+ \|B\|_{-s}^2\le C R^{3-2s}\|B\|_{L^1}^2+C R^{-2s}\|B\|_{L^2}^2.
+\]
+Take $R=(\|B\|_{L^2}/\|B\|_{L^1})^{2/3}$ for $B\ne0$. Since $s=1/3$, this yields
+\[
+ \|B\|_{-s}\le C\|B\|_{L^1}^{2/9}\|B\|_{L^2}^{7/9}.
+\]
+Solving for the $L^1$ norm gives the lower exponent $a=(1-8\delta_0)L$.
+It exceeds $L/3>A$ and $(1-\eps)\Lambda(v)\ge(1-\eps)h(v)$.
+The normalized $L^q$ norms dominate the $L^1$ norm. Restoring volume costs a bounded factor uniform for $1\le q\le2$.
+
+Finally use Klapper and Young \cite[Theorem 1, equation (5), and the periodic extension in Section 7]{KY}.
+The diffusivity is spatially constant with magnetic Reynolds number $R_m=\eta^{-1}$.
+For every integer $k\ge2$ the steady velocity is $C^{k+1}$ and the fixed seed is $C^k$, both divergence-free.
+Their estimate for this same pair gives
+\[
+ \limsup_{\eta\downarrow0}\limsup_{n\to\infty,\ n\in\mathbb N}
+ n^{-1}\log\|B(n)\|_{L^1}\le h(v)+\Lambda^+(v)/k.
+\]
+At fixed $\eta$ the continuous-time lower rate cannot exceed the integer-time upper rate.
+Now let $k\to\infty$. This gives the claimed chain of inequalities and in particular $h(v)>0$ for our examples.
+The upper bound applies to every smooth pair, and the examples in a prescribed ball give ratios greater than $1-\eps$.
+\end{proof}
+
+\section*{Acknowledgments}
+This work was produced with material assistance from Beyond, a research system operated by Nth Research Collective.
+Beyond assisted with the construction, the development and checking of the proofs, the literature search and the text.
+The author accepts full responsibility for all mathematical claims and proofs. This preprint has not been peer reviewed.
+
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\begin{thebibliography}{99}
+\bibitem{AE} W. Arendt and A. F. M. ter Elst,
+From forms to semigroups, \arx{1104.1013v1} (2011).
+\bibitem{AZRS} V. I. Arnol'd, Ya. B. Zel'dovich, A. A. Ruzmaikin and D. D. Sokolov,
+A magnetic field in a stationary flow with stretching in Riemannian space,
+\emph{Sov. Phys. JETP} \textbf{54} (1981), 1083--1086.
+\bibitem{BEP} I. Benaroya, A. Enciso and D. Peralta-Salas,
+Generic Anosov flows are kinematic fast dynamos, \arx{2612.37561v1} (2026).
+\bibitem{CL} C. Chicone and Y. Latushkin,
+The geodesic flow generates a fast dynamo: an elementary proof,
+\emph{Proc. Amer. Math. Soc.} \textbf{125} (1997), 3391--3396.
+\bibitem{Alpha} M. Coti Zelati, M. Sorella and D. Villringer,
+Alpha-unstable flows and the fast dynamo problem, \arx{2504.00855} (2025).
+\bibitem{CSVperiodic} M. Coti Zelati, M. Sorella and D. Villringer,
+A fast dynamo on the three-torus, \arx{2603.09861v3} (2026).
+\bibitem{CSVsteady} M. Coti Zelati, M. Sorella and D. Villringer,
+Smooth autonomous fast dynamo action on the three-torus, \arx{2609.04153v2} (2026).
+\bibitem{DFLM} G. Del Nin, D. Faraco, S. Lindberg and F. Mengual,
+Turbulent dynamos on bounded domains and their generalization to the geometric transport equation, \arx{2605.20451v1} (2026).
+\bibitem{Hunter} J. K. Hunter, Notes on partial differential equations,
+\href{https://www.math.ucdavis.edu/~hunter/pdes/ch3.pdf}{Chapter 3} and
+\href{https://www.math.ucdavis.edu/~hunter/pdes/ch4.pdf}{Chapter 4}, University of California, Davis.
+\bibitem{KY} I. Klapper and L.-S. Young,
+Rigorous bounds on the fast dynamo growth rate involving topological entropy,
+\emph{Comm. Math. Phys.} \textbf{173} (1995), 623--646.
+Numbering refers to the \href{https://math.nyu.edu/~lsy/papers/dynamo.pdf}{authors' manuscript}.
+\bibitem{Navarro} V. Navarro-Fern\'andez,
+Exponential growth and decay in the ideal induction equation, \arx{2608.05997v1} (2026).
+\bibitem{Niebel} L. Niebel, A fast dynamo with zero topological entropy, \arx{2608.02586v3} (2026).
+\bibitem{Rowan} K. Rowan, A subsequentially fast dynamo on $\T^3$, \arx{2505.23936} (2025).
+\bibitem{Random} K. Rowan, An AI-discovered smooth random fast dynamo on $\T^3$, \arx{2608.20105v1} (2026).
+\bibitem{SV} M. Sorella and D. Villringer, A limsup fast dynamo on $\T^3$, \arx{2511.23024} (2025).
+\end{thebibliography}
+\end{document}

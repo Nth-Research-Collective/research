@@ -63,6 +63,7 @@ Read the papers. Run the checks. Challenge the results.
 | [Temperature chaos holds for every mixed even p-spin Ising spin glass](projects/spin-glass-temperature-chaos/) | Probability; statistical mechanics; mathematical physics | Preprint | [Publication](https://doi.org/10.5281/zenodo.25662251) · [Paper](projects/spin-glass-temperature-chaos/paper/paper.pdf) |
 | [The product condition does not imply pre-cutoff on 26-regular Cayley graphs](projects/cayley-cutoff/) | Probability; random walks on groups; Markov chain mixing | Preprint | [Publication](https://doi.org/10.5281/zenodo.25671323) · [Paper](projects/cayley-cutoff/paper/paper.pdf) |
 | [A negative answer to the complemented subspace problem for C[0,1]](projects/complemented-subspace-c01/) | Banach space theory; functional analysis | Preprint | [Publication](https://doi.org/10.5281/zenodo.25671392) · [Files](projects/complemented-subspace-c01/paper/) |
+| [Smooth steady fast dynamos in bounded conductors surrounded by vacuum and on every three-manifold](projects/smooth-fast-dynamos/) | Magnetohydrodynamics; dynamo theory; partial differential equations | Preprint | [Publication](https://doi.org/10.5281/zenodo.25672312) · [Paper](projects/smooth-fast-dynamos/paper/paper.pdf) |
 
 ## Beyond
 
