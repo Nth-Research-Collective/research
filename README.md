@@ -71,6 +71,7 @@ Read the papers. Run the checks. Challenge the results.
 | [Sharp confinement asymptotics for fractional Brownian motion in norm balls](projects/fbm-confinement/) | Probability; Gaussian processes | Preprint | [Publication](https://doi.org/10.5281/zenodo.25674582) · [PDF](projects/fbm-confinement/paper/paper.pdf) |
 | [Weak mixing on every small energy surface near a real analytic Liouville elliptic minimum](projects/weak-mixing-equilibrium/) | Dynamical systems; Hamiltonian dynamics | Preprint | [Publication](https://doi.org/10.5281/zenodo.25675655) · [Paper](projects/weak-mixing-equilibrium/paper/) |
 | [The probability of convex position and the number of lattice polytopes in every dimension](projects/parabolic-windows/) | Probability; convex geometry | Preprint | [Publication](https://doi.org/10.5281/zenodo.25675335) · [Paper](projects/parabolic-windows/paper/paper.pdf) |
+| [Finitary isomorphism of finite Bernoulli shifts at the square-root moment](projects/local-moment-transport/) | Ergodic theory; information theory | Preprint | [Publication](https://doi.org/10.5281/zenodo.25677281) · [Paper](projects/local-moment-transport/paper/) |
 
 ## Beyond
 

@@ -1,0 +1,624 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,microtype}
+\usepackage[hidelinks,pdfauthor={Ian D'Ambrosio},pdftitle={Finitary isomorphism of finite Bernoulli shifts at the square-root moment}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\ph}{\varphi}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\VV}{\mathsf V}
+\numberwithin{equation}{section}
+\title[Finitary isomorphism at the square-root moment]{Finitary isomorphism of finite Bernoulli shifts at the square-root moment}
+\author[Ian D'Ambrosio]{Ian D'Ambrosio\\ Nth Research Collective}
+\date{December 27, 2026}
+\begin{document}
+\begin{abstract}
+Two finite-alphabet Bernoulli shifts admit a finitary isomorphism with finite square-root moments of both coding radii exactly when entropy and information variance agree. Harvey and Peres identified the variance obstruction in 2003. We prove sufficiency for any prescribed pair and obtain tails $O(r^{-0.51})$ in both directions. We split the information in a block into short intervals while matching two conditional moments exactly. On each typical piece, only a small specified set of subblocks can still vary. Counting these positions at every spatial resolution lets us compose two codes without assuming independence of their radii.
+\end{abstract}
+\maketitle
+
+\section{The classification}
+Let $p$ be a finite probability vector. Omit zero entries and write $X$ for a letter of law $p$. With natural logarithms put
+\[
+ I_p(i)=-\log p_i,\qquad \HH(p)=\E I_p(X),\qquad \VV(p)=\Var I_p(X).
+\]
+We use the two-sided shift on sequences indexed by $\Z$, with product measure $p^{\Z}$. An isomorphism is an invertible measure-preserving map modulo null sets that commutes with the shift. Its coding radius at an input is the least $r\ge0$ for which the output at zero is essentially constant on the input cylinder $[-r,r]$. Use infinity if no such integer exists. The isomorphism is finitary if the forward and inverse radii $R_+,R_-$ are almost surely finite under their respective input laws.
+
+\begin{theorem}\label{main}
+For any two finite probability vectors $p,q$, there is a finitary isomorphism with $\E\sqrt{R_+}+\E\sqrt{R_-}<\infty$ if and only if
+\[
+                 \HH(p)=\HH(q),\qquad \VV(p)=\VV(q).
+\]
+Under these equalities one isomorphism satisfies
+\[
+           \Prob(R_+>r)+\Prob(R_->r)=O_{p,q}(r^{-0.51}).
+\]
+\end{theorem}
+
+\subsection{Why an extra invariant enters}
+Keane and Smorodinsky \cite{KS} gave the finitary classification by entropy. For a block of length $n$, entropy gives its mean information per letter. The fluctuations typically have order $\sqrt n$. A code with a finite half moment leaves too few letters undetermined at the ends to change fluctuations on this scale. This is the obstruction of Harvey and Peres \cite{HP}.
+
+Gabor \cite[Theorem 0.1]{Gabor} obtains every moment strictly below one half under equal entropy alone. Chen \cite[Theorem A]{Chen} constructs pairs with all moments below one and a prescribed first information-moment discrepancy of order at least three. The prescribed-pair construction in \cite[Section 10]{Chen} treats restricted dyadic pairs with a common auxiliary base. Here the two original bases are arbitrary and we do not augment either shift. We do not claim the optimal tail above the half moment.
+
+\subsection{An example without a common atom size}
+Take six letters of mass $1/8$ and eight of mass $1/32$ on one side. Take one letter of mass $1/4$ and twelve of mass $1/16$ on the other. In units of $\log 2$, the information has the following laws:
+\[
+\begin{array}{c|rrrr}
+ \text{information}&2&3&4&5\\\hline
+ p&0&3/4&0&1/4\\
+ q&1/4&0&3/4&0
+\end{array}
+\]
+Both have mean $7/2$ and variance $3/4$, but their centered third moments have opposite signs. Although no letter masses match, two word masses do:
+\[
+                (1/8)^3(1/32)=(1/16)^3(1/4)=2^{-14}.
+\]
+On each side repeat one letter three times and append a different letter. These words can mark the same random set of positions. We will produce such a match for general bases by going through a third shift.
+
+\subsection{Proof of necessity}
+Let $A,B$ be the two block informations on $[1,n]$ under the isomorphism. The input block forces all but $D$ output letters there. Counting distances from either end gives
+\[
+        \E D\le 2\sum_{j=0}^{n-1}\Prob(R_+>j)=2\E\min(R_+,n).
+\]
+For each input word, the output event fixing the forced letters has at least the probability of that word. By the product output law, $B\le A+D\max I_q$. Finitariness gives $\E D=o(n)$, so $\HH(q)\le\HH(p)$. Apply the inverse to get equality.
+
+Now $\E|B-A|=2\E(B-A)_+\le 2\max I_q\,\E D$. The half moment gives $\E D=o(\sqrt n)$ by dominated convergence, since $\min(R_+,n)/\sqrt n\le\sqrt{R_+}$. Center $A,B$ and divide by $\sqrt n$ to obtain $U,V$. Both have bounded fourth moments. Indeed, with centered letter moments $m_2,m_4$, expansion gives $m_4/n+3(1-1/n)m_2^2$. Thus
+\[
+ \E|U-V|^2\le (\E|U-V|)^{2/3}(\E|U-V|^4)^{1/3}\longrightarrow0.
+\]
+The two second norms therefore agree in the limit. Their squares are the respective letter variances. This proves necessity. Zero variance means uniformity on the support. Equal entropy then gives the same support size. Permuted bases have radius zero, so we henceforth assume positive variance and nonpermuted bases.
+
+\subsection{How to use the two equalities}
+Call a random label \emph{balanced} for two random quantities if its distribution agrees on both sides and, given each label, their first two moments agree. We specify the label by a conditional distribution on each side. It need not yet be a function of the input. Balance lets us condition, combine independent blocks and repeat the same construction.
+
+Here is the problem with using only the sum. Even if the sum of an even number of fair signs is fixed at zero, every position can vary. We need a label that also fixes positions. Our finite construction uses three steps.
+\begin{enumerate}
+\item Split each sum at a grid of cuts. Near each cut, three small transfers of mass correct the discrepancies in mass, mean and second moment. Along a suitable chain of words a short interval of sums allows changes at few positions (Section~\ref{sec:split}).
+\item Apply the split to subblock information (Section~\ref{sec:finite}). To fix the words, compare the probabilities of a whole tuple of subblocks. This lets terms of opposite signs cancel in the log ratio (Sections~4.2 and~4.3).
+\item Use the rank of a fresh word among words of the same probability to make the label almost always unique. The label still records every earlier label. This gives implications from one finite word to another which survive every later step (Section~\ref{sec:rank}).
+\end{enumerate}
+Chen \cite[Section 5.2]{Chen} uses symmetric chains to limit changes of bits. Our chains have binomial rank weights and unequal increments. The common ranks and partial word templates of Nicoara and Popa \cite[Lemma 3.3]{NP} also connect word ranks to fixed positions. Here a fresh rank resolves a conditional label choice without changing the information moments.
+
+The rest of the proof places the finite construction on the integer line. Section~\ref{sec:markers} produces matched markers and shows that conditioning on their locations preserves the two equalities on each gap length. Section~\ref{sec:windows} certifies a finite tree from an input window. The cover estimate in Section~\ref{sec:space} counts the remaining holes at every resolution. It implies that almost every input eventually fixes every output letter. Section~\ref{sec:compose} uses the full estimate to compose two maps through the third shift.
+
+\section{A split that fixes most coordinates}\label{sec:split}
+The estimates use a large fixed even moment. All powers below are exact. We write $\asymp$ for two inequalities up to positive constant factors. Constants in the next proposition can depend on the fixed bounds in its hypotheses. Set
+\[
+                    a=0.4,\qquad P=6\cdot10^9.
+\]
+\begin{prop}\label{split}
+On each of two sides let $S=\sum_i X_i$ be a finite sum of independent centered variables on finite state spaces. The sums have common variance $\sigma^2\asymp K$ and on each side
+\[
+ \sum_i\E|X_i|^3\le C K^{1.01},\qquad
+ \sum_i\E|X_i|^P\le C K^{1+0.15P}.
+\]
+For sufficiently large $K$ and $K^{0.3999}\le w\le C_0 K^a$, there is a balanced label for $S$. One exceptional value has probability at most $K^{-0.12P}$. At each other value both conditional sums lie in a common interval of length $2w$ and have variance at least $w^2/30$. There are $O(1+\sqrt{K\log K}/w)$ labels.
+
+For $w=K^a$ suppose also that at least $cK$ coordinates on each side have two ordered parts of mass at least $c$ each. Their values lie in $[-C,C]$ and the two parts are separated by at least $c$. Fractional masses are allowed. We can then require that each nonexceptional label fixes every coordinate state except for $O(w)$ positions specified by the label on each side. For this version, with $O(K)$ coordinates and at most $D\ge2$ states per coordinate, $\exp(O(K\log(KD)))$ labels suffice instead.
+\end{prop}
+
+\subsection{A moment bound}
+For independent centered $Y_i$ and even $r\ge2$ we use
+\begin{equation}\label{even}
+ \norm{\sum_i Y_i}_r\le C_r\left[\left(\sum_i\E Y_i^2\right)^{1/2}
+                 +\left(\sum_i\E|Y_i|^r\right)^{1/r}\right].
+\end{equation}
+Divide by the bracket, omitting the zero case. The sum of the absolute moments of any integer order between two and $r$ is now at most two, by splitting at one. In the expansion of the $r$th power, group terms by the partition of the $r$ positions into equal indices. Singletons give zero. For a remaining partition, use independence and drop the distinctness restriction after taking absolute values. The contribution is bounded by two to the number of blocks. The number of partitions depends only on $r$.
+
+\subsection{Accuracy needed at a cut}
+Write $\ph$ for the standard normal density, $Z=S/\sigma$ and $T=\sqrt{0.30P\log K}$. A cut at $c$ will use a neighborhood with mass comparable to $w\ph(c/\sigma)/\sigma$. Even near $T\sigma$ we need errors small compared with that mass. We first prove that for $0\le t\le T+1$ and $j=0,1,2$,
+\begin{equation}\label{tails}
+ \left|\E[(Z-t)^j\ind_{Z>t}]-\int_t^\infty(x-t)^j\ph(x)\,dx\right|
+       \le C K^{-0.46}\ph(t).
+\end{equation}
+The same holds for a closed half-line or for $-Z$.
+
+Replace $X_i$ by $Y_i=X_i\ind_{|X_i|\le K^{0.35}}$ and set $Z'=\sum_iY_i/\sigma$. The probability of any deletion is $O(K^{1-0.20P})$. The sum of the deleted absolute moments of order $j=1,2$ is $O(K^{1+0.35j-0.20P})$. Both normalized sums have bounded $P$-norm by \eqref{even}. Indeed the sum of individual $P$th moments after scaling is $O(K^{1-0.35P})$, centering costs at most $2^P$ in these moments, and the deleted mean is negligible. H\"older's inequality on the deletion event bounds the replacement error by $O(K^{-0.18P})$, absorbing powers of $1+T$. This is $o(K^{-0.46}\ph(T+1))$.
+
+Let $L(s)=\log\E e^{sZ'}$. Tilt by $e^{sZ'-L(s)}$ for $|s|\le T+2$. The variables remain independent. Each individual density ratio is at most $\exp(2(T+2)K^{0.35}/\sigma)\le2$. Thus the sum of tilted third absolute centered moments of $Y_i/\sigma$ is $O(K^{-0.49})$. This bounds $|L'''(s)|$ by differentiation. At zero the mean and variance errors are negligible by the deleted moment bounds. For the variance use also that the sum of squared deleted means is at most the square of their absolute sum. Hence
+\[
+ L^{(j)}(s)=(s^2/2)^{(j)}+O((1+T)^3K^{-0.49})\qquad (j=0,1,2).
+\]
+Under tilt $t$ put $U=Z'-t$. In particular
+\[
+ \E_t e^{\pm U}=\exp\big(L(t\pm1)-L(t)\mp t\big)=O(1).
+\]
+This controls both tails and gives a uniform fourth moment even at $t=0$.
+
+\subsection{Normal comparison under the tilt}
+We give a direct estimate so that the uniformity in the summands is explicit. Center the tilted summands and write $v_i,\beta_i$ for their variances and third absolute moments. Put $V=\sum_i v_i=1+o(1)$ and $\beta=\sum_i\beta_i=O(K^{-0.49})$. For their characteristic functions $f_i$, Taylor expansion through order two gives
+\[
+ |f_i(x)-e^{-v_i x^2/2}|\le C\beta_i |x|^3.
+\]
+Here we also expanded the normal characteristic function, using $v_i^{3/2}\le\beta_i$. Applying the expansion to the difference of independent copies gives $|f_i(x)|^2\le1-v_i x^2+C\beta_i|x|^3$. Thus
+\[
+ |f_i(x)|\le\exp(-v_i x^2/2+C\beta_i|x|^3).
+\]
+Telescope the product against the Gaussian product. In each term the other factors have total variance $V-v_i\ge1/2$ since $\max_i v_i\le\beta^{2/3}$. On $|x|\le K^{0.48}$ their combined absolute value is at most $e^{-x^2/8}$ since $\beta K^{0.48}=o(1)$. The product difference is at most $C\beta |x|^3 e^{-x^2/8}$.
+
+Add independent normal noise of standard deviation $\delta=K^{-0.47}$ to $U$ and to a normal of matching mean and variance. The new densities differ uniformly by $O(\beta)+o(K^{-1})$. Indeed, the noise density at $y$ equals
+\[
+ (2\pi)^{-1}\int_{\mathbb R}e^{-ixy-\delta^2 x^2/2}\,dx,
+\]
+by differentiating in $y$ and integrating by parts, with the Gaussian integral at zero. Average this formula over the random translate. The common mean contributes only a phase. Use the product estimate inside the cutoff and the bound two outside, where the integral is $O(\delta^{-1}e^{-K^{0.02}/4})$.
+
+Both smoothed laws have bounded exponential moments at $\pm1$. Integrate the density difference on $[-20\log K,20\log K]$ and bound the tails. The distribution functions differ by $O(\beta\log K+K^{-19})$. Removing the noise costs $O(\delta\log K)+o(K^{-10})$: compare the unsmoothed law to the smoothed one at shifts $\pm\delta\log K$, up to the noise tail. Apply this to both laws and use the bounded normal density. Finally the normal has mean $L'(t)-t$ and variance $L''(t)$. Differentiating its distribution function in location and scale bounds its distance from standard normal by $O((1+T)^3K^{-0.49})$. These bounds apply to left limits as well.
+
+Undo the tilt. The tail expectation for $Z'$ equals
+\[
+ e^{L(t)-t^2}\E_t[U^j e^{-tU}\ind_{U>0}].
+\]
+For the corresponding normal integral the prefactor is $e^{-t^2/2}$ and $U$ inside the expectation is standard normal. The relative prefactor error is $O((1+T)^3K^{-0.49})$. On $[0,20\log K]$ the test has total variation $O(1+\log^2 K)$ including endpoint jumps, by unimodality. Integration by parts bounds the error by this variation times the distribution function bound. Beyond that interval the contribution is $O(K^{-10})$ by the exponential moment and $y^2\le C e^{y/2}$ for $y\ge0$. These estimates prove \eqref{tails}.
+
+\subsection{Three transfers at each cut}\label{cuts}
+Use cuts $c_i=iw$, $i\in\Z$, with $|c_i|\le T\sigma$. About a cut $c$ put $u=(S-c)/w$ and $m_c=w\ph(c/\sigma)/\sigma$. On each fixed bounded range of $u$, the two measures divided by $m_c$ converge to length uniformly on subintervals. Indeed \eqref{tails} bounds both endpoint errors, and $(T+1)w/\sigma=o(1)$ controls relative changes in the normal density.
+
+For $j=0,1,2$ the difference of the integrals of $u^j$ to the left of $c$ is at most
+\[
+ C(\sigma/w)^j K^{-0.46}\ph(c/\sigma)=o(m_c).
+\]
+Use the shorter tail, reflecting on the left, since total moments match. The worst ratio is $O(K^{0.3003-0.46})$. The mass beyond the two extreme cuts, including their overlaps below, is at most $K^{-0.14P}$ by \eqref{tails} at $T-O(w/\sigma)$ and the Gaussian tail bound.
+
+Put $\rho=1/20$. Replace the indicator to the left of each cut by a ramp decreasing linearly from one to zero on $[-\rho,\rho]$ in cut coordinates. Differences of consecutive ramps allocate the interior bins. Allocate both remaining tails to the exceptional label. The three cumulative errors remain $o(m_c)$: the difference from the hard test has bounded variation on the overlap.
+
+On the first side we can make any prescribed $o(m_c)$ changes to the three cumulative moments. Choose three disjoint intervals of equal small fixed length about $-\rho/3,0,\rho/3$ inside $[-\rho/2,\rho/2]$. The three columns of integrals of $(1,u,u^2)^t$, divided by $m_c$, tend to an invertible matrix. Subtracting the common within-interval variance times row one from row three gives a scaled Vandermonde matrix. Solve for constant changes of the ramp on these intervals. They are uniformly $o(1)$, whereas the ramp there lies between $1/4$ and $3/4$. Distinct overlaps are disjoint. The proof works also on any designated submeasure with the same interval limits.
+
+For the scalar assertion of Proposition~\ref{split}, correct each cumulative error to zero. Equality at consecutive cuts implies equality of integrals of all quadratics on the bin, by changing polynomial basis and subtracting. The exception is balanced by subtraction from the total. In units of $w$ about the bin midpoint, the conditional moments through degree four converge uniformly to those of
+\begin{equation}\label{density}
+          b_0(u)=\frac{1}{2\rho}\int_{-\rho}^{\rho}\ind_{|u-v|\le1/2}\,dv.
+\end{equation}
+Indeed this is the ramp difference, and the interval estimate integrates bounded polynomial tests against it on its compact support. The corrections are uniformly $o(1)$. This density has variance $1/12+\rho^2/3$ and support width $1+2\rho<2$. Counting bins proves the scalar label bound.
+
+\subsection{Chains with unequal increments}
+For the coordinate assertion return to the \emph{uncorrected} ramps. On each side choose a number comparable to $K$ of the separated coordinates. From each of the two indicated parts extract mass $c'$ with $0<c'<\min(c,1/4)$, where $c$ now denotes the separation constant. Activate each chosen coordinate independently with probability $2c'$. If active, sample one state from each normalized extracted part independently and select between them by a fair sign. Otherwise sample from the normalized remainder. Sample the other coordinates directly. This restores the original product law.
+
+We generate the signs in a particular order. With $m$ active pairs, take a uniform permutation $\pi$ of their indices and independently $J\sim\mathrm{Bin}(m,1/2)$. Choose the upper states at the first $J$ indices. Each specific subset of size $j$ has probability $\Prob(J=j)/\binom mj=2^{-m}$. A \emph{chain} records everything except $J$. Its sums at ranks $j=0,\ldots,m$ are
+\[
+          s_j=s_0+\sum_{i=1}^j d_{\pi(i)},\qquad c\le d_i\le 2C.
+\]
+Between any two ranks only the intervening positions change.
+
+For use here, a sum of $l$ successive conditionally mean-zero differences bounded in absolute value by $B$ has two-sided tail at $x>0$ at most $2e^{-x^2/(2lB^2)}$. Convex interpolation at $\pm B$ bounds each conditional exponential moment by $\cosh(\lambda B)\le e^{\lambda^2 B^2/2}$. Iterate and take $\lambda=x/(lB^2)$ for either sign.
+
+This estimate applies to the deviation of a length-$l$ permutation interval sum from $l\bar d$, with $\bar d$ the population mean and $B=2C$. Expose that interval first and take successive conditional expectations of its final sum. If $r>1$ entries and $h$ draws remain, the increment equals $(r-h)/(r-1)$ times the draw minus the remaining mean, with the factor applied to the difference. At $r=1$ it is zero.
+
+Discard chains with $m<c''K$, where $c''$ is less than half the lower bound for $\E m/K$. Also discard chains where some consecutive interval of length $l\le Aw$, $A=20(1+1/c)$, deviates by more than $w^{3/4}$. The estimate above and a union bound give total probability
+\[
+       O(e^{-c_1K}+K^2 e^{-c_2\sqrt w})=O(K^{-2P}).
+\]
+Take $H=C_P\sqrt{K\log K}$ so that $\Prob(|J-m/2|>H/2\mid m)\le K^{-3P}$ for all $m=O(K)$ under consideration.
+
+On a surviving chain keep an interior bin only if its whole expanded support lies between the first and last sums of ranks $|j-m/2|\le H$. The expansion adds $\rho w$ at each end. Any rank within $H/2$ of the center has room at least $c(H/2-2)$ in sum on either side. This exceeds two expanded widths for large $K$. Hence every bin incident on this rank survives. Send lost bin assignments to the exception. The total mass lost on each side is $O(K^{-2P})$. At an overlap the same bound holds for omitted \emph{raw} mass if we require both incident interior bins to survive, or the only one at an end.
+
+\subsection{Uniform estimates even for rare chains}
+In a retained expanded bin, a subinterval of length $l$ contains
+\[
+                      l/\bar d+O(1+w^{3/4})
+\]
+ranks. Indeed, the step count between its extreme ranks is at most $(1+2\rho)w/c$. Apply the permutation estimate there and use endpoint gaps at most $2C$. If no rank occurs, the length is at most $2C$. The adjacent binomial weight ratio is $(m-j)/(j+1)=1+O(\sqrt{\log K/K})$. Across $O(w)$ steps its accumulated factor is $1+o(1)$.
+
+Consequently the raw rank law restricted to the expanded bin and normalized there converges uniformly on rescaled intervals to normalized length. Weighting by the ramp difference gives the moment limit \eqref{density} through order four. In particular if $B$ is the raw mass of this chain in the expanded bin, its assigned mass divided by $B$ tends uniformly to $1/(1+2\rho)$.
+
+\subsection{Repair after the discards}
+Index interior bins by their left cuts. Use the common polynomial basis $(1,S,S^2)$. Let $e_i$ be the original first-minus-second cumulative ramp error at cut $i$. Let $l_j$ be the vector lost on the first side minus that lost on the second from bin $j$. On the first side increase the allocation to the left at cut $i$ by the signed vector
+\[
+                  \Delta_i=-e_i+\sum_{j<i}l_j.
+\]
+Indeed bin $i$ has remaining discrepancy $e_{i+1}-e_i-l_i$ and receives $\Delta_{i+1}-\Delta_i$. At either outside cut the other recipient is the exception.
+
+In coordinates about the current cut the cumulative loss is $O(K^{-2P}(1+T\sigma/w)^2)$, since every lost assignment was interior. This is $o(m_c)$ even at the extreme cuts, where $m_c\ge c_3K^{-0.1-0.15P}$. The error $e_i$ is already $o(m_c)$ in these coordinates. Use the transfers of Section~\ref{cuts} only on chains retaining all incident interior bins. The omitted raw mass bound leaves the same invertible limit for the three columns. The transfers preserve nonnegativity and change no unavailable assignment.
+
+If the largest absolute ramp change is $\epsilon_K=o(1)$, the total absolute change on the chain piece above is at most $2\epsilon_K B$. The lower bound relative to $B$, not to the whole bin, now gives an $o(1)$ change after normalization, uniformly over all pieces. Thus their fourth and lower moment limits persist. Both tails and all discards, with the endpoint transfers, have matching moments by subtraction. Their common mass is at most $K^{-0.12P}$ by the tail and loss bounds, since endpoint transfers stay in the outer overlaps.
+
+\subsection{Reveal both chains without losing balance}
+The corrected bin is balanced as a whole. Conditioning on the two chain names without changing their laws need not preserve balance. We give an exact adjustment.
+
+Normalize the bin to mass one. Write $\alpha_i,\beta_j$ for the respective chain probabilities and $\mu_i,\nu_j$ for the conditional rank laws. Omit zero weights. In midpoint coordinates $u$ let $v=(u,u^2)^t$. Denote its means by $r_i,s_j$, its covariance matrices by $A_i,B_j$, and its common aggregate mean by $r$. All means converge uniformly to the same vector. The covariance matrices have uniformly bounded inverses by the fourth moment limits: no nonconstant quadratic is constant on an interval.
+
+Assign label $(i,j)$ with probability $\alpha_i\beta_j$. On the two sides respectively, give this label the laws
+\[
+ [1+(s_j-r)^t A_i^{-1}(v-r_i)]\,d\mu_i,\qquad
+ [1+(r_i-r)^t B_j^{-1}(v-s_j)]\,d\nu_j.
+\]
+Both factors are $1+o(1)$ uniformly, by bounded support. They integrate to one. Integration against $v$ gives $r_i+s_j-r$ on both sides by the covariance identity. Averaging over the opposite index restores each conditional rank law exactly. The variance in $u$ still exceeds $1/30$ for large $K$.
+
+The label includes the bin. On each specified chain only $O(w)$ positions can vary, since all its permitted ranks lie within that many steps. Each chain name uses at most two states and one activation bit per coordinate, and one permutation. Multiplying the two counts and including the bin gives $\exp(O(K\log(KD)))$ names. Marginalize the auxiliary choices and divide by each positive input atom to obtain kernels. This proves Proposition~\ref{split}.\hfill$\square$
+
+\section{A finite hierarchy of words}\label{sec:finite}
+We next turn the statement about states into a statement about words. A \emph{site} can itself be a whole string. Later we use one ordered list of sites for each positive gap length $m$. Here fix $m\ge1$. Assume independent sites, identically distributed on each side, with matching entropy and information variance. Suppose the following bounds hold on both sides with constants $c,C>0$ independent of $m$:
+\begin{enumerate}
+\item The largest atom is at most $1-c$, the information is at most $C(m+1)$, and its variance is at least $c$.
+\item The information of a word on $l$ sites takes at most $(2+l(m+1))^C$ values.
+\end{enumerate}
+
+\subsection{Scales and reserves}
+The following choices leave slack at three comparisons: information width, cost of a label, and available fresh information.
+\begin{center}
+\begin{tabular}{@{}lll@{}}\toprule
+Parameter & Value & Role \\\midrule
+$a$ & $0.4$ & exponent for information width\\
+$d$ & $0.415$ & exponent for label cost\\
+$b$ & $0.43$ & exponent for sites in reserve\\
+$P$ & $6\cdot10^9$ & moment order\\
+$M$ & $10^6$ & exponent for failure probabilities\\
+$N_0$ & $\lceil C_0(m+1)^{C_0}\rceil$ & initial scale\\
+$N_{j+1}$ & $\lceil N_j^{1.005}\rceil$ & next scale\\\bottomrule
+\end{tabular}
+\end{center}
+Choose $C_0$ sufficiently large in terms of the two site bounds and the fixed exponents. We give the estimates determining this choice below. Consider any finite tree of nested consecutive intervals, called nodes, of lengths in $[N_j,4N_j]$ at level $j$. Children partition their parent. Choose this tree without looking at the site contents. At a parent write
+\[
+       n=N_j,\quad t=N_{j-1},\quad K=n/t,\qquad n^{0.0049}\le K\le n^{0.0051}.
+\]
+The bounds follow from $1-1/1.005=1/201$ for sufficiently large $N_0$. There are between $K/4$ and $4K$ children.
+
+At scale $n$ reserve the first $\lceil n^b\rceil$ available sites. At the bottom all sites are available. At a parent only the child reserves are available, in their original order. Process the other available sites now. At a parent call these newly processed sites \emph{fresh}. Their number $L$ satisfies
+\begin{equation}\label{fresh}
+           c_1 n^b\le L\le C_1 Kt^b\le n^{0.435}.
+\end{equation}
+Indeed $Kt^b=n^b K^{1-b}$, so the child reserves more than supply the parent reserve. The processed word at a parent consists of all processed child words and its fresh word.
+
+\subsection{The induction statement}
+Let $I$ be the negative logarithm of the \emph{original product probability} of the processed word $x$. It is additive and does not include any label cost. At each node we construct a joint law of $x$ and a finite label $h$ on each side. Write
+\[
+ \mu_h=\E[I\mid h],\quad Z=I-\mu_h,\quad f(x,h)=\Prob(h\mid x),\quad S=-\log f(x,h).
+\]
+The letter $S$ now denotes label cost. Evaluate it only on positive pairs. A word \emph{permits} a label if $f(x,h)>0$.
+
+\begin{prop}\label{tree}
+The processed word has its original product law and the label is balanced for $I$. Each label records the child labels, hence all descendant labels. At each node the label specifies whether it is good. Uniformly in the tree, on both sides,
+\begin{equation}\label{induction}
+ \norm{Z}_P\le10n^a,\qquad \Prob(\text{bad label})\le n^{-M},\qquad \norm{S}_P\le n^d.
+\end{equation}
+Given a good label, both information ranges lie in a common interval of length $2n^a$ and each conditional variance is at least $n^{2a}/30$.
+
+At an internal node a good label fixes the processed words of all children on each side except for a common specified set of at most $C_2 K^a$ children. Every positive pair projects to positive child pairs, even at bad labels. Each child pair has its original joint law after averaging. At internal nodes,
+\[
+       \Prob(x\text{ permits more than one label})\le n^{-M},\qquad \norm{S}_2\le1.
+\]
+\end{prop}
+
+We prove the information bounds here and the word and cost assertions in Section~\ref{sec:rank}. In the construction we first choose child labels, then split the information states, then fix words. Only the last step uses the rank of a fresh word.
+
+\subsection{Two estimates for rare events}
+Consider a law on at most $D$ atoms. The total mass of atoms smaller than $e^{-v}/D$ is at most $e^{-v}$ for $v\ge0$. Thus the self-information has $P$-norm at most $\log D+C_P$. The same bound holds conditionally for a uniform support bound.
+
+Suppose independent centered $Y_i$ satisfy $\sum_i\E|Y_i|^P+\sum_i\E Y_i^2\le CK$. For any event $A$ of probability at most $2K^{-0.12P}$, even with additional randomness,
+\begin{equation}\label{rare}
+              \E\left[\left|\sum_i Y_i\right|^P\ind_A\right]=o(K^{aP}).
+\end{equation}
+Split each variable at absolute value $\sqrt K$ and center the two parts separately. The small parts have summed variance $O(K)$ and summed absolute $10P$th moments $O_P(K^{5P})$ by boundedness and the second moments. By \eqref{even} their sum has $10P$-norm $O_P(\sqrt K)$. H\"older bounds its contribution on $A$ by $O_P(K^{(0.5-0.108)P})$. The large parts have summed variance $O(K^{2-P/2})$ and summed absolute $P$th moments $O_P(K)$. Their sum contributes $O_P(K)$ by \eqref{even} even without the event. Both estimates give \eqref{rare} after absorbing the fixed factor $2^{P-1}$.
+
+\subsection{Bottom nodes}
+Let $s$ be the single-site information standard deviation. By increasing $C_0$ we have $\sqrt c\le s\le n^{0.0001}$ and $C(m+1)/s\le n^{0.0001}$. Apply the scalar part of Proposition~\ref{split} with $K=n$ to the centered site informations divided by $s$. There are between $n/2$ and $4n$ summands of variance one. Their absolute third moments sum to $O(n^{1.0001})$, by the bound on each summand and its variance. Their $P$th moments sum to $O(n^{1+0.0001P})$. Use $w=n^a/s$, in the permitted range. Rescaling gives precisely the good range and variance asserted in Proposition~\ref{tree}.
+
+Use the bin or the exception as label. The polynomial label count gives $\norm{S}_P=O_P(\log n)$ conditionally on every word. For $Y=I-\E I$, \eqref{even} gives $\norm{Y}_{10P}\le C_P n^{0.5001}$. On the exceptional event, H\"older thus bounds its $P$th moment contribution by $O_P(n^{0.3921P})$. Centering on labels costs at most $2^P$ by Jensen's inequality, since the event is a union of labels. On good labels $|Z|\le2n^a$. These estimates prove \eqref{induction} at the bottom.
+
+\subsection{The parent environment}
+Draw independent child pairs $(x_i,h_i)$ and an independent fresh word. Condition on the vector $e=(h_i)$, called the environment. It has the same distribution on both sides. Use the child informations $I_i$ and the fresh information $I_f$ as states. Their scalar values for the split are
+\[
+         (I_i-\mu_{h_i})/t^a,\qquad (I_f-\E I_f)/t^a.
+\]
+These variables are conditionally independent and centered. Their summed conditional variances agree. The fresh variable has bounded $P$-norm by \eqref{even} and \eqref{fresh}, since
+\[
+ \norm{I_f-\E I_f}_P\le C_P(m+1)\sqrt L,\qquad t^a\ge n^{0.9949a}.
+\]
+Each scaled child variable has unconditional $P$-norm at most 10.
+
+Except on environments of probability at most $K^{-0.14P}$, the following conditions hold on both sides:
+\begin{enumerate}
+\item At least half the child labels are good. For $r$ children failure costs at most $2^r t^{-Mr/2}$ by independence.
+\item The sum of conditional third absolute moments is at most a fixed multiple of $K$. Each child moment has bounded $P/3$-norm by Jensen's inequality. They are independent functions of the child labels. Their centered sum has $P/3$-norm $O_P(\sqrt K)$ by \eqref{even}. Markov's inequality gives failure probability $O_P(K^{-P/6})$ for a sufficiently large fixed multiple.
+\item The sum of conditional $P$th moments is at most $K^{1+0.15P}$. Averaging and applying Markov's inequality costs $O_P(K^{-0.15P})$.
+\end{enumerate}
+The sums include the fresh variable. These bounds give total variance comparable to $K$ by the good children and H\"older's inequality. A good child value lies in $[-2,2]$ with variance at least $1/30$. Two independent copies differ in mean square by at least $1/15$. Their distance is at least $1/5$ with probability at least $(1/15-1/25)/16$. Partition $[-2,2]$ into fixed cells of length at most $1/20$. Some ordered cell pair at distance at least $1/10$ has product mass bounded below by a fixed positive constant.
+
+\subsection{The information label}
+Apply the coordinate version of Proposition~\ref{split} in each satisfactory environment, obtaining a label $l$. Else use a constant exceptional label. Record $e$ too. A label is bad if its environment failed or the split returned the exception. Its probability is at most $2K^{-0.12P}\le n^{-M}$ since $0.0049\cdot0.12P>M$. The shift to uncentered information is common given $e$. This preserves balance, and $t^aK^a=n^a$ gives the good range and variance.
+
+Before conditioning on $e$, the scaled centered inputs are independent. Apply \eqref{rare} to their sum on the bad event. Centering this sum given $(e,l)$ there costs at most $2^P$ in the moment. Multiplying by $t^{aP}$ gives $o(n^{aP})$. Together with $|Z|\le2n^a$ on good labels this closes the bound with the same constant 10. The refinements below preserve the conditional information laws.
+
+The state count per child or fresh word is at most $(2+4n(m+1))^C$. Hence $l$ has at most $\exp(C'K\log n)$ choices at any environment. The conditional cost $-\log\Prob(l\mid e,\text{states})$ has $P$-norm $O_P(K\log n)$. This does not yet cover the cost of fixing actual words.
+
+\section{From information to letters}\label{sec:rank}
+Two words can have equal information and disagree everywhere. We want to specify the actual words on both sides. We do this before using the fresh word, except for its information value.
+
+\subsection{An interval comparison}
+Represent two finite laws by partitions of $[0,1)$ into intervals of their atom masses, in fixed orders. Sample a uniform point. Write $p_1,p_2$ for the lengths of its two intervals and $v$ for the length of their intersection. Then
+\begin{equation}\label{interval}
+     T_0=\log\frac{\min(p_1,p_2)}{v},\qquad \Prob(T_0>z)\le4e^{-z}\quad(z\ge0).
+\end{equation}
+Charge an offending intersection to its smaller interval. It must meet an endpoint of that interval, since otherwise it is the whole smaller interval. At most two pieces per interval qualify. Sum their lengths on both sides. This proof also applies conditionally whenever the partitions are fixed.
+
+\subsection{Freeze a tuple at once}
+On a good split let $A$ be the union of both exceptional child sets, ignoring the fresh coordinate. Let $F$ consist of the remaining children. Then $|A|\le C_2K^a$. For fixed $(e,l)$ all states in $F$ are fixed on each side, possibly at different values.
+
+Given $(e,l)$ and all states, the law of the tuple of words on $F$ is the product of the corresponding child laws given their labels and states. Indeed the kernel for $l$ inspects only the states and $e$, so its factor cancels on conditioning. The resulting product for $F$ does not depend on the remaining states.
+
+Intersect the two tuple partitions as in \eqref{interval}. Record the index $u$ of an intersection, choosing it conditionally on the given tuple by relative length. This fixes both tuples. On each side, given $(e,l)$ and all states, the probability of $u$ equals the intersection length. Thus revealing $u$ preserves both conditional state distributions given $(e,l)$. Use a constant $u$ on failure. Our full label is $h=(e,l,u)$.
+
+\subsection{The cost of freezing}
+Let $D=-\log\Prob(h\mid (x_i)_i,I_f)$ before using fresh ranks. Couple the sides by their common label, retaining their separate laws. Use superscripts $+,-$ to denote the sides. On good labels let $d_\pm$ be minus the log masses of the selected tuples in the interval comparison. The extra cost of $u$ is at most $|d_+-d_-|+T_0$. On bad labels it is zero.
+
+Writing $\pi_{h_i}$ for the common child label probability, Bayes' rule gives
+\[
+ d_\pm=\sum_{i\in F}\big[I_i^\pm+S_i^\pm+\log\pi_{h_i}
+                +\log\Prob_\pm(I_i=I_i^\pm\mid h_i)\big].
+\]
+The common label terms cancel. The absolute state log probabilities have summed $P$-norm $O_P(K\log n)$ by the state count, bounding the selected sum by the sum over all children. On a good label,
+\[
+ \left|\sum_{i\in F}(I_i^+-I_i^-)\right|
+ \le 2n^a+\sum_{\pm}\left(|I_f^\pm-\E I_f^\pm|+\sum_{i\in A}|Z_i^\pm|\right).
+\]
+Indeed subtract the fresh and exceptional terms from the total discrepancy. The fresh means agree and the child means on $A$ cancel. This is why we compare the entire tuple. Freezing one child at a time gives a sum of absolute discrepancies instead.
+
+Even after arbitrary selection, the exceptional sum on either side has norm at most
+\[
+      C_2 K^a\left(\sum_i\E|Z_i^\pm|^P\right)^{1/P}\le C_P n^aK^{1/P},
+\]
+by bounding the largest summand. The fresh term costs $O_P((m+1)\sqrt L)$. The environment costs $\sum_i S_i$ on the given side. Adding the cost of $l$ and using \eqref{interval} gives
+\begin{equation}\label{cost}
+       \norm{D}_P\le2\sum_{\pm}\norm{\sum_i S_i^\pm}_P+C_P n^{0.402}.
+\end{equation}
+Here $n^aK^{1/P}\le n^{0.4+0.0051/P}$ and the fresh exponent is at most $0.2175+0.0001$ up to a constant.
+
+On each side the child pairs are independent before conditioning on the new label. At the bottom $\norm{S_i}_2=O_P(\log n)$. Above the bottom we use the induction bound $\norm{S_i}_2\le1$. Applying \eqref{even} after centering yields
+\[
+          \norm{\sum_i S_i}_P\le C_P(K\log n+K^{1/P}t^d).
+\]
+Thus $\norm{D}_P=o(n^d)$ uniformly: the ratio of the inherited term to $n^d$ contains $K^{1/P-d}\to0$.
+
+\subsection{Resolve the choice with a fresh word}
+Condition on the child words and $I_f$. All $J$ fresh words with that information have the same probability. Rank them in a fixed order. Intersect equal rank intervals with intervals of the conditional probabilities $p_h$ of the new labels. Put all labels of mass below $J^{-1/2}$ together. Given the rank, sample $h$ by relative intersection length. This defines the final kernel on the processed word. Each rank keeps its mass, and averaging over ranks restores the law of $h$ given the child words and $I_f$.
+
+An ambiguous rank meets the small-label segment or crosses a boundary between larger labels. The former rank intervals have total mass at most the segment mass plus $2/J$. There are at most $\sqrt J$ larger labels. Hence, still under the conditioning,
+\[
+ \Prob(\text{ambiguous rank})\le \Prob(D>\tfrac12\log J)+3J^{-1/2}.
+\]
+Also $S\le(D-\log J)_++T_0$ by \eqref{interval}. Thus \eqref{cost} gives $\norm S_P\le n^d$ for large enough initial scale.
+
+For $0<c_2<-\log(1-c)$ we have $\Prob(\log J<c_2 L)\le e^{-c_3L}$ for some $c_3>0$. Indeed there are at most polynomially many information classes in $n$. Each small class contains fewer than $e^{c_2L}$ words of mass at most $(1-c)^L$. Use \eqref{fresh} to absorb the polynomial. Integrating the conditional ambiguity estimate now gives
+\[
+ \Prob(\text{ambiguous word})\le C e^{-c_4L}+\Prob(D>c_2L/2)
+          \le C e^{-c_4L}+C_P n^{-(b-d)P}\le n^{-M}.
+\]
+This does not require independence of $J$ and $D$. Outside ambiguity $S=0$, so $\norm S_2\le n^d(n^{-M})^{1/2-1/P}\le1$. All induction estimates use fixed child bounds. The thresholds on $K$ depend only on these bounds and the site constants. Since $K\ge n^{0.0049}$, one choice of $C_0$ works for every depth and $m$.
+
+\subsection{The identity that preserves earlier decisions}\label{support}
+On one side let $Q_v(x,h)$ denote the final joint mass at node $v$. Hold all child pairs $(x_i,h_i)$ and the fresh information $z$ fixed. Write $x(y)$ for the word assembled with fresh word $y$. Then
+\begin{equation}\label{project}
+ \sum_{y:I_f(y)=z}\ \sum_{l,u} Q_v(x(y),(e,l,u))
+             =\Prob(I_f=z)\prod_i Q_i(x_i,h_i).
+\end{equation}
+Indeed rank averaging restores the conditional law used in defining $D$. Summing out $u,l$ removes two probability kernels. The rank construction preserves the joint law of child words, fresh information and label. Thus it preserves all conditional information estimates. For fixed $x$, summing over $h$ gives its product probability because every rank interval keeps its length.
+
+By \eqref{project}, any positive parent pair projects to positive child pairs. Iteration gives this simultaneously at all descendants, including bad ones. Summing the identity also gives the original joint law at each descendant. This completes Proposition~\ref{tree}.\hfill$\square$
+
+At a finite root draw the common label, then the two conditional processed words. Fill the reserves independently with their original laws. If a descendant word permits only one label, it forces the recorded label on both sides. It therefore forces every opposite letter constant on that label class. These implications hold in both directions under the \emph{same} coupling. We need no consistency of sampled words across different root heights.
+
+\subsection{Covering the positions still free}\label{sec:cover}
+For finite $D\subset\Z$ write $N_s(D)$ for the smallest number of intervals of $s$ consecutive integers covering $D$, with $s$ a positive integer.
+
+\begin{lemma}\label{cover}
+Suppose $H\ge4N_0$ and a node of scale $n$ has a label whose recorded labels at all scales above $H$ are good, including its own when applicable. There is a set $D$ containing its reserves such that all words permitting this label agree outside $D$ on each side. The same set works on both sides and satisfies
+\[
+                  N_s(D)\le C H n^{0.014}(n/s)^b\qquad(1\le s\le n).
+\]
+\end{lemma}
+\begin{proof}
+The reserve alone at level $j$ has covering number at most $C_1^{j+1}n^{0.006}(n/s)^b$. At the bottom use $1+\lceil n^b\rceil/s$. At a parent with $s\ge t$ cover the whole node at cost at most $5K\le5n^{0.0051}$. For $s<t$ the reserve meets at most $1+\lceil n^b\rceil/\lceil t^b\rceil\le3K^b$ child lists because we took an initial segment. Apply induction and use $K^b(t/s)^b=(n/s)^b$.
+
+To form $D$, stop at a node of scale at most $H$ and include that whole node. Otherwise include all child reserves and recurse on the exceptional children. Proposition~\ref{tree} gives agreement elsewhere. The construction is independent of $s$.
+
+We claim $N_s(D)\le C_3^{j+1}Hn^{0.012}(n/s)^b$. This holds at stops by size and for $s\ge t$ by the whole-node bound. For $s<t$ the two contributions are at most
+\[
+        4K C_1^j t^{0.006}(t/s)^b+C_2K^a C_3^j Ht^{0.012}(t/s)^b.
+\]
+Divide by $C_3^j Hn^{0.012}(n/s)^b$. For $C_3\ge C_1$ the first ratio is at most four since $K^{1-b}\le n^{0.003}$. The second is at most $C_2$ since $a<b$. Increase $C_3$ to absorb both. Finally $\log n\ge1.005^j\log N_0$, so $C_3^{j+1}\le C n^{0.002}$.
+\end{proof}
+
+\section{Putting the lists on the line}\label{sec:markers}
+A marker is a word $i^{k-1}j$ with $k\ge3$ and $p_i\ne p_j$. Since no nonempty proper suffix is a prefix, two copies cannot overlap. A matched pair of markers has the same length and product probability.
+
+\begin{lemma}\label{middle}
+Under the equalities in Theorem~\ref{main}, for nonpermuted bases of positive variance there is a finite base $r$ with the same invariants and matched markers for each of $(p,r)$ and $(q,r)$.
+\end{lemma}
+\begin{proof}
+Preserve mass, entropy and $J=\sum x\log^2 x$ over entries $x$. We recall an elementary local adjustment. If a smooth constraint map $f$ has invertible derivative $B$ at $a$, use the iteration $x\mapsto x-B^{-1}(f(x)-y)$. On a sufficiently small closed ball about $a$ its derivative norm is at most $1/2$, also for sufficiently small changes of $f$ in value and derivative. For $y$ near $f(a)$ the center moves at most half the radius. The iteration stays inside and successive distances halve. The fixed point lies within twice the initial displacement of the center. Two fixed points for two such iterations differ by at most twice the supremum distance between the maps. This gives continuous dependence.
+
+First obtain a list with three distinct sizes. If neither base already has three, both have two. A single smaller entry $s$ and $l$ equal larger ones give entropy strictly increasing from $\log l$ to $\log(l+1)$ as $s$ increases from zero to $1/(l+1)$. Its derivative is $\log((1-s)/(ls))$. Both bases cannot have this form, since they would be permutations. In one base choose two smaller entries $s$ and a larger entry $v$.
+
+Replace them by $s+h+u,s+h-u,v+z$. Solve for $h,z$ to preserve mass and entropy, optionally appending an entry $\epsilon\ge0$. At zero the two derivative columns are $2(1,I_s-1)^t,(1,I_v-1)^t$, where $I_x=-\log x$. Thus the adjustment above gives continuous solutions with
+\[
+          |h|+|z|=O(u^2+\epsilon|\log\epsilon|),
+\]
+using zero for the last term at zero. For $\epsilon=0$ subtract $\lambda\HH$ and a multiple of mass from $J$ to make its first derivatives vanish in the three entries. The derivative of $x\log^2x$ is $I_x^2-2I_x$, so $\lambda=I_s+I_v-2$. At $s$ the adjusted second derivative is $(2-2I_s+\lambda)/s$. Taylor expansion now gives a change $(I_v-I_s)u^2/s+o(u^2)$ in $J$. It is negative for small fixed $u>0$. At $u=0$ the new $\epsilon\log^2\epsilon$ dominates the old entries' change $O(\epsilon|\log\epsilon|)$. Hence for small positive $\epsilon$ some intermediate $u$ restores $J$. The new entry and the two separated old groups give three distinct sizes.
+
+Vary three distinct old sizes including a largest one $A$. The derivative columns $(1,I-1,I^2-2I)^t$ are independent by polynomial interpolation. The common $e^{-\HH(p)}$ is a strict weighted geometric mean in each nonuniform base. Thus $A$ exceeds the smallest entries $p_i,q_{i'}$. Choose strictly larger entries $p_j,q_{j'}$. Append two symbols with probabilities
+\[
+                p_j(p_i/A)^{k-1},\qquad q_{j'}(q_{i'}/A)^{k-1}.
+\]
+On a fixed small ball their contributions to the three constraints and derivatives are $O(k^3\theta^k)$ for some $\theta<1$. The adjustment applies again for large $k$. All entries stay positive and the new entries are smaller than $A$. Repeating the symbol of size $A$ and then using the corresponding new symbol gives the required matches.
+\end{proof}
+
+\subsection{The common start process}
+For the moment consider two bases with matched markers, again denoted by $p,q$. Write $u$ for the common marker probability. The probability of occurrences at specified starts is zero at separations below $k$ and otherwise $u$ raised to the number of starts. Inclusion and exclusion gives identical start laws. Disjoint tests give infinitely many starts in both directions almost surely.
+
+The word between one marker's end and the next marker's start is a gap. Conditional on all starts, the gaps are independent product words conditioned on avoiding their marker. Indeed, fix finitely many successive starts including both endpoints. No other occurrence can overlap them. The remaining interior restrictions are precisely avoidance within the separate gaps. Additional tests outside these bounding markers do not involve the interiors, except for impossible overlaps. This gives the conditional product identity on cylinder tests, hence on the generated sigma field by uniqueness of finite measures.
+
+Write $p(x)$ for the product probability of a word and put
+\[
+     F_m(z)=\sum_{|x|=m,\ x\text{ avoids the marker}}p(x)^z,
+           \qquad \pi_m=uF_m(1).
+\]
+Conditional on a start at a specified position, the future gap lengths are independent with law $\pi_m$, $m\ge0$. A prescribed list requires an avoiding word and a marker at each step. The same product formula holds going backwards, independently of the future. The lengths have exponential tails by disjoint marker tests. Every length occurs, for instance by using only the repeated letter.
+
+\subsection{Two derivatives survive avoidance}
+Contracting disjoint occurrences to single positions and using inclusion and exclusion gives
+\[
+ F_m(z)=\sum_{h=0}^{\lfloor m/k\rfloor}(-1)^h\binom{m-(k-1)h}{h}
+                u^{zh}\left(\sum_i p_i^z\right)^{m-kh}.
+\]
+The value and first two derivatives at one agree on both sides since the unrestricted sum has derivatives $-\HH,J$. The conditional word information equals $-\log p(x)+\log F_m(1)$. Its mean and variance are
+\[
+       \log F_m(1)-F_m'(1)/F_m(1),\qquad (\log F_m)''(1).
+\]
+They agree for every $m$. Information is at most $Cm$ and the number of values in $l$ gaps of length $m$ is polynomial in $1+lm$ by counting letters.
+
+For $m\ge2$, setting the second letter to the marker's last letter $j$ prevents starts at one and two. Under avoidance this event has probability $p_j F_{m-2}(1)/F_m(1)\ge p_j$. On it the first letter has its original law independently of the suffix from position three. Variance decomposition gives a lower bound $p_j\VV(p)$. Any single word misses probability at least $p_j(1-\max_i p_i)$, either by the first letter or by missing the event. For $m=1$ the original base applies. Thus the site bounds in Section~\ref{sec:finite} hold uniformly on both sides.
+
+Keep a separate ordered list of gaps for each positive length $m$. No absolute numbering is necessary. Mark a positive gap by the number of consecutive empty gaps immediately preceding it. Since $\pi_0=u$, factoring the probabilities of strings of zero lengths followed by a positive length gives
+\[
+              \Prob(\text{mark}\ge l)=u^l.
+\]
+In a fresh sequence of runs these marks are independent of each other and of the successive positive lengths. Thus selecting one length list preserves their law. Starting at a prescribed marker, we can omit the first positive gap to avoid any boundary dependence. Marks depend only on the start process, not on gap contents given this process.
+
+\section{Which trees can a window see?}\label{sec:windows}
+\subsection{A nested partition in each list}
+Use half-open intervals in list order, identifying a boundary with the first site to its right. At scale $N=N_i$ flag a site when its mark is at least
+\[
+                  \ell=\lceil\log N/\log(1/u)\rceil.
+\]
+Retain a flag if the preceding $10N$ sites have no flag, retained or not. On fresh marks the flag probability $w=u^\ell$ lies in $(u/N,1/N]$. In a block of $12N$ sites require a single flag and place it among the last $N$. This event certifies a retained flag internally and has probability
+\[
+             Nw(1-w)^{12N-1}\ge u e^{-24}\qquad (N\ge2).
+\]
+Disjoint blocks thus give failure probability $O(e^{-cB})$ on $BN$ fresh sites. In particular retained flags occur infinitely often in both directions for every length and scale almost surely. To see this, condition at a specified start and use the two independent sequences of runs. In either direction use completed groups of zero gaps followed in spatial order by a positive gap, ignoring the group at the boundary. Then use countability of possible starts, lengths and levels.
+
+At the bottom every site is an available boundary. At higher levels use boundaries of the previous partition. Round each retained flag to the first available boundary at or to its right. Call the result an anchor. By induction the displacement is at most $4N_{i-1}\le N$ above level zero. Consecutive anchors are more than $9N$ apart. Starting at the left anchor, cut at the first available boundary giving length at least $N$ until a remainder shorter than $N$ is left. Merge any positive such remainder into the preceding piece. Ordinary pieces have length at most $2N$, and the anchor spacing ensures a preceding piece exists. All final lengths lie in $[N,4N]$. Each node consists of complete children.
+
+\begin{lemma}[A finite certificate]\label{cert}
+Fix an integer $B\ge100$ and a finite list interval $I_j$. For $i=j,\ldots,0$ form $I_{i-1}$ by adding $5BN_i$ sites to each end of $I_i$. Suppose the flags at level $i$ are visible throughout $I_{i-1}$. Suppose every length-$BN_i$ subinterval there contains a retained flag with its preceding $10N_i$ sites in that subinterval. Then the data determine each level-$j$ node meeting $I_j$ and its entire tree, independently of the exterior wherever the partitions exist.
+\end{lemma}
+\begin{proof}
+Work up from single sites. Write $I_i=[c,d)$, $L=BN_i$. Choose internally certified flags in $[c-3L,c-2L)$ and $[d+2L,d+3L)$. All exclusion tests between them use only $[c-4L,d+3L)\subset I_{i-1}$. Thus we know the complete sequence of retained flags between the chosen ones, inclusive.
+
+Every rounding search ends before $d+4L$. By induction we know the lower partition on $I_{i-1}$ with the complete trees of its intersecting children. The first rounded anchor lies left of $c$ and the last right of $d$. No exterior anchor intervenes since rounding preserves strict order on retained flags. Filling each entire intervening interval fixes even the final merge. This determines all parents meeting $I_i$ and their descendants, proving the induction.
+\end{proof}
+
+\subsection{The left boundary in physical coordinates}
+Represent a gap by position $t$ immediately after its preceding marker. For a positive gap the flag test above asks precisely whether marker words start at
+\[
+               t-k,\ t-2k,\ \ldots,\ t-(\ell+1)k.
+\]
+Consecutive words touch and no start can occur between them. Conversely each consecutive zero gap gives one such adjacency. For $N\le R$ the test needs at most $k(2+\log R/\log(1/u))$ positions to the left. Even if an arbitrarily long run crosses the edge of the window, we need not see its beginning. A gap of length $m$ also requires the marker at $t+m$ and absence of intervening starts. Visible bracketing markers thus determine all intervening list members in order.
+
+\subsection{Counts on the physical line}
+Let $R$ be a large integer and $B=\lceil\log^2R\rceil$. We establish three simultaneous estimates with error probability $O(R^{-700})$.
+\begin{enumerate}
+\item All gaps meeting $[-5R,5R]$ have length at most $C\log R$.
+\item For any integer interval of length $v$ in $[-4R,4R]$ and $1\le m\le C\log R$, the number of length-$m$ representatives is at most $C'(v\pi_m+B)$. It is at least $c'v\pi_m$ if $v\pi_m\ge\log^3R$.
+\item In these lists, for every $N_i\le R$, any $BN_i$ successive members represented inside $[-3R,3R]$ contain an internally certified retained flag at level $i$.
+\end{enumerate}
+First test disjoint words in every interval of length $C\log R$ inside $[-6R,6R]$. Increase $C$ to make the union bound $O(R^{-700})$. This also bounds the distance to the next marker in the smaller region.
+
+Next condition on a start at each specified position in $[-6R,6R]$. In the next $h\le20R$ runs the number $X$ of gaps of length $m$ satisfies
+\[
+               \E e^{\lambda X}\le\exp(h\pi_m(e^\lambda-1)).
+\]
+Taking $\lambda=\log 2$ for the upper tail and $-\log 2$ for the lower gives $X\le2h\pi_m+B$ and $X\ge h\pi_m/2$ when $h\pi_m\ge c_0\log^3 R$ for the lower bound. The error is $O(e^{-cB})$ for any fixed $c_0>0$. Also the total length of these marker-gap runs is at most $C_1(h+B)$ with the same error, by their exponential moment at a fixed positive parameter. Sum over starts, $h$ and $m$. This costs less than any fixed negative power eventually.
+
+Begin at the first representative of any length in the interval, if present, counting empty gaps too. The next $v$ runs starting there contain all its representatives. If $v\pi_m\ge\log^3R$, the first representative lies within $O(\log R)$ of the left end. The next $\lfloor v/(3C_1)\rfloor$ runs fit by the length bound. Take $C_1\ge1$ and $c_0<1/(4C_1)$ to obtain the second estimate. The estimates hold together, so selecting the first representative needs no further conditioning.
+
+For the last estimate condition at the marker immediately before a possible first member, also specifying its length $m>0$. The following runs are fresh. Ignore that first member and test disjoint blocks of $12N_i$ among the remaining members of the stretch. The failure probability is $O(e^{-cB})$. Sum over possible starts, lengths and the $O(1+\log\log R)$ scales, without conditioning on the stretch fitting inside the physical interval. This avoids any assumption that the gap straddling the origin has the ordinary renewal law.
+
+\subsection{Selecting a scale}
+Take the target $[0,R)$. For each length $m$ with $U=R\pi_m\ge R^{0.004}$ take the largest $n=N_j\le U^{0.998}$. Uniformly over the lengths under consideration $N_1$ is at most a fixed power of $\log R$. For large $R$ we have $j\ge1$ and
+\[
+             U^{0.992}\le n\le U^{0.998},
+\]
+since $0.992\cdot1.005<0.998$. Take the list interval spanned by the representatives of gaps meeting the target, skipping empty lists. These representatives lie in $[-C\log R,R)$. The upper count shows that at most $2+C U/n\le C' U^{0.008}$ nodes meet this list interval.
+
+The margin on each side in Lemma~\ref{cert} is at most $5B\sum_{i\le j}N_i\le10Bn=o(U)$, uniformly since $U\ge R^{0.004}$. Each of $[-3R/4,-R/4)$ and $[5R/4,7R/4)$ contains at least $cU$ members by the lower count, with integer rounding understood. Thus every required site lies between $-3R/4$ and $7R/4$. The remaining $R/4$ on each side absorbs the marker, gap and flag tests. All these trees and their raw words are therefore certified in $[-R,2R)$. This argument uses the count event to prove the existence of a certificate. It does not require other extensions of the window to satisfy the count event.
+
+\section{A stationary isomorphism from finite implications}\label{sec:space}
+Fix the choices in Proposition~\ref{tree} once for every gap length and finite ordered tree shape, from the bottom up. There are countably many choices. A lower node uses the same kernel in every larger tree. No choice depends on an absolute origin.
+
+\subsection{Prescriptions and their simultaneous realization}
+A finite input window can certify a node tree, its gap positions and its processed word. If that word permits exactly one label, prescribe every opposite processed site constant over words permitting that label. A prescribed gap fixes its whole string. Include also the marker letters forced by a visible start. Allow every such finite window and both directions. These are countably many cylinder implications, invariant as a family under translation.
+
+For any height $h$ there is a coupling $\lambda_h$ of the two product laws satisfying all these implications through height $h$ almost surely. Sample the common start process. Conditional on it, use the finite root couplings of Section~\ref{support} independently on the level-$h$ nodes in every positive length list. Fill in markers as prescribed. Searching for successive starts and retained flags is measurable by countable search. Rounding and filling between anchors are finite operations. Index roots by their leftmost physical representatives and sample their finite laws using independent uniforms at these indices. Such uniforms can, for example, use disjoint infinite subsequences of independent fair bits.
+
+The two conditional gap laws are exact by the word marginals in Proposition~\ref{tree}. There are no spurious starts since no gap contains a marker and no occurrence can cross one. Thus both full marginals are the required product laws. On either side every positive root pair projects by \eqref{project} to positive pairs at every descendant, with the recorded labels common to both sides. This proves all the implications at once. We have not yet constructed the infinite map.
+
+\begin{prop}\label{spatial}
+In either direction, take any interval of $R$ consecutive integers. Let $D$ consist of its sites not prescribed from the input on that interval enlarged by $R$ at both ends. Except with probability $O(R^{-600})$,
+\[
+                  N_s(D)\le C R^{0.028}(R/s)^b\qquad(1\le s\le R).
+\]
+\end{prop}
+\begin{proof}
+Translate the target to $[0,R)$. Use the simultaneous estimates and chosen levels of Section~\ref{sec:windows}. Set $H=R^{0.002}$. Eventually $4N_0\le H$ for all lengths involved. Each chosen scale satisfies $n\ge R^{0.004\cdot0.992}>H$.
+
+Condition only on the starts. Draw the labels by the chosen node kernels. Nonuniqueness at a chosen node costs at most $n^{-M}$. Every recorded descendant pair has its original joint law by \eqref{project}, so a bad label at any scale above $H$ costs at most $H^{-M}$ per node. There are $O(R^2)$ nodes including descendants, by disjointness of their gaps at each level and at most $R$ levels. The total error is $O(R^{-700})$. When the chosen node label is unique the draw is forced, including all recorded labels. Thus the estimate applies to the input alone.
+
+For $U<R^{0.004}$ ignore the whole length list. It costs at most $C(R^{0.004}+B)\log R$ individual letters by the upper count on the target with its endpoint enlargement. Sum over $O(\log R)$ lengths. Marker letters already have prescriptions.
+
+For any retained list apply Lemma~\ref{cover} at list resolution $l$ as follows. If $s\pi_m<2\log^3R$, take $l=1$. Otherwise put
+\[
+                    l=\min(n,\lfloor c's\pi_m/2\rfloor),
+\]
+which is positive for large $R$. In the latter case at most $l$ successive indices restricted to the target list interval span at most $2s$ in physical space. Otherwise a length-$s$ interval strictly between the extremes contains at least $c's\pi_m$ representatives, a contradiction. Extending through the gap ends costs only a bounded number of $s$-intervals since $s\ge2\log^3 R$. For the small case $l=1$ use $O(\log R)$ intervals per index. In both cases
+\[
+               n/l\le C\log^3 R\,(R/s)
+\]
+by $n\le R\pi_m$ and $s\le R$. There are at most $C R^{0.008}$ chosen nodes per length. Summing the list covers over nodes and lengths costs at most
+\[
+ C(\log R)^6 R^{0.008+0.002+0.014}(R/s)^b\le C'R^{0.028}(R/s)^b.
+\]
+This absorbs the ignored lists as well. All resolutions use the same good event.
+\end{proof}
+
+\subsection{Equality of the graph laws}
+The enlarged interval lies within radius $2R$ of each target site. Count sites having no prescription of that radius. By translation covariance and stationarity the expected count is $R$ times the one-site probability. Proposition~\ref{spatial} at $s=1$ bounds this probability by $O(R^{-0.542})$. Thus every coordinate eventually has a prescription almost surely in each direction.
+
+Conflicting prescriptions on overlapping input cylinders have null intersection under the input law: apply $\lambda_h$ at the larger of the two heights. Countability excludes all conflicts at once. Define $F,G$ by the prescribed letters in the two directions, with fixed default letters at conflicts or blanks. These maps are measurable and commute with translations.
+
+Write $\mu,\nu$ for the input and output product laws. For finite sets of coordinates $I,J$ let $E_h(J)$ be the forward event of a blank in $J$ through height $h$, and $D_h(I)$ its reverse counterpart. Both probabilities tend to zero by eventual coverage. For any event $A$ in the two windows $I,J$,
+\begin{align*}
+ &\left|\mu\{(X,F(X))\in A\}-\nu\{(G(Y),Y)\in A\}\right|\\
+ &\hspace{35mm}\le \mu(E_h(J))+\nu(D_h(I)).
+\end{align*}
+Indeed compare both probabilities with $\lambda_h(A)$. Outside the respective blank events the relevant indicators agree almost surely under that coupling. Let $h$ increase. Equality on every finite cylinder gives equality of the two graph laws. Their marginals are $\mu,\nu$, and their common law gives mass one to both graphs. Thus the maps preserve probability and are mutual inverses almost surely. Restrict to the full sets where coverage, consistency and inversion hold on both sides and at the images. These sets are invariant. Every successful cylinder determines its letter there. This proves finitariness for matched markers.
+
+\section{Composition without independence}\label{sec:compose}
+Use the two maps for $p\to r\to q$ from Lemma~\ref{middle}. For a large dyadic $R$, apply Proposition~\ref{spatial} to the first map on the three adjacent $R$-blocks making up $[-R,2R)$. Except with probability $O(R^{-600})$, the intermediate letters there are prescribed from $[-2R,3R)$ outside a set $D$ with
+\[
+                  N_s(D)\le 3C R^{0.028}(R/s)^b\qquad(s\le R).
+\]
+For the second map impose Proposition~\ref{spatial} on \emph{all} dyadic subintervals of $[0,R)$ of length $s\ge s_0$, where $s_0$ is the least dyadic integer at least $R^{0.01}$. The failure probability is at most
+\[
+              C\sum_{s\text{ dyadic},\ s_0\le s\le R}(R/s)s^{-600}=O(R^{-5}).
+\]
+This uses only the intermediate product law. In each tested block at most $Cs^{b+0.028}$ letters lack prescriptions from the block enlarged by $s$ at each end. We can now select blocks using $D$ without any independence assumption.
+
+Count the $2s_0$-neighborhood of $D$ as failures. It contains at most $C R^{0.458}s_0^{0.57}=O(R^{0.464})$ sites. For dyadic $s=s_0,2s_0,\ldots,R/4$, consider sites with distance from $D$ in $(2s,4s]$. Their $s$-blocks meet the $4s$-neighborhood of $D$. Each covering $s$-interval enlarged by $4s$ at both ends meets at most eleven grid blocks. The selected blocks enlarged by $s$ miss $D$, since every point of such an enlargement lies within $2s$ of its selected site. Thus the two prescriptions compose there, with at most
+\[
+             C R^{0.028}(R/s)^b s^{b+0.028}\le C R^{0.486}
+\]
+failures in this group. For distance greater than $R$, including $D=\varnothing$, use the four $R/4$-blocks. This adds $O(R^{0.458})$ failures. Every enlargement lies in the intermediate stretch already treated.
+
+Even if the selection used the full sequences, each composed implication uses only intermediate letters forced by the original window. It therefore bounds the least determining radius. The input window lies within radius $3R$ of every target site. Sum over scales, divide by $R$ by stationarity and include the exceptional events to get
+\[
+          \Prob(R_+>3R)\le C R^{-0.514}\log R+O(R^{-5}).
+\]
+The same argument applies to $q\to r\to p$. Dyadic comparison gives both $O(r^{-0.51})$ tails. Summing $2^{(j+1)/2}\Prob(R_\pm>2^j)$ over $j\ge0$ gives finite half moments. This proves Theorem~\ref{main}.\hfill$\square$
+
+\section*{Acknowledgments}
+This work was produced with material assistance from Beyond, a research system operated by Nth Research Collective. Beyond assisted with the construction, the literature search, the development and checking of the proof, and the preparation of the manuscript. The author takes responsibility for the mathematical claims and the text. This preprint has not been peer reviewed.
+
+\begin{thebibliography}{9}
+\bibitem{Chen} S. Chen, \emph{Sharp information-moment thresholds for finitary Bernoulli isomorphisms}, preprint, 19 December 2026, \href{https://hexagonmath.org/2612.04238v1}{Hexagon 2612.04238v1}, \href{https://doi.org/10.5281/zenodo.25410271}{doi:10.5281/zenodo.25410271}.
+\bibitem{Gabor} U. Gabor, \emph{Moment-optimal finitary isomorphism for i.i.d.\ processes of equal entropy}, preprint, 2024, \href{https://arxiv.org/abs/2412.15425v1}{arXiv:2412.15425v1}.
+\bibitem{HP} N. Harvey and Y. Peres, \emph{An invariant of finitary codes with finite expected square root coding length}, Ergodic Theory Dynam. Systems \textbf{31} (2011), 77--90. First circulated in 2003, \href{https://arxiv.org/abs/math/0309120}{arXiv:math/0309120}.
+\bibitem{KS} M. Keane and M. Smorodinsky, \emph{Bernoulli schemes of the same entropy are finitarily isomorphic}, Ann. of Math. (2) \textbf{109} (1979), 397--406.
+\bibitem{NP} R. Nicoara and S. Popa, \emph{Connes--St{\o}rmer Bernoulli shifts of same entropy are isomorphic}, preprint, 15 December 2026, \href{https://arxiv.org/abs/2612.17299v2}{arXiv:2612.17299v2}.
+\end{thebibliography}
+\end{document}
