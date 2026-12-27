@@ -15,6 +15,11 @@ It also obtains independent limiting paths at the two ends under an integrated i
 
 This work was produced with material assistance from Beyond, a research system operated by Nth Research Collective. The author, Ian D'Ambrosio, accepts full responsibility for all mathematical claims and proofs. This preprint has not been peer reviewed.
 
+## Paper and archive
+
+- Publication and permanent archive: [doi:10.5281/zenodo.25674582](https://doi.org/10.5281/zenodo.25674582)
+- All versions: [doi:10.5281/zenodo.25674581](https://doi.org/10.5281/zenodo.25674581)
+
 ## Files
 
 - [PDF](paper/paper.pdf) and [LaTeX source](paper/paper.tex)
