@@ -1,0 +1,380 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,mathtools,microtype}
+\usepackage[margin=1.12in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newcommand{\Sp}{S^{d-1}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\A}{\mathcal A}
+\newcommand{\G}{\mathcal G}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\allowdisplaybreaks[1]
+\raggedbottom
+\title[The spherical zone--inradius conjecture]{The spherical zone--inradius conjecture for arbitrary widths and its equality cases}
+\author{Ian D'Ambrosio}
+\hypersetup{pdfauthor={Ian D'Ambrosio},pdftitle={The spherical zone-inradius conjecture for arbitrary widths and its equality cases}}
+\makeatletter
+\g@addto@macro\@setauthors{\par\smallskip{\centering\small Nth Research Collective\par}}
+\makeatother
+\date{December 27, 2026}
+\begin{document}
+\begin{abstract}
+For finitely many closed equatorial zones on a unit sphere, the total width plus the sum of the inradii of the complementary components is at least $\pi$. We prove this for every sphere of dimension at least two and characterize equality, including zones of width zero. The proof widens the zones in proportion to their widths. A reflection bounds the speed of each moving boundary, even when its pole rotates. This turns a covering inequality of Bezdek and Schneider into a bound for the uncovered regions.
+\end{abstract}
+\maketitle
+
+\section*{The problem}
+One zone of width $2\beta<\pi$ leaves two open caps of radius $\pi/2-\beta$. The sum of the width and the two radii is exactly $\pi$. What happens when more zones cut these caps into pieces?
+
+We use angular distance on the unit sphere $\Sp\subset\R^d$. A closed equatorial zone of width $2\beta$ consists of the points at distance at most $\beta$ from a great sphere. A unit normal to its defining hyperplane is a pole. Call each connected component of the open complement of the union a \emph{gap}. Its inradius is the supremum of the radii of open spherical balls that it contains.
+
+\begin{mainthm}[Zone--inradius inequality]
+Let $d>2$ and $n\ge1$. For closed equatorial zones $Z_1,\ldots,Z_n$ of widths $2\beta_i$, with $0\le\beta_i\le\pi/2$, let $\gamma_1,\ldots,\gamma_{2m}$ be the inradii of all gaps. Then
+\[
+  2\sum_{i=1}^n\beta_i+\sum_{j=1}^{2m}\gamma_j\ge\pi .
+\]
+For a covering the second sum is zero.
+\end{mainthm}
+\begin{mainthm}[Equality]
+Discard every zero-width zone contained in the union of the positive-width zones. Equality holds exactly when the remaining poles lie in a common two-dimensional linear subspace and the positive-width traces on its unit circle have pairwise disjoint interiors relative to the circle.
+\end{mainthm}
+
+\subsection*{Why widening helps}
+Write $L=\pi/2$ and $B=\sum_i\beta_i$. Count one gap per antipodal pair, so the target becomes $L$. Instead of tracking whole gaps, we track smaller regions called patches. Each comes from the boundary of an intersection of translated unit balls. Each lies, up to its boundary, in a different gap.
+
+Each patch is an intersection of caps. First retain only the active balls, as justified in Lemma~\ref{patch}. Enlarge each defining cap of a retained patch to a hemisphere with the same pole. The enlarged regions cover the sphere, as we show in Section~\ref{restore}. Their inradii $R_s$ therefore sum to at least $L$ over antipodal pairs. But we need a \emph{lower} bound for the smaller radii $\rho_s$. Inclusion gives the wrong inequality.
+
+The link is a rate of change. Multiply all half-widths by $1+t$. At a putative minimum below $L$, we show that
+\[
+ \limsup_{t\downarrow0}\frac{\rho_s(t)-\rho_s(0)}{t}\le \rho_s(0)-R_s .
+\]
+Thus the patches lose radius faster in total than the zones gain half-width. This contradicts minimality. The main difficulty is that some cap poles rotate during the motion. Section~3 uses the ball on the other side of a contact to account for this rotation. Section~4 transfers the resulting speed bound to an inball without differentiating its center. At equality the enlarged regions must be lunes with a common ridge. Section~6 recovers the original poles from that ridge.
+
+\section{Gaps and signs}
+Let $u_i$ be a unit pole of $Z_i$, so $Z_i=\{x\in\Sp:|\ip{x}{u_i}|\le\sin\beta_i\}$.
+
+For a choice of signs $s\in\{1,-1\}^n$, the corresponding open set is
+\[
+ G_s=\{x\in\Sp:s_i\ip{x}{u_i}>\sin\beta_i\ \text{for every }i\}.
+\]
+If nonempty, it is connected by normalized line segments. A change of sign requires crossing a zone, so these are exactly the components. Write $d_{\Sp}$ for angular distance and $[a]_+=\max(a,0)$. The inradius of an empty set is taken as zero. On a nonempty set the inradius is the supremum of the angular radii of the open spherical balls it contains. In particular
+\begin{equation}\label{radius}
+ r_s=\left[\max_{x\in\Sp}\min_i\{\arcsin(s_i\ip{x}{u_i})-\beta_i\}\right]_+.
+\end{equation}
+Indeed, the $i$th inequality prescribes a cap of radius $L-\beta_i$ centered at $s_i u_i$. The largest radius allowed at a point inside that cap is the cap radius minus the distance to its center. This follows by extending a shortest arc from the cap center, with an arbitrary initial direction in case of coincidence.
+
+Write $\G$ for the set of nonempty sign pairs, identifying $s$ with $-s$. We must prove
+\begin{equation}\label{target}
+ B+\sum_{s\in\G} r_s\ge L .
+\end{equation}
+Unless stated otherwise, sums of gap or patch radii count one representative per antipodal pair. Intersections of balls use all signs.
+
+\smallskip\noindent\textbf{Background.}
+Bezdek and L\'angi \cite[Section 2.3, Conjecture 2]{BL} attribute the problem to Didid. We use their spelling. Conjecture~8 of \cite[version 2]{P} prints $2\pi$ on the right. The single-zone example shows why we use $\pi$. Jiang and Polyanskii \cite{JP} proved the covering case. Polyanskii's cap theorem \cite[Theorem 5]{P} gives the case of one antipodal gap pair. The zero-width inequality follows from Bezdek and Schneider \cite{BS} by covering with the closures of the gaps.
+
+Goel \cite{G} proved the inequality for up to four zones. He also proved it for any number of zones with at most two antipodal gap pairs. Goel's widening argument \cite[Section 3]{G} adds the same amount to each half-width. We instead multiply the half-widths by the same factor and follow the patches. Further results cover a family of five zones \cite{Gfive} and certain equal-width families \cite{Gframe}. See also the proposed equality condition in \cite[Conjecture 6.2]{Gfive} for five positive widths.
+
+Two cases of Theorem B are classical. Jiang and Polyanskii \cite[Theorem 1]{JP} characterize equality for coverings by zones of positive width. When all widths vanish, the equality statement follows from the common ridge of the lunes in Bezdek and Schneider \cite[Theorem 1]{BS}. We extend the classification to families with both a gap and a positive width.
+
+We use the signed sums and replacement method of Jiang and Polyanskii \cite{JP}, Polyanskii's translated balls \cite{P}, and Goel's patch description \cite{G}. For Theorem A we introduce the wall speed estimate, the comparison with the enlarged regions and the minimum argument.
+
+\smallskip\noindent\textbf{Sign columns.}
+On any list $T$ of sign pairs write a matrix with one representative of each pair as a row. Let $k(T)$ be the number of distinct columns up to reversal, with $k(\varnothing)=0$. It does not depend on the row representatives. We use this count to combine generators.
+
+\section{The intersection of translated balls}
+We first work with positive half-widths and $B<L$. We use $n$ also for the number of generators at an intermediate stage. Set
+\[
+ a_i=\sin\beta_i,\qquad w_i=a_i u_i,\qquad
+ W_I(s)=\sum_{i\in I}s_iw_i,\qquad v_s=W_{[n]}(s).
+\]
+Here $[n]=\{1,\ldots,n\}$. Call the system \emph{admissible} if
+\begin{equation}\label{adm}
+ \norm{W_I(s)}\le\sin\Big(\sum_{i\in I}\beta_i\Big)
+ \quad\text{for all }s,\ I\subseteq[n].
+\end{equation}
+It is strictly admissible if the inequalities for $|I|\ge2$ are strict.
+
+The next two lemmas follow Goel \cite[Section 2]{G}. The first uses Polyanskii's merging argument \cite{P}, building on Jiang and Polyanskii \cite{JP}.
+\begin{lemma}[Initial replacement]\label{initial}
+If a system fails strict admissibility, one can reduce the number of zones, keeping $B$ fixed, so each new gap lies in a distinct old gap up to antipodes. Under this correspondence every new column is an old column up to sign on the retained rows.
+\end{lemma}
+\begin{proof}
+Take a set $I$ minimal by size, $|I|\ge2$, with
+$t=\norm{W_I(s)}\ge\sin\alpha$, where $\alpha=\sum_{i\in I}\beta_i$.
+Put $z=W_I(s)/t$. For $i\in I$ set $\eta=\alpha-\beta_i$. Minimality gives $\norm{tz-s_iw_i}\le\sin\eta$. Moreover
+\[
+ t^2+a_i^2-\sin^2\eta-2ta_i\cos\eta
+ =(t-\sin\alpha)(t-\sin(2\beta_i-\alpha))\ge0 .
+\]
+Consequently $\ip{z}{s_i u_i}\ge\cos\eta$. Replace $I$ by one zone of pole $z$ and half-width $\alpha$. A point in its positive open side is at distance less than $L-\alpha$ from $z$ and hence less than $L-\beta_i$ from $s_i u_i$. Negating proves the other side. Thus one extends each new sign row by filling the removed entries with the fixed signs $s_i$ times the new entry. This extension is injective modulo reversal and gives the asserted containment.
+\end{proof}
+
+Assume henceforth, for the construction, that \eqref{adm} holds. Let
+\[
+ K=\bigcap_{s}\{y\in\R^d:\norm{y+v_s}\le1\},\qquad
+ N_s=\{p\in\Sp:p-v_s\in K\}.
+\]
+The origin is strictly inside every ball. The sets $N_s$ are the directions of the outward normals on the respective spherical pieces of $\partial K$. Call a row \emph{active} if $N_s$ has nonempty spherical interior, and write $\A$ for the active rows modulo reversal. Denote the angular inradius of $N_s$ by $\rho_s$, taking it to be zero if there is no interior.
+
+\begin{lemma}[Patch description]\label{patch}
+The active rows are nonempty as a family and their balls, including both orientations, suffice to define $K$. The patches satisfy
+\begin{equation}\label{patchineq}
+ p\in N_s\quad\Longleftrightarrow\quad
+ p\in\Sp,\quad \ip{p}{W_I(s)}\ge\norm{W_I(s)}^2
+ \quad\text{for every }I\subseteq[n].
+\end{equation}
+In particular $\A\subseteq\G$ and $\rho_s\le r_s$.
+\end{lemma}
+\begin{proof}
+Changing the signs in $I$ gives $v_s-2W_I(s)$. Squaring $\norm{p-2W_I(s)}\le1$ proves \eqref{patchineq}. The singleton inequalities give $\ip{p}{s_i u_i}\ge a_i$. They are strict at interior points, since a level $a_i\in(0,1)$ of that linear functional on the sphere has nonzero tangential gradient. Any open ball in $N_s$ therefore lies in $G_s$.
+
+The following argument needs only that all signed sums have norm less than one. Remove redundant balls one at a time until the remaining family is irredundant. It cannot be empty since $K$ is bounded. For each remaining ball there is a point outside it belonging to every other remaining ball. The segment from zero to that point first meets the boundary of the specified ball where all the other retained inequalities are strict. Thus a relatively open patch of its sphere belongs to $K$. This proves the assertion about active rows. Distinct rows with the same $v_s$ cannot support a patch, since the singleton inequalities would give opposite strict signs for the same pole.
+\end{proof}
+
+\begin{lemma}[Forced agreement]\label{forced}
+For this lemma it suffices to assume $\norm{v_s}<1$ for every row, with positive widths and $B<L$. If \eqref{adm} fails or is an equality for a nonsingleton, choose $I$ and $s$ as in Lemma~\ref{initial}. Every active row agrees with $s$ on $I$ up to simultaneous reversal.
+\end{lemma}
+\begin{proof}
+Suppose an active row $t$ agrees on a nonempty part $J$ of $I$ and disagrees on $H=I\setminus J\ne\varnothing$. Write $a=W_J(s)$ and $b=W_H(s)$. For $p$ in the interior of $N_t$, \eqref{patchineq} gives
+\[
+ \ip{p}{a}>\norm a^2,\qquad \ip{p}{-b}>\norm b^2.
+\]
+Indeed, both vectors are nonzero by summing the strict singleton inequalities. Their lengths are strictly below one by minimality of $I$, so equality cannot hold in the interior. Set $A=\arcsin\norm a$, $D=\arcsin\norm b$. The angles from $p$ to $a$ and $-b$ are less than $L-A$ and $L-D$, respectively. Thus the angle between $a$ and $b$ exceeds $A+D$. Since $A+D\le\sum_{i\in I}\beta_i<L$, we obtain
+\[
+ \norm{a+b}^2
+ < \sin^2 A+\sin^2 D+2\sin A\sin D\cos(A+D)
+ =\sin^2(A+D).
+\]
+This contradicts the defining inequality for $I$.
+\end{proof}
+
+\begin{lemma}[Exact compression]\label{compress}
+In an admissible system with $B<L$, group two indices together precisely when their columns on $\A$ agree up to sign. Each group can be replaced by one generator. The result has $k(\A)$ generators, is strictly admissible, has total half-width at most $B$, and has exactly the same $K$, active centers and active patches. Each resulting column is a restriction of an old one up to sign.
+\end{lemma}
+\begin{proof}
+Reverse generators and their entries if necessary to make columns within a group identical. For each group $J$ use the new generator $w'_J=\sum_{i\in J} w_i$, with pole $w'_J/\norm{w'_J}$ and half-width $\arcsin\norm{w'_J}$. The vector is nonzero by the singleton inequalities at any active row, after multiplying by its common sign on $J$. Its half-width is at most $\sum_{i\in J}\beta_i$ by \eqref{adm}.
+
+All the new signed sums are old signed sums, hence have norm less than one. The list retains every active row, because these rows are constant on the groups. Lemma~\ref{patch} gives the same $K$. For each retained sum its patch is defined by $K$ and that sum alone, so there are no new active rows. On them the remaining columns are distinct modulo sign. The new total is less than $L$. If strict admissibility failed, Lemma~\ref{forced} would give two identical columns up to sign, a contradiction.
+\end{proof}
+
+\section{Dilation of the patches}\label{dil}
+Fix a strictly admissible family with $B<L$. Until further notice differentiate at $t=0$ along
+\[
+ \beta_i(t)=(1+t)\beta_i,\qquad w_i(t)=\sin(\beta_i(t))\,u_i .
+\]
+Strict admissibility and $B(t)<L$ persist on a short interval. All sums and patches vary with these generators.
+
+\begin{lemma}[Speed of a wall]\label{radialspeed}
+Let $p\in N_s$ and suppose a nonempty constraint $I$ from \eqref{patchineq} is tight at $p$. Set
+\[
+ W=W_I(s),\quad w=\norm W,\quad e=W/w,\quad
+ \alpha=\arcsin w,\qquad F(p,t)=\ip{p}{W(t)}-\norm{W(t)}^2 .
+\]
+The wall is at latitude $\alpha$ with pole $e$. Its normal speed into the patch is
+\begin{equation}\label{key}
+ -\frac{\partial_t F(p,0)}{\norm{\nabla_{\Sp} F(p,0)}}
+ \ \ge\ \alpha .
+\end{equation}
+The inequality is strict when $|I|\ge2$.
+\end{lemma}
+\begin{proof}
+The singleton inequalities at $p$ imply $w>0$, and admissibility gives $w<1$. Reflect $p$ across $e^\perp$, obtaining $q=p-2W$. This is a unit vector. If $s^I$ denotes the label with the signs of $I$ reversed, then
+\[
+ q-v_{s^I}=p-v_s\in K .
+\]
+Thus $q\in N_{s^I}$, whether or not the latter has interior. This is why we keep even the inactive balls for the speed calculation. Its singleton constraints give
+\begin{equation}\label{charges}
+ z_i=-\ip{q}{s_i w_i}\ge a_i^2\quad(i\in I),\qquad
+ \sum_{i\in I} z_i=-\ip q W=w^2 .
+\end{equation}
+In particular $\beta_i\le\alpha$ for all $i\in I$. Since $\dot w_i=\beta_i\cot\beta_i\,w_i$, we have
+\[
+ -\partial_t F(p,0)=-\ip q{\dot W}
+     =\sum_{i\in I}(\beta_i\cot\beta_i)\,z_i .
+\]
+The spherical gradient has norm $w\sqrt{1-w^2}$. The function $b\mapsto b\cot b$ is strictly decreasing on $(0,L)$, as $\sin b\cos b<b$. Consequently the speed is at least
+\[
+ \frac{(\alpha\cot\alpha)\,w^2}{w\sqrt{1-w^2}}=\alpha .
+\]
+For a nonsingleton, \eqref{charges} gives $w>a_i$ for each $i\in I$.
+\end{proof}
+
+\begin{lemma}[Stability of the list]\label{localstable}
+For small positive $t$ the active labels are exactly the initial active labels.
+\end{lemma}
+\begin{proof}
+An interior point of $N_s$ satisfies all nonempty constraints strictly. In fact each $W_I$ is nonzero there by the singleton inequalities, and has length less than one, so equality would have nonzero spherical gradient. This proves persistence of active labels.
+
+Conversely, suppose an inactive label has feasible points $p_k\in N_s(t_k)$ with $t_k\downarrow0$ positive. Pass to a subsequence with $p_k\to p$. Continuity gives $p\in N_s(0)$. For each nonempty constraint tight at $p$, Lemma~\ref{radialspeed} gives $\partial_t F(p,0)<0$. By continuity this derivative stays negative at $(p_k,h)$ for $0\le h\le t_k$ and all large $k$. Thus $F(p_k,0)>F(p_k,t_k)\ge0$. All other nonempty constraints retain their slack at $(p_k,0)$. There are only finitely many constraints, so $p_k$ is interior at time zero, a contradiction. Finiteness of the labels gives a common interval.
+\end{proof}
+
+\section{Restoring the great spheres}\label{restore}
+Let $\widetilde{\A}$ contain both orientations of the active pairs. For $s,b\in\widetilde{\A}$, $b\ne s$, use $I=\{i:s_i\ne b_i\}$ and write
+\[
+ W_{sb}=(v_s-v_b)/2=W_I(s),\quad
+ e_{sb}=W_{sb}/\norm{W_{sb}},\quad \alpha_{sb}=\arcsin\norm{W_{sb}} .
+\]
+These vectors $W_{sb}$ are nonzero by Lemma~\ref{patch}. Since the active balls suffice, we have the two regions
+\begin{align}
+ N_s&=\{x\in\Sp:\ip{x}{e_{sb}}\ge\sin\alpha_{sb}\quad\text{for all } b\ne s\},\label{twoN}\\
+ C_s&=\{x\in\Sp:\ip{x}{e_{sb}}\ge0\quad\text{for all } b\ne s\}.\label{twoC}
+\end{align}
+Here $b$ runs through the other oriented active labels. Write $R_s$ for the inradius of $C_s$. These are the spherical normal cones of the convex hull of the active sums $v_s$. Indeed $x\in C_s$ means that $\ip{x}{v_s}$ is maximal among these sums. Thus they cover the sphere. Each contains $N_s$ and has interior. Each is an intersection of closed hemispheres and lies in a hemisphere, as is seen by taking $b=-s$.
+
+We use the following published theorem of Bezdek and Schneider \cite[Theorem 1]{BS}. For a finite covering of the unit sphere of dimension at least two by closed spherically convex bodies, each with interior and contained in a closed hemisphere, the sum of the inradii is at least $\pi$. In equality the bodies are lunes with a common ridge and disjoint interiors. In our notation, using $C_{-s}=-C_s$, it gives
+\begin{equation}\label{BSsum}
+ \sum_{s\in\A}R_s\ge L .
+\end{equation}
+
+\begin{lemma}[The comparison]\label{comparison}
+If $s$ is active and $\rho_s<L-B$, then
+\begin{equation}\label{important}
+ \limsup_{t\downarrow0}\frac{\rho_s(t)-\rho_s}{t}\le \rho_s-R_s .
+\end{equation}
+The same holds whenever $\rho_s+\alpha_{sb}<L$ for all $b\ne s$.
+\end{lemma}
+
+\begin{proof}
+All $\alpha_{sb}\le B$, so it suffices to work under the second hypothesis. Use the fixed list from Lemma~\ref{localstable}, and suppress $s$ from the subscripts of $e,\alpha$. Put
+\[
+ f_b(x,t)=\arcsin\ip{x}{e_b(t)}-\alpha_b(t),\qquad
+ \rho_s(t)=\max_{x\in\Sp}\min_{b\ne s} f_b(x,t) .
+\]
+The radius formula follows from \eqref{twoN} as in \eqref{radius}. Its maximizer $x(t)$ is unique. If two distinct vectors gave the optimal radius, their normalized midpoint would strictly improve every required scalar product, since the lower thresholds are positive. Compactness and continuity give $x(t)\to x=x(0)$.
+
+Let $J$ be the indices $b$ attaining the minimum at $x$ at time zero. For $b\in J$ write $\theta_b=\rho_s+\alpha_b$, which lies in $(0,L)$. Then
+\[
+ e_b=\sin\theta_b\,x+\cos\theta_b\,\xi_b
+\]
+where $\xi_b$ is the unit tangent gradient of $f_b$ at $x$. There are nonnegative weights $\lambda_b$ on $J$ summing to one with $\sum_{b\in J}\lambda_b\xi_b=0$. Otherwise a separating tangent direction would strictly increase all tight functions, while the remaining ones have slack.
+
+\smallskip\noindent\textbf{The same weights bound the restored radius.}
+The function $y\mapsto\arcsin\ip{y}{e_b}$ is geodesically concave on its positive hemisphere. Indeed along any unit-speed great circle, its value $g$ satisfies $g''=-\tan g\,(1-(g')^2)\le0$ where $0<g<L$, since $g=L-d_{\Sp}(y,e_b)$ is $1$-Lipschitz. At $e_b$ the one-sided slopes jump down, which preserves concavity. Thus the weighted sum of these latitudes on $J$ has a maximum at $x$ along every short arc from $x$ within their positive hemispheres, by the zero gradient. In particular, take the arc to an incenter of $C_s$, which has all these latitudes positive. At that point each is at least $R_s$. Hence
+\begin{equation}\label{weight}
+ R_s\le \sum_{b\in J}\lambda_b\theta_b
+        =\rho_s+\sum_{b\in J}\lambda_b\alpha_b .
+\end{equation}
+
+\smallskip\noindent\textbf{The same weights bound the derivative.}
+For $b\in J$ the contact point $p=x\cos\rho_s-\xi_b\sin\rho_s$ belongs to $N_s$, since the closed ball of radius $\rho_s$ about $x$ fits by \eqref{twoN}. It satisfies $\ip{p}{e_b}=\sin\alpha_b$. At this fixed $p$,
+\begin{equation}\label{transfer}
+ \partial_t f_b(x,0)
+ =\frac{\ip{x}{\dot e_b}}{\cos\theta_b}-\dot\alpha_b
+ =\frac{\ip{p}{\dot e_b}}{\cos\alpha_b}-\dot\alpha_b
+ =\frac{\partial_t F(p,0)}{\norm{\nabla_{\Sp}F(p,0)}}\le-\alpha_b .
+\end{equation}
+The middle equality uses $\ip{e_b}{\dot e_b}=0$ and the displayed decomposition of $e_b$. For the last identity write $F=\norm{W_{sb}}(\ip{p}{e_b}-\sin\alpha_b)$ and use tightness. The inequality follows from Lemma~\ref{radialspeed}.
+
+For small $t>0$, the fixed weights give
+\[
+ \begin{aligned}
+ \rho_s(t)&\le\sum_{b\in J}\lambda_b f_b(x(t),t)\\
+ &=\sum_{b\in J}\lambda_b f_b(x(t),0)
+    +t\sum_{b\in J}\lambda_b\partial_t f_b(x,0)+o(t)\\
+ &\le \rho_s-t\sum_{b\in J}\lambda_b\alpha_b+o(t).
+ \end{aligned}
+\]
+All the functions in this expansion are smooth near $(x,0)$ since $0<\theta_b<L$. The last step uses the same concavity and zero gradient, now along the arc to $x(t)$, and \eqref{transfer}. Combining with \eqref{weight} proves \eqref{important}. Neither the optimizer nor its contact list needs to be differentiable.
+\end{proof}
+
+\section{The minimum argument}\label{finish}
+\begin{theorem}[Patch inequality]\label{fullpatch}
+For every admissible family of positive half-widths with $B<L$,
+\begin{equation}\label{patchtarget}
+ \Psi:=B+\sum_{s\in\A}\rho_s\ \ge\ L.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Suppose the assertion fails. Choose a violating admissible family with the fewest generators, and write $\Psi_0<L$ for its value and $B_0$ for its total half-width. Fix its poles and allow the half-widths to be multiplied by a common factor $c$ in $[1,\Psi_0/B_0]$, retaining only admissible systems. Minimize $\Psi$ on this nonempty compact set.
+
+Here are the details of attainment. Sum the patch radii over the fixed finite list of all sign pairs with value zero for inactive pairs. Each radius is lower semicontinuous, since every smaller closed ball concentric with a positive inball satisfies all nonempty constraints strictly by the interior argument of Lemma~\ref{localstable}. Strict feasibility of that compact ball persists under perturbation. At zero use nonnegativity. Admissibility is closed and $cB_0\le\Psi_0<L$, proving attainment. At the upper endpoint the objective is strictly larger than $\Psi_0$, because Lemma~\ref{patch} gives a positive patch.
+
+At a minimum the system is strictly admissible. Otherwise Lemma~\ref{forced} gives identical columns up to sign on the active pairs, and Lemma~\ref{compress} produces an admissible violation with fewer generators. Thus a small proportional increase from the minimum is allowed. Use the current widths as the base of the variation in Section~\ref{dil}. Each $\rho_s<L-B$ since $\Psi<L$. Lemmas~\ref{localstable} and~\ref{comparison}, followed by \eqref{BSsum}, give
+\[
+ \limsup_{t\downarrow0}\frac{\Psi(t)-\Psi(0)}{t}
+ \le B+\sum_{s\in\A}(\rho_s-R_s)
+ \le \Psi(0)-L<0 .
+\]
+This contradicts minimality.
+\end{proof}
+
+\begin{proof}[Proof of Theorem A]
+If $B\ge L$ the conclusion is immediate. For $B<L$ and positive half-widths, apply Lemma~\ref{initial} until the family is strictly admissible. This terminates since each application reduces the number of zones. The total half-width is unchanged and the sum of the gap radii cannot increase. For the resulting system, Lemma~\ref{patch} and Theorem~\ref{fullpatch} prove \eqref{target}. Finally approximate any zero half-widths by positive ones. With a fixed finite list of sign pairs the radii, including the zeros, are continuous by \eqref{radius}. This proves \eqref{target} in full.
+\end{proof}
+
+\section{Equality}\label{rigidity}
+\begin{proof}[Proof of Theorem B] This first observation also proves both theorems on the circle. If all poles belong to a common plane $E$, every positive gap radius can be computed on its unit circle. Indeed, normalizing the projection of a feasible center to $E$ only improves the positive signed scalar products, and \eqref{radius} is the same test on that circle. The sign arcs there are connected when nonempty, and each has length twice its inradius. Thus their total length is $4\sum_s r_s$. The traces of the zones have individual lengths $4\beta_i$. The equality criterion in Theorem B follows in this case by adding lengths. Discarding the specified zero-width zones has no effect on the complement.
+
+\subsection*{Positive widths and strict admissibility}
+Suppose $n\ge2$, all half-widths are positive, $B<L$, the system is strictly admissible, and equality holds in \eqref{target}. Then $\Psi=L$ by Theorem~\ref{fullpatch}. No two columns on $\A$ can agree up to sign. Otherwise Lemma~\ref{compress} would decrease $B$ strictly and preserve the active patches, contradicting \eqref{patchtarget}. In particular there are at least two active pairs. We thus have $\rho_s<L-B$ for each of them. Since the patch inequality holds along proportional dilation starting at equality, the derivative argument gives
+\[
+ 0\le\limsup_{t\downarrow0}\frac{\Psi(t)-\Psi(0)}{t}
+ \le L-\sum_{s\in\A}R_s\le0 .
+\]
+Equality in \eqref{BSsum} and the equality theorem of Bezdek and Schneider imply that all $C_s$ are lunes with common ridge. Let $E$ be the two-plane perpendicular to the linear subspace of that ridge. Every unit vector $z$ in $E^\perp$ belongs to all $C_s$, so the products $\ip{z}{v_s}$ are the same on all oriented active rows. As the list is antipodal they are zero. Hence every active sum belongs to $E$.
+
+To recover the generators, choose an interior point of each oriented active patch, choosing opposite points for opposite labels. Project these points onto $E$ and normalize. All normals in \eqref{twoN} lie in $E$, and the corresponding scalar products are strictly positive. Thus the projections are nonzero and normalization preserves strict feasibility. The singleton inequalities in \eqref{patchineq} now show that the resulting points on the circle are distinct. Their signs against each $w_i$ give precisely the corresponding column. In particular no $w_i$ projects to zero.
+
+Order these witnesses around the circle. From any witness to its antipode along a half-circle, each column changes sign exactly once: its scalar product vanishes at one point of that open semicircle. If two columns changed between the same consecutive witnesses, they would agree up to reversal throughout the list, by antipodality. We excluded this above. Thus for every $i$ some two consecutive labels differ only at $i$. Their active sums lie in $E$ and differ by $\pm2w_i$. This proves planarity.
+
+\subsection*{Undoing a replacement}
+We adapt the induction on touching pairs from Jiang and Polyanskii \cite[proof of Theorem 1]{JP}. The motion of the center for three caps below follows their Lemma~5.
+
+For positive widths we now prove necessity by induction on $n$. For $n\le2$ the circle argument applies. Suppose $n\ge3$ and equality holds, so $B\le L$. No subset of oriented pole caps of radii $\beta_i$ can fit in a cap of radius strictly smaller than their sum. Indeed, replacing the subset by the enclosing pole and the smaller half-width injects the new gaps into the old ones with no larger radii, by the triangle inequality as in Lemma~\ref{initial}. This would contradict Theorem A.
+
+If there is no replacement as in Lemma~\ref{initial}, the case $B<L$ was just handled. If $B=L$ and there is no replacement, all complete signed sums have length strictly below one. The proof of Lemma~\ref{patch} then supplies a positive gap, contrary to equality.
+
+Take a minimal $I$ as in Lemma~\ref{initial}, whose calculation still holds for $\alpha=L$. If $t>\sin\alpha$, the factorization in that proof gives strict enclosure at every pole. If $t=\sin\alpha$ and $|I|\ge3$, minimality gives strict inequalities for all the sums omitting one term, again giving strict enclosure. Both cases are excluded. Hence $I$ consists of two poles $a,b$, oriented to have distance $\beta_a+\beta_b=\alpha$, by expanding the squared norm of their signed sum. The merged pole $z$ is on their short arc at distances $\beta_b,\beta_a$ from them. The reduced family has equality by Theorem A and the injection. By induction it has a pole plane $E$ with disjoint interval interiors. Here we can use the intervals of radii $\beta_i$ about the poles and their antipodes, since they are a quarter turn of the traces.
+
+Suppose the plane of $a,b$ differs from $E$. If the interval about $z$ touches that of another oriented pole $c$, then $d_{\Sp}(z,c)=\alpha+\beta_c\le L$. Move from $z$ toward $c$ through distance $\beta_c$ to $z'$. Both triangle inequalities through $z$ from $z'$ to $a,b$ are strict because the planes differ. Thus their caps have slack in the cap of radius $\alpha+\beta_c$ about $z'$. Moving a little farther toward $c$ gives slack for all three, which is impossible.
+
+If there is no touching, take a complementary arc next to the zone trace of $z$ on the circle. Its midpoint $x$ is an incenter for the reduced row by projection. Only the two adjacent intervals are tight, since disjoint positive-length intervals cannot share an endpoint next to an open gap. They belong to distinct zones: on the circle modulo antipodes there are at least two positive intervals with disjoint interiors. Write $c$ for the other oriented pole. The half-length $r$ of this gap satisfies $r\le L-B<\min(L-\alpha,L-\beta_c)$. Thus $x$ is at positive distance from both oriented poles. After undoing the replacement the two constraints from $a,b$ are strictly slack at $x$ by the strict triangle inequalities through the appropriate orientation of $z$. Only the constraint of $c$ stays tight. Moving $x$ slightly toward $c$ improves the radius, contradicting equality in the injection. Therefore $a,b$ lie in $E$. The circle argument completes the induction.
+
+\subsection*{Zero widths}
+We use the zero-width case of Goel's inball cut \cite[Lemma 2.1]{G} and examine when it preserves equality.
+Inserting a great sphere cannot decrease the sum of the gap radii. In a gap of radius $r$ let the signed latitude of its incenter $x$ to the new equator be $a$. If $|a|\ge r$, the open inball stays on one side. If $|a|<r$, move from $x$ along a meridian by $(r-a)/2$ toward the positive side and $(r+a)/2$ toward the negative side. The balls about the two new centers of radii $(r+a)/2$ and $(r-a)/2$, respectively, fit by the triangle inequality and the new center latitudes. This argument applies separately to every sign pair.
+
+Suppose equality is preserved and the new great sphere cuts the interior of a gap. Both children have positive radius, so $|a|<r$, and both displayed balls must be optimal. Assume the old poles lie in a plane $E$, $x\in E$, and $x$ differs from every tight oriented pole. Then the new pole belongs to $E$. Indeed, at the center $y$ of the positive child at least one old cap must be tight. Otherwise a small motion toward the new pole improves the clearance, since the positive child's radius is less than $L$. For such a tight old oriented pole $v$ we have
+\[
+ L-\beta_v-(r+a)/2=d_{\Sp}(v,y)
+ \le d_{\Sp}(v,x)+d_{\Sp}(x,y)
+ \le L-\beta_v-r+(r-a)/2 .
+\]
+All inequalities are equalities. Thus $v$ was tight at $x$, and $v,x,y$ lie in their common great-circle plane $E$, as the total length is less than $\pi$. The meridian through $x,y$ contains the new pole, as claimed.
+
+Discard the zero-width zones specified in Theorem B and ignore duplicate equators. If there are at least two positive widths, start with those zones. If there is exactly one, start with it and any one remaining equator, if available. If all widths are zero, start with any two distinct equators, if available. With fewer than two starting poles and no others the statement is immediate. Every intermediate nonempty arrangement has equality by Theorem A and monotonicity. In the first case the starting poles are planar by the positive-width result, and $r\le L-B<L-\beta_i$ for all old poles whenever a gap exists. In the second case the first equator cuts the open polar cap by the discard rule, giving at least two positive pairs. In the third case two distinct equators also give two positive pairs. Hence in these last two cases $r<L-B$ thereafter. Thus an old incenter cannot coincide with a tight pole in any of the cases. It belongs to the old plane by projection and uniqueness, since the fitting thresholds for a positive radius are strictly positive.
+
+Each further equator meets an old open gap because it has a relatively open part outside the positive zones, and finitely many other distinct equators cannot cover that part. Applying the preceding argument at each insertion proves necessity. This completes Theorem B.
+\end{proof}
+
+\section*{Acknowledgments}
+This work was produced with material assistance from Beyond, a research system operated by Nth Research Collective. Beyond assisted with the literature search, the development and checking of the proofs, and the text. The author accepts full responsibility for all mathematical claims and proofs. This preprint has not been peer reviewed.
+
+\begin{thebibliography}{9}
+\bibitem{BL} K. Bezdek and Z. L\'angi.
+\emph{On separability in discrete geometry}.
+\href{https://arxiv.org/abs/2407.20169}{arXiv:2407.20169}, Section 2.3, Conjecture 2.
+\bibitem{BS} K. Bezdek and R. Schneider.
+\emph{Covering large balls with convex sets in spherical space}.
+Beitr\"age zur Algebra und Geometrie \textbf{51} (2010), 229--235.
+\bibitem{G} D. Goel.
+\emph{The spherical zone--inradius conjecture holds for up to four zones}.
+\href{https://hexagonmath.org/pdf/2612.01316v1}{Hexagon 2612.01316v1}, preprint.
+\bibitem{Gfive} D. Goel.
+\emph{The spherical zone--inradius conjecture holds for a four-parameter family of five zones}.
+\href{https://hexagonmath.org/pdf/2612.01411v1}{Hexagon 2612.01411v1}, Conjecture 6.2.
+\bibitem{Gframe} D. Goel.
+\emph{Equal-width tight-frame cases and spectral bounds for the spherical zone--inradius conjecture}.
+\href{https://hexagonmath.org/pdf/2612.01417v1}{Hexagon 2612.01417v1}, preprint.
+\bibitem{JP} Z. Jiang and A. Polyanskii.
+\emph{Proof of L\'aszl\'o Fejes T\'oth's zone conjecture}.
+\href{https://arxiv.org/abs/1703.10550}{arXiv:1703.10550}.
+\bibitem{P} A. Polyanskii.
+\emph{A cap covering theorem}.
+\href{https://arxiv.org/abs/2006.02192v2}{arXiv:2006.02192v2}, especially Theorem 5.
+\end{thebibliography}
+\end{document}
