@@ -13,7 +13,7 @@ The CAT(0) group case was announced by Peteranderl and Stadler (arXiv:2612.22848
 ## Limits
 
 - No human expert has checked the proofs.
-- This paper has no code and no Lean proof. No part is formalized.
+- The paper has no code. Its proofs are written out in the paper. A separate Lean proof of the numbered statements is in [lean/](lean/).
 
 This work was produced with material assistance from Beyond, a research system operated by Nth Research Collective. The author, Ian D'Ambrosio, accepts full responsibility for all mathematical claims and proofs. This preprint has not been peer reviewed.
 
@@ -25,6 +25,10 @@ This work was produced with material assistance from Beyond, a research system o
 
 - [PDF](paper/paper.pdf) and [LaTeX source](paper/paper.tex)
 - [SHA256SUMS.txt](paper/SHA256SUMS.txt)
+
+## Lean proof
+
+All ten numbered statements of the paper, and the sentence after Theorem 1.1, are proved in Lean 4 from Mathlib. Lean checks the proofs. A person must still compare the Lean statements with the paper. See [lean/README.md](lean/README.md) for the files, the table from paper statement to Lean declaration, and how to build. [lean/COVERAGE.md](lean/COVERAGE.md) lists each difference. Some Lean proofs use another argument than the paper for some steps.
 
 ## Check the files
 
