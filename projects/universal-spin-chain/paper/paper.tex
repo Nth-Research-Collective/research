@@ -1,0 +1,529 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb,mathtools,microtype}
+\usepackage[margin=1.12in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={One analytic spin chain and all stationary continuous path laws on the three-torus},pdfauthor={Ian D'Ambrosio}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\A}{\mathcal A}
+\newcommand{\D}{\mathcal D}
+\newcommand{\St}{\mathcal S}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\BL}{d_{\rm BL}}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\osc}{osc}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\diver}{div}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{3em}
+\raggedbottom
+\title[An analytic chain and stationary paths]{One analytic spin chain and all stationary continuous path laws on the three-torus}
+\author{Ian D'Ambrosio}
+\makeatletter
+\let\originalauthors\@setauthors
+\renewcommand{\@setauthors}{\originalauthors\par\nobreak\smallskip
+  {\centering\small\normalfont Nth Research Collective\quad\texttt{ian@nthresearch.org}\par}}
+\makeatother
+\date{December 27, 2026}
+\begin{document}
+\begin{abstract}
+One nearest-neighbor chain with an entire interaction realizes every stationary continuous path law on the three-torus as a low-temperature limit. We place the sites at spacing equal to the temperature. More generally, one subsequence realizes a prescribed continuous family of laws, uniformly on compact intervals of relative temperature. The chain has ten angles per site and an oriented bond. The universal twists form a null set. Almost every twist instead selects a reversible diffusion for every admissible bond width. The proof separates two effects of an oscillating width: its contribution to the pressure and its contribution to motion. A second result identifies the dimension needed to pass from diffusions to arbitrary stationary paths. On a connected closed manifold, stationary diffusions with fixed isotropic noise and varying smooth drift are dense in those laws exactly in dimensions at least three.
+\end{abstract}
+\maketitle
+
+\section{The question and the chain}
+Can cooling one chain produce two unrelated processes at temperatures $T$ and $2T$? For example, the first process might stay at a random point forever. The second might traverse a loop with a random initial phase. We ask for convergence of the whole path on each bounded interval. We also ask that neither the interaction nor the observed coordinates depend on the two processes.
+
+We construct such a chain. In fact we can prescribe the law at every positive multiple of $T$, subject only to continuity in that multiple. The law refers to a separate sample at each temperature. We prescribe no coupling of the samples. The model is built for this purpose. It uses extra angular coordinates, breaks reflection symmetry and requires exceptional rotation angles. We make no assertion about a material or the rate at which the required temperatures occur.
+
+\subsection{The bond} Write $\T=\R/(2\pi\Z)$ and use normalized Haar measure on tori. Fix $d\ge1$, put $m=2d$ and set $C=(I_d,-I_d)$. A spin is
+\[
+ s=(x,\theta,z)\in\T^d\times\T^m\times\T.
+\]
+Fix $\gamma$ with $\gamma/(2\pi)$ irrational. The parameters are a twist $\alpha\in\T^m$ and a function $f\in\A$. Here $\A$ consists of entire functions on $\mathbb C^{d+m}$, real on real inputs, $2\pi$-periodic in each variable, with
+\begin{equation}\label{center}
+ \int f(x,\theta)\dd\theta=0\quad\text{for each }x.
+\end{equation}
+We use uniform convergence on compact subsets of complex space. This is a closed real subspace of the Fr\'echet space of entire functions. Its trigonometric polynomials are dense: move each Fourier contour to a larger strip to obtain absolute convergence on the smaller one. Truncation preserves \eqref{center}.
+
+Put $U(v)=\sum_i(1-\cos v_i)$, also for a scalar. With $\eta=\theta'-\theta-\alpha$ the bond is
+\begin{equation}\label{bond}
+ H(s,s')=U(\eta)+U(x'-x-C\eta)+e^{-2f(x,\theta)}U(z'-z-\gamma).
+\end{equation}
+It is entire and has a unique minimizing successor $R_*s=(x,\theta+\alpha,z+\gamma)$. The Hessian there in the successor variables is positive definite by the triangular change of increments. Changing $f$ changes the width of the last well but leaves all minimizing bonds fixed.
+
+Let $\mu_T$ be the Gibbs law on the two-sided chain with bond weight $e^{-H/T}$ against Haar. Section~\ref{transfer} proves uniqueness. Join the observed positions $x_n$ at times $nT$ by shortest arcs at constant speed. Ties have probability zero. Translate the path by an independent time uniform on $[0,T)$. The law $P_T=P_T^{\alpha,f}$ is stationary under all real translations by lattice stationarity and reduction of the shift modulo $T$.
+
+For a compact Riemannian manifold $M$ write $\St(M)$ for the stationary probability laws on $C(\R,M)$ in the weak topology. Use the distance
+\[
+ D(w,w')=\sum_{j\ge1}2^{-j}\min\{1,\sup_{|r|\le j}\dist(w(r),w'(r))\}.
+\]
+It gives the compact-open topology. Write $\BL$ for bounded Lipschitz distance, testing against functions bounded by one with Lipschitz constant at most one. It metrizes weak convergence on this separable complete path space.
+
+\begin{theorem}[One chain for all families]\label{main}
+Fix $d\ge3$ and any sequence $s_n>0$ tending to zero. For a dense $G_\delta$ of twists $\alpha$, and for each such twist a dense $G_\delta$ of $f\in\A$, the following holds simultaneously for every continuous $Q:(0,\infty)\to\St(\T^d)$. There is a subsequence $t_j=s_{n_j}\downarrow0$ such that for every compact interval $I\subset(0,\infty)$,
+\begin{equation}\label{target}
+ \sup_{\lambda\in I}\BL(P_{\lambda t_j},Q_\lambda)\longrightarrow0.
+\end{equation}
+The property also holds on a residual subset of the product parameter space.
+\end{theorem}
+
+Take $s_n=1/n$ and $d=3$ to obtain the ten-angle chain. The opening example follows by interpolating the two laws on $[1,2]$ by convex combinations and extending constantly on either side. In \eqref{target} the mesh at relative temperature $\lambda$ is $\lambda t_j$, not $t_j$.
+
+For a smooth drift $b$ let $\D(b)$ denote the unique stationary law on the flat torus of
+\begin{equation}\label{sde}
+ \mathrm dX=b(X)\dd r+\sqrt3\dd W_r.
+\end{equation}
+We justify this notation in Section~\ref{limit}.
+
+\begin{theorem}[Diffusion limits and selection]\label{selection}
+For every $d\ge1$ and every sequence as above, both genericity statements of Theorem~\ref{main} hold for all families $Q_\lambda=\D(b_\lambda)$ with $b$ smooth in $(\lambda,x)$. For the same generic parameters, the weak limit points of $\mu_T$ as $T\downarrow0$ are exactly all shift-invariant measures of minimum mean bond energy.
+
+For Lebesgue almost every $\alpha$, simultaneously for all $f\in\A$, the laws $P_T$ converge to one reversible diffusion as $T\downarrow0$. The lattice laws also converge. Formula~\eqref{selected} specifies both limits.
+\end{theorem}
+
+\begin{theorem}[The dimension threshold]\label{density}
+Let $M$ be a connected closed Riemannian manifold of positive dimension. The stationary path laws of diffusions with generator
+\begin{equation}\label{generator}
+ \tfrac32\Delta_M+b\cdot\nabla,
+\end{equation}
+with only the smooth vector field $b$ allowed to vary, are weakly dense in $\St(M)$ if and only if $\dim M\ge3$. In those dimensions every continuous family in $\St(M)$ on a compact interval admits uniform approximation by such laws with $b$ jointly smooth in position and parameter.
+\end{theorem}
+
+Lowther \cite[\S2.3]{Low} constructed a two-dimensional example with a discontinuous non-Markov limit in finite-dimensional distributions. He conjectured that in dimensions above two every c\`adl\`ag process is a limit in that sense of time-homogeneous martingale diffusions. Theorem~\ref{density} concerns continuous stationary paths, weak convergence on path space and fixed noise. We vary the drift and do not require martingales. Thus we do not settle his conjecture. The negative direction concerns \eqref{generator}, not all possible limits of the spin chain.
+
+\subsection{Earlier work} Van Enter and Ruszel \cite{vER} gave continuous-spin nearest-neighbor models with chaotic temperature dependence. Their one-dimensional example uses a discontinuous interaction. Chazottes and Hochman \cite{CH} proved nonselection for Lipschitz potentials on a binary shift and gave higher-dimensional finite-range examples. Coronel and Rivera-Letelier \cite{CRL} proved sensitive dependence for smooth circle difference interactions. They also proved convergence for analytic circle difference interactions. The width in \eqref{bond} depends on the incoming state, so our result does not contradict that convergence.
+
+Gayral, Sablik and Taati \cite{GST} realized prescribed closed connected sets under computability hypotheses, up to a change of representation, for two-dimensional finite-range lattice models. Here one fixed coordinate projection and one interaction give all the limits in \eqref{target}. Anantharaman \cite{Ana} obtained selection conditions under additional hypotheses for models arising from Lagrangian dynamics. Our typical-twist calculation uses a rotation equation specific to \eqref{bond}. We found no earlier statement of the three results above.
+
+\subsection{How the proofs fit together} Integrating out $z$ turns the well width into a row multiplier. Section~\ref{transfer} shows why only the spatial variation of the logarithmic row mass matters. Section~\ref{limit} turns conditional step estimates into path limits. The central calculation in Section~\ref{cell} makes one oscillation perform two jobs. Its power determines a large row term. The derivative of that term with respect to a phase speed determines the drift. Opposite columns of $C$ allow us to hold the total power constant and choose its signed difference.
+
+Section~\ref{fix} uses this freedom on a whole interval and then fixes the interaction by category. Section~\ref{typical} explains why the same mechanism fails at typical twists. Finally Sections~\ref{loops} and~\ref{cross} prove Theorem~\ref{density}. Long embedded loops let a diffusion keep time despite the noise. In low dimensions two paths can force incompatible predictions at their intersection.
+
+\section{From a Gibbs measure to a comparison chain}\label{transfer}
+\subsection{Positive kernels} Let $K$ have continuous density between $a>0$ and $A_0<\infty$ against Haar probability on a torus. For positive continuous functions $v,w$,
+\[
+ \osc\log(Kv/Kw)\le(1-a/A_0)\osc\log(v/w).
+\]
+Indeed, put $w_s=w\exp(s\log(v/w))$. Differentiate $\log Kw_s$ in $s$. The result is the mean of $\log(v/w)$ under the row weighted by $w_s$ and normalized. These row probabilities share the lower bound
+\[
+ \frac{a}{A_0}\,\frac{w_s(x)\dd x}{\int w_s\dd x}.
+\]
+Subtract this common part and integrate the derivative from zero to one.
+
+Normalize the functions to be one at a fixed point. Their logarithms form a complete space in oscillation norm, equivalent there to the sup norm. The contraction gives a unique normalized positive eigenfunction $r$ with $Kr=\rho r$. Uniform convergence of kernels to a positive continuous kernel preserves a common contraction factor less than one. Applying the contraction bound at the limiting fixed point gives convergence of the normalized eigenfunctions and eigenvalues.
+
+The transition $P(a_0,\mathrm da_1)=K(a_0,\mathrm da_1)r(a_1)/(\rho r(a_0))$ dominates a positive multiple of Haar. Removing this common part contracts total variation between probabilities. Thus there is a unique invariant law $\pi$, with uniform convergence to it and continuous dependence on the kernel. Applying one further step gives uniform convergence of the transition densities $p_n(x,y)$ to a stationary density bounded below by a positive constant.
+
+For the full bond kernel the stationary chain is Gibbs because the eigenfunction ratios telescope between fixed endpoints. Conversely, in any Gibbs law the conditional density of a block $x_0,\ldots,x_k$ of full spins, given exterior boundary values $u,v$ at distances $i,j$, is
+\[
+ \frac{p_i(u,x_0)p_j(x_k,v)}{p_{i+k+j}(u,v)}\prod_{l=0}^{k-1}p_1(x_l,x_{l+1}).
+\]
+Here we condition outside the larger interval and integrate out the two intervening stretches. The density tends uniformly to the stationary block density as $i,j\to\infty$. Averaging proves uniqueness without assuming stationarity. Finite blocks depend continuously on $(T,\alpha,f)$ for $T>0$. Locally in these parameters a bounded time window uses only a bounded number of spins. Interpolation with shift $T$ times a uniform variable is continuous except at null ties. Hence the path laws vary weakly continuously. Constant extension from $[-H,H]$ changes $D$ by at most $2^{-H}$ for integer $H$, so window convergence suffices.
+
+\subsection{Reduction} Use the scalar integral and probability
+\[
+ J(T)=\int_{\T} e^{-U(v)/T}\dd v,\qquad \nu_T(\mathrm dv)=J(T)^{-1}e^{-U(v)/T}\dd v.
+\]
+Translations of $z$ commute with the full kernel. Normalizing its eigenfunction by its integral shows that it is independent of $z$. Integrate out $z'$ and divide by $J(T)^{d+m+1}$. The shear from $x',\theta'$ to $x'-x-C\eta,\eta$ preserves Haar. Thus on $a=(x,\theta)$ the reduced kernel is
+\begin{equation}\label{kernel}
+ K_T h(a)=M_T(f(a))\E h(Ra+\xi),\quad M_T(v)=\frac{J(Te^{2v})}{J(T)},
+\end{equation}
+where $Ra=(x,\theta+\alpha)$ and $\xi=(\zeta+C\eta,\eta)$. The entries of $(\zeta,\eta)$ are independent with law $\nu_T$ on $(-\pi,\pi]$. The projected chain has the eigenfunction transition of \eqref{kernel}, since that transition is independent of the old $z$.
+
+\begin{lemma}[Comparison on a window]\label{entropy}
+For a positive continuous $h$ define
+\[
+ Q_h(a,\mathrm da')=\frac{K_T(a,\mathrm da')h(a')}{K_T h(a)},\qquad E_h=\log(K_T h/h).
+\]
+Start both the true transition $P$ and $Q_h$ at the true stationary marginal $\pi$. On $n$ steps the total variation distance is at most $\sqrt{n\osc E_h}$.
+\end{lemma}
+\begin{proof}
+The log density ratio per step is
+\[
+ E_h(a)-\log\rho+\log(r/h)(a')-\log(r/h)(a).
+\]
+Stationarity cancels the difference in expectation under $P$. At extrema of $h/r$, the identity $P(h/r)=K_T h/(\rho r)$ brackets $\log\rho$ between the extrema of $E_h$. Thus the path relative entropy is at most $n\osc E_h$. For densities $p,q$, apply $-\log u\ge1-u$ to $u=\sqrt{q/p}$. The entropy dominates $\int(\sqrt p-\sqrt q)^2$, which bounds squared total variation by Cauchy--Schwarz.
+\end{proof}
+
+\subsection{One-step estimates} Write $A$ for the covariance coefficient and $B$ for the scalar correction:
+\begin{equation}\label{AB}
+ A=\begin{pmatrix}3I_d&C\\ C^t&I_m\end{pmatrix},\qquad B(v)=(e^{2v}-1)/8.
+\end{equation}
+In $J(T)$ substitute $v=\sqrt T u$. For $|u|\le T^{-1/12}$ the integrand is
+\[
+ e^{-u^2/2}\big[1+Tu^4/24+O(T^2(u^6+u^8))\big]
+\]
+by Taylor expansion. Outside, $1-\cos v\ge2v^2/\pi^2$ gives a negligible tail even with any fixed polynomial factor. Hence $J(T)=\sqrt{T/(2\pi)}(1+T/8+O(T^2))$ by the Gaussian fourth moment. Uniformly for bounded real $v$, $\log M_T(v)=v+TB(v)+O(T^2)$. Symmetry and the same integrals give
+\[
+ \E\xi=0,\quad \E\xi\xi^t=TA+O(T^2),\quad \E|\xi|^p=O_p(T^{p/2})\quad(p>0),
+\]
+where $CC^t=2I_d$ accounts for the block $3I_d$.
+
+Put $u=\log h$, $u_R=u\circ R$ and $|v|_A^2=v^tAv$. Suppose $u,f$ are bounded and the derivatives of $u$ through order three grow at most polynomially in a parameter $q$. Write $\mathcal P(q)$ for a polynomial bound that can change between formulas. We use fixed $q$ or $T$ smaller than every power of $q^{-1}$. With $\E_h$ denoting conditional expectation for one step of $Q_h$,
+\begin{align}
+ E_h&=f+u_R-u+T\big[B(f)+\tfrac12 A:D^2u_R+\tfrac12|\nabla u_R|_A^2\big]
+       +O(T^{3/2}\mathcal P(q)),\label{row}\\
+ \E_h\xi&=T A\nabla u_R+O(T^{3/2}\mathcal P(q)),\qquad
+ \E_h\xi\xi^t=TA+O(T^{3/2}\mathcal P(q)).\label{noise}
+\end{align}
+Indeed expand $h(Ra+\xi)/h(Ra)$ through degree two. Its expectation is $1+O(T\mathcal P(q))$ and taking the log costs a quadratic error. For the tilted first and second moments expand the same ratio to degrees one and zero in the numerators. Divide by its expectation. Bounded tilt preserves the absolute moment orders.
+
+\section{Identifying the limiting motion}\label{limit}
+\subsection{Stationary diffusions on the torus}
+Lift the periodic drift to Euclidean space. The solution of $Y_s=y+w_s+\int_0^s b(Y_v)\dd v$ for continuous input $w$ starting at zero exists by contraction on short intervals and iteration. It commutes with lattice translations. On $[0,H]$ the change of solution is at most
+\[
+ e^{H\|Db\|_\infty}\big(|\Delta y|+\|\Delta w\|_\infty+H\|\Delta b\|_\infty\big)
+\]
+by Gronwall, using the derivative of the original drift only. Take $w=\sqrt3 W$. Independent increments give the Markov property.
+
+Here is a direct proof of uniqueness of the stationary law. Choose $h_0>0$ so that $c=h_0\|Db\|_\infty e^{h_0\|Db\|_\infty}<1/2$. The bridge $w_s-(s/h_0)w_{h_0}$ is independent of the Gaussian endpoint $z=w_{h_0}$ by zero covariance. Fix the bridge. The solution endpoint is $y+z+F(z)$ with $|F|\le h_0\|b\|_\infty$ and $\operatorname{Lip} F\le c$ by the path estimate. This map is bijective by contraction for its inverse. Differentiating the integral equation gives a continuous derivative, since the difference quotients converge by the same integral estimate. Its absolute Jacobian lies between $(1-c)^d$ and $(1+c)^d$.
+
+For $y$ and the desired endpoint in $[0,2\pi]^d$, the inverse $z$ has norm at most $2\pi\sqrt d+h_0\|b\|_\infty$. The Gaussian density has a positive minimum there. Change of variables, projection and averaging give a common positive lower bound against Haar. The time-$h_0$ transition therefore has a unique invariant law, which all other transitions preserve by commutation. Consistent stationary windows define $\D(b)$. For smooth $b_n\to b$ uniformly, compactness and the path estimate imply that every limit of invariant probabilities is invariant for $b$. Hence the invariant probabilities converge and the path estimate gives $\D(b_n)\to\D(b)$.
+
+\begin{lemma}[Path criterion]\label{criterion}
+Allow the parameters to vary as $T\downarrow0$. Suppose $\osc E_h=o(T)$ and let $\widehat x=x+r_T(a)$ with $\|r_T\|_\infty=o(1)$. For the lifted corrected step $Z=\xi_x+r_T(a')-r_T(a)$ assume uniformly in $a$ that
+\begin{equation}\label{mom}
+ \E_h Z=T b(x)+o(T),\quad \E_h ZZ^t=3T I_d+o(T),\quad \E_h|Z|^4=O(T^2).
+\end{equation}
+Then $P_T\to\D(b)$ for smooth $b$. This holds uniformly on a compact parameter interval if the bounds are uniform and the target drift varies continuously in sup norm.
+\end{lemma}
+\begin{proof}
+Work on a bounded window, starting the comparison chain at the true marginal. Write $D_j=Z_j-\E_j Z_j$ where $\E_j$ conditions on the past through site $j$. The predictable mean is $Tb(\widehat x_j)+o(T)$ by uniform continuity. The centered increments retain the second and fourth moment estimates in \eqref{mom}.
+
+Let $M$ interpolate their partial sums linearly from zero. For a scalar coordinate sum $S_k$ over any $k$ consecutive steps, $\E S_k^2\le C_0 kT$. Expand the fourth power after adding the next increment. The cubic term in $S_k$ has expectation zero. The other new terms have absolute expectations bounded in sum by
+\[
+ C_1(T\E S_k^2+T^{3/2}\E|S_k|+T^2)\le C_2(k+1)T^2.
+\]
+Summation and $|v|^4\le d\sum_i v_i^4$ give a fourth moment bound $C_3 k^2T^2$. A partial step of duration $s\le T$ costs at most $C_4s^4/T^2\le C_4s^2$. Splitting at mesh points now gives $\E|M_v-M_u|^4\le C_5|v-u|^2$. This implies tightness. Indeed at dyadic level $n$ the probability of any adjacent increment larger than $2^{-n/8}$ is $O_H(2^{-n/2})$. Sum over all levels from a large level on. Approximating endpoints by successive dyadic points and summing the geometric bounds gives a common modulus of continuity on the remaining event.
+
+For fixed $\zeta\in\R^d$ the conditional characteristic function of $D_j$ equals $1-3T|\zeta|^2/2+o(T)$ uniformly, by the third moment bound $O(T^{3/2})$. Assign one frequency to each of finitely many successive time blocks. Condition backwards from the last step, replacing each factor by $e^{-3T|\zeta|^2/2}$. The errors sum to $o(1)$ over $O(1/T)$ steps, even with an initial measurable factor of modulus at most one. Interpolation at fixed endpoints costs $o(1)$ in probability. Thus whenever the initial corrected law tends to $\nu$, the joint limit consists of that initial point and an independent $\sqrt3 W$. Tightness upgrades the finite-dimensional conclusion to path convergence.
+
+The maximum step tends to zero in probability by a union bound and \eqref{mom}. Hence the interpolated predictable sum differs uniformly by $o_P(1)$ from the integral of $b$ along the corrected walk. The mean errors sum to $o(1)$ and the Riemann sum error vanishes by uniform continuity. The deterministic path estimate identifies the corrected limit. When the corrected increments and endpoint corrections are small, each original lifted increment has components of absolute value below $\pi$. Its interpolation then follows the shortest arc. The two interpolations differ by at most the maximum correction in these lifts.
+
+Lemma~\ref{entropy} transfers the uncorrected window limit to the true chain. At each fixed later time the preceding true mesh value still has the initial marginal. Its discrepancy from the interpolated value tends to zero. Thus every subsequential initial limit $\nu$ is invariant at all times. Uniqueness identifies it. The argument applies starting at negative mesh times, and an extra mesh step covers the independent shift. Finally, for any sequence of offending parameters in a compact interval, pass to a convergent subsequence. Its drifts converge uniformly to a smooth drift. The proof applies with that limit and continuity of $\D$ gives a contradiction.
+\end{proof}
+
+\section{How a phase speed controls the drift}\label{cell}
+\subsection{A near return} Fix the sequence in Theorem~\ref{selection}. Choose increasing indices $n(q)$ with $t=t(q)=s_{n(q)}<e^{-q^2}$ strictly decreasing. Write $\mathbf1$ for the vector of ones. Require infinitely many positive integer returns
+\begin{equation}\label{return}
+ q\alpha=2\pi p+tq^2(\mathbf1/2+e_q),\qquad p\in\Z^m,\quad |e_q|<q^{-4}.
+\end{equation}
+Also require
+\begin{equation}\label{ind}
+ k\cdot\alpha+l\gamma\notin2\pi\Z\qquad(0\ne(k,l)\in\Z^{m+1}).
+\end{equation}
+These conditions give a dense $G_\delta$. For every lower bound on $q$ the union of the open return sets contains translated grids of arbitrarily small mesh $2\pi/q$. Each excluded resonance with $k\ne0$ is closed with empty interior. The others are empty by irrationality.
+
+In this section $q$ ranges over the returns and $T=\lambda t$ with $\lambda$ in a fixed compact interval $I\subset(0,\infty)$. All estimates are uniform there. Start from a trigonometric polynomial $F\in\A$. Solve $F=u-u_R$ by dividing each coefficient by $1-e^{ik\cdot\alpha}$ at its nonzero $\theta$ index $k$. Use the centered solution. Put
+\begin{equation}\label{background}
+ H_0=B(F)+\tfrac12 A:D^2u_R+\tfrac12|\nabla u_R|_A^2,\quad
+ V_0=\av{H_0}_\theta,\quad (G,D_0)=A\nabla u_R.
+\end{equation}
+Brackets denote normalized averages in the indicated variable. Both vector blocks have zero $\theta$ average.
+
+The phase $y=q\theta$ changes very little under rotation by $\alpha$. We shall use finite waves in $y$ to change the motion of $x$. Until evaluation, treat $\theta,y$ as independent. Use a finite set of positive odd frequencies $l$ and smooth real amplitudes on $\T^d$:
+\begin{align}
+ g(x,y)&=\sum_{j,l}a_{jl}(x)\cos(ly_j),\qquad k(x,y)=\sum_{j,l}c_{jl}(x)\cos(ly_j),\notag\\
+ f_q(x,\theta)&=F(x,\theta)+t\big[q^{3/2}g(x,q\theta)+q^{1/2}k(x,q\theta)\big].\label{waves}
+\end{align}
+Neither wave depends on $\lambda$. The first wave sets the drift. The smaller wave will correct the row without affecting that drift. We make the widths entire in Section~\ref{fix}.
+
+\subsection{The scaled log row} Set
+\[
+ L_\beta=\tfrac12\Delta_y+\beta\cdot\nabla_y,\quad \beta_*=\mathbf1/(2\lambda),\quad
+ L=L_{\beta_*},\quad N=\sum_{i,j}C_{ij}\partial_{x_i}\partial_{y_j}.
+\]
+Take a comparison function of the form
+\[
+ \log h=u+W(x,q\theta)+T\chi(x,\theta,q\theta),\qquad
+ W=\sum_{i=1}^4 q^{-i/2}w_i(x,y),\qquad p_i=\nabla_y w_i.
+\]
+The $w_i$ will be finite Fourier sums in $y$ bounded in each fixed smooth norm. The corresponding bounds for $\chi$ in independent variables will be $O(1+\sqrt q)$. Write $R^0$ for rotation of $\theta$ alone before substitution. Formula~\eqref{row} gives
+\begin{align}
+ E_h/T={}&q^{3/2}g/\lambda+\sqrt q\,k/\lambda+H_0+\chi_{R^0}-\chi\notag\\
+ &+q^2\big(LW+|\nabla_y W|^2/2\big)\notag\\
+ &+q\big(NW+D_0\cdot\nabla_y W+\nabla_x W\cdot C\nabla_y W\big)+o(1).\label{expanded}
+\end{align}
+Indeed $F$ cancels. The rotation translates $y$ by $\delta=tq^2(\mathbf1/2+e_q)$. Replacing $(W(y+\delta)-W(y))/T$ by $q^2\beta_*\cdot\nabla_y W$ costs $O(q^{3/2}|e_q|+tq^{7/2})$. In derivative terms the translation costs at most $t\mathcal P(q)$. The second derivatives of $W$ contribute $q^2\Delta_y W/2+qNW+3\Delta_x W/2$. The last term and the unused slow gradient terms are $O(q^{-1/2})$. The quadratic term gives the two displayed products of derivatives of $W$ and the cross term with $D_0$. Translating the phase in $\chi$ costs $O(tq^{5/2})$. Derivatives of $T\chi$ cost $T\mathcal P(q)$. Finally $B(f_q)-B(F)=O(tq^{3/2})$. This accounts for all terms in \eqref{expanded}.
+
+\subsection{Holding the leading row constant} For the first two equations allow independent speeds $\beta_j$ near $\beta_*$. Keep the forcing and $\lambda$ fixed. Solve with zero mean in $y$:
+\begin{align}
+ L_\beta w_1&=-g/\lambda, & L_\beta w_2&=-|p_1|^2/2+m(\beta),\label{cells}\\
+ m(\beta)&=\tfrac12\av{|p_1|^2}_y
+ =\sum_{j,l}\frac{a_{jl}^2}{\lambda^2(l^2+4\beta_j^2)}.\notag
+\end{align}
+Here and below $m(\beta)$ denotes a scalar function, distinct from the dimension $m$. The inverse multiplier at nonzero index $n$ has modulus at most $2/|n|^2$. Thus the solutions are smooth in the speeds. For a single cosine the multiplier from its forcing to $p_{1,j}$ is $il/(-l^2/2+il\beta_j)$. The amplitude is $2|a_{jl}|/(\lambda\sqrt{l^2+4\beta_j^2})$. Orthogonality gives the displayed mean.
+
+Write $R_l=(1+\lambda^2l^2)^{-1}$. Impose only
+\begin{equation}\label{power}
+ \sum_j a_{jl}(x)^2=M_l\quad\text{independent of }x.
+\end{equation}
+Then $m(\beta_*)=\sum_l R_lM_l$ is spatially constant. Its derivatives in the separate speeds need not be constant. We now evaluate at $\beta_*$ unless differentiating \eqref{cells}.
+
+The orders $q^{3/2}$ and $q$ in \eqref{expanded} leave only $q m(\beta_*)$. At order $\sqrt q$ the product from $q^2|\nabla_y W|^2/2$ is $p_1\cdot p_2$. At order one it is $p_1\cdot p_3+|p_2|^2/2$. Accordingly set
+\begin{align*}
+ Lw_3&=-k/\lambda-Nw_1-p_1\cdot p_2,\\
+ S&=Nw_2+p_1\cdot p_3+|p_2|^2/2+\nabla_x w_1\cdot C p_1,\\
+ Lw_4&=-S+\av S_y.
+\end{align*}
+Translation by $\pi\mathbf1$ reverses $w_1,k$ and preserves $w_2$. Thus the entire third forcing is centered. Finite Fourier inversion gives the claimed bounds for all four solutions.
+
+The terms involving ordinary $\theta$ still include $\sqrt q D_0\cdot p_1$. Approximate $H_0-V_0$ within $\eps$ uniformly by a centered finite $\theta$ sum $H_*$ with smooth coefficients. Solve
+\[
+ \chi_{R^0}-\chi=-H_*-D_0\cdot(\sqrt q\,p_1+p_2).
+\]
+All ordinary $\theta$ indices on the right are nonzero and belong to a fixed finite set. Divide by their rotation multipliers \emph{before} setting $y=q\theta$. This gives the promised $O(1+\sqrt q)$ bounds with no growing divisor loss.
+
+Let $B_a=(V_0+\av S_y)|_{k=0}$. It depends continuously on the smooth amplitudes for fixed frequencies. The part of $p_3$ linear in $k$ is exactly $p_1$ with $c$ replacing $a$. Polarizing the mean in \eqref{cells} gives
+\begin{equation}\label{balanced}
+ \left\|E_h/T-q m(\beta_*)-B_a-2\sum_{j,l}R_l a_{jl}c_{jl}\right\|_\infty\le\eps+o(1).
+\end{equation}
+
+\subsection{Differentiating the row equations} A force of zero average can still produce motion. The path does not visit phases uniformly at the precision needed here. To find the bias, differentiate the two finite equations \eqref{cells}, not the asymptotic error. Put $v=C\nabla_\beta w_1$ and $v_2=C\nabla_\beta w_2$ at $\beta_*$. The derivative of $L_\beta$ contributes a phase derivative, so
+\begin{equation}\label{derivatives}
+ Lv=-Cp_1,\qquad Lv_2=-Cp_2-(p_1\cdot\nabla_y)v+C\nabla_\beta m(\beta_*).
+\end{equation}
+These are exactly the equations for the two corrections to the observed coordinate. We verify this directly.
+
+By \eqref{noise} the two blocks of $\E_h\xi/T$ are
+\[
+ G+C(\sqrt q\,p_1+p_2)+o(1),\qquad D_0+\sqrt q\,p_1+p_2+o(1).
+\]
+For $z=v,v_2$, Taylor expansion in the lifted increments $(\xi_x,\delta+q\xi_\theta)$ gives
+\[
+ T^{-1}\E_h\Delta z=q^2 Lz+q^{3/2}(p_1\cdot\nabla_y)z+O(q).
+\]
+Indeed $q^2e_q/\lambda=O(q^{-2})$. The mixed second derivatives cost $O(q)$ and the slow first derivatives cost $O(\sqrt q)$. Terms in the second moment involving $\delta$, and the third absolute moment, cost at most $\sqrt T\mathcal P(q)$ after scaling.
+
+Solve $(v_0)_R-v_0=-G$ by finite Fourier inversion. Set
+\[
+ r_T=q^{-3/2}v(x,q\theta)+q^{-2}v_2(x,q\theta)+T v_0(x,\theta).
+\]
+The noise in the last correction costs $O(\sqrt T)$ in scaled mean. By \eqref{derivatives} the first correction cancels the diverging force and the second removes its residual oscillation. The resulting drift up to $o(1)$ is
+\begin{equation}\label{drift}
+ b_a=C\nabla_\beta m(\beta_*)=-4\lambda\sum_{j,l}R_l^2 a_{jl}^2 C_{\cdot j}.
+\end{equation}
+In actual coordinates $\|Dr_T\|_\infty=O(q^{-1/2}+T)$. The deterministic rotation changes $r_T$ by $O(t\sqrt q+T)$. Thus $\|\Delta r_T\|_{L^4(Q_h)}=o(\sqrt T)$ by the noise bound. Cauchy--Schwarz and the triangle inequality give the second and fourth moment bounds in \eqref{mom}.
+
+For example take $d=l=\lambda=1$ with one pair of powers $(2\pm\sin x)/2$. The leading row coefficient is one. The drift is $-\sin x$. Equal powers of one keep the same row and give zero drift. Differentiating only in a common speed would lose this distinction.
+
+\section{Choosing the interaction once}\label{fix}
+\begin{proposition}\label{local}
+Fix a twist satisfying \eqref{return} infinitely often and satisfying \eqref{ind}. Given a polynomial $F\in\A$, a compact positive interval $I$ and a smooth family $b(x,\lambda)$ there, one can find trigonometric polynomials $f_j\to F$ in $\A$ and decreasing return temperatures $t_j\to0$ such that
+\[
+ \sup_{\lambda\in I}\BL(P_{\lambda t_j}^{\alpha,f_j},\D(b_\lambda))\longrightarrow0.
+\]
+\end{proposition}
+\begin{proof}
+We must set the drift and flatten the row on the same interval. On any infinite subset of positive integers each of the two families $R_l$ and $\lambda R_l^2$ spans a dense subspace of $C(I,\R)$. Indeed $l^2 R_l=(\lambda^2+l^{-2})^{-1}$ tends uniformly to $\lambda^{-2}$. Inductively subtract the first $n$ Taylor terms in $s=l^{-2}$ and divide by $s^n$. This puts $(-1)^n\lambda^{-2-2n}$ in the closed span. Likewise $l^4\lambda R_l^2=\lambda(\lambda^2+s)^{-2}$ gives $(-1)^n(n+1)\lambda^{-3-2n}$. The expansions converge uniformly for $|s|\le\min_I\lambda^2/2$. Divide by the nonvanishing initial power and approximate by polynomials in $\lambda^{-2}$.
+
+Split the odd frequencies into two infinite sets. On the first, choose finitely many smooth coefficients $d_{il}(x)$ with
+\[
+ \left\|b_i+4\lambda\sum_l R_l^2 d_{il}\right\|_\infty<\eps.
+\]
+First truncate the spatial Fourier expansion uniformly on $I$, then approximate the finitely many real coefficient functions of $\lambda$. For each $l$ choose $M>\max_i\|d_{il}\|_\infty$ and use positive roots of
+\[
+ a_{il}^2=(M+d_{il})/2,\qquad a_{d+i,l}^2=(M-d_{il})/2.
+\]
+The power is $dM$ and the difference gives the required drift in \eqref{drift}. Call this choice $a^0$.
+
+On the second set approximate $-B_{a^0}$ within $\eps$ by $\sum_l R_l e_l(x)$ in the same way. For these new finitely many frequencies put $a_{1l}=a_{d+1,l}=\rho_0>0$, with the other entries zero. This adds no drift. With the support now fixed, choose $\rho_0$ small enough that $\|B_a-B_{a^0}\|_\infty<\eps$. Only now set $c_{1l}=e_l/(2\rho_0)$ there, with all remaining $c$ zero. These possibly large coefficients stay fixed as $q\to\infty$. By \eqref{balanced}, $\|E_h/T-q m(\beta_*)\|_\infty\le3\eps+o(1)$.
+
+Truncate the spatial frequencies of the two waves at norm $q$ in \eqref{waves} alone. Rapid Fourier decay changes $f_q$ by $o(t)$ in real sup norm. The expansion of $\log M_T$ bounds the scaled row change by $o(1)$. The multiplier cancels exactly from $Q_h$, so keep the same comparison function. The new width is a trigonometric polynomial with zero $\theta$ mean. On a fixed complex strip its perturbation is $O(tq^{3/2}e^{Kq})$ by absolute summability, with $K$ depending on the strip and the finite frequencies. This tends to zero.
+
+Finally take $\eps=1/j$. Choose successively larger returns making all vanishing errors at most $1/j$. Include the strip of width $j$, $\|r_T\|_\infty$, $\|\log h-u\|_\infty$ and $\|\Delta r_T\|_4/\sqrt T$. This keeps the fourth moment constant uniform. The large term $qm(\beta_*)$ has zero spatial oscillation by \eqref{power}. Thus Lemma~\ref{criterion} applies uniformly. No control norm needs to stay bounded across tolerances.
+\end{proof}
+
+\subsection{From a local approximation to one chain}\label{category}
+On $I_n=[1/n,n]$, $n\ge2$, take a countable family of smooth drifts dense in uniform norm among smooth drifts. Use trigonometric polynomials in space with rational polynomial coefficients in $\lambda$. For each member $b$ and integers $r,N\ge1$ impose
+\begin{equation}\label{require}
+ \exists j\ge N:\quad\sup_{\lambda\in I_n}\BL(P_{\lambda s_j}^{\alpha,f},\D(b_\lambda))<1/r.
+\end{equation}
+Joint continuity at positive temperature and compactness of $I_n$ make this open. For each allowed twist it is dense in $\A$ by Proposition~\ref{local} and density of the polynomial backgrounds. It is dense in the product as well, since each open rectangle contains an allowed twist in its first factor. Intersect all requirements and the twist conditions. The Baire theorem gives both asserted dense $G_\delta$ sets, in the sections and in the product.
+
+Fix a pair in the intersection. For a given smooth target drift family approximate its laws on $I_n$ within $1/n$ by a countable member. Uniformity follows from compactness and continuity of $\D$: along any converging sequence of parameters both approximating and target drifts tend to the same limiting drift. Use \eqref{require} with $r=n$ and $N$ beyond the last chosen index and all temperatures at least half the last chosen temperature. The error is below $2/n$. Each fixed compact positive interval eventually lies in $I_n$. This proves the diffusion approximation in Theorem~\ref{selection}.
+
+\subsection{All minimizing lattice laws}\label{minimizers}
+For any fixed parameters the full row integral of $e^{-H/T}$ is at least $cT^{(d+m+1)/2}$ for small $T$. Integrate over a ball of radius $\sqrt T$ about $R_*s$, where $H$ is bounded by a constant times squared distance. At a minimum of the full eigenfunction this also bounds its eigenvalue $\rho_*$ below. For the full transition density $p_*$ against Haar, the inequality $v\log v\ge v-1$ and stationarity give
+\[
+ 0\le\E_{\mu_T}\log p_*(s_0,s_1)=-T^{-1}\E_{\mu_T}H(s_0,s_1)-\log\rho_*.
+\]
+Thus the mean energy tends to zero. Every lattice limit is invariant and supported on successive zero bonds by continuity, nonnegativity and countability of the sites. Under \eqref{ind} all such laws are
+\begin{equation}\label{ground}
+ \mu^\nu=\operatorname{Law}\big((X,\Theta+n\alpha,Z+n\gamma)_{n\in\Z}\big),\qquad
+ (X,\Theta,Z)\sim\nu\otimes\operatorname{Haar}_{m+1}.
+\end{equation}
+Indeed, multiply a nonconstant character of $(\Theta,Z)$ by any continuous function of $X$. Invariance multiplies its integral by a phase different from one. The integral vanishes, proving the product law by Fourier approximation. Conversely each law in \eqref{ground} is invariant with zero energy, so these are precisely the minimizers.
+
+For smooth $w>0$ of integral one take $b=(3/2)\nabla\log w$. The generator $L_w=(3/2)w^{-1}\diver(w\nabla)$ is symmetric against $w\dd x$. To see detailed balance, write $P_s$ for the diffusion semigroup. It preserves smoothness by differentiating the integral equation in the initial point. Each successive derivative on a bounded time interval is bounded by Gronwall using bounded drift derivatives. Taylor expansion for a short Brownian step with bounded drift integral gives $(P_hg-g)/h\to L_wg$ uniformly for smooth $g$. Indeed the drift integral has mean $hb(x)+O(h^{3/2})$ by Lipschitz continuity, and the third absolute moment of the step is $O(h^{3/2})$. The semigroup law gives $\partial_sP_sg=L_wP_sg=P_sL_wg$. Integration by parts now gives
+\[
+ \frac{d}{ds}\int (P_s g)(P_{t-s}f)w\dd x=0\qquad(0<s<t).
+\]
+Taking endpoints yields detailed balance and taking $g=1$ yields invariance. Multiplying successive transition kernels gives reversibility.
+
+For the generic pair, apply the diffusion conclusion at $\lambda=1$ to this drift. The unshifted mesh value $x_0$ tends in law to $w\dd x$ because convergence in continuous paths makes a shift by at most $T$ negligible. Compactness of the lattice space and \eqref{ground} give the lattice limit $\mu^{w\dd x}$. Wrapped Gaussian convolution approximates every $\nu$ by smooth positive densities. The map $\nu\mapsto\mu^\nu$ is continuous on cylinder tests. The lattice limit set is closed, being the intersection of the closures of the tails $0<T<1/j$. This proves the full minimizing-measure assertion.
+
+\section{Selection at almost every twist}\label{typical}
+For nonzero $k\in\Z^m$, $k\cdot\alpha$ is Haar distributed modulo $2\pi$ for uniform $\alpha$. The probability of $|1-e^{ik\cdot\alpha}|<|k|^{-m-1}$ is $O(|k|^{-m-1})$. The sum over $k$ converges. Excluding the null set of infinitely many violations and the resonances in \eqref{ind} gives
+\[
+ |1-e^{ik\cdot\alpha}|\ge c(\alpha)|k|^{-m-1}\qquad(k\ne0)
+\]
+after decreasing the constant for finitely many indices. This choice precedes every width $f$. Now solve $u-u_R=f$ with zero $\theta$ mean. The polynomial loss under division preserves rapid Fourier decay. This also solves each smooth centered rotation equation below.
+
+Use \eqref{background} with $F=f$. Let $\psi$ be the positive principal eigenfunction of
+\begin{equation}\label{eig}
+ \tfrac32\Delta_x\psi+V_0\psi=\kappa\psi,\qquad \int\psi^2\dd x=1.
+\end{equation}
+Here is a construction by the positive-kernel argument. With $w=\sqrt3 W$ define
+\[
+ S_sg(x)=\E\left[\exp\left(\int_0^s V_0(x+w_r)\dd r\right)g(x+w_s)\right].
+\]
+Independent increments give the semigroup law. Condition at time one on $w_1$ and use the independent bridge $B_r=w_r-rw_1$. The density at $y$ against Lebesgue measure is a sum over $z=y-x+2\pi n$, $n\in\Z^d$. Each term is the Gaussian density at $z$ times the expected exponential along $x+rz+B_r$. Gaussian decay gives uniform convergence on the fundamental cubes with all derivatives. Indeed derivatives of $V_0$ are bounded and differentiating the path in $x,y$ gives factors $1-r,r$. The density is strictly positive. A constant volume factor converts it to Haar density.
+
+Section~\ref{transfer} gives a unique normalized positive eigenfunction $\psi$ of $S_1$, smooth by this kernel. By commutation $S_s\psi$ is a scalar multiple of $\psi$. Continuity and multiplicativity give $S_s\psi=e^{\kappa s}\psi$. Differentiating at zero gives \eqref{eig}: the Brownian part contributes $(3/2)\Delta\psi$ and the bounded exponential contributes $V_0\psi$ by continuity. For $g=\psi v$, integration by parts gives
+\[
+ \int\big((V_0-\kappa)g^2-\tfrac32|\nabla g|^2\big)\dd x
+ =-\tfrac32\int\psi^2|\nabla v|^2\dd x.
+\]
+Thus this is the top eigenvalue and equality requires constant $v$.
+
+Take $\log h=u+\log\psi+T\chi$. Before adding $\chi_R-\chi$, the order-one term in $E_h/T$ from \eqref{row} is
+\[
+ H_0+G\cdot\nabla\log\psi+\tfrac32\Delta\psi/\psi.
+\]
+Its $\theta$ mean is $\kappa$ since $G$ is centered. Choose $\chi_R-\chi$ to cancel the centered part. Thus $E_h/T=\kappa+o(1)$ uniformly. The scaled conditional mean of the $x$ step is $G+3\nabla\log\psi+o(1)$ by \eqref{noise}. Correct $x$ by $T v_0$, where $(v_0)_R-v_0=-G$. The noise changes $v_0$ in mean by $O(\sqrt T)$ from its rotated value. The correction changes the step by $O(T)$, preserving the second and fourth moment estimates. Lemma~\ref{criterion} and Section~\ref{minimizers} with $w=\psi^2$ give
+\begin{equation}\label{selected}
+ P_T\longrightarrow\D(3\nabla\log\psi),\qquad \mu_T\longrightarrow\mu^{\psi^2\dd x}.
+\end{equation}
+This proves Theorem~\ref{selection}. Two different smooth positive densities already give incompatible lattice limits, so no twist in this full-measure set is universal.
+
+\section{Approximating stationary paths by fixed-noise diffusions}\label{loops}
+We prove the positive part of Theorem~\ref{density}. A curve must record which way to go after repeated visits to the same position. In dimension at least three we can separate its strands. A second problem remains: a large restoring drift suppresses transverse motion, but not the noise along a strand. We make the strand long while changing its position at each normalized time by very little.
+
+\subsection{Periodic signals} On a window $[-H,H]$ use the uniform distance capped at one. As in Section~\ref{transfer}, extending paths constantly outside the window costs at most $2^{-H}$ per law for integer $H$. Fix one target and sample a segment on $[0,R]$ with $R>2H$. Center a window at a uniform time in $[H,R-H]$. Its averaged law is the target window law by stationarity. Averaging a bounded Lipschitz window test over centers gives a segment test with the same bounds, by using the same centers for both segments.
+
+Approximate the segment law by a finite equal-weight empirical law. Indeed take finitely many small balls of large total probability from a countable cover of the separable segment space. Disjointify them and approximate their masses by rationals. The omitted mass costs at most twice its size. Join a common basepoint to the start of each chosen segment in one unit of time. After that segment retrace the whole based path in one unit of time. Concatenate these contractible loops. The fraction of centers outside good interiors is $(2H+2)/(R+2)$. Their contribution to the test error is at most twice this fraction. Taking $R$ large and then a sufficiently accurate empirical approximation gives a signal
+\begin{equation}\label{signal}
+ g(U_0+r/P),\qquad g:\R/\Z\to M,\quad P>0,\quad U_0\text{ uniform on }\R/\Z.
+\end{equation}
+This works also for nonergodic laws. Subdivide the loop into pieces lying in small convex normal balls. Join consecutive vertices by geodesics with smooth increasing time changes flat at the endpoints. This smooths the loop with arbitrarily small uniform error at the original times. The short geodesic homotopy preserves contractibility.
+
+On a compact parameter interval $I$, each signal approximates nearby targets by continuity. Take a finite subcover and a smooth partition of unity. By convexity of the test bounds the resulting mixture approximates the family uniformly. Replace each weight $w_i$ by $(1-\eps)w_i+\eps/k$, where $k$ is the number of signals. This costs at most $2\eps$ and gives smooth weights $\omega_i$ summing to one, bounded away from zero. We must now approximate this mixture by a single diffusion at each parameter.
+
+\subsection{Separating the loops} Write $d=\dim M\ge3$. Choose finitely many smooth fields spanning every tangent space by using coordinate frames with cutoffs. Perturb each loop by exponentiating a linear combination of these fields along it. For each loop and each field use separate coefficients $a+b\cos(2\pi s)+c\sin(2\pi s)$. For small parameters the fiber differential of the exponential is invertible. At distinct points of one circle the two evaluation rows $(1,\cos,\sin)$ are independent. At one point the row and its derivative are independent. Thus the parameter differential maps onto the two values at distinct points, and onto value and velocity at a single point. For the latter, first prescribe the value and then vary the coefficient derivatives without changing it.
+
+If the parameter dimension is $p$, the equal-value locus off the diagonal has dimension $p+2-d$ by the implicit function theorem. The zero-velocity locus has dimension $p+1-d$. Both project to null sets. Indeed cover by countably many compact chart pieces. Each piece of dimension $r<p$ can be covered in coordinates by $O(h^{-r})$ cubes of side $h$. The smooth projection has bounded derivative there, so the image has outer volume $O(h^{p-r})$. This argument needs no fixed separation from the diagonal. Arbitrarily small perturbations give disjoint embeddings, still denoted $g_i$.
+
+Each loop still contracts to a point. An ambient orientation transported along it returns to the same orientation, since the orientation double cover lifts a contraction. The tangent line is oriented, so the normal bundle is oriented even when $M$ is not. Transport an orthonormal frame by the normal connection along the lifted interval. Undo the final rotation by a path of rotations constant near each end. Such a path exists by decomposition into plane rotations. This gives a smooth periodic normal frame. The normal exponential gives coordinates on sufficiently narrow disjoint tubes. Indeed its differential is invertible on the zero section. Any collisions at radii tending to zero would have subsequences with coinciding base limit by compactness and embeddedness, contradicting local invertibility.
+
+\subsection{Length without a change of clock} Use two normal fields to replace each $g(s)$ by
+\[
+ \exp_{g(s)}\!\big(\delta[n_1(s)\cos(2\pi Ns)+n_2(s)\sin(2\pi Ns)]\big).
+\]
+The base coordinate remains $s$. The velocity from the fast angle has norm $2\pi N\delta(1+O(\delta))$, since the fiber derivative at zero is isometric. The remaining velocity is uniformly bounded on the fixed tubes. Let $\delta\to0$ with integers $N$ such that $N\delta\to\infty$. Speed divided by $2\pi N\delta$ tends uniformly to one. Thus the lengths $L_i$ diverge and normalized arclength and its inverse both converge uniformly to the identity. For the unit-speed parametrizations $\Gamma_i$,
+\begin{equation}\label{coil}
+ \eta_i=\sup_u\dist(\Gamma_i(L_i u),g_i(u))\longrightarrow0.
+\end{equation}
+Fix one such finite list of long curves. All constants in the next limit can depend on this list.
+
+\subsection{An invariant density with prescribed currents}
+The coiled curves still contract by scaling the normal displacement to zero. Take fresh disjoint normal tubes $\Phi_i(s,y)$, with arclength $s$ modulo $L_i$ and normal coordinates $y\in\R^{d-1}$. Their volume densities satisfy $J_i(s,0)=1$. Choose $V=|y|^2/2$ in the inner tubes, smoothly interpolated to a positive constant outside with no other zeros. Choose $a_\lambda=\omega_i(\lambda)/L_i$ in the same inner tubes and interpolate to one outside. Radial cutoffs give both functions. Take $\chi(y)$ equal to one near zero with support in the inner tube. Put
+\begin{equation}\label{current}
+ \rho=Z^{-1}a_\lambda e^{-KV},\qquad
+ B_*=\frac{L_i}{P_i}\frac{\chi(y)}{J_i(s,y)}\partial_s\Phi_i,\qquad
+ b=\tfrac32\nabla\log\rho+B_*.
+\end{equation}
+Here $Z$ normalizes volume mass and $B_*=0$ outside the tubes. The drift is jointly smooth. The only flux component $J_i\rho B_*^s$ is independent of $s$. Hence $\diver(\rho B_*)=0$. The remaining operator is $(3/2)\rho^{-1}\diver(\rho\nabla)$. Integration by parts gives $\int Lf\,\rho\dd\mathrm{vol}=0$ for the generator $L$ in \eqref{generator}. The diffusion facts in the appendix give stationarity. We need only this invariant probability, not uniqueness on general $M$.
+
+In any fixed smaller tubes substitute $y=z/\sqrt K$. The normal integral of $e^{-K|y|^2/2}J_i(s,y)$ divided by $(2\pi/K)^{(d-1)/2}$ tends uniformly in $s$ to one by uniform continuity and a Gaussian tail bound. The rest is exponentially small, since $V$ has positive minimum on the complement. Integrating in $s$ leaves $\sum_i\omega_i=1$. Thus $Z\sim(2\pi/K)^{(d-1)/2}$, the probabilities of the smaller tubes tend to $\omega_i$, and the conditional normalized arclength laws tend in total variation to uniform. These conclusions are uniform on $I$. The same calculation with $K/2$ bounds $\E_\rho e^{KV/2}$ independently of large $K$.
+
+\subsection{Exit and phase estimates}
+Confinement by large drift has a general theory \cite{Kat}. We give direct bounds because we need uniformity in the weights and control of the phase. Start at the left endpoint of a window of duration $D_0=2H$. In an inner tube write $S$ for local arclength. Then
+\[
+ \nabla V=\sum_j y_j\partial_{y_j}\Phi_i,\qquad |\nabla V|^2=2V,\qquad \nabla V\cdot\nabla S=0.
+\]
+Indeed differentiate the energy of the normal geodesic on $[0,1]$ from its moving base to the endpoint. The initial term vanishes by normality. The final velocity is the displayed radial vector. On the central curve $|\nabla S|=1$ and $\Delta_M S=0$. The normal Hessian entries on the diagonal vanish because $S$ is constant along the normal geodesics. For the tangential entry, differentiate $S(\Gamma_i(s))=s$ twice. The acceleration is normal and the gradient tangent.
+
+Condition on starting within radius $a$ of this curve, with $a$ small enough that $\chi=1$. This probability is bounded below uniformly for large $K$. Stop at the first time $\tau$ with $|y|=a$. Inside, $B_* V=0$ and $a_\lambda$ is spatially constant. Hence
+\[
+ L e^{KV/2}=\tfrac{3K}{4}e^{KV/2}(\Delta_M V-K V)\le C_0 K,
+\]
+since $\Delta_M V$ is bounded and $\sup_{u\ge0}e^{u/2}(C_1-u)<\infty$. It\^o's formula bounds the stopped expectation at $D_0$ by $C_a+C_0 K D_0$. At exit the test equals $e^{Ka^2/4}$. The conditional exit probability is at most $(C_a+C_0 K D_0)e^{-Ka^2/4}$.
+
+Lift $S$ continuously until exit. Its local branches differ by constants. By It\^o's formula the drift and quadratic variation rate of $S/L_i$ are
+\[
+ \frac{1}{P_i J_i}+\frac{3\Delta_M S}{2L_i},\qquad \frac{3|\nabla S|^2}{L_i^2}.
+\]
+The large restoring drift disappears exactly. On a sufficiently small tube the phase drift differs from $1/P_i$ by at most a prescribed $\beta>0$ and $|\nabla S|\le2$. Stop the martingale also at absolute value $u>0$. The second moment identity bounds the probability of attaining $u$ by $12D_0/(L_i^2u^2)$. Outside these two bad events, the phase differs from its initial value plus elapsed time divided by $P_i$ by at most $\beta D_0+u$. By \eqref{coil} the distance to that signal is at most
+\[
+ a+\eta_i+\operatorname{mod}_{g_i}(\beta D_0+u),
+\]
+where the modulus of continuity is that of the original embedding, not of the coil.
+
+First take $\beta,u$ small for the fixed signals. Choose coils long enough for the martingale bound and \eqref{coil}. Next take $a$ small for the drift and spatial errors. Finally increase $K$ for the exit and initial distribution estimates. Bounded Lipschitz tests cost at most the displayed error on the good event and twice the bad probability otherwise. The initial phase and weight errors vanish uniformly, including the mass outside the smaller tubes. Uniform phase at the left endpoint gives the same law as uniform phase at zero. This proves uniform approximation on $I$.
+
+\section{Why two dimensions do not suffice}\label{cross}
+The obstruction uses a single prediction made a quarter of a time unit ahead. In one or two dimensions the geometry forces two paths to meet where they need different predictions.
+
+Use a chart containing $[-3,3]^d$. In dimension two mix equally the horizontal and vertical traversals from $-2$ to $2$ and back along the axes, at unit coordinate speed. In dimension one use just the traversal and return along the line. Extend periodically with uniform phase. These laws are stationary. In dimension two let $e=(1,0)$ and $f=(0,1)$. In dimension one let $e=1$ and $f=-1$.
+
+For $v=e,f$ condition on $X_0$ within $1/40$ of $-1.4v$ and $X_{-1/4}$ within $1/40$ of $-1.65v$ in chart coordinates. These events have positive probability and null boundary for the target. The past position selects the incoming direction on a retraced line. The target then continues with velocity $v$ for the next three time units, since even the nearest possible turning time is later.
+
+If stationary diffusion laws converged to this target, then under each conditioning their probability of the following open event $G_v$ would tend to one:
+\[
+ X_t\text{ stays in the chart and }|X_t-(t-1.4)v|<1/20\quad(0\le t\le3).
+\]
+Apply the open-set lower bound to the intersection and use convergence of the conditioning probabilities. On $G_v$ the displacement from $t$ to $t+1/4$ differs from $v/4$ by less than $1/10$ for every $0\le t\le2.6$.
+
+Choose a continuous $F:M^2\to[0,1]$ equal to one on pairs in the closed cube $[-2,2]^d$ with displacement within $1/10$ of $e/4$, and zero on the analogous pairs for $f/4$. The two compact sets are disjoint since $|e-f|/4>1/5$. Use the distance to the second set divided by the sum of both distances. For one approximant put $h(p)=\E_p F(p,X_{1/4})$. It is continuous by the appendix. The Markov property gives
+\[
+ h(X_t)=\E[F(X_t,X_{t+1/4})\mid\mathcal F_t]
+\]
+also under either conditioning, since both conditions are measurable at time zero.
+
+Under the $e$ conditioning take a finite ordered set of times in $[0,2.6]$. The disjoint events that $h(X_t)\le3/4$ for the first time in this set are measurable at their respective times. On each event the conditional expectation of $1-F$ is at least $1/4$. But $1-F$ vanishes on $G_e$ at every such time. Summing bounds the probability of any failure by four times the conditional probability of $G_e^c$. Under the $f$ conditioning use $F$ instead to bound the probability of $h(X_t)\ge1/4$. Exhaust a countable dense set of times and use continuity. For a single sufficiently late approximant there are two paths satisfying their good events with $h\ge3/4$ and $h\le1/4$, respectively, throughout $[0,2.6]$.
+
+In dimension one both paths pass through zero. In dimension two let their coordinates be $a(s),b(t)$. The first component of $a(s)-b(t)$ is negative at $s=0$ and positive at $s=2.6$ for every $t$. The second is positive at $t=0$ and negative at $t=2.6$ for every $s$. On the boundary of the parameter square the difference is homotopic through nonzero vectors to $(s-1.3,1.3-t)$ by straight interpolation. This boundary loop winds once in absolute value about zero. If the traces were disjoint the difference on the whole square would contract the loop in the punctured plane, contradicting invariance of winding number. Thus in either dimension a common point requires incompatible values of $h$. This proves Theorem~\ref{density}.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Apply Theorem~\ref{density} on $\T^d$ to the prescribed family on $I_n=[1/n,n]$. Take a jointly smooth drift with uniform law error below $1/n$. The countable approximation in Section~\ref{category} adds less than $1/n$. The open requirement \eqref{require} adds less than $1/n$ at a strictly later index with temperature below half the preceding one. The total error is below $3/n$. Each compact positive interval eventually lies inside $I_n$. The interaction was fixed before choosing the family. Only the subsequence depends on it.
+\end{proof}
+
+\appendix
+\section{Diffusion facts used in the geometric argument}
+We give the details that connect the invariant density and the prediction function to the generator. We use It\^o's formula and the basic smooth stochastic flow theorem, see Li \cite[Theorem 2.1]{Li}. Our coefficients are smooth on a compact manifold. We spell out the moment bounds needed to differentiate expectations.
+
+Choose smooth functions supported in finitely many local orthonormal frame charts with sum of squares one, by normalizing bumps covering $M$. Multiply each frame by its function and extend by zero. The fields $E_j$ so obtained satisfy $\sum_j E_j\otimes E_j=g^{-1}$ for the metric $g$. The Stratonovich equation with fields $\sqrt3 E_j$ and drift $b-(3/2)\sum_j\nabla_{E_j}E_j$ has generator \eqref{generator} by the Hessian identity.
+
+For a Euclidean realization embed by blocks $(\chi_i,\chi_i x_i)$ for these bumps and chart coordinates $x_i$. A nonzero block recovers the coordinates locally. Compactness makes this injective immersion an embedding. Extend the fields by local graph projections and cutoffs to smooth compactly supported fields. The ambient It\^o coefficients have bounded derivatives of all orders. The ambient solution stays on the image by the Stratonovich chain rule and local uniqueness applied until chart exit. Restart from a smaller interior cover. There is a uniform positive travel distance to each chosen chart boundary, so continuity prevents accumulation of exits in finite time.
+
+For each drift or noise coefficient $a$, the first variation equation uses $Da(X)J$ and the second uses $Da(X)K+D^2a(X)[J_1,J_2]$, with initial values the prescribed direction and zero respectively. To justify them in mean square, first apply It\^o's formula to even powers of solution differences. Lipschitz continuity and Gronwall give $\|\Delta X\|_p\le C_p|\Delta x|$ on bounded time intervals. For a linear variation equation with bounded linear coefficients, Young's inequality bounds the derivative of the even moment by a constant times that moment plus the forcing moments of the same order. In each estimate first stop at norm $R$ before taking expectations. Bound the forcing moments by the previous stage, apply Gronwall and let $R\to\infty$ by Fatou. The successive linear equations have global solutions by localization and these moment bounds.
+
+Thus $J,K$ have all even moments uniformly on bounded intervals. For a first difference quotient the Taylor remainder for $a$ is bounded by $C|\Delta X|^2/|\Delta x|$ after division. Its $L^p$ norm is $O(|\Delta x|)$ by the estimate at $2p$. The linear estimate proves convergence to $J$. Subtracting two first variation equations gives $\|\Delta J\|_p=O(|\Delta x|)$ using the forcing $(Da(X')-Da(X))J$. The remainder for $Da(X)J$ is bounded by $C(|\Delta X|^2|J|+|\Delta X||\Delta J|)$. The same argument after division gives convergence to $K$. Subtracting the second equations gives continuity using the bounded next derivatives. These estimates and continuity in time justify two continuous spatial derivatives of $P_t f$ for smooth $f$. Continuous tests give continuous expectations by continuous dependence.
+
+It\^o's formula gives the generator limit uniformly for $C^2$ tests by compactness and the bounded-coefficient second moment bound on small-time displacement. Thus $\partial_tP_t f=LP_t f=P_t Lf$ for smooth $f$. Integrating this identity against a density annihilating $L$ on $C^2$ tests proves invariance. Consistent stationary windows give a two-sided continuous law.
+
+Finally, for any continuous solution of the generator martingale problem, smooth approximation in charts extends its identities to $C^2$ tests. Put $u(s,x)=P_{t-s}f(x)$ with $f$ smooth. On a subdivision of $[r,t]$ apply the identities with time frozen at each left endpoint. Add the changes in the time argument at the right spatial endpoints. Against any bounded variable measurable at $r$ the resulting expected change tends to the integral in expectation of $(\partial_s+L)u=0$, by continuity and boundedness. Hence $\E[f(X_t)\mid\mathcal F_r]=P_{t-r}f(X_r)$. This proves the transition property used in Section~\ref{cross} for every such diffusion.
+
+\section*{Acknowledgments}
+This work was produced with material assistance from Beyond, a research system operated by Nth Research Collective. Beyond assisted with the construction, the literature search, the development and checking of the proofs, and the text. The author accepts full responsibility for all mathematical claims and proofs. This preprint has not been peer reviewed.
+
+\begin{thebibliography}{9}
+\bibitem{Ana} N. Anantharaman. \href{https://doi.org/10.4171/JEMS/9}{On the zero-temperature or vanishing viscosity limit for certain Markov processes arising from Lagrangian dynamics}. \emph{J. Eur. Math. Soc.} \textbf{6} (2004), 207--276.
+\bibitem{CH} J.-R. Chazottes and M. Hochman. \href{https://doi.org/10.1007/s00220-010-0997-8}{On the zero-temperature limit of Gibbs states}. \emph{Commun. Math. Phys.} \textbf{297} (2010), 265--281.
+\bibitem{CRL} D. Coronel and J. Rivera-Letelier. \href{https://doi.org/10.1007/s10955-015-1288-8}{Sensitive dependence of Gibbs measures at low temperatures}. \emph{J. Stat. Phys.} \textbf{160} (2015), 1658--1683.
+\bibitem{GST} L. Gayral, M. Sablik and S. Taati. \href{https://doi.org/10.1088/1361-6544/addbb8}{Characterisation of the set of ground states of uniformly chaotic finite-range lattice models}. \emph{Nonlinearity} \textbf{38} (2025), 075011.
+\bibitem{Kat} G. S. Katzenberger. \href{https://doi.org/10.1214/aop/1176990225}{Solutions of a stochastic differential equation forced onto a manifold by a large drift}. \emph{Ann. Probab.} \textbf{19} (1991), 1587--1628.
+\bibitem{Li} X.-M. Li. Strong $p$-completeness of stochastic differential equations and the existence of smooth flows on noncompact manifolds. \emph{Probab. Theory Related Fields} \textbf{100} (1994), 485--511.
+\bibitem{Low} G. Lowther. \href{https://doi.org/10.1214/08-AOP397}{Limits of one-dimensional diffusions}. \emph{Ann. Probab.} \textbf{37} (2009), 78--106. \href{https://arxiv.org/abs/0712.2428}{arXiv:0712.2428}.
+\bibitem{vER} A. C. D. van Enter and W. M. Ruszel. \href{https://doi.org/10.1007/s10955-006-9260-2}{Chaotic temperature dependence at zero temperature}. \emph{J. Stat. Phys.} \textbf{127} (2007), 567--573.
+\end{thebibliography}
+\end{document}

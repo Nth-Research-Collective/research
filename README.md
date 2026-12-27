@@ -76,6 +76,7 @@ Read the papers. Run the checks. Challenge the results.
 | [A first moment criterion for Maxwell density jumps in hard-core fluids with competing interactions](projects/maxwell-density-jump/) | Statistical mechanics; mathematical physics | Preprint | [Publication](https://doi.org/10.5281/zenodo.25677584) |
 | [What the median reveals about ancestry in branching Brownian motion with selection](projects/front-genealogy/) | Probability; branching processes | Preprint | [Publication](https://doi.org/10.5281/zenodo.25680886) |
 | [The jamming law for random sequential adsorption of parallel boxes and fixed planar polygons](projects/random-box-packing/) | Probability; statistical mechanics | Preprint | [Publication](https://doi.org/10.5281/zenodo.25681197) |
+| [One analytic spin chain and all stationary continuous path laws on the three-torus](projects/universal-spin-chain/) | Mathematical physics; probability | Preprint | [Publication](https://doi.org/10.5281/zenodo.25681652) |
 
 ## Beyond
 
