@@ -1,0 +1,928 @@
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage{amssymb,mathtools}
+\usepackage[letterpaper,margin=1.15in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Property A for coarsely convex spaces of bounded geometry and exactness of coarsely convex groups},pdfauthor={Ian D'Ambrosio}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\title[Property A for coarsely convex spaces]{Property A for coarsely convex spaces of bounded geometry and exactness of coarsely convex groups}
+\author[Ian D'Ambrosio]{Ian D'Ambrosio\\[3pt]\normalfont\small Nth Research Collective\\\texttt{ian@nthresearch.org}}
+\date{December 27, 2026}
+\begin{document}
+\begin{abstract}
+Every coarsely convex metric space of bounded geometry has Yu's Property A.
+Every coarsely convex group is exact. On each uniformly locally finite net
+we construct a Lipschitz map into Hilbert space with compression exponent
+at least $1/2$. We use the full quasigeodesic definition of coarse convexity.
+The key step changes the center of a family of paths so that their remaining
+durations decrease, even after perturbing their endpoints. Applications
+include uniformly locally finite systolic complexes without a dimension
+restriction and small cancellation complexes with uniform bounds on their
+coned relators.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+How can one assign a probability distribution to each vertex of a graph
+so that nearby vertices receive nearly identical distributions? If the
+graph is finite, one point mass works for every vertex. The difficulty
+is to keep all the mass near its vertex, with a bound independent of the
+size of the graph. This is the problem posed by Property A.
+
+We solve it using paths. Think first of a tree rooted at a vertex $p$.
+Paths from $p$ to two distant vertices that are close to one another
+travel together for a long time. Moving the root along their common
+part shortens both paths. In a coarsely convex space the paths need not
+agree anywhere beyond $p$. Even a new path from a point on the old path
+need not follow its tail. We show that a short initial move still reduces
+the time needed to reach a whole set of endpoints. We then average over
+the possible moves.
+
+\subsection{Statements}
+All spaces are nonempty. Write $B(x,r)$ for the closed ball of radius $r$.
+A metric space $Z$ is \emph{uniformly locally finite} if
+$\sup_{x\in Z}|B(x,r)|<\infty$ for each finite $r$. A $b$-net in $X$
+is a subset that meets every closed ball of radius $b$, where $b<\infty$.
+We call $X$ a space of \emph{bounded geometry} if it admits a uniformly
+locally finite net. We require no positive lower bound on distances
+between distinct points of the net.
+
+For uniformly locally finite $Z$, we use the following formulation of
+Yu's Property A \cite{Yu}. For every $R,\epsilon>0$ there must be a finite
+$S$ and probability measures $\mu_x$ on $Z$, one for each $x\in Z$, with
+\[
+ \operatorname{supp}\mu_x\subseteq B(x,S),\qquad
+ d(x,y)\le R\ \Longrightarrow\ \|\mu_x-\mu_y\|_1<\epsilon.
+\]
+We also prove the finite-set formulation directly. For a space of bounded
+geometry we state Property A on a uniformly locally finite net.
+
+The Hilbert compression exponent of $Z$ is the supremum of the
+$\alpha\in[0,1]$ for which a large-scale Lipschitz map into a Hilbert
+space separates pairs at distance $r$ by at least $a r^\alpha$ for some
+$a>0$ and all sufficiently large $r$. Large-scale Lipschitz means that
+image distances are at most $Ar+B$ for fixed $A,B$. Our map on the net
+is Lipschitz even at small distances. We do not require equivariance.
+
+\begin{theorem}\label{thm:main}
+Let $X$ be coarsely convex in the sense of Fukaya and Oguni
+\cite[Definition~3.1]{FO}. Let $Z\subseteq X$ be any uniformly locally
+finite $b$-net. There are $L,K\ge1$, $c,C_1>0$ and an integer $n_0\ge1$
+with the following property. For each integer $n\ge n_0$ there are
+nonnegative unit vectors $\xi_x\in\ell^2(Z)$ for all $x\in Z$ such that
+\begin{align*}
+ \operatorname{supp}\xi_x&\subseteq B(x,Ln),\\
+ \|\xi_x-\xi_y\|_2&\le Kd(x,y)/\sqrt n,\\
+ \langle\xi_x,\xi_y\rangle&\ge \exp(-C_1d(x,y)^2/n)
+ \qquad\text{if }d(x,y)\le cn.
+\end{align*}
+Consequently $Z$ has Property A. There are a Lipschitz map $F$ from $Z$
+to a Hilbert space and a constant $a>0$ such that for all sufficiently
+large $r=d(x,y)$,
+\[
+ \|F(x)-F(y)\|\ge a\frac{\sqrt r}{1+\log(1+r)}.
+\]
+In particular the Hilbert compression exponent is at least $1/2$.
+\end{theorem}
+
+Choosing a net point within $b$ of each point of $X$ changes distances by
+at most $2b$. Thus the large-scale compression conclusion also holds on $X$.
+For groups we use the orbit of a point. We prove below that every group
+acting geometrically on a proper coarsely convex space is exact.
+
+\subsection{Relation to earlier work}
+Peteranderl and Stadler announced the CAT(0) group case on December 14,
+2026 \cite{PS}. Two steps here follow their Lemmas~5.3 and~5.4 closely.
+The first thickens the fibres of a map and takes square roots of weights.
+The second adds squared errors when refining the resulting distributions.
+We use these ideas with a different geometric step. Rather than subdivide
+a set of large diameter, we decrease the remaining path duration by a
+fixed amount. We direct the paths from the points toward a common center.
+Near their common end, coarse convexity keeps paths from nearby points
+close together. We choose a new center there. The parameter inequality
+controls the time lost when we replace each path by one to the new center.
+
+The reduction from level $j$ to level $j-1$ costs at most a constant
+times $d(x,y)^2/j^2$ in squared variation. The sum above $n$ is therefore
+at most a constant times $d(x,y)^2/n$. A stationary choice near the center lets us
+start the construction at arbitrarily high levels without taking a limit.
+Section~\ref{sec:descent} gives the proof.
+
+Hoda and Osajda proved Property A for two-dimensional systolic complexes
+\cite{HO}. Blufstein, Chepoi, Gui and Osajda proved it for uniformly
+locally finite fit systolic complexes \cite{BCGO}. We remove the fitness
+and dimension restrictions. We also treat bounded-degree Helly and quadric
+graphs. Section~\ref{sec:sc} answers the small cancellation question
+under the cone convention for uniform local finiteness. This bounds
+relator sizes, including classical polygon perimeters. A degree bound on
+the base graph alone does not give that control. We distinguish two
+diagram conventions for the classical $C(4)$--$T(4)$ case.
+
+\section{Descending centers}\label{sec:descent}
+
+We construct the vectors in Theorem~\ref{thm:main} by moving a center
+toward each point of the net. At level $j$, the allowed centers have path
+duration at most $j$. One step reduces this bound to $j-1$. A stationary
+region makes the starting law independent of the starting level. We then
+compare the laws at their final centers, where merging paths can only
+increase their affinity.
+
+The neighborhoods of fibers and the addition of squared errors follow
+Peteranderl and Stadler \cite[Section~5, Lemmas~5.3 and 5.4]{PS}.
+Here the center changes at each step, and the stationary region gives an
+exact starting law for each point.
+
+\subsection{Path and radial hypotheses}
+
+We recall the definition of coarse convexity used in
+\cite[Definition~3.1]{FO}. A nonempty metric space $X$ is coarsely convex
+if there are constants $\lambda,E\geq 1$, $k,C\geq 0$, a nondecreasing
+function $\theta\colon[0,\infty)\to[0,\infty)$, and a family of paths
+joining every ordered pair of points, with the following properties.
+Each path $\gamma\colon[0,a]\to X$ in the family satisfies
+\[
+ \lambda^{-1}|s-t|-k\leq d(\gamma(s),\gamma(t))
+ \leq\lambda|s-t|+k
+\]
+for all $s,t\in[0,a]$. For any two paths $\gamma,\eta$ in the family,
+any times $t,s$ in their respective domains, and every $u\in[0,1]$,
+\begin{align*}
+ d(\gamma(ut),\eta(us))
+ &\leq uE d(\gamma(t),\eta(s))
+ +(1-u)E d(\gamma(0),\eta(0))+C,\\
+ |t-s|&\leq\theta\bigl(d(\gamma(0),\eta(0))
+ +d(\gamma(t),\eta(s))\bigr).
+\end{align*}
+We assume no continuity, reversal, or concatenation property of the paths.
+
+The same conclusion follows from the following separate radial hypotheses.
+
+\begin{theorem}\label{thm:radial}
+Let $X$ be a nonempty metric space and $Z\subseteq X$ a uniformly locally
+finite $b$-net. Suppose that, for fixed $E\geq1$ and $D\geq0$, there are
+points $m_t(p,x)\in X$ for every $p,x\in X$ and $t\in[0,1]$ such that
+\begin{align*}
+ d(p,m_t(p,x))&\leq t d(p,x)+D,\\
+ d(x,m_t(p,x))&\leq(1-t)d(p,x)+D,\\
+ d(m_t(p,x),m_t(p,y))&\leq tE d(x,y)+D.
+\end{align*}
+Then the vector, Property A, and Hilbert compression conclusions of
+Theorem~\ref{thm:main} hold for $Z$.
+\end{theorem}
+
+For $r\geq0$ write
+\[
+ M(r)=\sup_{p\in Z}|Z\cap B(p,r)|.
+\]
+Balls are closed. Uniform local finiteness gives $M(r)<\infty$.
+In the path case choose one family path $\gamma_{x,p}$ from $x$ to $p$
+for each ordered pair in $Z$, and denote its duration by $a(x,p)$. Thus
+\[
+ a(x,p)\leq\lambda\bigl(d(x,p)+k\bigr),\qquad
+ d(x,p)\leq\lambda a(x,p)+k.
+\]
+The duration need not be symmetric or satisfy the triangle inequality.
+In the radial case put $a(x,p)=d(x,p)$.
+
+In the path case set
+\[
+ H=\max\{6\lambda,1+\theta(E+C+b)\},\quad
+ n_0=\left\lceil\max\{H,2(1+\lambda k)\}\right\rceil,
+ \quad R=\lambda H+k+b,\quad B=\lambda+k.
+\]
+In the radial case set
+\[
+ H=\max\{6,1+E+2D+b\},\quad n_0=\lceil H\rceil,
+ \quad R=H+D+b,\quad B=1.
+\]
+In both cases put $K=2H\sqrt{M(R)}$. These constants depend only on
+the stated data and the net, not on $n$ or the points being compared.
+
+\subsection{One stationary step}
+
+Fix an integer $j>n_0$ and $p\in Z$. The set
+\[
+ D_j(p)=\{x\in Z:a(x,p)\leq j\}
+\]
+is finite: it lies in $B(p,Bj)$. If it is nonempty, assign a label
+$z(y)\in Z$ to each $y\in D_j(p)$ as follows. If $d(y,p)\leq2j/H$,
+put $z(y)=p$. Otherwise choose $z(y)$ within distance $b$ of
+\[
+ q(y)=\gamma_{y,p}\bigl((1-H/j)a(y,p)\bigr)
+\]
+in the path case, or of $q(y)=m_{H/j}(p,y)$ in the radial case.
+Fix these choices once for every $j,p,y$. Every label lies in $B(p,R)$:
+in the nonstationary branch, the remaining duration is at most $H$ in
+the path case, and the first radial inequality gives distance at most
+$H+D$ in the radial case.
+
+The key fact is that, whenever $x,y\in D_j(p)$ and $d(x,y)\leq j/H$,
+\begin{equation}\label{eq:descent-move}
+ a(x,z(y))\leq j-1.
+\end{equation}
+For the stationary branch, $d(x,p)\leq3j/H$. In the path case,
+\[
+ a(x,p)\leq 3\lambda j/H+\lambda k
+ \leq j/2+\lambda k\leq j-1.
+\]
+In the radial case, $a(x,p)=d(x,p)\leq3j/H\leq j/2\leq j-1$.
+
+For the nonstationary branch in the path case, put $u=1-H/j$ and use
+the displayed formula for $q(x)$ even if $x$ belongs to the stationary
+branch. The paths to $p$ have a common endpoint, so coarse convexity gives
+\[
+ d(q(x),q(y))\leq (H/j)E d(x,y)+C\leq E+C.
+\]
+Compare $\gamma_{x,p}$ at time $ua(x,p)$ with $\gamma_{x,z(y)}$ at its
+final time. Their starts agree and the compared points are at distance
+at most $E+C+b$. The time inequality therefore gives
+\[
+ a(x,z(y))\leq ua(x,p)+\theta(E+C+b)
+ \leq j-H+H-1=j-1.
+\]
+This compares two paths in the family. It does not require a restriction
+of a path to belong to the family.
+
+In the radial case, the triangle inequality through $m_{H/j}(p,x)$ and
+$m_{H/j}(p,y)$ gives
+\[
+ d(x,z(y))\leq (j-H+D)+(E+D)+b\leq j-1.
+\]
+This proves \eqref{eq:descent-move} in both cases.
+
+For each label $z$, let $F_z=\{y\in D_j(p):z(y)=z\}$, and retain only
+nonempty fibers. For $x\in D_j(p)$ define
+\[
+ f_z(x)=\max\{0,1-Hd(x,F_z)/j\},\quad
+ w_z(x)=\frac{f_z(x)}{\|f(x)\|_2},\quad
+ P_j^x(p,z)=w_z(x)^2.
+\]
+Missing coordinates are zero. The fiber containing $x$ contributes one,
+so $\|f(x)\|_2\geq1$ and $P_j^x(p,\cdot)$ is a probability. If its
+entry at $z$ is positive, finiteness of the fiber gives a point
+$y\in F_z$ with $d(x,y)<j/H$. Hence \eqref{eq:descent-move} gives
+$a(x,z)\leq j-1$.
+
+If $d(x,p)\leq j/H$ and $f_z(x)>0$, a contributing point $y\in F_z$
+satisfies $d(y,p)<2j/H$. Its label is $p$. Thus
+\begin{equation}\label{eq:stationary}
+ d(x,p)\leq j/H\quad\Longrightarrow\quad P_j^x(p,\cdot)=\delta_p.
+\end{equation}
+This includes equality at the boundary. There are at most $M(R)$ labels,
+and distance to a fixed fiber is $1$-Lipschitz. Normalization is
+$2$-Lipschitz on vectors of norm at least one. Consequently, for
+$x,y\in D_j(p)$,
+\begin{equation}\label{eq:row-lipschitz}
+ \|\sqrt{P_j^x(p,\cdot)}-\sqrt{P_j^y(p,\cdot)}\|_2
+ \leq \frac{K d(x,y)}{j}.
+\end{equation}
+The square root is taken coordinatewise. No separation of $Z$ is used.
+
+\subsection{Terminal laws and vector estimates}
+
+Fix $o\in Z$. For $x\in Z$ and an integer $n\geq n_0$, choose an
+integer $m\geq\max\{n,a(x,o),Hd(x,o)\}$. Start with
+$\mu_m^x=\delta_o$ and define the finitely supported laws recursively by
+\[
+ \mu_{j-1}^x(z)=\sum_{p:\,\mu_j^x(p)>0}
+ \mu_j^x(p)P_j^x(p,z),\qquad m\geq j>n.
+\]
+At every positive center $p$ at level $j$, induction gives $a(x,p)\leq j$.
+Thus each row used is defined. Starting at any higher eligible level
+leaves the mass at $o$ by \eqref{eq:stationary}, until level $m$.
+The law $\mu_n^x$ is therefore independent of the eligible starting level.
+For a pair $x,y$, we can use one common eligible starting level $m$.
+
+Write $r=d(x,y)$ and
+\[
+ A_j=\sum_p\sqrt{\mu_j^x(p)\mu_j^y(p)},\qquad
+ t_j=\frac{K^2r^2}{2j^2}.
+\]
+Then $A_m=1$ and $0\leq A_j\leq1$. At a center $p$ charged by both
+laws, \eqref{eq:row-lipschitz} and the unit norms of the square-root rows
+give their inner product at least $1-t_j$. For each $z$,
+Cauchy--Schwarz gives
+\[
+ \sqrt{\mu_{j-1}^x(z)\mu_{j-1}^y(z)}
+ \geq\sum_{p\text{ common}}\sqrt{\mu_j^x(p)\mu_j^y(p)}
+ \sqrt{P_j^x(p,z)P_j^y(p,z)}.
+\]
+Summing over $z$ yields $A_{j-1}\geq(1-t_j)A_j$. This remains valid
+when different histories merge. For arbitrary $r$ we use the additive
+inequality $A_{j-1}\geq A_j-t_j$, not a product with negative factors.
+
+Set $\xi_x=\sqrt{\mu_n^x}$ for the current scale $n$. The vectors are
+nonnegative and have unit norm. Since
+$j^{-2}\leq(j-1)^{-1}-j^{-1}$,
+\begin{equation}\label{eq:terminal-variation}
+ \|\xi_x-\xi_y\|_2^2=2(1-A_n)
+ \leq 2\sum_{j=n+1}^{m}t_j\leq\frac{K^2r^2}{n}.
+\end{equation}
+If $r\leq n/K$, then $t_j\leq1/2$. The inequality
+$\log(1-t)\geq-2t$ for $0\leq t\leq1/2$ gives
+\begin{equation}\label{eq:terminal-overlap}
+ \langle\xi_x,\xi_y\rangle=A_n
+ \geq\exp\left(-2\sum_{j=n+1}^{m}t_j\right)
+ \geq\exp(-K^2r^2/n).
+\end{equation}
+These estimates also hold when $m=n$, with empty sums and products.
+Every point in the support of $\xi_x$ has $a(x,p)\leq n$, and hence
+lies in $B(x,Bn)$.
+
+\subsection{Property A and compression}
+
+\begin{proof}[Proof of Theorems~\ref{thm:main} and \ref{thm:radial}]
+The preceding construction applies to the path hypotheses of
+Theorem~\ref{thm:main} and separately to the radial hypotheses of
+Theorem~\ref{thm:radial}. At scale $n$, it gives the vectors $\xi_x$ in
+the introduction with the exact choices
+\[
+ L=B,\qquad K=2H\sqrt{M(R)},\qquad c=1/K,\qquad C_1=K^2.
+\]
+The support, variation, and overlap estimates follow from the preceding
+paragraph and \eqref{eq:terminal-variation}--\eqref{eq:terminal-overlap}.
+
+The probabilities $\mu_n^x=\xi_x^2$ satisfy, by Cauchy--Schwarz,
+\[
+ \|\mu_n^x-\mu_n^y\|_1
+ \leq\|\xi_x-\xi_y\|_2\|\xi_x+\xi_y\|_2
+ \leq 2K d(x,y)/\sqrt n.
+\]
+For any prescribed distance and tolerance, choose $n$ large enough.
+The common support radius is $Bn$. This proves Property A in the
+probability form.
+
+We also give the pointed finite sets. At a fixed scale let the probability
+variation be less than $\delta<\min\{1,\epsilon\}/4$ for the prescribed
+distance bound. Let $S$ be the common support radius and put $M=M(S)$.
+For a positive integer $N$, round each $N\mu_x(z)$ down. The deficit is
+the integer sum of the fractional parts. Add one unit at each of that many
+distinct coordinates with positive fractional part. The resulting counts
+$c_x(z)$ sum to $N$ and satisfy
+$\sum_z|c_x(z)-N\mu_x(z)|\leq M$.
+Add one more unit at $x$, and define $A_x\subseteq Z\times\mathbb N$
+using an initial segment beginning at $1$ in each column. Then
+$|A_x|=N+1$, $(x,1)\in A_x$, and the first coordinates lie in $B(x,S)$.
+For a controlled pair, the symmetric difference has size
+\[
+ |A_x\mathbin{\triangle}A_y|\leq N\delta+2M+2,
+ \qquad |A_x\cap A_y|=N+1-\tfrac12|A_x\mathbin{\triangle}A_y|.
+\]
+Choose $N$ so that $(2M+2)/N<\min\{1,\epsilon\}/4$. The ratio of
+symmetric difference to intersection is then less than $\epsilon$,
+uniformly for controlled pairs.
+
+For compression, write $\xi_x^{(n)}$ for the vector at scale $n$.
+Choose an integer $i_0\geq1$ with $2^{i_0}\geq n_0$, and define
+\[
+ F(x)=\bigoplus_{i\geq i_0}\frac{2^{i/2}}{i}
+ \bigl(\xi_x^{(2^i)}-\xi_o^{(2^i)}\bigr)
+ \quad\text{in }\bigoplus_{i\geq i_0}\ell^2(Z).
+\]
+For each pair $x,y$, the squared norm of the $i$th summand of
+$F(x)-F(y)$ is at most $K^2d(x,y)^2/i^2$. Summing first with $y=o$
+shows that $F$ is defined, and summing for a general pair shows that
+$F$ is Lipschitz. This remains true without a minimum distance in $Z$.
+
+If $r=d(x,y)\geq4B2^{i_0}$, choose
+$i=\lfloor\log_2(r/(4B))\rfloor$. Then
+$r/(8B)<2^i\leq r/(4B)$ and the two supports at scale $2^i$ are disjoint.
+That summand alone gives
+\[
+ \|F(x)-F(y)\|\geq\frac{\sqrt{2\cdot2^i}}{i}
+ \geq\frac{\log 2}{2\sqrt B}
+ \frac{\sqrt r}{1+\log(1+r)}.
+\]
+Here $1\leq i\leq\log_2 r$, and unmarked logarithms are natural.
+The lower bound tends to infinity and dominates every power $r^\alpha$
+with $\alpha<1/2$ at large distances. Thus $F$ is a coarse embedding
+and the supremum of Hilbert compression exponents is at least $1/2$.
+This does not claim a pure square-root lower bound.
+\end{proof}
+
+\section{Geometric applications}\label{sec:geo}
+
+We apply the radial theorem to several spaces that need not be presented
+with the paths of coarse convexity. The radial points need not lie in the
+net. For graphs we use the vertex set and the graph metric.
+
+\subsection{Geodesic spaces and systolic complexes}
+
+In a Busemann convex geodesic space, choose $m_t(p,x)$ on a constant-speed
+geodesic from $p$ to $x$, at fraction $t$ of its length. The first two
+inequalities of Theorem~\ref{thm:radial} hold with equality. Convexity of
+distance between geodesics with common initial point gives the third with
+$E=1$ and $D=0$. The same argument works for a conical geodesic bicombing.
+In particular, the comparison inequality for $\mathrm{CAT}(0)$ spaces
+gives these estimates.
+
+For a systolic complex, Osajda and Przytycki
+\cite[Corollaries~3.3 and 3.4, arXiv version]{OP} give a good geodesic between each pair
+of vertices. For two such geodesics $(v_i)_{i=0}^r$ and
+$(w_i)_{i=0}^s$ from $p$ to $x$ and $y$, respectively, their estimate is
+\[
+ d(v_{\lfloor tr\rfloor},w_{\lfloor ts\rfloor})
+ \leq t d(x,y)+D_0 \qquad (0\leq t\leq1),
+\]
+where $D_0$ is independent of the vertices and path lengths. Choose one
+good geodesic for each ordered pair and put
+$m_t(p,x)=v_{\lfloor t d(p,x)\rfloor}$. The geodesic property gives
+\[
+ d(p,m_t(p,x))\leq t d(p,x),\qquad
+ d(x,m_t(p,x))\leq(1-t)d(p,x)+1.
+\]
+When one path has length zero, the distance from $p$ to the selected point
+on the other path is at most $t$ times that path's length. Thus the third
+radial inequality also holds in that case. Theorem~\ref{thm:radial}
+applies with $E=1$ and $D=\max\{1,D_0\}$. No dimension bound, fitness
+condition, or group action is needed.
+
+In particular, we answer Question 10.1 of Blufstein, Chepoi, Gui and
+Osajda \cite[Question~10.1]{BCGO}:
+\begin{quote}\raggedright
+Are uniformly locally finite systolic complexes coarsely embeddable into a
+Hilbert space? Do they have Yu's Property A?
+\end{quote}
+Both answers are yes. The vertex set is a uniformly locally finite net in
+itself, and Theorem~\ref{thm:radial} gives Property A and Hilbert
+compression exponent at least $1/2$.
+
+\subsection{Coarse ball intersections}
+
+A metric space is $\delta$-hyperconvex if every family of centers $z_i$
+and nonnegative radii $r_i$ satisfying $d(z_i,z_j)\leq r_i+r_j$ has a
+point in every $B(z_i,r_i+\delta)$. We use this condition for arbitrary
+families. It is equivalent to coarse injectivity, in the injective-hull
+formulation, by \cite[Proposition~3.12]{CCGHO}.
+
+\begin{lemma}\label{lem:coarse-injective-radial}
+A $\delta$-hyperconvex space satisfies the radial hypotheses of
+Theorem~\ref{thm:radial} with $E=1$ and $D=2\delta$.
+\end{lemma}
+\begin{proof}
+We first construct compatible approximate centers in the space of distance
+functions. Call a real function $f$ on $X$ admissible if
+$f(z)+f(w)\geq d(z,w)$ for every $z,w$. Such a function is nonnegative.
+Define
+\[
+ f^*(z)=\sup_w\bigl(d(z,w)-f(w)\bigr),\qquad
+ Tf=\frac{f+f^*}{2}.
+\]
+Admissibility gives $-f(z)\leq f^*(z)\leq f(z)$, so the supremum is
+finite. Adding $f^*(z)+f(w)\geq d(z,w)$ and its version with $z,w$
+exchanged shows that $Tf$ is admissible. Also $Tf\leq f$. Thus the
+iterates $T^n f$ decrease to a nonnegative admissible function $g$.
+Their duals increase pointwise to $g^*$, since the suprema over $n$ and
+$w$ commute. Passing to the limit in the definition of $T$ gives $g=g^*$.
+Write $Pf=g$.
+
+If $|f-h|\leq c$ pointwise, then $|f^*-h^*|\leq c$ pointwise. The same
+bound holds for their iterates and limits. Hence $P$ is nonexpansive for
+finite supremum distances. For $d_p(z)=d(p,z)$, the triangle inequality and
+the choice $w=p$ show that $d_p^*=d_p$, so $P d_p=d_p$. Also
+$\|d_x-d_y\|_\infty=d(x,y)$.
+
+For fixed $p,x,t$, put $g_x=P((1-t)d_p+t d_x)$. Its input is admissible,
+and $g_x=g_x^*$. Apply $\delta$-hyperconvexity to the balls with centers
+$z$ and radii $g_x(z)$. There is a point $m_t(p,x)$ with
+$d(m_t(p,x),z)\leq g_x(z)+\delta$ for every $z$. Taking duals gives the
+reverse estimate, because $d_{m_t(p,x)}$ and $g_x$ are self-dual. Hence
+\[
+ \|d_{m_t(p,x)}-g_x\|_\infty\leq\delta.
+\]
+Nonexpansiveness of $P$ now gives
+\begin{align*}
+ \|g_x-d_p\|_\infty&\leq t d(p,x),\\
+ \|g_x-d_x\|_\infty&\leq (1-t)d(p,x),\\
+ \|g_x-g_y\|_\infty&\leq t d(x,y).
+\end{align*}
+The distance between two points equals the supremum distance between their
+distance functions. The triangle inequality therefore gives all three
+radial estimates, each with additive error at most $2\delta$.
+\end{proof}
+
+A graph is $h$-coarsely Helly if every pairwise intersecting family of
+integer-radius vertex balls has a common point after every radius is
+increased by $h$. If the definition only requires this for finite families,
+local finiteness extends it to arbitrary families: include one fixed ball
+in every finite subfamily and use the finite intersection property inside
+its finite enlargement. Given radii with
+$d(z_i,z_j)\leq r_i+r_j$, round each radius up. The resulting balls meet
+pairwise by a shortest path. Thus a locally finite $h$-coarsely Helly graph
+is $(h+1)$-hyperconvex. This includes Helly graphs, for which $h=0$.
+
+The one-skeleton of a quadric complex is hereditary modular
+\cite[discussion before Corollary~6.10]{CCGHO}, and hereditary modular
+graphs are $1$-coarsely Helly \cite[Proposition~5.11]{CCGHO}. Hence bounded
+degree Helly graphs and bounded degree quadric one-skeleta satisfy the
+radial hypotheses. Bounded degree makes their vertex sets uniformly locally
+finite, since each ball is bounded by the number of walks of bounded length.
+No bounded-degree assumption on a Hellyfication is needed.
+
+\begin{corollary}\label{cor:geometry}
+Every bounded geometry Busemann convex geodesic space, in particular every
+bounded geometry $\mathrm{CAT}(0)$ space, every bounded geometry coarsely
+injective space, and every uniformly locally finite systolic complex has
+Property A on a uniformly locally finite net and a
+coarse embedding into Hilbert space. The same holds for bounded degree
+Helly graphs and bounded degree quadric one-skeleta. In each case the net
+has Hilbert compression exponent at least $1/2$.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{thm:radial} to the radial choices above. In the graph
+and systolic cases take the full vertex set as the net. For a general
+space, choose a net point within a fixed distance $b$ of each point and
+compose the net embedding with this choice. The two distances differ by at
+most $2b$, so the resulting map is a coarse embedding. It need not be
+Lipschitz at small scales.
+\end{proof}
+
+\subsection{Transfer between graphs}
+
+The next lemma also applies when a model map identifies vertices. Its
+additive term is needed for that case.
+
+\begin{lemma}\label{lem:transfer}
+Let $Y$ and $W$ be nonempty uniformly locally finite metric spaces and let
+$f\colon Y\to W$ satisfy, for constants $a,b\geq1$,
+\[
+ d_W(f(x),f(y))\leq a d_Y(x,y),\qquad
+ d_Y(x,y)\leq b\bigl(d_W(f(x),f(y))+1\bigr).
+\]
+If $W$ has Property A, then $Y$ has Property A. If $W$ admits a Lipschitz
+map to Hilbert space with lower bound $c\sqrt r/(1+\log(1+r))$ at large
+distances $r$, then $Y$ admits such a map, with a different
+constant. In particular its Hilbert compression exponent is at least
+$1/2$.
+\end{lemma}
+\begin{proof}
+For each $w\in W$, choose $h(w)\in Y$ with
+$d_W(w,f(h(w)))\leq d_W(w,f(Y))+1$. Fix a distance $R$ and a tolerance.
+Choose Property A probabilities on $W$ with variation below that tolerance
+at distance $aR$ and common support radius $S$. Push the probability at
+$f(x)$ forward through $h$. Summing over fibers shows that pushforward does
+not increase $\ell^1$ distance. If $w$ lies in the support at $f(x)$, then
+\[
+ d_W(f(x),f(h(w)))\leq 2S+1,
+ \qquad d_Y(x,h(w))\leq b(2S+2).
+\]
+These bounds prove Property A on $Y$.
+
+Compose the Hilbert map with $f$. The first inequality preserves a
+Lipschitz upper bound. For $r=d_Y(x,y)\geq 2b$, the image distance in
+$W$ lies between $r/(2b)$ and $ar$. Thus the numerator in the lower bound
+is at least $c\sqrt{r/(2b)}$, and the denominator is at most
+$1+\log a+\log(1+r)$, once $r$ is sufficiently large.
+Neither injectivity nor coarse surjectivity of $f$ is required.
+\end{proof}
+
+\subsection{Groups and exactness}
+
+\begin{corollary}\label{cor:group}
+Let a countable discrete group act metrically properly by isometries on a
+nonempty bounded geometry coarsely convex space. Then the group has
+Property A and is exact. The same conclusion holds for such an action on
+any space in Corollary~\ref{cor:geometry}.
+\end{corollary}
+\begin{proof}
+Let $Z$ be a uniformly locally finite $b$-net with Property A. Fix $o$ in
+the space. First equip the group with a proper left-invariant metric: assign
+positive integer weights tending to infinity to a symmetric enumeration,
+and use the resulting weighted word length. Map $g$ to a net point within
+$b$ of $go$. Bounded group distances give uniformly bounded image
+distances. Conversely, metric properness makes the set of $g^{-1}h$ with
+bounded image distance finite. Thus its group lengths are bounded.
+
+To pull back probabilities, choose for each $z\in Z$ an element whose
+image is within one of the distance from $z$ to the image. Push the
+probability at the image of $g$ through these choices. The same fiber
+argument as in Lemma~\ref{lem:transfer} controls variation. The two control
+functions above give a uniform support radius in the group metric. Hence
+the group has Property A.
+
+For exactness we use Ozawa's kernel criterion
+\cite[Theorem~3(ii)]{Oz}, whose product is $st^{-1}$. Choose $x_s\in Z$
+within $b$ of $s^{-1}o$. Then
+\[
+ \bigl|d(x_s,x_t)-d(o,st^{-1}o)\bigr|\leq2b.
+\]
+For a finite nonempty set $E$ and $\epsilon>0$, choose Property A probabilities
+$\mu_x$ on $Z$ with variation less than $\epsilon$ at distance
+$1+2b+\max_{g\in E}d(o,go)$. Let $S$ be their common support radius and set
+\[
+ u(s,t)=\langle\sqrt{\mu_{x_s}},\sqrt{\mu_{x_t}}\rangle.
+\]
+This is a positive definite kernel. The scalar square-root inequality gives
+$2(1-u(s,t))\leq\|\mu_{x_s}-\mu_{x_t}\|_1$, so it approximates one
+uniformly when $st^{-1}\in E$. If $u(s,t)\ne0$, the supports intersect,
+and $d(o,st^{-1}o)\leq2S+2b$. Metric properness makes the corresponding
+displacement set finite. Ozawa's criterion gives exactness. No cocompactness
+or equivariant choice of net points is used.
+\end{proof}
+
+\begin{corollary}\label{cor:named-groups}
+Coarsely convex groups, systolic groups, Helly groups, quadric groups, weak
+Garside groups of finite type, and Artin groups of type FC are exact.
+\end{corollary}
+\begin{proof}
+For a geometric action on a proper coarsely convex space, cocompactness
+makes an orbit a net. Properness makes each bounded displacement set finite,
+and translation gives uniform local finiteness of the orbit. The group is
+countable because the integral-radius displacement sets exhaust it.
+
+For geometric actions on the relevant graphs or complexes, there are
+finitely many vertex and edge orbits and finite vertex stabilizers. Each
+oriented edge orbit contributes at most the size of a vertex stabilizer to
+the degree at that vertex. Thus the degrees are uniformly bounded. Properness
+and local finiteness give finite displacement sets, and hence countability.
+The previous corollary applies to systolic and Helly actions. Quadric groups
+are Helly by \cite[Corollary~6.10]{CCGHO}. Weak Garside groups of finite
+type and Artin groups of type FC are Helly by the main theorem of
+\cite{HG}. Exactness of Artin groups of type FC was already proved in
+\cite[Theorem~5.1]{GN}.
+\end{proof}
+
+\section{Small cancellation}\label{sec:sc}
+
+Blufstein, Chepoi, Gui and Osajda ask the following in
+\cite[Question 10.3]{BCGO}:
+\begin{quote}
+Are uniformly locally finite simply connected $C(4)$--$T(4)$ small
+cancellation complexes coarsely embeddable into a Hilbert space? Do they
+have Yu's Property A? Do uniformly locally finite simply connected graphical
+$C(6)$ complexes have Property A?
+\end{quote}
+We give affirmative answers under the conventions stated below. In
+particular, the uniform bound in the graphical case applies to the cone
+model, not only to the base graph. The question itself does not specify
+this extension of the cone convention. For Hoda's separate classical
+convention, Proposition~\ref{prop:sc-hoda} uses bounded degrees, incidences
+and perimeters. For classical $C(6)$ complexes, Property A was already
+proved in \cite[Corollary C]{BCGO}.
+
+The idea is to compare the original vertex metric with the metric on a
+systolic nerve or a Helly thickening. The $C(6)$ case uses the nerve, and
+the $C(4)$--$T(4)$ cases use the thickening. The transfer lemma returns
+both conclusions to the original graph. The comparison of $T(4)$ conditions
+uses a disk with three faces. This avoids identifying different definitions
+of a reduced diagram.
+
+\subsection{Conventions and statement}
+
+Let $\Theta$ be a connected simplicial graph, and let a family of connected
+graphs $\Omega_i$ immerse in $\Theta$. An immersion is locally injective on
+oriented edge germs. We assume that the associated cone construction is
+simplicial. Thus each relator map is injective on vertices, hence is an
+embedding. A \emph{piece} is a nontrivial immersed path in $\Theta$ with two
+distinct lifts to the relator family. Distinct lifts may lie in the same
+relator. An immersed relator cycle is a combinatorial immersion of a
+subdivided circle into a relator. It need not be embedded.
+
+The graphical disk complex is obtained from $\Theta$ by attaching a disk
+along every immersed relator cycle. The cone model instead attaches a cone on
+each relator. We measure distance between original vertices in $\Theta$.
+Uniform local finiteness of the cone model means that its vertex degrees have
+a common bound. It follows that base degrees, relator vertex counts and the
+number of relators incident to any base vertex are uniformly bounded. In
+particular, the relators are finite. This is the convention used here for
+each graphical case; compare the more restricted setting in
+\cite[following Lemma 7.2]{BCGO}.
+
+The condition $C(p)$ forbids an immersed relator cycle that is a
+concatenation of fewer than $p$ pieces. In a disk diagram, a diagram piece is
+an immersed nontrivial path with two polygon lifts not identified by an
+isomorphism over the diagram. We call the diagram reduced if every such
+path maps to a piece in the target. The condition $T(4)$ forbids an interior
+vertex of degree three in a reduced disk diagram. This is the immersed
+shared-path convention used here. It must not be mixed with a test of all
+diagram walks against immersed target pieces.
+
+For a family of embedded circles, the \emph{single-polygon model} attaches
+one polygon per circle. We also use the preceding definitions of $C(4)$,
+pieces and reduced diagrams for this model. This is an extension of the
+circle convention, not an assertion that \cite[Section 8]{BCGO} defines
+classical $C(4)$--$T(4)$ in this way. Hoda's classical convention is a
+separate input, considered below.
+
+\begin{theorem}\label{thm:sc-graphical}
+Suppose that the cone model is uniformly locally finite and simply
+connected. The original vertex graph has Property A and Hilbert compression
+exponent at least $1/2$ in each of the following cases:
+\begin{enumerate}
+\item the relator family satisfies graphical $C(6)$;
+\item the relator family satisfies graphical $C(4)$--$T(4)$ in the
+immersed shared-path convention;
+\item the relators are circles and the single-polygon model satisfies
+$C(4)$--$T(4)$ in that convention.
+\end{enumerate}
+In the third case simple connectivity of the single-polygon model suffices.
+\end{theorem}
+
+The proof uses the following observation. A subpath of a piece is again a
+piece if it has positive length. Indeed, two lifts that agree at one vertex
+agree everywhere by unique continuation for graph immersions.
+
+\begin{lemma}\label{lem:sc-fan}
+Assume $T(4)$ in the immersed shared-path convention. Three directed edge
+germs at one base vertex cannot be arranged cyclically so that each is a
+piece and each consecutive pair occurs as a corner of an attaching polygon.
+The polygon labels may repeat.
+\end{lemma}
+\begin{proof}
+Take a separate copy of each of the three polygons and glue successive
+copies along the corresponding radial edge. Each polygon has two distinct
+consecutive sides at its chosen corner and a nonempty complementary boundary
+arc. The result is a disk: subdivide the exterior sides of a triangle and
+join its vertices to an interior point. The polygon maps define a diagram
+even if their images coincide.
+
+Each polygon embeds in this disk, and two different polygons meet in one
+radial edge. Therefore every nontrivial immersed diagram piece is one of
+these edges, in one direction or the other. Its image is a piece by
+assumption. The disk is reduced and its central vertex has degree three,
+contrary to $T(4)$.
+\end{proof}
+
+\subsection{The graphical $C(6)$ case}
+
+We first compare the cycle tests in \cite[Sections 6--7]{OPry}. A piece in
+their convention has two distinct lifts in the convention above. Their
+cycles need not be immersed. Suppose a nontrivial closed relator walk is a
+concatenation of at most five of their pieces. Cyclically cancel adjacent
+inverse edges, including across the seam. Immersion ensures that a canceled
+backtrack cancels in each lift. A cancellation within a piece shortens both
+of its lifts, and a cancellation at a seam shortens the neighboring pieces.
+Every surviving nonempty piece still has distinct lifts by unique
+continuation. Delete empty pieces. The number of pieces does not increase.
+If the entire walk canceled, its lift to the universal covering tree of the
+relator would be closed, and the walk would factor through a tree. This
+contradicts nontriviality. The remaining immersed cycle contradicts $C(6)$.
+
+The cone model and the all-cycles disk model have the same fundamental
+group: both quotient $\pi_1(\Theta)$ by the normal closure of the relator
+fundamental groups. For disks, cancel backtracks in each closed relator
+walk and remove any conjugating initial path to obtain an immersed cycle or
+the constant walk. Thus the disk model is simply connected.
+
+If the base has an edge not covered by a relator, add that edge as a
+single-edge tree relator. It creates no piece or relation. This covers every
+edge and vertex, except when the base is a single vertex. The cone on the
+new tree retracts onto that edge. These additions preserve the uniform
+bounds. Each cone-cell consists of a relator and its cone. Let $W$ be the
+nerve of this cover, with its graph metric on vertices. By the Wise nerve
+theorem \cite[Theorem 7.12, arXiv version]{OPry}, including its endpoint
+$p=6$, the nerve is systolic. The one-vertex case is immediate.
+
+Choose $M\geq 4$ so that every relator has at most $M$ vertices and every
+base vertex belongs to at most $M$ relators, after adding the tree relators.
+Distinct cone-cells meet only in the base. Thus a nerve vertex has degree at
+most $M^2$. Choose a cell $f(x)$ containing each base vertex $x$. If $x,y$
+are adjacent, a cell containing their edge meets both chosen cells. Hence
+\[
+ d_W(f(x),f(y))\leq 2d_\Theta(x,y).
+\]
+Conversely, a path of $r$ nerve edges supplies $r$ intersection vertices.
+Join consecutive intersection vertices, and the two endpoints, inside the
+$r+1$ connected relators. Each such path has length at most $M$. Therefore
+\[
+ d_\Theta(x,y)\leq M\bigl(d_W(f(x),f(y))+1\bigr).
+\]
+The additive term is necessary: a single cell can contain distinct original
+vertices. The transfer lemma, Lemma~\ref{lem:transfer}, proves the first
+case of Theorem~\ref{thm:sc-graphical}.
+
+\subsection{The $C(4)$--$T(4)$ cases}
+
+We use the disk and cone models of \cite[Section 6.4]{CCGHO}. First remove
+vertices of degree zero or one repeatedly from each finite relator, and
+discard an empty remainder. A nonempty remainder is connected: deleting a
+leaf does not disconnect the remaining vertices. No immersed cycle uses a
+deleted edge, so the original immersed cycles survive. The cone and disk
+models have the same fundamental group as before, by the normal-closure
+argument above.
+
+For each base edge not covered after pruning, add a private three-edge path
+between its endpoints and use the resulting square as a new relator. Its
+two new vertices occur nowhere else. The square cone retracts onto the old
+edge, and the retractions agree on the base. For the all-cycles disk model,
+the same fundamental-group conclusion follows from the normal-closure
+description. Every base edge is now covered. The original base embeds
+isometrically in the enlarged base: replace every traversal of a private
+three-edge path by the old edge, or by a constant path if the endpoints
+agree. The one-vertex case needs no modification.
+
+No edge of a new square has two distinct lifts. An old path with two
+distinct lifts after these changes had them before the changes. In
+particular every piece in the sense of \cite{CCGHO} is a piece in our
+distinct-lift sense. An immersed cycle in an old core made of at most three
+such pieces would contradict graphical $C(4)$. For a circle in the
+single-polygon model, an immersed cycle travels around the circle one or
+more times. Start at a piece boundary and retain one turn, truncating the
+last piece if needed. Positive subpaths remain pieces, so this would
+contradict $C(4)$ for the original polygon. A new square has no piece edge.
+Thus the $C(4)$ test of \cite[Definition 6.13]{CCGHO} holds.
+
+For the $T(4)$ test, suppose a reduced nonsingular disk in the convention
+of \cite{CCGHO} has an interior vertex with three corners. Each of its
+three radial edges is a diagram piece. The two incident polygon occurrences
+cannot be identified by an isomorphism over the diagram: such an
+isomorphism fixes the open polygon cell and hence the whole polygon. This
+also covers the case where both occurrences come from the same face.
+Reducedness makes each radial edge a target piece in the sense of
+\cite{CCGHO}, and therefore a distinct-lift piece in the original family.
+No corner lies on a new square. In the graphical case the corners occur on
+original immersed cycles. In the circle case a corner of a multiple
+traversal occurs on the original single polygon. Lemma~\ref{lem:sc-fan}
+gives a contradiction. This argument uses only single-edge tests in the
+given disk. It does not claim that every diagram piece in one convention
+is a diagram piece in the other.
+
+The thickening has the base vertices and cone tips as vertices. Two distinct
+vertices are adjacent exactly when they lie in a common cone-cell. By
+\cite[Theorem 6.18]{CCGHO}, this graph is Helly.
+Choose $M\geq4$ bounding the original base degrees, relator sizes and
+relator incidences. The modifications add at most $M$ incidences at an old
+vertex. Each clique has at most $M+1$ vertices, and each base vertex lies
+in at most $2M$ cells. Cone tips lie in one cell. The thickening therefore
+has degree at most $2M^2$.
+
+Write $H$ for this graph. Every old edge is a thickening edge, so
+$d_H(x,y)\leq d_\Theta(x,y)$. Conversely, replace each passage through a
+cone tip by the clique edge joining its neighbors. Replace every remaining
+clique edge by a path inside its connected relator, of length at most $M$.
+Finally replace private-path excursions by old edges or constants. For old
+vertices this gives
+\[
+ d_\Theta(x,y)\leq M d_H(x,y).
+\]
+Lemma~\ref{lem:transfer} now proves the remaining cases of
+Theorem~\ref{thm:sc-graphical}.
+
+\subsection{Hoda's classical convention}
+
+Hoda's $C(4)$--$T(4)$ conditions use foldable arcs, daisies and jasmines
+\cite[Section 3.1]{Hoda}. We do not infer these conditions from the
+distinct-lift test above. The following statement records a separate
+consequence for this convention.
+
+\begin{proposition}\label{prop:sc-hoda}
+Let $Y$ be a simply connected classical $C(4)$--$T(4)$ complex in Hoda's
+convention. Suppose its vertex degrees, face incidences and face perimeters
+are uniformly bounded. Then
+the vertex graph of $Y$ has Property A and Hilbert compression exponent at
+least $1/2$.
+\end{proposition}
+\begin{proof}
+Hoda's Proposition 3.4 gives embedded faces. Add a private three-edge detour
+and a square at each uncovered edge. Such an edge cannot be a loop: a map
+that sends it once around a circle and the rest of $Y$ to the basepoint
+would detect a nontrivial element of $\pi_1(Y)$. The added square retracts
+onto the edge. By \cite[Section 3.2]{Hoda}, this operation preserves
+$C(4)$--$T(4)$. It also preserves old vertex distances and the uniform
+bounds. If there are no edges, the connected graph is a point.
+
+The quadrization has one vertex for each vertex and each face of the enlarged complex,
+with incidence edges. It is quadric by \cite[Lemma 3.10]{Hoda}, and its
+degree is bounded by the incidence and perimeter bounds. Each original edge
+gives a path of two incidence edges. Conversely, each two-edge passage
+through a face expands to a boundary path of length at most the uniform
+perimeter bound. Thus the original vertex graph quasi-isometrically embeds
+in the quadrization.
+
+The bounded-degree quadric graph itself has Property A and the stated
+compression bound. Apply Lemma~\ref{lem:transfer} to this embedding.
+\end{proof}
+
+
+\section*{Acknowledgments}
+This work was produced with material assistance from Beyond, a research
+system operated by Nth Research Collective. Beyond assisted with the
+development and checking of the proofs, the literature search and the text.
+The author accepts full responsibility for all mathematical claims and
+proofs. This preprint has not been peer reviewed.
+
+\begin{thebibliography}{CCGHO}
+\bibitem{BCGO} M. Blufstein, V. Chepoi, H. Gui and D. Osajda,
+\emph{Fit systolic groups, exactly}, \arx{2602.16472} (2026).
+\bibitem{CCGHO} J. Chalopin, V. Chepoi, A. Genevois, H. Hirai and D. Osajda,
+\emph{Helly groups}, Geom. Topol. \textbf{29} (2025), 1--70.
+\bibitem{FO} T. Fukaya and S.-i. Oguni,
+\emph{A coarse Cartan--Hadamard theorem with application to the coarse Baum--Connes conjecture}, J. Topol. Anal. \textbf{12} (2020), 857--895, \arx{1705.05588}.
+\bibitem{GN} E. Guentner and G. Niblo,
+\emph{Complexes and exactness of certain Artin groups}, Algebr. Geom. Topol. \textbf{11} (2011), 1471--1495.
+\bibitem{Hoda} N. Hoda, \emph{Quadric complexes}, Michigan Math. J. \textbf{69} (2020), 241--271, \arx{1711.05844}.
+\bibitem{HO} N. Hoda and D. Osajda, \emph{Two-dimensional systolic complexes satisfy Property A}, Internat. J. Algebra Comput. \textbf{28} (2018), 1247--1254.
+\bibitem{HG} J. Huang and D. Osajda, \emph{Helly meets Garside and Artin}, Invent. Math. \textbf{225} (2021), 395--426.
+\bibitem{OP} D. Osajda and P. Przytycki, \emph{Boundaries of systolic groups}, Geom. Topol. \textbf{13} (2009), 2807--2880, \arx{0808.2304}.
+\bibitem{OPry} D. Osajda and T. Prytu{\l}a, \emph{Classifying spaces for families of subgroups for systolic groups}, Groups Geom. Dyn. \textbf{12} (2018), 1005--1060, \arx{1604.08478v2}.
+\bibitem{Oz} N. Ozawa, \emph{Amenable actions and exactness for discrete groups}, C. R. Acad. Sci. Paris S\'er. I Math. \textbf{330} (2000), 691--695.
+\bibitem{PS} J. W. Peteranderl and S. Stadler, \emph{Linear isoperimetric inequalities in cocompact Hadamard spaces}, \arx{2612.22848} (2026).
+\bibitem{Yu} G. Yu, \emph{The coarse Baum--Connes conjecture for spaces which admit a uniform embedding into Hilbert space}, Invent. Math. \textbf{139} (2000), 201--240.
+\end{thebibliography}
+\end{document}
