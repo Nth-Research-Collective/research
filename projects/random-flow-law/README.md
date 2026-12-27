@@ -12,7 +12,7 @@ This paper is not peer reviewed. It has no code and no machine-checked proof.
 
 ## Paper and archive
 
-- Publication and permanent archive: [doi:10.5281/zenodo.25692730](https://doi.org/10.5281/zenodo.25692730)
+- Publication and permanent archive: [doi:10.5281/zenodo.25692951](https://doi.org/10.5281/zenodo.25692951)
 - All versions: [doi:10.5281/zenodo.25692729](https://doi.org/10.5281/zenodo.25692729)
 - [PDF](paper/paper.pdf) and LaTeX source ([paper.tex](paper/paper.tex))
 
