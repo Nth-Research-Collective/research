@@ -1,0 +1,1227 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\renewcommand{\P}{\mathbb P}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\cv}{\xrightarrow{\rm law}}
+\DeclareMathOperator{\Poi}{Poi}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\diam}{diam}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\title[The closest divisor ratios]{A Poisson limit for the closest divisor ratios of a random integer}
+\hypersetup{pdftitle={A Poisson limit for the closest divisor ratios of a random integer},pdfauthor={Ian D'Ambrosio}}
+\author[Ian D'Ambrosio]{Ian D'Ambrosio\\[3pt] \normalfont\small Nth Research Collective}
+\date{December 27, 2026}
+
+\begin{document}
+\begin{abstract}
+Choose an integer $n$ uniformly up to $x$. We count distinct ratios of divisors just above one. On the scale $\log n/\tau(n^2)$ their logarithms converge to a Poisson process with a random rate. We express the rate as a density at zero, conditional on the limiting prime sizes. A weight on the smaller divisor changes the limit of the closest gap. At the critical exponent its negative logarithm, suitably scaled, converges to the maximum of Brownian motion. Both proofs use an estimate on how long a random matrix can take to acquire full rank.
+\end{abstract}
+\maketitle
+\section{Two laws for close divisors}
+For $n=12$ the pairs $(2,3)$ and $(4,6)$ give the same ratio. Count it once. After cancellation each prime power $p^a\parallel n$ contributes an exponent between $-a$ and $a$. Thus there are
+\[
+ M(n)=\tau(n^2)=\prod_{p^a\parallel n}(2a+1)
+\]
+signed choices, including the all-zero choice. Unique factorization and inversion leave $(M(n)-1)/2$ distinct ratios above one. Their logarithms lie in $(0,\log n]$. Do the first few arrive independently on the scale $\log n/M(n)$?
+
+To count several arrivals, put their signed choices in separate rows, with one column per prime, largest primes first. If the first columns have rank $r$, varying their prime logarithms moves the vector of sums in only $r$ independent directions. Sum the difference between the number of rows and the rank over all prefixes. We call this sum the \emph{rank delay}. Theorem~\ref{rank} bounds the probability of a prescribed sequence of spans in terms of this delay.
+
+The answer depends on what we observe about $n$. A large prime contributes a large step to the signed sum. Even in the limit, its size affects the density of sums near zero. We first describe the random list of step sizes.
+
+Let $U_1>U_2>\cdots$ be the points of a Poisson process of intensity $du/u$ on $(0,1]$. Put $S=\sum_i U_i$. Define $P$ to have the law of $(U_i/S)_i$ conditional on $S\le1$. Indeed $\E S=1$ and $S$ is nonconstant. For a positive summable sequence $v$, let $f_v$ denote the continuous density, when it exists, of $\sum_i D_iv_i$ for independent uniform digits $D_i\in\{-1,0,1\}$. We prove below that $0<f_P(0)<\infty$ almost surely.
+
+\setcounter{main}{2}
+\begin{main}[Distinct ratios]\label{arith}
+Choose $n$ uniformly from $2$ through $\lfloor x\rfloor$. Put $\mathcal R(n)=\{d'/d:d,d'\mid n,\ d'>d\}$. As $x\to\infty$,
+\begin{equation}\label{cox}
+ \sum_{r\in\mathcal R(n)}\delta_{M(n)\log r/\log n}
+ \cv \operatorname{PPP}(f_P(0)\,du)\quad\text{on }[0,\infty).
+\end{equation}
+Jointly with the process, the decreasing list of $\log p/\log n$ for distinct primes dividing $n$ converges to $P$. We use vague convergence for measures and $\ell^1$ convergence for lists padded with zeros. Conditional on $P$, the limiting process is homogeneous Poisson. Put $E(n)=\min_{r\in\mathcal R(n)}\log r$. For $u\ge0$,
+\[
+ \lim_{x\to\infty}\P\{M(n)E(n)>u\log n\}=\E\exp(-u f_P(0)).
+\]
+\end{main}
+
+Erd\H os and Hall \cite{EH} and Maier and Tenenbaum \cite{MT} studied the order of the closest gap. Raouj, Stef and Tenenbaum \cite{RST} obtained a Gaussian law on a logarithmic scale. Normalizing by the observed $M(n)$ retains the smaller fluctuations in \eqref{cox}.
+
+\subsection{A penalty for large divisors}
+Erd\H os and Hall \cite[p.~304]{EH} proved the $o(x)$ estimate below for each fixed $\varepsilon>0$ with
+\[
+ \eta(x)=3^{-(1+\varepsilon)\sqrt{2\log\log x\,\log\log\log\log x}}.
+\]
+They wrote in Remark (iii): ``But it is not clear that our $\eta(x)$ is the most slowly decreasing function of $x$ which will do.''
+For $d>x^\delta$ with fixed $\delta>0$, their Remark (ii) already allows any positive function tending to infinity in place of $\sqrt{\log\log\log\log x}$. We remove this restriction on the size of $d$ and give the limiting law. We use natural logarithms and compare conventions for small divisors at the end of the proof.
+\begin{main}[Small divisors]\label{EHthm}
+For the same random integer put $\alpha=\log 3-1$, $T=\log\log x$ and
+\[
+ R(n)=\min_{\substack{d,d'\mid n\\2\le d<d'}}(d'/d-1)(\log d)^\alpha,\qquad \min\varnothing=+\infty.
+\]
+For standard Brownian motion $B$,
+\[
+ \frac{-\log R(n)}{(\log3)\sqrt T}\cv\sup_{0\le t\le1} B(t)\stackrel{\rm law}{=}|N(0,1)|.
+\]
+For $0<\eta(x)\le1$, the number of integers $n\le x$ with divisors satisfying
+\[
+ 2\le d<d'<d\big(1+\eta(x)(\log d)^{1-\log3}\big)
+\]
+is $o(x)$ if and only if $\log(1/\eta(x))/\sqrt T\to\infty$.
+\end{main}
+Necessity already follows from \cite[Theorem 1.1]{RST}. Let $E(n)$ be the least positive logarithmic gap between divisors. For fixed $K>0$, a positive limiting proportion satisfy
+\[
+ E(n)<(\log x)^{-\alpha}\exp(-(K+1)\sqrt T).
+\]
+Indeed, the Gaussian law gives this on discarding $n<\sqrt x$, since $\log\log n=T+O(1)$ elsewhere. Such a gap cannot start at $1$ for large $x$. Thus $R(n)\le 2E(n)(\log x)^\alpha<\exp(-K\sqrt T)$, which suffices along any subsequence with $\log(1/\eta(x))\le K\sqrt T$.
+
+At a prime cutoff $y$, the typical logarithm of the number of signed choices grows like $(\log3)\log\log y$. The range of the sums and the penalty together cost $(1+\alpha)\log\log y$. These terms cancel. The remaining prime count fluctuations explain why the maximum over cutoffs appears.
+
+\subsection{The density needed for the ratio law}
+Successive ratios of the Poisson points are independent uniforms by the logarithmic change of variable. Their mean logarithmic contraction is one, strictly below $\log3$. Gounder and Schmidt \cite{GS} proved the sharp interval threshold below. We give a proof here because the density estimate also supplies the random rate in Theorem~C.
+
+For fair binary digits and uniform random contractions, Baker, Koivusalo, Troscheit and Zhang \cite{BKTZ} studied Fourier decay and interior. The more general question of Peres, Simon and Solomyak \cite[Question 1]{PSS} reads:
+\begin{quote}
+Is the condition $\log m>2|\chi(\eta)|$ in Corollary 2.5(a) for the random set $S_{\bf y}$ to contain an interval almost surely, sharp? Perhaps, $\log m>|\chi(\eta)|$ is already sufficient? This would mean that as soon the random set $S_{\bf y}$ has positive Lebesgue measure, it has non-empty interior (almost surely). This is interesting, in particular, for the example considered by Arratia, see Proposition 1.2.
+\end{quote}
+Our interval result requires a density for the multiplier. We draw no conclusion about sufficiency for singular laws.
+Let $\A\subset\R$ have $m\ge2$ elements. Let $Y_i$ be independent copies of a positive variable with a density, $\E|\log Y|<\infty$ and $\chi=-\E\log Y>0$. Set $A_0=1$, $A_j=\prod_{i=1}^jY_i$ and $\pi_Y(z)=\sum_{j\ge1}A_{j-1}z_j$ on $\A^\N$. The strong law gives uniform convergence almost surely. For a fixed probability law $\mu$ on words, independent of $Y$, assume
+\begin{equation}\label{wb}
+ \sup_{w\in\A^n}\mu[w]\le Ce^{-hn}\quad(n\ge1),\qquad C\ge1,\quad h>0,
+\end{equation}
+where $[w]$ specifies the first $n$ digits.
+\setcounter{main}{0}
+\begin{main}[Smoothing and intervals]\label{smooth}
+If $h>\chi$, then $(\pi_Y)_*\mu$ almost surely has a compactly supported H\"older continuous density. The image of any fixed closed subshift of topological entropy greater than $\chi$ almost surely contains a nondegenerate interval. For the full shift this holds exactly when $\log m>\chi$. Otherwise its image almost surely has length zero.
+\end{main}
+
+Peres, Simon and Solomyak \cite[Corollary 2.6]{PSS} already proved zero length at equality. They require only that the multiplier be nonconstant, not that it have a density, under the same logarithmic assumptions. B\'ar\'any and Rams \cite[Theorem 1.1]{BR} obtain H\"older densities under dimension and noise hypotheses in a different model. They use independent perturbations at distinct vertices of the word tree. Here all vertices at a given depth share one multiplier.
+
+Gounder and Schmidt \cite{GS} state the density conclusion under \eqref{wb} and give a compact-set criterion for interior. Their proof also bounds the probability of a prescribed rank profile by exposing pivot rows. We make no priority claim for this method or for Theorem~\ref{smooth}.
+
+\subsection{How the arguments fit together}
+For several signed sums, place their digits in rows. Early independent columns allow a change of variables with a controlled density. Late independence costs probability because the initial words must satisfy linear constraints. Section~\ref{rd} quantifies this cost for dependent digits. We use it first for Fourier moments and then for local counts.
+
+Ford, Green and Koukoulopoulos \cite{FGK} use flags and entropy for equal sums. Borgs, Chayes, Mertens and Nair \cite{BCMN} study local Poisson limits for number partitioning. Green and Sawhney \cite[Lemma~9.1]{GreenSawhney} count binary matrices by the columns where the rank increases. Our estimate for dependent digits instead charges each row for its whole constrained prefix.
+
+The closest methodological comparison here is the binary divisor analysis of Gounder and Schmidt \cite{GSwin}. Their argument uses rank profiles, a row for the total, and conditional factorial moments. Here the rows are ternary. We must separate distinct ratios even when the large primes give identical rows. The small primes then distinguish the sums.
+% This file is a section fragment for the amsart manuscript.
+% The preamble supplies the notation, theorem environments, and \eqref{wb}.
+
+\section{The rank delay theorem}\label{rd}
+
+The rank delay bounds the cost of a prescribed flag. The frequency
+estimate compares that cost with the volume of its possible frequencies.
+Block conditioning then turns large inner products into Fourier decay,
+and even moments give the density. The full-support flag bound supplies
+the arbitrary power needed in the frequency estimate. The density gives
+the interval assertion. A recursion for length proves necessity, and the last
+subsection establishes positivity at zero for the ternary Poisson law.
+
+Let $q$ independent words of length $n$ have a common law satisfying
+\eqref{wb} through length $n$. Write $X_i\in\A^q$ for column $i$.
+For a fixed erasure set $J\subset[1,n]\cap\Z$, put
+\[
+ V_i=\Span\{X_\ell:\ell\le i,\ \ell\notin J\},\qquad V_0=0.
+\]
+All spans are real. A flag is a possible deterministic sequence of
+these nested spaces, and its delay is
+\[
+ D_n=\sum_{i=1}^n(q-\dim V_i).
+\]
+When a fixed coordinate $1$ is appended to each column, use ambient
+dimension $q+1$ in the delay.
+
+\begin{thm}[Rank delay]\label{rank}
+For a prescribed flag and fixed erasure set,
+\begin{equation}\label{delay}
+ \P(\text{flag})\le C^q m^{q|J|}e^{-hD_n}.
+\end{equation}
+With an additional fixed coordinate $1$, the same bound holds with
+the extra factor $e^{h|J|}$. Without erasures, for every $s<h$,
+$\E e^{sD_n}$ is bounded uniformly in $n$ for each fixed $q$.
+
+For every $K>0$ there are arbitrarily large even $q$ and a $\delta>0$
+such that, for $|J|\le\delta n$, the probability of any prescribed
+flag whose last space is perpendicular to a vector with every coordinate
+nonzero is at most $e^{-Kn}$ for all sufficiently large $n$. This last
+assertion uses ordinary columns, without a fixed coordinate.
+\end{thm}
+
+\begin{proof}
+The first bound charges each row for its entire constrained prefix,
+not for individual digits. Choose coordinate functionals that are
+independent on each space in the flag, extending the earlier choices
+when the rank increases. Such an extension exists because the common
+kernel of the chosen restrictions contains a nonzero vector whenever
+more coordinates are needed.
+
+Admit a row at the first time $t$ when its coordinate is chosen. Put
+$t=n+1$ for a row never chosen. At every retained time before $t$, the
+previously admitted coordinates determine this row's entry. Expose
+whole rows in order of admission. For each history, at most $m^{|J|}$
+prefixes of length $t-1$ satisfy these necessary conditions. Thus the
+next row costs at most $C m^{|J|}e^{-h(t-1)}$. The rows are independent
+before conditioning on the flag. The sum of the prefix lengths is
+$D_n$, which proves \eqref{delay}.
+
+For the extra deterministic coordinate, admit it at the first retained
+time. Its delay is at most $|J|$, including when every column is erased.
+The prefix bounds for the random rows are unchanged. For fixed $q$ and
+alphabet, only finitely many spaces and chains of spaces can occur. If
+the delay is $d$, each rank jump occurs by time $d+1$. Hence there are
+at most $C_{q,\A}(1+d)^{q+1}$ flags with delay $d$. Summing the flag
+bound proves the exponential moment statement.
+
+For the final assertion fix a vector $a$ with no zero coordinates.
+Suppose the event $a\cdot X_i=0$ for all $i\notin J$ has
+probability at least $e^{-Kn}$. Let $Q$
+be the original array law conditioned on that event. Write $Q_i$ for
+the conditional column law given the past under $Q$. The relative
+entropy of $Q$ from the original array law is at most $Kn$, while the
+entropy of $Q$ is
+at least $qhn-q\log C-Kn$.
+
+At time $i$, given the past columns, let $p_\ell$ be the original
+conditional law of row $\ell$, and let $r_\ell$ be the corresponding
+conditional marginal under $Q$. The original conditional column law is
+$\prod_\ell p_\ell$. The chain rule, entropy subadditivity, and
+nonnegativity of relative entropy give
+\[
+ \sum_i\E_Q D_{\rm KL}(Q_i\Vert\textstyle\prod_\ell p_\ell)\le Kn,
+ \qquad
+ \sum_\ell D_{\rm KL}(r_\ell\Vert p_\ell)
+ \le D_{\rm KL}(Q_i\Vert\textstyle\prod_\ell p_\ell).
+\]
+Choose $\delta<h/(8\log m)$, and take $q\ge8K/h$ and
+$n\ge8\log C/h$. The expected sum of marginal entropies at retained
+times is at least $qnh/2$. With $\beta=h/(4\log m)$, at least
+$\beta qn$ time-row pairs in expectation have entropy at least $h/4$.
+Compactness gives a constant $c>0$, depending only on $h,m$, such that
+these marginals have largest atom at most $1-2c$.
+
+If the largest atom of the corresponding original law exceeds $1-c$,
+coarsen both laws to that atom and its complement. The binary relative
+entropy is then at least $2c^2$. Thus the divergence budget excludes at
+most $Kn/(2c^2)$ such pairs in expectation. For
+$q\ge K/(\beta c^2)$, at least $\beta qn/2$ pairs remain. Consequently,
+time-history pairs of total measure at least $\beta n/4$ have at least
+$\beta q/4$ original digits whose largest atom is at most $1-c$.
+
+Each such digit contains a fair two-point component of weight at least
+$c/m$. Activate these components independently. The expected number
+activated is at least $\beta cq/(4m)$, and Chebyshev's inequality bounds
+the probability of fewer than half that number by $O(1/q)$. Conditional
+on the other digits, order each activated pair by its contribution to
+the dot product with $a$. Equal sums form an antichain, because every
+coordinate of $a$ is nonzero. Sperner's bound therefore gives probability
+$O(q^{-1/2})$ for the hyperplane, uniformly in $a$.
+
+The resulting bound is $B/\sqrt q$, where $B$ depends only on
+$h,m$. Under $Q$, each retained column lies in the hyperplane almost
+surely. The relative entropy of its conditional law is therefore at
+least $\log(\sqrt q/B)$, by coarsening to the hyperplane and its
+complement. Integrate this bound over the time-history set above. Choose
+even $q$ large enough that
+\[
+ \frac{\beta}{4}\log(\sqrt q/B)>K.
+\]
+This contradicts the divergence budget. For a prescribed flag choose
+one normal to its last space. No union over normals is needed. The
+choices of $q$ can be arbitrarily large.
+\end{proof}
+
+\subsection{A frequency estimate}
+For $R>0$ put
+$\mathcal B_R=\{\xi\in\R^q:R/2\le|\xi_\ell|\le2R\ \forall\ell\}$.
+
+\begin{lem}\label{freq}
+Let $h>\chi>0$. For every $L>0$ one can choose an even $q$,
+$\sigma>0$, $\delta>0$ and
+$n=\lfloor(1-\sigma)\log R/(\chi+\sigma)\rfloor$ such that, for all
+sufficiently large $R$,
+\[
+ \int_{\B_R}\P\left\{
+ |\xi\cdot X_i|\le R^{\sigma/2}e^{(\chi+\sigma)i}
+ \text{ for at least }(1-\delta)n\text{ of }i\le n
+ \right\}\,d\xi\le R^{-L}.
+\]
+The assertion applies to any word law obeying \eqref{wb} with fixed
+$C,h$.
+\end{lem}
+
+\begin{proof}
+The order of choices is $\rho$, then $K$, then $q$, then $\sigma$,
+then $\delta$. Only after these choices does $R$ tend to infinity.
+Choose $0<\rho<1$ with $(1-\rho)h>\chi$.
+
+Fix an erasure set and a flag. Every retained inner product divided by
+$R$ is at most $R^{-\sigma/2}$. For fixed $q$ the alphabet gives only
+finitely many possible column spans. Inverting a basis of each span
+therefore has uniformly bounded cost. If the corresponding frequency
+region is nonempty for arbitrarily large $R$, a limit point of $\xi/R$
+is a normal to the final span. Each coordinate has absolute value
+between $1/2$ and $2$. The finitely many spans make the threshold on
+$R$ uniform. Apply $\min(u,v)\le u^{1-\rho}v^\rho$ to the two estimates
+of Theorem~\ref{rank}. The flag probability is at most
+\[
+ C^q\exp\{q|J|\log m-(1-\rho)hD_n-\rho Kn\}.
+\]
+
+For a realized matrix, let $t_1,\ldots,t_r$ be the times of its first
+independent retained columns. Use their inner products as $r$ frequency
+coordinates and complete them with coordinate functionals. Since the
+alphabet and $q$ are fixed, the inverse determinants are uniformly
+bounded. The frequency volume is at most
+\[
+ C_{q,\A}R^{q-r+r\sigma/2}
+ \exp\left((\chi+\sigma)\sum_{\ell\le r}t_\ell\right).
+\]
+Here $D_n=(q-r)n+\sum_{\ell\le r}(t_\ell-1)$ and
+$\log R-(\chi+\sigma)n\le\sigma\log R+\chi+\sigma$. After subtracting
+$(\chi+\sigma)D_n$ from the logarithm of the volume, the remaining
+terms are at most
+\[
+ (q-r)\bigl(\log R-(\chi+\sigma)n\bigr)
+ +\frac{r\sigma}{2}\log R+r(\chi+\sigma)+O_{q,\A}(1).
+\]
+Thus the volume is at most
+$C_{q,\A,\chi,\sigma}R^{2q\sigma}e^{(\chi+\sigma)D_n}$.
+This bound is uniform over matrices with the flag, so it can be combined
+with the flag probability by Fubini.
+
+Choose $K$ so that $\rho K>4(\chi+1)(L+2)+4$, and then choose $q$ from
+Theorem~\ref{rank}. Choose $\sigma>0$ so that $2q\sigma<1$,
+$\chi+\sigma<(1-\rho)h$, and eventually
+$n\ge\log R/(2(\chi+1))$. Finally decrease $\delta$ until
+$q\delta\log m<1$ and the rank theorem applies. There are at most
+$2^n$ erasure sets and $O_{q,\A}((n+1)^{q+1})$ flags for each. The
+resulting bound is at most a constant times
+\[
+ (n+1)^{q+1}R\exp\bigl((\log2+1-\rho K)n\bigr)=o(R^{-L}).
+\]
+No alphabet constant needs to be uniform as $q$ grows.
+\end{proof}
+
+\section{Smoothing with shared randomness}\label{shared}
+
+We prove Theorem~\ref{smooth}. First use the series
+$\sum_{i\ge1}A_i z_i$. Its law is a dilation by $Y_1$ of the original
+projection in the shifted environment. The almost sure statements are
+equivalent for these two conventions. Throughout, the word law is fixed
+before the probability-one assertion for the multipliers.
+
+\subsection{Conditioning on blocks}
+Write $Z_i=\log Y_i$. Divide the increments into blocks of a fixed
+length $b\ge2$, and condition on the sum in each block. The interiors
+of different blocks are then independent. In a block starting just
+after index $j$, the vector
+\[
+ (A_{j+1}/A_j,\ldots,A_{j+b-1}/A_j)
+\]
+has a conditional density almost surely. Partial sums and the full sum
+form an invertible triangular change of variables, and exponentiation
+is a smooth change of variables on the interior.
+
+For every $\eta,\gamma>0$, the Riemann--Lebesgue lemma gives a finite
+$H$ such that, except for block sums of probability below $\gamma$, the
+conditional characteristic function has modulus at most $\eta$ outside
+the ball of radius $H$. Its supremum can be taken over rational
+frequencies by continuity.
+
+Fix $L=12$ in Lemma~\ref{freq} and take its $q,\sigma,\delta$. Choose
+$b$ with $1/b<\delta/8$, then $\gamma<\delta/16$. Next choose a fixed
+$\eta>0$ such that
+\[
+ \frac{\delta\log(1/\eta)}{4b(\chi+1)}>q+13.
+\]
+Only after fixing $\eta$ choose the corresponding $H$. Finally let the
+dyadic scale $R$ tend to infinity. None of these parameters depends on
+$R$.
+
+For almost every sequence of block sums, the following hold for all
+large dyadic $R$. Among the first $n$ digits, the endpoints, the final
+incomplete block, and the bad blocks occupy fewer than $\delta n/2$
+positions. Also, at every block start $j\le n$,
+\[
+ A_j\ge R^{-\sigma/4}e^{-(\chi+\sigma)j}.
+\]
+The strong law for block sums and bad-block indicators gives both
+claims. The factor $R^{-\sigma/4}$ absorbs finitely many initial
+exceptions. Call their intersection $G_R$. It depends only on the
+block sums.
+
+Fix $q$ words and $\xi\in\B_R$. On $G_R$, outside the event in
+Lemma~\ref{freq}, more than $\delta n$ indices have large inner products.
+Fewer than $\delta n/2$ of them are discarded, and each block contains
+at most $b$ indices. Thus at least $\delta n/(2b)$ good full blocks have
+an interior frequency coordinate satisfying
+$A_j|\xi\cdot X_i|>R^{\sigma/4}$. Once $R^{\sigma/4}>H$, the conditional
+expectation of
+\[
+ \exp\left(-2\pi i\sum_{i\ge1}A_i\,\xi\cdot X_i\right)
+\]
+has modulus at most $\eta^{\delta n/(2b)}$. The endpoints are fixed by
+the block sums. Unexamined blocks contribute at most one in modulus,
+and bounded convergence passes the product argument to the infinite
+sum. The choice of $\eta$ gives
+$(4R)^q\eta^{\delta n/(2b)}\le R^{-12}$ for all large $R$.
+
+\subsection{From moments to a continuous representative}
+Choose a smooth real even function $\phi$ equal to one on $[-1,1]$
+and zero off $[-2,2]$. Let $\nu$ be the conditional law of the series
+starting at $A_1$, and let $g_R$ be the inverse transform of
+$\psi_R\widehat\nu$, where
+$\psi_R(\xi)=\phi(\xi/R)-\phi(2\xi/R)$. The function $g_R$ is real.
+Since $q$ is even,
+\[
+ |g_R(x)|^q=\int_{\B_R}e^{2\pi i x\sum_\ell\xi_\ell}
+ \left(\prod_\ell\psi_R(\xi_\ell)\right)
+ \E_{\rm words}\exp\left(-2\pi i\sum_i A_i\,\xi\cdot X_i\right)d\xi.
+\]
+Integrate first over the conditional block interiors. The exceptional
+frequency integral and its complement each cost $O(R^{-12})$. Hence
+\[
+ \sup_x\E[\ind_{G_R}|g_R(x)|^q]\ll_q R^{-12}.
+\]
+The exchanges use bounded integrands on bounded frequency sets.
+Deterministically, $\|g_R'\|_\infty=O(R^2)$.
+
+On a fixed compact interval use a grid of mesh $R^{-4}$. Markov's
+inequality with threshold $R^{-1/q}$ bounds the grid failure probability
+on $G_R$ by $O(R^4R R^{-12})=O(R^{-7})$. The derivative contributes
+$O(R^{-2})$ between grid points. Borel--Cantelli and eventual occurrence
+of $G_R$ give $\|g_R\|_\infty=O(R^{-1/q})$ on the interval along dyadic
+scales. Bad scales need not have summable probabilities. Take a
+countable exhaustion by compact intervals.
+
+The telescoping series, including its low-frequency term, converges
+locally uniformly to a continuous density because it converges to
+$\nu$ in distributions. Interpolation with the derivative bound gives
+local H\"older continuity of every order $\theta<1/(2q+1)$: the relevant
+seminorms are $O(R^{2\theta-(1-\theta)/q})$ and are summable. Almost
+sure compact support makes the density globally H\"older.
+
+\subsection{Intervals and necessity}\label{extras}
+Let $N_k$ count the length-$k$ prefixes in the closed subshift $\Gamma$,
+with $N_0=1$. Choose $h$ strictly between $\chi$ and the topological
+entropy $\lim_k k^{-1}\log N_k$. Take successive record times $n$ of
+the unbounded sequence $N_n e^{-hn}$. At each such time put equal mass
+on one extension in $\Gamma$ of each length-$n$ prefix. By shift
+invariance, a given length-$k$ prefix, $k\le n$, admits at most
+$N_{n-k}$ continuations to length $n$. Its mass is therefore at most
+$N_{n-k}/N_n\le e^{-hk}$. Compactness gives a weak subsequential limit
+on $\Gamma$. Since cylinders are clopen, this limit satisfies \eqref{wb}. A
+nonnegative continuous density of integral one is positive on an
+interval, and $\pi_Y(\Gamma)$ is compact.
+
+For the full shift let $L$ be the Lebesgue measure of its compact image
+and $L'$ the same quantity after shifting the environment once.
+The image is a union of $m$ translates of the shifted image scaled by
+$Y_1$. Hence $Y_1L'\le L\le mY_1L'$. Positivity is a tail event.
+If it has positive probability, it holds almost surely. Then
+\[
+ \log Y_1\le \log L-\log L'\le \log(mY_1).
+\]
+The middle difference is integrable and has mean zero. Indeed, clipping
+both logarithms to $[-M,M]$ gives mean difference zero by stationarity
+and cannot increase the absolute difference. Apply dominated convergence.
+Thus $\log m\ge\chi$. At equality the upper bound holds with equality
+almost surely. Since $L'$ is independent of $Y_1$, the characteristic
+function of $\log L$ satisfies
+\[
+ \varphi(t)=\varphi(t)\,\E e^{it\log(mY_1)}.
+\]
+This is impossible. The factor $\varphi(t)$ is nonzero near zero,
+whereas $\log(mY_1)$ has a density and its characteristic function has
+modulus strictly below one for every nonzero $t$.
+
+\subsection{A density strictly positive at the origin}\label{pos}
+Let $\A=\{-1,0,1\}$ with the uniform law, and let $U$ be the decreasing
+points of a Poisson process of intensity $du/u$ on $(0,b]$, where
+$b>0$. The preceding smoothing result gives a H\"older density $f_U$,
+since $h=\log3>1=\chi$. We show that $f_U(0)>0$ almost surely.
+
+First take $b=1$ and split at $c=1/4$. With positive probability the
+tail below $c$ has total mass greater than $2c$: for example, it can
+have five points in $(c/2,c]$. Its support then contains a point in
+$(c,1)$, obtained by adding positive terms until first exceeding $c$.
+Every neighborhood of that point has positive mass. Thus the continuous
+symmetric tail density is positive on some open subinterval of $(c,1)$.
+Independently, there can be exactly one point above $c$, whose location
+has positive density throughout $(c,1)$. The convolution formula gives
+positive probability that $f_U(0)>0$.
+
+Deleting the first point and rescaling leaves the same law for the
+successive ratios. Positivity at zero for a rescaled tail implies it
+for the original sum, since the omitted digits can all be zero. The
+ergodic theorem for the iid shift gives probability one. Dilation gives
+the assertion for every $b>0$. It also persists after normalizing by
+the positive finite total, including under conditioning on its being at
+most one.
+
+% Section fragment for an amsart master file. The master supplies the macros
+% and the results referenced below, including the bibliography key GSwin.
+\section{A local Poisson theorem for random sums}\label{local}
+
+We turn to a second use of rank delay. The volume now comes from
+solving a system of equations for the random lengths. The application to
+integers requires a fine terminal perturbation and a restriction on the sum
+of the lengths. The restriction costs a full dimension. Gounder and Schmidt
+use related rank profiles, prescribed-total density identification, and
+conditional factorial moments for binary divisor windows \cite{GSwin}.
+The proof fixes a count restriction and bounds the density obtained by
+solving for pivot lengths. Rank delay controls the bound, and the separation
+condition removes dependent label tuples. The full-rank limit gives tested
+factorial moments. We identify their density at total one and recover the
+conditional Poisson law before removing the count restriction.
+
+\subsection{The probability space}
+Use $b=1$ or $2$. In the shells
+$I_j=(be^{-j-1},be^{-j}]$, $j\ge0$, take independent counts
+$C_j$ of law $\Poi(1)$ and, conditionally on these counts, independent
+points of density $1/u$ in their respective shells. Within shells
+give them arbitrary independent random order. The resulting list is
+$U=(U_i)$ and $S=\sum U_i$. We distinguish the ordered list used
+for calculations from its decreasing rearrangement $U^\downarrow$.
+Write $N_l=\sum_{j<l}C_j$. For $J\to\infty$ keep the first
+$N=N_J$ points and let $S_J$ be their sum.
+
+We use auxiliary finite symmetric subsets $\mathcal E_J\subset\R$
+containing zero, independent of all the points and counts. They can
+also be deterministic. Write $M_0=|\mathcal E_J|$, $M=M_0 3^N$.
+For simplicity impose the following conditions, with deterministic
+bounds uniform in the auxiliary randomness:
+\begin{enumerate}[label=(\roman*)]
+\item $\log M_0=o(J)$ and $\max_{z\in\mathcal E_J}|z|=o(1)$.
+\item For some $\lambda<\log3$ and each fixed $K$, eventually every
+nonzero integer vector $a$ of length at most $K$ with
+$\|a\|_\infty\le K$, and all $z_i\in\mathcal E_J$, satisfy
+\[
+          \sum a_i z_i=0\qquad\text{or}\qquad
+          \left|\sum a_i z_i\right|\ge e^{-\lambda J}.
+\]
+\end{enumerate}
+In (ii) it also suffices to require the stated events with
+probability tending to one for each fixed $K$, by the diagonal
+truncation below. The empty decoration is $\mathcal E_J=\{0\}$.
+
+Form the point process
+\begin{equation}\label{list}
+    \Xi_J=\sum_{\substack{a\in\{-1,0,1\}^N,\ z\in\mathcal E_J\\
+                        a\cdot U+z>0}}
+           \delta_{M(a\cdot U+z)} .
+\end{equation}
+Nontrivial equalities between different labels have probability zero,
+by absolute continuity. We use either the original sampling law or
+the law reweighted by
+\begin{equation}\label{pin}
+          k_J(S_J)=L e^{L(S_J+s_J-1)}\ind_{\{S_J+s_J\le1\}},
+\end{equation}
+then normalized. In the latter case $b=2$, $L\to\infty$,
+$s_J=o(1)$ uniformly, and $s_J$ can depend only on the decoration
+and other independent auxiliary randomness. This one-sided kernel
+has mass one on the line.
+
+\begin{thm}[Local statistics with or without a total constraint]\label{poisson}
+Assume (i) and (ii), and let $J\to\infty$. In the original law
+$(U^\downarrow,\Xi_J)$ converges jointly to
+$(U^\downarrow,\operatorname{PPP}(f_U(0)\,du))$, conditionally Poisson
+given the lengths. In the reweighted law the limit is
+$(P,\operatorname{PPP}(f_P(0)\,du))$. One can use the truncated
+decreasing list instead of the infinite one in both statements.
+The normalizing expectation in \eqref{pin} tends to
+$\P_{b=2}(S\le1)>0$.
+\end{thm}
+
+Here $P$ is the decreasing list obtained from the points on $(0,1]$
+by conditioning on $S\le1$ and dividing by $S$. For a summable list
+$v$, the function $f_v$ is the continuous density of its signed sum
+with independent uniform ternary digits, when that density exists.
+The required densities exist by Section~\ref{pos}. The lists use the
+$\ell^1$ topology and the point measures use the vague topology on
+$[0,\infty)$.
+
+\subsection{The law of the total}
+For $0<s\le b$, dilation and the independent absence of points in
+$(s,b]$ give
+\begin{equation}\label{scaling}
+ \P_b\{S\le s,\ U^\downarrow/S\in E\}
+      =\frac{s}{b}\,\P_1\{S\le1\}\,\P\{P\in E\}.
+\end{equation}
+The constant is positive: delete points above a sufficiently small
+constant and apply Markov's inequality to the remaining sum.
+The total has no atoms, by conditioning on the first nonempty shell.
+Equivalently one can take points on $(0,b]$, condition on $S\le b$
+and divide by $S$ to obtain the same shape law.
+On $(0,b)$ this gives a constant density in the variable $s$ and
+an independent normalized shape.
+
+For control of the normalization without restrictions on counts,
+the finite process has atom $e^{-J}$ at zero. Off zero its total
+has density
+\begin{equation}\label{mecke}
+             p_J(s)=s^{-1}\P\{s-b\le S_J<s-be^{-J}\}
+\end{equation}
+up to choices at endpoints. Expand
+$\E[S_J g(S_J)]$ by summing over the distinguished point. The
+Poisson series cancels its factor of $1/u$, giving
+$\int_{be^{-J}}^b \E g(S_J+u)\,du$. This proves \eqref{mecke}.
+For $b=2$ the densities are bounded near 1 and converge to
+$\P_2(S\le1)$ along every sequence $s\to1$, by $S_J\to S$.
+This proves the normalizing assertion, uniformly in $s_J$.
+It also allows discarding independent auxiliary events of probability
+$o(1)$ even after weighting.
+
+\subsection{Uniform integrability of the pivot factors}
+Fix $a_0$ strictly between $\max(1,\lambda)/\log 3$ and 1,
+increasing $\lambda$ to a positive value if necessary. For fixed
+$H$ restrict to infinite count lists satisfying
+\begin{equation}\label{counts}
+       a_0 l-H\ \le N_l\le 2l+H\qquad (l\ge1).
+\end{equation}
+Write $G_H$ for this event and keep $H$ fixed through the moment
+argument. These events increase to a set of full probability by the
+strong law. We use bounded tests depending on these counts and on
+finitely many point coordinates, continuous in the coordinates.
+The upper bound gives a deterministic uniform bound on the tail
+sum beyond shell $l$ of order $(l+H+1)e^{-l}$.
+
+Fix $q\ge1$. For a factorial moment take $q$ ternary rows sampled
+independently and uniformly. In the reweighted case append a
+coordinate 1 to each column, representing the total. Let $d=q$
+or $q+1$ accordingly. Whenever the columns reach rank $d$, choose
+the first $d$ independent ones, at indices $t_1<\cdots<t_d$.
+The product of the supremum norms of their point densities is at
+most
+\begin{equation}\label{pivot}
+              C_{d,H}\exp\left(\sum_{i=1}^d(t_i-1)/a_0\right),
+\end{equation}
+since a point at index $t$ in shell $j$ has $a_0 j-H\le t-1$.
+The determinant is a nonzero integer. Conditional on the other
+lengths, linear change of variables therefore bounds the joint
+density of all the sums by \eqref{pivot}. Its expectation on full
+rank is bounded, and the part with $t_d>R$ tends uniformly to zero
+as $R\to\infty$. This is Theorem~\ref{rank} with $h=\log3$,
+$1/a_0<h$ and delay at least $t_d-1$. More explicitly, take
+$1/a_0<s<h$ and bound the expectation on $t_d>R$ by
+$C_{d,H}e^{-(s-1/a_0)R}\E e^{sD_N}$ for integral $R$,
+using $D_N=\sum_i(t_i-1)$ on full rank.
+For $q=0$ in the reweighted case the first point alone gives a
+uniform bound depending on $H$ once $J>H/a_0$, which suffices
+for the limit.
+
+The same argument applies to any $r$ of the $q$ rows. In particular,
+if a rank $r$ system of signed sums independent of the prescribed
+total is required to lie in intervals of lengths $O(M^{-1})$,
+integration, also with the kernel \eqref{pin} when present, costs
+at most $O(M^{-r})$ times its pivot bound. We never replace the
+kernel by its supremum.
+
+\subsection{Excluding spurious coincidences}
+We call the reweighted law the pinned law. In the pinned law first
+impose $S_J>1/2$, before taking moments. For large $J$, the removed
+unnormalized mass is at most $L e^{-L/4}=o(1)$. The goal is weak
+convergence, and the normalization tends to a positive constant.
+Fix bounded intervals $B_1,\ldots,B_q$ on the positive half-line,
+allowing left endpoints zero with zero excluded. Count ordered
+\emph{distinct} labels with $M(a_i\cdot U+z_i)\in B_i$.
+Every window width is $O(1/M)=o(e^{-\lambda J})$ on \eqref{counts}.
+
+Suppose the signed rows on the $N$ large points have rank $r<q$.
+Choose $r$ independent rows. Every other row is a linear combination
+of these with rational coefficients from a fixed finite set depending
+only on $q$, by using a nonsingular minor. The corresponding relation
+on the $z_i$ must hold exactly by (ii), after clearing denominators.
+A zero, repeated or opposite row is impossible, respectively by
+positivity, distinctness, or positivity of both sums. This excludes
+$r=0$. In the pinned case the row of ones must be independent of the
+signed rows even when $r=q$. Otherwise $S_J$ would be a bounded
+linear combination of $o(1)$ quantities.
+
+For $r<q$ at least one further row is given by a linear form other
+than zero or a signed coordinate. Such a form cannot take the whole
+ternary cube to $\{-1,0,1\}$. Testing coordinate vectors forces ternary
+coefficients and choosing signs then forces at most one nonzero
+coefficient. Thus one pattern of the $r$ independent rows is absent
+at every column. For each possible choice of relations the contribution
+is at most
+\[
+ C_q M_0^q3^{rN}M^{-r}
+ \E_{\rm rows}\left[\ind_{\rm missing}\ind_{\rm full}
+                C_{r,H}' e^{D_N/a_0}\right].
+\]
+Here full means rank $r$ (or $r+1$ with the total) for the selected
+rows, and the expectation uses independent uniform entries before rank
+tests. The prefactor apart from the constant is $M_0^{q-r}=e^{o(J)}$.
+The missing-pattern event has probability at most $(1-3^{-r})^N$,
+and $N\ge a_0J-H$. H\"older's inequality with an exponent slightly
+greater than one on the pivot bound gives exponential decay by
+Theorem~\ref{rank}. Choose this exponent $p$ with
+$1<p<a_0\log3$. This proves negligibility uniformly on
+\eqref{counts}. This step explains why the separation in (ii) matters.
+
+\subsection{The full rank limit}
+Take a bounded test $\psi$ of the counts and sorted positions in finitely
+many shells, continuous in the positions for each choice of counts.
+Keep $G_H$ imposed throughout. Summing over labels gives
+a factor $M^q$ times an expectation over iid columns and independent
+uniform $z_i$. On full rank distinctness is automatic.
+
+Couple all ternary columns to infinite independent rows. Almost surely
+each possible column occurs infinitely often and eventual full rank
+holds, also with the row of ones. Fix such counts and columns.
+Use the first independent columns to solve for the pivot lengths
+when the signed sums without decoration equal $v=(v_1,\ldots,v_q)$
+and, in the pinned case, the total equals $s$. The density with the
+test inserted is obtained by substituting these solutions in the
+test and in the pivot densities, multiplying by the absolute inverse
+determinant, and integrating the remaining variables.
+As $J\to\infty$, $v\to0$ and, when used, $s\to1$, the solutions
+converge to those for the infinite series. No solution hits a shell
+endpoint with positive probability: each pivot column has an identical
+later nonpivot column, whose length occurs with coefficient $-1$ in
+that solution. Thus bounded convergence for fixed columns applies.
+Sorting a finite shell is continuous.
+
+Next average over columns and counts. The integrable majorant is
+\eqref{pivot} for the infinite first pivot times, by the uniform
+estimate above and Fatou's lemma. It bounds the finite full rank
+integrand as well. The factor $M^q$ cancels exactly under
+$v_i=u_i/M-z_i$, $u_i\in B_i$. In \eqref{pin} put
+$s=1-s_J-w/L$, with weight $e^{-w}\,dw$ on $w\ge0$ and the additional
+cutoff $s>1/2$. We obtain $\prod_i|B_i|$ times the expected infinite
+pivot density at zero, or at $(1,0)$ with total first, with the same
+count restriction and test. The endpoint argument proves continuity
+of this version of the infinite tested density at every prescribed
+right-hand side. It works also for $q=0$, where in the original law
+no pivot is needed.
+
+\subsection{Identifying a density at a specified total}
+We identify the density without conditioning on a null event. Fix $H$
+and let $c=\P_2\{S\le1\}$. Write $D_q(s,v)$ for the infinite joint
+density of the total and $q$ independent ternary sums on the same
+lengths, weighted by $\ind_{G_H}\psi$. For $\delta>0$, put
+\[
+ B_\delta(s)=\delta^{-q}\int_{[0,\delta]^q}D_q(s,v)\,dv.
+\]
+The tested pivot densities are continuous and bounded, so $B_\delta$
+is continuous. By \eqref{scaling} and conditional independence, for
+almost every $s$ near 1,
+\[
+ B_\delta(s)=c\,\E\left[\ind_{G_H(sP)}\psi(sP)
+ \left(\delta^{-1}\int_0^{\delta/s}f_P(x)\,dx\right)^q\right].
+\]
+For $q=0$ the product is empty. The upper limit includes the scale
+change. The test and count restriction apply to $sP$, not to $P$.
+
+Almost surely $P$ avoids every shell endpoint. Before conditioning and
+normalizing, a point equal to a fraction $t\in(0,1)$ of the total
+must equal $t/(1-t)$ times the remaining sum. Conditional on counts
+and all other lengths, this event has probability zero. The list is
+infinite, so fractions at least one are impossible. A countable union
+and restriction to $S\le2$ preserve the null event.
+
+The strong law gives $N_l(P)/l\to1$ because normalization shifts the
+log cutoff by a finite random amount. For $s\in[3/4,5/4]$ and $l\ge2$,
+$N_l(sP)$ lies between $N_{l-1}(P)$ and $N_{l+1}(P)$. Since
+$a_0<1<2$, both inequalities in $G_H$ hold for all large $l$,
+uniformly in $s$, for each such $P$. The remaining count tests and
+the finitely many shells used by $\psi$ have locally constant membership
+near one. Their sorted positions vary continuously there. The integral
+varies continuously by absolute continuity. For fixed $\delta$ the
+integrand is bounded by $\|\psi\|_\infty\delta^{-q}$. Dominated
+convergence gives continuity of the right side at one. Take $s\to1$
+through the full-measure equality set. This proves the formula at one.
+It does not require $G_H$ to be continuous on the whole list space.
+
+With test one at order $q+1$, the same identity bounds the restricted
+$(q+1)$-st moments of the box averages uniformly in $\delta$, by the
+pivot bound divided by $c$. For $q\ge1$ this gives uniform integrability
+of their $q$-th powers. Continuity of $f_P$ at zero and joint continuity
+of $D_q$ therefore give
+\[
+ D_q(1,0)=c\,\E[\ind_{G_H(P)}\psi(P)f_P(0)^q].
+\]
+For $q=0$ this also gives the restricted mass. Without pinning,
+integrate in the sums alone and use the same argument with $U$ and
+factor one. The conditional density at zero exists by Section~\ref{pos}.
+
+\subsection{Why factorial moments suffice here}
+Encode each shell by its discrete count and its sorted coordinates in
+the closed shell. Under $G_H$ each count is at most $2(j+1)+H$.
+The product of the resulting finite unions of compact simplices is
+compact and metrizable, and $G_H$ is closed there. Keep the restricted
+laws as finite measures. At order zero continuous cylinder tests identify
+the limiting position marginal $\mu$ by uniform density of their algebra.
+It is the restricted shape law times $c$ in the pinned case. No coordinate
+hits a shell endpoint, by the argument above or the original continuous
+point laws. Counts are discrete. Coordinate cuts at fixed interior points
+also have zero boundary mass by the same fraction argument. We do not
+assume that $G_H$ itself has null boundary: the restriction is already
+part of the measures.
+
+For point measures on $[0,\infty)$, first moments on $[0,m]$ are
+uniformly bounded for each positive integer $m$. By Markov's inequality,
+choose count bounds with exceptional masses below $\eta2^{-m}$.
+Their intersection is relatively compact for vague convergence by
+local boundedness of masses. This gives joint tightness. For fixed
+$x\ge0$, take a continuous bump between zero and one, equal to one
+at $x$ and supported within distance $r$. Its integral against the
+point measure is continuous and nonnegative. Lower semicontinuity of
+expectations and the first moment limit on the enclosing interval bound
+the limiting expected mass at $x$ by
+$2r\int f(0)\,d\mu$. Let $r\downarrow0$. This includes $x=0$.
+
+For disjoint bounded rational intervals $I_i$, take a product of falling
+factorials of their counts, of total degree $q$. It is continuous almost
+surely in any subsequential limit. Its magnitude is bounded by the
+$q$-th power of the count on an enclosing compact interval. The factorial
+bounds through order $q+1$ control the next ordinary moment by the
+Stirling expansion. Truncation passes each tested product to the limit.
+Its position marginal as a weighted measure equals
+\[
+ \prod_i\bigl(|I_i|f(0)\bigr)^{k_i}\,d\mu,
+\]
+by cylinder uniqueness again. Here $f(0)$ is measurable from the list
+as the limit of conditional box averages.
+
+Disintegrate over $\mu$, ignoring the trivial zero-mass case. There are
+countably many rational interval families and multi-indices. Outside one
+null set all conditional factorial identities hold together. For $t_i\ge0$,
+expand $\prod_i(1+t_i)^{\operatorname{count}(I_i)}$ by the binomial
+formula. Monotone convergence gives conditional expectation
+$\exp(\sum_i t_i|I_i|f(0))$. This finite generating function determines
+the independent Poisson laws by uniqueness of power series. The series
+converges absolutely on every bounded polydisc. Rational intervals
+determine the point measure. No mixed moment determinacy is needed.
+
+The restricted masses increase in the limit to $c$ or one by the strong
+law. Compare them with the unrestricted normalization from \eqref{mecke}
+before removing $H$. The discarded mass bounds the error for tests bounded
+by one. The uniform shell tail on each $G_H$ gives convergence in $\ell^1$
+of the length lists by finite-shell approximation. This proves
+Theorem~\ref{poisson}. If (ii) holds in probability, first restrict to
+the event that it holds through $K_J$ for a deterministic $K_J\to\infty$
+chosen by diagonalization. Use \eqref{mecke} for the omitted mass.
+
+% Proof sections for inclusion in the amsart manuscript.
+% The statements of Theorems C and D are supplied separately.
+\section{From continuous lengths to integer divisors}\label{number}
+
+We prove Theorem~\ref{arith}. The small primes form a decoration of the
+continuous model. We retain them exactly because their distinct signed sums
+affect the number of ratios, even though their total length is negligible.
+We first couple the large primes to the continuous lengths. We then compare
+the weights and transfer the joint point-process limit.
+
+The local theorem used below restricts the auxiliary decoration before
+factorial moments are taken. When separation holds only in probability,
+first restrict to a diagonal event with deterministic $K_J\to\infty$.
+For each moment order and fixed $H$, take the limit in $J$ on that event
+and on \eqref{counts}. In the pinned case also restrict to $S_J>1/2$
+before taking moments. Remove $H$ only after the restricted limits and
+their masses are identified. No unrestricted factorial-moment convergence
+is used.
+
+\subsection{Sampling integers by a change of weight}
+Take
+\[
+ L=\log x,\quad T=\log L,\quad b=2,\quad
+ J=\left\lfloor\log(bL/T^4)\right\rfloor,\quad B=bLe^{-J}.
+\]
+Then $T^4\le B<eT^4$ and $J=T-O(\log T)$. For $p\le e^B$, take
+independent geometric exponents $V_p$ with probabilities
+$(1-1/p)p^{-a}$, $a\ge0$, and put $m=\prod_{p\le e^B}p^{V_p}$.
+For $e^B<p\le e^{bL}$, take independent Poisson counts with means
+$1/p$, independently of $m$. Let $n$ be the product of all these factors.
+
+On the event that no large prime repeats, every allowed integer has
+probability $c_x/n$, where $c_x$ does not depend on the integer. Weighting
+by
+\begin{equation}\label{weight}
+ L(n/x)\ind_{\{n\le x\}}
+\end{equation}
+and normalizing therefore gives a uniform integer up to $x$, subject to
+the same exclusion. A large-prime repeat has probability $O(e^{-B})$ in
+both the product model and the uniform integer model. Its unnormalized
+weighted cost is $O(Le^{-B})$. We verify the positive limiting normalizer
+below.
+
+\subsection{Coupling above the cutoff}
+Johnston and Yang \cite[Corollary 1.3, equation (1.6)]{JY} prove
+$|\pi(t)-\operatorname{li}(t)|\le 9.59t(\log t)^{0.515}
+\exp(-0.8274\sqrt{\log t})$ for $t\ge2$. After decreasing the exponent
+constant, partial summation gives
+\begin{equation}\label{primes}
+ \sup_{v\ge B}\left|
+ \sum_{e^B<p\le e^v}\frac1p-\log(v/B)\right|
+ \ll e^{-c\sqrt B}
+\end{equation}
+for some $c>0$. Indeed, with $E(t)=\pi(t)-\operatorname{li}(t)$,
+the difference is
+\[
+ \frac{E(e^v)}{e^v}-\frac{E(e^B)}{e^B}
+ +\int_{e^B}^{e^v}\frac{E(t)}{t^2}\,dt.
+\]
+The integral is bounded by a constant times
+$(1+\sqrt B)e^{-c\sqrt B}$. The same bound holds at one-sided limits
+of prime jumps. We allow $c$ to decrease in subsequent estimates.
+
+Couple the large-prime labels $\log p/L$, with repetitions, to the
+$N_J$ continuous points in the first $J$ shells. Their total intensities
+differ by $O(e^{-cT^2})$. Use a common Poisson count for the lesser
+intensity and an independent excess count. For common points use the
+same uniform quantile. The normalized distribution functions differ
+by $O(e^{-cT^2}/J)$, while the continuous quantile
+$(B/L)e^{Ju}$ has derivative at most $bJ$. At a discrete jump, use both
+one-sided distribution limits to bracket the quantile between the
+corresponding continuous quantiles.
+
+After pairing the lists, outside an event of probability $O(e^{-cT^2})$,
+the counts agree, $N_J\le T^3$, and the sum of absolute differences is
+at most
+\begin{equation}\label{err}
+ \Delta_T=e^{-cT^2}.
+\end{equation}
+The Poisson upper-tail bound supplies the count restriction, after another
+decrease of $c$. Supply the later shells independently. The coupling is
+independent of the small primes.
+
+\subsection{The small primes}
+Define the decoration and shift by
+\[
+ \mathcal E_J=\left\{L^{-1}\sum_{p\le e^B}a_p\log p:
+ a_p\in\Z,\ |a_p|\le V_p\right\},\qquad s_J=\log m/L.
+\]
+Unique factorization gives $M_0=|\mathcal E_J|=M(m)$. With probability
+tending to one,
+\begin{equation}\label{small}
+ \Omega(m)=\sum V_p\le(\log T)^2,\qquad \log m\le B^2.
+\end{equation}
+Indeed, $\E V_p=1/(p-1)$. Applying \eqref{primes} from a fixed
+large lower cutoff gives $\sum_{p\le e^B}1/p=\log B+O(1)$.
+Partial summation then gives $\sum_{p\le e^B}(\log p)/p=O(B)$.
+Thus $\E\Omega(m)=O(\log B)$ and $\E\log m=O(B)$, so Markov's
+inequality gives \eqref{small}.
+On this event $\log M_0\le(\log3)(\log T)^2$. We also need
+$\P(\log m>L/4)=o(1/L)$. For $t=1/(2B)$,
+\[
+ \log\E m^t
+ =\sum_{p\le e^B}\log\frac{1-1/p}{1-p^{t-1}}
+ \ll B^{-1}\sum_{p\le e^B}\frac{\log p}{p}\ll1.
+\]
+Markov's inequality gives the stronger bound $O(e^{-L/(8B)})$.
+
+We next establish the separation required by the local theorem. Fix
+$K\ge1$ and let $u/(\log T)^4\to\infty$. With probability tending to
+one, no nonzero integer vector $(c_p)$ satisfies
+\begin{equation}\label{sep}
+ |c_p|\le K^2V_p,\qquad
+ \left|\sum c_p\log p\right|\le e^{-u}.
+\end{equation}
+Work under \eqref{small} and put $A=(\log T)^2$ and
+$w=u/(4K^2A)$. If all participating primes have $\log p\le w$, the
+unequal numerator and denominator of the corresponding rational number
+are at most $e^{u/4}$. Its absolute logarithm is at least $e^{-u/4}$.
+
+Otherwise distinguish a participating prime $p>e^w$ and write
+$m=p^am'$ with $p\nmid m'$. For fixed $m'$, there are at most
+$(2K^2+1)^A$ choices of coefficients away from $p$ and $O_K(A^2)$ choices
+of $a,c_p$ with $c_p\ne0$. For each choice $\log p$ lies in an interval
+of length at most $2e^{-u}$. Even summing over all integers, the sum of
+$1/p$ in this interval above $e^w$ is $O(e^{-u}+e^{-w})$. The probability
+of each product is at most $1/(pm')$, and the harmonic sum over the
+remaining smooth products is $O(B)$, since
+$\prod_{p\le e^B}(1-1/p)^{-1}=\exp(\sum_{p\le e^B}1/p+O(1))$.
+Thus the union bound is
+\[
+ O_K\!\left(BA^2(2K^2+1)^A(e^{-u}+e^{-w})\right)=o(1).
+\]
+The same estimate holds for any upper cutoff whose logarithm lies between
+$T^4$ and $eT^4$.
+
+Choose $0<\zeta<\log3-1$, set $u=\zeta T$, and choose
+$1+\zeta<\lambda<\log3$. A combination of at most $K$ decorations with
+coefficients bounded by $K$ has coefficients as in \eqref{sep}. After
+division by $L=e^T$, its nonzero absolute value exceeds $e^{-\lambda J}$
+for large $T$, since $J/T\to1$.
+
+\subsection{Comparing the weights and the point processes}
+The expected absolute difference between \eqref{weight} and the continuous
+weight \eqref{pin} tends to zero. Coupling failures and the event
+$\log m>L/4$ cost $o(1)$ using the bound $2L$. Elsewhere the arguments
+$\log n/L$ and $S_J+s_J$ differ by at most $\Delta_T$. Away from a
+crossing of 1, the weight difference is at most $L^2\Delta_T$.
+Conditional on the small primes with $s_J\le1/4$, the total-density
+identity \eqref{mecke} bounds the crossing probability by $O(\Delta_T)$.
+
+The same identity bounds the conditional density of $S_J$ by 2 on
+$[1/2,3/2]$. Below $1/2$, the kernel is at most $Le^{-L/4}$ for large
+$J$. Hence the conditional mean of \eqref{pin} is uniformly bounded
+when $s_J\le1/4$. Independent auxiliary exceptions of probability $o(1)$
+therefore have weighted cost $o(1)$, not merely $O(L)$. In particular,
+the diagonal separation restriction is imposed before applying the
+fixed-$H$ moment argument. By \eqref{mecke} the normalizer tends to
+$\P_2(S\le1)>0$. The normalized laws on the coupling space differ by
+$o(1)$ in total variation.
+
+Under the pinned law $S_J+s_J\to1$ in probability. At fixed $H$ the
+count bound gives $N\le2J+H$ and $M\Delta_T=o(1)$. The order-zero
+calculation permits $H$ to increase after taking the limit. With no
+large-prime repeat, $M=M(n)$. The signed exponent vectors give exactly
+the logarithms of the distinct ratios divided by $L$. Pair each nonzero
+vector with its negative before perturbing, then take one absolute value
+per pair. Unique factorization excludes other zero sums in the discrete
+model, and absolute continuity excludes them in the continuous model.
+Each paired point moves by at most $M\Delta_T$, even if its sign changes.
+
+The local theorem gives tightness of the number of continuous points
+in each compact interval. After the dilation by $L/\log n$ tends to 1,
+only points in a fixed larger compact interval can contribute to a
+compactly supported test. Uniform continuity transfers the point process.
+The small primes contribute at most $s_J$ to the $\ell^1$ norm of the
+length list. Sorting cannot increase its $\ell^1$ discrepancy. The
+coupling therefore transfers both coordinates jointly. Removing $n=1$
+costs $o(1)$ in total variation. This proves \eqref{cox}. The void
+probability gives the minimum law because the limit has no fixed atoms.
+
+\begin{cor}\label{geo}
+For independent geometric exponents through $y$, put
+$m_y=\prod_{p\le y}p^{V_p}$. Then
+\[
+ \frac{M(m_y)E(m_y)}{\log y}\ \cv\ W,\qquad
+ \P(W>u)=\E\exp(-u f_U(0)),\quad u\ge0,
+\]
+where $U$ has intensity $dv/v$ on $(0,1]$. Also
+$\log m_y/\log y\cv S$. In particular $W$ is finite and strictly
+positive almost surely. Set $E(1)=+\infty$.
+\end{cor}
+\begin{proof}
+Repeat the coupling with $L=\log y$, $b=1$, and no weight. Above $e^B$,
+the geometric exponents and independent Poisson counts differ in total
+variation by $O(\sum_{p>e^B}p^{-2})$. Compare the masses at zero and one
+and bound both tails. The same decoration and displacement estimates
+apply. Use the original-law part of Theorem~\ref{poisson} and $S_J\to S$.
+\end{proof}
+
+\section{The small-divisor threshold and the location of the minimum}
+
+We prove Theorem~\ref{EHthm} and the following joint assertion. For any
+choice of minimizing pair, let $d_*$ be its smaller divisor, with value 2
+if no pair exists. Then
+\begin{equation}\label{location}
+ \left(\frac{-\log R(n)}{(\log3)\sqrt T},
+ \frac{\log\log d_*}{T}\right)
+ \ \cv\ \left(\max_{0\le t\le1}B(t),
+ \mathop{\rm argmax}_{0\le t\le1}B(t)\right).
+\end{equation}
+The second marginal has the arcsine law. The factor $(\log d)^\alpha$
+removes the deterministic drift in the logarithm of the local spacing.
+
+\subsection{The process of prime counts}
+For $v\in[0,T]$, write $m(v)$ for the part of $n$ supported on primes
+at most $\exp(e^v)$. Set
+\[
+ y=x^{1/T^4},\qquad v_y=T-4\log T,\qquad
+ Z_x(t)=\frac{\log M(m(tT))-(\log3)tT}{(\log3)\sqrt T}.
+\]
+We claim that $Z_x\cv B$ in the Skorokhod space on $[0,1]$.
+
+First, the exponent vector through $y$ for a uniform integer has total
+variation distance $o(1)$ from the independent geometric model. For
+each $y$-smooth $m\le\sqrt x$, count multiples $ml$ with $l\le x/m$
+and no prime factor through $y$. Apply upper and lower Bonferroni sums
+at consecutive orders $k,k+1$, where $k=\lfloor T^2\rfloor$. Summed
+over $m\le\sqrt x$, the rounding error is at most
+$(k+2)x^{-1/2+(k+1)/T^4}$ when we divide by $x$ rather than
+$\lfloor x\rfloor$. This normalization costs another $O(1/x)$ in total.
+Indeed, each order $i$ has at most $y^i$ prime tuples. Without rounding,
+the two sums bracket $m^{-1}\prod_{p\le y}(1-1/p)$ and differ by at most
+$m^{-1}(\sum_{p\le y}1/p)^{k+1}/(k+1)!$. Thus the remaining error is
+$O(e^T(2eT/(k+1))^{k+1})$. Both tend to zero. The prime estimate and
+partial summation give $\sum_{p\le y}1/p\le2T$ and the harmonic sum
+over $y$-smooth integers $O(\log y)$. In both models the tail
+$m>\sqrt x$ is $o(1)$, since $\E\log m(v_y)=O(\log y)$.
+
+In the geometric model, occupied-prime indicators are independent
+Bernoulli variables of means $1/p$. Couple them to independent Poisson
+counts with expected sum of absolute differences $O(\sum_p p^{-2})$.
+Their partial sums have the law of a unit-rate Poisson process at times
+$\sum_{p\le\exp(e^v)}1/p=v+O(1)$.
+
+We give the clock argument directly. For a unit-rate Poisson process $N$,
+put $X_T(t)=(N(Tt)-Tt)/\sqrt T$. An increment over length $h$ has log
+characteristic function
+\[
+ Th\big(e^{iu/\sqrt T}-1-iu/\sqrt T\big)\longrightarrow -hu^2/2.
+\]
+Independent increments give convergence on every finite grid to Brownian
+motion. On each of $k$ equal intervals, the fourth moment of the increment
+is $3/k^2+1/(kT)$. Fix $\rho>0$. Conditioning on a first crossing on a
+finite grid and applying Jensen's inequality to the terminal increment,
+then using right continuity, bounds the probability of a change exceeding
+$\rho$ by that fourth moment divided by $\rho^4$. Thus the uniform
+distance to the linear interpolant exceeds $2\rho$ with probability at
+most $(3/k+1/T)/\rho^4$. Let $T\to\infty$, then $k\to\infty$, and then
+$\rho\downarrow0$. Brownian interpolants converge uniformly almost surely.
+This proves $X_T\cv B$. The same limit holds after a deterministic time
+change uniformly close to the identity: for fixed $k$, the random
+interpolant slopes are tight. Center at the changed clock before scaling.
+A bounded clock excess at 1 contributes only a tight Poisson count.
+
+The stopped part above
+$v_y$ loses at most $4\log T$ in deterministic centering and has
+$O(\log T)$ expected occupied primes. Finally,
+\[
+ \bigl|\log M-\log3\cdot\#\{p:V_p>0\}\bigr|
+ \le(\log3)\sum_p(V_p-1)_+.
+\]
+The right side has bounded expectation in either model. These comparisons
+prove the claim. In particular $\Omega(n)=O_{\P}(T)$.
+
+\subsection{A lower bound for the maximum}
+Write $A_x=-\log R(n)$ and $a_T=(\log3)\sqrt T$. For each fixed
+$0<t<1$, with probability tending to one,
+\begin{equation}\label{lower}
+ A_x\ge a_TZ_x(t)-O_{\P}(1).
+\end{equation}
+The cutoff at $tT$ lies below $y$ eventually. Corollary~\ref{geo} and
+the coupling give
+\[
+ \log E(m(tT))=tT-\log M(m(tT))+O_{\P}(1),\qquad
+ \log m(tT)=O_{\P}(e^{tT}).
+\]
+The drift $1-\log3$ is negative, so the log gap tends to zero in
+probability. The realizing pair has smaller divisor at least 2 with high
+probability. Its ratio minus one is at most twice its log gap. The bound
+on the smaller divisor gives \eqref{lower}, since $1+\alpha=\log3$.
+This holds simultaneously on every fixed finite interior grid. Along
+nested dense grids, the Brownian maximum is positive almost surely.
+Consequently $\P(A_x>C)\to1$ for each fixed $C$.
+
+\subsection{Controlling all pairs}
+Fix $\epsilon>0$ and put $h_x=e^{-\epsilon\sqrt T}$. A ratio at least
+2 has weighted gap at least $(\log2)^\alpha$. For a smaller ratio,
+reduce to lowest terms. This strictly decreases the weight when a common
+factor is removed, and the smaller divisor remains at least 2. Let $p$
+be the largest prime in the reduced ratio and $d$ its smaller divisor.
+
+If $p>y$, then $\log d\ge\log y-\log2$. Theorem~\ref{arith} gives,
+uniformly over these pairs,
+\[
+ \begin{aligned}
+ -\log\big((d'/d-1)(\log d)^\alpha\big)
+ &\le -\log E(n)-\alpha\log(\log y-\log2)\\
+ &\le a_TZ_x(1)+O_{\P}(\log T).
+ \end{aligned}
+\]
+Here $\log n/\log x\to1$, and the normalized minimum in
+Theorem~\ref{arith} is tight and bounded away from zero in probability.
+
+For $p\le y$, work in the coupled geometric model. When $\log p\le T^4$,
+the separation estimate \eqref{sep}, with $K=1$ and
+$u=\epsilon\sqrt T/2$, excludes weighted gaps below $h_x$ with high
+probability. Above this range, repeated primes have probability $o(1)$.
+Group the remaining primes into shells $j=\lfloor\log\log p\rfloor$.
+Put $v_j=\min(j+1,v_y)$ and $m_j=m(v_j)$. With probability tending to
+one, no shell contains a participating largest prime for which
+\begin{equation}\label{bad}
+ |\log(d'/d)|\le h_xe^j/M(m_j).
+\end{equation}
+
+To prove this, take a fresh geometric product $m'$ through cutoff $v_j$.
+The law with a distinguished prime $p$ at exponent one is obtained by
+inserting $p$ into $m'$ and weighting by $\ind_{p\nmid m'}/p$. Restrict
+to $M(m_j)\le e^{3T}$ for all shells. This costs $o(1)$ by monotonicity
+and tightness of the centered terminal count. Drop the indicator and use
+the larger width $h_xe^j/M(m')$, retaining $M(m')\le e^{3T}$.
+
+For fixed $m'$, at most $M(m')$ signed logarithms and two signs for $p$
+each restrict $\log p$ to an interval of length $2h_xe^j/M(m')$.
+The reciprocal-prime sum on each such interval is
+$O(h_x/M(m')+e^{-cT^2})$ by \eqref{primes}. Endpoint inclusions cost at
+most $2e^{-T^4}$. Summing over $O(T)$ shells gives
+$O(T(h_x+e^{3T-cT^2}))=o(1)$. This does not condition the prime on a
+random denominator.
+
+In these shells $\log d\ge e^j-\log2$. Thus, with probability tending
+to one, all such weighted gaps satisfy
+\[
+ \begin{aligned}
+ -\log\big((d'/d-1)(\log d)^\alpha\big)
+ &\le \log M(m_j)-(\log3)j+\epsilon\sqrt T+O(1)\\
+ &\le a_TZ_x(v_j/T)+\epsilon\sqrt T+O(1).
+ \end{aligned}
+\]
+
+\subsection{Passage to the maximum}
+For a minimizing pair of ratio below 2, let $t_x$ be 1 in the large-prime
+case, 0 in the tiny-prime case, and $v_j/T$ otherwise. Use 0 on the
+negligible event with no such minimizer. The preceding bounds imply, for
+every $\epsilon>0$, that
+\[
+ (A_x/a_T-Z_x(t_x))_+\longrightarrow0
+ \quad\text{in probability}.
+\]
+The minimizing pair is reduced on the same high-probability event.
+The inequalities $\log p-\log2\le\log d_*\le\Omega(n)\log p$ imply
+$T^{-1}\log\log d_*-t_x\to0$ in probability. This also holds in the
+first and last ranges, whose log-log widths are $O(\log T)$.
+
+The upper bound and \eqref{lower} give tightness of the normalized
+values. In every joint subsequential limit of path, value, and time, the
+value is at least $B(t)$ at every rational interior time and at most the
+path at the limiting time. To see uniqueness of the Brownian maximizer,
+split at a rational $t\in(0,1)$. Measured from $B(t)$, the two maxima
+are independent by independent increments and time reversal on the left.
+By reflection they have laws $\sqrt t\,|G_1|$ and $\sqrt{1-t}\,|G_2|$,
+so ties have probability zero. Two distinct maximizers would give a tie
+at some rational split. Continuity and uniqueness now identify both
+coordinates of \eqref{location}. Reflection gives the half-normal maximum,
+and the same split at any fixed $0<t<1$ gives
+\[
+ \P(\operatorname{argmax}B\le t)
+ =\P\bigl(\sqrt t\,|G_1|>\sqrt{1-t}\,|G_2|\bigr)
+ =\frac2\pi\arcsin\sqrt t,
+\]
+where $G_1,G_2$ are independent standard normal variables.
+
+Finally, $R(n)<\eta(x)$ is the event $A_x>\log(1/\eta(x))$.
+Tightness gives sufficiency of the stated criterion. Any bounded
+subsequence of normalized thresholds gives a positive lower limit along
+that subsequence, by the unbounded half-normal tail. The convention
+$\max(1,\log d)$ changes only bounded small-divisor cases. For $d=1$
+the regularized gap is at least 1, and for $d=2$ both conventions give
+a gap at least $(\log2)^\alpha/2$. They need not agree pointwise, but
+their events agree eventually at each fixed positive normalized threshold.
+Continuity at zero completes the comparison and proves
+Theorem~\ref{EHthm}.
+
+\section*{Acknowledgments}
+Beyond, the research system operated by Nth Research Collective, assisted with proof development, literature searches, checking and drafting. The author takes responsibility for the contents. This preprint has not undergone peer review.
+\begin{thebibliography}{99}
+\bibitem{BKTZ} S. Baker, H. Koivusalo, S. Troscheit and X. Zhang, On the Fourier transform of random Bernoulli convolutions, J. London Math. Soc. 113 (2026), \href{https://doi.org/10.1112/jlms.70515}{e70515}.
+\bibitem{BR} B. B\'ar\'any and M. Rams, Smoothness of random self-similar measures on the line and the existence of interior points, arXiv:2412.06008.
+\bibitem{BCMN} C. Borgs, J. Chayes, S. Mertens and C. Nair, Proof of the local REM conjecture for number partitioning I: constant energy scales, arXiv:cond-mat/0501760.
+\bibitem{EH} P. Erd\H os and R. R. Hall, The propinquity of divisors, Bull. London Math. Soc. 11 (1979), 304--307.
+\bibitem{FGK} K. Ford, B. Green and D. Koukoulopoulos, Equal sums in random sets and the concentration of divisors, arXiv:1908.00378.
+\bibitem{GreenSawhney} B. Green and M. Sawhney, The proportion of permutations fixing a $k$-set, arXiv:2604.28116v1.
+\bibitem{GS} R. Gounder and S. Schmidt, Sharp thresholds for random Bernoulli convolutions, \href{https://github.com/Kohze/random-bernoulli-convolutions/tree/v1.0.0}{version 1.0.0}, 15 December 2026.
+\bibitem{GSwin} R. Gounder and S. Schmidt, Divisor windows, rectangular multiplication tables and the absolute error for integer determinants, \href{https://github.com/Kohze/divisor-windows-and-integer-determinants/tree/v1.0.0}{version 1.0.0}, 15 December 2026.
+\bibitem{JY} D. R. Johnston and A. Yang, Some explicit estimates for the error term in the prime number theorem, arXiv:2204.01980v2.
+\bibitem{MT} H. Maier and G. Tenenbaum, On the set of divisors of an integer, Invent. Math. 76 (1984), \href{https://doi.org/10.1007/BF01388495}{121--128}.
+\bibitem{PSS} Y. Peres, K. Simon and B. Solomyak, Absolute continuity for random iterated function systems with overlaps, arXiv:math/0502200.
+\bibitem{RST} A. Raouj, A. Stef and G. Tenenbaum, Mesures quadratiques de la proximit\'e des diviseurs, Math. Proc. Cambridge Philos. Soc. 150 (2011), \href{https://doi.org/10.1017/S0305004110000411}{73--96}.
+\end{thebibliography}
+\end{document}
