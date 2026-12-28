@@ -84,6 +84,7 @@ Read the papers. Run the checks. Challenge the results.
 | [The joint path law of r particles determines the random drift law exactly when (r + 1)α ≥ 1](projects/particle-threshold/) | Probability; stochastic analysis | Preprint | [Publication](https://doi.org/10.5281/zenodo.25696449) |
 | [The sharp 8/5 ratio for pairwise rules in full-cost randomized list update](projects/list-update/) | Online algorithms | Preprint | [Publication](https://doi.org/10.5281/zenodo.25700751) |
 | [A Poisson limit for the closest divisor ratios of a random integer](projects/rank-delay/) | Number theory; probability | Preprint | [Publication](https://doi.org/10.5281/zenodo.25703134) |
+| [Answers to six questions of Peres, Schramm and Steif on dynamical percolation on trees](projects/vacancy/) | Probability | Preprint | [Publication](https://doi.org/10.5281/zenodo.25705652) |
 
 ## Beyond
 

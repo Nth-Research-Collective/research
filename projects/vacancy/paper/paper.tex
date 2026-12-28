@@ -1,0 +1,1031 @@
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage[letterpaper,margin=1.1in]{geometry}
+\usepackage{amssymb}
+\usepackage[hidelinks,pdftitle={Answers to six questions of Peres, Schramm and Steif on dynamical percolation on trees},pdfauthor={Ian D'Ambrosio}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title[Dynamical percolation on trees]{Answers to six questions of Peres, Schramm and Steif on dynamical percolation on trees}
+\author[Ian D'Ambrosio]{Ian D'Ambrosio\\ Nth Research Collective}
+
+\date{December 28, 2026}
+\begin{document}
+\begin{abstract}
+We answer six questions that Peres, Schramm and Steif posed in 2009.
+Consider stationary dynamical percolation on a spherically symmetric tree
+with edge probabilities bounded away from zero and one.
+Let $w_n$ be the expected number of vertices at level $n$ connected to the root.
+If $w_n\asymp n^2$, the times of root survival have almost surely only
+finitely many components in each bounded interval.
+Suppose now that the root survives with positive probability at a fixed time.
+The upper bound $w_n=O(n\log^2 n)$ alone implies that times with no infinite
+cluster are almost surely dense.
+Without any growth bound, pivotal switches are almost surely dense in the
+boundary of the survival set. Yet a first visit after a gap need not be
+a pivotal switch. On a tree of unbounded degree an interval of survival
+need not end at a gap.
+For general trees an elementary example shows why summable influences
+do not control visits on a null set of times.
+\end{abstract}
+\maketitle
+
+\section{Survival times and changes of state}
+
+When the root first connects to infinity after a gap, must an edge
+change state at that instant? On a finite tree the first connection
+to the last level requires such a change. On an infinite tree the
+first connection times to successive levels can increase strictly
+along a subsequence. We give a binary tree on which the limiting
+visit need not be a pivotal switch. Yet in the same model every
+boundary point of the survival set is a limit of pivotal switches
+or is itself such a switch.
+
+These are Questions 4 and 6 of Peres, Schramm and Steif
+\cite[Section~8]{PSS}. Our answers to their six questions, in order,
+are No, No, Yes, No, No and Yes. We distinguish two operations throughout:
+passing to infinite depth at one time and finding a time that works
+at every depth.
+
+\subsection{Conventions}
+We use stationary dynamical bond percolation \cite{HPS} on the whole
+real line. Each edge has an independent Poisson clock of rate one.
+At each refresh it takes an independent Bernoulli state with its
+prescribed open probability. A switch is a refresh that changes the
+state. Following \cite{PSS}, we include both endpoints of each open
+spell. Almost surely no two clocks ring together. At a switch we thus
+use the adjacent configuration in which the switching edge is open.
+
+On a locally finite rooted tree let
+\[
+ Z=\{t\in\mathbb R:\rho\overset{t}{\leftrightarrow}\infty\}
+\]
+be the times when the root $\rho$ survives, that is, starts an infinite
+open ray. We call these times visits. The times of connection to a
+fixed level form a closed set, locally a finite union of intervals.
+Their decreasing intersection is $Z$ by finite branching. For example,
+if the only path to level two has successive edges open on $[0,2]$
+and $[1,3]$ within the observation window $[0,3]$, the connection set
+there is $[1,2]$, including the closing switch at 2.
+
+An edge is pivotal if forcing it open gives root survival and forcing
+it closed gives failure, with all other states unchanged. A flip time
+is a visit at which a pivotal edge switches. Failure at the root need
+not mean nonpercolation. The latter means that there is no infinite
+cluster anywhere. We call such a time exceptional when the graph
+percolates almost surely at each fixed time.
+
+Except in Question 2 the trees are spherically symmetric. The number
+of children and the edge probabilities depend only on the level.
+All probabilities lie in $[\epsilon,1-\epsilon]$ for some $\epsilon>0$.
+Write $w_n$ for the expected number of vertices reached from the root
+at level $n$ at a fixed time. Constants in comparisons can depend on
+the tree unless we specify uniformity. We write $A\asymp B$ when each
+quantity bounds the other up to a positive constant. Logarithms are natural.
+
+\subsection{How the arguments fit together}
+We start with Question 3 because the same two estimates for a single
+time also enter the other proofs. With positive fixed-time survival,
+the upper bound $w_n=O(n\log^2 n)$ alone gives dense exceptional
+times of nonpercolation. We find a time at which the normalized count
+drops by a fixed amount, then repeat below the exposed levels.
+For Question 1, $w_n\asymp n^2$ instead gives a locally finite boundary.
+Here we must keep a connection throughout a short interval, even though
+the ray can change.
+
+Question 2 concerns general graphs. Its elementary negative answer turns on a
+null set of visits that bounded variation up to almost everywhere
+equality cannot detect. For Questions 4--6 we return to symmetric trees
+with positive fixed-time survival. Besides the two assertions about
+flips above, we show that an interval component of $Z$ can end without
+an adjacent gap. Our example uses unbounded degrees and leaves the
+bounded-degree case open. The last proof explains why the null-set obstruction
+from Question 2 disappears under these hypotheses.
+
+\section{Extinction under a one-sided growth bound}
+
+\noindent\textbf{Question 3} (Peres, Schramm and Steif, p.~513).
+``Does the conclusion of Theorem 1.2(ii) hold under the weaker assumptions that
+\[
+ \limsup_n\frac{w_n}{n(\log n)^\alpha}<\infty
+\]
+for some $\alpha\le 2$ and the tree percolates with positive probability at a fixed time?''
+
+\begin{theorem}
+Yes. Suppose that the tree is spherically symmetric, with positive
+fixed-time survival and $w_i\le C i\log^2 i$ for all sufficiently large $i$.
+Almost surely the times with no infinite cluster form a dense $G_\delta$.
+\end{theorem}
+
+Instead of comparing trees, we look for a decrease in the number of
+reached vertices divided by its natural scale. A single decrease need
+not kill every path. Its size, however, does not depend on the current
+population. This makes a finite iteration possible.
+
+\subsection{Static estimates}
+At step $i$ each parent has $d_i$ children and the edges have open
+probability $p_i\in[\epsilon,1-\epsilon]$. Write $w_0=1$ and
+$w_i=\prod_{h=1}^i d_hp_h$. For a vertex at level $i\le b$, let
+$q_{i,b}$ denote its probability of reaching level $b$ by descent.
+Then
+\begin{equation}\label{eq:static}
+ \frac{1}{w_i q_{i,b}}\ge\frac12\left(\frac1{w_i}+
+ \sum_{h=i+1}^b\frac{1-p_h}{w_h}+\frac1{w_b}\right).
+\end{equation}
+Indeed, for $i<b$, put $x=p_{i+1}q_{i+1,b}$ and $d=d_{i+1}$.
+The difference
+\[
+ \frac1{1-(1-x)^d}-\frac1{dx}
+ =\frac{\sum_{h=0}^{d-1}(1-x)^h(d-1-h)/d}{\sum_{h=0}^{d-1}(1-x)^h}
+ \ge\frac{d-1}{2d}
+\]
+is a weighted average with decreasing weights on decreasing terms.
+The first denominator on the left is $q_{i,b}$. Divide by $w_i$ and
+sum over the steps, using $1/(d_{i+1}w_i)=p_{i+1}/w_{i+1}$.
+This gives \eqref{eq:static}, since $q_{b,b}=1$.
+Positive fixed-time percolation gives positive root survival: some
+vertex starts an infinite descending ray with positive probability,
+and its path from the root is independent. Hence $S=\sum_{i\ge0}1/w_i<\infty$.
+
+Start from a fixed set of $zw_m$ vertices at level $m$. Let $U_i(t)$
+count their reached descendants at level $i$, divided by $w_i$.
+At fixed $t$ this is a martingale in $i$. The next count before division
+has conditional law $\operatorname{Bin}(w_{i-1}U_{i-1}(t)d_i,p_i)$.
+Adding the variances of the increments gives
+\begin{equation}\label{eq:counts}
+ \mathbb E U_i(t)=z,\qquad
+ \operatorname{Var}U_i(t)=z\sum_{m<h\le i}(1-p_h)/w_h.
+\end{equation}
+
+\subsection{One decrease}
+There is a constant $a\in(0,1/4)$ depending only on $C,\epsilon$ with
+the following property. Fix $H\ge1$ and $z\le H$. Use the same starting
+set at each of $M=\lfloor e^{k/40}\rfloor$ consecutive trial times
+spaced $e^{-k/20}$ apart. Put $b=\lceil e^{2k}\rceil$.
+The probability that no trial gives $U_b\le(z-a)_+$ is at most
+\begin{equation}\label{eq:failure}
+ \frac{2H}{a^2}\sum_{i>m}1/w_i+o_H(1)
+\end{equation}
+as the integer $k$ tends to infinity with $e^{k/4}>m$. The error is
+uniform in the starting set, depth $m$ in this range and time origin.
+
+For $N=\lceil e^k\rceil$, integration gives $\sum_{i=N}^b1/w_i\ge c/k$.
+Thus \eqref{eq:static} gives $q_{i,b}\le C_1 k/w_i$ for $i<N$.
+We need a short range where two paths rarely split and both continue.
+Put $L=\lfloor e^{k/8}\rfloor$. Choose an integer $e^{k/4}\le n\le e^{k/2}$ with
+\[
+ \sum_{i=n}^{n+L}1/w_i\le e^{-k/4}.
+\]
+Such an $n$ exists for large $k$: the average is $O(S e^{-3k/8})$,
+since each summand occurs at most $L+1$ times.
+
+Reveal all histories through level $n$. Call a trial good if $U_n\le z+a$.
+By \eqref{eq:counts} and Chebyshev's inequality the expected fraction
+of bad trials is at most $H\sum_{i>m}1/w_i\,/a^2$. Markov's inequality
+accounts for the first term of \eqref{eq:failure}. From now on condition
+on the entire exposure, with at least $M/2$ good trials.
+
+At each good time select $\lceil3aw_n\rceil$ reached vertices in a fixed
+order, or all if fewer. The chance that none reaches $b$ is at least
+\[
+ (1-q_{n,b})^{\lceil3aw_n\rceil}\ge e^{-8C_1ak}
+\]
+for large $k$, since $w_n\ge e^{k/4}$ and $\log(1-x)\ge-2x$ for $0\le x\le1/2$.
+If vertices remain, $z>2a$. Their independent contribution to $U_b$
+has mean at most $z-2a$, hence is at most $z-a$ with probability at
+least $a/(z-a)\ge a/H$. If none remain the contribution is zero.
+Choose $8C_1a<1/200$. Each good trial succeeds with probability at least
+$(a/H)e^{-k/200}$.
+
+\subsection{Dependence between trials}
+Consider two good times at distance $\tau$. Pair the two descendant
+counts at depth $b$ for each starting vertex at level $n$, using zero
+when that vertex is not reached. Different vertices give independent
+pairs. For one common start, the expected number of common reached
+vertices at level $i$ is
+\[
+ \frac{w_i}{w_n}\prod_{n<h\le i}\bigl(p_h+(1-p_h)e^{-\tau}\bigr)
+ \le \frac{w_i}{w_n}e^{-c\tau(i-n)},
+\]
+by the refresh law and $\tau\le1$. If both counts are positive, two
+successful paths agree through $n+L$ or split at some $n\le i<n+L$.
+At a common vertex at depth $i$, a union bound over ordered distinct
+children bounds the probability of such extensions by
+\[
+ (d_{i+1}p_{i+1}q_{i+1,b})^2\le(C_1k/w_i)^2.
+\]
+This uses independence between children, not between times.
+Summing the joint positivity probabilities over the at most $(H+1)w_n$
+common starts therefore gives at most
+\[
+ (H+1)\left(w_{n+L}e^{-c\tau L}+C_1^2k^2\sum_{i=n}^{n+L-1}1/w_i\right)
+ =O_H(e^{-k/5}).
+\]
+Indeed $w_{n+L}\le e^k$ eventually and $\tau L\ge e^{3k/40}/2$.
+The sum of products of marginal positivity probabilities is at most
+$(H+1)C_1^2 k^2/w_n$, also $O_H(e^{-k/5})$.
+
+For each pair subtract the product law from its law. On the strictly
+positive quadrant the sum of absolute differences is bounded by the
+two corresponding positivity terms added together. Each row and column
+sums to zero, so the same bound holds on each punctured axis and at the
+origin. Replacing the pair laws one at a time thus changes any event
+probability by $O_H(e^{-k/5})$ in total. Under the replacement the two
+trials are independent with unchanged marginals. This bounds the absolute
+covariance of their success indicators.
+
+For the number $V$ of successes among good trials we now have, still
+under the conditional law,
+\[
+ \frac{\operatorname{Var} V}{(\mathbb E V)^2}
+ \le C_{H,a} e^{k/100}(M^{-1}+e^{-k/5})=o_H(1).
+\]
+Chebyshev's inequality and integration over the exposure prove
+\eqref{eq:failure}.
+
+\subsection{From a decrease to extinction}
+Fix a level $l$ and a bounded open interval $I$. Start all level-$l$
+vertices at a fixed time inside $I$. Given $\eta>0$, choose $H\ge1$
+so the probability of a normalized count above $H$ at any one prescribed
+depth $m\ge l$ is below $\eta$. This uses the constant mean, not a
+simultaneous bound. Set $r=\lceil H/a\rceil$. Choose $m$ so large that
+the first term of \eqref{eq:failure} is below $\eta/r$ from depth $m$ onward.
+
+Reveal through $m$. Discard the event that the normalized count exceeds
+$H$. Each successful decrease preserves this upper bound.
+The reached set stays constant on some right
+neighborhood inside $I$. Place the trials immediately to the right,
+starting one spacing later. Choose the first sufficiently large $k$
+with $e^{k/4}>m$ for which the trials fit and the uniform error in
+\eqref{eq:failure} is below $\eta/r$. This is possible since their span
+including the first spacing tends to zero. Reveal through $b$ and use
+the first success as the next time, with new depth $b$ and the reached
+set there as the next starting set. Stop on extinction or failure.
+
+All possible times belong to a fixed countable set, so none is a switch
+almost surely. Each new depth is chosen from the preceding exposure.
+Partitioning by the countably many depth histories shows that levels
+beyond the current depth retain their original independent law. Thus
+each step fails with conditional probability at most $2\eta/r$.
+At most $r$ successes give extinction, so the probability of finding
+extinction in $I$ is at least $1-3\eta$. Let $\eta$ decrease to zero.
+
+For fixed $l$, failure to reach some finite depth is open in time by
+the closed convention. Testing rational intervals gives density almost
+surely. Intersect over $l$ and apply Baire's theorem. This intersection
+is exactly the set of graph-wide failures, since every infinite cluster
+contains a descending ray and the tree is locally finite.
+
+\section{The quadratic case}
+
+\noindent\textbf{Question 1} (Peres, Schramm and Steif, p.~513).
+``In the spherically symmetric tree case, if $w_k\asymp k^2$, is it the case that with positive probability the set of times $t\in[0,1]$ at which the root percolates has infinitely many connected components?''
+
+\begin{theorem}
+No. If $w_i\asymp(i+1)^2$, then almost surely $\partial Z$ is locally finite.
+\end{theorem}
+
+We count short intervals that can contain a boundary point without a
+refresh. The same test detects times with exactly one open ray from
+the root. It gives local finiteness for these two types of times, but
+does not count boundaries at refreshes. We show that any accumulation
+of boundaries forces a unique ray. A measure argument then excludes
+even a single such accumulation.
+
+The numbers $d_i$ are bounded, since $d_i=w_i/(p_iw_{i-1})$.
+Write $q_i$ for survival from level $i$ at a fixed time. Then
+$q_i\asymp1/(i+1)$. Indeed \eqref{eq:static} gives the upper bound.
+For the lower bound apply Cauchy--Schwarz to the normalized count
+in \eqref{eq:counts} with $m=i$, $z=1/w_i$. The probability of reaching
+level $b$ is at least $(1+w_i\sum_{h=i+1}^b1/w_h)^{-1}$. Let $b\to\infty$.
+
+\subsection{Survival throughout a short interval}
+For a vertex at depth $l\ge1$, the probability of survival throughout
+an interval of length $c_0/l$ is at least $c_1/l$ for fixed positive
+$c_0,c_1$ independent of $l$. The ray can change with time.
+
+To see this, multiply the count of descendants reached at depth $i$
+by $l/w_i$ and call the result $Y_i$. At fixed time, \eqref{eq:counts}
+gives $\mathbb E Y_i\asymp1/l$ and $\mathbb E Y_i^2\le C/l$.
+For $i\ge2l$, \eqref{eq:static} gives $\mathbb P(Y_i>0)\le C/l$.
+Thus $\mathbb P(Y_i\ge\gamma)\ge c/l$ for some fixed $0<\gamma<1$.
+Indeed the values below $\gamma$ contribute at most $C\gamma/l$ to
+the mean. Apply Cauchy--Schwarz to the rest.
+
+Put $a=2^jl$, $b=2a$, $s=2^{-j/4}$. For $\gamma/4\le r\le\gamma$ consider
+\[
+ B=\{Y_a>r-s/4,\ Y_b<r-3s/4\}.
+\]
+At fixed time, $\mathbb P(B)\le (C/l)\exp(-c'2^{j/2})$ for large $j$.
+Indeed, condition on the reached set at $a$ and put $y=Y_a$.
+Each vertex contributes independently to $Y_b$. By \eqref{eq:counts}
+its second moment divided by its mean is at most
+$l\sum_{i=a}^b1/w_i\le C2^{-j}$. Since $e^{-x}\le1-x+x^2/2$ for $x\ge0$,
+the conditional Laplace transform at $t>0$ is at most
+$\exp(-ty+Ct^2y2^{-j})$. Take $t=\delta s2^j$ for small fixed $\delta$.
+For $y>r-s/4$ the exponent in the lower-tail bound is at most
+$-ts/2+Ct^22^{-j}$, by monotonicity in $y$. Multiply by
+$\mathbb P(Y_a>0)\le C/l$.
+
+To control all times, let $DG$ sum the conditional mean absolute changes
+of a finite observable $G$ under one refresh of each coordinate. Let
+$\mathcal L G$ denote the corresponding signed sum. Then
+\[
+ \|DY_i\|_2\le3i\|Y_i\|_2.
+\]
+Indeed the downward part is at most $iY_i$ by counting edges of open
+paths. Twice that part plus $\mathcal L Y_i$ equals $DY_i$.
+Products of centered edge variables are orthogonal eigenfunctions of
+$\mathcal L$ with eigenvalue minus their degree. The path polynomial
+$Y_i$ has degree at most $i$, proving the bound.
+
+Let $F$ be the product of two factors clipped to $[0,1]$:
+$4(Y_a-r+s/4)/s$ and $4(r-3s/4-Y_b)/s$. It vanishes off $B$ and
+equals one when $Y_a\ge r$, $Y_b\le r-s$. On an interval of length
+$1/l$ its expected total variation is at most
+\[
+ \frac{8}{ls}\mathbb P(B)^{1/2}(\|DY_a\|_2+\|DY_b\|_2).
+\]
+Indeed the expected jump sum is $\mathbb E DF/l$ by stationarity and
+the clock rates. A nonzero change has at least one endpoint in $B$.
+Exchange endpoints by reversibility, use the slopes $4/s$, and apply
+Cauchy--Schwarz. At a switch the closed convention chooses one adjacent
+state, so it adds no variation. Adding the initial probability of $B$
+bounds the probability of ever reaching $F=1$ by $Ce^{-2j}/l$ for large $j$.
+
+Choose $J$ so that $\sum_{j\ge J}2^{-j/4}<\gamma/4$ and the summed
+error is below $c/(4l)$. Start with $r_J=\gamma/2$ and put
+$r_{j+1}=r_j-2^{-j/4}$. For $a=2^Jl$ the expected variation of $Y_a$
+over $h=c_0/l$ is at most $2ha\mathbb E Y_a$, since expected upward
+and downward changes agree. Choose $0<c_0\le1$ so the probability of
+variation at least $\gamma/2$ is below $c/(4l)$. With probability at
+least $c/(2l)$ the count starts at or above $\gamma$, varies by less
+than $\gamma/2$ at this depth, and no subsequent bound fails.
+At every time the counts then stay positive at all dyadic depths.
+Finite branching gives survival, as claimed.
+
+\subsection{An interval test}
+Fix an interval of length $h=c_0/l$. From level $i\le l$ let $u_i$
+be the probability of reaching level $l$ by initially open unrefreshed
+edges, ending at a vertex that survives throughout the interval. Thus
+$c_1/l\le u_l\le q_l$ and $u_{i-1}=1-(1-p_ie^{-h}u_i)^{d_i}$.
+The recursion for $q_i$ omits $e^{-h}$. The weighted average in the
+proof of \eqref{eq:static} increases with $x$, since larger $x$ shifts
+weight toward smaller indices. Hence $\Delta_i=1/u_i-1/q_i$ satisfies
+\[
+ d_ip_i\Delta_{i-1}\le e^h\Delta_i+(e^h-1)/q_i.
+\]
+Divide by $w_i$ and iterate. Since $lh=c_0$ and $\Delta_l=O(l)$,
+\[
+ q_i-u_i\le q_i^2\Delta_i\le Cw_iq_i^2
+ \left(\frac l{w_l}+h\sum_{j=i+1}^l\frac1{w_jq_j}\right)
+ \le C'\left(l^{-1}+h\log(l/i)\right),\quad 1\le i\le l.
+\]
+These deficits have bounded sum by integration.
+
+Suppose the interior contains a unique-ray time or a boundary time
+without a refresh. Follow a ray to level $l$, using closedness of $Z$
+in the boundary case. Every path edge is open somewhere on the interval.
+The endpoint reaches $2l$ using edges open at some time in the interval,
+not necessarily simultaneously. At each step $i$, no sibling edge can
+stay initially open without refresh and lead to a successful $u_i$ event.
+Otherwise there are two rays, or in the boundary case the common finite
+prefix remains open nearby and gives survival on a neighborhood.
+
+For a prescribed path these tests use disjoint edge sets. Each edge
+is open somewhere with probability at most $p_i(1+h)$ by counting
+the initial state and the refreshes that give an open state.
+From $l$ to $2l$ these probabilities stay bounded away from one for
+large $l$, and the relative expected counts are at most
+$(w_i/w_l)(1+h)^l=O(1)$. Thus \eqref{eq:static} bounds continuation by
+$C/l$. Summing over paths gives the following bound for passing the test:
+\[
+ \frac{Cw_l}{l}\prod_{i=1}^l(1-p_ie^{-h}u_i)^{d_i-1}
+ \le\frac{C'w_l}{l}\prod_{i=1}^l(1-p_iq_i)^{d_i-1}\le\frac{C''}{l}.
+\]
+The first comparison follows by taking logarithms, using bounded degrees,
+$p_i\le1-\epsilon$ and the summed deficits. For the second, the arithmetic
+mean of $1,(1-p_iq_i),\ldots,(1-p_iq_i)^{d_i-1}$ exceeds or equals
+the geometric mean. Thus each factor is at most
+$(q_{i-1}/(d_ip_iq_i))^2$. Telescope and use $w_lq_l^2\asymp1$.
+
+Cover a unit interval by $O(l)$ such intervals with overlapping interiors.
+Fatou's lemma gives an almost surely finite lower limit for the number
+passing the test. Each finite list of distinct times of the indicated
+types needs that many passing intervals for all large $l$. Hence their
+union is locally finite. The single-interval bound also excludes either
+type at any deterministic time almost surely. The same proof applies
+to each descendant tree, with constants depending on its root.
+
+\subsection{Accumulation forces a unique ray}
+The clock of an edge at level $i$ is independent of the subtrees rooted
+at that level. Thus the conclusion for a fixed time applies at each ring:
+survival in each such subtree is almost surely locally constant there.
+This holds at all refreshes by countability.
+The other edges through level $i$ are locally constant as well. Hence a
+boundary at a refresh is isolated.
+
+At a boundary without a refresh, every vertex along a surviving ray
+has a subtree boundary there, since its prefix stays open nearby.
+Two rays imply simultaneous boundaries in disjoint child subtrees.
+For each such pair use a common grid with the smaller of the two short
+interval constants. The tests cost $O(l^{-2})$ per interval by independence.
+Sum over $O(l)$ intervals and let $l$ increase, then take the countable
+union over pairs and unit intervals. Thus every boundary accumulation
+point has exactly one ray.
+
+\subsection{A measure on the possible accumulation times}
+Suppose with positive probability there are infinitely many boundary
+points in $[0,1]$, which suffices by stationarity. Select their leftmost
+accumulation point $T$. This is measurable. An open interval meets the
+boundary exactly when it meets both $Z$ and its complement. For $Z$ test
+rational compact subintervals by nested finite-level connection sets.
+These sets are compact on the test interval, so nonemptiness at each
+depth suffices. For the complement test rational times.
+Infinitude in an open interval
+is equivalent to finding arbitrarily many disjoint rational open
+subintervals meeting the boundary. Thus take the infimum of rational
+$r>0$ giving infinitely many points in $(0,\min(r,1))$.
+
+Use the right-continuous process $X_t$ now. It agrees with the closed
+convention at $T$, which is not a refresh. Unique-ray states form a
+Borel set: require survival and exclude splits into two surviving child
+branches at any reached vertex. By inner regularity restrict to an event
+$E$ of positive probability where $X_T$ belongs to a compact subset $K$
+of these states. Enumerate the edges. Let $f_n$ be the density of the
+first $n$ coordinates of $X_T$ given $E$, relative to stationarity $\pi$.
+For the refresh semigroup $P_v$ put
+\[
+ R=\int_0^\infty e^{-v}P_v\,dv,\qquad I_n=\langle f_n,Rf_n\rangle_\pi.
+\]
+The random variable $W_n=\int_0^\infty e^{-v}f_n(X_v)\,dv$ has second
+moment $I_n$: integrate over the two triangles using stationarity and
+$2\int_0^\infty e^{-2t}\,dt=1$. Its conditional mean given the past
+through $t$ dominates $e^{-t}Rf_n(X_t)$ by the Markov property.
+Doob's inequality on rational times and right continuity give
+$\|\sup_{0\le t\le1}Rf_n(X_t)\|_2\le2e\sqrt{I_n}$.
+Since $Rf_n$ uses only the first $n$ edges,
+\[
+ \mathbb P(E)I_n=\mathbb E[\mathbf1_E Rf_n(X_T)]\le2e\sqrt{I_n}.
+\]
+No stopping-time assertion about $T$ is needed.
+
+The measures $f_n(X_t)\,dt$ on $[0,1]$ form a martingale against each
+continuous test function as we expose independent edge histories. This
+follows from consistency of the finite marginals. Their masses have
+second moments at most $e^2 I_n$, uniformly bounded. Almost sure
+convergence on a countable dense family including one, and compactness
+for bounded masses, give a weak limit $\mu$. Uniform integrability gives
+$\mathbb E\mu([0,1])=1$.
+
+Expand $f_n$ in orthonormal products of centered standardized coordinates.
+The coefficient $c_B$ for a finite edge set $B$ stabilizes once included,
+and $P_v$ acts by $e^{-v|B|}$. Thus
+$\sum_B c_B^2/(1+|B|)=\sup_n I_n<\infty$.
+The mass of an open strip under the limiting product measure is at most
+the lower limit of its masses before passage to the limit. Thus by Fatou,
+\[
+ \mathbb E(\mu\otimes\mu)\{|t-u|<\delta\}
+ \le 2\sum_B c_B^2\int_0^\delta e^{-v|B|}\,dv.
+\]
+Indeed the finite expansions give this bound by stationarity before
+taking limits. For $0<\delta\le1$ each integral is at most $2/(1+|B|)$.
+Dominated convergence excludes atoms almost surely.
+
+If neither adjacent state at a time belongs to $K$, finitely many
+coordinates exclude both by compactness. Near that time those coordinates
+take only the two adjacent patterns. Hence the densities vanish throughout
+a relative open interval with rational endpoints around that time for
+all sufficiently large $n$. Weak convergence gives this interval zero
+mass. These intervals form a countable family. The support therefore
+lies in the union of the countable
+refresh times and the finitely many unique-ray times found above.
+This contradicts atomlessness and mean mass one. Thus the boundary is
+locally finite, and cutting $[0,1]$ at its boundary points gives only
+finitely many components of $Z\cap[0,1]$.
+
+\section{Summable influence and a null set of visits}
+
+\noindent\textbf{Question 2} (Peres, Schramm and Steif, p.~513).
+``Under the assumption of Theorem 1.4, is it the case that
+$\{t\in[0,1]\colon\ \rho\overset{t}{\leftrightarrow}\infty\}$ has finitely many connected components a.s.?''
+
+Here the graph is connected, percolates at a fixed time and can have
+edge-dependent probabilities. The hypothesis is $\sum_e I_\rho(e)<\infty$,
+where $I_\rho(e)$ is the static probability that $e$ is pivotal for root
+survival. Spherical symmetry is not required.
+
+The literal answer is no. The extra point of the following example
+is that even edges of strictly positive influence can hide exceptional visits.
+
+\begin{theorem}
+There is a tree of maximum degree six
+with all probabilities $1/2$, positive root survival probability and
+strictly positive summable root influences. With positive probability
+the survival set in $[0,1]$ contains an interval of positive length
+and has uncountably many singleton components.
+\end{theorem}
+
+This is a null-set counterexample. Theorem 1.4 of Peres, Schramm and
+Steif gives equality almost everywhere with a function $g$ of bounded
+variation. On a locally finite graph this already implies that only
+finitely many components have positive length. Indeed the survival set
+$F$ in $[0,1]$ is closed by finite-distance tests. Choose interior points
+in $r$ different nondegenerate components and one point in each intervening
+open gap, avoiding the null set of disagreement. Alternation gives
+$2(r-1)\le\operatorname{Var}(g)$. At every continuity point of $g$ in
+$F$ outside the null set, $g>1/2$ nearby. No open gap can lie there.
+Thus such points are interior to $F$. Since $g$ has only countably many
+discontinuities, the singleton components together have measure zero.
+In particular the answer becomes yes if every visit has positive
+occupation in every neighborhood: outside the finite union of nondegenerate
+components each point has a neighborhood of zero occupation.
+
+\subsection{The exceptional visits}
+Start with a tree $B$ where each vertex has two children, except that
+the steps to levels $4^j$, $j\ge0$, have four children per parent.
+Then $w_n=2^{1+\lfloor\log_4 n\rfloor}\asymp\sqrt n$ for $n\ge1$.
+By \eqref{eq:static}, static survival has probability zero. Thus survival
+times have zero Lebesgue measure almost surely by Fubini.
+
+On $J=[2/3,1]$, let $X_n(t)$ count reached level-$n$ vertices divided
+by $w_n$. For two independent uniform paths to level $n$, the probability
+of sharing the first $k$ edges is $1/(2^kw_k)$. At times separated by
+$0<u\le1$, each shared edge multiplies the normalized pair probability by
+$1+e^{-u}\le2e^{-cu}$ for an absolute $c>0$. Grouping by exact common
+length and bounding its probability by the corresponding tail gives
+\[
+ \mathbb E[X_n(t)X_n(t+u)]\le1+\sum_{k=1}^n e^{-cku}/w_k\le C u^{-1/2}
+\]
+by integral comparison. Against each continuous test function the measures
+$X_n(t)\,dt$ form a martingale in the exposed levels, bounded in $L^2$
+by this estimate. Convergence on a countable dense family including one
+gives almost sure weak convergence by compactness for bounded masses.
+The limit has expected mass $|J|$ by uniform integrability. Its expected
+product mass on the open strip $|t-s|<\delta$ is at most $C'\sqrt\delta$
+by weak convergence and Fatou's lemma. Hence it has no atoms.
+The measure lives on every closed level-connection set by nesting,
+and thus on survival times by finite branching. Positive mass therefore
+gives uncountably many visits with positive probability.
+
+\subsection{Giving every edge positive influence}
+At each level-$n$ vertex of $B$, including the root, attach a path of
+length $L_n=3n+b$ leading to a fresh ternary tree. Call the path a
+connector. We choose the integer $b\ge1$ below. In the ternary tree
+the survival probability $q$ is the positive fixed point of
+$f(x)=1-(1-x/2)^3$. Iteration from one decreases to it since $f'(0)>1$
+and $f$ is strictly concave. Its total influence $D$ is finite: at step
+$k$ the sum is at most $3^k2^{1-k}(1-q/2)^{2k}$, since the preceding
+path must be open and both sibling branches must fail at each split.
+The geometric ratio is $f'(q)<1$.
+
+The modified root survives through its own connector with positive
+probability. For any tested edge prescribe a finite open path from the
+root through it to a ternary descendant, leaving the tested edge free.
+Close all side branches along the path before that descendant and
+require survival below it. This event has positive probability and
+makes the edge pivotal.
+
+Even forcing one edge open in $B$ leaves its static survival probability
+zero, by conditioning. Hence pivotality of an original edge requires a
+fully open connector below it when the edge is forced open. Each connector
+has only $n$ original ancestors. Its own edges require the other $L_n-1$
+edges open. Pivotality in its ternary tree requires local pivotality and
+an open connector. Ignoring access from above gives
+\[
+ \sum_e I_\rho(e)\le\sum_{n\ge0}2^nw_n\,2^{-L_n}(n+2L_n+D)<\infty.
+\]
+
+On $J$ each connector takes only its initial configuration and the
+right limits after refreshes. Switches do not coincide, so the closed
+convention adds no configuration. Given the clocks, each listed
+configuration is fully open with probability $2^{-L_n}$. Thus the
+expected number of connectors ever fully open there is at most
+$\sum_n2^nw_n(1+L_n)2^{-L_n}<1$ for large $b$.
+With positive probability no nonroot connector opens fully on $J$.
+Independently, keep the root connector open throughout $[0,1/3]$ and
+close one edge in the intervening gap through time one. In its ternary
+tree the initially open edges without refresh through $1/3$ have
+probability $e^{-1/3}/2>1/3$, so the same fixed-point argument gives
+positive probability of survival throughout that interval.
+
+These requirements are independent of $B$. On $J$ the modified root
+then survives exactly at the original visits. Uncountably many of them
+lie in the interior of $J$ with positive probability. Each is a singleton
+component even in $[0,1]$, since the visits in $J$ have measure zero.
+
+\section{A gap ending without a flip}
+
+\noindent\textbf{Question 4} (Peres, Schramm and Steif, p.~513).
+``Are the boundary points of the connected components of $\mathbb R\setminus Z$ always flip times?''
+
+\begin{theorem}
+No. On a binary tree with level probabilities in $[1/2,3/4]$ and positive
+static survival, a complementary interval can end at a nonflip time
+with positive probability.
+\end{theorem}
+
+We compare two ways to enter $Z$. An edge can open when its subtree
+already survives. Alternatively it can open slightly earlier and wait
+for a visit in the subtree. To count the second possibility without
+duplication, we protect a segment of the visiting ray against refreshes.
+
+Number levels starting at a large integer $m$ for the root. Put
+$L_i=\log i(\log\log i)^2$, $W_i=iL_i$ and $p_i=W_i/(2W_{i-1})$ for
+$i>m$. These probabilities lie in the stated range since $W_i$ increases
+and successive ratios tend to one. Write $H_j(v)$ for the probability
+of survival somewhere on $[0,v]$ from a vertex at depth $j$. As in the
+quadratic case, \eqref{eq:static} and \eqref{eq:counts} give
+\[
+ q_j=H_j(0)\asymp\left(W_j\sum_{i\ge j}1/W_i\right)^{-1}
+ \asymp(\log\log j)/W_j
+\]
+by integration. All constants below are uniform in $m$. Put $P=H_m(1)$.
+
+A compact interval contains a visit exactly when it contains a connection
+to each finite depth, possibly at different times. This follows from
+nesting, closedness and finite branching. These tests are measurable
+even for variable endpoints, by the finite lists of switches at each
+depth. They locate the first visit by testing initial subintervals.
+At that time one can test a prescribed finite prefix for connection
+and absence of refreshes, and its endpoint for survival by all finite
+depths.
+
+\subsection{Counting possible openings}
+For an edge $e$ to depth $j$, let $B_e(t)$ require connection to its
+parent at $t$ and no root ray avoiding $e$ anywhere on $[0,t]$. This
+event uses neither $e$ nor its descendants. Put
+\[
+ b_j=\sum_{e\text{ to depth }j}\int_0^1\mathbb P(B_e(t))\,dt.
+\]
+The probability of a first visit in $(0,1]$ by a flip at depth $j$
+is at most $b_jq_j$. Indeed the switching edge must be pivotal, so
+$B_e(t)$ and subtree survival both hold. The independent clock has
+intensity one. Counting all its refreshes covers both switch directions.
+
+Fix large $N$ and put $v=1/(N\log^4 N)$. For $\sqrt N\le j\le N$,
+$j>m$, let $G_j$ be the probability of a subtree visit on $[0,v]$
+with the following property. At the first visit some surviving ray
+has no refresh along its prefix to depth $N$ during $[-v,v]$. We claim
+\begin{equation}\label{eq:openings}
+ \sum_{j>m,\ \sqrt N\le j\le N} b_j G_j\le C P.
+\end{equation}
+
+Require $e$ closed at $-1$ with a single refresh on $[-1,1]$, opening
+at $r$. The density in $r$ is $(1-p_j)p_je^{-2}$. Require the event
+defining $G_j$ shifted to start at $r$. Let $u$ be the first delay,
+and require $t=r+u\in[0,1]$ and $B_e(t)$. By stationarity the delay
+on this subtree event has a fixed subprobability law of mass $G_j$,
+independent of $r$. For each $0\le u\le v$, integration over $r$ covers
+every $t\in[0,1]$, even for an atom at $u=0$. Thus the probability for
+this edge is at least $cG_j\int_0^1\mathbb P(B_e(t))\,dt$.
+
+The first root visit is then at $t$. Before $r$ the edge is closed,
+and from $r$ until $t$ its subtree fails. All rays at $t$ use $e$.
+Two qualifying edges must therefore lie on the same ray at the same
+first time. Use the ray witnessing the shallower edge. The deeper
+opening lies in $[t-v,t]\subset[r-v,r+v]$, contrary to the protected
+prefix. This disjointness proves \eqref{eq:openings}.
+
+\subsection{Estimating the cost of protection}
+For $0<v\le1$ we have
+\[
+ H_j(v)\ge c\left(W_j\sum_{i\ge j}\frac1{W_i(1+(i-j)v)}\right)^{-1}.
+\]
+Indeed average the normalized descendant count at finite depth over
+$[0,v]$. For two uniform paths sharing exactly $i-j$ initial edges,
+the normalized pair probability at separation $u$ is
+$\prod_{h=j+1}^i\frac{p_h+(1-p_h)e^{-u}}{p_h}$.
+Multiply by the bound $2^{j-i}$ on the chance of that common length.
+This gives at most $(W_j/W_i)e^{-c(i-j)u}$. Averaging over two uniform
+times bounds the exponential factor by $C/(1+(i-j)v)$. Apply
+Cauchy--Schwarz to the average count of mean one and use nesting.
+For $j=m$, $v=1$ the denominator is $O(\log m)$ by the harmonic sum
+through $2m$ and the bound $Cm/i^2$ thereafter. Hence $q_m/P=o(1)$.
+
+Return to $v=1/(N\log^4 N)$. Through $1/v$ use $L_i\ge cL_N$ for
+$i\ge j\ge\sqrt N$. The remaining sum without the factor $W_j$ is at
+most $C\sum_{i>1/v}1/(vi^2 L_N)$. Consequently
+\[
+ H_j(v)\ge\frac{c L_N}{W_j(\log(2N/j)+\log\log N)}.
+\]
+If protection fails at the first visit, a prefix to $N$ is open
+somewhere on $[0,v]$ and has a refresh on $[-v,v]$. The expected
+number of such prefixes is at most $CNvW_N/W_j$. Indeed each edge
+opens somewhere with probability at most $p_i(1+v)$, and conditional
+on this its refresh probability on the doubled interval is at most
+$2v/p_i\le4v$. Also $(1+v)^N$ is bounded. Independently, continuation
+from the endpoint to $2N$ using edges ever open on $[0,v]$ costs
+$O(1/N)$ by \eqref{eq:static}, since relative expected counts are
+bounded and probabilities stay away from one. The resulting loss
+$O(NvL_N/W_j)$ divided by the displayed lower bound is at most
+$CNv\log N=C/\log^3 N$, uniformly in $j$. Thus the bound holds for
+$G_j$ with a smaller constant.
+
+\subsection{Summing over depths}
+Put $a_j=b_jq_j/P$. Substitution in \eqref{eq:openings} gives
+\[
+ \sum_{j>m,\ \sqrt N\le j\le N}a_j
+ \frac{\log N\log\log N}{\log(2N/j)+\log\log N}\le C.
+\]
+Sum with weight $1/N$ for $M\le N\le M^4$, $M\ge m$. For $M<j\le M^2$
+retain $j\le N\le j^2$. With $A=\log\log(j^2)$ the integral
+\[
+ \int_j^{j^2}\frac{dx}{x(\log(2x/j)+A)}
+ =\log\frac{\log(2j)+A}{\log 2+A}\asymp\log\log j
+\]
+lower bounds the corresponding denominator sum. Hence each retained
+coefficient is at least $c\log M(\log\log M)^2$, while the right side
+costs $O(\log M)$. Sum the block bounds for $M=m^{2^k}$, $k\ge0$.
+Since $\log\log M=\log\log m+k\log2$, this gives
+$\sum_{j>m}a_j=O(1/\log\log m)$. Conditional on a visit, the chance
+of starting in $Z$ or first visiting by a flip is at most
+$q_m/P+\sum_{j>m}a_j=o(1)$. For large $m$ a positive first visit without
+a flip thus has positive probability. It ends the gap containing zero.
+
+\section{An interval of survival with no adjacent gap}
+
+\noindent\textbf{Question 5} (Peres, Schramm and Steif, p.~513).
+``If $Z$ has connected components of positive length, do the boundary
+points of these intervals have to also be boundary points of intervals
+in $\mathbb R\setminus Z$?''
+
+\begin{theorem}
+No. On a locally finite spherically symmetric tree of unbounded degree with all edge
+probabilities $1/2$ and positive fixed-time survival, the following
+occurs with positive probability. A component of $Z$ contains $[0,1/4]$
+and has a finite right endpoint approached from above by points of $Z$.
+\end{theorem}
+
+We move the first gap to the left at each new depth. Each time we
+save one visit between the new gap and the old one. The saved visits
+must survive all subsequent extensions.
+
+At each terminal depth count the vertices reached from the root.
+Put $K=200$. Require at least $K$ throughout $[0,1/4]$ and at each
+previously saved time. Require a first open interval of zero count in
+$[0,1]$ with left endpoint $T<1$, preceded by an interval of count one.
+Initially give the root $K$ children. Condition on all edges starting
+open and each switching exactly once in $[0,1]$, in $(1/4,3/4)$.
+This event has positive probability and gives the requirements.
+
+Choose positive error allowances for successive extensions with sum
+less than $1/2$. For the current allowance $\eta$, condition on all
+previous successes. Choose deterministic $J$ large and $a>0$ small so
+that, except with probability below $\eta/4$, there are at most $J$
+old refreshes and one fixed reached vertex alone on $(T-a,T)$, with
+$T-a>1/4$. Such choices exist by finiteness and absence of simultaneous
+refreshes. Fix any such history. The following estimates are uniform
+in that history.
+
+For a large integer $M$, set $L=\lceil e^{6M}\rceil$ and $D=M2^L$.
+From every terminal vertex grow $D$ paths of length $L$, disjoint
+except at their start. At a fixed time with $n$ old vertices reached,
+the new count has law $\operatorname{Bin}(nD,p)$, with $p=2^{-L}$
+and mean $nM$. We check three requirements.
+
+\paragraph{Preserve the visits.}
+On an interval of constant old configuration with $n\ge K$, the
+probability of ever dropping below $K$ is at most
+\[
+ (1+nML)e^{-nM/8}.
+\]
+Indeed, for $X$ binomial with $nD$ or $nD-1$ trials,
+$\mathbb P(X<K)\le e^K\mathbb E e^{-X}
+\le\exp(K-(1-e^{-1})(nM-p))\le e^{-nM/8}$ for large $M$.
+Use this first at the start. A later loss requires a refresh on a
+previously open path with fewer than $K$ other paths open. The expected
+number of such refreshes is at most $nDpL e^{-nM/8}$ by independence
+and the unit clock rates. At switches the closed convention chooses
+one adjacent state. Summing over at most $J+1$ intervals meeting
+$[0,1/4]$ costs $o(1)$ since $K/8>6$. At finitely many saved times
+the fixed-time estimate suffices.
+
+\paragraph{Exclude losses of the last paths at old switches.}
+On $[0,T)$ the old count has positive right limits. At each old switch
+there the new right limit therefore vanishes with probability at most
+$(1-p)^D\le e^{-M}$. The total cost is at most $Je^{-M}$.
+
+\paragraph{Create a gap and save a later visit.}
+Use $r=\lfloor e^{3M}\rfloor$ trial times in the first half of
+$(T-a,T)$ with spacing at least $a/(4r)$. Each has probability
+$\pi=(1-p)^D\ge e^{-2M}$ of zero count. At separation $u$ one path
+is open twice with probability
+$p((1+e^{-u})/2)^L\le p e^{-cLu}$ for an absolute $c>0$.
+By independence across paths the joint probability of two zero counts
+divided by $\pi^2$ is at most
+\[
+ \left(1+\frac{p e^{-cLu}}{(1-p)^2}\right)^D
+ \le\exp(CM e^{-cLa/(4r)})=1+o(1).
+\]
+The variance of the number of empty trials divided by its squared mean
+is at most $1/(r\pi)+o(1)=o(1)$. Thus with probability tending to one
+some trial is empty. At the later time $T-a/4$ the count is at least
+$K$ with probability tending to one by the binomial estimate with $n=1$.
+Save this time.
+
+Choose $M$ deterministically so the three errors together cost less
+than $3\eta/4$. The new first gap starts before the saved time, which
+precedes $T$. It starts at a new switch, so only one path disappears
+and the preceding count is one. This completes the induction. All
+branching numbers are deterministic and finite, though unbounded.
+In particular, we choose $M$ using the conditional distribution of the
+old histories, not the realized history. The saved times depend only
+on levels already exposed when we save them.
+
+With positive probability every stage succeeds. The gap starts decrease
+strictly to $T_*\ge1/4$. Every time in $[0,T_*]$ and every saved time
+reaches every terminal depth, by nesting. Finite branching gives survival
+there, in particular positive static survival probability at zero.
+Times inside the finite-depth gaps fail permanently at all greater
+depths. Choose one in each gap arbitrarily close to its start, with
+the distances tending to zero. These failures approach $T_*$ from above,
+so the component containing zero ends at $T_*$. The saved visits also
+approach $T_*$ from above, excluding any adjacent complementary interval.
+
+\section{The closure of the flip times}
+
+\noindent\textbf{Question 6} (Peres, Schramm and Steif, p.~513).
+``If there are exceptional times of nonpercolation, is $Z$ the closure of the flip times?''
+
+\begin{theorem}
+Yes. On a spherically symmetric tree with positive fixed-time survival,
+the closure of the root flip times is almost surely $\partial Z$.
+If exceptional times of nonpercolation occur with positive probability,
+then almost surely $\partial Z=Z$.
+\end{theorem}
+
+The second assertion is already in Peres, Schramm and Steif, Remark~(2)
+after Theorem~1.3 (see also their Lemma~3.2). They note that the survival
+set is totally disconnected in this case. Since $Z$ is closed, it equals
+its boundary. We include the argument below. Our contribution is the
+identification of that boundary with the closure of the flip times.
+
+We first rule out the obstruction in Question 2. Every neighborhood of
+every visit contains a positive amount of survival time. This lets us
+find many distinct vertices that the root reaches as it passes from
+failure to survival. We need only one of them to continue to infinity
+at the instant of entry.
+
+\subsection{Occupation near a visit}
+Fix a compact interval $I$ of positive length with rational endpoints.
+To detect a flip in $I$, list the switches of each edge in time order
+within $I$. At each listed time, test connection to every finite depth
+with that edge forced open and again with it forced closed. These
+countably many tests make the event measurable.
+Expose all edge histories through level $n$, generating $\mathcal F_n$.
+For each vertex there, its set $D$ of connection times to the root in
+$I$ is a finite union of nondegenerate closed intervals, possibly empty.
+Indeed no switches coincide or occur at the endpoints, almost surely.
+For the independent subtree below the vertex, write $S$ for its survival
+times and $|\cdot|$ for Lebesgue measure. We show that
+\[
+ \mathbb P(S\cap D\ne\varnothing)\le 256\,\mathbb P(|S\cap D|>0).
+\]
+Here $D$ is fixed and nonempty. The constant must not depend on its
+number of intervals or on $n$.
+
+Stop at level $b>n$. For a leaf $x$ there, divide its connection
+indicator from the given vertex at time $t$ by its mean to obtain
+$A(x,t)$. Write $X_b(t)$ for its average over the leaves. By symmetry,
+\[
+ K_b(t,u)=\mathbb E[X_b(t)X_b(u)]=\mathbb E[A(x,t)X_b(u)].
+\]
+The normalized counts are martingales in depth. Their variance
+increments at level $i>n$ are $(1-p_i)w_n/w_i$, by conditional binomial
+variance. Their sum is finite by \eqref{eq:static}. Write $R_b$ for
+the sum over $i>b$. We use the two-time calculation of H\"aggstr\"om,
+Peres and Steif and the four orders of Khoshnevisan
+\cite[Section~3]{Khoshnevisan}. We give the argument for level-dependent
+probabilities and compare visits with occupation directly.
+
+Take a nonempty finite list of times in $D$. On success, meaning some
+leaf connects at a listed time, select one such pair by a fixed rule.
+Let $p$ be the success probability and $\mu$ the conditional law of the
+selected time on success. Put $Y=\int X_b\,d\mu$ and $J=\mathbb E Y^2$.
+We claim $pJ\le256$.
+
+Order leaves lexicographically and times chronologically. At $(x,t)$
+reveal the states on paths to leaves up to $x$ at listed times up to
+$t$, including both indices. On connection at $(x,t)$ the conditional
+mean of $Y$ dominates the part of $\mathbb E[A(x,t)Y]$ from leaves
+$y\ge x$ and times $u\ge t$. Indeed the revealed part of the path to
+$y$ is exactly its common segment with the path to $x$, since descendants
+of each vertex form a consecutive block. Each shared edge is open at
+$t$, hence open at $u$ with conditional probability
+$p_i+(1-p_i)e^{-|u-t|}$. The remaining edges are fresh. These factors
+give exactly the mean conditional on the connection at $(x,t)$ alone.
+The same argument works with either or both orders reversed, by
+reversibility of each edge process.
+
+For each order the maximum of these conditional means has $L^2$ norm
+at most $4\sqrt J$. In fact the rectangular conditioning equals the
+composition of two conditionings: the indicated paths at all listed
+times, and all edges at the indicated times. Check this on products of
+single-edge functions by independence, then use linearity on the finite
+state space. Take the maximum of the inner conditional means before
+applying the outer conditioning. Two applications of Doob's $L^2$
+inequality give the bound. At the selected pair the four maxima together
+dominate $\int K_b(t,u)\,d\mu(u)$. Integration on success and
+Cauchy--Schwarz give $pJ\le16\sqrt{pJ}$.
+
+Spread each atom at $t$ of $\mu$ uniformly over
+$D\cap[t-\delta,t+\delta]$. Even at an endpoint this set has positive
+length. For the resulting law $\nu$, continuity of $K_b$ gives
+$\mathbb E(\int X_b\,d\nu)^2\to J$ as $\delta\downarrow0$.
+For fixed $\nu$, the counts $X_m$ converge in $L^2(\mathbb P\times\nu)$
+to a limit $X$ by the variance sum. This limit vanishes off survival
+almost everywhere, since failure occurs at finite depth. Thus
+$W=\int X\,d\nu$ has mean one and vanishes if $|S\cap D|=0$, almost surely.
+Its conditional mean through depth $b$ is $\int X_b\,d\nu$.
+Jensen's inequality bounds the mean square residual by
+$\mathbb E\int(X-X_b)^2\,d\nu=R_b$. Hence Cauchy--Schwarz and then
+$\delta\downarrow0$ give
+\[
+ \mathbb P(|S\cap D|>0)\ge (J+R_b)^{-1}\ge p/(256+R_b).
+\]
+Increase the lists to a dense subset of $D$. Each finite-depth hit
+persists on a relative interval almost surely, since no subtree edge
+switches at an endpoint of $D$. Thus the limiting $p$ dominates the
+survival hit probability for every $b$. Now let $b\to\infty$.
+
+Conditionally on $\mathcal F_n$, different vertices give independent
+trials. For probabilities $a_v$ their union probability lies between
+$(1-e^{-1})\min(1,\sum a_v)$ and $\min(1,\sum a_v)$, by the product
+formula. Thus the conditional probability that $Z$ meets $I$ is at most
+$256/(1-e^{-1})$ times that of positive occupation. As $n$ increases,
+both converge almost surely to the corresponding indicators. This proves
+the asserted occupation property simultaneously for all such intervals.
+
+\subsection{Distinct entries}
+Suppose the interior of $I$ contains both a visit and a failure.
+Let $C_n(t)$ count reached level-$n$ vertices and let $q_n$ be their
+individual static survival probability below that level. At the failure
+$C_n=0$ for all large $n$. We use the conditioning argument from the
+proof of Theorem~7.1 of Peres, Schramm and Steif. By conditional probability convergence and
+Fubini, almost surely for almost every $t$,
+\[
+ 1-(1-q_n)^{C_n(t)}\longrightarrow \mathbf1_Z(t).
+\]
+Positive occupation supplies a visit where this holds. Thus for all large
+$n$ the count somewhere exceeds $1/q_n$ if $q_n\le1/4$, since
+$(1-q)^{1/q}\ge e^{-4/3}$ in that range. Otherwise one reached vertex
+suffices.
+
+Whenever the exposed history has these two sizes, follow its successive
+constant states from zero to the required size, in either time direction.
+Choose the first admissible pair in a fixed enumeration. List distinct
+vertices in order of first entry, breaking ties by a fixed order. At
+each entry a single edge opens in the chosen direction. The closed
+convention gives the larger set at the switch. Forcing that edge closed
+leaves only vertices already listed before this switch.
+
+For $q=q_n\le1/4$ use the first $r=\lfloor1/(2q)\rfloor$ entries.
+Require the entering vertex to survive and all earlier listed vertices
+to fail \emph{at this entry time}. This certifies a flip even for tied
+entries. Given $\mathcal F_n$ each event has probability at least
+$q(1-q)^{r-1}$. Each pair has probability at most $q^2$: keep only the
+two successes, which use distinct subtrees. The number of qualifying
+entries has mean at least $1/8$, since $rq\ge1/4$ and $(1-q)^{r-1}\ge1/2$.
+Its second moment is at most $rq+r^2q^2\le1$. Cauchy--Schwarz gives
+conditional flip probability at least $1/64$. For $q>1/4$ the first
+entry alone suffices. The conditional probability of a flip in $I$
+converges to its indicator. Thus almost surely every such mixed interval
+contains a flip.
+
+Conversely, forcing a pivotal switching edge closed gives failure at
+finite depth. That failure persists on the side where the edge is closed,
+since the other finitely many edges do not switch there near the given
+time. Hence each flip belongs to $\partial Z$. Taking all rational
+intervals proves the closure assertion.
+
+Finally suppose graph-wide failure occurs somewhere with positive
+probability. For any fixed open rational interval, stationarity and a
+countable cover by translates give positive probability of such failure
+there. For each $n$ consider the event that somewhere in this interval
+no level-$n$ vertex has an infinite descending path. This is measurable
+by openness of simultaneous failure and testing rational times. These
+events decrease with $n$ and their probabilities have a common positive
+lower bound. Their intersection is a tail event of independent edge
+histories, hence almost sure. We need no common witness time: already
+the event for $n=0$ gives a root failure in the interval. Thus $Z$ has
+empty interior almost surely, as required.
+
+
+\section*{Acknowledgments}
+This work was produced with material assistance from Beyond, a research
+system operated by Nth Research Collective. Beyond assisted with the
+development and checking of the proofs, the literature search and the text.
+The author accepts full responsibility for all mathematical claims and proofs.
+This preprint has not been peer reviewed.
+
+\begin{thebibliography}{HPS}
+\bibitem[HPS]{HPS} O. H\"aggstr\"om, Y. Peres and J. E. Steif.
+\emph{Dynamical percolation}.
+Ann. Inst. H. Poincar\'e Probab. Statist. \textbf{33} (1997), 497--528.
+\bibitem[K]{Khoshnevisan} D. Khoshnevisan.
+\emph{Dynamical percolation on general trees}.
+Probab. Theory Related Fields \textbf{140} (2008), 169--193.
+\bibitem[PSS]{PSS} Y. Peres, O. Schramm and J. E. Steif.
+\emph{Dynamical sensitivity of the infinite cluster in critical percolation}.
+Ann. Inst. H. Poincar\'e Probab. Statist. \textbf{45} (2009), 491--514.
+\end{thebibliography}
+
+\end{document}
