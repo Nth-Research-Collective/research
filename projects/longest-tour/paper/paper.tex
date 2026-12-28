@@ -1,0 +1,236 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,tikz}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title[Maximum TSP in the Euclidean plane]{Maximum TSP in the Euclidean plane is strongly NP-hard}
+\author{Ian D'Ambrosio}
+\hypersetup{pdftitle={Maximum TSP in the Euclidean plane is strongly NP-hard},pdfauthor={Ian D'Ambrosio}}
+\date{December 28, 2026}
+\makeatletter
+\g@addto@macro\@setauthors{\par\smallskip
+  {\normalfont\small Nth Research Collective\par}}
+\makeatother
+\begin{document}
+\begin{abstract}
+In 1999 Fekete asked how hard it is to find a longest tour of points in the Euclidean plane.
+We prove strong NP-hardness, even for distinct integer points with polynomially bounded coordinates.
+The same proof applies to longest Hamiltonian paths with prescribed or free endpoints.
+We represent each vertex of a grid graph by a disk. Every pair intersects, but only grid neighbors touch externally.
+This gives a sharp upper bound on tour length whose gap survives rounding the centers to integer points after scaling.
+\end{abstract}
+\maketitle
+\section{A bound from disks}
+A tour visits each point once and returns to the start. A Hamiltonian path omits the return edge.
+We maximize the sum of Euclidean edge lengths. Crossings are allowed.
+
+\begin{theorem}\label{main}
+Finding a longest tour in the Euclidean plane is strongly NP-hard.
+The same holds for a longest Hamiltonian path, with either two prescribed endpoints or free endpoints.
+In each case the points can be distinct integer pairs with absolute coordinates at most $600001n^5$.
+Here $n$ counts the points for tours and is one more than their number for paths.
+Given also an integer $0<T\le1200000n^6$, it is NP-hard to distinguish
+\[
+  \mathrm{OPT}\ge T+40n\qquad\text{from}\qquad \mathrm{OPT}\le T-40n
+\]
+under the promise that one holds, where $\mathrm{OPT}$ is the maximum length.
+\end{theorem}
+
+Consider two intersecting disks. The distance between their centers is at most the sum of their radii.
+Equality means external tangency.
+\begin{center}
+\begin{tikzpicture}[scale=.83]
+\foreach \x/\d/\lab in {0/2/{Touch: equality},6/1.4/{Overlap: strict loss}}{
+\begin{scope}[shift={(\x,0)}]
+\draw (0,0) circle (1) (\d,0) circle (1);
+\draw[thick] (0,0)--(\d,0);
+\fill (0,0) circle (2pt) (\d,0) circle (2pt);
+\node at (\d/2,-1.4) {\small \lab};
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+If all pairs intersect, every tour of the centers has length at most twice the sum of the radii.
+Indeed, each center has two incident edges. A tour attains the bound exactly when every consecutive pair touches externally.
+
+\section{The question and the reduction}
+Fekete asked in 1999 \cite{DO}, ``What is the complexity of the Maximum TSP for Euclidean distances in the plane?''
+Barvinok, Fekete, Johnson, Tamir, Woeginger and Woodroofe stated Conjecture~30 \cite{BF}:
+``The Maximum TSP for Euclidean distances in the plane is an NP-hard problem.''
+Problem~49 of the Open Problems Project \cite{TOPP} asks:
+``What is the complexity of finding a tour of maximum Euclidean length for a planar point set?''
+Theorem~\ref{main} proves the conjecture and establishes NP-hardness in both questions. We make no claim about membership of the threshold problem in NP.
+
+Fekete proved hardness in Euclidean three-space \cite{F}.
+Barvinok et al.\ \cite{BF} gave polynomial algorithms for fixed polyhedral norms in fixed dimension.
+The Euclidean unit circle is not polygonal. We found no earlier statement of the planar Euclidean hardness result.
+
+We start with a finite set of lattice points. Two vertices are neighbors exactly when they are one unit apart.
+Our disks turn this adjacency test into equality in the length bound.
+For example, the four corners of a unit square give four external contacts, one per side.
+A tour that uses a diagonal loses length. To obtain a path, delete one corner.
+We arrange that its two neighbors have the smallest remaining radii. They cost the least to leave as endpoints.
+
+\begin{center}\small
+\textbf{Parameters}\par
+\renewcommand{\arraystretch}{1.55}
+\begin{tabular}{ll}
+$n$ & grid vertex count after preprocessing \\
+$h=8n,\ \Lambda=4h^2-1$ & parameters for the disk formulas \\
+$L=200n^2$ & scale before rounding \\
+$\beta_i$ & two, except one at $a,b$ for paths \\[3pt]
+$T=\sum\nolimits_{\;i}\beta_i\lfloor LP_i\rfloor-50n$ & threshold over retained vertices
+\end{tabular}
+\medskip
+
+\fbox{\begin{minipage}{.93\linewidth}
+\textbf{Algorithm: Reduction from grid Hamiltonian circuit.}\par
+\textbf{Input:} Lattice vertices and a choice of tour, fixed or free path.\par
+\textbf{Output:} Integer points, threshold and any prescribed endpoints.\par
+1. Apply the rejection tests and substitution. Choose $o$ minimizing $x+y$ (\S\ref{prep}).\par
+2. Compute each center $p_i$ and radius $P_i$ (\S\ref{disk}).\par
+3. For paths remove $o$. Use its neighbors $a,b$ as prescribed ends only in the fixed case (\S\ref{ends}).\par
+4. Return the retained $Lp_i$ rounded to nearest integers, ties down, with $T$ and any prescribed ends (\S\ref{round}).
+\end{minipage}}
+\end{center}
+
+\section{Proof of Theorem~\ref{main}}\label{grid}
+\subsection{Preprocessing}\label{prep}
+Itai, Papadimitriou and Szwarcfiter prove that Hamiltonian circuit in grid graphs is NP-complete \cite[Theorem~2.1]{IPS}.
+Their construction supplies coordinates. Lemma~2.2 embeds the source graph in a rectangle of polynomial area.
+The proof of Theorem~2.1 constructs an induced grid graph at nine times the scale.
+Thus we can start with a list of distinct lattice points and all unit edges.
+
+Reject disconnected graphs, graphs with fewer than four vertices and graphs of minimum degree below two.
+Indeed, a cycle is connected, and in a bipartite grid it needs at least four vertices, each of degree at least two.
+On rejection substitute the union of the corner sets of $[0,1]^2$ and $[1,2]^2$.
+This graph passes all three tests but has no Hamiltonian cycle: deleting the shared corner disconnects it.
+Let $n$ count the vertices after substitution, if any. Each coordinate spans at most $n-1$, by a simple path joining its extremes.
+Choose a vertex $o$ minimizing $x+y$.
+
+\subsection{The disks}\label{disk}
+Turn the grid so that each unit step changes both coordinates by one in absolute value. Set
+\[
+ r_i=(x_i-x_o)+(y_i-y_o)-2n,\qquad c_i=(x_i-x_o)-(y_i-y_o).
+\]
+Then $-2n\le r_i\le-2$ and $|c_i|\le2n$. Both coordinates have the same parity. Color vertex $i$ by $s_i=(-1)^{r_i}$.
+For a pair $i,j$ put $z=r_i-r_j$ and $w=c_i-c_j$.
+The original displacement is $((z+w)/2,(z-w)/2)$, so adjacency means $|z|=|w|=1$.
+
+\begin{lemma}
+There are rational centers $p_i$ and radii $P_i>9$, with coordinates and radii bounded in absolute value by $3000n^3$.
+For distinct vertices the distance $D_{ij}=\|p_i-p_j\|_2$ exceeds both $1$ and $|P_i-P_j|$.
+The loss $P_i+P_j-D_{ij}$ vanishes on grid edges and exceeds $1/(2n)$ otherwise.
+\end{lemma}
+\begin{proof}
+For opposite colors, we want the loss to vanish precisely when two odd squares attain their minimum together.
+We use a signed radius $S_i=s_iP_i$. Its difference across colors gives the sum of the radii in absolute value.
+Set
+\[
+ h=8n,\quad \Lambda=4h^2-1,\quad d_i=h+s_i r_i,\quad t_i=s_i d_i,\quad q_i=s_i h-r_i.
+\]
+To factor the squared distance comparison, specify the sum and difference of $S_i$ and the horizontal coordinate.
+Define $p_i=(X_i,Y_i)$ and $P_i=s_i S_i$ by
+\[
+ S_i+X_i=2\Lambda h^2/t_i,\quad S_i-X_i=2\Lambda c_i^2/t_i-2q_i,\quad Y_i=2\Lambda h c_i/t_i.
+\]
+Here $6n\le d_i\le10n$. With $\Delta f=f_i-f_j$, expansion gives
+\[
+ \Delta(1/t)\Delta(c^2/t)-(\Delta(c/t))^2
+ =\frac{-c_i^2-c_j^2+2c_ic_j}{t_i t_j}.
+\]
+Also $\Delta(1/t)=-\Delta t/(t_it_j)$ and $\Delta t\Delta q=h^2(s_i-s_j)^2-z^2$.
+Multiply the differences of the first two defining equations and subtract $(\Delta Y)^2$. This gives
+\[
+ (\Delta S)^2-D_{ij}^2=\frac{4\Lambda h^2}{t_it_j}
+ \left[h^2(s_i-s_j)^2-z^2-\Lambda w^2\right].
+\]
+For size estimates put $H_i=\Lambda h^2/d_i$ and $u_i=c_i^2/h^2-(h^2-r_i^2)/(\Lambda h^2)$. Solving gives
+\[
+ p_i=s_iH_i(1-u_i,2c_i/h),\qquad P_i=H_i(1+u_i).
+\]
+Both terms in the difference defining $u_i$ lie in $[0,1/16]$.
+Also $|2c_i/h|\le1/2$ and $10<H_i\le(256\cdot64/6)n^3$.
+Multiplication by $15/16$ and $17/16$ gives the stated size bounds.
+Write $A=H_i+H_j$. Then $|H_i-H_j|/A=|d_i-d_j|/(d_i+d_j)\le1/4$.
+
+For opposite colors the horizontal distance is at least $15A/16$, whereas $|P_i-P_j|\le5A/16$.
+Now $t_it_j=-d_id_j$. The choice $4h^2=1+\Lambda$ gives
+\[
+ (P_i+P_j)^2-D_{ij}^2=\frac{4\Lambda h^2}{d_id_j}
+ \left[(z^2-1)+\Lambda(w^2-1)\right].
+\]
+Both differences $z,w$ are odd. The bracket is zero on edges and at least eight otherwise.
+Thus $D_{ij}\le P_i+P_j$. Divide by $P_i+P_j+D_{ij}\le 2(17/16)A<3A$.
+The loss on nonedges is at least $32/[3(d_i+d_j)]\ge32/(60n)>1/(2n)$.
+
+For equal colors the horizontal and vertical distances are at most $5A/16$ and $A/2$.
+Their sum is at most $13A/16$, leaving a loss of at least $2A/16>1/(2n)$.
+Finally
+\[
+ D_{ij}^2-(P_i-P_j)^2=\frac{4\Lambda h^2}{d_id_j}(z^2+\Lambda w^2)
+ \ge 4\Lambda\cdot64/100>1,
+\]
+since the integer pair $(z,w)$ is nonzero. This excludes containment and proves separation.
+\end{proof}
+
+\subsection{Choosing the endpoints}\label{ends}
+For tours retain every center. For paths delete $o$ after constructing the disks.
+Minimality of $x_o+y_o$ excludes both negative steps. Minimum degree forces both positive steps, to neighbors $a,b$.
+Prescribe these two ends in the fixed case. Removing $o$ from a Hamiltonian grid cycle gives a spanning grid path from $a$ to $b$.
+Reinserting $o$ between the ends closes any such path.
+
+\begin{lemma}
+The radii at $a,b$ are equal. Every other remaining radius exceeds theirs by more than one.
+\end{lemma}
+\begin{proof}
+The two positive steps give $r=-2n+1$ and $c=\pm1$.
+The largest denominator is $d_a=d_b=h+2n-1$: positive signs give $d<h$, and negative signs require odd $r$.
+Write $P_i=\Lambda(h^2+c_i^2)/d_i+d_i-2h$.
+Any other vertex with that denominator has the same $r$ but $|c_i|\ge3$ by parity and injectivity.
+Its excess is at least $8\Lambda/d_a>1$. For smaller denominators the excess is at least
+\[
+ (d_a-d_i)\left(\frac{\Lambda h^2}{d_id_a}-1\right)-\frac{\Lambda}{d_a}
+ \ge \Lambda\left(\frac{64}{100}-\frac1{6n}\right)-1>1,
+\]
+since $d_a-d_i\ge1$ and $n\ge4$.
+\end{proof}
+
+\subsection{Rounding and the threshold}\label{round}
+Give each retained vertex weight $\beta_i=2$, except that for paths $\beta_a=\beta_b=1$. Put $B=\sum_i\beta_iP_i$.
+Sum the losses over consecutive pairs, including closure only for cycles. Each radius enters as many times as the vertex degree.
+Thus $B$ minus the length equals this sum for tours. For paths with ends $s,t$ add $P_s+P_t-P_a-P_b$ to the sum.
+This correction vanishes for the intended endpoints and exceeds one otherwise.
+Hence an order using only grid edges and the intended ends attains $B$. Every other order scores less than $B-1/(2n)$.
+
+Multiply coordinates by $L=200n^2$ and round to nearest integers, breaking ties downward.
+Each center moves at most $1/\sqrt2$, so separation greater than $L$ before rounding ensures distinct points.
+Each edge length changes by less than two, hence each score by less than $2n$. Use the integer threshold
+\[
+ T=\sum_i\beta_i\lfloor LP_i\rfloor-50n.
+\]
+Since $\sum_i\beta_i\le2n$, we have $LB-52n<T\le LB-50n$.
+The intended orders now score at least $LB-2n\ge T+48n$.
+All others score below $LB-100n+2n<T-46n$.
+Thus an optimal permutation decides grid Hamiltonicity by checking only adjacency and, for paths, endpoints.
+No comparison of radical sums is needed.
+
+The coordinate bound is $600000n^5+1/2\le600001n^5$.
+The inequality $B>9$ ensures positivity of $T$, and $T\le 2nL\cdot3000n^3=1200000n^6$.
+After translation each rational expression for a single disk uses a constant number of operations on integers of $O(\log n)$ bits.
+We never compute $B$: we sum integers after taking floors. The output has polynomial size even in unary.
+\hfill$\square$
+
+\section*{Acknowledgments}
+This work was produced with material assistance from Beyond, a research system operated by Nth Research Collective.
+Beyond assisted with the construction, the development and checking of the proofs, the literature search and the text.
+The author accepts full responsibility for all mathematical claims and proofs. This preprint has not been peer reviewed.
+
+\begin{thebibliography}{9}
+\bibitem{BF} A. Barvinok, S. P. Fekete, D. S. Johnson, A. Tamir, G. J. Woeginger and R. Woodroofe,
+\emph{The geometric maximum traveling salesman problem}, J. ACM 50 (2003), 641--664. \href{https://arxiv.org/abs/cs/0204024v2}{arXiv:cs/0204024v2}.
+\bibitem{DO} E. D. Demaine and J. O'Rourke, \emph{Computational Geometry Column 37}, 1999. \href{https://arxiv.org/abs/cs/9908007}{arXiv:cs/9908007}.
+\bibitem{F} S. P. Fekete, \emph{Simplicity and hardness of the maximum traveling salesman problem under geometric distances}, SODA, 1999.
+\bibitem{IPS} A. Itai, C. H. Papadimitriou and J. L. Szwarcfiter, \emph{Hamilton paths in grid graphs}, SIAM J. Comput. 11 (1982), 676--686.
+\bibitem{TOPP} The Open Problems Project, \emph{Problem 49: Planar Euclidean Maximum TSP}, 2003. \url{https://topp.openproblem.net/p49}.
+\end{thebibliography}
+\end{document}

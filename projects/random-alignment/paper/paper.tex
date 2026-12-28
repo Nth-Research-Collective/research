@@ -1,0 +1,1118 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\DeclareMathOperator{\Var}{Var}
+\title[Fluctuations of common subsequences]{Linear variance and point masses for longest common subsequences of two iid words with the same finite law}
+\author{Ian D'Ambrosio}
+\hypersetup{pdfauthor={Ian D'Ambrosio},pdftitle={Linear variance and point masses for longest common subsequences of two iid words with the same finite law}}
+\date{December 27, 2026}
+\makeatletter
+\let\standardauthors\@setauthors
+\renewcommand{\@setauthors}{\standardauthors
+  \begingroup\centering\small Nth Research Collective\par\endgroup}
+\makeatother
+\begin{document}
+\begin{abstract}
+For two independent words of length $n$ with iid letters of any common
+nondegenerate finite law, the longest common subsequence length has
+variance of order $n$ and largest point mass of order $n^{-1/2}$.
+The same holds for unit edit distance. Deng recently claimed linear
+variance for fair binary words. We extend his method to general common laws.
+We bound the probability of every interval of width $w$ by
+$C(1+w)/\sqrt n$, also for the conditional mean given either word.
+The proof compares the score before and after inserting a constant run
+in place of a random block. We control failures of this comparison
+on a neighborhood of the score event itself.
+\end{abstract}
+\maketitle
+
+\section{What can one score value weigh?}
+Suppose the two words consist of independent fair coin tosses.
+How likely is it that their longest common subsequence has exactly
+the length we predict before seeing either word? A linear variance
+does not answer this question. Two values a distance $\sqrt n$ apart
+can share all the mass. We show that even the best guess succeeds
+only with probability of order $1/\sqrt n$.
+
+Deng~\cite{Deng} claims linear variance for equal-length fair binary
+words, including the variance of the conditional mean given one word.
+We build on his block replacements and comparison of competing alignments.
+We treat arbitrary common laws and bound the mass of short intervals.
+Xu~\cite{Xu} studies the boundary of the length range for uniform letters
+and claims the quadratic deficit coefficient $(s+1)/(4(s-1))$ and the
+Bukh--Dong conjecture~\cite[p.~2]{BD}. We make no claim to either result.
+Our estimates stay strictly inside that range.
+
+Let $X$ and $Y$ have lengths $m$ and $n$. All $N=m+n$ letters are
+independent with law $\mu$ on its support $\mathcal A$ of size $2\le s<\infty$.
+Fix $0\le\beta<1$ and a compact interval $K\subset(1/s,s)$.
+Assume $n/m\in K$. An alignment pairs positions in strictly increasing
+order in both words. A pair scores one for equality and $\beta$ otherwise.
+Unpaired positions score zero. Write $F=F(X,Y)$ for the maximum total.
+
+\begin{theorem}\label{thm:main}
+For each $Z\in\{F,\E(F\mid X),\E(F\mid Y)\}$ and every $w\ge0$,
+\begin{equation}\label{eq:interval}
+ Q_Z(w):=\sup_{z\in\mathbb R}\Prob\{z\le Z\le z+w\}
+ \le C(1+w)N^{-1/2}.
+\end{equation}
+For every fixed $q>0$, as $N\to\infty$,
+\[
+ \E|Z-\E Z|^q\asymp_q N^{q/2}.
+\]
+For the longest common subsequence length and the unit edit distance,
+each denoted in turn by $L$, we have
+\[
+ \Var L\asymp N,\qquad \max_{j\in\mathbb Z}\Prob\{L=j\}\asymp N^{-1/2}.
+\]
+Constants can depend on $\mu,\beta,K$.
+\end{theorem}
+
+At $\beta=0$ the matching pairs alone give a common subsequence.
+For unit insertion and deletion costs and substitution cost $c>0$,
+take $c'=\min(c,2)$ and $\beta=1-c'/2$. The edit distance equals $N-2F$.
+Indeed an alignment with $u$ equal and $v$ unequal pairs costs
+$N-2(u+v)+c'v$, using deletion and insertion instead of any substitution
+that costs more than two.
+Conversely the original letters that survive an edit script give ordered
+pairs. Each unequal survivor needs a substitution, and each unpaired
+position needs a deletion or insertion. Thus minimizing the cost gives the identity.
+Unit edit distance corresponds to $\beta=1/2$.
+The case of different letter laws remains open here.
+
+\begin{theorem}\label{thm:probe}
+Fix $0<\delta\le1$. There are $a,b>0$ such that for all sufficiently
+large $N$, any randomized adaptive estimate $T$ with
+$\Prob\{|F-T|\le a\sqrt N\}\ge\delta$ needs at least $bN$ expected
+letter probes in each word, even with the other word given for free.
+The algorithm learns letters of the charged word only by querying positions.
+Computation is free. The probability and expectation include the independent random tape.
+\end{theorem}
+
+Thus error $o(\sqrt N)$ at fixed positive success probability requires
+linear expected work in letter probes. Reading both words suffices.
+
+\subsection{Earlier results and the proof strategy}
+For equal lengths write $L_n$ for the longest common subsequence length.
+Steele~\cite[p.~731]{St} attributes a prediction of variance $o(n^{2/3})$
+to the simulations of Chv\'atal and Sankoff. We follow the fair binary
+interpretation in Lember and Matzinger~\cite{LM}. This account relies on
+those later reports. We could not check the original 1975 wording.
+Steele~\cite[p.~732]{St} writes that ``it is proved that
+$\operatorname{Var} L_n=O(n)$.'' His Corollary~1 permits iid pairs
+of observations. Steele~\cite{St86} later sharpened the bound.
+Waterman~\cite[p.~385]{Wa} discusses three simulations, including
+binary letters with $0<\Prob(A)=1-\Prob(B)<1$. He writes:
+``Certainly $\operatorname{Var}(S_n)$ looks linear in $n$ for all three cases.''
+This observation differs from a conjecture quantified over all common laws.
+
+Houdr\'e and I\c{s}lak~\cite{HI} assume a linear variance lower bound
+in their central limit theorem for LCS. Lember, Matzinger and Torres~\cite{LMT}
+give a general method for lower bounds based on the gain from a random change.
+Lember and Matzinger~\cite{LM} proved linear variance for sufficiently
+biased binary words. Houdr\'e and Ma~\cite{Ma} obtained moment lower
+bounds for finite laws with one sufficiently dominant letter.
+Gong, Houdr\'e and Lember~\cite{GHL} treated generalized moments,
+including biased binary words. For fair bits Houdr\'e and Matzinger~\cite{HM}
+proved linear variance with one match weight sufficiently larger than
+the other. That score differs from the ordinary subsequence length.
+Special unequal laws also admit results, including the extra-letter
+models of Bonetto and Matzinger~\cite{BM} and Houdr\'e and Liu~\cite{HL}.
+
+Among the works we examined, we found no earlier statement of the
+interval estimate in this generality.
+The proof uses Deng's comparisons of competing paths and repeated visits
+to columns. The extra requirement is to control failures on the scale of
+the event being measured. Section~2 reduces both theorems to a single
+block replacement estimate. Section~3 bounds the cost of changing the
+block length. Section~4 constructs a pair of words with an unusually high
+score but little mutual information. Section~5 uses that pair to limit
+the number of possible starting positions opposite the block. Section~6
+projects away the letters at each such position before testing for a defect.
+
+\section{From a local change to an interval bound}
+Choose a least likely letter $a_*$ and put $p=\mu(a_*)$.
+For each $0\le i\le m-t$, replace $X_{i+1},\ldots,X_{i+t}$ by $a_*^t$.
+Call this operation planting. A subscript $i$ on a statistic denotes
+its value after planting. For example, at $\beta=0$, planting $00$ at
+$i=1$ in $X=Y=0110$ lowers the score from four to two.
+For $X=Y=0000$ the same operation changes nothing.
+We must allow failures even on events that force all the letters.
+
+Write $E^{[r]}$ for the set of input pairs within total unit edit
+distance $r$ of some pair in $E$, keeping the original lengths at the
+two endpoints. Each edit changes $F$ by at most one: discard a pair
+using the affected letter if necessary. The same bound holds for
+the conditional means at fixed lengths by averaging over the other word.
+
+\begin{proposition}[Planting]\label{prop:plant}
+There are $0<\kappa\le1$, $A<\infty$ and $\epsilon_t\to0$ such that,
+with $M=m-t+1$ and $b_i=\ind_{\{F-F_i<\kappa t\}}$,
+\begin{equation}\label{eq:plant}
+ \frac1M\E\left[\ind_E\sum_i b_i\right]
+ \le \epsilon_t\Prob(E^{[At]})+O_t(N^{-1}).
+\end{equation}
+This holds for every event $E$, for all sufficiently large integers $t$
+and then all sufficiently large $N$ depending on $t$.
+\end{proposition}
+
+The enlargement matters. A bound with just $\epsilon_t$ in place of
+the first term gives a fixed error, larger than the atoms we seek to bound.
+Instead, we will cover the enlarged score interval by a fixed number
+of intervals of the original width.
+
+For any bounded statistic $W$, planting gives the original law conditional
+on the indicated run. Consequently
+\begin{equation}\label{eq:identity}
+ \E\sum_i(W-W_i)=\E[WH],\qquad
+ H=\sum_i\left(1-p^{-t}\ind_{\{X_{i+1}\cdots X_{i+t}=a_*^t\}}\right).
+\end{equation}
+The summands have mean zero, second moment $p^{-t}-1$, and zero covariance
+at separations at least $t$. Thus $\E H^2\le 2tMp^{-t}$ by Cauchy--Schwarz.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} given Proposition~\ref{prop:plant}]
+Take $Z=F$ or $Z=\E(F\mid X)$ and put $e_i=b_i$ or $e_i=\E(b_i\mid X)$,
+respectively. Averaging over the same $Y$ before and after planting gives
+\[
+ |Z-Z_i|\le t,\qquad Z-Z_i\ge\kappa t-2te_i.
+\]
+For an interval $I=[z,z+w]$ let $I_r=[z-r,z+w+r]$.
+Let $R(x)$ be the length of $I_t\cap(-\infty,x]$. On $I$ the entire
+displacement lies in the region of slope one. Outside $I_{2t}$ it
+does not affect $R$. Monotonicity and unit Lipschitz continuity give
+\[
+ R(Z)-R(Z_i)\ge\kappa t\ind_{\{Z\in I\}}-2te_i\ind_{\{Z\in I_{2t}\}}.
+\]
+In expectation against the last indicator, $e_i$ can be replaced by $b_i$:
+in the projection case the indicator depends only on $X$.
+Apply \eqref{eq:identity} to $R(Z)$ and \eqref{eq:plant} to $\{Z\in I_{2t}\}$.
+Since $M\asymp N$ for fixed $t$ and large $N$, division by $Mt$ yields
+\[
+ \kappa Q_Z(w)\le C_t(w+2t)N^{-1/2}
+ +2\epsilon_t Q_Z(w+2(A+2)t)+O_t(N^{-1}).
+\]
+Set $w=t$. At most $\lceil 2A+5\rceil$ intervals of width $t$ cover
+the longer interval. Fix $t$ so that twice this number times $\epsilon_t$
+is less than $\kappa/2$. Absorption gives $Q_Z(t)=O(N^{-1/2})$.
+At most $1+w/t$ intervals of width $t$ suffice for general $w$, including zero.
+Swap the words and invert the ratio interval for $\E(F\mid Y)$.
+Increase the constant to cover bounded $N$.
+
+For small fixed $c>0$, \eqref{eq:interval} leaves at least half the mass
+outside $[\E Z-c\sqrt N,\E Z+c\sqrt N]$ for large $N$.
+This proves the moment lower bounds. For the upper bounds expose the
+letters successively. Each conditional expectation increment has conditional
+mean zero and lies in an interval of length at most one by letter sensitivity.
+Its conditional log moment generating function has second derivative at most
+$1/4$: this derivative is the variance under exponential tilting, bounded
+by the mean square distance from the interval midpoint.
+Integrating twice from zero and iterating gives
+$\E\exp(\lambda(Z-\E Z))\le\exp(N\lambda^2/8)$.
+Markov's inequality with $\lambda=\pm4u/N$ gives a two-sided tail
+$2\exp(-2u^2/N)$ for deviations at least $u>0$.
+Integrating against $qu^{q-1}\,du$ proves the upper bounds.
+For either integer score, an interval of length $O(\sqrt N)$ therefore
+carries at least half the mass. One integer carries $\gg N^{-1/2}$,
+and \eqref{eq:interval} at zero gives the opposite bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:probe} given Proposition~\ref{prop:plant}]
+Give $Y$ for free. Write $D_i$ for the indicator that the algorithm
+reads any position in block $i$ and $Q$ for the number of probes in $X$.
+Fix the tape. The decision to enter block $i$ does not depend on its
+contents before the first such probe. Hence planting preserves $D_i$,
+and preserves $T$ if $D_i=0$.
+
+Use the ramp above for $I=[-w,w]$. Apply the individual identities in
+\eqref{eq:identity} to $(1-D_i)R(F-T)$ and sum them.
+On the right only untouched blocks contribute to $H$. Conditional on
+the tape, $Y$ and the transcript, all unread letters remain independent
+with law $\mu$, since only the answers at read positions constrain the input.
+The same second moment bound applies to this restricted sum, even though
+the ramp need not be fixed. On the left at most $tQ$ blocks are touched.
+Use the ramp inequality on untouched blocks, discard the restriction
+on the error term, and apply \eqref{eq:plant} to the whole space.
+After averaging over the tape we obtain
+\[
+ \kappa\Prob\{|F-T|\le w\}\le C_t(w+t)N^{-1/2}
+ +\kappa t\E Q/M+2\epsilon_t+O_t(N^{-1}).
+\]
+First fix $t$ so that $2\epsilon_t<\kappa\delta/4$.
+Then choose $a>0$ so small that at $w=a\sqrt N$ the first term is
+below $\kappa\delta/3$ for large $N$. The claim follows since $M\asymp N$.
+Interchange the words and take the smaller constants for the two bounds.
+\end{proof}
+\section{The cost of changing a block length}
+An alignment is a lattice path from $(0,0)$ to $(m,n)$ with unit
+horizontal, vertical and northeast steps. Only northeast steps score.
+Planting can change the optimal path. In particular, the path can
+choose how much of $Y$ to use against the constant run.
+We first rule out very short and very long pieces by comparing the
+value of a fresh block at three lengths. For intermediate lengths we
+will need to count possible starting rows.
+
+\subsection{The shape of the mean}
+Write $M(x,y)$ for the expected score at integer lengths $x,y$.
+This two-argument notation is distinct from the number $M$ of starts.
+Concatenation gives superadditivity. Thus for integers $x,y\ge0$,
+\[
+ G(x,y)=\lim_{j\to\infty}j^{-1}M(jx,jy)
+ =\sup_{j\ge1}j^{-1}M(jx,jy).
+\]
+Indeed, tile a large multiple by copies of any fixed multiple and
+discard the remainder. Taking subsequences gives integer homogeneity,
+so division extends $G$ to rational points. Both $M$ and $G$ are
+nondecreasing and separately 1-Lipschitz by deletion of letters.
+Thus $G$ extends continuously to the closed quadrant. Homogeneity and
+superadditivity imply concavity. Uniformly as $x+y\to\infty$,
+\begin{equation}\label{eq:shape}
+ M(x,y)=G(x,y)+o(x+y).
+\end{equation}
+To see this, take a finite rational net on $x+y=1$. Approximate each
+integer pair by the largest integer multiple of the nearest net ray's
+primitive vector with total length at most $x+y$. The relative $\ell^1$
+error is at most the mesh plus the largest denominator divided by $x+y$.
+Apply convergence on these finitely many rays, then shrink the mesh.
+
+\begin{lemma}\label{lem:edge}
+We have $G(1,r)=\min(1,r)$ outside $(1/s,s)$ and strict inequality
+inside. Moreover $1-G(1,s-z)=o(z)$ as $z\downarrow0$.
+\end{lemma}
+\begin{proof}
+Greedily match successive letters of the first word in an infinite second
+word. The waiting times are independent copies of $T$, geometric with
+parameter $\mu(a)$ given target $a$, counting the success. Indeed the
+unread letters remain fresh after each match. Thus $\E T=s$ and $T$
+has finite variance. For $r>s$ the whole word fits with probability
+tending to one by Chebyshev's inequality. Use continuity and symmetry.
+
+If $1\le r\le s-\eta$ for fixed $\eta>0$, a score at least
+$(1-\varepsilon)m$ requires at least $m-j$ exact matches, where
+$j=\lfloor\varepsilon m/(1-\beta)\rfloor$. For any fixed $m-j$
+positions greedy matching uses the least possible length. The probability
+that they fit is at most
+$\exp(urm)(\E e^{-uT})^{m-j}$ for $u>0$.
+Since $\log\E e^{-uT}=-su+O(u^2)$, first choose $u$ small, then
+$\varepsilon$ small. The resulting exponential decay dominates
+$\binom mj\le(em/j)^j$ (one choice for $j=0$). This proves the strict
+gap, also for smaller ratios by symmetry.
+
+For tangency, take distinct letters $a,b$. Greedily embed successive
+blocks of $k+1$ letters with one exception. When the target is $ab^k$
+and the next $k$ stream letters are $b^k$, skip $a$ and consume only
+those $k$ letters. The test never looks past the consumed stream,
+since ordinary matching consumes at least $k+1$ letters. Hence successive
+blocks have independent, identically distributed costs and rewards.
+On this exception ordinary consumption has conditional mean
+$k+1/\mu(a)+k/\mu(b)$. If the exception has probability $P_k$,
+the mean saving per target letter is
+\[
+ z_k=P_k\frac{1/\mu(a)+k/\mu(b)}{k+1}\ge P_k>0.
+\]
+The loss per letter is $P_k/(k+1)$. At any ratio above $s-z_k$ the
+blocks fit with probability tending to one by the same variance argument.
+Continuity gives $1-G(1,s-z_k)\le z_k/(k+1)$.
+Convexity bounds the deficit divided by $z$ by $1/(k+1)$ throughout
+$0<z\le z_k$. Let $k$ increase.
+\end{proof}
+
+Enlarge $K$ slightly within $(1/s,s)$ to allow bounded changes of length.
+At each such slope take a linear upper support $L(x,y)=ux+vy$ to $G$.
+Indeed the concave function $G(1,r)$ has a supporting line there:
+every left secant slope dominates every right secant slope. Homogeneity
+gives $L$. Coordinate increments of either sign put $u,v$ in $[0,1]$.
+Strict deficit excludes one, and testing $(1,s)$ and $(s,1)$ excludes
+zero. No such plane touches at $(1,s)$: moving inward lowers the plane
+by $vz$ but lowers $G$ by $o(z)$. Symmetry excludes $(s,1)$ and beyond
+these rays the excess increases. On $x+y=1$ the supports and their
+contact points form a compact family by continuity. Thus there are
+a compact interval $I\subset(1/s,s)$ and $c>0$ such that
+\begin{equation}\label{eq:off}
+ L(x,y)-G(x,y)\ge c(x+y)\qquad(y/x\notin I),
+\end{equation}
+including the axes away from the origin. On any compact interior slope
+interval the same compactness bounds both coefficients away from zero and one.
+
+\subsection{Sampling an optimal path}
+Let $W_q$ denote a fresh word of length $q$ and set $f_q(V)=\E F(W_q,V)$
+for a fixed word $V$. Fix a deterministic choice of optimal path for
+each input. Cut it at first visits to columns, with the actual endpoints
+at the ends of the path. Last visits work as well.
+
+\begin{lemma}\label{lem:sample}
+Fix $\rho,\xi>0$. For sufficiently large $k$ and then sufficiently large
+$N$, except with probability $O_k(e^{-c_kN})$, the following holds.
+For all but $\rho N$ starts of blocks $U$ of length $a\in[k/2,2k]$
+in $X$, with $a$ fixed, the corresponding piece $V$ of $Y$ has length
+$v$ satisfying
+\[
+ v/a\in I,\quad |F(U,V)-G(a,v)|\le\xi k,\quad
+ |f_k(V)-G(k,v)|\le\xi k.
+\]
+\end{lemma}
+\begin{proof}
+Fix an offset modulo $a$. Partition $X$ into full blocks at that offset
+and at most two shorter ends. For every ordered partition of $Y$ into
+the same number of pieces, allowing empty pieces, sum the absolute
+errors in the two comparisons separately. Include the ends in the first
+sum with their actual lengths, and omit them in the second.
+For either comparison the sum of absolute mean biases is $o_k(1)N+O(k)$
+by \eqref{eq:shape}, since all full first lengths are at least $k/2$.
+Even if an end uses nearly all of $Y$, both its score and its shape
+are bounded by its first length.
+For any fixed signs the signed sum of centered errors has unit letter
+sensitivity by disjointness. The exponential bound in the proof of
+Theorem~\ref{thm:main} therefore applies. For $b$ pieces the number of
+choices of partition and signs is at most
+$2^b\binom{n+b-1}{b-1}=\exp(O(N\log(2k)/k))$ for $N$ large relative to $k$.
+Maximizing over signs gives absolute errors. Thus for any fixed $\zeta>0$
+both sums are at most $\zeta N$ simultaneously for all offsets and partitions,
+except with exponentially small probability, for large $k$ then large $N$.
+Also $|F-G(m,n)|\le\zeta N$ with the same qualification.
+
+On an optimal path each piece is optimal between its endpoints. Hence
+the sum of the support excesses is at most $2\zeta N$ since $L(m,n)=G(m,n)$.
+By \eqref{eq:off} at most $2\zeta N/(ca)$ full blocks per offset have
+slopes outside $I$. At most $2\zeta N/(\xi k)$ fail either accuracy test.
+Sum over the $a$ offsets and choose $\zeta$ small enough.
+\end{proof}
+
+\subsection{Prices with a local error term}
+For the block of length $k$ starting after position $i$, let $B_q$ be
+the mean full score after replacing that block by $W_q$, keeping the
+exterior and $Y$ fixed. Suppress the index $i$. Choose $\gamma\in(0,1/10)$
+so support coefficients lie in $[5\gamma,1-5\gamma]$ on a slightly
+larger compact interval than $I$. Put
+\[
+ d=\lfloor\delta k\rfloor,\quad h=k-d,\quad l=k+d,\quad
+ r_-=1/s+\delta^2,\qquad r_+=s-\delta^2.
+\]
+Choose $\delta>0$ small enough that $v/h\in I$ or $v/l\in I$ implies
+that $v/k$ lies in the larger interval. There the upper support at
+$(k,v)$ gives
+\[
+ G(h,v)-G(k,v)\le-5\gamma d,\qquad
+ G(l,v)-G(k,v)\le(1-5\gamma)d.
+\]
+We can also require, for all large $k$,
+\begin{equation}\label{eq:ends}
+ G(h,v)\ge v-\gamma d\quad(v\le r_-k),\qquad
+ G(l,v)\ge l-\gamma d\quad(v\ge\lfloor r_+k\rfloor).
+\end{equation}
+Indeed at the respective endpoints the ratios $h/v$ and $v/l$ differ
+from $s$ by $O(\delta+1/k)$. By Lemma~\ref{lem:edge} the deficits
+are $o(\delta)k$ as $\delta\downarrow0$ with $k\ge\delta^{-2}$.
+Use unit sensitivity in the first case and monotonicity in the second.
+
+\begin{lemma}\label{lem:price}
+Call a start bad if either inequality fails:
+\[
+ B_h\le F-3\gamma d,\qquad B_l\le F+(1-3\gamma)d.
+\]
+For any fixed $\tau>0$ also count starts with $|B_k-F|>\tau k$.
+If $D$ counts the union, then for every event $E$,
+\[
+ N^{-1}\E[\ind_E D]\le o_k(1)\Prob(E^{[3k]})+O_k(e^{-c_k N})
+\]
+for large $k$ and then sufficiently large $N$.
+\end{lemma}
+\begin{proof}
+For $a=h,l$ use the optimal path on the replaced input. On the piece
+$V$ across $W_a$ one can substitute an optimal alignment with $W_k$,
+keeping the rest. Thus the replaced score minus $B_k$ is at most
+$F(W_a,V)-f_k(V)$. Apply Lemma~\ref{lem:sample} with $2\xi k\le\gamma d/2$,
+choosing fixed $\xi$ small. On a successful start the upper bound is
+at most the corresponding support bound plus $\gamma d/2$. Otherwise
+it is at most $2k$. If the conditional failure probability given the
+exterior and $Y$ is at most $\gamma d/(8k)$, averaging costs at most
+$3\gamma d/8$ more. Hence $B_h-B_k\le-4\gamma d$ or
+$B_l-B_k\le(1-4\gamma)d$, respectively.
+
+Multiply each conditional failure probability by $\ind_E$ and integrate.
+On $E$ the replaced input lies within $2k$ edits of $E$ at lengths
+$(m-k+a,n)$. Drop the original event in favor of this common set.
+Each replaced input has the product law at these lengths, and the possible
+starts are the same since $(m-k+a)-a=m-k$. Thus summing counts failures
+on a single product input. By Lemma~\ref{lem:sample} the normalized sum
+is at most $2\rho$ times the probability of the common set plus an
+exponentially small error. Delete or append $d$ terminal letters in the
+first word, using fresh letters for appending. This restores the original
+law and sends the set into $E^{[3k]}$. Divide by $\gamma d/(8k)$, bounded
+away from zero. Since $\rho$ was arbitrary this gives the required vanishing
+coefficient (choose successively smaller fixed $\rho$ as $k$ increases).
+
+Finally, conditional on the exterior and $Y$, the probability that
+$|F-B_k|>\min(\gamma d,\tau k)$ is exponentially small in $k$ by
+the letter exposure bound. Restrict to exteriors admitting some completion
+in $E$. Every completion then belongs to $E^{[k]}$. This supplies the
+remaining error and proves both prices.
+\end{proof}
+Here is how to use the prices. Suppose a path scores at least $F-u$
+and spends a piece $V$ of length $v$ against the block, earning $S$ there.
+Keeping the exterior gives
+\begin{equation}\label{eq:replace}
+ B_q\ge F-u-S+f_q(V).
+\end{equation}
+Suppose both prices hold, $u\le\gamma d/2$, and
+$f_q(V)\ge G(q,v)-\gamma d/2$ for $q=h,l$.
+Then $v/k\in J:=[r_-,r_+]$. Indeed for $v<r_-k$ use $S\le v$
+and \eqref{eq:ends} to get $B_h\ge F-2\gamma d$.
+For $v>r_+k$ use $S\le k$ to get $B_l\ge F+(1-2\gamma)d$.
+Both contradict the prices.
+
+\section{A small dependence that increases the score}
+The next question concerns a single rectangle. Can two words have
+their prescribed product laws, carry very little information about each
+other, yet score well above the independent mean? We use Deng's
+canonical path and nested thinning construction~\cite{Deng}.
+First copy pieces of the second word into the first along an optimal
+path. We hide the locations by selecting copies in successively larger
+groups. Finally we restore the exact length and law of the first word.
+
+Use natural logarithms. Write $H$ for entropy, $D(P\Vert Q)$ for
+$\sum P\log(P/Q)$ and $I(U;V)$ for the divergence from the product
+of the marginal laws. We use the chain rule, obtained by factoring joint
+probabilities into conditional probabilities. Divergence is nonnegative
+by $\log x\le x-1$. Thus a common random operation cannot increase
+divergence: adjoining the output leaves divergence unchanged and dropping
+the input subtracts a nonnegative conditional divergence.
+
+\begin{lemma}\label{lem:couple}
+Given $\eta>0$, there is an arbitrarily small fixed $g>0$ such that
+for all sufficiently large $k$ and $v/k\in J$ there is a pair $(U,V)$
+with respective laws $\mu^k,\mu^v$ satisfying
+\[
+ I(U;V)\le\eta gk,\qquad
+ \Prob\{F(U,V)<G(k,v)+4gk\}\le e^{-c k}
+\]
+for some $c>0$ independent of the lengths.
+\end{lemma}
+
+\subsection{Edits that preserve the chosen path}
+For the construction let $m,n$ denote auxiliary lengths with $n/m$
+in a fixed slightly larger compact interior interval than $J$.
+All preceding shape and sampling arguments apply on this interval.
+Start with independent product words. Choose the lexicographically first
+optimal path with diagonal before horizontal before vertical.
+Every subpath inherits this rule by substitution. A vertical followed
+by a horizontal is impossible, since one diagonal does at least as well.
+Equal facing letters force a diagonal: move the first pair involving
+either letter to the two facing letters, or add the pair if neither is used.
+
+Three operations preserve this choice, with the indicated change of steps.
+\begin{enumerate}
+\item Erase a horizontal step and its first-word letter. Any competing
+path lifts by inserting the horizontal at first arrival in that column.
+The chosen horizontal was at first arrival since no vertical preceded it.
+The lift preserves the first differing step and the score.
+\item Correct a mismatch by changing its first-word letter. The chosen
+path gains $1-\beta$, the maximum gain of any path. A competitor that
+ties must already have tied before the change.
+\item Convert the first vertical of a run to a match by inserting
+the corresponding letter into the first word. The score rises by one.
+Every new optimum must match the inserted letter, since deleting it
+otherwise loses less than one. Project its match to a vertical.
+An earlier competitor would project to an earlier optimum: before the
+insertion vertex neither path has consumed the new letter along a common
+prefix, and the vertex is the first visit to its column. At that vertex
+the proposed diagonal comes first. A later difference follows the same
+match in both paths and survives projection.
+\end{enumerate}
+
+Set aside the initial and terminal horizontal runs. Each of the $n$
+remaining cells consists of a step consuming one letter of $Y$ and all
+following horizontal steps up to the next cell. Partition the cells into
+blocks of $B$ cells, with $B\mid n$. Write $a$ for a block's first-word
+length and $S$ for its score. If $a>0$ there is a diagonal, since a
+vertical cannot precede a horizontal. Let $j$ count initial verticals
+before that diagonal. To copy the block, erase its horizontals, correct
+its mismatches and convert all verticals after its first diagonal from
+left to right. Each conversion begins a run. The new first piece is
+the last $B-j$ letters of the second piece and earns $B-j$.
+Leave empty first pieces unchanged, setting $j=0$ for these.
+No original diagonal disappears. The two end runs remain unchanged,
+and the chosen path of the output recovers the edited pieces by counting
+cells, even when adjacent blocks were copied.
+
+Two estimates explain the gain. At each fixed block index,
+\[
+ \E j\le\sum_{q\ge1}s(1-p)^q<\infty,
+\]
+since the first $q$ second-word letters must miss some letter if $j\ge q$.
+Also for all large $B$ and then large $n$,
+\begin{equation}\label{eq:spare}
+ \E\sum_{\rm blocks}(\min(a,B)-S)\ge c_* n
+\end{equation}
+with $c_*>0$ independent of $B$. Indeed apply the partition argument
+of Lemma~\ref{lem:sample} with words swapped and last visits to rows.
+Ignore the two end blocks. For this one offset the bounds before summing
+over offsets exclude at most $C\zeta N/B+C\zeta N/(\xi B)$ blocks.
+On the compact interval of retained slopes, Lemma~\ref{lem:edge} gives
+$\min(a,B)-G(a,B)\ge c'B$. Take $\xi<c'/2$, then $\zeta$ small enough
+to retain at least half the blocks with probability tending to one.
+All other contributions are nonnegative.
+
+\subsection{The distribution of a block chosen along the path}
+For $w$ a multiple of $B$ dividing $n$, put $b=n/w$. Let $P$ be the
+average of the $b$ original block laws at this scale. On pairs $(x,y)$
+with $|y|=w$ and $|x|$ unrestricted put
+$\nu(x,y)=\mu^{|x|}(x)\mu^w(y)$. This measure has mass one at each
+first length. For every set $A$,
+\begin{equation}\label{eq:pool}
+ P(A)\le C\sqrt{w\nu(A)}.
+\end{equation}
+Indeed let $Z$ count the blocks in $A$. Counting subsets of successes gives
+\[
+ 2^{bP(A)}\le\E 2^Z\le
+ \sum_{q=0}^b\binom bq\binom{m+q}q\nu(A)^q
+ \le\exp(2\sqrt{b(m+b)\nu(A)}).
+\]
+Choose the indices and weakly increasing first-word starts in $\{0,\ldots,m\}$.
+For fixed feasible lengths the pieces are disjoint, including empty pieces.
+Multiply their independent probabilities before dropping the restrictions
+on lengths. The last bound follows by keeping the equal-index terms in
+the square of the exponential series. Taking logs gives \eqref{eq:pool}.
+
+Each original $x$ has at most $w$ diagonal letters and at most $w$
+horizontal runs. Each run misses its facing letter by the tie rule.
+Thus at most $3w$ disjoint intervals can each contain the whole alphabet:
+each must meet a diagonal or a boundary between runs. In an independent
+word of length $a$ partitioned into groups of $s$, each group lists the
+alphabet in a prescribed order with fixed positive probability. By the
+letter exposure bound applied to the independent group indicators,
+at most $3w$ successes have probability $\le e^{-ca}$ for $a>Cw$.
+Apply \eqref{eq:pool} for each such length and sum. Editing adds at most
+$w$ letters. Hence any average law $Q$ obtained by copying a selection
+of the small blocks satisfies, for a fixed $C_0$,
+\begin{equation}\label{eq:long}
+ \E_Q[(w+|x|)\ind_{\{|x|>C_0w\}}]\le Ce^{-cw}.
+\end{equation}
+
+\subsection{Thinning in larger groups}
+For any pair law $P$ of this type write
+$\mathcal J(P)=\E_P[-\log\nu]-H(P)$, using the appropriate second length.
+Conditioning on first length shows $\mathcal J(P)\ge-H(|x|)$.
+For the original average law this is at least $-C\log(ew)$:
+compare the length law to a geometric distribution on nonnegative integers
+of mean $m/b$, using $\E_P|x|\le m/b$ and nonnegative divergence.
+
+Initially copy all $B$-blocks. Each new level uses a common multiple $w$
+of the previous width and retains all previous edits in each $w$-block
+with probability $r=e^{-C_3w}$, independently over blocks and levels.
+Otherwise it restores the original block. At this scale let $Q$ denote
+the average law before this thinning and $R=(1-r)P+rQ$ the law after it.
+We claim
+\begin{equation}\label{eq:contract}
+ \mathcal J(R)-\mathcal J(P)\le r\big(\mathcal J(Q)/2+C\log(ew)\big).
+\end{equation}
+Set $f=\min(r^{-1},\sqrt{Q/\nu})$. Since
+$\nu\{Q/\nu>z^2\}\le z^{-2}$, integrating the tail from 1 to $1/r$
+in \eqref{eq:pool} gives $\E_R f\le2+C\sqrt w\log(1/r)$.
+Choose $C_3>(1+C_0)\log(1/p)$. Then truncation can occur only for
+$|x|>C_0w$, and its logarithmic cost is at most
+$(w+|x|)\log(1/p)$. By \eqref{eq:long},
+\[
+ D(Q\Vert R)\ge\E_Q\log f-\log\E_R f
+ \ge\mathcal J(Q)/2-C\log(ew).
+\]
+The first inequality compares $Q$ with the law proportional to $fR$.
+Indeed, by expanding the logarithms,
+\[
+ \mathcal J(R)-\mathcal J(P)=r(\mathcal J(Q)-\mathcal J(P))
+ -(1-r)D(P\Vert R)-rD(Q\Vert R).
+\]
+Use $\mathcal J(P)\ge-C\log(ew)$ to obtain \eqref{eq:contract}.
+
+Let $J_{\rm old},J_{\rm new}$ denote the corresponding costs for the
+whole edited pair. The end pieces and the list of blocks determine the
+pair, and the canonical path recovers the list. On the original list,
+compare its law with the product of the joint end law and $b$ copies of
+$P$. Apply to both laws the independent block operations for all levels
+through the new one. These operations are local: each subpath is canonical
+on its two pieces and the cells determine all finer boundaries.
+The reference output has the same end law and $b$ independent copies of $R$.
+In the two divergences the block cross entropies sum to $bH(P)$ and
+$bH(R)$ because the marginals average to $P$ and $R$. Thus contraction
+of divergence gives an entropy increase at least $b(H(R)-H(P))$.
+Letter costs add, and the original whole cost is zero. Consequently
+\[
+ J_{\rm new}\le b(\mathcal J(R)-\mathcal J(P)),\qquad
+ b\mathcal J(Q)\le J_{\rm old}+2\log(m+1).
+\]
+For the second inequality use entropy subadditivity on the previous list
+and concavity of entropy for its average block law. The two end lengths
+cost at most $2\log(m+1)$ by conditioning on them.
+Let $d_0$ be the product of the retention probabilities at all finer
+levels, initially one. Substitution gives
+\begin{equation}\label{eq:iterate}
+ \frac{J_{\rm new}}{rd_0n}\le\frac{J_{\rm old}}{2d_0n}
+ +\frac{C\log(ew)}{wd_0}+\frac{C\log(en)}{nd_0}.
+\end{equation}
+
+\subsection{What the selected positions reveal}
+Let $d$ be the final retention probability, the product of all the $r$'s.
+Let $S_0$ be the set of original first-word positions in retained $B$-blocks.
+Then $\E|S_0|\le dm$. For any prescribed $\chi,\omega>0$ we can achieve
+\begin{equation}\label{eq:mask}
+ J_{\rm final}\le\chi dn,\qquad I(S_0;X,Y)\le\omega dn.
+\end{equation}
+To prove the second bound, record the nonempty enabled first-word intervals
+from the coarsest level down, only inside enabled parents. Start with the
+whole first word. Do not record second-word indices. Given the words,
+distinct nonempty children have distinct starts. Empty children have no
+nonempty descendants. Thus the record has the independent coin probabilities
+at the possible nonempty children and determines $S_0$.
+
+Compare with a word-independent record. At the level of width $w$ mark
+each parent position independently with probability $r/w$. At each mark
+draw a positive geometric length of mean $w$. Send invalid records to a
+failure symbol without renormalizing. A retained interval of length $a$
+contributes at most $2\log w+2a/w$ to the log likelihood ratio, since
+its reference probability is $(r/w^2)(1-1/w)^{a-1}$. An unretained
+possible child contributes $\log((1-r)/(1-r/w))\le0$. Each other position
+costs at most $2r/w$. Before thinning there are at most $n/w$ children
+of total length at most $m$. Their parents are enabled with probability
+$d/(rd_0)$. Averaging gives a cost at most $Cdn\log(ew)/(wd_0)$ at this
+level. The sum bounds the information by the chain rule: expected divergence
+from a fixed reference equals information plus marginal divergence.
+
+Initially the whole cost divided by $n$ is bounded by a constant since
+the first length is at most $m+n$. Choose enough levels that repeated
+halving brings this bound below $\chi/2$. At level $j\ge1$ choose $w$
+large enough that the middle error in \eqref{eq:iterate} is below $\chi/8$
+and the record cost divided by $dn$ is below $2^{-j}\omega$.
+Only then set $r$. Finally take $n$ a sufficiently large multiple of
+the last width that each last error is below $\chi/8$. Summing the
+geometric series proves \eqref{eq:mask}.
+
+\subsection{Returning to exact product marginals}
+We use a coupling fact. A law $P$ on $a$ letters can be coupled to
+$\mu^a$ with expected Hamming distance at most $\sqrt{aD(P\Vert\mu^a)/2}$.
+At each step match the common mass of the next conditional letter and
+$\mu$ given both pasts, then draw from the disjoint remainders.
+The mismatch probability is the total variation distance. Collapse to
+the event where the first law exceeds the second. Divergence cannot
+increase, and binary divergence has second derivative at least four in
+its first parameter, with zero value and derivative at equality.
+Thus divergence dominates twice squared total variation. Sum by the
+chain rule and Cauchy--Schwarz.
+
+Let $A$ list the original first lengths of all $B$-blocks and both ends.
+Counting weak compositions gives
+$H(A)\le\log\binom{m+n/B+1}{n/B+1}\le C(n/B)\log(eB)$.
+Independence implies $I(Y;X,A)\le H(A)$. Conditional on $X,A$, couple
+$Y$ to a product word $Y^*$ independent of $X,A$. The expected discrepancy
+is at most $Cn\sqrt{\log(eB)/B}$ by the coupling fact and Jensen's inequality.
+Draw all retention coins independently afterwards.
+Keep the exterior of $S_0$ in a word $U_0$. Fill each retained first piece
+of length $a$ with the first $\min(a,B)$ corresponding letters of $Y^*$,
+padding with fresh independent letters. Given $X,A$ and the coins the
+fills have product law, hence also given $S_0$ and its exterior.
+
+Write $X'$ for the edited variable-length word and
+$\Delta(x,u)=|x|-\operatorname{LCS}(x,u)$. This loss bounds
+$F(x,y)-F(u,y)$ by deleting unmatched positions. It satisfies the triangle
+inequality by intersecting the two retained sets in the middle word.
+In each retained nonempty piece the copied suffix and the fill share at
+least $\min(a,B)-j$ indices before discrepancies. The score gain there
+is $B-j-S$, and the loss is at most $B-\min(a,B)$ plus discrepancies.
+Empty pieces contribute zero. Each piece is retained with probability $d$
+even given $X,Y,Y^*$. Therefore \eqref{eq:spare} gives
+\[
+ \E[F(X',Y)-F(X,Y)-\Delta(X',U_0)]
+ \ge dn\left(c_*-C/B-C\sqrt{\log(eB)/B}\right).
+\]
+
+Given the mask and exterior, couple the product fills to the original
+conditional law of the selected letters. Use the coupling kernel given
+the existing fills. The resulting word $T$ has marginal law $\mu^m$.
+The mean conditional divergence from product is at most $I(S_0;X)$:
+for each mask factor the divergence of the conditional whole word from
+$\mu^m$ into exterior and conditional interior costs. Hence
+\[
+ \E\Delta(U_0,T)\le\sqrt{\E|S_0|\, I(S_0;X)/2}\le Cdn\sqrt\omega.
+\]
+Lastly draw $U$ from the law of $T$ given $X'$ alone, independently of
+$Y$ given $X'$. This preserves the mean loss from $X'$ and the marginal
+of $T$. For large $B$ and small $\omega$ the triangle inequality gives
+$\E F(U,Y)\ge M(m,n)+c_*dn/2$. The last draw also gives
+\[
+ I(U;Y)\le I(X';Y)\le J_{\rm final}+\log(m+n+1).
+\]
+Indeed the whole cost equals mutual information plus the two marginal
+costs, and the variable-length marginal costs at least minus its length entropy.
+
+\begin{proof}[Completion of Lemma~\ref{lem:couple}]
+Choose $\chi$ before the levels so that
+\[
+ 2\chi\max J\le\eta c_*\min J/64.
+\]
+Set $g=c_*d\min J/64$, as small as desired by increasing the first width.
+Fix a sufficiently large multiple $n_0$ of the last width. Uniformly
+over the enlarged slope interval, \eqref{eq:shape} and the preceding
+bounds give mean at least $G(m,n_0)+c_*dn_0/4$ and information at most
+$2\chi dn_0$. Concatenate $\lfloor v/n_0\rfloor$ independent such pairs,
+rounding the cumulative first lengths $jn_0k/v$ down. The block slopes
+remain in the enlarged interval for large $n_0$. Complete both tails
+independently. The marginals are exact products. Information adds to at
+most $2\chi dv\le\eta gk$. By homogeneity and unit sensitivity the sum
+of the block means exceeds $G(k,v)$ by at least
+\[
+ c_*d(v-n_0)/4-v/n_0-n_0\ge8gk
+\]
+for sufficiently large $n_0$ and then large $k$. The two deductions cover
+rounding and the uncounted tail. Each independent score lies in $[0,n_0]$.
+The exposure bound applied to their sum after division by $n_0$ gives
+probability at most $e^{-ck}$ of losing $4gk$. Concatenation only improves
+the score.
+\end{proof}
+\section{How many rows can a nearly optimal path visit?}
+We adapt Deng's window tests and repeated visits to columns~\cite{Deng}.
+For a column $i$ let $A_i(u)$ consist of the rows $j$ for which some
+path through $(i,j)$ scores at least $F-u$. Call such a row accessible.
+The path can depend on the row. Many widely separated accessible rows
+give many opportunities to improve the same fresh block. The prices
+rule this out at most starts. We must justify this argument even when
+the words determine the locations and sizes of all the windows tested.
+
+\begin{proposition}\label{prop:cuts}
+Fix $a,C>0$. For some constant $A$ and every event $E$,
+\[
+ \frac1N\E\left[\ind_E\#\{i:|A_i(Ct)|\ge e^{at}\}\right]
+ \le o_t(1)\Prob(E^{[At]})+O_t(N^{-1})
+\]
+for large integers $t$ and then sufficiently large $N$.
+\end{proposition}
+
+Choose $128\eta(C+2)<a/10$. Take $g<1$ from Lemma~\ref{lem:couple}
+so small that $gk\le\gamma\lfloor\delta k\rfloor/2$ for large $k$.
+Put
+\[
+ u=Ct,\quad k=\lceil(C+1)t/g\rceil,\quad L=\lceil e^{at/10}\rceil,
+ \quad w_0=L^4.
+\]
+Thus $u\le gk$ and $\log L\ge128\eta gk$ for large $t$.
+Call a start exceptional if a price fails or $|B_k-F|\ge gk$.
+Lemma~\ref{lem:price} with $\tau=g/2$ controls their number.
+Below, positive constants in exponential bounds can depend on $g$ but not on $t$.
+
+\subsection{Choosing among independent pieces}
+Take $L/2\le b\le L$ independent product words $V_j$ of fixed lengths
+$v_j\in kJ$. For a fresh $W$ of length $k$ put
+$Z_j(W)=F(W,V_j)-G(k,v_j)$. We claim that except with probability
+$e^{-cbk}$ over the pieces,
+\begin{equation}\label{eq:max}
+ \E_W\max_j Z_j(W)\ge3gk-\sqrt{k\log(2)/2}.
+\end{equation}
+Let $q_j$ be the density of the coupling relative to the independent
+product. Keep its value only where $q_j\le\sqrt L$ and $Z_j\ge4gk$,
+setting it to zero elsewhere to obtain $\psi_j$. The deleted mass is at most
+\[
+ e^{-ck}+2(\eta gk+1/e)/\log L<1/16,
+\]
+since $x\log x\ge-1/e$. Each partial integral of $\psi_j$ is at most
+one by the exact marginals. For fixed $W$ the average
+$R(W)=b^{-1}\sum_j\psi_j(W,V_j)$ has mean at most one and variance
+at most $\sqrt L/b$ since $\psi_j^2\le\sqrt L\psi_j$.
+Thus $\E\E_W|1-R|\le1/16+\sqrt{\sqrt L/b}\le1/8$.
+
+To get an exponential tail, let $r$ rise linearly from zero at $3gk$
+to one at $4gk$, constant outside. Maximize
+$\E_W\sum_j\lambda_j(W)r(Z_j(W))$ over nonnegative weights with
+$\sum_j\lambda_j(W)\le1$ and $\E_W\lambda_j\le1/b$.
+The weights $\psi_j/(b\max(1,R))$ attain $\E_W\min(1,R)$,
+so the optimum has mean at least $7/8$. Changing a letter of $V_j$
+changes the optimum by at most $1/(bgk)$ since the feasible set is fixed.
+The exposure bound on $O(bk)$ letters puts the optimum above $1/2$
+except with probability $e^{-cbk}$. Then $\max_j Z_j\ge3gk$ with
+$W$-probability at least $1/2$. The one-sided exposure bound on the
+$k$ letters of $W$ gives \eqref{eq:max}.
+
+\subsection{A test on fixed windows}
+Fix an integer $D$ to be specified below. Take a window of $w\ge w_0$
+letters of $X$ and $L$ disjoint windows of $Dw$ letters of $Y$.
+We show that, except on a failure event of probability at most $e^{-cw}$
+depending only on these letters, the following implication holds.
+If $L$ paths of deficit at most $u$ cross the first window, each within
+its own second window, then at least $w/2$ of the starts in the first
+window are exceptional.
+
+Work with one residue class of full block starts modulo $k$. Assign
+any subset of its $q\le w/k$ starts to ordered disjoint pieces in a
+second window. Allow gaps and empty pieces. There are at most
+$2^q\binom{Dw+2q}{2q}$ assignments by padding omitted starts with empty
+pieces at the preceding endpoint. The logarithm is $O(w\log(2k)/k)$.
+For an assigned pair $(U,V)$ with $v=|V|$, require
+\[
+ F(U,V)\le G(k,v)+gk/4,\qquad
+ f_z(V)\ge G(z,v)-gk/4\quad(z=h,l).
+\]
+If more than $w/(16k)$ pairs fail, one of the three sums of absolute
+errors exceeds $gw/192$. Replacing shapes by means costs $o_k(1)w$
+by \eqref{eq:shape}, since $\sum v\le Dw$ and first lengths are comparable
+to $k$. For each choice of signs the centered sum has unit sensitivity
+on at most $(D+1)w$ letters by disjointness. Its exponential tail at
+deviation $gw/384$ absorbs the assignment count, $2^q$ signs and $kL$
+choices of residue and window, since $\log(kL)=o(w)$.
+
+Next restrict all assigned lengths to $kJ$. For any fixed assignments
+in all windows, test \eqref{eq:max} at starts with at least $L/2$ pieces.
+Distinct starts in the residue class use disjoint second letters.
+The probability of more than $w/(8k)$ failures is at most
+$2^q\exp(-cLw/16)$. This absorbs the $k$ residues and the simultaneous
+assignment count $\exp(O(Lw\log(2k)/k))$. These two uniform tests define
+the promised failure event by failure of either test.
+
+Cut the traversals at first arrival in each column, starting at the
+specified entry vertex. Summing inaccuracies over residues and paths
+leaves at most $w/8$ starts with fewer than $L/2$ accurate pieces among
+the full starts. At price-good starts the slope test after
+Lemma~\ref{lem:price} puts every accurate piece in $kJ$. Delete inaccurate
+pieces and all assignments at price failures. The second test permits
+these deletions and loses at most $w/8$ further starts. For each remaining
+price-good start use the best path for each realization of $W$.
+Replacing its segment gives
+\[
+ B_k-F\ge-u-gk/4+\E_W\max_j Z_j(W)
+ \ge-u-gk/4+3gk-\sqrt{k\log(2)/2}>gk.
+\]
+Allowing for $k-1$ incomplete starts proves the implication.
+
+\subsection{Moving between columns}
+For a cut in either word let $R$ be one plus the largest length of an
+adjacent interval on either side containing fewer than $c_0$ times its
+length disjoint copies of the whole alphabet as intervals. Here a copy
+means an interval containing every letter. Use zero for the empty maximum.
+Counting complete groups of $s$ consecutive letters as in \eqref{eq:long}
+and summing the exponential tails over lengths gives
+$\Prob(R>z)\le C_1e^{-c_1z}$ for sufficiently small $c_0>0$.
+Fix $D\ge3/c_0$ integral.
+
+From an accessible vertex continue optimally forward or backward,
+preferring a diagonal on ties. This preserves accessibility along the
+continuation. Stop immediately after consuming $h'$ first letters.
+The $v$ second letters consumed consist of at most $h'$ diagonal letters
+and at most $h'$ skip runs. Each run misses the facing letter, since
+equal letters force a diagonal under this rule. Thus at most $3h'$
+disjoint complete intervals can occur, by counting diagonal letters and
+run boundaries. Consequently $v\le\max(Dh',R_Y(j))$ from row $j$.
+If neither boundary row is accessible at the destination, the second
+word cannot run out. In reverse roles there are at most $v+1$ skip runs
+and $v$ diagonal letters. A complete interval avoiding the diagonal
+letters must cross one of at most $v$ boundaries between runs.
+Thus there are at most $3v$ disjoint complete intervals.
+Thus $v\ge h'/D$ if $h'\ge R_X(i)$ from column $i$.
+
+Fix a row $j$ with $R_Y(j)\le H$. Consider columns with $R_X\le H$
+where $j$ is accessible, neither boundary row is accessible, and there
+are not $r$ accessible rows separated pairwise by at least $d'$.
+Their number is at most
+\begin{equation}\label{eq:hull}
+ C_2^r(d'+H+1).
+\end{equation}
+Indeed split their hull into $Q>8D^2$ equal bins, then split the occupied
+hull in each bin until its diameter $T$ is at most $8D(d'+H+1)$.
+For a fixed target column on a branch, move from the farther endpoint
+of each split hull at row $j$ to the target. The resulting accessible
+row has distance from $j$ between $T/(2D)$ and $DT$. If the branch
+splits again, its next split diameter satisfies $8D(d'+H+1)<T'\le T/Q$.
+Thus $\max\{DT',H\}=DT'\le DT/Q$, leaving a gap greater than $d'$.
+Thus each branch has fewer than $r$ splits. Counting at most $Q^r$
+terminal bins proves \eqref{eq:hull}.
+
+\subsection{Selecting the windows after observing the words}
+We now prove Proposition~\ref{prop:cuts}. Discard the first and last
+$k$ columns and columns with price failures at $i$ or $i-k$.
+Neither boundary row is accessible in a remaining column: at row zero
+the preceding block uses an empty piece, and at row $n$ the following
+block does. The slope test excludes both, since empty pieces satisfy
+the accuracy inequalities exactly.
+
+In each remaining column with at least $e^{at}$ accessible rows choose
+the largest integer $w$ admitting $L+1$ of them separated by $4Dw$.
+Then $w_0\le w\le n/(4DL)$: otherwise at the lower end a maximal packing
+of at most $L$ rows covers at most $L(8Dw_0+1)<e^{at}$ rows.
+Keep $L$ separated rows with forward space $Dw$, dropping the highest.
+Also choose at most $L$ centers covering all accessible rows within
+$8Dw$, by a maximal packing at separation $8Dw$ and maximality of $w$.
+Pad the list by repetitions. Discard columns without $w$ first letters
+ahead, losing at most $n/(4DL)+1$ columns.
+
+Discard columns with $R_X(i)>w_0$ or with any accessible $j$ satisfying
+$R_Y(j)>w$. For the latter apply \eqref{eq:hull} at each scale $w<R_Y(j)$
+with $H=R_Y(j)$, $d'=8Dw$, $r=L+1$, after the first discard.
+Summing over scales bounds both losses together by
+\[
+ C_3^L\sum_{Z=X,Y}\sum_{j=0}^{|Z|}R_Z(j)^2\ind_{\{R_Z(j)>w_0\}}.
+\]
+Its expectation is $o_t(N)$ by the exponential tail and $w_0=L^4$.
+In fact the same order holds outside probability $O_t(N^{-2})$.
+Restrict the radius tests to lengths at most $B=\lceil C_4\log N\rceil$.
+For large $C_4$ any change has probability $O(N^{-3})$ by a union bound.
+The truncated sum without the prefactor has sensitivity $O(B^3)$,
+since one letter affects $O(B)$ terms of size $O(B^2)$.
+For fixed $t$ the exposure bound at deviation $N/L$ after including
+the prefactor gives $2\exp(-c_tN/B^6)$, as required.
+
+Each retained column now gives $L$ traversals by the upper displacement
+bound. The chosen windows depend on the input, so the fixed-window
+probability alone does not suffice. Fix $w$. By \eqref{eq:hull} with
+$H=w$, a given row starts a second window in at most $C_5^Lw$ columns.
+One test overlaps at most $2w$ others in first letters and at most
+$L(2Dw+1)C_5^Lw$ others in second letters. Greedy removal thus selects
+at least the number of failing columns divided by $C_6^Lw^2$ disjoint
+failures.
+
+For $r$ such failures list the columns in order and record the $L$ starts
+and $L$ centers at each. All these rows are accessible and have radius
+at most $w$, including the centers. Across a gap $h'$ each later row moves backward
+to an accessible row in the preceding column within $Dh'+w$.
+It therefore lies within $Dh'+(1+8D)w$ of a preceding center.
+For the first list put $h'=N+1$. The gaps sum to at most $2N+1$.
+By the arithmetic-geometric mean inequality the number of descriptions is at most
+\[
+ \binom{m+1}{r}\prod_{h'}[C_7 L(h'+w)]^{2L}
+ \le [C_8 LwN/r]^{3Lr},
+\]
+where the product bound uses the largest product over possible gap lists.
+For each description require only the disjoint fixed-window failures,
+not the rule that chose them. Their joint probability is at most $e^{-cwr}$.
+
+For $w\le(6L/c)\log N$ take $r=\lceil N e^{-cw/(12L)}\rceil\ge\sqrt N$.
+The logarithm of the count is at most $cwr/2$, since
+$3L\log(C_8Lw)\le cw/4$ for $w\ge L^4$ and large $L$.
+For larger $w$ take $r=1$. Now $3L\log N<cw/2$, so the logarithm
+of the count is at most $3cw/4$. The remaining probability is at most
+$e^{-cw/4}$, summing to $O(N^{-3L/2})$. The smaller scales together
+cost $O_t(N^{-2})$ by $r\ge\sqrt N$. Outside these exceptions the
+fraction of failing columns is at most
+\[
+ \sum_{w\ge L^4}C_6^L w^2e^{-cw/(12L)}=o_t(1),
+\]
+by absorbing the prefactor into half the exponential and summing a
+geometric series.
+
+For the passing columns repeatedly take the leftmost uncovered column
+and its forward half-open interval of $w$ starts. These disjoint intervals
+cover all passing columns, and each contains at least $w/2$ exceptional
+starts. Thus twice the total exceptional count suffices. The deterministic
+fraction losses multiply $\Prob(E)$, and the probability exceptions cost
+$O_t(N^{-2})$ after normalization. Apply Lemma~\ref{lem:price} to all
+exceptional starts, including the initial price discards. Since $k=O(t)$,
+the enlargement uses only $O(t)$ edits regardless of $w$. This proves
+Proposition~\ref{prop:cuts}.
+
+\section{The planted run}
+\begin{lemma}\label{lem:select}
+Fix a column $i$. For each row $j$ let $D_j$ depend on a specified set
+of at most $b$ letters and have probability at most $\alpha$. Then
+\[
+ \Prob\{E,\ |A_i(u+4b)|<M',\ D_j\text{ for some }j\in A_i(u)\}
+ \le\alpha M'\Prob(E^{[b]}).
+\]
+\end{lemma}
+\begin{proof}
+Let $H_j$ say that some completion of those letters gives $E$, the
+stated cap and $j\in A_i(u)$. Do not require $D_j$ in the completion.
+Then $H_j$ is independent of $D_j$. Changing $b$ letters changes the
+deficit of every path by at most $2b$. Thus on $H_j$ the actual input
+belongs to $E^{[b]}$, and its $A_i(u+2b)$ contains $j$ and is contained
+in the completing input's $A_i(u+4b)$. All successful completions bound
+the same intermediate set, even when the completions differ. Hence
+$\sum_j\ind_{H_j}\le M'\ind_{E^{[b]}}$. Sum $\Prob(H_j\cap D_j)$.
+\end{proof}
+
+The enlargement cannot generally be dropped. On $E=\{X=Y=a_*^n\}$
+the best score through $(i,j)$ is $n-|i-j|$. Let $D_j$ require the
+next $t$ letters of $Y$ to exist and equal $a_*$. For $i\le n-t$,
+row $i$ qualifies at tolerance zero and $|A_i(4t)|\le8t+1$.
+Without enlargement the lemma with $M'=8t+2$ would give
+$1\le(8t+2)p^t$ for all $t$.
+
+\begin{proof}[Proof of Proposition~\ref{prop:plant}]
+Use the prices at $k=t$. The shape satisfies, for some $c>0$,
+\[
+ G(1,r)\ge\beta\min(1,r)+(1-\beta)pr+c\qquad(r\in J).
+\]
+At $r=1$ the expected diagonal score meets or exceeds the benchmark because
+$\sum_a\mu(a)^2\ge p$. Two alternating words of opposite phases on
+two distinct symbols occur with positive probability for any length
+$q>1/(1-\beta)$. Shifting one word by one place earns
+$q-1>\beta q$. This gives strict improvement by superadditivity.
+At $1/s$ and $s$ saturation gives weak domination since $p\le1/s$.
+Concavity on the two affine pieces gives the uniform gap on $J$.
+
+Choose $\xi>0$ with $4\xi<c$ and $4\xi t<\gamma d$ for large $t$.
+Mark row $j$ if some available prefix $V$ after it of length $v\le st$
+contains more than $pv+\xi t$ copies of $a_*$, or satisfies
+$f_q(V)<G(q,v)-\xi t$ for some $q\in\{h,t,l\}$.
+For fixed $j$ this has probability at most $C'e^{-bt}$ for some $b>0$.
+Indeed \eqref{eq:shape} gives uniform mean errors $o(t)$, and the
+letter exposure bound absorbs the $O(t)$ tests. Empty pieces cannot fail.
+Apply Lemma~\ref{lem:select} with $st$ letters, $u=2t$ and cap $e^{bt/2}$.
+Below the cap the cost at each column is at most
+$C'e^{-bt/2}\Prob(E^{[st]})$. Proposition~\ref{prop:cuts} handles the
+remaining columns at tolerance $(2+4s)t$.
+
+An optimal planted path has original deficit at most $2t$. Its segment
+across the run starts at an accessible row and earns $S$ against a piece
+$V$ of length $v$. Keeping the exterior gives $B_q\ge F_i-S+f_q(V)$.
+Exclude marked accessible rows, price failures and $B_t>F+\xi t$.
+For $v<r_-t$ take $q=h$. By \eqref{eq:ends}, $S\le v$ and
+$f_h(V)\ge v-\gamma d-\xi t$. For $v>r_+t$ take $q=l$.
+Here $S\le t$ and $f_l(V)\ge l-\gamma d-\xi t$ by using only the first
+$\lfloor r_+t\rfloor$ letters and monotonicity. Both prices give
+$F-F_i\ge2\gamma d-\xi t$. Otherwise
+\[
+ S\le\beta\min(t,v)+(1-\beta)(pv+\xi t).
+\]
+Use $q=t$ and the shape gap to get $F-F_i\ge(c-3\xi)t$.
+Thus a fixed $\kappa>0$ works outside the excluded starts.
+Lemma~\ref{lem:price} controls the last two exclusions. Since $M\asymp N$
+and every enlargement has radius $O(t)$, this gives \eqref{eq:plant}.
+\end{proof}
+\section*{Acknowledgments}
+This work was produced with material assistance from Beyond, a research
+system operated by Nth Research Collective. Beyond assisted with the
+literature search, the development and checking of the proofs and the text.
+The author accepts full responsibility for all mathematical claims and proofs.
+This preprint has not been peer reviewed.
+
+\begin{thebibliography}{99}
+\bibitem{BD} B. Bukh and Z. Dong, Longest common subsequences between words of very unequal length,
+\href{https://arxiv.org/abs/2009.05869v2}{arXiv:2009.05869v2}.
+\bibitem{BM} F. Bonetto and H. Matzinger, Fluctuations of the longest common subsequence in the asymmetric case of 2- and 3-letter alphabets,
+\href{https://arxiv.org/abs/math/0410404}{arXiv:math/0410404} (2004).
+\bibitem{Deng} T. Deng, Linear variance for longest common subsequences of independent fair binary words,
+\href{https://hexagonmath.org/abs/2612.05859v1}{Hexagon 2612.05859v1}, 22 December 2026.
+\bibitem{GHL} R. Gong, C. Houdr\'e and J. Lember,
+Lower bounds on the generalized central moments of the optimal alignments score of random sequences,
+\href{https://arxiv.org/abs/1506.06067}{arXiv:1506.06067}.
+\bibitem{HI} C. Houdr\'e and \"U. I\c{s}lak, A central limit theorem for the length of the longest common subsequences in random words,
+\href{https://arxiv.org/abs/1408.1559}{arXiv:1408.1559}.
+\bibitem{HL} C. Houdr\'e and Q. Liu, On the variance of the length of the longest common subsequences in random words with an omitted letter,
+\href{https://arxiv.org/abs/1812.09552}{arXiv:1812.09552} (2018).
+\bibitem{Ma} C. Houdr\'e and J. Ma, On the order of the central moments of the length of the longest common subsequences in random words,
+\href{https://arxiv.org/abs/1212.3265}{arXiv:1212.3265}, Theorem 1.1.
+\bibitem{HM} C. Houdr\'e and H. Matzinger, On the variance of the optimal alignments score for binary random words and an asymmetric scoring function,
+\href{https://arxiv.org/abs/math/0702036}{arXiv:math/0702036}, Theorem 2.1.
+\bibitem{LM} J. Lember and H. Matzinger, Standard deviation of the longest common subsequence,
+\emph{Ann. Probab.} 37 (2009), 1192--1235.
+\bibitem{LMT} J. Lember, H. Matzinger and F. Torres, General approach to the fluctuations problem in random sequence comparison,
+\href{https://arxiv.org/abs/1211.5072}{arXiv:1211.5072}.
+\bibitem{St} J. M. Steele, Long common subsequences and the proximity of two random strings,
+\emph{SIAM J. Appl. Math.} 42 (1982), 731--737.
+\bibitem{St86} J. M. Steele, An Efron--Stein inequality for nonsymmetric statistics,
+\emph{Ann. Statist.} 14 (1986), 753--758.
+\bibitem{Wa} M. S. Waterman, Estimating statistical significance of sequence alignments,
+\emph{Philos. Trans. Roy. Soc. London B} 344 (1994), 383--390.
+\bibitem{Xu} J. Xu, The quadratic deficit for longest common subsequences of unequal random words,
+\href{https://doi.org/10.5281/zenodo.25617200}{Zenodo 25617200}, 25 December 2026.
+\end{thebibliography}
+\end{document}
