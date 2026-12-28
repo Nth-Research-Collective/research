@@ -4,13 +4,21 @@
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
 \title[Maximum TSP in the Euclidean plane]{Maximum TSP in the Euclidean plane is strongly NP-hard}
-\author{Ian D'Ambrosio}
 \hypersetup{pdftitle={Maximum TSP in the Euclidean plane is strongly NP-hard},pdfauthor={Ian D'Ambrosio}}
 \date{December 28, 2026}
+% NTH FRONT BEGIN (shared by every paper; do not edit in a paper)
 \makeatletter
-\g@addto@macro\@setauthors{\par\smallskip
-  {\centering\normalfont\small Nth Research Collective\par}}
+\@ifclassloaded{amsart}{%
+  \author{Ian D'Ambrosio}
+  \let\nth@setauthors\@setauthors
+  \def\@setauthors{\nth@setauthors
+    {\par\nobreak\smallskip\centering\normalfont\small Nth Research Collective\par}}
+}{%
+  \author{Ian D'Ambrosio\\ Nth Research Collective}
+}
+\AtBeginDocument{\@ifpackageloaded{hyperref}{\hypersetup{pdfauthor={Ian D'Ambrosio}}}{}}
 \makeatother
+% NTH FRONT END
 \begin{document}
 \begin{abstract}
 In 1999 Fekete asked how hard it is to find a longest tour of points in the Euclidean plane.
@@ -62,7 +70,7 @@ Theorem~\ref{main} proves the conjecture and establishes NP-hardness in both que
 
 Fekete proved hardness in Euclidean three-space \cite{F}.
 Barvinok et al.\ \cite{BF} gave polynomial algorithms for fixed polyhedral norms in fixed dimension.
-The Euclidean unit circle is not polygonal. We found no earlier statement of the planar Euclidean hardness result.
+The Euclidean unit circle is not polygonal, so those algorithms do not cover this case. We found no earlier statement of the planar Euclidean hardness result.
 
 We start with a finite set of lattice points. Two vertices are neighbors exactly when they are one unit apart.
 Our disks turn this adjacency test into equality in the length bound.
@@ -70,28 +78,7 @@ For example, the four corners of a unit square give four external contacts, one 
 A tour that uses a diagonal loses length. To obtain a path, delete one corner.
 We arrange that its two neighbors have the smallest remaining radii. They cost the least to leave as endpoints.
 
-\begin{center}\small
-\textbf{Parameters}\par
-\renewcommand{\arraystretch}{1.55}
-\begin{tabular}{ll}
-$n$ & grid vertex count after preprocessing \\
-$h=8n,\ \Lambda=4h^2-1$ & parameters for the disk formulas \\
-$L=200n^2$ & scale before rounding \\
-$\beta_i$ & two, except one at $a,b$ for paths \\[3pt]
-$T=\sum\nolimits_{\;i}\beta_i\lfloor LP_i\rfloor-50n$ & threshold over retained vertices
-\end{tabular}
-\medskip
-
-\fbox{\begin{minipage}{.93\linewidth}
-\textbf{Algorithm: Reduction from grid Hamiltonian circuit.}\par
-\textbf{Input:} Lattice vertices and a choice of tour, fixed or free path.\par
-\textbf{Output:} Integer points, threshold and any prescribed endpoints.\par
-1. Apply the rejection tests and substitution. Choose $o$ minimizing $x+y$ (\S\ref{prep}).\par
-2. Compute each center $p_i$ and radius $P_i$ (\S\ref{disk}).\par
-3. For paths remove $o$. Use its neighbors $a,b$ as prescribed ends only in the fixed case (\S\ref{ends}).\par
-4. Return the retained $Lp_i$ rounded to nearest integers, ties down, with $T$ and any prescribed ends (\S\ref{round}).
-\end{minipage}}
-\end{center}
+Section~\ref{grid} gives the reduction in four steps: preprocessing, the disks, the endpoints, and rounding with the threshold.
 
 \section{Proof of Theorem~\ref{main}}\label{grid}
 \subsection{Preprocessing}\label{prep}
@@ -218,7 +205,7 @@ The coordinate bound is $600000n^5+1/2\le600001n^5$.
 The inequality $B>9$ ensures positivity of $T$, and $T\le 2nL\cdot3000n^3=1200000n^6$.
 After translation each rational expression for a single disk uses a constant number of operations on integers of $O(\log n)$ bits.
 We never compute $B$: we sum integers after taking floors. The output has polynomial size even in unary.
-\hfill$\square$
+\qed
 
 \section*{Acknowledgments}
 This work was produced with material assistance from Beyond, a research system operated by Nth Research Collective.

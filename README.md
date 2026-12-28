@@ -85,7 +85,7 @@ Read the papers. Run the checks. Challenge the results.
 | [The sharp 8/5 ratio for pairwise rules in full-cost randomized list update](projects/list-update/) | Online algorithms | Preprint | [Publication](https://doi.org/10.5281/zenodo.25700751) |
 | [A Poisson limit for the closest divisor ratios of a random integer](projects/rank-delay/) | Number theory; probability | Preprint | [Publication](https://doi.org/10.5281/zenodo.25703134) |
 | [Answers to six questions of Peres, Schramm and Steif on dynamical percolation on trees](projects/vacancy/) | Probability | Preprint | [Publication](https://doi.org/10.5281/zenodo.25705652) |
-| [Maximum TSP in the Euclidean plane is strongly NP-hard](projects/longest-tour/) | Computational geometry; complexity | Preprint | [Publication](https://doi.org/10.5281/zenodo.25722521) |
+| [Maximum TSP in the Euclidean plane is strongly NP-hard](projects/longest-tour/) | Computational geometry; complexity | Preprint | [Publication](https://doi.org/10.5281/zenodo.25723710) |
 | [Linear variance and point masses for longest common subsequences of two iid words with the same finite law](projects/random-alignment/) | Probability; combinatorics | Preprint | [Publication](https://doi.org/10.5281/zenodo.25706962) |
 | [Random coin tossing at critical bias and renewal pinning at the second-moment boundary](projects/one-record/) | Probability | Preprint | [Publication](https://doi.org/10.5281/zenodo.25707981) |
 | [Prescribing black hole mass fractions in spherical Einstein–Vlasov collapse](projects/vlasov-collapse/) | General relativity; PDE | Preprint | [Publication](https://doi.org/10.5281/zenodo.25709485) |

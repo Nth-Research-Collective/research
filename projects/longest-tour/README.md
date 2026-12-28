@@ -10,12 +10,13 @@ Some literature sources could not be opened. The literature search was incomplet
 
 This paper is not peer reviewed. It has no code and no machine-checked proof.
 
-Version 2 centers the affiliation line and names the source of a cited lemma. No mathematics changed.
+Version 3 corrects the title block, removes a redundant table and box from Section 2, and names the source of a cited lemma. No step of the proof changed.
 
 ## Paper and archive
 
-- Publication and permanent archive: [doi:10.5281/zenodo.25722521](https://doi.org/10.5281/zenodo.25722521)
+- Publication and permanent archive: [doi:10.5281/zenodo.25723710](https://doi.org/10.5281/zenodo.25723710)
 - Version 1: [doi:10.5281/zenodo.25706936](https://doi.org/10.5281/zenodo.25706936)
+- Version 2: [doi:10.5281/zenodo.25722521](https://doi.org/10.5281/zenodo.25722521)
 - All versions: [doi:10.5281/zenodo.25706935](https://doi.org/10.5281/zenodo.25706935)
 - [PDF](paper/paper.pdf) and LaTeX source ([paper.tex](paper/paper.tex))
 
