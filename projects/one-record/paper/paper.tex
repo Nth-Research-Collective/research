@@ -1,0 +1,1138 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,margin=1.1in]{geometry}
+\usepackage{amssymb,microtype}
+\usepackage[hidelinks,pdftitle={Random coin tossing at critical bias and renewal pinning at the second-moment boundary},pdfauthor={Ian D'Ambrosio}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ind}{\mathbf 1}
+\title[Random coin tossing and renewal pinning]{Random coin tossing at critical bias and renewal pinning at the second-moment boundary}
+\author[Ian D'Ambrosio]{Ian D'Ambrosio\\ Nth Research Collective}
+
+\date{December 28, 2026}
+\begin{document}
+\begin{abstract}
+We answer three questions of Levin, Pemantle and Peres (2001) about
+coin tosses with a bias at hidden renewal times. Their conditional
+exponential moment test is not necessary for absolute continuity.
+One infinite record identifies the bias whenever its law is singular
+to fair tossing. At an interior critical bias, both equivalence and
+singularity occur, even for the same decay exponent of the renewal mass.
+The singular example also gives strong disorder without a critical-point
+shift in renewal pinning. This counterexample to Berger's Conjecture 4.9
+concerns the boundary point only. The two disorder thresholds coincide,
+as Rubtsov also reports. For two renewals with the same gap law
+$K(n)\sim c n^{-1-\alpha}$ and $2\alpha<1$, we find examples with equal
+quenched and annealed critical points despite a transient intersection,
+contrary to an expectation of Alexander and Berger.
+\end{abstract}
+\maketitle
+
+\section{What one record reveals}
+An observer sees a sequence of signs but does not know when the coin
+changes. Can the observer distinguish the sequence from fair tosses?
+If so, can the observer also recover the bias? The distinction matters:
+a separate test against each proposed bias need not give a single rule
+that works for all biases.
+
+Let $\tau$ start at zero and have independent gaps with common
+probability law $K$ on the positive integers. Write $\tau_j$ for its
+$j$th renewal time, with $\tau_0=0$. Given $\tau$, toss
+independent coins $Y_i\in\{-1,1\}$ at times $i\ge0$. Their means are
+$\theta$ on $\tau$ and zero elsewhere. Write $\mu_\theta$ for the law
+of the signs alone, for $-1\le\theta\le1$. Put
+\[
+ u_n=\PP(n\in\tau),\qquad U=\sum_{n\ge1}u_n^2,\qquad
+ \theta_c=\sup\{\theta\in[0,1]:\mu_\theta\ll\mu_0\}.
+\]
+Thus $U$ counts the expected number of positive times shared by two
+independent copies. To see why two copies enter, omit the independent
+initial sign. The likelihood of the next two signs relative to fair tosses is
+\[
+ \E_\tau\prod_{i\in\tau\cap[1,2]}(1+\theta Y_i)
+ =1+\theta(u_1Y_1+u_2Y_2)+\theta^2u_1^2Y_1Y_2.
+\]
+The last coefficient uses two successive gaps of length one. Squaring
+and averaging over fair signs keeps only matching sets of indices.
+For $n$ signs the second moment is therefore
+$\E(1+\theta^2)^{|\tau\cap\tau'\cap[1,n]|}$, where $\tau'$ is an
+independent copy. Levin, Pemantle and Peres attribute the square-sum
+test to Harris and Keane \cite{HK}. In particular, finite $U$ gives
+absolute continuity for small biases and hence $\theta_c>0$
+\cite[Theorem B]{LPP}.
+Conditioning on one copy gives a finer test.
+
+Levin, Pemantle and Peres \cite[pp.~45--46 of the preprint]{LPP} ask:
+\begin{quote}
+Recall that $\Delta$ and $\Delta'$ denote two independent and identically
+distributed renewal processes, and $u_n=P[\Delta_n=1]$. The distribution
+of the sequence of coin tosses, when a coin with bias $\theta$ is used at
+renewal times, is denoted by $\mu_\theta$.
+\begin{enumerate}
+\item Is the quenched moment generating function criterion in Lemma 7.1
+sharp? That is, does $E[r^{\sum_{n=0}^\infty\Delta_n\Delta'_n}\mid\Delta]=\infty$
+for some $r<1+\theta^2$ imply that $\mu_\theta\perp\mu_0$?
+\item Does $\mu_{\theta_1}\perp\mu_0$ imply that
+$\mu_{\theta_1}\perp\mu_{\theta_2}$ for all $\theta_2\ne\theta_1$?
+\item For renewal sequences exhibiting a phase transition at a critical
+parameter $\theta_c$, is $\mu_{\theta_c}\perp\mu_0$?
+\end{enumerate}
+\end{quote}
+
+\begin{theorem}[Random coin tossing]\label{coins}
+The answers are no, yes, and not always.
+\begin{enumerate}
+\item For some $K$, $0<\theta<1$ and $1<r<1+\theta^2$,
+\[
+ \mu_\theta\sim\mu_0,\qquad
+ \E_{\tau'}r^{|\tau\cap\tau'|}=\infty\quad\text{for almost every }\tau.
+\]
+\item For each $K$ there is one Borel function $T$ of the record such that
+for every $\theta\in[-1,1]$, almost surely under $\mu_\theta$,
+\[
+ T=\begin{cases}\theta&\text{if }\mu_\theta\perp\mu_0,\\
+ *&\text{otherwise}.\end{cases}
+\]
+Here $*$ is a fixed symbol outside $[-1,1]$. In particular every bias
+singular to fair tossing is singular to every other bias.
+\item For $\gamma>1/2$ arbitrarily close to $1/2$ there are two laws $K$
+with $u_n\asymp n^{-\gamma}$ and $0<\theta_c<1$.
+One gives $\mu_{\theta_c}\sim\mu_0$ and the other gives
+$\mu_{\theta_c}\perp\mu_0$, each at its own critical bias.
+\end{enumerate}
+\end{theorem}
+
+Here and below $\asymp$ means bounds in both directions by positive
+constant factors. The proof of identification weakens the observed bias
+by replacing signs independently with fair tosses. When $\theta_c>0$,
+the supremum of replacement probabilities that preserve singularity
+determines the magnitude of a detectable bias.
+
+For $U=\infty$ and nonnegative biases, Levin, Pemantle and Peres
+\cite[Theorem 1.2]{LPP} already give an estimator.
+Marcondes and Peixoto \cite{MP} also study bias estimation at hidden
+renewal times. Part~2 uses singularity itself as the condition for
+recovery. We make no claim of priority for the results of this paper.
+
+There is a discrepancy with the March 2006 preprint of Bose,
+Gangopadhyay and Goswami \cite[Theorem 2]{BGG}. For constant bias
+$\theta>0$, their printed condition for absolute continuity reads
+$U<1+\theta^{-2}$. The sum starts at one. At $\theta=U^{-1/2}$
+this says $U<1+U$, yet Theorem~\ref{extinction} gives singularity
+in our example. The preprint omits the proof. Starting the sum at
+zero instead gives $1+U<1+\theta^{-2}$, precisely the strict
+second moment test. Indeed, expanding the squared likelihood after
+averaging over the signs gives $\sum_{k\ge0}(\theta^2 U)^k$ in the
+limit, excluding time zero. Each of the $k$ successive positive
+gaps between selected common renewals contributes a sum $U$.
+Divergence alone does not imply singularity. We have not checked
+the wording in the 2007 journal version.
+
+The singular example requires a different idea. At $\theta^2 U=1$ the
+second moment on the entire initial interval diverges. Instead we keep
+only signs between $N$ and $2N$. Their likelihood retains a positive
+variance as $N$ grows. To exclude a variance carried by rare events,
+we bound the third moment. Three renewals can share contacts in pairs
+for long stretches. We sum each stretch exactly before estimating the
+cost of a change of pair. The same estimate controls pinning when one
+renewal itself supplies the random environment.
+
+\subsection{A random reward at each contact}
+Replace the coin likelihood factors by independent copies $R_i$ of a
+nonnegative variable $R$ of mean one. Write
+\[
+ W_n=\E_\tau\prod_{i\in\tau\cap[1,n]}R_i,\qquad
+ Z_n(h)=\E_\tau\left[\ind_{\{n\in\tau\}}
+             \prod_{i\in\tau\cap[1,n]} e^h R_i\right].
+\]
+We use the martingale approach to pinning studied by Lacoin \cite{Lacoin}.
+The first quantity is a nonnegative martingale in the rewards, with
+limit $W_\infty$. The second requires a contact at $n$ and pays an
+extra factor $e^h$ at each contact. Put $v=\E(R-1)^2$.
+
+For disordered pinning take $K(n)=L(n)n^{-1-\alpha}$ with $\alpha>0$
+and $L$ slowly varying and eventually positive. Let the $\omega_i$ be
+independent copies of a nonconstant integrable real variable. Take
+\[
+ \lambda(\beta)=\log\E e^{\beta\omega_1},\qquad
+ D=\{\beta\ge0:\lambda(\beta)<\infty\},\qquad
+ R_i=e^{\beta\omega_i-\lambda(\beta)}\quad(\beta\in D).
+\]
+Define the free energy and the critical field shift by
+\[
+ F_\beta(h)=\lim_{n\to\infty}\frac1n\E\log Z_n(h),\qquad
+ \Delta(\beta)=\inf\{h:F_\beta(h)>0\}.
+\]
+The original field is $h-\lambda(\beta)$. Averaging before taking the
+logarithm gives the annealed critical field $h_c^a=-\lambda(\beta)$.
+Thus the quenched critical field is $h_c=h_c^a+\Delta$.
+Berger \cite[Conjecture 4.9]{Berger} writes:
+\begin{quote}
+If $\alpha\ne 0$, then strong disorder, i.e. $W_\infty^{\beta,\omega}=0$,
+implies very strong disorder, i.e. $h_c(\beta)>h_c^a(\beta)$.
+In particular, we have $\bar\beta_c=\beta_c$.
+\end{quote}
+We take the two thresholds to be the infima in $D$ of the strong and
+very strong disorder sets, respectively, with $\inf\varnothing=\infty$.
+The pointwise assertion fails, but the threshold assertion holds.
+We set $vU=0$ for constant rewards, even if $U=\infty$.
+
+Our examples use the Sibuya gap law, defined by
+\begin{equation}\label{sibuya}
+ \sum_{n\ge1} K(n)z^n=1-(1-z)^\alpha,\qquad
+ \alpha=(1-\delta)/2,\qquad 0<\delta<1.
+\end{equation}
+\begin{theorem}[Critical field shift]\label{shift}
+For every $\beta\in D$ with $\beta>0$,
+\[
+ \Delta(\beta)>0\quad\Longleftrightarrow\quad
+ W_\infty=0\text{ almost surely and }vU>1.
+\]
+The two thresholds coincide. For \eqref{sibuya} with $\delta$ sufficiently
+small, strong disorder holds without a shift at the common threshold.
+This occurs for symmetric signs at $\tanh\beta=1/\sqrt U$ and for
+standard Gaussian disorder at $e^{\beta^2}=1+1/U$.
+\end{theorem}
+
+Rubtsov's Theorem~2 \cite{Rubtsov} already states the off-boundary
+implication under weaker moment assumptions on the rewards.
+His Corollary~4 states the shift implication. Under his assumption (7)
+with $U<\infty$, the discussion that follows deduces equality of the thresholds.
+The examples concern precisely the excluded equality $vU=1$.
+For signs, $R_i=1+\omega_i\tanh\beta$, so the same martingale occurs
+in the coin problem.
+
+\begin{theorem}[Extinction at equality]\label{extinction}
+Fix $C_0<\infty$. For \eqref{sibuya} with $\delta>0$ sufficiently small
+depending on $C_0$, suppose $R\ge0$ has mean one, $v=1/U$,
+$\E R^3<\infty$ and $|\E(R-1)^3|\le C_0v^{3/2}$.
+Then $W_\infty=0$ almost surely, although
+$\sup_{n\ge1}\E Z_n(0)^2<\infty$.
+\end{theorem}
+
+\subsection{A second renewal as the environment}
+Let $\sigma$ be a renewal independent of $\tau$, with $n$th renewal
+time $\sigma_n$ and $\sigma_0=0$. Now only common contacts earn rewards.
+Following Alexander and Berger \cite[(1.8)--(1.10)]{AB}, set
+\[
+ Z_n^\sigma(b)=\E_\tau\left[\ind_{\{\sigma_n\in\tau\}}
+     \exp\left(b\sum_{j=1}^n\ind_{\{\sigma_j\in\tau\}}\right)\right],
+ \qquad b\ge0.
+\]
+Write $\mathcal F(b)$ and $\mathcal F_{\rm ann}(b)$ for the limits of
+$n^{-1}\E_\sigma\log Z_n^\sigma(b)$ and $n^{-1}\log\E_\sigma Z_n^\sigma(b)$.
+These rates count time in environment renewals, not in calendar units.
+Let $b_c$ and $b_{\rm ann}$ be the infima of rewards giving positive
+rates in the respective models.
+
+For gap masses of indices $-1-\alpha$ and $-1-\widetilde\alpha$,
+Alexander and Berger write after Theorem 2.1 of \cite{AB}:
+\begin{quote}
+Note that $\alpha^*>1/2$ is equivalent to
+$\alpha+\frac32\widetilde\alpha<1$. We suspect that this condition can be removed in (2.2).
+\end{quote}
+Removing it predicts $b_c>b_{\rm ann}$ whenever $\widetilde\alpha>0$
+and $\alpha+\widetilde\alpha<1$. Equal exponents close to $1/2$ from
+below give a counterexample.
+
+\begin{theorem}[Pinning on a renewal]\label{pair}
+Let both gap laws be \eqref{sibuya} with $\delta>0$ sufficiently small.
+The intersection is transient, yet
+\[
+ b_c=b_{\rm ann}=\log(1+1/U)>0,\qquad
+ \mathcal F(b_c+h)\asymp\mathcal F_{\rm ann}(b_c+h)
+ \asymp h^{\alpha/(1-2\alpha)}\quad(h\downarrow0).
+\]
+\end{theorem}
+Together with \cite[Theorem 2.2]{AB}, this shows that the two leading
+gap asymptotics do not determine whether the critical points agree.
+
+\subsection{Related results and order of proof}
+Jin \cite{Jin} claims that extinction implies a shift for Gaussian
+disorder with $K(n)=n^{-5/4}/\zeta(5/4)$. He also claims uniform
+integrability through the second-moment boundary. His argument also
+uses tests under a planted renewal and summable fractional moments.
+Theorem~\ref{shift}
+gives the implication for this law away from equality. It does not
+decide survival at equality for that law. Our examples use a different
+gap distribution and exponents close to $1/2$ rather than $1/4$.
+Rubtsov \cite[Theorem 3 and its proof]{Rubtsov} treats the wider class
+$K(n)\sim c n^{-1-\alpha}$ with $c>0$ and $0<\alpha<2/5$.
+He reports uniform integrability even for $v$ slightly above $1/U$,
+with a margin depending only on the gap law. Thus the restriction on
+the exponent in our extinction examples matters.
+
+This earlier work also bears on the third coin question. For these
+power laws, suppose $0<\theta_c<1$. Take a fair sign $J$ and put
+$\theta=\tanh\sigma$. The normalized exponential reward is $1+\theta J$.
+Rubtsov's condition (13) holds with any $0<s<\alpha$, and
+$\sigma_c=\operatorname{arctanh}\theta_c$ is finite.
+His Corollary~3(ii) asserts survival at this point, which implies equivalence
+by the coin dichotomy. In particular, for $u_n\asymp n^{-\gamma}$,
+$3/5<\gamma<1$, and $\max_{n\ge1}u_n>2^{\gamma-1}$, the second moment
+bound and \cite[Theorem 1.1]{LPP} ensure an interior transition.
+Section~\ref{coinproof} gives equivalence for $\gamma$ arbitrarily
+close to $1/2$ as well as singularity at the same exponent.
+
+For directed polymers, Junk and Lacoin \cite[Theorem 2.1]{JL} prove
+coincidence of the thresholds under a positive tail exponent assumption
+on the walk. Their disorder depends on both time and position.
+
+Chen and Wei \cite[Theorem 1.1]{CW} study the conditional tail of the
+first positive intersection of two renewals in the transient case.
+Their recurrent limit theorem \cite[Theorem 1.2]{CW} assumes Condition~A.
+Here we need to control repeated intersections in the transient case,
+since the reward depends on their total number.
+
+Section~\ref{windows} proves extinction by observing a distant interval.
+Section~\ref{pairproof} uses the same estimates to compare the two free
+energies. Section~\ref{horizon} turns extinction above the second-moment
+boundary into a test on finitely many observations. Section~\ref{shiftproof}
+uses repeated tests to prove a shift. Section~\ref{coinproof} uses the
+stability of a strict finite test to rule out singularity at one critical
+bias. The distant interval gives the opposite example.
+
+\section{What remains visible far from the origin}\label{windows}
+We prove Theorem~\ref{extinction}. First we explain why it suffices to
+detect fluctuations in a distant interval. This step needs no tail
+assumption on the gaps. The alternative between extinction and
+$L^1$ convergence also appears in Rubtsov \cite[Proposition 1]{Rubtsov}.
+
+\begin{lemma}\label{projection}
+If $\E W_\infty>0$, then $W_n\to W_\infty$ in $L^1$ and
+\[
+ D_N:=\E_\tau\prod_{i\in\tau\cap[N,2N]}R_i\longrightarrow1
+ \quad\text{in }L^1.
+\]
+\end{lemma}
+\begin{proof}
+Write $m=\E W_\infty$ and $J=\min(\tau\cap(n,\infty))$. Set
+$A_j=\E_\tau[\ind_{\{J=j\}}\prod_{i\in\tau\cap[1,n]}R_i]$.
+For $k>n$, the terms with $J\le k$ give
+\[
+ W_k\ge\sum_{n<j\le k} A_j R_j W_{k-j}^{(j)},
+\]
+where the superscript starts the process afresh with rewards after $j$.
+Fatou's lemma gives $W_\infty\ge\sum_{j>n}A_jR_jW_\infty^{(j)}$.
+The right side has expectation $m$ by independence and
+$\sum_{j>n} A_j=W_n$. Thus equality holds. Conditioning on rewards
+through $n$ gives $\E[W_\infty\mid R_1,\ldots,R_n]=mW_n$.
+For $m>0$ this gives uniform integrability and hence $L^1$ convergence.
+In particular $m=1$, since $\E W_n=1$ for every $n$.
+Conditioning $W_{2N}-W_{N-1}$ on the window rewards gives $D_N-1$,
+so the second assertion follows by contraction.
+\end{proof}
+
+\subsection{Two renewals at equality}
+From now on in this section assume \eqref{sibuya}, $0<\delta\le1/8$,
+$\gamma=1-\alpha=(1+\delta)/2$ and $v=1/U$. Constants $c,C$ in the
+estimates below are positive and independent of $\delta$ and $N$ unless
+specified otherwise. The renewal generating function is $(1-z)^{-\alpha}$.
+Binomial expansion gives
+\[
+ u_n=\prod_{j=1}^n(1-\gamma/j)\asymp n^{-\gamma},\qquad
+ K(n)=\frac\alpha n\prod_{j=1}^{n-1}(1-\alpha/j)\asymp n^{-1-\alpha}.
+\]
+Indeed the first factors stay above $7/16$ or equal it. For subsequent
+factors the logarithmic errors after linearization are bounded by $C/j^2$.
+Since $\sum_{j\le n}1/j-\log n$ converges, both ratios to the indicated
+powers have positive limits. In particular $U\asymp1/\delta$.
+
+At a selected common renewal the factor is $v$, since the reward
+second moment is $1+v$. Thus successive selected times have gap weights
+\[
+ k_j=v u_j^2\quad(j\ge1),\qquad G_t=\sum_{\ell\ge0} k^{*\ell}(t),
+\]
+where the zeroth convolution is unit mass at zero. Keep the exact weights:
+$\sum k_j=1$, so $G_t$ is a renewal probability. A constant factor loss
+per gap can destroy this property.
+
+\begin{lemma}\label{runs}
+For independent gaps of law $k$ with partial sums $S_\ell$,
+\[
+ \PP(S_\ell\le N/2)\ge1/2\quad(0\le\ell\le cN^\delta),\qquad
+ \sum_{t=0}^N G_t\asymp N^\delta.
+\]
+\end{lemma}
+\begin{proof}
+For one gap $X$, summing $k_j\asymp\delta j^{-1-\delta}$ by integral
+comparison gives $\PP(X>N)\asymp N^{-\delta}$ and hence
+$\E(X\wedge N)\le C N^{1-\delta}$. Truncating each gap at $N$ preserves
+the event $S_\ell>N/2$. Markov's inequality bounds its probability by
+$2C\ell N^{-\delta}$. This proves the first assertion and the lower
+bound after summing over $\ell$. For the upper bound sum
+$\PP(S_\ell\le N)\le(1-cN^{-\delta})^\ell$.
+\end{proof}
+
+\subsection{Three renewals and changes of pair}
+Take three independent copies of $\tau$, called lines. At each integer
+in $[N,2N]$ select nothing, a pair of lines, or all three lines.
+Require each selected line to renew at that time. Multiply the probability
+of all requirements by $v$ per pair and $w$ per triple. Let $M_N(w)$
+sum these weights, including one for the empty selection.
+
+\begin{lemma}\label{switch}
+Fix $C_0\ge0$. For all sufficiently small $\delta>0$ and
+$0\le w\le C_0v^{3/2}$, $M_N(w)$ is bounded uniformly in $N$ and $\delta$.
+\end{lemma}
+\begin{proof}
+On each line multiply $u_j$ over the gaps between requirements, starting
+at zero. Unselected renewals remain unrestricted. Group consecutive
+occurrences of the same pair in the list of selections into a run.
+Each triple forms its own group. Given the first time of a run, all
+extensions ending $t$ units later have total additional weight $G_t$.
+
+After a group ends at $y$, the three last required times are
+$y,y,y-d$, in some order. The lag $d$ is zero after a triple.
+A new pair at $y+s$ must use the lagging line if $d>0$.
+For example, changing from lines $1,2$ to $2,3$ leaves line 1 at $y$.
+Thus the next group has the following weight and final lag:
+\[
+\begin{array}{c|c|c}
+ &\text{weight}&\text{lag}\\ \hline
+ \text{pair with extension }t & v u_s u_{s+d}G_t & s+t\\
+ \text{triple} & w u_s^2 u_{s+d} & 0
+\end{array}
+\]
+These formulas also hold after a triple. There are at most three pair choices.
+
+Weight the final lag by $f(d)=(1+d)^{-a}$ with $a=1/4$.
+Sum over $s\ge1$ and $t\ge0$, ignoring the right edge of the window.
+By Lemma~\ref{runs}, the range $t\le s$ and the ranges
+$2^js<t\le2^{j+1}s$ for $j\ge0$ give
+\[
+ \sum_{t\ge0}G_t f(s+t)\le C s^{\delta-a}
+ \left(1+\sum_{j\ge0}2^{j(\delta-a)}\right)\le C' s^{\delta-a}.
+\]
+The weighted pair sum is at most
+\[
+ Cv\sum_{s\ge1}s^{-\gamma+\delta-a}(s+d)^{-\gamma}\le C'v f(d).
+\]
+For $s\le d$ the first exponent is $-3/4+\delta/2$, so this part costs
+at most $Cv d^{-\gamma+1/4+\delta/2}=Cv d^{-a}$.
+For $s>d$ the combined exponent is $-1-a$, also covering $d=0$.
+The triple sum is at most $CwU(1+d)^{-\gamma}\le CC_0\sqrt v f(d)$.
+Choose $\delta$ small enough that the combined bound is $f(d)/2$.
+
+For the first group start at zero with lag zero and restrict $s\ge N$.
+The same pair sum now costs at most $CvN^{-a}$ and the triple sum
+at most $Cw N^{1-3\gamma}\le CwN^{-a}$.
+Induction gives a total weight with terminal factor $f$ of at most
+$C(v+w)N^{-a}2^{1-r}$ for $r\ge1$ groups.
+In the actual window the terminal lag is at most $2N$. Removing its
+factor costs at most $(1+2N)^a$, only once. Summing over $r$ proves the bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{extinction}]
+In $\E D_N^2$ expand $1+v$ at every common contact. Grouping nonempty
+selections by their first time gives
+\[
+ \E(D_N-1)^2=\sum_{i=N}^{2N}v u_i^2\sum_{t=0}^{2N-i}G_t\ge cv
+\]
+for $N\ge2$. Indeed $i\le3N/2$ gives a lower bound of order
+$vN^{1-2\gamma+\delta}=v$ by Lemma~\ref{runs}.
+In $\E D_N^3$ a site shared by three lines contributes
+$1+3v+\E(R-1)^3$. Thus $\E D_N^3\le M_N(|\E(R-1)^3|)$.
+Lemma~\ref{switch} bounds $\E|D_N-1|^3$ uniformly. Since
+\[
+ (\E|D_N-1|^2)^2\le \E|D_N-1|\,\E|D_N-1|^3,
+\]
+the windows cannot converge to one in $L^1$ for fixed $\delta$.
+Lemma~\ref{projection} gives extinction.
+
+For the constrained second moment expand only before $n$. Both lines
+must renew at $n$, so the final factor is $1+v$ instead of $v$.
+Hence $\E Z_n(0)^2=(1+v)G_n/v\le(1+v)/v$ for $n\ge1$.
+\end{proof}
+
+\section{Pinning on a transient intersection}\label{pairproof}
+We prove Theorem~\ref{pair}. Fix $\delta$ small enough for
+Lemma~\ref{switch} with $C_0=1$ and for $v=1/U<1$. Constants can now
+depend on $\delta$. Since $U<\infty$, the two renewals have only finitely
+many common points almost surely. To obtain the quenched lower bound,
+we find intervals with many possible common contacts. We join these
+contacts directly, without requiring a contact at every interval boundary.
+
+\subsection{The annealed rate}
+Requiring a contact at $\sigma_n$ splits the weight up to $\sigma_{n+m}$
+into a product of two partition functions on independent blocks of gaps.
+Thus both $\E_\sigma\log Z_n^\sigma(b)$ and $\log\E_\sigma Z_n^\sigma(b)$
+are superadditive in $n$. Also
+\[
+ c\sigma_n^{-\gamma}\le u_{\sigma_n}\le Z_n^\sigma(b)\le e^{bn}.
+\]
+For $0<r<\alpha$, subadditivity of the $r$th power and Jensen's inequality
+give
+\[
+ \E\log\sigma_n\le r^{-1}\log(n\E\sigma_1^r)=O(\log(n+1)).
+\]
+Both rates therefore exist and lie in $[0,b]$: division into blocks of
+any fixed size and a bounded remainder gives the supremum of the normalized
+expectations for the first rate and of the normalized log means for the second.
+
+Put $a_j=\E_\sigma u_{\sigma_j}$ and $A(z)=\sum_{j\ge1}a_jz^j$.
+Counting the positive common contacts gives $A(1)=U$. We claim
+\[
+ a_j\asymp j^{-\gamma/\alpha}=j^{-1-\kappa},\qquad
+ \kappa=\delta/\alpha\in(0,1).
+\]
+Indeed $a_j\asymp\E\sigma_j^{-\gamma}$. Scaling the gamma integral gives
+\[
+ \Gamma(\gamma)\E\sigma_j^{-\gamma}
+ =\int_0^\infty t^{\gamma-1}\big[1-(1-e^{-t})^\alpha\big]^j\,dt.
+\]
+On $t\ge1$ the bracket to power $j$ is at most $e^{-jt}$ since
+$\sigma_j\ge j$. On $0<t<1$ it is at most $e^{-cjt^\alpha}$.
+The substitution $x=jt^\alpha$ gives the upper bound. On
+$0<t<(2j)^{-1/\alpha}$ it is at least $1-jt^\alpha\ge1/2$,
+which gives the lower bound.
+
+Write $q=e^b-1$. Expand each reward before the endpoint as
+$1+q\ind_{\{\sigma_j\in\tau\}}$. For any list of selected indices,
+the probability of all required renewals factors over successive physical
+distances. Averaging over the disjoint sets of environment gaps replaces
+each factor by $a_j$ for the corresponding index difference $j$.
+The mandatory endpoint pays $e^b$, not $q$. Hence for $0<z<1$,
+\[
+ \sum_{n\ge1} z^n\E_\sigma Z_n^\sigma(b)
+ =e^b A(z)\sum_{k\ge0}(qA(z))^k.
+\]
+At $z=e^{-t}$ the left side converges for $t>\mathcal F_{\rm ann}(b)$
+and diverges for $t<\mathcal F_{\rm ann}(b)$ by the rate limit.
+Thus the rate vanishes for $qU\le1$. Otherwise it is the unique positive
+root of $qA(e^{-t})=1$. This gives $b_{\rm ann}=\log(1+v)$.
+As $t\downarrow0$,
+\[
+ U-A(e^{-t})\asymp t\sum_{j\le1/t}j^{-\kappa}
+                  +\sum_{j>1/t}j^{-1-\kappa}\asymp t^\kappa.
+\]
+At $b=b_{\rm ann}+h$ we have $U-1/q\asymp h$ as $h\downarrow0$.
+Consequently $\mathcal F(b)\le\mathcal F_{\rm ann}(b)\asymp h^{1/\kappa}$
+by Jensen's inequality.
+
+\subsection{Many contacts in a fixed window}
+Fix a large integer $N$. For $I=[N,2N]$ expand
+\[
+ H_N(\sigma)=\E_\tau\prod_{i\in I\cap\sigma\cap\tau}(1+v).
+\]
+A nonempty selected set $i_1<\cdots<i_r$ in $I\cap\sigma$ contributes
+$v^r u_{i_1}\prod_{k=2}^r u_{i_k-i_{k-1}}$.
+Let $B_N$ sum the terms with $r\ge cN^\delta/2$, where $c$ is from
+Lemma~\ref{runs}. Averaging the first selected point over $\sigma$
+gives $v u_{i_1}^2$. Each further gap has weight $k_j=v u_j^2$.
+Restrict $i_1$ to $[N,3N/2]$ and $r-1$ to $[cN^\delta/2,cN^\delta]$.
+For each such count the remaining gaps fit with probability at least
+$1/2$ by Lemma~\ref{runs}. Hence
+\[
+ \E_\sigma B_N\ge c' N^\delta\sum_{N\le i\le3N/2}v u_i^2\ge a>0.
+\]
+To square $H_N$, use the two pairs $(\sigma,\tau)$ and $(\sigma,\tau')$.
+Selecting both at the same site costs $v^2$ and requires all three lines.
+Thus $\E_\sigma B_N^2\le\E_\sigma H_N^2\le M_N(v^2)\le C$ by
+Lemma~\ref{switch}, since $v^2\le v^{3/2}$. Cauchy--Schwarz on
+$\{B_N\ge a/2\}$ gives $\PP(B_N\ge a/2)\ge a^2/(4C)=:p$.
+
+\subsection{Joining the windows}
+Take $n=\lceil L N^\alpha\rceil$. Since $\PP(\sigma_1>2N)\ge c'N^{-\alpha}$,
+the probability that all $n$ gaps are at most $2N$ is at most $e^{-c'L}$.
+Fix $L$ large enough that this is at most $p/2$. Divide $mn$ environment
+gaps into $m$ blocks of $n$ gaps. Write $S_j$ for the physical length
+of block $j$. Start local time at zero in each block. Call the block
+good if $S_j>2N$ and its local $B_N\ge a/2$. Its own gaps decide this
+event since the window ends strictly before the block ends when $S_j>2N$.
+The probability is at least $p/2$ by subtraction, without independence
+between the length and the window weight.
+
+Let $g$ count the good blocks. Choose one selected set from $B_N$ in
+each good block and none elsewhere. Append $\sigma_{mn}$ as the final
+contact. Let $i_k$ be the first local time in the $k$th chosen set.
+Let $l_k$ be the distance to that point from the previous set's last
+point, starting at zero. Let $l_{g+1}$ be the remaining distance to
+the endpoint. If the sets contain $r$ points in total, the ratio of
+the global summand to the product of the local summands is exactly
+\[
+ e^b(q/v)^r u_{l_{g+1}}\prod_{k=1}^g\frac{u_{l_k}}{u_{i_k}}.
+\]
+Indeed all gaps internal to a set stay unchanged. At $b=b_{\rm ann}+h$,
+$q/v\ge e^h$ and $r\ge gcN^\delta/2$. Moreover
+\[
+ u_{i_k}\le C N^{-\gamma},\qquad
+ u_l\ge c' N^{-\gamma}(1+l/N)^{-\gamma}\quad(l\ge1).
+\]
+The powers of $N$ cancel except at the final endpoint.
+
+For good block indices $j_1<\cdots<j_g$, put $j_0=1$, $j_{g+1}=m$.
+Then $l_k\le\sum_{j=j_{k-1}}^{j_k}S_j$. Each block occurs in at most
+two such sums. Using $1+\sum x_j\le\prod(1+x_j)$ for $x_j\ge0$ bounds
+all distance costs independently of the selected sets. Distinct tuples
+give distinct global selections. Summing the local weights now gives
+\[
+ Z_{mn}^\sigma(b)\ge c' N^{-\gamma}
+ (c_1 e^{c_2 hN^\delta})^g\prod_{j=1}^m(1+S_j/N)^{-2\gamma}.
+\]
+When $g=0$ only the endpoint remains and the same bound applies.
+
+For $t\ge1$, the gap generating function gives
+\[
+ (1-e^{-1})\PP(S_j>tN)\le\E[1-e^{-S_j/(tN)}]
+ \le n(tN)^{-\alpha}\le C t^{-\alpha}.
+\]
+Integration against $dt/(1+t)$ bounds $2\gamma\E\log(1+S_j/N)$ by
+a constant $C_1$ independent of $N$. Choose $D_0$ so large that
+$(p/2)(\log c_1+c_2D_0)\ge C_1+1$. Set $N=\lceil(D_0/h)^{1/\delta}\rceil$.
+Taking expected logs and using $\E g\ge mp/2$ gives a lower bound
+$m+\log c'-\gamma\log N$. Divide by $mn$ and let $m\to\infty$.
+Thus $\mathcal F(b)\ge1/n\asymp h^{\alpha/\delta}$ for small $h>0$.
+This proves Theorem~\ref{pair}. For the comparison with
+\cite[Theorem 2.2]{AB}, both exponents are positive and sum to less
+than one. Both slowly varying factors tend to positive constants.
+That theorem gives strict inequality with these same prescribed asymptotics,
+without requiring identical gap laws.
+
+\section{A test on a finite record}\label{horizon}
+Return to arbitrary recurrent gaps and nonnegative independent rewards
+of the same law with mean one. Write $Z_n=Z_n(0)$ and $P$ for the
+background law of independent, identically distributed observations.
+Each $R_i$ is the same
+function of observation $i$. Under the alternative $Q$, draw $\tau$
+and independently sample the observations given $\tau$, changing the
+single-site density relative to background to $R_i$ at positive renewals.
+On the first $n$ observations the density is $W_n$. Requiring also
+$n\in\tau$ gives the subprobability density $Z_n$.
+
+For coins with $|\theta|<1$, the following dichotomy is due to Levin, Pemantle and
+Peres \cite[Proposition 3.2]{LPP}.
+If $W_n\to0$ under $P$ almost surely, then $Q\perp P$. Indeed
+$Q(W_n\le\epsilon)\le\epsilon$, so the event of convergence to zero
+has $Q$-probability zero. Otherwise Lemma~\ref{projection} gives
+$Q=W_\infty P$ by agreement on cylinders. For strictly positive rewards
+this gives equivalence: changing finitely many rewards multiplies all
+$W_n$ by factors bounded above and away from zero. The event of convergence
+to zero therefore has probability zero or one by the tail law.
+
+\subsection{Why a finite test must succeed}
+The argument of Rubtsov \cite[Lemma 7]{Rubtsov} gives the following
+test, including for arbitrary recurrent gaps and unbounded rewards.
+We follow his Proposition~3 and Lemma~6 for the forecasts, their
+recursion, the variance truncation, the truncated quadratic and the
+stopping times. Repeating stopped blocks gives \eqref{repeat}.
+We combine it with the drift bound \eqref{drift} to deduce uniform integrability.
+
+\begin{lemma}\label{finite}
+If $vU>1$ and $W_\infty=0$ almost surely, then for each $q>1$ there is
+an $m\ge1$ with $\E_P Z_m^q>1$, possibly infinite.
+\end{lemma}
+\begin{proof}
+Suppose instead that $\E_P Z_n^q\le1$ for all $n\ge1$. By Jensen's
+inequality we can reduce $q$ to at most two. Write $\mathcal F_n$ for
+the observations through $n$. First, for every stopping time $1\le T\le m$,
+\begin{equation}\label{repeat}
+ \E_P Z_T^q\le1.
+\end{equation}
+Repeat the rule $k$ times on fresh observations. The stopped blocks
+are independent with the same law under $P$. Indeed, on $\{T=i\}$ the
+rule uses only the first $i$ observations. The sequence after $i$ is
+independent of this stopped record and has the original law.
+For each realization with total length $n$, their constrained masses
+have product at most $Z_n$: require renewals at the specified joins.
+Thus $(\E_P Z_T^q)^k\le\sum_{n=1}^{km}\E_P Z_n^q\le km$.
+Take $k$th roots and let $k\to\infty$.
+
+We compare $W_n$ to forecasts of contacts at the next $H$ sites.
+Set $f_{n,j}=\E_P[Z_{n+j}\mid\mathcal F_n]$ for $j\ge1$. Integrating
+out future rewards gives $0\le f_{n,j}\le W_n$. With $B=f_{n,1}$
+and $a=B(R_{n+1}-1)$, regeneration at $n+1$ gives
+\[
+ W_{n+1}=W_n+a,\qquad f_{n+1,j}=f_{n,j+1}+u_j a.
+\]
+Indeed only paths that renew at $n+1$ change their weight, and their
+probability of returning $j$ steps later is $u_j$.
+
+Shifting the list of forecasts loses its first square $B^2$. The new
+observation adds more than this in expectation. To keep this comparison
+valid for large jumps, choose $H,M\ge1$ by monotone convergence so that
+\[
+ \eta=\left(\sum_{j=1}^H u_j^2\right)
+ \E_P[(R-1)^2\ind_{\{|R-1|\le M\}}]-1>0.
+\]
+For a level $L>1$, set $D_L=(2+M)L$ and
+$\phi(x)=x^2-(x-D_L)_+^2$ for $x\ge0$. This function grows linearly
+above $D_L$. For $0\le x\le L$ and $x+t\ge0$, its remainder
+$r(x,t)=\phi(x+t)-\phi(x)-2xt$ satisfies
+\[
+ \min(t^2,L|t|)\le r(x,t)\le 2(2+M)\min(t^2,L|t|).
+\]
+In fact it equals $t^2$ up to $t=D_L-x$ and
+$(D_L-x)(2t-D_L+x)$ thereafter.
+
+Put $V_n=\sum_{j=1}^H\phi(f_{n,j})$. On $W_n<L$ we claim
+\begin{equation}\label{drift}
+ \E_P[V_{n+1}-V_n\mid\mathcal F_n]\ge
+ c\,\E_P[\phi(W_{n+1})-\phi(W_n)\mid\mathcal F_n]
+\end{equation}
+with $c>0$ independent of $L$. The linear terms have conditional mean
+zero. The shift alone loses at most $B^2$. On $|R_{n+1}-1|\le M$ all
+remainders are quadratic. On this event the forecast remainders contribute
+$(1+\eta)B^2$ in conditional expectation, while the $W$ remainder
+contributes at most $M^2 B^2$. On the complement choose one $j\le H$
+with $u_j>0$. The displayed remainder bounds give
+\[
+ r(f_{n,j+1},u_j a)\ge\frac{u_j^2}{2(2+M)}r(W_n,a).
+\]
+Taking $c=\min(\eta/M^2,u_j^2/[2(2+M)])$ proves \eqref{drift}.
+
+Stop at $T=\min(k,\inf\{n:W_n\ge L\})$ for $k\ge1$.
+Summing \eqref{drift} on $\{T>n\}$ yields
+$c(\E_P\phi(W_T)-1)\le\E_P V_T$.
+Splitting over $T$ gives $f_{T,j}=\E_P[Z_{T+j}\mid\mathcal F_T]$.
+Since $T+j$ is a bounded stopping time, \eqref{repeat} and Jensen's
+inequality bound $\E_P f_{T,j}^q$ by one. Now
+$\phi(x)\le2D_L^{2-q}x^q$, so $\E_P\phi(W_T)\le1+C L^{2-q}$.
+On $x\ge L$ we have $\phi(x)\ge Lx$. The event $\{W_k\ge L\}$ implies
+$W_T\ge L$, even when the crossing overshoots $L$. Enlarge the event
+first and then use $\E_P[W_k\mid\mathcal F_T]=W_T$ to get
+\[
+ \E_P[W_k\ind_{\{W_k\ge L\}}]\le\E_P[W_T\ind_{\{W_T\ge L\}}]
+ \le L^{-1}+C L^{1-q}.
+\]
+This proves uniform integrability, contradicting extinction.
+\end{proof}
+
+\subsection{What a successful test detects}
+The repeated trials here and their use in the fractional moment
+estimate follow Rubtsov \cite[Lemma 7 and Proposition 4]{Rubtsov}.
+\begin{lemma}\label{tilt}
+If $\E_P Z_m^q>1$ for $q>1$, there are $I,J>0$ with
+$J<(1-1/q)I$ and events $E_k$ on $km$ observations such that for all
+large $k$,
+\[
+ P(E_k)\le e^{-kI},\qquad Q(E_k,\,m,2m,\ldots,km\in\tau)\ge e^{-kJ}.
+\]
+Here the second probability includes the hidden renewal process.
+\end{lemma}
+\begin{proof}
+Restrict to $A=\{1/M\le Z_m\le M\}$ with
+$C=\E_P[Z_m^q\ind_A]>1$. Use density $Z_m^q\ind_A/C$ relative to
+$P$ on each block. Let $b$ be the mean of $\log Z_m$ under this law.
+Jensen's inequality applied there to $C Z_m^{-q}$ and $C Z_m^{1-q}$
+gives $I_0=qb-\log C\ge0$ and $J_0=(q-1)b-\log C\ge0$.
+Indeed their means are $P(A)$ and $\E_P[Z_m\ind_A]\le1$.
+Since $(1-1/q)I_0-J_0=(\log C)/q$, choose $s>0$ so that
+$I=I_0-s>0$ and $J=J_0+s<(1-1/q)I$.
+
+Require $A$ in every block and the average log mass within $s/(2q)$
+of $b$. This event $E_k$ has tilted probability at least $1/2$ for
+large $k$ by the law of large numbers. On it the product background
+density relative to the tilt is at most $e^{-k(I_0-s/2)}$.
+The constrained density relative to the tilt is the product of the
+$C Z_m^{1-q}$ by regeneration, hence at least $e^{-k(J_0+s/2)}$.
+Integration gives both bounds.
+\end{proof}
+
+\begin{lemma}\label{scan}
+Let $\rho=\limsup_{N\to\infty}\log(\sum_{j=0}^N u_j)/\log N$.
+If $\E_P Z_m^q>1$ for some $m\ge1$ and $q>1$ with $1-1/q\le\rho$,
+then $Q\perp P$.
+\end{lemma}
+\begin{proof}
+Choose $t>1/I$ and $\epsilon>0$ with $tJ<\rho-2\epsilon$ using
+Lemma~\ref{tilt}. Set $k=\lceil t\log N\rceil$. Look for $E_k$ on the
+next $km$ sites after any integer start from zero through $N$.
+Under $P$ the success probability is at most $(N+1)e^{-kI}\to0$.
+
+Take a subsequence with $\sum_{j=0}^N u_j\ge N^{\rho-\epsilon}$.
+For a gap $X$, the renewal series gives
+\[
+ (1-\E e^{-X/N})^{-1}=\sum_{j\ge0}u_j e^{-j/N}
+ \ge e^{-1}N^{\rho-\epsilon}.
+\]
+For $l=\lfloor N^{\rho-2\epsilon}\rfloor$ the $l$th renewal time
+$\tau_l$ therefore exceeds $N$ with probability at most
+$l(1-\E e^{-X/N})/(1-e^{-1})=o(1)$.
+
+Under $Q$ try starts at renewal indices $0,km,2km,\ldots$ for
+$\lfloor l/(km)\rfloor$ trials, without conditioning on arrival by $N$.
+Each trial uses at most $km$ gaps because each gap is at least one.
+Assign the observations in each gap to that gap, including its right
+endpoint but not its left. The resulting blocks of gaps and observations
+are independent. Thus the probability of no success is at most
+$\exp(-\lfloor l/(km)\rfloor e^{-kJ})\to0$.
+When $\tau_l\le N$, any success implies success of the observable scan.
+Pass to a further subsequence with summable errors under both laws.
+Eventual success separates them.
+\end{proof}
+
+\section{When extinction shifts the critical field}\label{shiftproof}
+
+The scan in Section~\ref{horizon} can do more than distinguish two laws.
+We need its errors to be small enough to sum over all possible endpoints.
+Under the planted law, a path with few contacts gives few trials. But
+such a path must make a long jump to hit a prescribed endpoint.
+
+\subsection{Free energy}
+For every $\eta>0$ and all sufficiently large $n$ we have
+\[
+ c_\eta n^{-1-\alpha-\eta}\le K(n)\le C_\eta n^{-1-\alpha+\eta}.
+\]
+Indeed, iterate $2^{-\eta}\le L(\lfloor n/2\rfloor)/L(n)\le2^\eta$
+until the argument enters a fixed finite interval $[M,2M)$ of positivity.
+For a measurable slowly varying function the same ratio limit follows
+as follows. For any $d>0$, the set of $x\in[y,4y]$ where
+$|\log L(x)-\log L(y)|>d$ has length $o(y)$ by bounded convergence
+after setting $x=ty$. The intervals for $y=n$ and $y=\lfloor n/2\rfloor$
+overlap in length comparable to $n$. A common good point bounds the
+log difference by $2d$.
+
+Write $a_n=\E\log Z_n(h)$. For $u_n>0$ a fixed path gives a finite
+lower bound, and Jensen gives $a_n\le n\max(h,0)$. Forcing a contact
+at the join gives $a_{m+n}\ge a_m+a_n$. Fix $\ell$ with $K(j)>0$ for
+$j\ge\ell$. For each admissible $m$, write $n=km+r$ with
+$\ell\le r<\ell+m$ for all large $n$. Thus
+\[
+ F_\beta(h)=\sup_{m\ge1:\,u_m>0}a_m/m.
+\]
+One jump gives $a_n\ge\log K(n)+h+\E\log R$, so the rate is nonnegative.
+It vanishes for $h\le0$ and is positive for large $h$ by taking $m=\ell$.
+It is nondecreasing and $1$-Lipschitz since there are at most $n$ contacts.
+
+\subsection{Two reasons for zero shift}
+Suppose $P(W_\infty>0)>0$. Choose $c,p>0$ so that
+$P(W_n\ge2c)\ge2p$ for all large $n$. Fix $0<b<d<\min(1,\alpha)$
+and set $r=\lfloor n^b\rfloor$. Removing paths with fewer than $r$
+positive contacts through $n$ costs in expectation at most
+\[
+ \Pr(\tau_r>n)\le n^{-d}r\E_\tau\tau_1^d=o(1),
+\]
+by subadditivity and the polynomial bounds. With probability at least
+$p$ the remaining mass exceeds or equals $c$ for large $n$.
+Let $W_n(h)$ include the factor $e^h$ at each positive contact.
+For $h>0$ it is then at least $ce^{hr}$ on this event. Everywhere it
+is at least $\Pr(\tau_1>n)\ge K(n+1)$. Hence
+$\E\log W_n(h)\ge phr-O(\log n)$.
+After the last contact $i\le n$ (possibly zero), replace the tail
+probability by $K(n+\ell-i)\ge c' (n+\ell)^{-C}$. This gives
+\[
+ Z_{n+\ell}(h)\ge c'(n+\ell)^{-C}e^h R_{n+\ell} W_n(h).
+\]
+Its expected logarithm is eventually positive. Thus $\Delta=0$.
+The same proof with $R=1$ gives the annealed assertion.
+
+If $vU<1$, two independent paths give $\E W_n^2\le\sum_{j\ge0}(vU)^j$:
+expand $1+v$ at each common contact and sum over successive selected
+gaps, each with weight $vu_i^2$ at length $i$. Thus $\E W_\infty=1$.
+At $vU=1$ we instead use continuity of the critical field.
+The function $(t,x)\mapsto F_t(x+\lambda(t))$ is jointly convex by
+H\"older's inequality on paths before taking expected logs and limits.
+Its zero set is convex by nonnegativity. This set is the hypograph of
+$h_c(t)$, so the finite function $h_c$ is concave.
+At equality $2\beta\in D$, hence $h_c$ and $\lambda$ are continuous
+at $\beta>0$. Moreover $\log(1+v(t))=\lambda(2t)-2\lambda(t)$
+increases strictly wherever finite. In the interior this follows from
+strict increase of $\lambda'$ for nonconstant disorder. At finite
+endpoints use dominated convergence from below with majorant
+$1+e^{2t\omega_1}$ at the endpoint $t$. Thus $\Delta$ vanishes below
+$\beta$ and by continuity at $\beta$ too.
+
+\subsection{A summable fractional moment}
+Assume now that $W_\infty=0$ almost surely and $vU>1$. Write $Z_n=Z_n(0)$.
+Choose $1/(1+\alpha)<s<1$ and $\eta,\epsilon>0$ so small that
+\[
+ s[1+\alpha-\eta-(3+\alpha)\epsilon]>1.
+\]
+Take $A>1/(1-s)$ and then $q>1$ with $(A+2)(1-1/q)<\epsilon/2$.
+Lemmas~\ref{finite} and~\ref{tilt} give fixed $m,I,J$ and tests $E_k$.
+Set $k=\lceil(A+2)\log n/I\rceil$. Let $B$ denote a success on any
+interval of $km$ consecutive observations in $[1,n]$. For large $n$,
+$P(B)\le ne^{-kI}\le n^{-A}$. Since $\E_P Z_n=u_n\le1$, H\"older gives
+\[
+ \E_P[Z_n^s\ind_B]\le n^{-A(1-s)}.
+\]
+On the complement we estimate $\E_P[Z_n\ind_{B^c}]=Q(n\in\tau,B^c)$.
+Put $r=\lfloor n^\epsilon\rfloor$. If $\tau_j=n$ for $j\le r$, one
+of the $j$ gaps is at least $n/j$. Given the other gaps, its length
+is prescribed. Thus
+\[
+ \sum_{j=1}^r Q(\tau_j=n)\le C\sum_{j=1}^r j(n/j)^{-1-\alpha+\eta}
+ \le C' n^{-1-\alpha+\eta+(3+\alpha)\epsilon}.
+\]
+For later arrivals divide the first $r$ gaps into $\lfloor r/(km)\rfloor$
+full groups of $km$ gaps, ignoring the remainder. Test the first $km$
+sites after each group starts. They lie within the group since gaps
+are positive. Under $Q$ these trials are independent by regeneration,
+and each succeeds with probability at least $e^{-kJ}\ge e^{-J}n^{-\epsilon/2}$.
+If $n$ is a later arrival and $B$ fails, every trial fails. The
+\emph{unconditional} probability of this last event is at most
+$\exp(-c n^{\epsilon/2}/\log n)$. We never condition the trials on
+arrival at $n$. Jensen's inequality on $Z_n\ind_{B^c}$ now gives
+\[
+ S:=\sum_{n\ge1}\E_P Z_n^s<\infty.
+\]
+
+To pass to a positive field, expand $e^h=1+(e^h-1)$ at every contact.
+Choosing the second term at $j$ contacts cuts the path into $j$
+nonempty constrained blocks and one final constrained block, possibly
+empty. Each block excludes its left endpoint and includes its right
+endpoint, with $Z_0=1$. Regeneration gives the product of the block
+masses at field zero times $(e^h-1)^j$. Apply subadditivity of the
+$s$ power before averaging. Independence on disjoint intervals and
+summation over all lengths give
+\[
+ \sum_{n\ge0}\E_P Z_n(h)^s\le(1+S)\sum_{j\ge0}[(e^h-1)^s S]^j.
+\]
+For small $h>0$ this is finite. Jensen gives $F_\beta(h)\le0$, so
+$\Delta(\beta)\ge h$. This proves the equivalence in Theorem~\ref{shift}.
+
+\subsection{The two thresholds}
+Extinction persists as $\beta$ increases in $D$. Indeed, for $a<b$
+in $D$, the graphs of $R_a$ and $R_b$ as functions of $\omega$ cross
+once, with $R_b$ smaller on the left. Subtract a supporting line from
+a convex test function at the common value. The remainder decreases
+to that value and increases thereafter, so it is larger at $R_b$
+than at $R_a$ in the weak sense on both sides. The line has the same
+expectation for both rewards. Apply this comparison one site at a time
+to $-\sqrt{W_n}$, convex in each reward separately. Thus
+$\E\sqrt{W_n}$ is nonincreasing in $\beta$. The square roots have
+bounded second moments, so this holds in the limit. The limit expectation
+vanishes exactly at extinction. Changing finitely many positive rewards
+changes all $W_n$ by bounded factors bounded away from zero, so extinction
+is a tail event and has probability zero or one.
+
+Positive shift implies extinction. Any extinction point $b$ without
+shift satisfies $v(b)U=1$, so $b>0$ and $2b\in D$. Throughout $(b,2b)$
+extinction persists and $v(t)U>1$, including when the variance is infinite.
+Thus the two infima agree even if $D$ has a finite endpoint.
+
+For \eqref{sibuya}, the binomial expansion gives
+$K(n)=(\alpha/n)\prod_{j=1}^{n-1}(1-\alpha/j)$, so $n^{1+\alpha}K(n)$
+tends to a positive constant by summability of the quadratic log errors.
+As $\delta\downarrow0$, $U$ diverges by the renewal estimates in
+Section~\ref{windows}. For signs the third centered moment is zero.
+For Gaussian disorder $v=e^{\beta^2}-1$ and the third centered moment
+is $(1+v)^3-3(1+v)+2=v^2(3+v)$. Thus Theorem~\ref{extinction} applies
+with $C_0=4$ at both stated values for small $\delta$. Below equality
+the second moment bound rules out extinction. At equality we have
+extinction without shift, as asserted in Theorem~\ref{shift}.
+
+\section{Recovering a bias and testing the critical point}\label{coinproof}
+
+We prove Theorem~\ref{coins}. We work on positive times. The independent
+initial sign has a law absolutely continuous with respect to a fair sign,
+and equivalent to it for $|\theta|<1$. Section~\ref{horizon} with
+$R_i=1+\theta Y_i$ gives either singularity or absolute continuity,
+and in the latter case equivalence for $|\theta|<1$.
+
+\subsection{One rule for all biases}
+If $U=\infty$, Theorem~1.2 of \cite{LPP} gives a measurable estimator
+for nonnegative biases. Indeed, the chain that jumps from zero to a fresh
+gap minus one and otherwise counts down has return probabilities $u_n$.
+We can set the initial sign to $+1$ in that estimator, since this sign
+has positive probability at every nonnegative bias. In particular every
+positive bias is singular to zero. If $U<\infty$, then $\theta_c>0$ by
+the second moment estimate of Section~\ref{shiftproof}.
+
+We use the coupling and increasing event of Levin, Pemantle and
+Peres \cite[Proposition 3.3]{LPP}.
+For $0<t\le1$, retain each sign independently with probability $t$,
+replacing the others with independent fair signs. This kernel sends
+$\mu_\theta$ to $\mu_{t\theta}$ and preserves $\mu_0$. It preserves
+absolute continuity relative to $\mu_0$, so the set $H$ of singular
+positive biases is an upper interval, possibly empty. If empty, return
+$*$ everywhere, by symmetry. Otherwise $\inf H=\theta_c$.
+
+First determine the sign. For $b\in H$, the likelihood $W_n(b)$
+increases in each sign and tends to zero under $\mu_0$. Choose increasing
+$n_j$ with $\mu_0(W_{n_j}(b)>2^{-j})\le2^{-j}$. The complementary
+event has $\mu_b$-probability at most $2^{-j}$ by the density formula.
+Thus eventual exceedance is an increasing event null under $\mu_0$
+and certain under $\mu_b$. Take the union $B$ of these events over a
+countable subset of $H$ with infimum $\theta_c$, including the infimum
+if it belongs to $H$. Couple all biases by the same renewal and the
+same uniform variables for the tosses. Then $B$ is certain throughout
+$H$ and null at nonpositive biases. It is also null at every absolutely
+continuous bias. Its reflection detects the negative singular biases.
+
+If exactly one event occurs, reflect the record if necessary and remember
+the sign. Under a singular bias the resulting record has law $\mu_b$
+with $b=|\theta|$, since the sign decision is correct almost surely.
+For infinite $U$ use the estimator above. For finite $U$, let $f_t(y)$
+be the probability that the replacement kernel applied to $y$ gives a
+record in $B$. This is Borel by integration. Since its expectation under
+$\mu_b$ is $\ind_{\{tb\in H\}}$, it equals this indicator almost surely,
+simultaneously for rational $t\in(0,1]$. Hence
+\[
+ \inf\{t\in\mathbb Q\cap(0,1]:f_t(y)=1\}=\theta_c/b.
+\]
+This includes the case when only $t=1$ succeeds. Divide $\theta_c$ by
+the infimum and restore the sign, as we also do after estimation for
+infinite $U$. Return $*$ for both or neither event and for any undefined
+or invalid output. These Borel operations prove part~2.
+
+\subsection{A renewal with two scales}
+We want frequent runs of unit gaps without a large typical likelihood.
+The runs drive the conditional moment to infinity. To control the
+likelihood, we first choose geometric renewal probabilities that give
+a contraction. A small power tail restores recurrence.
+
+Fix $0<\theta<1$, $0<\alpha<1/2$, $\gamma=1-\alpha$ and
+$q_0=1/\gamma$. Write $M(q)=\|1+\theta Y_1\|_{L^q(\mu_0)}$.
+Strict H\"older interpolation between moments one and two gives
+$M(q_0)<(1+\theta^2)^\alpha$, since $1-1/q_0=\alpha$ and the
+factor takes two distinct positive values. By continuity choose
+\[
+ 1<r<1+\theta^2,\qquad q_0<q<2,\qquad r^{-\alpha}<p<1/M(q).
+\]
+For small $0<\epsilon<1$ prescribe
+\[
+ u_n=(1-\epsilon)p^n+\epsilon(n+1)^{-\gamma},\qquad n\ge0.
+\]
+These are moments of a variable in $[0,1]$. For the second term use
+$e^{-X}$, where $X$ has density
+\[
+ x^{\gamma-1}e^{-x}/\Gamma(\gamma),\qquad x>0.
+\]
+Thus $u_n/u_{n-1}$ is nondecreasing by Cauchy--Schwarz.
+Define $K$ recursively by
+\[
+ u_n=\sum_{j=1}^n K(j)u_{n-j}.
+\]
+If earlier terms
+$K(j)$ are nonnegative, for $n\ge2$ we have
+\[
+ \sum_{j<n,\,j\ge1} K(j)u_{n-j}
+ \le\frac{u_n}{u_{n-1}}\sum_{j=1}^{n-1} K(j)u_{n-1-j}=u_n.
+\]
+Thus $K(n)\ge0$ by induction from $K(1)=u_1$. The generating function
+identity
+\[
+ 1-\sum_{n\ge1}K(n)z^n=\Bigl(\sum_{n\ge0}u_nz^n\Bigr)^{-1},\qquad 0<z<1,
+\]
+gives total mass one on letting $z\uparrow1$.
+
+\subsection{The contraction survives the power tail}
+Under fair tossing put $\eta_i=\theta Y_i$ and
+$B_n=\E_\tau[\ind_{\{n\in\tau\}}\prod_{i\in\tau\cap[1,n)}(1+\eta_i)]$.
+Expand the products and group terms by the last selected index.
+Regeneration there gives
+\[
+ B_n=u_n+\sum_{i=1}^{n-1}u_{n-i}\eta_i B_i,\qquad
+ W_n=1+\sum_{i=1}^n\eta_i B_i.
+\]
+Set $e_n=u_n-p^n$ and $g_n=e_n+\sum_{i=1}^{n-1}e_{n-i}\eta_i B_i$.
+For a fixed horizon $N$ write $\|B\|^q=\sum_{n=1}^N\E_P|B_n|^q$,
+and likewise for other sequences. We claim
+\[
+ \|g\|\le C\epsilon(1+\|B\|)
+\]
+uniformly in $N$ and $\epsilon$. Indeed, for $f(x)=|x|^q$,
+$f(x+y)\le f(x)+f'(x)y+C_q|y|^q$. Integrate the derivative, which
+is H\"older of order $q-1$ by concavity of $t^{q-1}$ on the positive
+half-line and the triangle inequality across zero. Add the summands
+of $g_n$ in order. The linear term has zero conditional mean since
+$B_i$ depends only on earlier signs. Hence
+\[
+ \E_P|g_n|^q\le |e_n|^q+C_q\theta^q\sum_{i=1}^{n-1}|e_{n-i}|^q\E_P|B_i|^q.
+\]
+Sum over $n$ and use $\sum_{n\ge1}|e_n|^q=O(\epsilon^q)$ since $\gamma q>1$.
+
+Now $A_n=B_n-g_n$ satisfies $A_1=p$ and
+$A_{n+1}=p(1+\eta_n)A_n+p\eta_n g_n$. Independence of $Y_n$ from
+$A_n$ and the triangle inequality give
+\[
+ \|A\|\le p+pM(q)\|A\|+p\theta\|g\|.
+\]
+Since $pM(q)<1$, we have $\|B\|\le C(1+\|g\|)$. For small enough
+$\epsilon$ we can absorb the term proportional to $\epsilon\|B\|$,
+uniformly in $N$. The same derivative estimate gives
+$\E_P W_N^q\le1+C_q\theta^q\|B\|^q$. Thus the likelihood is uniformly
+integrable and $\mu_\theta\sim\mu_0$.
+
+\subsection{The conditional moment and the two endpoints}
+Take $\epsilon$ small enough that $a=K(1)>r^{-\alpha}$. Then
+$\alpha\log(ra)>-\gamma\log a$. Choose $0<2\xi<\alpha$ so this
+remains true with $\alpha-2\xi$ on the left. For dyadic $N$ put
+\[
+ m=\lfloor N^{\alpha-\xi}\rfloor,\qquad
+ l=\left\lfloor\frac{(\alpha-2\xi)\log N}{-\log a}\right\rfloor.
+\]
+The generating function at $z=e^{-1/N}$ gives
+$1-\E_\tau z^{\tau_1}\le C N^{-\alpha}$ by summing $u_nz^n$ through $N$.
+Thus $(1-e^{-1})\PP(\tau_m>N)\le1-\E_\tau z^{\tau_m}\le C N^{-\xi}$.
+The chance that none of the $\lfloor m/l\rfloor$ disjoint groups of
+$l$ gaps consists of unit gaps is at most $\exp(-cN^\xi/l)$.
+Both bounds are summable over dyadic scales. Almost surely for all
+large such $N$, a run starts at some $i\le N$ and ends by $N$.
+An independent renewal hits $i$ and follows the run with probability
+$u_i a^l\ge cN^{-\gamma}a^l$. Consequently
+\[
+ \E_{\tau'}r^{|\tau\cap\tau'|}\ge cN^{-\gamma}(ra)^l\longrightarrow\infty.
+\]
+This proves part~1.
+
+Finally, $U\to p^2/(1-p^2)$ as $\epsilon\downarrow0$ by convergence
+in $\ell^2$ on positive indices. Since $p>(1+\theta^2)^{-1/2}$,
+we can also require $\theta^2 U>1$. At bias one,
+$\|Z_1\|_{L^{q_0}(P)}=a2^\alpha>1$. This strict inequality persists
+just below one. Lemma~\ref{scan} applies since $\rho=\alpha=1-1/q_0$.
+Hence $0<\theta\le\theta_c<1$. If the critical law were singular,
+Lemma~\ref{finite} at $q_0$ would give a strict moment inequality
+at some finite length, since $\theta_c^2U>1$. By continuity on that
+finite sign space and Lemma~\ref{scan}, singularity would hold below
+$\theta_c$, a contradiction. Thus the critical law is equivalent to
+fair tossing.
+
+For the opposite example choose $\alpha$ close enough to $1/2$ from
+below and use \eqref{sibuya} with $\delta=1-2\alpha$. Section~\ref{windows}
+gives the same exponent $\gamma$ and $U>1$. Theorem~\ref{extinction}
+gives singularity at $1/\sqrt U$, while smaller positive biases give
+equivalence by the second moment bound. Thus this is the critical bias,
+which proves part~3.
+
+\section*{Acknowledgments}
+Beyond, a research system operated by Nth Research Collective, provided
+material assistance with the search for examples, the development and
+checking of proofs, the literature search and the writing of this paper.
+The author accepts full responsibility for all mathematical claims and
+proofs. This preprint has not been peer reviewed.
+
+\begin{thebibliography}{LPP}
+\bibitem[AB]{AB} K. S. Alexander and Q. Berger,
+\emph{Pinning of a renewal on a quenched renewal},
+\href{https://arxiv.org/abs/1608.03265}{arXiv:1608.03265}.
+\bibitem[B]{Berger} Q. Berger,
+\href{https://www.math.univ-paris13.fr/~quentin.berger/documents/Random-Interfaces.pdf}{\emph{Random Interfaces and Pinning Models}}, lecture notes, Chapter~4.
+\bibitem[BGG]{BGG} A. Bose, S. Gangopadhyay and A. Goswami,
+\href{https://dspace.isical.ac.in/server/api/core/bitstreams/4eb7c28c-4396-4efc-8906-b4e636ccb3b1/content}{\emph{A note on random coin tossing}},
+preprint, 22 March 2006. Journal version:
+\href{https://doi.org/10.1016/S0019-3577(07)00015-8}{Indag. Math. \textbf{18} (2007), 405--416}.
+\bibitem[CW]{CW} Z. Chen and R. Wei,
+\emph{Quenched scaling limit of the first intersection of two independent
+renewal processes: the critical case},
+\href{https://arxiv.org/abs/2612.34665v1}{arXiv:2612.34665v1}.
+\bibitem[HK]{HK} M. Harris and M. Keane,
+\href{https://doi.org/10.1007/s004400050123}{\emph{Random coin tossing}}, Probab. Theory Related Fields
+\textbf{109} (1997), 27--37.
+\bibitem[J]{Jin} K. Jin,
+\href{https://clopen.solutions/submissions/aim-paper-manuscript-13/v1/}{\emph{Strong disorder and critical-point shift for a Gaussian pinning model}},
+AIM problem 191 collection, manuscript, 15 October 2026.
+\bibitem[JL]{JL} S. Junk and H. Lacoin,
+\emph{Coincidence of critical points for directed polymers for general
+environments and random walks}, Orbita Mathematicae \textbf{3} (2026),
+89--125. \href{https://arxiv.org/abs/2502.04113v2}{arXiv:2502.04113v2}.
+\bibitem[L]{Lacoin} H. Lacoin,
+\emph{The martingale approach to disorder irrelevance for pinning models},
+\href{https://arxiv.org/abs/1002.4753}{arXiv:1002.4753}.
+\bibitem[LPP]{LPP} D. A. Levin, R. Pemantle and Y. Peres,
+\href{https://doi.org/10.1214/aop/1015345766}{\emph{A phase transition in random coin tossing}},
+Ann. Probab. \textbf{29} (October 2001), 1637--1669.
+\href{https://arxiv.org/abs/math/0404098}{Preprint, arXiv:math/0404098 (2004)}.
+\bibitem[MP]{MP} D. Marcondes and C. Peixoto,
+\emph{Random coin tossing with unknown bias},
+\href{https://arxiv.org/abs/1709.02362v2}{arXiv:1709.02362v2}.
+\bibitem[R]{Rubtsov} B. Rubtsov,
+\emph{Stationary solutions of integrated ARCH$(\infty)$ and FIGARCH equations},
+\href{https://zenodo.org/records/25578636}{Zenodo 25578636}, 23 December 2026.
+\end{thebibliography}
+\end{document}
