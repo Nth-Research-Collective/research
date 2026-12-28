@@ -89,6 +89,7 @@ Read the papers. Run the checks. Challenge the results.
 | [Linear variance and point masses for longest common subsequences of two iid words with the same finite law](projects/random-alignment/) | Probability; combinatorics | Preprint | [Publication](https://doi.org/10.5281/zenodo.25706962) |
 | [Random coin tossing at critical bias and renewal pinning at the second-moment boundary](projects/one-record/) | Probability | Preprint | [Publication](https://doi.org/10.5281/zenodo.25707981) |
 | [Prescribing black hole mass fractions in spherical Einstein–Vlasov collapse](projects/vlasov-collapse/) | General relativity; PDE | Preprint | [Publication](https://doi.org/10.5281/zenodo.25709485) |
+| [Nonlinear instability of rotating subextremal Kerr with massive scalar or Proca fields and of its vacuum torus products](projects/kerr-instability/) | General relativity; PDE | Preprint | [Publication](https://doi.org/10.5281/zenodo.25717001) |
 
 ## Beyond
 
