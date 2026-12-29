@@ -1,0 +1,2049 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The cost of transverse heat currents on the two-dimensional KMP cylinder}}
+\date{December 29, 2026}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\title[Transverse heat currents on the KMP cylinder]{The cost of transverse heat currents on the two-dimensional KMP cylinder}
+% NTH FRONT BEGIN (shared by every paper; do not edit in a paper)
+\makeatletter
+\@ifclassloaded{amsart}{%
+  \author{Ian D'Ambrosio}
+  \let\nth@setauthors\@setauthors
+  \def\@setauthors{\nth@setauthors
+    {\par\nobreak\smallskip\centering\normalfont\small Nth Research Collective\par}}
+}{%
+  \author{Ian D'Ambrosio\\ Nth Research Collective}
+}
+\AtBeginDocument{\@ifpackageloaded{hyperref}{\hypersetup{pdfauthor={Ian D'Ambrosio}}}{}}
+\makeatother
+% NTH FRONT END
+\begin{document}
+\begin{abstract}
+How unlikely is a heat current around a cylinder when the current between
+the baths has its Fourier value? In 2016 P\'erez-Espigares, Garrido and
+Hurtado studied this geometry using weak additivity. For the stationary
+Kipnis--Marchioro--Presutti model with exponential pooling baths, we find
+zero cost at the conventional speed for every transverse current.
+This holds in both orders of the large-size and long-time limits.
+Weak additivity instead predicts a positive cost for each nonzero
+transverse current at the Fourier longitudinal current.
+At the macroscopic level, the mixing bound of Bertini and collaborators
+already gives zero long-time cost. We estimate the microscopic probability.
+For a fixed small neighborhood of a nonzero transverse current, the
+negative log probability has order $\sqrt{Nt\log N}$ on an $N$ by $N$
+cylinder, uniformly for microscopic times $t\geq\tau_0N^2$ with $\tau_0>0$.
+Our construction uses a rare concentration of energy that travels repeatedly
+around the cylinder. Unbounded energies allow this mechanism and prevent
+exponential tightness at speed $t$.
+\end{abstract}
+\maketitle
+
+\section{The cost of a current around the cylinder}
+
+One unit of energy that goes once around a column contributes $N$ units
+to the sum of the signed vertical transfers. It can do this again without
+another withdrawal from a bath. For example, on a column of four sites,
+the route $0,1,2,3,0$ contributes four, not zero. The last transfer
+crosses the periodic seam in the positive direction. The question is
+how much energy can follow such a route when every exchange splits
+the energy at random.
+
+\subsection{The process and the observation}
+Each site of $\{1,\ldots,N\}\times(\Z/N\Z)$, $N\geq3$, holds a
+nonnegative energy. Each nearest-neighbor bond has an independent
+rate-one Poisson clock. At a ring, the two sites pool their energies.
+One takes a uniform fraction of the pool and the other takes the rest.
+Each site on the left or right face has one more rate-one clock.
+At a ring it pools its energy with a fresh exponential variable of mean
+$T_L>0$ or $T_R>0$, respectively. It keeps a uniform fraction and
+returns the rest to the bath. All fresh choices are independent.
+
+Orient bonds to the right and upwards, including the seam.
+An internal transfer is the energy lost by the tail, with its sign.
+At the left face count the energy gained by the site. At the right face
+count the energy lost by the site. Write $Q_x(t)$ and $Q_y(t)$ for the
+sums of horizontal and vertical transfers up to time $t$.
+We allow either convention for $Q_x$: include both faces or omit both.
+Set
+\[
+  \mathcal J_{N,t}=\frac{(Q_x(t),Q_y(t))}{Nt},\qquad
+  J_* = \frac{T_L-T_R}{2},\qquad
+  E_{N,t}=\{ |\mathcal J_{N,t}-(J_*,b)|<\varepsilon\}.
+\]
+Here $|\cdot|$ is Euclidean length. Unless stated otherwise the initial
+law is stationary. We call the Poisson dynamics the continuous clock.
+For the fixed-count clock we use a fixed number of updates. In that case
+choose independently and uniformly among the $\Lambda=2N^2+N$ bonds
+and contacts at each of $\lfloor\Lambda t\rfloor$ steps.
+
+\begin{theorem}\label{thm:order}
+For either clock and either horizontal convention, fix $b\ne0$,
+$0<\varepsilon<|b|$ and $\tau_0>0$. For all sufficiently large $N$
+and all $t\geq\tau_0N^2$,
+\begin{equation}\label{eq:order}
+ c\sqrt{Nt\log N}\leq -\log\Prob(E_{N,t})\leq C\sqrt{Nt\log N}.
+\end{equation}
+The positive constants and the size threshold depend only on the two
+temperatures and the three fixed parameters.
+For each such $N,t$, both bounds also hold with changed constants
+conditional on the initial energies outside a set of stationary
+probability $o(1)$ as $N\to\infty$, uniformly in $t$.
+The exceptional set can depend on $t$.
+\end{theorem}
+
+For example, take $T_L=2$, $T_R=1$, $b=1$ and $\varepsilon=1/4$.
+At $t=N^2$ the cost of this ball about $(1/2,1)$ has order
+$N^{3/2}\sqrt{\log N}$ rather than $N^2$. We give no leading constant
+or numerical threshold for the onset of this behavior.
+
+\begin{corollary}\label{cor:zero}
+Fix $b\in\R$ and $\varepsilon>0$. Define
+\[
+ F(N,\tau)=(\tau N^2)^{-1}\log\Prob(E_{N,\tau N^2}).
+\]
+Then
+\[
+ \lim_{\tau\to\infty}\lim_{N\to\infty}F(N,\tau)
+ =\lim_{N\to\infty}\lim_{\tau\to\infty}F(N,\tau)=0.
+\]
+Both values remain zero as $\varepsilon\downarrow0$.
+\end{corollary}
+
+\begin{proof}
+Choose $b'\ne0$ within $\varepsilon/2$ of $b$. A ball of radius
+$0<\eta<\min(\varepsilon/2,|b'|)$ about $(J_*,b')$ lies inside the
+specified ball. The upper cost bound gives
+$0\geq F(N,\tau)\geq-C\sqrt{\log N/(\tau N)}$.
+For fixed $\tau>0$ use $\tau_0=\tau$. For the reverse order use
+$\tau_0=1$ and fix any sufficiently large $N$ before taking the time limit.
+\end{proof}
+
+Every compact set misses some ball on this unbounded line of centers.
+The same estimate on that ball rules out exponential tightness at speed
+$t$ as $N$ grows at fixed $\tau>0$. At fixed $N$, take a transverse
+interval beyond the projection of the compact set. Section~2 gives
+the same conclusion as $t$ grows: the construction costs $O_N(\sqrt t)$
+and its relative transverse error from old energy tends to zero.
+
+\subsection{What weak additivity predicts}
+P\'erez-Espigares, Garrido and Hurtado \cite{WAP} propose two hypotheses:
+``the dominant paths responsible for a given current fluctuation are
+indeed time-independent'' and ``the relevant fields exhibit structure
+only along the gradient direction''. Note~69 in \cite{WAP} allows an initial
+transient and says that they expect cost minimization at least for
+moderate deviations. They also discuss possible symmetry breaking.
+We test the cost prediction for arbitrarily small \emph{fixed}
+transverse currents, not for currents that shrink with $N$.
+
+We use the standard exponential pooling interpretation of the baths
+in their two-dimensional KMP example, as in \cite[eqs.~(15)--(16)]{Bath}.
+The observable in \cite[eq.~(3)]{WAP} averages the current over space
+and macroscopic time. A transfer of energy $h$ moves mass $h/N^2$
+through distance $1/N$ in the rescaled lattice. Its contribution to
+the average is $h/(N^3\tau)=h/(Nt)$. The proposed speed $N^2\tau$
+is $t$. We compare with this prediction, without identifying either
+clock with the implementation of their simulations.
+The authors report numerical support for weak additivity, including for
+two-dimensional KMP \cite{WAP}. Our bounds do not specify the system
+size at which the asymptotic behavior becomes visible.
+
+Under the two hypotheses, conservation makes the horizontal current
+$q$ constant. The transverse current $j(x)$ can vary with $x$.
+For diffusivity $1/2$ and mobility $r^2$, the proposed cost at $(q,b')$
+is the infimum of
+\begin{equation}\label{eq:weak}
+ A=\frac12\int_0^1\frac{(q+r'/2)^2+j^2}{r^2}\,dx,
+ \qquad \int_0^1 j\,dx=b',
+\end{equation}
+over positive absolutely continuous profiles $r$ with end values
+$T_L,T_R$ and integrable $j$ with the stated mean.
+The infimum stays positive throughout a small closed ball about
+$(J_*,b)$ when $b\ne0$. Indeed, put $g=(r'+2q)/r$.
+Then $\|g\|_2\leq\sqrt{8A}$. Solving $r'=gr-2q$ gives
+\[
+ r(x)=T_L e^{\int_0^x g}-2q\int_0^x e^{\int_s^x g}\,ds,
+ \qquad \max r\leq(T_L+2|q|)e^{\sqrt{8A}}.
+\]
+Cauchy--Schwarz gives $|b'|\leq\sqrt{2A}\max r$. For a ball of
+radius $\varepsilon<|b|/2$, either $A\geq1$ or
+\[
+ A\geq\frac{b^2e^{-2\sqrt8}}{8(T_L+2|J_*|+2\varepsilon)^2}.
+\]
+At the center the linear temperature and $j=b$ give an upper bound
+of order $b^2$. Thus weak additivity predicts a positive cost at speed
+$t$ for the whole ball. Corollary~\ref{cor:zero} gives zero for that same
+ball. This contradicts the weak additivity prediction for the specified
+model. The prediction is a hypothesis, not a rigorous large-deviation theorem.
+The coefficients have simple microscopic interpretations. The mean
+transfer is half the energy difference. For independent exponential
+energies of mean $r$, the mean squared transfer in Section~3 is
+$(2-1+2)r^2/3=r^2$.
+
+\subsection{Related work}
+Kipnis, Marchioro and Presutti introduced the energy exchange model
+in one dimension \cite{KMP}. Bodineau and Derrida proposed an additivity
+principle for currents through one-dimensional systems \cite{BD}.
+Tiz\'on-Escamilla and collaborators \cite{Driven} study symmetry breaking
+in current fluctuations in a periodic driven system without boundary baths.
+For current fluctuations, Bertini, De Sole,
+Gabrielli, Jona-Lasinio and Landim \cite[Section~4]{Field} distinguish
+time-dependent histories from stationary competitors. They prescribe
+the time-averaged current field. Here we prescribe only its spatial mean.
+Their mixing bound \cite[(4.6)--(4.7)]{Field} already separates the
+long-time macroscopic cost from the weak additivity prediction.
+At the Fourier current it gives zero cost for every transverse mean
+(see Theorem~\ref{thm:slab} and the argument below it).
+It gives neither a microscopic probability estimate nor a construction
+at a fixed period.
+
+Garrido, Hurtado and Tiz\'on-Escamilla \cite{GHT} compute current
+tails under weak additivity for the same slab and transport coefficients.
+Shpielberg and Akkermans \cite{Stab} study the stability of stationary
+profiles. Zarfaty and Meerson \cite{ZM} study traveling waves for large
+currents on a ring. Here the discrepancy occurs even for arbitrarily
+small fixed nonzero transverse currents. Heydecker \cite{Heydecker}
+studies empirical densities on an equilibrium torus without baths.
+Our slab construction uses his moving concentration. Goel
+\cite[Theorem~2(3)]{Goel} constructs shrinking droplets in a three-dimensional
+tube with a periodic axis. For KMP they give zero cost for every axial
+current at every period. In a separate tube with reservoirs at the ends,
+Goel obtains the one-dimensional axial cost at every period
+\cite[Theorem~2(4)(b)]{Goel}. Our slab combines reservoirs in one direction
+with circulation in another. We prescribe both currents at once.
+
+A density history
+alone does not determine the current around the cylinder: adding a
+constant transverse current leaves the continuity equation unchanged.
+We estimate the joint current probability with two baths and measure
+the cost that disappears at speed $t$.
+
+The quadratic prediction nevertheless agrees with Section~9.
+Fix $q=J_*$ and let $b'\to0$. For fixed $r$ the best choice is
+$j=b'r^2/\int_0^1 r^2$ by Cauchy--Schwarz. For $A=O((b')^2)$
+the formula above for $r$ gives uniform convergence to the linear
+profile $U$, since $\|g\|_1=O(|b'|)$. Thus the minimum transverse term
+is asymptotic to $(b')^2/(2\int_0^1 U^2)$, and $r=U$ attains this
+bound with zero longitudinal cost. Set $t=\tau N^2$ and
+$v=\tau\int_0^1 U^2$. For a transfer $z a_N$ on a scale
+$N^2\ll a_N\ll N^{8/3}$, put $b'=z a_N/(Nt)$.
+Multiplying the quadratic term by $t$ gives
+$(a_N^2/N^4)z^2/(2v)$. This compares coefficients only: Section~9
+estimates the transverse marginal, not a joint moderate deviation.
+
+\subsection{Where the logarithm enters}
+To supply transverse transfer $a=|b|Nt$, we take energy of order $H$
+from a bath and move it roughly $a/H$ times. Specifying the next bond
+and a sufficiently accurate split costs order $\log N$ per move.
+Balancing $H$ against $(a/H)\log N$ gives the upper bound on cost.
+The crucial point is that the split accuracy need not improve with the
+number of laps. What matters at each site is its last departure.
+
+The converse must cover paths with no prescribed order of moves.
+The bound on the time integral of squared energies in
+Lemma~\ref{lem:green} gives a cost lower bound of order $\sqrt{Nt}$
+with the martingale estimate. To gain the factor $\sqrt{\log N}$,
+we improve that estimate for energies below a cutoff. This controls the ordinary
+part of the current. For concentrations we count how far energy can
+travel, not how often it crosses a bond. Repeated crossings in opposite
+directions cancel. Section~4 controls the contribution below the cutoff.
+Section~5 bounds displacement over a short interval. Section~6 controls
+how much energy survives from earlier intervals. Section~7 combines
+these estimates to finish the proof of Theorem~\ref{thm:order}.
+
+\subsection{How the scale and geometry matter}
+At $t=\tau N^2$ a fixed transverse current requires a transfer of order
+$N^3$. What happens for smaller transfers? Sections 8 and 9 show that
+the transverse component alone has a quadratic cost on scales strictly
+between $N^2$ and $N^{8/3}$. For transfers of order $N^p$ with
+$8/3<p\le3$, the cost exponent drops from the quadratic prediction
+$2p-4$ to $p/2$ (Theorem~\ref{thm:crossover}). Thus the failure at fixed
+current does not rule out Gaussian moderate deviations.
+
+On a fixed graph, a current measurement detects this repeated transport
+precisely when its weights have nonzero signed sum around some internal
+cycle (Theorem~\ref{thm:cycles}). Even the smooth macroscopic action
+admits a moving concentration. In a slab its long-time infimum depends
+only on the longitudinal current (Theorem~\ref{thm:slab}). In two and
+three dimensions, stationary fields cannot approach that infimum for
+nonzero transverse current.
+
+\section{Producing the current}\label{sec:produce}
+\subsection{Stationarity and ordinary fluctuations}
+Write $X_i$ for the energy at site $i$ and $T=\max(T_L,T_R)$.
+The stationary law $\pi$ is the same for both clocks. It lies above
+the product of exponentials of mean $\min(T_L,T_R)$ and below
+the product of exponentials of mean $T$ in coordinatewise stochastic
+order. To see this, use the same uniform fractions for both systems
+and scale the same mean-one exponential by the appropriate temperature.
+Each update preserves order. At equal temperatures the product law
+is invariant under each update, since two independent exponentials
+of the same mean split their sum uniformly conditional on that sum.
+
+Start from zero $k$ updates in the past, using one two-sided sequence
+of independent choices. At time zero the state increases with $k$ and
+each expectation is at most $T$. Its finite limit has the asserted
+domination. Shifting the sequence gives invariance. For uniqueness,
+couple two starts by the same choices. Write $d$ for the vector of
+initial absolute differences. Let $P$ be the uniform average over
+updates of the maps that replace both endpoints by their average
+or halve the value at a contact, leaving other entries unchanged.
+The expected vector after one step is bounded by $Pd$ entrywise:
+use the triangle inequality and the mean split fraction $1/2$.
+This matrix describes a walk that can die at a contact. From every site
+it has positive probability of dying within $N+1$ steps. For fixed $N$
+the minimum of these probabilities is positive. Iteration gives convergence
+of coupled differences to zero in probability, first for fixed starts and
+then by conditioning for arbitrary initial laws. This forces uniqueness
+by testing bounded Lipschitz functions. An independent Poisson count of
+mean $\Lambda t$ tends to infinity in probability as $t\to\infty$,
+so the same argument works in continuous time.
+
+Start three chains at zero with the same choices. In the two comparison
+chains set both baths to the smaller and larger temperatures respectively.
+Order persists in the limits from the past. By uniqueness the two
+comparison limits have the corresponding product laws.
+
+The stationary means solve the discrete harmonic equation with bath
+values at $x=0,N+1$. The preceding contraction gives uniqueness, so
+the mean at column $x$ is $T_L+(T_R-T_L)x/(N+1)$.
+For estimates from a deterministic start with $\max X_i\leq B$, $B\geq T$,
+the first and second moments remain at most $B$ and $2B^2$.
+Indeed for fixed choices and fractions each energy is a nonnegative
+linear combination of initial energies and fresh bath draws.
+Replacing the initial values by independent exponentials of mean $B$
+increases both moments by monotonicity and Jensen's inequality.
+Raising both baths to $B$ then gives the invariant product law.
+For stationary starts we can use $B=T$ by domination.
+
+Let $Q_{\rm all}$ include both faces. The conditional mean increment of
+$(Q_{\rm all},Q_y)$ per choice is $(NJ_*,0)/\Lambda$: the half-differences
+of neighboring energies telescope. The unconditional second moment of
+each increment is at most $CB^2$, since the pool bounds its magnitude.
+Orthogonality of centered increments gives a second moment at most
+$CB^2 k$ about the mean after $k$ choices. Conditioning on the Poisson
+count and adding the variance of the conditional mean gives $CB^2N^2t$
+in continuous time. Write $S=\sum_i X_i$ and $W=\sum_i x_i X_i$,
+where $x_i$ is the column. With $\Delta$ denoting final minus initial,
+\begin{equation}\label{eq:endpoints}
+ Q_{\rm int}=\frac{N-1}{N+1}Q_{\rm all}+\frac{2\Delta W}{N+1}-\Delta S .
+\end{equation}
+Indeed an internal rightward transfer adds its value to $W$ alone
+among these two state variables. A left input adds its value to both,
+and a right output subtracts $N$ times its value from $W$ and its value
+from $S$. The endpoint correction has expected magnitude at most $CBN^2$.
+
+\subsection{A sequence of final transfers}
+Fix the parameters of Theorem~\ref{thm:order}. Put
+\[
+ a=|b|Nt,\qquad m=\left\lfloor\sqrt{a/\log N}\right\rfloor,
+ \qquad H=a/m,\qquad l=m+1.
+\]
+Reserve the last $l$ choices, or the last $l/\Lambda$ units of time
+and require exactly $l$ rings there. The latter event costs at most $l$
+in negative log probability since $l!\leq l^l$. The reserve fits since
+$l/(\Lambda t)=o(1)$ uniformly in the stated range. It leaves the
+preceding process unchanged.
+
+Fix $0<\delta<1/8$. Specify a left contact and then $m$ consecutive
+vertical bonds starting there, each in the direction of $b$ around
+the column. Require a bath draw $R\in[H,(1+\delta)H]$ and retention
+of at least $1-\delta$ of the pool. At every vertical exchange send
+at least $1-\delta/N$ of the pool forward. Independence bounds the
+total cost by
+\begin{align*}
+ &l+l\log\Lambda+H/T_L-\log(1-e^{-\delta H/T_L})
+       -\log\delta+m\log(N/\delta)\\
+ &\hspace{25mm}\leq C_\delta\sqrt{a\log N}.
+\end{align*}
+
+Follow only the retained part $P$ of the fresh draw. Linearity permits
+this even when its path meets earlier deposits. At each departure at
+most $\delta P/N$ stays behind. Apart from the current site, every
+site holds either zero or the residue of its last departure. Thus the
+current site holds at least $(1-\delta)P$ before each move. Its net
+forward transfer is this holding minus the new residue. Summing gives
+a contribution in the requested direction between
+$(1-2\delta)(1-\delta)a$ and $(1+\delta)a$, however many laps occur.
+
+Take $B=T$ in stationarity or $B=4T\log N$ for starts bounded by this
+value. The latter set has $\pi$-probability at least $1-N^{-2}$ by
+product domination. Conditional on the specified final choices and
+restrictions, the old column mass has expectation at most $NB$ just
+before injection. Its absolute contribution to the vertical sum is
+at most $m$ times that mass. Relative to $a$ the expected error is
+at most $NB/H=o(1)$. The contact changes $Q_{\rm all}$ by at most
+$R$ plus the old site energy in absolute value, negligible on scale $Nt$.
+
+For the preceding process the centered standard deviations divided by
+$Nt$ are $O(B/\sqrt t)$. The expected endpoint error on this scale
+is $O(BN/t)$. The missing time and rounding change the normalized
+horizontal drift by $O((l+1)/(\Lambda t))$, and the factor in
+\eqref{eq:endpoints} tends to one. All these errors vanish uniformly.
+Choose $3\delta |b|<\varepsilon/4$. Markov's inequality now gives
+conditional probability tending to one for $E_{N,t}$. This proves
+the upper cost bound in \eqref{eq:order}, including for the stated
+deterministic starts.
+
+\section{How long can energy stay concentrated?}\label{sec:green}
+We now work in continuous time from stationarity. Write $V=N^2$ and
+\[
+ I(h)=\int_0^t\sum_i\min(X_i(s),h)^2\,ds.
+\]
+The rate of squared transverse transfers is at most a constant times
+$\sum_i X_i^2$. We first bound its integral without any cutoff.
+The inverse Laplacian turns the linear drift of the energies into
+the desired sum of squares. We need a strict bound on the quadratic
+correction from each jump, including those at the baths.
+
+\begin{lemma}\label{lem:green}
+Let $N\geq4$, $u\geq N^{4/3}$ and $Vt\leq C_0u^3$.
+For each $d>0$, there are constants $c,C>0$ depending only on
+$d,C_0$ and the temperatures such that for all $a>0$,
+\begin{align}
+ \Prob\{I(\infty)>Cu^3\}&\leq C e^{-du},\label{eq:green}\\
+ \Prob\{\sup_{s\leq t}|Q_y(s)|\geq a\}
+ &\leq C e^{-du}+2\exp\{-c\min(a^2/u^3,a/u)\}
+ .\label{eq:rough}
+\end{align}
+\end{lemma}
+
+\subsection{A crossing estimate}
+For each possible ring, let $j$ depend on the history just before it
+and on the new random marks. Write $\mathcal R$ for summation over
+the clocks and integration over their fresh marks, with the past fixed.
+Each rate is one. Suppose $|j|\leq K$. Write
+\[
+ M_s=\sum_{r\leq s}j_r-\int_0^s\mathcal R j\,dr,
+ \qquad V_s=\int_0^s\mathcal R(j^2)\,dr,
+\]
+where the sum runs over rings. For $z,v>0$,
+\begin{equation}\label{eq:cross}
+ \Prob\{\exists s\leq t:M_s\geq z,\ V_s\leq v\}
+ \leq \exp\{-c\min(z/K,z^2/v)\}.
+\end{equation}
+Indeed the exponential
+\[
+ \exp\left\{\lambda M_s-
+ \int_0^s\mathcal R(e^{\lambda j}-1-\lambda j)\,dr\right\}
+\]
+starts at one. Its derivative between rings equals its negative value
+times $\mathcal R(e^{\lambda j}-1)$. At a ring it gains its previous
+value times $e^{\lambda j}-1$. The two terms cancel in expectation
+after stopping at any upper level. To justify the cancellation, the
+expected sum of a bounded predictable integrand over rings equals the
+expected integral of its rate. This follows for past-measurable step
+coefficients times functions of the marks by independent increments,
+then for bounded predictable functions by the monotone class argument.
+The stopped integrand uses the value before the ring, including at exit.
+Fatou's lemma as the level increases gives expectation at most one at
+any bounded stopping time. For $0\leq\lambda K\leq1$ the correction
+is at most $C\lambda^2 V_s$ by Taylor's formula. Stop at the first
+crossing of $z$ or at $t$. Since $V_s$ increases, taking
+$\lambda=\min(1/K,z/(2Cv))$ proves \eqref{eq:cross}.
+
+\subsection{The grounded Laplacian}
+Let $b_e$ be the incidence vector of edge $e$, positive at the head,
+with exterior coordinates deleted. Include contacts. Set
+\[
+ A=\sum_e b_e b_e^\top,\qquad G=A^{-1},\qquad R_e=b_e^\top G b_e.
+\]
+The form $f^\top Af$ sums squared differences with zero exterior values.
+It is positive definite since every site connects to the exterior.
+We claim
+\begin{equation}\label{eq:resistance}
+ R_e\leq 3/5,\qquad \|Gb_e\|_\infty\leq 3/5.
+\end{equation}
+Join the two exterior faces into a single column of zero values.
+This gives a torus with periods $N+1,N$. Besides the edge itself,
+the two adjacent squares give two edge-disjoint three-step paths
+between its ends. Each path contributes at least $(b_e^\top f)^2/3$
+by Cauchy--Schwarz. Edges within the zero column cost nothing.
+Thus $f^\top Af\geq(5/3)(b_e^\top f)^2$. Take $f=Gb_e$.
+
+For an internal edge the boundary values on the two interior faces
+sum to zero, by summing $Af=b_e$ over all sites. The extrema therefore
+straddle zero. Averaging away from the poles places the maximum at
+the positive pole or ground, and the minimum at the negative pole or
+ground. The pole values thus bound the absolute values by their
+difference $R_e$. Indeed a zero maximum propagates by averaging along
+any internal path to its first pole. This cannot be the negative pole
+since $Af\ge0$ at a maximum. Reverse signs for a zero minimum.
+For a contact there is only one pole and ground. This proves
+\eqref{eq:resistance}. The minimum principle also gives $G_{ij}\geq0$.
+The row sum at column $x$ is $x(N+1-x)/2$ by substitution.
+
+We also use $\max_{ij}G_{ij}+\max_e\|Gb_e\|_2^2\leq C\log N$.
+Indeed the orthonormal modes and eigenvalues of $A$ are
+\begin{align*}
+ &\sqrt{\frac{2}{N(N+1)}}\sin\frac{\pi p x}{N+1}\,e^{2\pi\mathrm i q y/N},\\
+ &4\sin^2\frac{\pi p}{2(N+1)}+4\sin^2\frac{\pi q}{N},
+ \qquad 1\leq p\leq N,\quad -N/2<q\leq N/2.
+\end{align*}
+Odd extension in $x$ and geometric sums give orthogonality, and
+substitution gives the eigenvalues. For $r^2=p^2+q^2$ the eigenvalue
+is comparable to $r^2/N^2$. Each mode has size $O(1/N)$ and edge
+difference $O(r/N^2)$, including at ground. In the spectral sums for
+$G_{ii}$ and $\|Gb_e\|_2^2$, each term is thus $O(r^{-2})$.
+Grouping by $\max(p,|q|)$ gives the logarithm. Cauchy--Schwarz for
+the positive form $G$ bounds its other entries.
+
+\begin{proof}[Proof of Lemma~\ref{lem:green}]
+Put $\mu=\E_\pi X$, $Z=X-\mu$ and $D=Z^\top GZ$.
+For a deterministic vector $w$, except on a set of probability
+at most $e^{-2du}$,
+\begin{equation}\label{eq:linear}
+ \sum_i |w_i Z_i|\leq C_d(\|w\|_1+u\|w\|_\infty).
+\end{equation}
+For $w\ne0$ apply exponential Markov to $\sum_i|w_i|X_i$ at
+$1/(2T\|w\|_\infty)$. Product domination bounds the log moment by
+$\|w\|_1/\|w\|_\infty$, since $-\log(1-s)\leq2s$ for $0\leq s\leq1/2$.
+Also $\mu_i\leq T$. The same bound holds at every fixed update number.
+The Poisson count is independent of the embedded chain and has mean
+$\Lambda t=O(u^3)$. Thus a union bound over all updates through $t$
+and polynomially many vectors costs at most $Ce^{-du}$ in probability.
+
+Use the coordinate vectors and $Gb_e$, noting that
+$\|Gb_e\|_1\leq CN\sqrt{\log N}\leq Cu$. Stop if any $X_i$ or
+$|b_e^\top GZ|$ exceeds $Cu$. This happens by time $t$ with probability
+at most $Ce^{-du}$. At time zero use the all-ones vector and rows of $G$
+in \eqref{eq:linear}. Outside the same order of exceptional probability,
+\[
+ D(0)\leq C(V+u)(N^2+u\log N)\leq C'u^3,
+\]
+since $N^4\leq u^3$ and $N^2\log N\leq Cu^2$.
+Stop also when the integral of $\sum_i X_i^2$ reaches $Lu^3$,
+with $L$ a constant local to this proof, chosen last.
+
+For signed transfer $J$ on $e$ the change of $D$ is
+$2J b_e^\top GZ+R_eJ^2$. The energy drift is $-AZ/2$, by subtracting
+the stationary mean equations. With incoming energies $x,y$ the mean
+square transfer is
+\[
+ \int_0^1(s(x+y)-y)^2\,ds=(x^2-xy+y^2)/3.
+\]
+At a contact average this formula over the bath exponential as well.
+Each site has four incident edges. By \eqref{eq:resistance}, the
+quadratic correction uses at most $4/5$ of each site square. Thus
+\begin{equation}\label{eq:drift}
+ \mathcal R(\Delta D)\leq-\|Z\|_2^2+\tfrac45\sum_i X_i^2+CV
+ \leq-\tfrac1{10}\sum_i X_i^2+CV,
+\end{equation}
+where $2\mu_i X_i\leq X_i^2/10+10T^2$.
+
+This drift uses the full bath law. For the martingale keep only
+marks with bath draw at most $Hu$, keeping every internal update.
+Write $M$ for the compensated sum of these retained changes of $D$
+up to the stops. The probability of any discarded ring is at most
+$2Nt e^{-Hu/T}$. In its absence, at each stopped time $s$,
+\[
+ D(s)-D(0)=M_s+\int_0^s\mathcal R(\Delta D)\,dr
+ -\int_0^s\mathcal R(\Delta D\,\mathbf1_{\rm discarded})\,dr.
+\]
+Before a contact with bath draw $B$, the incoming bounds give
+$|\Delta D|\leq C(u+B)^2$. Integration against the exponential density
+bounds the last integral in absolute value by
+$C_H Nt(1+u^2)e^{-Hu/T}$. Choose $H$ large enough that this is bounded
+and the discarded-ring probability is at most $Ce^{-du}$.
+
+For retained rings, including the exit ring,
+$|\Delta D|\leq C_Hu|J|\leq C'_Hu^2$. Keep the first inequality when
+estimating the integrated squared rate. The mean square transfer formula
+bounds that integral by
+\[
+ C_Hu^2\left(Vt+Lu^3\right)\leq C_H(C_0+L)u^5.
+\]
+If the integral reaches $Lu^3$ without the preceding exceptions,
+nonnegativity of $D$ and \eqref{eq:drift} imply $M_s\geq(L/10-C)u^3$.
+For large $L$, \eqref{eq:cross} bounds this probability by
+$\exp(-c_H Lu)$. Choose $L$ so that $c_H L\geq d$. This proves
+\eqref{eq:green}. Until the same stops the transverse current has zero
+drift, jumps bounded by $Cu$ and integrated squared rate at most $CLu^3$.
+Apply \eqref{eq:cross} to each sign to obtain \eqref{eq:rough}.
+\end{proof}
+
+\section{Occupation below a high cutoff}
+
+The estimate for $I(\infty)$ allows one site of energy $u$ to stay
+hot for time $u$. We now separate that possibility from the contribution
+of smaller energies. The key is to compare two cutoffs. At the larger
+cutoff the jump correction still costs only four fifths of the occupation.
+At the smaller cutoff we can afford to discard the largest transfers.
+
+\begin{lemma}\label{lem:cap}
+Start in stationarity. Suppose $u\ge N^{3/2}$ and $t\le u^2/N$. Put
+\[
+ \ell=\log N,\qquad L=N^{1/25},\qquad h=uL^{-1/100}.
+\]
+For all sufficiently large $N$,
+\[
+ \Prob\{I(h)>Cu^3\ell^{-5}\}\le Ce^{-cu}.
+\]
+\end{lemma}
+
+\begin{proof}
+We will prove the comparison
+\begin{equation}\label{eq:iterate}
+ I(v)\le 0.88 I(k)+Cu^3\ell^{-10},\qquad
+ h\le v\le uL^{-1/200},\quad k=v\ell^{40},
+\end{equation}
+for each fixed $v$ outside an event of probability at most $Ce^{-cu}$.
+We allow exceptions of this size throughout. In particular, by
+\eqref{eq:green} and \eqref{eq:linear} we can impose
+\[
+ I(\infty)\le Cu^3,\qquad \max_i X_i\le Cu,\qquad
+ \sum_i X_i\le C(V+u)
+\]
+throughout the observation period. In probability estimates stop at the
+first violation, including its jump. All time integrals below run from
+zero to $t$ unless otherwise indicated.
+
+\subsection*{The slowly varying part}
+We will damp the heat equation on the time scale $s=\ell^{24}$.
+To control the error from damping, set
+\[
+ M=(1+sA)^{-1},\qquad B=GM.
+\]
+We first show that
+\begin{equation}\label{eq:smooth}
+ \int Z^\top MZ\,dr\le Cu^3/\sqrt s.
+\end{equation}
+For each incidence column $b$ we need only
+\[
+ \|Bb\|_\infty\le C/\sqrt s,\qquad \|Bb\|_2^2\le C\ell.
+\]
+Indeed the normalized sine and periodic Fourier modes have eigenvalues
+for $A$ given by
+\[
+ \lambda_{pq}=4\sin^2\frac{\pi p}{2(N+1)}+4\sin^2\frac{\pi q}{N},
+ \qquad 1\le p\le N,\quad -N/2<q\le N/2.
+\]
+On $m=\max(p,|q|)$ there are at most $Cm$ modes and
+$\lambda_{pq}\asymp m^2/N^2$. Each mode has size at most $C/N$.
+Its edge difference is at most $Cm/N^2$, also at a grounded endpoint,
+by the mean value theorem. Thus the coefficients of $Bb$ have size
+at most $C/[m(1+sm^2/N^2)]$. Summing their contributions at a site
+gives $C N^{-1}\sum_{m=1}^N(1+sm^2/N^2)^{-1}\le C'/\sqrt s$.
+Summing their squares gives the second bound.
+
+By \eqref{eq:linear}, uniformly over edges and ring times,
+\[
+ |b^\top BZ|\le C(N\sqrt\ell+u/\sqrt s)\le C'u/\sqrt s.
+\]
+Include this condition in the stops. Since $0\le B\le G$ as forms
+and $|G_{ij}|\le\sqrt{G_{ii}G_{jj}}\le C\ell$, the initial value of
+$Z^\top BZ$ is at most $C\ell(V+u)^2=o(u^3/\sqrt s)$.
+Its drift is $-Z^\top MZ$ plus the rate of $J^2 b^\top Bb$.
+The latter integrates to at most $C(I(\infty)+Nt)/\sqrt s$ since
+$b^\top Bb\le 2\|Bb\|_\infty$.
+
+As in Lemma~\ref{lem:green}, discard bath draws above a fixed large
+multiple of $u$ from the noise. The omitted compensator is exponentially
+small by the same quadratic tail integral. The retained changes have size
+at most $Cu|J|/\sqrt s\le C'u^2/\sqrt s$ and integrated squared rate
+at most $Cu^5/s$. Apply \eqref{eq:cross} at $u^3/\sqrt s$ and use
+nonnegativity of the terminal form to get \eqref{eq:smooth}.
+
+\subsection*{Separating the transfers}
+Split the noise in
+\[
+ dZ=-AZ\,dr/2+dM_g+dM_b
+\]
+by the following rule. On each edge start a counter $w$ at zero at
+each integer time. Retain a transfer if both incoming energies are at
+most $k$ and $w<k$ immediately before the ring. Include the fresh bath
+draw in this test. Add $|J|$ to $w$ only on retained rings, so $w\le2k$.
+The retained and rejected sums of $bJ$, each minus its own compensator,
+define $M_g$ and $M_b$, respectively. We claim that the total variation
+in spatial one-norm satisfies
+\begin{equation}\label{eq:reject}
+ \int\|dM_b\|_1\le Cu^3/k.
+\end{equation}
+
+For nonnegative marks bounded by $D_*$, their sum is at most twice
+its compensator plus $D_*u$ except with probability $e^{-u}$.
+Indeed use the exponential compensator at $1/D_*$ and
+$e^x-1\le2x$ on $[0,1]$.
+For incoming energies $x,y$ with $\max(x,y)>k$ we have
+$|J|\le x+y\le 2(x^2+y^2)/k$. Thus the absolute transfer compensator
+for these marks is at most $C(I(\infty)+Nt)/k$. For the actual sum
+exclude the rare large bath draws as above and use $D_*=Cu$.
+The extra $Cu^2$ fits in \eqref{eq:reject} since $k\le u$ for large $N$.
+
+It remains to count edge intervals where $w$ reaches $k$.
+Within each interval let $a$ be the elapsed time and consider $e^{-a}w^2$.
+The time derivative cancels the $w^2$ term in
+$2w|J|\le w^2+J^2$ because the edge rate is one.
+Thus the drift is at most twice the edge rate of $J^2$.
+Sum across edges and intervals, saving each terminal value before
+resetting the counter. Include the last partial interval.
+Jumps have size at most $Ck|J|\le C'k^2$ on retained rings.
+The integrated squared rate is at most $Ck^2u^3$.
+By \eqref{eq:cross} at $u^3$, the sum of terminal values is at most
+$Cu^3$. Each crossing contributes at least $e^{-1}k^2$.
+After a crossing the compensator of rejected small absolute transfers
+is at most $k$ for the rest of that interval. The nonnegative mark
+bound with $D_*=k$ controls their sum too. Since $\|b\|_1\le2$,
+this proves \eqref{eq:reject}.
+
+\subsection*{The contraction}
+Put $H=A+s^{-1}\mathrm{Id}$ and $P_r=\exp(-rH/2)$. Define
+\[
+ Y(r)=\int_0^r P_{r-z}\,dM_g(z).
+\]
+The walk with generator $-H/2$ dies at the boundary and at extra rate
+$1/(2s)$. Thus row and column sums of $P_r$ are at most $e^{-r/(2s)}$.
+For $j\le r\le j+1$ we have $P_r\le e^3 P_{j+1}$ entrywise, by
+requiring no further jump or death. On one edge in one unit interval
+the retained scalar noise has variation at most $2k+k$, including
+compensation. A unit interval of lags meets at most two such intervals
+apart from endpoints. Using half-open intervals and the four edges per
+site gives
+\[
+ \|Y(r)\|_\infty\le Ck\sum_{j\ge0}e^{-(j+1)/(2s)}\le C'sk.
+\]
+At a retained jump the change of $Y^\top H^{-1}Y$ is
+$2JY_-^\top H^{-1}b+J^2b^\top H^{-1}b$. In the drift the linear
+term cancels the contribution of the compensator in $dM_g$.
+The damping contributes $-\|Y\|_2^2$. Thus the drift is at most
+\[
+ -\|Y\|_2^2+\tfrac45\sum_i\min(X_i,k)^2+CN.
+\]
+Indeed $H^{-1}\le G$ as forms. On retained rings the incoming energies
+equal their capped values. The split law therefore gives the same
+quadratic correction as in \eqref{eq:drift} with capped squares, using
+\eqref{eq:resistance}. The bath squares have bounded means.
+The row sums of $H^{-1}=\frac12\int_0^\infty P_r\,dr$ are at most $s$.
+Consequently the jumps of the form have size at most
+$Cs^2 k|J|\le Cs^2k^2$ and integrated squared rate at most $Cs^4k^2u^3$.
+Since $k/u\le L^{-1/200}\ell^{40}$ decays faster than any inverse
+power of $\ell$, both exponents in \eqref{eq:cross} at $u^3\ell^{-10}$
+are at least $cu$. Starting from $Y(0)=0$ gives
+\[
+ \int\|Y\|_2^2\,dr\le\tfrac45 I(k)+CNt+u^3\ell^{-10}.
+\]
+
+Variation of constants gives, with convolution from time zero,
+\[
+ X(r)=Y(r)+\mu+P_rZ(0)+(P*dM_b)(r)+(P*Z)(r)/(2s).
+\]
+The integrated squared norms of the mean and initial terms are at most
+$CVt$ and $s\|Z(0)\|_2^2\le Csu(V+u)$, both $o(u^3\ell^{-10})$.
+In each eigenmode the kernel $P_r/(2s)$ has mass
+$q=(1+s\lambda)^{-1}$. Weighted Cauchy--Schwarz followed by time
+integration bounds the squared integral norm of the output by $q^2$
+times that of the input. Since $q^2\le q$, \eqref{eq:smooth} bounds
+the last term's integrated square by $Cu^3/\sqrt s$.
+By column sums and \eqref{eq:reject}, the rejected convolution has
+integrated one-norm at most $Csu^3/k$. After capping absolute values
+at $v$, its integrated square is at most $Csvu^3/k=Cu^3\ell^{-16}$.
+
+The map $x\mapsto\min(|x|,v)$ is subadditive. Separate $Y$ by
+$(x+y)^2\le1.1x^2+11y^2$ and apply Cauchy--Schwarz to the four
+remaining terms. This gives \eqref{eq:iterate} since $1.1(4/5)=0.88$.
+Starting at $h$, iterate $n=\lceil100\log\ell\rceil$ times.
+The cutoff grows by $\ell^{40n}<L^{1/200}$ for large $N$.
+The errors sum geometrically and $0.88^n I(\infty)\le Cu^3\ell^{-5}$.
+The union of the exceptional events still has probability at most
+$Ce^{-cu}$ after decreasing $c$.
+\end{proof}
+
+\section{How far can a unit of energy travel?}
+
+Barraquand and Casini describe KMP on $\mathbb Z$ by a random walk
+in a random environment and study several walkers in that environment
+\cite[Proposition~2.5 and Section~2.4]{BC}. Here we track vertical
+displacement on the cylinder up to absorption at a bath.
+
+Fix the ring times, edges and split fractions. Call these the environment.
+Follow one unit of energy by a walker. At a bulk ring incident to its
+site, the walker chooses an endpoint according to the new fractions.
+At a bath contact it dies with the discarded fraction. Freeze its
+displacement at death. A new input starts after the contact, with weight
+equal to the retained part of the bath draw.
+
+By induction over rings the surviving mass at each site equals the
+conditional probability of finding the walker there. At a vertical ring
+the conditional mean step equals the contribution of this unit to the
+signed transfer. Thus its contribution to $Q_y$ is the conditional mean
+vertical displacement, counting every winding around the cylinder.
+We need to bound the probability of an environment that carries an
+appreciable fraction of a unit far in one direction.
+
+\subsection{Many walkers in the same environment}
+The powers below separate three estimates. The cost of making many
+walkers follow the same route must dominate the error from random
+splits. We choose the walker count and smoothing parameter so that
+the accumulated Taylor error has order at most $L^{0.775}$.
+We then test displacements of at least $\lceil L^{0.85}\rceil$.
+Section 7 can afford this threshold because Section 6 gives a larger
+power, $L^{0.94}$, in the exponential moment for persistent energy.
+
+First unwrap the periodic coordinate to $\Z$, with independent clocks
+on the resulting strip, and omit the baths. Recall $L=N^{1/25}$.
+Start $n=\lfloor L^{0.60}\rfloor$ walkers at one site at height zero.
+They choose independently given the environment. We claim that for
+$a=L^{0.45}$ and integers $d\ge1$,
+writing $y_i(s)$ for walker $i$'s height,
+\begin{equation}\label{eq:simultaneous}
+ \Prob\{\exists s\in[0,L]:\min_i y_i(s)\ge d\}
+ \le e^{CL^{0.775}}(1+n/a)^{-d/2}.
+\end{equation}
+Here the probability includes the environment. Reflection gives the same
+bound for downward motion.
+
+Let $m_i$ count walkers at height $i$ and $M_i=\sum_{j\le i}m_j$.
+To detect motion across many cuts at once, use
+\[
+ F=\prod_{i\in\Z}\left(\frac{a+n\mathbf1_{\{i\ge0\}}}{a+M_i}\right)^{1/2}.
+\]
+Initially $F=1$. Only finitely many factors differ from one.
+Horizontal rings leave $F$ unchanged. A ring across cut $i$, between
+heights $i$ and $i+1$, changes only $M_i$. Let $p,q$ count walkers at
+the lower and upper endpoints before the ring. Write $W=a+M_i$ and
+$f(z)=\sqrt{W/(W+z)}$. The multiplier of $F$ is $f(K-p)$, where
+$K$ given the new lower fraction $v$ is binomial with parameters
+$p+q,v$. Replacing $K$ by its conditional mean in the expected
+multiplier costs at most
+\[
+ C(p+q)\sqrt{1+n/a}\,a^{-2}.
+\]
+Indeed $f''(z)=3\sqrt W/(4(W+z)^{5/2})$ and $W+z\ge a$ throughout
+the Taylor expansion. Each walker enters two vertical pairs, so the
+total error in the generator divided by $F$ is $O(L^{-0.225})$.
+
+For the mean term, convexity gives
+$f(y-x)-f(-x)\le f(y)-1$ for $x,y\ge0$ in range.
+Apply this with $x=(1-v)p$ and $y=vq$. On either ray the function
+$r\mapsto f(\pm r)-1$ is superadditive for $r\ge0$ in range,
+since its derivative increases. We can therefore combine all lower
+counts at this cut, and likewise all upper counts. The mean contribution
+at the cut to the generator divided by $F$ is at most
+\begin{align*}
+ &\int_0^1\big[f(-v m_i)+f(v m_{i+1})-2\big] \,dv\\
+ &\qquad=H(a+M_{i-1},a+M_i)-H(a+M_i,a+M_{i+1}),\\
+ &\hspace{35mm} H(s,t)=\frac{\sqrt t-\sqrt s}{\sqrt t+\sqrt s}.
+\end{align*}
+Here we used uniform splitting and
+$\int_0^1 f(vz)\,dv=2\sqrt W/(\sqrt W+\sqrt{W+z})$.
+The differences telescope over the cuts.
+
+It follows that $e^{-CL^{-0.225}r}F(r)$ is a nonnegative local
+supermartingale. Stop at the first common success or at $L$, whichever
+comes first. One can first stop after a bounded number of incident
+rings and pass by Fatou since their total rate is at most $4n$.
+At success the factors for cuts $0,\ldots,d-1$ all equal
+$\sqrt{1+n/a}$ and every other factor is at least one. This proves
+\eqref{eq:simultaneous}.
+
+\subsection{A local displacement bound}
+Set $R=\lfloor N^{0.70}\rfloor$ and $D=\lceil L^{0.85}\rceil$.
+Divide each coordinate into intervals of lengths between $R$ and $2R$
+by absorbing the remainder in the last interval. Call their products
+tiles. For a tile $A$ enlarge each side outwards by $3R$, clipping at
+the physical boundaries. The enlargement lifts injectively to the strip
+since $8R+2<N$ for large $N$. Keep the internal bulk bonds of the
+enlargement and omit the baths.
+
+On an interval of length at most $L$, let $Z_A$ be the greatest integer
+$d\in[0,R]$ with the following property. For some starting site in $A$,
+starting time in the interval and choice of sign, the conditional
+probability of reaching displacement $d$ in that direction by the end
+is at least $N^{-12}$. Set $Z_A=R$ if more than $N^5$ local rings occur.
+Write $Z'_A=Z_A\mathbf1_{\{Z_A\ge D\}}$.
+
+\begin{lemma}\label{lem:displacement}
+For an interval starting at a stopping time $\sigma$ and ending within
+$L$ time units, even at a random end,
+\begin{equation}\label{eq:tiles}
+ \E\left[\exp\left(c_1\ell\sum_A Z'_A\right)\mid\mathcal F_\sigma\right]
+ \le 1+\exp(-c_2D\ell),
+\end{equation}
+where $\mathcal F_\sigma$ is the history through $\sigma$. Use only
+rings strictly after $\sigma$. If no path from $A$ along successively
+later rings makes more than $R$ moves, each unit starting there contributes
+at most $D+2+Z'_A$ in absolute value to the transverse current on the
+remaining interval.
+\end{lemma}
+
+\begin{proof}
+First take a deterministic interval. A path of $R$ moves from $A$ has
+probability at most
+\begin{equation}\label{eq:path}
+ |A|4^R L^R/R!\le e^{-cR\ell}.
+\end{equation}
+For each prescribed sequence the expected number of ordered ring tuples
+is at most the simplex volume $L^R/R!$. This follows by integrating
+the rate of the last ring against the count of earlier tuples, also for
+repeated edges. The bound holds with $2L$ in place of $L$ and with all
+$N^2$ starting sites. The local ring count has mean $O(R^2L)$, so its
+probability of exceeding $N^5$ is at most $e^{-cN^5}$ by the Poisson
+exponential moment at one.
+
+Outside these two exceptions, extend the local environment independently
+to the strip. No walk from $A$ can reach an artificial boundary.
+For each starting site it suffices to test the interval start and times
+immediately after local rings, since the remaining sequence is constant
+between rings. If a test succeeds at distance $d\ge D$, some ring time
+has conditional probability at least $N^{-18}$ of a first hit there.
+Indeed there are at most $N^5$ choices. The $n$ copies then have
+conditional probability at least $N^{-18n}$ of common success.
+
+The $k$th local ring is a stopping time for the extended strip process.
+Its future clocks and fractions are fresh. Integrate the conditional
+lower bound over good environments where the test succeeds.
+Dropping these restrictions on the common success side only increases
+its probability. Apply \eqref{eq:simultaneous} over the next $L$ units.
+Summing over sites, signs and at most $N^5+1$ starts gives, for $D\le d\le R$,
+\[
+ \Prob\{Z_A\ge d\}\le e^{-cd\ell}.
+\]
+Indeed $\log(1+n/a)\sim0.006\ell$ and $L^{0.775}+n\ell=o(D\ell)$.
+
+The enlarged tiles have bounded overlap degree since the side lengths
+of the original tiles are at least $R$. Color them greedily with a
+constant number $k$ of colors so each color has disjoint enlargements.
+Within each color the variables are independent. For $kc_1<c/2$,
+summing the tail gives
+$\E e^{kc_1\ell Z'_A}\le1+Ce^{-cD\ell/2}$.
+H\"older's inequality over colors gives \eqref{eq:tiles} since there
+are $O(N^{0.60})$ tiles. Fresh increments give the conditional bound
+at $\sigma$ for the full length $L$. Shortening the interval cannot
+increase any $Z_A$.
+
+Finally, even if a path makes exactly $R$ moves, the margin still
+suffices. Couple the physical walk to the local walk until death.
+For $Z_A<R$, the probability of exceeding $Z_A$ in absolute displacement
+at any time is at most $2N^{-12}$. The absolute displacement never
+exceeds $R$, so its conditional mean is at most $Z_A+2RN^{-12}$.
+For $Z_A=R$ use the deterministic bound $R$ directly.
+\end{proof}
+
+\section{Persistence of old energy}
+
+The walker tracks the descendants of a given input. To detect a hot
+site we ask the reverse question. How much of one input can still
+reach a given output after time $L$?
+
+Start at a deterministic time, which we take as zero. Call the energy
+present then old. To follow only old energy, set all subsequent bath
+draws to zero but keep the losses at contacts. Each output at time $r$
+is now a linear combination of the initial energies. Its coefficients
+depend only on the environment.
+
+\subsection{One output}
+Apply the transposed updates backwards from the unit vector at the
+output. This gives the vector of coefficients after reverse time $r$.
+Reflection of ring times about $r/2$ preserves the marked Poisson law,
+since conditional on the counts the times are ordered uniform samples.
+Write $p$ for the vector evolving in reverse time. A bulk update replaces
+$x,y$ by two copies of $vx+(1-v)y$, with $v$ uniform on $[0,1]$.
+A contact replaces $x$ by $vx$. Thus $p$ stays in the unit cube and
+its maximum cannot increase.
+
+Consider
+\[
+ \Phi(p)=\prod_i(1-p_i/2)^{-1/2}.
+\]
+For a bulk update set $\alpha=1-x/2$, $\beta=1-y/2$ and
+$d=v\alpha+(1-v)\beta$. The multiplier $W=\sqrt{\alpha\beta}/d$
+has $\E W^2=1$ by integrating $\alpha\beta/d^2$ over $v$, also when
+$\alpha=\beta$. Since $d\le1$,
+\[
+ 1-\E W=\tfrac12\E(W-1)^2
+ \ge\tfrac12\E(\sqrt{\alpha\beta}-d)^2
+ \ge\tfrac12\operatorname{Var}(d)=(x-y)^2/96.
+\]
+At a contact $W^2=(1-x/2)/(1-vx/2)$, so
+$1-W\ge(1-W^2)/2\ge(1-v)x/4$. Since $x\ge x^2$ on the unit interval,
+the generator satisfies
+\[
+ \mathcal L\Phi\le-c\Phi\,p^\top A p.
+\]
+By Cauchy--Schwarz in the $A$ inner product,
+$p_i^2\le G_{ii}p^\top A p\le C\ell p^\top A p$.
+For $0<q\le1$, stop when the maximum falls below $q$.
+Up to this stop $e^{cq^2 r/\ell}\Phi(p(r))$ is a supermartingale
+for a sufficiently small $c$. Both factors are bounded on finite
+intervals for fixed $N$. Since $\Phi\ge1$, we obtain
+\begin{equation}\label{eq:old}
+ \Prob\{\max_i p_i(r)\ge q\}\le\Phi(p(0))e^{-crq^2/\ell}.
+\end{equation}
+The initial factor is $\sqrt2$ for one output.
+
+For all outputs throughout $[L,2L]$, the probability that any coefficient
+reaches $q$ is at most
+\begin{equation}\label{eq:all-old}
+ CN^2(1+L)e^{-cLq^2/\ell}.
+\end{equation}
+Indeed test all sites at $L$, then only the sites changed at each ring.
+To compute the expected number of successful ring tests, integrate over
+the time and mark of one inserted ring on each edge. This identity follows
+by singling out one of $n$ Poisson points in the unordered density and
+using $n/n!=1/(n-1)!$. The inserted terminal update affects at most two
+outputs. For either output its transpose starts the remaining reverse
+evolution with at most two nonzero coordinates, so $\Phi(p(0))\le2$.
+Apply \eqref{eq:old} to the independent earlier rings and sum.
+
+\subsection{A test for each tile}
+Return to the assumptions of Lemma~\ref{lem:cap}. Except with probability
+$Ce^{-cu}$, the energy in every enlarged tile at every time up to $t$
+is at most $C_*u$ for a fixed large $C_*$. Indeed \eqref{eq:linear}
+applies to each tile indicator since $R^2=o(u)$. There are only
+polynomially many tiles in $u$. Set
+\[
+ q=\frac{h}{2C_*u}.
+\]
+In a window consisting of a block of length $L$ and a second block of
+length at most $L$, use only the bonds within each enlarged tile and
+keep its physical contacts. Test whether any output in the original
+tile during the second block has an old coefficient at least $q$.
+Here old refers to the start of the first block. Let $U$ count the
+tiles that pass this test.
+
+\begin{lemma}\label{lem:persistence}
+For a deterministic window,
+\begin{equation}\label{eq:persistence}
+ \E\exp(L^{0.94}U)\le1+\exp(-cL^{0.98}/\ell).
+\end{equation}
+If no chronological path in the window makes $R$ moves and the initial
+tile mass bound holds on the enlargements, a failed test bounds the
+old energy at every tested output by $h/2$.
+\end{lemma}
+
+\begin{proof}
+Each backward dependency reverses to a chronological path. In the absence
+of an $R$-step path, no dependency from the tile reaches the artificial
+boundary. Thus the local coefficients agree with the full ones, with
+zero coefficients outside the enlargement. A failed test bounds the
+old contribution by $q C_*u=h/2$.
+
+For a single tile, \eqref{eq:all-old} and \eqref{eq:path} bound the
+success probability by
+\[
+ CN^2(1+L)e^{-cLq^2/\ell}+e^{-cR\ell}
+ \le e^{-c'L^{0.98}/\ell}.
+\]
+We use the path exception here only for comparison. Its probability
+need not be as small as $e^{-cu}$. The local tests themselves depend
+only on their own enlargements. Use the $k$ colors from
+Lemma~\ref{lem:displacement}. At parameter $kL^{0.94}$ each indicator
+has exponential moment at most
+$1+\exp(kL^{0.94}-c'L^{0.98}/\ell)$.
+Independence within colors and H\"older's inequality across colors give
+\eqref{eq:persistence}, since $L^{0.04}/\ell\to\infty$ and the number
+of tiles grows only polynomially in $N$.
+\end{proof}
+
+\section{The transverse current over the full interval}
+
+\begin{proposition}\label{prop:sharp}
+In stationarity, for all sufficiently large $N$, $u\ge N^{3/2}$ and
+$t\le u^2/N$, the continuous clock satisfies
+\begin{equation}\label{eq:sharp}
+ \Prob\{|Q_y(t)|>Cu^2/\ell\}\le Ce^{-cu}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Call a site hot when its energy exceeds $h=uL^{-1/100}$.
+We mark the sources that can feed hot sites. The displacement estimate
+controls the current from those sources. For the rest we use the capped
+occupation estimate. The marks depend on the future, so we must count
+how many different lists of marks can occur.
+
+All exceptions below have probability at most $Ce^{-cu}$ unless stated
+otherwise. In particular we impose the bounds for $I(\infty)$, $I(h)$
+and the mass in each enlarged tile from Lemmas~\ref{lem:green}
+and~\ref{lem:cap} and the discussion before Lemma~\ref{lem:persistence}.
+
+\subsection*{Which blocks can contain a hot site?}
+Divide $[0,t]$ into blocks of length $L$, shortening the last if needed.
+Let $\mathcal W$ consist of blocks receiving more than $h/8$ in bath
+draws before splitting. At fixed sufficiently small $\theta>0$, the
+logarithm of the exponential moment of the total draws per block is at most
+$2NL((1-\theta T)^{-1}-1)$ by conditioning on the Poisson count.
+Since $NL=o(h)$, the tail at $z\ge h/8$ is at most $e^{-cz}$.
+Thus every block receives at most $Cu$ and $|\mathcal W|\le Cu/h$
+outside our exceptions. Indeed, by independence the probability of
+at least $m=\lceil Cu/h\rceil$ such blocks is at most
+$(2+t)^m e^{-cmh}$, and $\log(2+t)=o(h)$ uniformly in the stated range.
+
+Fix a deterministic proposal for $\mathcal W$ within this bound.
+We do not condition on its correctness. The logarithm of the number of
+proposals is $O((1+u/h)\log(2+t))=o(u)$. Call the first block,
+each proposed block and its successor special. For each other block $j$,
+accept it as a candidate if the total energy at the start of block $j-1$
+is at least $h/2$. Stop accepting after $\lfloor uN^4\rfloor$ candidates.
+This decision is known at the start of the two-block window $j-1,j$.
+
+For the correct proposal the limit on candidates does not bind.
+Except for $j=2$ and $j-2\in\mathcal W$, each qualifying $j$ gives a
+distinct full block $j-2$ ending with energy at least $h/2$.
+The total energy throughout that block was at least $3h/8$ since only
+bath draws can increase it. Cauchy--Schwarz charges at least
+$cLh^2/N^2$ to $I(\infty)$ per such block. Thus the count is at most
+\[
+ 1+|\mathcal W|+Cu^3N^2/(Lh^2)=o(uN^4).
+\]
+Select all special blocks and candidates. An unselected block contains
+no hot site, since its two-block window starts below $h/2$ and receives
+at most $h/4$.
+
+\subsection*{Counting rare windows and cutting long paths}
+For disjoint successive trials chosen at their starts, suppose each
+outcome $Y$ satisfies $\E(e^{\theta Y}\mid\text{past})\le1+\delta$.
+If there are at most $m$ trials, then
+\[
+ \Prob\Big\{\sum Y\ge z\Big\}\le \exp(-\theta z+m\delta).
+\]
+Multiply the factors $e^{\theta Y}/(1+\delta)$ and use factors one for
+missing trials. Iterated conditioning bounds the mean product by one.
+In each application below, $m\le CuN^5$ and $\delta$ decays faster than every inverse power
+of $N$. Thus $m\delta=o(u)$ even for superpolynomial $t$.
+
+Separate candidate windows by the parity of $j$ to obtain disjoint trials.
+For the indicator of an $R$-step path, \eqref{eq:path} permits
+$\theta=cR\ell/2$ with $\delta=e^{-cR\ell/2}$.
+For the number $U_j$ of successful tile tests use \eqref{eq:persistence}
+at $\theta=L^{0.94}$. Fresh increments at each start give both
+conditional estimates. Hence
+\begin{gather*}
+ \#\{\text{candidate windows with an $R$-step path}\}\le Cu/(R\ell),\\
+ \sum_{j\text{ candidate}} U_j\le Cu/L^{0.94}.
+\end{gather*}
+For the correct proposal, in a candidate window without such a path,
+each tile containing a hot site in block $j$ passes its test.
+Indeed the fresh input is at most $h/4$, so the old contribution exceeds
+$h/2$.
+
+We cannot discard windows with long paths. Instead cut each selected
+block immediately after the ring completing the first $R$-step path
+since the block start or previous cut. Restart the path count there.
+One ring increases the maximum path length by at most one. Each piece
+therefore admits at most $R$ moves along any path, including the last ring.
+
+For each proposal consider only the first $\lceil2uN^4+2u\rceil$ piece
+starts. At each start the conditional probability of a cut is at most
+$e^{-cR\ell}$ by \eqref{eq:path}. The trial bound gives at most
+$Cu/(R\ell)$ cuts. Reaching the limit on starts requires at least $u$
+cuts for large $N$, since at most $uN^4+1+2Cu/h$ blocks were selected.
+Thus this limit does not bind. On the same trials \eqref{eq:tiles} gives
+\begin{equation}\label{eq:pieces}
+ \sum_{\text{selected pieces}}\sum_A Z'_A\le Cu/\ell.
+\end{equation}
+This uses domination by the full interval, not independence of the cut
+and the displacement. All trial bounds hold simultaneously for all
+proposals by the $e^{o(u)}$ count.
+
+\subsection*{The marked current}
+Group energy anew by its tile of origin at each piece start. Add each
+retained bath input to the group for its injection tile. Mark every
+origin tile within graph distance $R$ of a tile containing a hot site
+at any time in the piece, including both endpoint states. Leave
+unselected blocks unmarked. For the correct proposal the number $K$
+of marked pairs of piece and tile satisfies, with $B$ the tile count,
+\[
+ K\le C\left[\frac{u}{L^{0.94}}+
+ B\left(1+\frac uh+\frac{u}{R\ell}\right)\right]
+ \le C' u/L^{0.94}.
+\]
+Each successful tile has boundedly many neighbors within $R$.
+Charge all $B$ tiles for special blocks, candidate windows with long
+paths and extra pieces from cuts. The last inequality uses
+$B\le CN^{0.60}$, $R\asymp N^{0.70}$ and $L^{0.94}=N^{0.0376}$.
+Each group receives at most $Cu$, counting both initial mass and fresh
+input. By linearity, Lemma~\ref{lem:displacement} and \eqref{eq:pieces}
+bound the absolute marked current by
+\[
+ Cu\left[(D+2)K+\sum_{\text{selected pieces}}\sum_A Z'_A\right]
+ \le C'u^2/\ell,
+\]
+since $D=\lceil L^{0.85}\rceil$.
+
+\subsection*{Removing dependence on the future}
+Fix a proposal and a deterministic list of marked pairs indexed by
+selected piece number and tile. Use no marks beyond the limit on starts.
+The decomposition for this list is adapted. Reassign the profile at
+each new piece or unselected block, using the old groups for the ring
+ending a piece. The unmarked energy $Y$ follows the same linear splits
+and receives fresh retained draws only at unmarked origins. Thus
+$0\le Y\le X$ coordinatewise.
+
+Count unmarked vertical transfers only when $\max_i Y_i\le h$ immediately
+before the ring. This single predictable indicator multiplies every
+vertical bond. The drift still vanishes since the differences of the
+endpoint energies telescope around each column. Separate indicators for
+different bonds need not preserve this cancellation. Jumps are at most
+$2h$ in absolute value and the integrated squared rate is at most
+$CI(h)$ since $Y_i\le\min(X_i,h)$ on inclusion. By \eqref{eq:cross},
+the probability that this absolute current exceeds $u^2/\ell$ while
+$I(h)\le Cu^3\ell^{-5}$ is at most
+\[
+ 2\exp\{-c\min(u\ell^3,u^2/(h\ell))\}.
+\]
+There are at most $k=\lceil Cu/L^{0.94}\rceil$ marked entries among
+$M=\lceil C'uN^5\rceil$ possible positions. The logarithm of the number
+of lists satisfies the binomial bound
+\[
+ \log\sum_{j=0}^k\binom Mj\le k\log(eM/k)=O(u\ell/L^{0.94})=o(u).
+\]
+The ratio $M/k$ depends on $N$ up to constant factors, even for
+arbitrarily large $u$. Take the union over lists and proposals, paying for failure
+of the common occupation bound only once.
+
+For the realized list the indicator always equals one. Every origin
+feeding a hot site lies within $R$ moves and is marked. At other sites
+$Y_i\le X_i\le h$, and unselected blocks have no hot sites.
+Adding the marked current proves \eqref{eq:sharp}.
+\end{proof}
+
+\begin{proof}[Lower bound on the cost in Theorem~\ref{thm:order}]
+Set $u=\eta\sqrt{Nt\ell}$ with $\eta>0$ fixed so small that
+$C\eta^2<|b|-\varepsilon$ in \eqref{eq:sharp}. Both scale conditions
+hold for large $N$ uniformly over $t\ge\tau_0N^2$. The event $E_{N,t}$
+requires $|Q_y(t)|>(|b|-\varepsilon)Nt$, so the proposition applies.
+
+For fixed update count, condition on exactly $\lfloor\Lambda t\rfloor$
+Poisson rings. This is a mode by the ratio of consecutive probabilities.
+Chebyshev's inequality puts at least $3/4$ of the mass within two standard
+deviations of the mean. Thus conditioning costs at most
+$O(\log(2+\Lambda t))=o(u)$ in the logarithm. No path estimate under
+the conditioned law is needed.
+
+Finally write $s=\sqrt{Nt\log N}$ and let $p(X(0))$ be the probability
+of $E_{N,t}$ given the initial energies. For either clock we have
+$\int p\,d\pi\le e^{-cs}$. Markov's inequality gives
+$\pi\{p>e^{-cs/2}\}\le e^{-cs/2}$.
+Exclude also the starts with maximum above $4T\log N$.
+Their probability is at most $N^{-2}$. Section~2 gives
+$p\ge e^{-Cs}$ on the remaining set. The total excluded probability
+tends to zero uniformly since $t\ge\tau_0N^2$.
+\end{proof}
+
+\section{The variance on the diffusive time scale}
+
+Fix $t=\tau N^2$ with $\tau>0$ and put $u=N^{4/3}$ in this section.
+The Gaussian regime requires more than an upper bound on the rate of
+squared transfers. We identify its integral without assuming local
+equilibrium. The key is a quadratic function whose drift cancels the
+random part of this rate.
+
+\begin{lemma}\label{lem:bracket}
+In stationarity, let $\langle Q_y\rangle_t$ denote the predictable
+quadratic variation of the transverse current for either clock. Set
+\[
+ v=\tau\int_0^1[T_L+(T_R-T_L)x]^2\,dx.
+\]
+For each $\eta>0$,
+\[
+ \Prob\{|N^{-4}\langle Q_y\rangle_t-v|>\eta\}
+ \le C_\eta e^{-c_\eta u}.
+\]
+\end{lemma}
+
+\begin{proof}
+Start with the continuous clock. Let $F_e$ be the mean square transfer
+given the state and a ring on edge $e$, averaging the bath draw at a
+contact. Let $w$ indicate the vertical edges. The bracket is the time
+integral of $w\cdot F$.
+
+\subsection*{Solving for the drift}
+For edge weights $a$ write
+\[
+ a\cdot F=Z^\top C_a Z+\ell_a^\top Z+d_a,\qquad
+ P_s=e^{-sA/2},\qquad B_a=\int_0^\infty P_s C_a P_s\,ds.
+\]
+The quadratic part of each $F_e$ is
+$(Z_i^2+Z_j^2+(Z_i-Z_j)^2)/6$, with zero exterior fluctuation.
+Thus $C_{\mathbf1}=2\mathrm{Id}/3+A/6$ and
+$B_{\mathbf1}=2G/3+\mathrm{Id}/6$.
+The positive linear map $(Ma)_e=b_e^\top B_a b_e$ has maximum row sum
+at most $2/5+1/3=11/15$ by \eqref{eq:resistance}. Hence
+$a=\sum_{j\ge0}M^jw$ satisfies $0\le a_e\le15/4$ and $a-Ma=w$.
+Set $B=B_a$, $f=2G\ell_a$ and $D_*=Z^\top BZ+f^\top Z$.
+Integrating the derivative of $P_s C_a P_s$ gives $(AB+BA)/2=C_a$.
+Using the drift $-AZ/2$ and adding the quadratic jump correction gives
+\begin{equation}\label{eq:corrector}
+ \mathcal L D_*=-a\cdot F+d_a+(Ma)\cdot F=d_a-w\cdot F.
+\end{equation}
+
+To compute $d_a$, evaluate this identity under independent exponential
+variables with means $\mu_i$. This is a test law, not a stationarity
+assumption. For adjacent means $r,s$ the expected transfer square is
+$g=(2r^2-rs+2s^2)/3$. In the expectation of $\mathcal L(ZZ^\top)$,
+the two linear drift terms give $(r^2+s^2)/2$ at an adjacent off-diagonal
+entry. The jump correction subtracts $g$, leaving $-(r-s)^2/6$.
+At a diagonal entry the contribution per neighbor, including a bath,
+is $g-r^2=r(s-r)+2(s-r)^2/3$. Harmonicity cancels the linear terms.
+Thus at most $5N^2$ entries are nonzero and each is $O(N^{-2})$.
+Since $A\le8\mathrm{Id}$ by the degree bound,
+$0\le B\le(15/4)B_{\mathbf1}\le CG$ as forms. Its entries are
+$O(\log N)$ by Cauchy--Schwarz. The linear drift has zero expectation.
+Taking the trace pairing and using equal means on vertical bonds gives
+\[
+ d_a=\sum_i\mu_i^2+O(\log N),\qquad td_a/N^4\longrightarrow v.
+\]
+
+\subsection*{The two endpoint values}
+We show that at a stationary time, for every $\epsilon>0$,
+\begin{equation}\label{eq:endpoint}
+ \Prob\{Z^\top GZ>\epsilon N^4\}\le C_\epsilon e^{-c_\epsilon u}.
+\end{equation}
+Split $G=\frac12\int_0^\infty P_s\,ds$ at $s_0=N^{11/6}$.
+The first part has nonnegative entries bounded by those of $G$ and row
+sums at most $s_0$ by the killed walk representation. Apply
+\eqref{eq:linear} to each row and to the constant vector. Outside an
+exception of probability $Ce^{-cu}$ its quadratic form is at most
+\[
+ C(N^2+u)(s_0+u\log N)=o(N^4).
+\]
+For the second part the multiplier is $e^{-s_0\lambda/2}/\lambda$.
+On shells $m>N^{1/6}$ in the sine and periodic basis it is at most
+$CN^2e^{-cN^{1/6}}$, negligible even against $\|Z\|_1^2\le CN^4$.
+
+For a lower mode let $g$ be $N$ times its normalized eigenvector.
+Run the stationary process for $S=K N^2$ with $K$ fixed. Testing $Z(r)$
+against $P_{S-r}g$ cancels the drift. On the stops of
+Lemma~\ref{lem:green} for this interval, retained jumps have size at most
+$C_K um/N$ by the edge difference bound. Their integrated squared rate
+is at most $C_K(m/N)^2(u^3+NS)\le C'_K N^2m^2$.
+As in that lemma, omitted large bath draws have exponentially small
+probability and their compensator is exponentially small. Apply
+\eqref{eq:cross} to both signs of the real and imaginary parts at
+$N^2/\log N$. The two exponents are bounded below by constant multiples
+of $N^{3/2}/\log N$ and $N^{5/3}/\log^2 N$, respectively.
+Both dominate $u$, so we can sum over the modes.
+Initially $|g^*Z(0)|\le CN^2$ by \eqref{eq:linear}, independently of
+$K$. Its contribution at time $S$ decays by $e^{-cKm^2}$.
+Since there are $O(m)$ modes per shell, the remaining quadratic form
+at time $S$ is at most
+\[
+ CN^4\sum_{m\le N^{1/6}}m^{-1}
+ \left(e^{-2cKm^2}+(\log N)^{-2}\right).
+\]
+Choose $K$ large, then $N$ large. Stationarity gives \eqref{eq:endpoint}.
+Moreover $\|\ell_a\|_\infty\le C$ by bounded means and degree, so
+$f^\top Af=4\ell_a^\top G\ell_a\le CN^4$ by the row sums.
+Thus $|f^\top Z|\le(f^\top Af)^{1/2}(Z^\top GZ)^{1/2}$.
+Together with $B\le CG$, this controls $|D_*|$ at both endpoints at
+any fixed positive multiple of $N^4$.
+
+\subsection*{Noise in the drift identity}
+For a site vector $\delta_i$ and incidence column $b$ we have
+\[
+ \|P_s\delta_i\|_2\le C(1+s)^{-1/2}e^{-cs/N^2},\qquad
+ \|P_s b\|_2\le C(1+s)^{-1}e^{-cs/N^2}.
+\]
+Indeed the squared coefficients on shell $m$ are bounded individually
+by $C/N^2$ and $Cm^2/N^4$, respectively. For $1\le s\le N^2$ group
+the sums of $m$ and $m^3$ against $e^{-csm^2/N^2}$ in blocks of width
+$\lceil N/\sqrt s\rceil$. The resulting bounds are $CN^2/s$ and
+$CN^4/s^2$ since the block weights decay as a Gaussian. For $s>N^2$
+extract half the exponential and sum at $N^2$. With $x=s/N^2>1$,
+absorb the factors $\sqrt x$ and $x$ by reducing the exponential
+decay constant. For $s<1$ use contraction.
+
+Since $\|C_a\|\le C$, integrating the product gives
+$\|Bb\|_\infty\le C$. Integrating the second bound alone gives
+$\|Bb\|_2\le C\log N$. Thus $\|Bb\|_1\le CN\log N\le Cu$.
+Also $|b^\top f|\le2\|Gb\|_1\|\ell_a\|_\infty\le Cu$.
+By \eqref{eq:linear} we can add the stop $|b^\top BZ|>Cu$ for any
+edge to those of Lemma~\ref{lem:green}. A jump changes $D_*$ by
+\[
+ J(2b^\top BZ+b^\top f)+J^2 b^\top Bb.
+\]
+The last coefficient is bounded by $\|Ma\|_\infty$. Retained jumps
+therefore have size at most $Cu|J|\le C'u^2$ and integrated squared
+rate at most $Cu^5$. For a discarded bath draw $x$ the size is at most
+$C(u+x)^2$, so the omitted compensator again has exponentially small
+size. Apply \eqref{eq:cross} to both signs at any fixed positive multiple
+of $u^3=N^4$. Both exponents are at least $cu$. Now integrate
+\eqref{eq:corrector} and use the endpoint estimates. This proves the
+continuous assertion.
+
+\subsection*{Fixed update count}
+Condition on $n=\lfloor\Lambda t\rfloor$ rings at a probability cost
+factor $O(\sqrt n)$ as in Theorem~\ref{thm:order}. Given the embedded
+path, the $n+1$ spacings divided by $t$ are uniform on the simplex by
+the constant ordered time density. Each has mean $1/(n+1)$ and second
+moment $2/[(n+1)(n+2)]$ by integrating the density $n(1-x)^{n-1}$.
+Pairwise covariances are negative by symmetry and the fixed sum.
+
+Let $f_j$ be $w\cdot F$ or $\sum_i X_i^2$ after $j$ updates.
+Write $Y$ for its time integral divided by $N^4$. Its conditional mean
+and variance satisfy
+\[
+ m=\frac{t\sum_{j=0}^n f_j}{(n+1)N^4},\qquad
+ \operatorname{Var}(Y\mid\text{path})\le
+ \frac{2mt\max_j f_j}{(n+2)N^4}.
+\]
+Outside the site exception $\max_j f_j\le CN^2u^2$, so this variance
+is $o(m)$ uniformly. Also
+\[
+ m=(1+O(1/n))\frac{\sum_{j<n} f_j}{\Lambda N^4}+O(u^2/N^4).
+\]
+For the first choice the normalized sum on the right is the discrete
+bracket divided by $N^4$, since the one-step current has zero mean.
+If it differs from $v$ by more than $\eta$, then $|m-v|>3\eta/4$
+for large $N$. Chebyshev gives $|Y-v|>\eta/2$ with conditional probability
+at least $1/2$, uniformly since $m/(|m-v|-\eta/2)^2$ is bounded there.
+This transfers the continuous estimate. For the second choice the same
+argument transfers an upper bound by doubling the continuous threshold.
+In particular for every $d>0$ some $C_d$ satisfies
+\begin{equation}\label{eq:hit-energy}
+ \Prob\left\{\frac1\Lambda\sum_{j<n}\sum_i X_i(j)^2>C_d N^4\right\}
+ \le C_d e^{-du},
+\end{equation}
+where $X(j)$ denotes the embedded state. Choose the site and occupation
+exponents larger than $d+1$ before conditioning to absorb the polynomial
+factor.
+\end{proof}
+
+\section{The crossover at displacement $N^{8/3}$}
+
+Keep $t=\tau N^2$ and the stationary start. Two costs compete for a
+transverse displacement of order $N^p$. A small bias distributed over
+all vertical exchanges suggests the power $2p-4$. A single large bath
+input followed by repeated transfers suggests $p/2$. These powers agree
+at $p=8/3$.
+
+\begin{theorem}\label{thm:crossover}
+For either clock, let $N^2\ll a_N\ll N^{8/3}$, where $\ll$ here means
+that the ratio tends to zero. Then $Q_y(t)/a_N$ satisfies a large
+deviation principle with speed $a_N^2/N^4$ and rate $x^2/(2v)$,
+with $v$ as in Lemma~\ref{lem:bracket}.
+For $2<p\le3$ and $0<\varepsilon<|b|$, put
+\[
+ C_N(p)=-\log\Prob\{|Q_y(t)/N^p-b|<\varepsilon\}.
+\]
+Then
+\[
+ \lim_{N\to\infty}\frac{\log C_N(p)}{\log N}
+ =\min(2p-4,p/2),\qquad C_N(8/3)\asymp N^{4/3}.
+\]
+\end{theorem}
+
+\begin{proof}
+\textbf{Below the transition.}
+Write $a=a_N$, $u=N^{4/3}$, $h=a/N^4$ and $r=a^2/N^4$.
+Then $hu\to0$, $r\to\infty$ and $r=o(u)$.
+Stop the current when its bracket reaches $2vN^4$ or the largest
+site energy exceeds $Cu$, including a possible stop at time zero.
+Let $M$ denote the stopped terminal current. By Lemma~\ref{lem:bracket}
+and the site bound \eqref{eq:linear}, the probability of stopping by
+time $t$ is at most $C'e^{-cu}$. The bracket increases continuously
+for the Poisson clock. For fixed count check the thresholds after
+$k$ updates before taking step $k+1$. Include the step that triggers
+the stop. The last bracket increment is at most
+$C'u^2=o(N^4)$ by the bound before the update.
+
+For fixed $\lambda\in\R$ and the continuous clock let $K(\lambda)$
+be the time integral up to the stop or horizon of the rate of
+$e^{\lambda hz}-1-\lambda hz$, where $z$ is a transverse increment.
+For fixed count use the sum of the conditional log moments
+$\log\E_j e^{\lambda hz}$ over the included steps, with $\E_j$
+conditional on the past. In both cases
+\[
+ K(\lambda)=(\lambda^2/2+o(1))h^2\langle M\rangle,
+ \qquad 0\le K(\lambda)\le C_\lambda r.
+\]
+Indeed $|z|\le 2Cu$ even at exit, since a transverse ring uses only
+incoming energies. Taylor expansion is uniform. In discrete time the
+conditional mean vanishes and $h^2\E_j z^2=o(1)$, so taking logarithms
+preserves the expansion.
+
+The density $L_\lambda=\exp(\lambda hM-K(\lambda))$ has mean one.
+For fixed count this follows by iteration. In continuous time the
+exponential compensator cancels the drift since the sum of mean
+transverse transfers vanishes. For fixed $N$ the exponential of a
+constant times the Poisson count dominates the stopped exponentials,
+so localization preserves the mean. Comparison with $L_{2\lambda}$ gives
+$\E L_\lambda^2\le e^{C_\lambda r}$.
+
+Exclude early stopping and an error larger than $\eta$ in the normalized
+bracket of Lemma~\ref{lem:bracket}. By Cauchy--Schwarz the contribution
+of the excluded event to $\E L_\lambda e^{K(\lambda)}$ is at most
+$C_\eta\exp(C_\lambda r-c_\eta u)$. The same holds without the factor
+$e^{K(\lambda)}$. Elsewhere $K(\lambda)/r$ differs from $\lambda^2v/2$
+by $O_\lambda(\eta)+o(1)$. Letting $\eta$ decrease to zero gives
+\[
+ \lim_{N\to\infty}r^{-1}\log\E e^{\lambda hM}=\lambda^2v/2.
+\]
+We use this identity only for the stopped current.
+
+For $x>0$, exponential Markov at $\lambda=x/v$ gives the upper
+exponent $-x^2/(2v)$ for $M/a\ge x$. The negative tail follows with
+negative $\lambda$. These bounds give the upper bound for any closed
+set by its distance from zero. For the lower bound fix $x\in\R$ and
+weight by $e^{\lambda hM}/\E e^{\lambda hM}$ with $\lambda=x/v$.
+Under this law $M/a$ concentrates at $x$. Indeed, using parameters
+$\lambda\pm s$, either tail at distance $\delta$ has upper exponent
+$-s\delta+vs^2/2<0$ for $0<s<2\delta/v$. Changing back inside the
+interval gives lower exponent at least $-x^2/(2v)-|\lambda|\delta$.
+Shrink the interval inside any given open neighborhood of $x$.
+Both bounds transfer to $Q_y(t)$ since the probability of a difference
+decays faster than $e^{-Ar}$ for every fixed $A$.
+In particular, for $2<p<8/3$ the interval and its closure have the
+same rate infimum, so
+$C_N(p)\sim (|b|-\varepsilon)^2 N^{2p-4}/(2v)$.
+
+\medskip\noindent\textbf{At and above the transition.}
+For $8/3\le p\le3$ apply \eqref{eq:rough} with parameter $N^{p/2}$
+and threshold $(|b|-\varepsilon)N^p$. Both exponents have order
+$N^{p/2}$, and $N^2t\le\tau N^{3p/2}$. Conditioning on the Poisson
+mode costs only $O(\log N)$ in the logarithm. Thus $C_N(p)\ge cN^{p/2}$.
+
+For $p>8/3$ repeat the final transfers of Section~\ref{sec:produce}
+with $a=|b|N^p$. The reserve fits since $m+1=o(\Lambda t)$.
+The preceding transverse current has standard deviation $O(N^2)=o(a)$,
+and the old column contributes an expected absolute error at most
+$mNT=o(a)$ since $H=a/m\gg N$. Choose $3\delta|b|<\varepsilon/2$.
+The construction gives $C_N(p)\le CN^{p/2}\sqrt{\log N}$ for either
+clock. This proves the power, not a matching logarithmic factor for
+$8/3<p<3$.
+
+\medskip\noindent\textbf{A distributed bias at equality.}
+Return to $u=N^{4/3}$. At each vertical ring give the fraction $s$
+sent to the positive endpoint density $1+\theta(2s-1)$ on $[0,1]$,
+where $\theta=C_0\operatorname{sign}(b)/u$. This density lies between
+zero and two for large $N$. Its mean share is $1/2+\theta/6$.
+Each site belongs to two vertical bonds, so the drift becomes
+$\theta\sum_i X_i/3$ per unit time, or this quantity divided by
+$\Lambda$ per choice. End the bias, not the process, when the accumulated
+drift reaches or passes $bu^2$ in the intended direction.
+
+Let $L$ be the likelihood ratio of the biased law to the original law.
+Given the schedule of times and edges, the previous marks determine
+whether the bias remains active. Under the original law the next
+fraction is still uniform. Thus successive likelihood factors have
+conditional mean one and second moment at most $1+\theta^2/3$.
+For the continuous clock the vertical count has Poisson mean $\tau N^4$.
+For fixed count there are at most $\lfloor\Lambda t\rfloor$ factors.
+Consequently $\E L^2\le e^{Du}$ for a constant $D$ depending on $C_0$
+and $\tau$.
+
+Under the original law the total energy stays between $cN^2$ and $CN^2$
+except with probability $Ce^{-c'N^2}$. Apply exponential Markov with
+both signs to the lower and upper product comparisons and sum over
+embedded states. Choose $C_0>3|b|/(c\tau)$, then fix $D$.
+By Cauchy--Schwarz the same energy bounds hold with probability tending
+to one under the bias. Thus the drift reaches its target, with overshoot
+at most $C|\theta|N^2/\Lambda$ for fixed count and none in continuous time.
+
+Now choose $d>D+2$ in \eqref{eq:green}, \eqref{eq:hit-energy} and
+the site bound. Under the bias, with probability tending to one, the
+maximum energy stays below $C_du$ and the integrated sum of squares
+stays below $A_dN^4$. For fixed count use the predictable sum divided
+by $\Lambda$. This order of choices ensures that Cauchy--Schwarz absorbs
+the likelihood ratio.
+
+Stop the current minus its accumulated drift separately at either of
+these last two thresholds. Again check after $k$ steps using the
+occupation sum over $j<k$ for fixed count. The stopped martingale's
+second moment is $O_d(N^4+u^2)$:
+the density bound doubles at most the original squared jump rate,
+and the last discrete summand is $O_d(u^2)$ by the pre-update site bound.
+This second moment is $o(u^4)$. Thus the required window has biased
+probability tending to one. Cauchy--Schwarz gives original probability
+at least $(1-o(1))e^{-Du}$. This proves the critical upper cost bound.
+\end{proof}
+
+\section{Which currents have zero cost on a fixed graph?}
+
+Consider a finite connected undirected graph with at least one bath.
+Edges join distinct vertices. Parallel edges count separately and
+two parallel edges form a cycle.
+Each internal edge and each bath contact has its own positive Poisson
+rate. Internal splits are uniform. At each contact use either the split
+rule of Section~1 or complete replacement by an independent exponential
+draw. All bath temperatures are positive. Orient internal edges arbitrarily
+and contacts into the graph. Write $Q(t)$ for the vector of signed
+transfers, including net gains at contacts. Start in stationarity and
+put $q=\E Q(1)$. A circulation has zero contact entries and zero
+divergence at each vertex.
+
+\begin{theorem}\label{thm:cycles}
+For every nonzero circulation $z$ and $0<\epsilon<|z|$,
+\[
+ -\log\Prob\{|Q(t)/t-q-z|<\epsilon\}\asymp\sqrt t
+ \qquad(t\to\infty).
+\]
+For weights $w$ put $J=w\cdot Q$. If the signed sum of $w$ around
+every internal cycle vanishes, then for each $\epsilon>0$,
+\[
+ \Prob\{|J(t)/t-w\cdot q|>\epsilon\}\le Ce^{-ct}.
+\]
+In this case $J(t)$ has exponential moments near zero. Otherwise, for
+each $b\ne0$ and $0<\epsilon<|b|$,
+\[
+ -\log\Prob\{|J(t)/t-w\cdot q-b|<\epsilon\}\asymp\sqrt t,
+\]
+and $\E e^{\lambda J(t)}=\infty$ for every $t>0$ and real $\lambda\ne0$.
+\end{theorem}
+
+\begin{proof}
+\textbf{A bound for every projection.}
+Use the embedded chain, choosing each edge or contact in proportion to
+its rate. Let $P$ be the mean linear part of one energy update.
+Its columns have sums at most one. From each vertex a prescribed finite
+sequence can carry a positive expected fraction to a contact and lose it.
+Taking the maximum sequence length gives $\|P^k\|_1<1$ for some $k$,
+where the norm is the maximum column sum. Thus every $k$ steps contract
+the expected sum of absolute differences under the common updates.
+The stationary construction
+of Section~\ref{sec:produce} therefore applies. Complete replacement
+also preserves the product law at equal temperatures and is monotone.
+In particular the total energy $S$ has an exponential tail.
+
+Let $Y$ be the weighted transfer on one update, with stationary mean $y$.
+Its conditional expectation is affine in the incoming state $X$, with
+linear coefficient $d$. Put
+\[
+ p=(\mathrm{Id}-P^\top)^{-1}d,\qquad
+ r=(\mathrm{Id}-P^\top)^{-1}\mathbf1.
+\]
+Then $r\ge0$ by the geometric series. Both
+\[
+ U=Y-y+p\cdot\Delta X,\qquad V=S-\E S+r\cdot\Delta X
+\]
+have conditional mean zero. The linear terms cancel by construction
+and the constants cancel by stationarity. Orthogonality of successive
+$U$ and the bounded second moment of the endpoint potential give
+mean square convergence of the average transfer to $y$. With total rate
+$\Lambda$ the independent Poisson count gives $w\cdot q=\Lambda y$ and
+the same convergence of $J(t)/t$ to this value.
+
+For $D=U$ or $V$ we have $|D|\le C(1+S+B)$ with $B$ an independent
+exponential dominating the bath draw. Thus for $|\lambda|(1+S)\le c$
+with $c$ small,
+\[
+ \E(e^{\lambda D}\mid X)\le\exp(C'\lambda^2(1+S^2)).
+\]
+Indeed the Taylor remainder is at most
+$\lambda^2D^2e^{|\lambda D|}/2$, and $B$ has a finite second moment
+even with a sufficiently small exponential weight.
+
+Stop at $n$ updates, the first state with $S>\sqrt n$, or immediately
+after the sum of incoming $S$ exceeds $An$, whichever comes first.
+The maximum exception costs at most $(n+1)Ce^{-c\sqrt n}$ in probability.
+The stopped sum of $1+S^2$ is at most $n+\sqrt n(An+\sqrt n)$.
+If the running sum crosses without the maximum exception, the sum of
+$V$ exceeds $(A-\E S)n-\|r\|_\infty\sqrt n$ by telescoping.
+Fix $A>\E S+1$. Iterating the conditional bound at
+$\lambda=\eta/\sqrt n$ costs at most $C'(A+2)\eta^2\sqrt n$ in the
+exponent. Taking $\eta$ small gives crossing probability $Ce^{-c\sqrt n}$.
+Repeat with $\pm U$ for any fixed linear threshold, reducing $\eta$
+as needed. The endpoint error is at most $2\|p\|_\infty\sqrt n$ off
+the maximum exception. This proves concentration at speed $\sqrt n$.
+
+\medskip\noindent\textbf{When every cycle sum vanishes.}
+Integrate the weights along paths from a root. The cycle condition
+makes the resulting potential independent of path, so each internal
+weight equals the head potential minus the tail potential. Follow the
+shares of each input separately. Their weighted internal transfer equals
+the final potential of surviving mass plus the exit potential of lost
+mass minus the initial potential, each weighted by the corresponding
+mass. Contact weights charge each injected or removed share only once
+in each direction. Thus on any segment the absolute net contribution
+is bounded by a constant times the mass present initially or supplied
+during the segment. The stationary tail and the compound Poisson supply
+give the claimed exponential moments.
+
+Discard initial mass and count each new input only through the next
+$l$ updates or the horizon, whichever comes first. The absolute error
+is at most $C$ times the initial mass plus $C$ times the sum of masses
+surviving $l$ updates for inputs old enough. Each survivor has mean at
+most $T\|P^l\|_1$, with $T$ the largest bath temperature. Each survivor
+and each absolute truncated contribution is bounded by a constant times
+the original draw. Take zero input at internal updates.
+
+Fix $l$ so the expected survivor error is below one eighth of the desired
+linear threshold. Within each residue class modulo $l+1$ the input
+windows are disjoint, so their contributions are independent. The same
+holds for survivors. For either centered variable the conditional Taylor
+bound above now holds with a constant in place of $1+S^2$, by the
+exponential draw bound. A small fixed tilt of each sign gives exponential
+tails at any fixed linear threshold in each class. Sum over the finitely
+many classes. The initial mass has bounded mean and an exponential tail.
+The triangle inequality, including the difference of expectations,
+gives concentration about $ny$ at speed $n$.
+
+For both concentration bounds restrict the count to
+$|n-\Lambda t|\le\delta t$, with $\delta<\Lambda/2$ and
+$\delta|y|<\epsilon/2$. The Poisson exponential moment bounds the
+excluded probability by $Ce^{-ct}$. This transfers both bounds to time
+$t$. In particular projection on $z/|z|$ gives the lower cost bound
+for the vector ball.
+
+\medskip\noindent\textbf{Producing a circulation.}
+Orient the nonzero entries of $z$ positively. Following positive edges
+must produce a directed simple cycle by balance. Subtract its smallest
+weight along that cycle. Balance persists and the support shrinks.
+Iteration writes $z$ as a finite sum of signed cycle vectors with
+positive coefficients $\alpha$.
+
+Put $H=\sqrt t$. For each cycle prescribe an injection, a path from
+the contact to the cycle, $\lfloor\alpha H\rfloor$ laps, the return
+path and a discharge at the contact. Reserve one terminal time unit
+per prescribed update, a total of $O(H)$ units. Before this reserve
+require the current to lie within $\epsilon t/3$ of $tq$ and total
+energy below a sufficiently large fixed constant. The mean square
+limit and stationary tails bound this joint probability away from zero.
+
+Require only the prescribed ring in each slot. Take the injection draw
+in $[H,(1+\gamma)H]$ and the discharge draw at most one. At split
+contacts retain at least $1-\gamma$ of the pool at injection and at most
+$\gamma$ at discharge. At each move leave at most a fraction $\gamma$
+behind. The fixed positive rates and uniform splits give total cost
+$O_\gamma(H)$ for these requirements, including the finitely many draws.
+
+For $0<\gamma<1$ each injection adds at most $2H$ and each discharge
+adds at most one. Their number is fixed, so total mass never exceeds
+$CH$ uniformly in $\gamma$ under either contact rule.
+Each departure leaves at most $C\gamma H$ at its vertex. After return
+and discharge every visited vertex holds at most $C\gamma H+1$ by its
+last departure or discharge. Untouched vertices keep their previous
+bound. Thus each injection starts with residual mass $O(\gamma H+1)$.
+During the laps all vertices except the moving one together hold
+$O(\gamma H+1)$ because the graph is fixed. Each net forward transfer
+is $H+O(\gamma H+1)$. The paths and contacts contribute only $O(H)$.
+The reserve therefore produces $tz$ with error $O(\gamma t+H)$.
+Choose $\gamma$ small before taking $t$ large. This gives the vector
+upper cost bound. Scaling a cycle with nonzero weight sum to have
+projection $b$ places a sufficiently small vector ball inside the scalar
+window, which proves the scalar bound.
+
+Finally fix $t>0$ and orient a cycle to give a positive sum for
+$\lambda w$. Require a bounded start, one injection, the approach and
+$m$ laps only. Divide $[0,t]$ into equal slots for these updates.
+For fixed $m$ the clock and fraction restrictions have positive probability
+independent of the injection draw $B$. The preceding residue estimate
+with $B$ in place of $H$ gives
+$\lambda J(t)\ge(cm-C)B-C_m$ for $B\ge1$. Indeed the error per lap
+is $O(\gamma B+1)$, so a fixed small $\gamma$ preserves a positive
+coefficient $c$. The approach and injection cost at most $C(B+1)$
+independently of $m$. Choose $m$ with $cm-C$ above the inverse bath
+temperature and integrate over $B$. The moment diverges.
+\end{proof}
+
+\section{The smooth current action in a slab}
+
+We now ask a separate question about the action of macroscopic
+fluctuation theory \cite{MFT,WAP}. We do not assume that its infimum
+gives a microscopic large deviation rate. A moving concentration can
+carry the transverse current even within the class of smooth fields.
+
+Let $\Omega=[0,1]\times(\R/\Z)^{d-1}$, $d\ge1$, with longitudinal
+coordinate $x$. Smooth means $C^\infty$ up to the boundary, including
+the time endpoints, with smooth matching for periodic fields.
+Take smooth fields $\rho>0,j$ with
+$\partial_s\rho+\operatorname{div}j=0$ and boundary densities $T_L,T_R$.
+Prescribe the space-time average $\langle j\rangle=(q,b)$, with
+$b\in\R^{d-1}$. We impose no pointwise boundary flux. Write
+\[
+ \langle f\rangle=\frac1t\int_0^t\int_\Omega f\,dz\,ds,
+ \qquad A_t=\left\langle\frac{|j+\nabla\rho/2|^2}{2\rho^2}\right\rangle.
+\]
+Let $U$ interpolate the bath values linearly. Denote the infimum of
+$A_t$ starting at $U$ by $I_t(q,b)$, with free terminal density.
+Let $I_{\rm stat}$ denote the infimum over stationary fields with no
+prescribed initial profile. Define
+\[
+ B(q)=\min_{r>0,\ r(0)=T_L,\ r(1)=T_R}
+ \int_0^1\frac{(q+r'/2)^2}{2r^2}\,dx.
+\]
+
+\begin{theorem}\label{thm:slab}
+For all $q,b$, $\lim_{t\to\infty}I_t(q,b)=B(q)$, also if the final
+density must equal $U$. For periodic fields with free initial profile
+the infimum is $B(q)$ at every period. For $b=0$ stationary fields
+attain $B(q)$. For $b\ne0$,
+\[
+ I_{\rm stat}(q,b)>B(q)\quad(d=2,3),\qquad
+ I_{\rm stat}(q,b)=B(q)\quad(d\ge4).
+\]
+For $b\ne0$ no periodic field attains $B(q)$.
+\end{theorem}
+
+Goel \cite[Theorem~2(4)]{Goel} obtains the one-dimensional cost per unit
+area for a three-dimensional tube with insulating walls and reservoirs at
+both ends. He prescribes only the mean axial current. Here the transverse
+directions are periodic and we prescribe the transverse current as well.
+
+\textbf{What follows from mixing.}
+The upper bound $\limsup_{t\to\infty} I_t(q,b)\le B(q)$ follows from
+the convexification argument of Bertini et al.\ \cite[(4.6)--(4.7)]{Field}.
+Here is its smooth version. Take the minimizer $r$ constructed below.
+Choose smooth cutoffs $\phi,\psi$ supported in $(0,1)$ with
+$\phi\ge0$, $\int\phi=1$, $0\le\psi\le1$ and $\psi=1$ on the support of $\phi$.
+For $0<\alpha<1$ mix the two density-current pairs
+\[
+ (r,(q,0)),\qquad (r\alpha^{-\psi},(q,\phi b/\alpha))
+\]
+with weights $1-\alpha,\alpha$. Both currents have zero divergence.
+The second cost is $O(1+\log^2(1/\alpha))$: the transverse current
+divided by the density stays bounded, and the logarithmic derivative
+of the density grows at most logarithmically.
+
+Spend these fractions of $t-4$ at the two profiles. For each visit,
+interpolate smoothly from $U$ and back in one unit of time each way,
+with flat ends. Add $-\int_0^x\partial_s\rho(s,y)\,dy$ to $q$.
+This enforces continuity and integrates to zero in time.
+On the second plateau multiply the transverse current by a smooth
+cutoff that vanishes near the ends and equals one outside unit end strips.
+Normalize its integral to $\alpha t$ to give the exact mean $b$.
+For fixed $\alpha$ the normalization factor tends to one and the
+transitions cost $O_\alpha(1)$ before division by $t$.
+Thus the action tends to the weighted cost. Letting $\alpha\downarrow0$
+gives the bound, even with final density $U$.
+At the Fourier current $r=U$ gives zero.
+
+The stationary comparison in Theorem~\ref{thm:slab} concerns a different restriction.
+In dimensions two and three, even allowing stationary fields
+to vary in every coordinate does not recover the periodic infimum
+for $b\ne0$. In dimensions four and higher stationarity alone gives
+the right infimum. At the Fourier current the restriction to profiles
+depending only on $x$ still gives a positive cost by \eqref{eq:weak}
+applied to a nonzero component.
+
+The proof below adds the matching lower bound through an identity
+for the excess action. We compare periodic and stationary fields at the
+same pair of currents and determine when the periodic infimum is attained.
+
+\begin{proof}
+\textbf{The longitudinal minimizer.}
+Choose $k> -\pi^2$ so that the solution of $r''=kr$ with the bath
+values satisfies $r'^2-kr^2=4q^2$. To see existence, for $k<0$ set
+$h=\sqrt{-k}$ and use
+\[
+ r(x)=\frac{T_L\sin(h(1-x))+T_R\sin(hx)}{\sin h}.
+\]
+For $k>0$ use $\sinh$ and $h=\sqrt k$, and at zero use $U$.
+These profiles are positive. The conserved quantity varies continuously
+and diverges as $k\downarrow-\pi^2$ since
+$r'(0)=h(T_R-T_L\cos h)/\sin h$ there. At $k=\log^2(T_R/T_L)$
+exponential interpolation gives zero. This covers every $q$.
+
+Set $w=\log r$. Then $w''=-4q^2/r^2$. In the defining integral for
+$B(q)$ the cross term $-q(1/r)'/2$ depends only on the endpoints after
+integration. The other terms are $q^2e^{-2w}/2+w'^2/8$.
+Their tangent inequality at $w$ integrates to the minimum bound since
+the linear variation vanishes by the equation and fixed endpoints.
+Strict convexity in the derivative gives uniqueness.
+
+\medskip\noindent\textbf{An identity for the excess action.}
+We need a function $a(x)$ with $\max|a|<1/2$ such that
+\[
+ a'-aw'=q/r,\qquad w'/4+aq/r=\text{constant}.
+\]
+For $q=0$ take $a=0$. Otherwise put $a=\alpha r-r'/(4q)$.
+The two identities follow from the conserved quantity, with constant
+$\alpha q$. For $k<0$ take $\alpha=0$, since $|r'|<2|q|$.
+For $k>0$ the derivative never vanishes. Take
+$\alpha=\operatorname{sign}(r')\sqrt k/(4q)$, giving
+$|a|=|q|/(|r'|+\sqrt k\,r)<1/2$.
+For $k=0$, choose $\alpha$ with the sign of $r'/q$ and
+$0<|\alpha|<1/(2\max r)$. This last choice gives strict inequality
+even at the Fourier current.
+
+Let $L$ interpolate the endpoint values of $(a-1/2)/r$ linearly.
+Set $u=\log\rho$ and $v=u-w$. Put
+\[
+ H=j/\rho-(q/r)e_x+a\nabla v,
+ \qquad F=\int_\Omega[(a-1/2)u-L\rho] \,dz.
+\]
+Both $a-1/2$ and $L$ are uniformly negative, so $F$ is bounded below.
+We claim that
+\begin{equation}\label{eq:excess}
+ A_t-B(q)=\frac{F(t)-F(0)}t+
+ \left\langle\frac{|H|^2}2+\frac{1-4a^2}8|\nabla v|^2\right\rangle.
+\end{equation}
+Indeed $H=j/\rho+a\nabla u-\nabla a$. Subtracting $|H|^2/2$
+from the action density leaves
+\[
+ j\cdot\nabla[(a-1/2)/\rho]+P(\nabla u),\qquad
+ P(p)=|p|^2/8-|\nabla a-ap|^2/2.
+\]
+Subtract $L$ inside the gradient. The test now vanishes at both ends,
+so the spatial integral of this term equals $dF/ds$ by continuity.
+The removed term averages to $qL'$. The derivative of $P$ at $\nabla w$
+is the constant vector $(w'/4+aq/r)e_x$. Its pairing with $\nabla v$
+integrates to zero. The quadratic remainder is $(1-4a^2)|\nabla v|^2/8$.
+Evaluating the constant terms at $(r,qe_x)$ proves \eqref{eq:excess}.
+This gives the long-time lower bound from $U$ and the periodic lower
+bound at each period. Periodic equality forces $v=0$ by the boundary
+values, then $j=qe_x$.
+
+\medskip\noindent\textbf{A moving concentration.}
+We use the moving concentration idea of Heydecker \cite[Section~4]{Heydecker}.
+Compare Goel's periodic droplets \cite[Theorem~2(3)]{Goel}. Here the
+concentration must also preserve the bath values and the mean longitudinal current.
+Here the construction returns to the nonconstant background $r$ and
+gives the exact prescribed integral. Fix a period $t$. Begin with
+$(r,qe_x)$ and use disjoint open time intervals for the nonzero
+components $b_i$. For one component choose a large integer $n$ and
+mass $m=t|b_i|/n$. Let $g$ be the radial unit mass bump proportional to
+$\exp(-1/(1-|z|^2))$ on the unit ball, zero outside. Add the density
+\[
+ f=mR^{-d}g((z-c)/R)
+\]
+in a torus chart centered at $c$ with $x$ coordinate $1/2$.
+Introduce it at fixed radius $R_0<1/8$ and fixed center by a smooth
+cutoff over a fixed time. Undo this step at the end. In both stages
+use additional current $-e_x\int_0^x\partial_s f(s,\xi,y)\,d\xi$,
+where $y$ denotes all periodic coordinates. These currents cancel in
+the time integral. Their squared norms and those of $\nabla f$ are
+$O(m^2)$ during these stages.
+
+Between the two stages shrink $R$ to $m^2$, move the center through
+$n$ turns in direction $\operatorname{sign}(b_i)e_i$ along the chosen
+circle, and expand back. Give each of these three stages duration
+$\delta=\sqrt m$. Use a fixed smooth increasing cutoff flat at both
+ends, rescaled to each stage. With the displacement from $c$ taken in
+the moving chart, the additional current
+\[
+ J=f\,[c'+(R'/R)(z-c)]
+\]
+satisfies continuity by differentiation. Reflection symmetry cancels
+the radial part in the spatial integral. Translation contributes exactly
+$tb_i$ in the chosen coordinate. The joins are smooth and the fields
+are periodic in time.
+
+During resizing, $|R'|\le C/\delta$. Using both $f/(r+f)\le1$ and
+$f/(r+f)\le Cf$ gives
+\[
+ \int_\Omega |J/(r+f)|^2\,dz
+ \le C R'^2\min(R^d,m^2/R^d)\le Cm R'^2.
+\]
+During translation the bound is $Cm^{2d}n^2/\delta^2$ by support volume.
+Both time integrals vanish as $n\to\infty$ since $d\ge2$.
+For $s_*=(1-|(z-c)/R|^2)^{-1}$ inside the support,
+\[
+ \frac{|\nabla f|}{r+f}\le CR^{-1}s_*^2\min(1,CmR^{-d}e^{-s_*}).
+\]
+Above $s_*=2+2\log_+(Cm/R^d)$ the minimum is at most $e^{-s_*/2}$,
+where $\log_+ x=\max(0,\log x)$. Below that threshold use one.
+The spatial squared norm is at most
+$CR^{d-2}(1+\log_+(Cm/R^d))^4$. Its time integral vanishes even
+for $d=2$ since $R\ge m^2$ and the three stages last $3\sqrt m$.
+The denominator $r+f$ cannot increase the background norm relative
+to $r$. The triangle inequality now gives the periodic upper bound.
+
+For $t>2$ connect $U$ to $r$ in unit time by a flat smooth convex
+interpolation and reverse it at the end. Add to $qe_x$ the same
+integrated derivative correction as above, now for the interpolated
+density. The two corrections cancel and cost $O(1)$ before division
+by $t$. Prescribe the entire transverse integral $tb$ in the middle
+period. Take $n\to\infty$ first, then $t\to\infty$. For $d=1$ or
+$b=0$ no moving concentrations are needed.
+
+\medskip\noindent\textbf{Stationary fields.}
+For $d\ge4$ choose disjoint tubes along the required circles at distinct
+interior $x$ values. In a tube of cross section dimension $D=d-1$,
+with centered cross section coordinate $\zeta$, choose $D/2<\alpha<D$.
+The upper restriction ensures that the added mass $R^{D-\alpha}$ also vanishes. Add
+\[
+ b_i R^{-D}g(\zeta/R)e_i\quad\text{to the current},\qquad
+ R^{-\alpha}g(\zeta/R)\quad\text{to the density}.
+\]
+Use the unit mass bump in dimension $D$. The added current has zero
+divergence and mean $b_i e_i$. Dividing by the new density gives a
+squared norm $O(R^{2\alpha-D})$. The preceding gradient estimate in
+dimension $D$ gives $O(R^{D-2}(1+|\log R|)^4)$. Both vanish as
+$R\downarrow0$.
+
+For $d=2,3$ let $E=A_t-B(q)$ for stationary fields. By \eqref{eq:excess},
+\[
+ \|\nabla v\|_2+\|j/\rho-(q/r)e_x\|_2\le C\sqrt E.
+\]
+Suppose $E\le1$. Fix a transverse coordinate $y$. On each slice of
+constant $y$ put $h=e^v-1$. It vanishes at $x=0$.
+All bounds below are uniform over these fields for fixed $q$, bath
+values and dimension. In slice dimension
+one or two the slice norms satisfy
+\[
+ \|h\|_2\le C\|\nabla_{\rm slice}h\|_1
+ \le C(1+\|h\|_2)\|\nabla_{\rm slice}v\|_2.
+\]
+In dimension one integrate from zero. In dimension two bound $|h|$
+by the integral of $|\partial_x h|$ along $x$, and also by the integral
+of $|h|+|\partial_\zeta h|$ along the other unit coordinate $\zeta$.
+Multiply and integrate the two bounds, using the first to control
+$\|h\|_1$. The second inequality follows from $\nabla h=(1+h)\nabla v$.
+
+On slices with gradient norm at most $1/(2C)$ absorb the term containing
+$\|h\|_2$. The exceptional set $S$ of $y$ values has measure $O(E)$.
+On the union of good slices $\|\rho-r\|_2=O(\sqrt E)$, so $\|\rho\|_2=O(1)$.
+Hence the integral of $j_y$ there is $O(\sqrt E)$ by Cauchy--Schwarz.
+To control the other slices, take a periodic primitive $\psi$ of
+$\mathbf1_S-|S|$ with $\|\psi\|_\infty\le2|S|$. Test the stationary
+divergence equation against $\psi(1-e^{-v})$, zero at both baths.
+Integrate by parts in each coordinate, using absolute continuity in $y$.
+This gives
+\[
+ \int_{y\in S}j_y\,dz-|S|b_i
+ =\int_\Omega \psi' r j_y/\rho\,dz
+ -\int_\Omega \psi r(j/\rho)\cdot\nabla v\,dz=O(E).
+\]
+Indeed $\|\psi'\|_2=O(\sqrt E)$ and $\|j_y/\rho\|_2=O(\sqrt E)$.
+The second integral is $O(E^{3/2})$ since $\|\psi\|_\infty=O(E)$,
+$\|j/\rho\|_2=O(1)$ and $\|\nabla v\|_2=O(\sqrt E)$.
+Thus $(1-|S|)b_i=O(\sqrt E)$, which precludes $E\to0$ for fixed
+nonzero $b$. This completes the proof.
+\end{proof}
+
+\section*{Acknowledgments}
+This work was produced with material assistance from Beyond, a research
+system operated by Nth Research Collective. Beyond assisted with the
+literature search, the development and checking of the proofs, and the
+text. The author accepts full responsibility for all mathematical claims
+and proofs.
+
+\clearpage
+\begin{thebibliography}{99}
+\bibitem{BC} G. Barraquand and F. Casini, \emph{Convergence of the KMP
+model to the KPZ equation}, arXiv:2507.19222v3.
+\bibitem{Field} L. Bertini, A. De Sole, D. Gabrielli, G. Jona-Lasinio
+and C. Landim, \emph{Non equilibrium current fluctuations in stochastic
+lattice gases}, arXiv:cond-mat/0506664.
+\bibitem{MFT} L. Bertini, A. De Sole, D. Gabrielli, G. Jona-Lasinio
+and C. Landim, \emph{Macroscopic fluctuation theory}, Rev. Mod. Phys.
+\textbf{87} (2015), 593--636, arXiv:1404.6466.
+\bibitem{BD} T. Bodineau and B. Derrida, \emph{Current fluctuations in
+non-equilibrium diffusive systems: an additivity principle}, arXiv:cond-mat/0402305.
+\bibitem{GHT} P. L. Garrido, P. I. Hurtado and N. Tiz\'on-Escamilla,
+\emph{Infinite family of universal profiles for heat current statistics in
+Fourier's law}, arXiv:1810.10778 (2018).
+\bibitem{Goel} D. Goel, \emph{Bodineau and Derrida's (2004) additivity
+principle holds for 3D KMP heat flow between reservoirs but fails in
+periodic tubes}, Zenodo (2026), doi:10.5281/zenodo.25746690.
+\bibitem{Heydecker} D. Heydecker, \emph{Pathological large deviations
+of the KMP process in dimension $d\ge2$}, arXiv:2605.26652.
+\bibitem{Bath} P. I. Hurtado, C. P. Espigares, J. J. del Pozo and
+P. L. Garrido, \emph{Thermodynamics of currents in nonequilibrium
+diffusive systems: theory and simulation}, arXiv:1312.1246.
+\bibitem{KMP} C. Kipnis, C. Marchioro and E. Presutti,
+\emph{Heat flow in an exactly solvable model}, J. Stat. Phys.
+\textbf{27} (1982), 65--74.
+\bibitem{WAP} C. P\'erez-Espigares, P. L. Garrido and P. I. Hurtado,
+\emph{Weak additivity principle for current statistics in $d$ dimensions},
+Phys. Rev. E \textbf{93} (2016), 040103(R), arXiv:1511.08373.
+\bibitem{Stab} O. Shpielberg and E. Akkermans, \emph{Le Chatelier
+principle for out of equilibrium and boundary driven systems: application
+to dynamical phase transitions}, arXiv:1510.05254.
+\bibitem{Driven} N. Tiz\'on-Escamilla, C. P\'erez-Espigares, P. L. Garrido
+and P. I. Hurtado, \emph{Order and symmetry-breaking in the fluctuations
+of driven systems}, arXiv:1606.07507.
+\bibitem{ZM} L. Zarfaty and B. Meerson, \emph{Statistics of large currents
+in the Kipnis--Marchioro--Presutti model in a ring geometry}, arXiv:1512.02419.
+\end{thebibliography}
+\end{document}
