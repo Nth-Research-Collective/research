@@ -1,0 +1,1936 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,mathtools,enumitem}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Which expansion histories can irrotational dust produce at vanishing shear?}}
+\date{December 29, 2026}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\diam}{diam}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\s}{\sigma}
+\newcommand{\cP}{\mathcal P}
+\title[Expansion histories at vanishing shear]{Which expansion histories can irrotational dust produce at vanishing shear?}
+\emergencystretch=2em
+% NTH FRONT BEGIN (shared by every paper; do not edit in a paper)
+\makeatletter
+\@ifclassloaded{amsart}{%
+  \author{Ian D'Ambrosio}
+  \let\nth@setauthors\@setauthors
+  \def\@setauthors{\nth@setauthors
+    {\par\nobreak\smallskip\centering\normalfont\small Nth Research Collective\par}}
+}{%
+  \author{Ian D'Ambrosio\\ Nth Research Collective}
+}
+\AtBeginDocument{\@ifpackageloaded{hyperref}{\hypersetup{pdfauthor={Ian D'Ambrosio}}}{}}
+\makeatother
+% NTH FRONT END
+\begin{document}
+\begin{abstract}
+We classify expansion histories along sequences of smooth irrotational Einstein dust solutions
+on closed connected slices with zero cosmological constant.
+We assume that the spacetime integral of squared shear per unit initial
+volume tends to zero on each compact time interval.
+We sample expansion histories by initial volume. The limiting laws are
+single Friedmann histories and arbitrary mixtures of Friedmann histories
+of nonpositive curvature. Every law of this form occurs with strictly
+positive density along the sequence. We need no bounds on spatial curvature,
+diameter or injectivity radius. A mixture of distinct histories
+requires the initial diameters to tend to infinity.
+One flat vacuum spacetime already answers Goel's duration question
+(2026): the volume scale factor can accelerate for infinitely many
+e-folds as the acceleration tends to zero.
+For each finite duration we construct a future complete
+example with positive density. A fixed negative upper bound on the
+deceleration parameter, however, bounds the number of e-folds.
+\end{abstract}
+\maketitle
+
+\section{The classification}
+Shear measures how differently a small ball of dust stretches in different
+directions. If shear vanishes, the momentum constraint forces the expansion
+rate to agree at all points of a connected slice. What remains of that
+conclusion when shear tends to zero?
+
+Consider two equally likely histories with local length scales $1$ and $1+t$
+on $(-1,1)$. Their mean volume is $(1+(1+t)^3)/2$, not the cube of their
+mean length. Both scales are affine, yet the cube root of the mean volume
+is strictly convex. Indeed, for $u=1+t$ its second derivative is
+$2^{2/3}u/(1+u^3)^{5/3}$. Theorem~\ref{main} realizes this mixture as a
+limit on connected slices. Replacing either history by a distinct
+positive-curvature Friedmann history makes the mixture impossible.
+
+The acceleration here concerns the total volume of a slice. In the long
+cycles of Section~7, most pairs of dust lines sampled by initial volume
+cannot exchange signals over the chosen interval. This is not the acceleration an
+observer measures from light signals.
+
+The averaging effect is known. In Buchert's equations \cite{Buc},
+variance of the expansion contributes positively to acceleration.
+See Nambu and Tanimoto \cite{NT}, R\"as\"anen \cite{Ra}, Kai, Kozaki,
+Nakao, Nambu and Yoo \cite{Kai}, and Chuang, Gu and Hwang \cite{CGH}.
+Ishibashi and Wald \cite{IW} give examples with disconnected dust
+regions and with a choice of slices in flat spacetime.
+Maeda \cite[Appendix A.2(b,c)]{Maeda} reports acceleration on connected
+compact slices, with some checks based on numerics.
+Goel \cite[Theorem~5(2)]{Goel} gives accelerating initial data with
+positive density on a three-torus and reports a numerical evolution.
+
+On a closed connected slice with nonnegative spatial Ricci curvature,
+Goel \cite[Theorem~2]{Goel} rules out volume acceleration for dust
+of nonnegative mean density and zero cosmological constant.
+Under the same curvature assumption, Maeda's identity
+\cite[(5.3)]{Maeda} gives $6\operatorname{Var}(h)\le
+\langle |\s|^2\rangle$. Here $h$ is one third of the expansion,
+and the average and variance use the slice volume.
+Thus small shear already controls the variance in this case.
+We impose no lower bound on spatial Ricci curvature.
+Our question is which distributions of local histories can actually
+arise as shear tends to zero on connected closed slices.
+
+Wiltshire \cite{Wilt} solves averaged equations for two regions,
+voids and walls. We ask which mixtures arise from exact solutions
+of the dust equations. Green and Wald \cite{GW} study metrics close
+to a background metric. Here even the manifolds can vary. We take
+limits of probability laws, not of metrics.
+
+\subsection{Sampling a history}
+Fix a bounded open interval $I=(-a,b)$ containing zero. Use $8\pi G=c=1$.
+On $I\times M$, with $M$ a closed connected three-manifold, consider smooth solutions
+\[
+ \mathbf g=-dt^2+g_t,\qquad G_{\mathbf g}=\rho\,dt^2,\qquad \rho\ge0.
+\]
+Here $G$ is the Einstein tensor. The dust velocity $\partial_t$ remains
+part of the data even in vacuum. Write
+\[
+ B=\tfrac12g_t^{-1}\dot g_t=h\,\mathrm{Id}+\s,\qquad
+ \tr\s=0,\qquad \dot\rho=-3h\rho .
+\]
+Choose the initial point by normalized volume. Follow its dust worldline
+and record the cube root $y$ of the local volume ratio, the expansion rate
+$h$ and the density $\rho$. Thus
+\[
+ d\mu_t=\frac{d\vol_{g_t}}{\vol_{g_0}M},\quad \mu=\mu_0,\quad
+ d\mu_t=y^3d\mu,\quad V(t)=\int_M y^3d\mu,\quad A=V^{1/3}.
+\]
+Only the initial measure is normalized to have mass one. Allow $M$ to vary
+along a sequence. We say that the shear vanishes in the limit if
+\begin{equation}\label{small}
+ \int_J\int_M |\s|_{g_t}^2\,d\mu_t\,dt\longrightarrow0
+ \qquad\text{for every compact interval }J\subset I.
+\end{equation}
+
+For $p=(H,m)$ with $m\ge0$, define the Friedmann scale by
+\begin{equation}\label{ode}
+ b_p''=-m/b_p^2,\qquad b_p(0)=1,\qquad b_p'(0)=H.
+\end{equation}
+The first integral $(b_p')^2=2m/b_p-k_p$ follows by differentiation,
+where $k_p=2m-H^2$ is the initial sectional curvature of the Friedmann model.
+Let $\cP_I$ consist of those parameters for which $b_p$ exists and stays
+positive throughout $I$. The parameter law of a dust solution is the law
+of $(h(0),\rho(0)/6)$ under $\mu$.
+
+\begin{theorem}[Classification]\label{main}
+Every sequence satisfying \eqref{small} has a subsequence whose parameter
+laws converge weakly. The possible limits are exactly
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item point masses on $\cP_I$,
+\item all probability measures on $\cP_I\cap\{k_p\le0\}$.
+\end{enumerate}
+If $\diam(M,g_0)$ stays bounded, every limit is a point mass.
+Along any subsequence with limiting law $\nu$,
+\begin{equation}\label{law}
+ V(t)\longrightarrow V_\nu(t)=\int b_p(t)^3\,d\nu(p)
+ \quad\text{in } C^1_{\loc}(I)\text{ and }W^{2,1}_{\loc}(I).
+\end{equation}
+The laws of $(y,h,\rho)$ under $\mu$ converge weakly on the space of
+continuous paths with the topology of locally uniform convergence.
+The limiting path is $(b_p,b_p'/b_p,6m/b_p^3)$ with $p\sim\nu$.
+Every listed law has a realization with $\rho>0$, with shear tending to zero
+uniformly on each compact time interval and with $C^2_{\loc}(I)$ convergence
+in \eqref{law}.
+\end{theorem}
+
+This is compactness of scalar histories, not of metrics. The proof first
+compares each worldline with its own Friedmann model. The difficult question
+is which models can coexist. We use the momentum constraint to control
+spatial variation after smoothing. A time integral in the Bochner formula
+lets us do this without a spatial Ricci bound. At each fixed radius,
+\eqref{localrate} bounds the mean squared differences of initial expansion
+and density parameters by a constant times the integrated squared shear.
+For a mixture of distinct models the diameters must therefore diverge.
+Section~5 rules this out if the limit gives positive mass to $k_p>0$.
+Conversely, long covers give room to vary the
+model slowly when its curvature is negative. Approximation includes the
+flat boundary. Sections~6 and~7 construct the initial data and control
+their evolution on the prescribed interval. Section~8 gives a test on
+five volume measurements and the acceleration examples. To obtain future
+completeness as well, Section~9 starts instead with a different slicing
+of Milne spacetime and adds a small amount of dust.
+
+\section{One Friedmann model per worldline}
+Fix a compact interval $J\subset I$ containing zero in its interior.
+Constants $C_J$ can change between estimates and depend only on $I,J$.
+For each initial point let $p=(H,m)=(h(0),\rho(0)/6)$. The volume
+derivative and mass conservation give $y'=hy$ and $\rho y^3=6m$.
+Since $\mathrm{Ric}_{\mathbf g}(\partial_t,\partial_t)=\rho/2$
+equals $-\partial_t\tr B-\tr(B^2)$, we obtain
+\begin{equation}\label{ray}
+ h'=-h^2-\rho/6-|\s|^2/3,\qquad
+ y''=-m/y^2-y|\s|^2/3 .
+\end{equation}
+Here and below a prime along the dust denotes proper time differentiation.
+
+\subsection{Bounds from the lifetime}
+The tangent line to the positive concave function $y$ at $t$ stays
+positive throughout $I$. Testing it towards each endpoint gives
+\[
+ -1/(b-t)\le h(t)\le 1/(a+t).
+\]
+Integration from zero bounds $y$ above and away from zero on $J$.
+Integration of \eqref{ray} bounds $\int_J(m/y^3+|\s|^2/3)\,dt$ by
+the drop in $h$. Thus on every worldline
+\begin{equation}\label{interior}
+ y+y^{-1}+|h|+m+\rho+\int_J |\s|^2\,dt\le C_J .
+\end{equation}
+In particular $\mu_t$ and $\mu$ are uniformly comparable there.
+For any fixed nonzero spatial vector $X$ we also have
+$|\partial_t\log |X|_{g_t}|\le |h|+|\s|$. Integration and Cauchy--Schwarz
+in \eqref{interior} give a constant $D=D(J,I)\ge1$ such that
+\begin{equation}\label{metric}
+ D^{-1}|X|_{g_0}\le |X|_{g_t}\le D|X|_{g_0}\qquad(t\in J).
+\end{equation}
+The same argument applies to any positive solution of \eqref{ode} on $I$,
+with shear zero. Hence $\cP_I$ is compact. Indeed its parameters are
+bounded, and a convergent sequence of them has scales bounded in $C^2(J)$
+and bounded away from zero. A diagonal $C^1$ limit on compact intervals
+solves the integral form of \eqref{ode} on all of $I$. Uniqueness and the
+equation then give continuity of $p\mapsto b_p$ in $C^2(J)$.
+
+\subsection{The cost of replacing the worldline}
+We must still show that the comparison scale exists throughout $I$.
+While it stays positive, $z=b_p-y$ satisfies
+\[
+ z(0)=z'(0)=0,\qquad z''=qz+f,\qquad
+ q=\frac{m(b_p+y)}{b_p^2y^2},\qquad f=\frac{y|\s|^2}{3}.
+\]
+Both coefficients are nonnegative. On either ray from zero use outward
+time $u=|t|$. Twice integrating gives $z=Kz+F$, where
+\[
+ Kw(u)=\int_0^u (u-v)q(v)w(v)\,dv,\qquad
+ F(u)=\int_0^u(u-v)f(v)\,dv
+\]
+in outward coordinates. On any compact common segment $[0,T]$,
+$\|K^n\|_\infty\le (T^2\|q\|_\infty)^n/n!$ by integration over the
+ordered simplex. Thus $z=\sum_{n\ge0}K^nF\ge0$. An interior endpoint
+of the Friedmann solution is impossible. There $b_p\ge y$ keeps the
+acceleration bounded, so both $b_p$ and $b_p'$ extend with $b_p>0$.
+This proves $p\in\cP_I$ even before taking limits.
+
+Put $e(x)=\int_J |\s(t,x)|^2\,dt$. Now $q\le C_J$ and
+$\int_J f\,dt\le C_J e(x)$. Gronwall's inequality for $(z,z')$
+on each ray, followed by the equation for $z''$, gives
+\[
+ \|z\|_{C^1(J)}+\|z''\|_{L^1(J)}\le C_J e(x).
+\]
+The maps $h=y'/y$ and $\rho=6m/y^3$ have bounded derivatives in their
+arguments on the ranges in \eqref{interior}. Also
+$(y^3)''=6y(y')^2+3y^2y''$. In the last term use
+$y^2y''-b_p^2 b_p''=-y^3|\s|^2/3$. We conclude that
+\begin{align*}
+ &\|(y,h,\rho)-(b_p,b_p'/b_p,6m/b_p^3)\|_{C^0(J)}\\
+ &\quad +\|y^3-b_p^3\|_{C^1(J)}+\|(y^3-b_p^3)''\|_{L^1(J)}
+ \le C_J e(x).
+\end{align*}
+The mean of $e$ under $\mu$ tends to zero by \eqref{small} and
+\eqref{interior}.
+
+\subsection{Passing to laws}
+Probability measures on the compact parameter set are weakly sequentially
+compact. Suppose the parameter laws tend to $\nu$. The model path laws
+then converge by continuity. The actual and model paths share an initial
+point in our comparison, so their distance tends to zero in probability
+on each $J$. This holds also for the locally uniform metric: sum the
+uniform distances truncated at one over a compact exhaustion with weights
+$2^{-j}$, $j\ge1$, and first discard the tail. Testing against bounded
+Lipschitz functions gives the asserted path convergence.
+
+The mean model volumes converge in $C^2(J)$ to $V_\nu$. Indeed the
+integrands and their first two derivatives are continuous on $\cP_I\times J$.
+Uniform continuity reduces convergence to finitely many times for each
+tolerance. Integrating the preceding comparison proves \eqref{law}.
+If shear tends to zero uniformly on $J$, the displayed identity for
+$y^2y''$ gives uniform convergence of the second derivatives of the
+actual volumes to those of $V_\nu$ as well.
+
+\section{Spatial balls from timelike segments}
+Write $B_r(x)$ for a $g_0$-ball and $v_r(x)=\mu(B_r(x))$.
+We need to compare these masses even if the slices collapse.
+The spatial Ricci tensor has no assumed lower bound. Instead we use
+the spacetime Ricci tensor, which is nonnegative on timelike vectors.
+We work inside $J$ and use the four-volume $d\lambda=dt\,d\mu_t$.
+For the general notion of timelike measure contraction, see Cavalletti
+and Mondino \cite[Section~3.2]{CM}. We give the smooth argument here
+and use it to compare volumes on a single spatial slice.
+
+\subsection{Maximizing segments}
+Here are details of existence to specify exactly which segments we use.
+Take two events joined by a piecewise smooth future timelike curve.
+All such curves have spatial speed at most $D$ in coordinate time
+by \eqref{metric}. Within one solution, the exponential map therefore
+suffices to compare all competitors on sufficiently short time steps.
+Indeed $(p,V)\mapsto(p,\exp_p V)$ has a smooth inverse near the diagonal
+on the short branch. The inverse function theorem gives this locally at
+each zero vector. Compactness gives uniform neighborhoods, since any
+failure of injectivity arbitrarily near zero contradicts local injectivity
+at a limiting zero vector. Use a slightly larger slab here.
+
+For the short inverse $V$ put $Q(p,q)=-\mathbf g_p(V,V)$.
+If $\gamma$ is the short geodesic on $[0,1]$, differentiation of its
+negative energy and integration by parts give
+\[
+ dQ=2\mathbf g(\dot\gamma(0),\delta p)
+       -2\mathbf g(\dot\gamma(1),\delta q).
+\]
+Along a short timelike competitor starting at $p$, the inverse vector
+is initially future timelike by its initial derivative. While this holds,
+the reverse Cauchy--Schwarz inequality gives
+$d\sqrt Q/dt\ge\sqrt{-\mathbf g(\dot q,\dot q)}$.
+Thus the vector stays future timelike and the short geodesic is at least
+as long as the competitor.
+
+Subdivide the coordinate time interval finely enough that points on
+successive slices within spatial distance $D\Delta t$ admit the short inverse.
+Maximize the sum of $\sqrt Q$ over chains of such points with future
+causal short links. This is a compact problem with a positive maximum.
+The speed restriction is automatic for causal links. A null link cannot
+adjoin a timelike link at a maximum. Moving their joint slightly along
+the timelike link into its interior increases the null link's $Q$ to
+first order by the differential above. The gain in length is of square-root
+order and the loss is linear. Recutting this improved curve at the original
+times and using short geodesics gives a contradiction. Indeed the modified
+links stay in the short branch by continuity. Every recut portion stays
+in the inverse neighborhood of its start by the speed bound and the
+uniform choice of time step. Unchanged null links remain whole, since the
+only joint moved lies between two now timelike links. Thus all links are
+timelike. The same variation with arbitrary joint displacement makes
+the incoming and outgoing unit tangents agree by stationarity.
+This gives a maximizing geodesic and also proves that a maximizing
+timelike curve cannot have a corner.
+
+\subsection{Contraction towards an event}
+Choose a maximizer measurably for almost every timelike pair, or for
+almost every endpoint with one event fixed. To see this, apply Sard's
+theorem to the exponential map with its base point retained, or to the
+single exponential map for a fixed base point. Discard the critical values.
+Cover the regular timelike domain of the chosen time orientation by
+countably many inverse charts. The supremum
+of their proper lengths, extended by zero outside each image, is Borel.
+Choose the first chart attaining this supremum. A maximizer exists by
+the preceding argument. Reversal preserves regularity since a Jacobi
+field vanishing at both ends reverses to one with the same property.
+For a joint selection, Fubini discards a null set of apices at either end.
+For each remaining apex partition the selected initial vectors by the
+first regular chart of its own exponential map containing the vector.
+These pieces are measurable by the branch selection above. When the
+apex is the terminal event, use the reversed initial vector, which
+depends smoothly on each selected branch.
+
+Fix the initial event and let $T_\theta$ take an endpoint to fraction
+$0<\theta<1$ of the proper length along its chosen segment. Then
+\begin{equation}\label{contract}
+ \lambda(T_\theta E)\ge\theta^4\lambda(E)
+\end{equation}
+for measurable endpoint sets in the regular selection, in either time
+direction. First, two such segments meeting at that fraction must have
+equal lengths up to the meeting point by maximality. Splicing gives
+another maximizer, hence no corner. Geodesic uniqueness then gives
+identical endpoints.
+
+For the Jacobian, use proper time $s$, unit tangent $U$ and a parallel
+orthonormal normal frame. There is no interior conjugate point.
+Indeed the second variation of length on normal fields vanishing at the
+ends is the negative of
+\[
+ \mathcal I(X,X)=\int (|\nabla_U X|^2-
+ \langle R(X,U)U,X\rangle)\,ds .
+\]
+This follows by twice differentiating the length integrand, commuting
+the variation and tangent derivatives and integrating the endpoint term
+away. Hence $\mathcal I\ge0$ also for continuous piecewise smooth fields.
+A nonzero Jacobi field vanishing at the start and an interior point,
+extended by zero, has zero form by integration by parts. Its pairing
+with a test field taking its left derivative at the join is strictly
+positive, contradicting polarization.
+
+Let $P$ be the normal Jacobi matrix with $P(0)=0$, $P'(0)=\mathrm{Id}$.
+The Wronskian $P^*P'-(P')^*P$ vanishes since the curvature operator
+is symmetric. Hence $S=P'P^{-1}$ is symmetric and
+\[
+ (\tr S)'=-\tr(S^2)-\mathrm{Ric}_{\mathbf g}(U,U)
+ \le -(\tr S)^2/3,
+\]
+since $\mathrm{Ric}_{\mathbf g}(U,U)=\rho(dt(U)^2-1/2)\ge0$.
+Thus $(\det P)^{1/3}$ is concave and vanishes at zero.
+In polar coordinates the angular volume factor is $\det P$, since
+varying the unit initial direction gives precisely these Jacobi fields.
+Contraction loses at most a factor $\theta^3$ in this density and
+multiplies the radial differential by $\theta$. Thus the Jacobian is
+$\theta\det P(\theta s)/\det P(s)\ge\theta^4$. Changing variables on
+disjoint measurable pieces of inverse charts proves \eqref{contract}.
+
+\subsection{Local doubling}
+Choose $K>4D(2+D^2)$ and take $r$ small enough that $[-Kr,r]\subset J$.
+Join $(-Kr,x)$ to endpoints in $[0,r]\times B_r(x)$.
+A shortest spatial path traversed at constant reference speed in time
+$\ell$ has proper length at least $\ell-D^2r^2/\ell$, by \eqref{metric}
+and $\sqrt{1-u}\ge1-u$ for $0\le u\le1$. The difference between
+coordinate time and proper length on a maximizer is therefore at most
+$D^2r/K$. This also bounds the difference on every subsegment by additivity
+and nonnegativity. At fraction $K^{-2}$ the elapsed coordinate time is
+at most $(2+D^2)r/K$. The speed bound puts the image over $B_{r/2}(x)$.
+Since $d\lambda$ is comparable to $dt\,d\mu$, \eqref{contract} gives
+\[
+ K^{-8}r v_r(x)\le C_J (2+D^2)r v_{r/2}(x)/K .
+\]
+This proves uniform doubling at small radii without any lower volume bound.
+
+\subsection{Larger balls}
+Fix a small mesh $\eta$ for which local doubling applies through radius
+$10\eta$. Join centers of a maximal $\eta$-separated set at distances
+at most $3\eta$. Assign points to nearest centers, breaking ties by index.
+Each cell contains the open half-mesh ball and lies in the mesh ball.
+Adjacent cells have comparable masses by inclusion and local doubling.
+The degree is bounded: the disjoint half-mesh balls of the neighbors
+lie in the $4\eta$-ball and each has mass comparable to that ball.
+
+Subdividing a shortest path into steps of length at most $\eta$ and
+taking nearest centers gives a graph path. Thus cells meeting a ball
+of radius $R$ are at most $1+2R/\eta$ edges apart, up to rounding up.
+Their count and mass ratios are bounded in terms of $J,I,R/\eta$.
+For $R\ge4\eta$ the cell containing the center lies in the ball.
+Applying the count to the doubled ball proves
+$v_{2R}(x)\le C_{I,J,R}v_R(x)$ for every fixed radius.
+
+\subsection{Averaged spatial variation}
+For a smooth spatial function $F$ define
+\[
+ \mathcal E_R(F)=\int_M\frac1{v_R(x)}\int_{B_R(x)}
+ |F(x)-F(w)|^2\,d\mu(w)\,d\mu(x).
+\]
+\begin{lemma}\label{osc}
+For every fixed $R>0$,
+\[
+ \mathcal E_R(F)\le C_{J,R}\left(\int_M |dF|_{g_0}^2\,d\mu
+ +\|F\|_\infty^2\int_{J\times M}|\s|^2\,d\lambda\right).
+\]
+\end{lemma}
+\begin{proof}
+Extend $F$ constantly along dust lines. We compare its values at two
+different times so we can use timelike segments. The only difficulty
+is that spatial speed per unit proper time can be large.
+
+Fix $r$ small with $[-(K+1)r,(K+1)r]\subset J$ and
+$2(K+1)r\sup |h|\le1/8$, using the uniform bound on $J$.
+Choose endpoints independently by normalized $\lambda$ on the cylinders
+$\pm[Kr,(K+1)r]\times B_r(x)$, one from each.
+The comparison path used for doubling now has spatial length at most $2r$.
+Thus the maximizing length $L$ is at least three quarters of the time gap.
+The projection stays in $B_{cr}(x)$ for $c=1+2D(K+1)$.
+For any nonnegative Borel function $f$ we have
+\begin{equation}\label{segment}
+ \mathbb E\int_0^L f\,ds\le \frac{C_J}{v_r(x)}
+ \int_{J\times B_{cr}(x)} f\,d\lambda .
+\end{equation}
+Indeed put $s=\theta L$ and bound $L$ by $2(K+1)r$.
+For $\theta\ge1/2$ fix the earlier endpoint. By \eqref{contract} the
+image density relative to $\lambda$ is at most 16 divided by the later
+cylinder mass, which is comparable to $r v_r(x)$. For the other half
+fix the later endpoint and reverse the segment.
+
+Write $\gamma=dt/ds$ and let $X$ be the spatial velocity in proper time.
+The time geodesic equation and normalization give
+\[
+ \frac{d}{ds}\gamma^{-1}=\frac{g_t(BX,X)}{\gamma^2},\qquad
+ |X|_{g_t}^2=\gamma^2-1.
+\]
+The coordinate-time average of $\gamma^{-1}$ is at least $3/4$.
+If $\int_0^L|\s|\,ds\le1/8$, its variation is at most
+$\int_0^L(|h|+|\s|)\,ds\le1/4$. Hence $|X|_{g_0}\le2D$.
+The squared endpoint difference is then at most
+$4D^2L\int_0^L|dF|_{g_0}^2\,ds$. Otherwise
+$1\le64L\int_0^L|\s|^2\,ds$, and we use the bound $4\|F\|_\infty^2$
+for the squared difference.
+
+The endpoint projections have densities comparable to $1/v_r(x)$ on
+the ball with respect to $\mu$. Thus \eqref{segment} gives
+\begin{align*}
+ &\frac{1}{v_r(x)^2}\int_{B_r(x)^2}|F(u)-F(w)|^2\,d\mu(u)d\mu(w)\\
+ &\qquad\le\frac{C_J r}{v_r(x)}\int_{J\times B_{cr}(x)}
+ (|dF|_{g_0}^2+\|F\|_\infty^2|\s|^2)\,d\lambda .
+\end{align*}
+Integrate in $x$. For $z\in B_{cr}(x)$, doubling gives
+$v_r(x)\ge C_J^{-1}v_{cr}(z)$ after decreasing $r$ if necessary.
+Thus the integral of the right side satisfies the claimed bound.
+On the left, if $w\in B_{r/2}(u)$, every $x\in B_{r/2}(u)$ counts
+the pair, with $v_r(x)\le C_J v_{r/2}(u)$. This controls
+$\mathcal E_{r/2}(F)$.
+
+For $R\le r/2$ use doubling to compare denominators. Otherwise take
+$\eta<r/10$ in the cell construction. For each ordered cell pair
+meeting the distance condition choose a shortest graph path, using a
+single self-edge for equal cells. Sample independent points from the
+normalized cell measures along the path. By telescoping and Cauchy--Schwarz,
+the mean squared difference of the ends is bounded by the path length
+times the sum of the mean squared edge differences.
+
+For cells of masses $m_i,m_j$ the contribution of the ordered pair to
+$\mathcal E_R$ is at most $m_j$ times this endpoint mean, since the
+first cell lies in every $R$-ball centered in it. On each edge the two
+points are within $5\eta<r/2$. Both cell masses and the mass of the
+$r/2$-ball at the first point are comparable to $m_j$ by the cell bounds.
+Thus $m_j$ times the edge mean is controlled by the corresponding
+cell-pair integral in $\mathcal E_{r/2}$. Each edge occurs a bounded
+number of times by the degree and path length bounds. Summation proves
+the lemma.
+\end{proof}
+
+\section{Smoothing the expansion rate}
+The momentum constraint controls a derivative of $h$ by a derivative
+of the shear. To use only the size of the shear, we move its derivative
+onto a test function. This costs two spatial derivatives of a smoothed
+function. We obtain them by integrating in time before estimating curvature.
+Compare the almost-Schur lemma of De Lellis and Topping
+\cite[Theorem~0.1]{DLT}. They control scalar curvature oscillation by
+trace-free Ricci curvature under a nonnegative Ricci assumption.
+Here the tensor is the second fundamental form, and we have no such
+sign on the spatial Ricci tensor.
+
+Use spatial derivatives and norms for $g_t$ unless indicated otherwise.
+Write $\Delta=\operatorname{div}\nabla$ and let $\mathrm{Ric}$ denote the
+spatial Ricci endomorphism. The equations we need are
+\begin{equation}\label{spatial}
+ \operatorname{div}\s=2\,dh,\qquad
+ \mathrm{Ric}=\left(2k+|\s|^2/3\right)\mathrm{Id}-\s'-3h\s,
+ \qquad k=\rho/3-h^2 .
+\end{equation}
+Indeed the nonspatial Christoffel symbols that can be nonzero are
+$\Gamma^0_{ij}=(g_tB)_{ij}$ and $\Gamma^i_{0j}=B^i_j$ and their symmetric
+partners. Substitution gives the mixed spacetime Ricci components
+$\operatorname{div} B-d\tr B=0$. Raising one spatial index gives the
+spatial block $\mathrm{Ric}+B'+3hB=(\rho/2)\mathrm{Id}$.
+Now use \eqref{ray}. In particular $k(0)=k_p$.
+
+\subsection{An estimate for the resolvent}
+Fix $s>0$. Write $u=R_t^s f=(1-s\Delta)^{-1}f$ on each slice.
+The positive coercive form $\int(u^2+s|du|^2)d\mu_t$ gives existence
+and uniqueness by minimization, with smoothness by elliptic regularity.
+On each individual solution the operators $1-s\Delta:H^2\to L^2$
+vary smoothly in the fixed initial norms. The inverse identity gives
+smooth dependence of their inverses, also at higher Sobolev orders.
+We use no uniform elliptic regularity constant.
+
+\begin{lemma}\label{regularity}
+Suppose smooth $f$ are uniformly bounded on $J\times M$ and
+$\int_{J\times M}|f'|^2d\lambda$ stays bounded. Then
+\[
+ \int_{J\times M} (|du|^2+|u'|^2+|du'|^2)\,d\lambda\le C.
+\]
+On each compact subinterval $J_0$ of the interior of $J$,
+\begin{align*}
+ \int_{J_0\times M} (|\nabla^2 u|^2+|du|^4)\,d\lambda &\le C_{J_0},\\
+ \int_{J_0\times M}|\s|^2|du|^2\,d\lambda &\longrightarrow0
+ \quad\text{under \eqref{small}}.
+\end{align*}
+The constants can depend on $I,J,s$ and the stated data bounds.
+The conclusions hold for each fixed positive number of iterations of $R_t^s$.
+\end{lemma}
+\begin{proof}
+The maximum principle bounds $u$ between the extrema of $f$.
+Thus $\Delta u=(u-f)/s$ is bounded. Testing with $u$ bounds the
+slice integral of $|du|^2$. Differentiate the weak equation at a fixed
+test function $\phi$. Since $(g_t^{-1})'=-2Bg_t^{-1}$ and
+$d\mu_t'=3h\,d\mu_t$ (the derivative acts on the measure),
+\begin{align*}
+ \int_M (u'\phi+s\langle du',d\phi\rangle)\,d\mu_t
+ &=\int_M (f'+3h(f-u))\phi\,d\mu_t\\
+ &\quad+s\int_M\langle(2\s-h\mathrm{Id})\nabla u,\nabla\phi\rangle\,d\mu_t .
+\end{align*}
+Test with $u'$ and integrate in time. Cauchy's inequality gives
+\begin{equation}\label{uprime}
+ \int_{J\times M}(|u'|^2+|du'|^2)\,d\lambda
+ \le C\left(1+\int_{J\times M}|\s|^2|du|^2\,d\lambda\right).
+\end{equation}
+To absorb the last integral, take the time supremum in the fixed metric.
+At each spatial point set $X=\int_J|du|_{g_0}^2dt$ and
+$Y=\int_J|du'|_{g_0}^2dt$. Starting at a time below or at the mean gives
+\begin{equation}\label{supgrad}
+ \sup_J|du|_{g_0}^2\le X/|J|+2\sqrt{XY}.
+\end{equation}
+Recall $e=\int_J|\s|^2dt\le C_J$. By \eqref{metric} the last integral
+in \eqref{uprime} is at most $C\int e(X/|J|+2\sqrt{XY})d\mu$.
+This is bounded by $C_\epsilon\int Xd\mu+\epsilon\int Yd\mu$ for
+every $\epsilon>0$. Choose $\epsilon$ small enough to absorb the second
+term. This proves the full-interval bound and permits iteration.
+
+Let $\zeta$ be a smooth nonnegative cutoff supported inside $J$ and
+equal to one on $J_0$. Set $U=\nabla u$. Integrating the Bochner identity
+on the closed slices gives
+\[
+ \int\zeta |\nabla^2u|^2d\lambda=
+ \int\zeta\big((\Delta u)^2-\langle\mathrm{Ric}\,U,U\rangle\big)d\lambda .
+\]
+The term with $\s'$ in \eqref{spatial} need not be bounded at any chosen
+time. Write its contraction as $du(\s' U)$. Integration by parts gives
+\begin{align*}
+ \int\zeta\,du((\s'+3h\s)U)d\lambda
+ =-\int\big[\zeta' du(\s U)+\zeta\{du'(\s U)+du(\s U')\}\big]d\lambda .
+\end{align*}
+Here $U'=\nabla u'-2BU$. The absolute value is at most a constant times
+the integral of $(1+|\s|^2)|du|^2+|\s||du||du'|$, already bounded.
+The scalar $k$ is bounded by \eqref{interior}. This proves the Hessian estimate.
+
+Integrating $\operatorname{div}(u|du|^2U)$ on a slice and using
+$|\Delta u|\le\sqrt3|\nabla^2u|$ yields
+$\|du\|_4^2\le(2+\sqrt3)\|u\|_\infty\|\nabla^2u\|_2$.
+Square and integrate this estimate on $J_0$. With $X,Y$ now restricted
+to $J_0$, we have bounded $L^2(d\mu)$ norm for $X$ and bounded $L^1(d\mu)$
+norm for $Y$. Thus \eqref{supgrad} on $J_0$ bounds the squared supremum
+in $L^{4/3}(d\mu)$. Under \eqref{small}, $e$ tends to zero in $L^1$
+and is uniformly bounded, so it tends to zero in $L^4$. Pairing these
+two functions proves the last assertion about shear.
+\end{proof}
+
+\subsection{Which quantities vary slowly?}
+For a time-independent function $F$ put
+\[
+ D_t^s(F)=\min_{v\in H^1(M)}\int_M((v-F)^2+s|dv|^2)\,d\mu_t
+ =\int_M F(F-R_t^s F)\,d\mu_t .
+\]
+The Euler equation and testing with the minimizer give the equality.
+For fixed $s$ these minima are comparable to $D_0^1(F)$ uniformly on
+$J$ by \eqref{metric} and \eqref{interior}. Call a sequence of bounded
+labels $F$ slowly varying if $D_0^1(F)\to0$.
+Fixed Lipschitz functions of finitely many slowly varying labels have
+the same property: use the function of their minimizers as a competitor
+and apply the Sobolev chain rule.
+
+We obtain a bound even at nonzero shear. Put
+$E=\int_{J\times M}|\s|^2d\lambda$, with zero interior to $J$.
+For each fixed radius $R$ we claim
+\begin{equation}\label{localrate}
+ \mathcal E_R(H)+\mathcal E_R(m)\le C_{I,J,R} E .
+\end{equation}
+The idea is to measure the expansion twice. Its initial value gives
+$H$, and its change over a short fixed time detects $m$.
+
+Write $N_t(F)=\sqrt{D_t^1(F)}$, $N=N_0$ and $M_*=N(H)+N(m)$.
+Each $N_t$ is a seminorm, since the minimum
+is a nonnegative quadratic form. For a Lipschitz function $a$ on a
+rectangle containing the ranges of $H,m$, the same competitor gives
+$N(a(H,m))\le\operatorname{Lip}(a)M_*$. The minimizers stay in the
+rectangle by the maximum principle.
+
+For a fixed smooth label $F$ set $u=R_t^1F$. On a fixed closed interval
+$J_0$ inside $J$ with zero in its interior we have
+\[
+ \int_{J_0\times M}|\nabla^2u|^2d\lambda\le C N(F)^2 .
+\]
+Indeed the minimum bounds the slice integral of $|du|^2+(\Delta u)^2$
+by $CN(F)^2$. Since $F'=0$, this replaces the constant one in
+\eqref{uprime} by $N(F)^2$. The absorption using \eqref{supgrad}
+and the integrated Bochner estimate then give the displayed bound.
+Two integrations by parts and \eqref{spatial} give
+\[
+ \int_M h(t)(F-u)\,d\mu_t
+ =\int_M\langle dh(t),du\rangle\,d\mu_t
+ =-\tfrac12\int_M\s:\nabla^2u\,d\mu_t .
+\]
+The integral of the absolute value over $J_0$ is at most $C\sqrt E N(F)$.
+
+Write $G_t=b_p'(t)/b_p(t)$. For short times the scalar equation is
+smooth on the whole parameter rectangle, with $b_p\ge1/2$.
+Taylor expansion, also for the parameter derivatives, gives
+$G_\delta=H-\delta(H^2+m)+O(\delta^2)$ in Lipschitz norm.
+Hence $\delta N(m)\le N(G_\delta)+(1+C\delta)N(H)+C\delta^2 M_*$.
+Fix $\delta>0$ small enough to absorb the last term after adding
+$\delta N(H)$. Thus $M_*\le C_\delta(N(G_0)+N(G_\delta))$.
+
+For $s=0,\delta$ freeze $F=G_s$ and take $[s,s+r]\subset J_0$
+within these short times. There $N_t(F-h(t))\le C(rM_*+\sqrt E)$.
+Indeed $G_t-G_s$ has Lipschitz constant at most $Cr$ in the parameters.
+Section~2 bounds $|G_t-h(t)|$ by $Ce$, with $e$ uniformly bounded and
+$\int e\,d\mu\le CE$. Use $N_t\le\|\cdot\|_{L^2(d\mu_t)}$ for this error.
+Replacing $h(t)$ by $F$ in the momentum identity costs at most
+$N_t(F-h(t))N_t(F)$ by polarization and Cauchy's inequality.
+The new left side is $N_t(F)^2$. Integrating and using comparability gives
+\[
+ rN(F)^2\le C\big(\sqrt E+r(rM_*+\sqrt E)\big)N(F).
+\]
+Divide by $rN(F)$ when nonzero. Adding the two bounds gives
+$M_*\le C_\delta'((1+1/r)\sqrt E+rM_*)$ with $C_\delta'$ independent of $r$.
+Now fix $r$ so that $C_\delta'r<1/2$. This gives $M_*^2\le CE$.
+
+For $F=H,m,k_p$ we now have $N(F)^2\le CE$. Apply Lemma~\ref{osc}
+to $R_0^1F$, whose squared gradient integral is at most $CE$ and whose
+supremum is bounded. Replacing the minimizer by $F$ costs $O_R(E)$ in squared error
+in both variables: the second marginal has bounded density because
+$v_R(x)$ and $v_R(w)$ are comparable when $w\in B_R(x)$.
+This proves \eqref{localrate}. Under \eqref{small} all three labels are
+slowly varying. If the initial diameters stay bounded, choose $R$ larger than that bound.
+Then $\mathcal E_R$ is twice the variance. Both parameter variances vanish,
+so every weak limit on the compact parameter set is a point mass.
+
+\subsection{A limit on local acceleration}
+Fix interior times $t_-<t_+$. Let $U_x$ consist of labels at $t_-$
+in the causal past of $(t_+,x)$. Follow these same labels at all times.
+Set $A_x^3=\int_{U_x} y^3\,d\mu/\mu(U_x)$. Under \eqref{small}, on
+every compact interior interval $J$,
+\[
+ \int_M\int_J (A_x'')_+\,dt\,d\mu(x)\longrightarrow0.
+\]
+This does not apply to a moving cut of a light cone.
+
+Enlarge $J$ to include zero and both chosen times. Uniform metric
+comparison on $J$ bounds causal speeds from above and permits all
+sufficiently small spatial speeds in the initial metric. Thus
+$B_r(x)\subset U_x\subset B_R(x)$ for fixed $0<r<R$.
+By doubling, averaging over $U_x$ costs at most a fixed factor
+over averaging nonnegative functions on $B_R(x)$. In the mean over
+$x$ and then $z\in U_x$, the quantity
+$|p(x)-p(z)|+e(x)+e(z)$ tends to zero by \eqref{localrate},
+Cauchy--Schwarz and the second marginal bound above.
+Subtracting the equations for $y$ and applying Gronwall bounds the
+$C^1(J)$ difference and the $L^1(J)$ difference of second derivatives
+by a constant times this quantity. The shear forcing has integral
+bounded by $C_J e$ on each path. The same estimate holds for cubes
+by the product rule, since $y,y'$ and $\int_J|y''|$ are uniformly bounded.
+Average the cubes over $U_x$ and take the cube root. The chain rule
+preserves the estimate with the averaged right side since $y$ stays
+uniformly away from zero. Now use $y''(t,x)\le0$.
+\section{Why positive curvature cannot mix}
+We now work on the part of the initial slice where $k_p\ge\kappa>0$.
+There, repeated smoothing will flatten a distance function while moving
+its values by a bounded amount in mean square. The bound must scale with
+the mass of the set on which we measure the change. That set can be
+small, and its indicator need not vary slowly.
+
+Fix a smooth nonnegative time cutoff $\zeta$ of integral one supported
+inside $J$. Let $f$ be uniformly bounded and $1$-Lipschitz for $g_0$.
+Let $0\le w\le1$ vanish outside $\{k_p\ge\kappa\}$. Both inputs are
+independent of time. For fixed $s>0$ write $R=R_t^s$ and set
+\[
+ u_j=R^j f,\quad v_l=R^l w,\quad
+ A_{jl}=\int\zeta v_l|du_j|^2d\lambda,\qquad
+ P_{jl}=\int\zeta v_l(\Delta u_j)^2d\lambda .
+\]
+We use $P_{jl}$ only for $j\ge1$. Take $L\ge1$ bounding both $y$ and $y^{-1}$ on $J$
+and put $K=\kappa/(2L^2)$.
+
+\begin{lemma}\label{weighted}
+For fixed integers $j,l\ge1$, under \eqref{small},
+\[
+ A_{j-1,l}\ge A_{j,l-1}+2sK A_{jl}+\tfrac{2s}{3}P_{jl}-o(1).
+\]
+The error need not be uniform in $s$.
+\end{lemma}
+\begin{proof}
+First we control the part of the smoothed weight that reaches low
+curvature. Choose a smooth cutoff $b=b(k_p)$ between zero and one,
+equal to one above $\kappa$ (including equality) and zero below $\kappa/2$.
+Slow variation gives $\|Rb-b\|_{L^2(d\mu_t)}=o(1)$ uniformly on $J$.
+The same holds for $R^l$ by $L^2$ contraction. Since $v_l\le R^lb$,
+\begin{equation}\label{leak}
+ \|v_l(K-2k)_+\|_{L^2(d\lambda)}=o(1).
+\end{equation}
+Indeed $(ky^2)'=2hy^2|\s|^2/3$ by \eqref{ray}, so
+$|ky^2-k_p|\le C_J e$. On the support of $b$ this gives
+$(K-2k)_+\le C_J e$. Elsewhere use bounded $k$ and the contraction estimate.
+
+For now use smooth inputs. Write $u=u_j$, $v=v_l$, $G=|du|^2$.
+The time derivative of $v$ is controlled only in $L^2$. To differentiate
+the weight in time without losing a gradient factor, use
+\[
+ \Phi(G)=2N(\sqrt{1+G/N}-1),\qquad a=\Phi'(G)=(1+G/N)^{-1/2}
+\]
+with $N\ge1$. Thus $a\sqrt G\le\sqrt N$. Bochner's identity gives
+\[
+ \tfrac12\Delta\Phi(G)\ge
+ \tfrac13 a^3(\Delta u)^2+a\langle du,d\Delta u\rangle
+ +a\,du(\mathrm{Ric}\,\nabla u).
+\]
+Indeed $|dG|^2\le4G|\nabla^2u|^2$ and $a+2G\Phi''=a^3$.
+
+Multiply by $\zeta v$ and integrate. In \eqref{spatial} discard the
+nonnegative shear square. Replace $2k$ by the lower bound $K$ up to
+an integrated loss $o(1)$ by \eqref{leak} and the $L^2$ bound for $G$
+on the cutoff support. For $\s'+3h\s$ integrate by parts as in
+Lemma~\ref{regularity}, now with the extra factor $va$.
+The term from $v'$ costs at most
+$C\sqrt N\|v'\|_2\|\,|\s|\sqrt G\,\|_2=o(1)$ for fixed $N$,
+with norms on a compact interior interval containing the support.
+Since $G|\Phi''|\le a/2$ and
+$|G'|\le2\sqrt G|du'|+2|B|G$, all other terms cost at most
+\[
+ C\int_{\operatorname{supp}\zeta\times M}
+ (|\s|G+|\s|^2G+|\s|\sqrt G|du'|)\,d\lambda=o(1)
+\]
+by the same lemma and Cauchy's inequality.
+
+Transfer $\Delta$ on the left to $v$ and multiply by $2s$.
+Use $s\Delta v=v-v_{l-1}$ and
+\[
+ 2sa\langle du,d\Delta u\rangle
+ =2a\langle du,du-du_{j-1}\rangle
+ \ge G-|du_{j-1}|^2-G^2/(2N).
+\]
+Here $1-a\le G/(2N)$. Also $0\le G-\Phi(G)\le G^2/(4N)$ and
+$1-a^3\le3G/(2N)$. Thus replacing $\Phi(G)$ and $aG$ by $G$,
+and $a^3$ by one, costs $O_s(N^{-1})$ in the integrals since
+$\Delta u$ is bounded and $\int\zeta G^2d\lambda$ is bounded.
+The left side becomes $A_{jl}-A_{j,l-1}$ and the gradient term on
+the right contributes at least $A_{jl}-A_{j-1,l}$ up to these errors.
+Cancel $A_{jl}$, take the sequence limit inferior of the difference
+in the claim, and then let $N$ tend to infinity.
+
+Finally smooth $f,w$ on each individual initial slice by local positive
+mollifiers and a partition of unity. This preserves the value bounds
+and gives convergence in $H^1$ for $f$ and in $L^2$ for $w$.
+No uniform pointwise gradient estimate entered the proof. Loss of support
+adds at most $C\|w_{\rm smooth}-w\|_{L^2(d\mu)}$ to \eqref{leak}
+by contraction. For fixed background and $s$, the energy identity gives
+convergence of the smoothed resolvent gradients in spacetime $L^2$.
+The resolvent equation gives the same for their Laplacians.
+Their squares thus converge in $L^1$, and the weights converge in
+measure with a common bound. Choose the approximations at index $n$
+so that each integral in the claim and the input norms change by less
+than $1/n$. This proves the assertion for the original inputs.
+\end{proof}
+\subsection{How far smoothing moves the values}
+Put $W=\limsup\int w\,d\mu$ and $C=D^2L^3$.
+Since $|df|_{g_t}\le D$ almost everywhere and $R$ preserves the slice
+integral, we have
+\[
+ A_{0l}\le D^2\int\zeta w\,d\lambda\le C\int w\,d\mu .
+\]
+Thus $\limsup A_{0l}\le CW$.
+Also $P_{jl}\ge P_{j+l,0}$. Indeed self-adjointness moves $R^l$ from
+$w$ to the square. Positivity and preservation of constants give
+$R^l(q^2)\ge(R^l q)^2$ by applying $R^l$ to $(q-c)^2$ for all constants
+$c$. Now use commutation with $\Delta$.
+
+Apply Lemma~\ref{weighted} at $(1,3)$ and keep the Laplacian term.
+Alternatively start at $(1,1)$, keep the curvature term at $(1,1)$
+and $(2,1)$, then keep the Laplacian term at $(3,1)$. In this second estimate,
+\[
+ A_{01}\ge 2Ks A_{11}-o(1)\ge (2Ks)^2 A_{21}-o(1)
+ \ge (2Ks)^2\tfrac{2s}{3}P_{31}-o(1).
+\]
+Since both $P_{13}$ and $P_{31}$ dominate $P_{40}$, we obtain
+\[
+ \limsup P_{40}\le \frac{3CW}{2s}\min\{1,(2Ks)^{-2}\}.
+\]
+The second bound makes the change in values integrable at large scales.
+Indeed set $U(s)=(R_t^s)^3 f$ and use the norm of $L^2(\zeta w\,d\lambda)$.
+At fixed physical time $\partial_s U=3\Delta(R_t^s)^4 f$, so
+$\|\partial_s U\|^2=9P_{40}$. Before taking any limit we have
+$\|\partial_s U\|\le3\sqrt{C/s}$. To see this, expand on each closed
+slice in an orthonormal eigenbasis of $-\Delta$. For eigenvalue $b$
+we have $b^2/(1+sb)^8\le b/s$. Sum using $w\le1$ and the unweighted
+Dirichlet bound for $f$. The same expansion gives the derivative formula
+and $U(s)\to f$ in norm at zero by dominated convergence.
+
+For finite $S>0$ integrate the norm of the derivative from zero to $S$.
+The preceding majorant permits reverse Fatou on this finite interval.
+Only after taking the limit superior do we extend the bound to infinity:
+\begin{equation}\label{move}
+ \begin{aligned}
+ \limsup\|U(S)-f\|
+ &\le 3\sqrt{3CW/2}\int_0^\infty
+ \frac{\min\{1,(2Ks)^{-1}\}}{\sqrt s}\,ds
+ \\&=6\sqrt{3CW/K}.
+ \end{aligned}
+\end{equation}
+If $w$ is slowly varying, $A_{j1}=A_{j0}+o(1)$ for $j\ge1$ at fixed
+$s=S$. This follows from $L^2$ convergence of $Rw-w$ to zero and the
+fourth moment in Lemma~\ref{regularity}. Applying Lemma~\ref{weighted}
+with $l=1$ successively for $j=1,2,3$ gives
+\begin{equation}\label{flatten}
+ \limsup\int\zeta w|dU(S)|^2d\lambda\le CW(1+2KS)^{-3}.
+\end{equation}
+
+\subsection{Separated pairs in the positive region}
+Suppose the limiting parameter law is not a point mass but has a support
+point with $k_p>4\kappa$ for some $\kappa>0$. By weak convergence the
+initial mass of $\{k_p>4\kappa\}$ exceeds some $a>0$ eventually.
+The initial diameters tend to infinity by Section~4.
+Choose a fixed radius $r$ with
+\[
+ r^2>648L^3 C/K .
+\]
+We construct pairs on which a single Lipschitz function changes by $r$.
+Their mass can depend on $r$, but it will occur on both sides of the estimate.
+
+For each $x$, the fraction of $B_{4r}(x)$ where
+$|k_p-k_p(x)|\ge\kappa$ tends to zero in mean over $x$, since
+$\mathcal E_{4r}(k_p)\to0$. By fixed-radius doubling, any ball of
+radius $r/4$ centered within $3r$ of $x$ has mass at least
+$c_r v_{11r}(x)$ for some uniform $c_r>0$. Indeed its enlargement to
+radius $14r$ contains $B_{11r}(x)$. Discard centers where the exceptional
+fraction exceeds $c_r/2$. This costs $o(1)$ mass.
+
+Take a maximal $10r$-separated family $x_i$ of remaining centers with
+$k_p>4\kappa$. Compactness makes the family finite. Their $11r$ balls
+cover mass at least $a/2$. For each $x_i$ take a point $z_i$ at distance
+$3r$, using connectedness and diameter greater than $6r$.
+Restrict $\mu$ on each of $B_{r/4}(x_i),B_{r/4}(z_i)$ to $k_p>3\kappa$.
+Both balls lie in $B_{4r}(x_i)$, so both restrictions have mass at least
+$c_r v_{11r}(x_i)/2$. Scale down the larger to equalize their masses.
+Call the measures $\alpha_i,\beta_i$ and their common mass $b_i$.
+Put
+\[
+ w\mu=\sum_i(\alpha_i+\beta_i),\qquad
+ \pi=\sum_i b_i^{-1}\alpha_i\otimes\beta_i .
+\]
+All the small balls are disjoint, so $w\le1$. Pass to a subsequence with
+$\int w\,d\mu\to W\ge c_r a/2$. The marginals of $\pi$ sum to $w\mu$.
+For any smooth $F$,
+\[
+ \int |F(x)-F(z)|^2d\pi(x,z)\le (2/c_r)\mathcal E_{4r}(F).
+\]
+Indeed each pair has distance less than $4r$ and for the first point
+$v_{4r}(x)\le v_{11r}(x_i)\le2b_i/c_r$.
+
+Take $f$ to be the distance to the union of the first balls, capped at $r$.
+It equals zero and $r$ on the two respective families by the separation
+of the centers. Apply \eqref{move} with this $f$ and the weight $w$ above.
+For \eqref{flatten} use instead the slowly varying weight $\chi^2$,
+where $\chi$ is a smooth function of $k_p$ between zero and one,
+zero below $\kappa$ and one above $3\kappa$. In \eqref{flatten} we bound
+the mass of $\chi^2$ by one. Only \eqref{move} needs the mass $W$
+of the combined pair marginals in the limit.
+
+To apply Lemma~\ref{osc} put $Z=R_0^1\chi$. Then
+$\|Z-\chi\|_{L^2(d\mu)}+\|dZ\|_{L^2(g_0,d\mu)}\to0$.
+Apply the pair inequality and Lemma~\ref{osc} to $ZU(S)$ on each slice,
+then integrate against $\zeta\,dt$. The shear error tends to zero since
+$|U(S)|\le r$. The initial gradient squared costs at most
+$2r^2|dZ|_{g_0}^2+2Z^2|dU(S)|_{g_0}^2$.
+At fixed $S$ we can replace $Z^2$ by $\chi^2$ in the integral by
+Lemma~\ref{regularity} and metric comparison. The fourth moment bound
+for Lipschitz input follows by the same approximation as in
+Lemma~\ref{weighted} and lower semicontinuity. On the pair marginals
+we can remove $Z$ from the values at vanishing $L^2$ cost since
+$\chi=1$ there. Thus \eqref{flatten} gives
+\[
+ \limsup\int\zeta|U(S,x)-U(S,z)|^2d\pi(x,z)\,dt
+ \le C_{J,r}(1+2KS)^{-3}.
+\]
+Here the constant does not depend on $S$.
+
+Split $f(x)-f(z)$ at the two smoothed values and bound its square by
+three times the sum of the three squares. Integrate against
+$\zeta\,d\pi\,dt$. The two endpoint errors together cost at most
+$L^3\|U(S)-f\|^2$ before the factor three, since $d\mu\le L^3d\mu_t$.
+Take the sequence limit superior and then send $S$ to infinity.
+By \eqref{move} we obtain
+\[
+ r^2W/2\le324L^3 CW/K,
+\]
+contrary to the choice of $r$. This proves necessity in Theorem~\ref{main}.
+\section{Initial data for prescribed proportions}
+For a point mass with $k_p>0$ use the round sphere of curvature $k_p$.
+Multiplying its metric by $b_p^2$ gives the required dust solution:
+\eqref{ode} and its first integral give density $6m/b_p^3>0$ and zero shear.
+
+For the other laws we first work with finitely many states satisfying
+$0<2m<H^2$. Fix a closed time interval $[-A,B_+]$ containing zero
+in its interior on which all their scale factors stay positive.
+We give each state a long region of constant initial data. The transitions
+between states of the same sign will occupy a vanishing volume fraction.
+We treat opposite signs separately because isotropic hyperbolic data at
+$H=0$ have negative density.
+
+\subsection{A repeatable hyperbolic block}
+We need a compact connected hyperbolic three-manifold with two congruent
+totally geodesic boundary components. Here is a construction.
+Expand a regular dodecahedron about the origin of the Klein ball until
+its vertices reach the unit sphere. The common interior dihedral angle
+varies continuously from the Euclidean limit $\arccos(-1/\sqrt5)$ to
+$\pi/3$. For the first value, adjacent unit face normals are adjacent
+icosahedral vertices with dot product $1/\sqrt5$. For the second, a
+horosphere at an ideal vertex cuts out a Euclidean triangle with three
+equal angles by symmetry. Angles converge since we can measure them at
+edge midpoints, still inside the ball. Take a compact member with right angles.
+
+Leave one face free. Label copies by eleven bits, one for each other face.
+Across each such face identify identical points on copies differing in
+the corresponding bit. Independent reflections in the incident perpendicular
+faces fill the local orthants exactly once, with a half-space at free faces.
+Thus the boundary is smooth and totally geodesic. The cube graph gives
+connectedness and bit parity gives an orientation. Exactly the five adjacent
+bits can change along the free face, giving $2^6$ congruent boundary components.
+To map one component to another, flip the nonadjacent bits on which
+their labels differ, in every copy. This permutation respects every
+face identification and hence gives an isometry. If the number of flips
+is even, also flip one adjacent bit. This preserves the target component
+and makes the isometry reverse orientation.
+Thus we can pair all but two components by orientation-reversing isometries.
+The hyperbolic reflection collars give smooth gluings.
+
+Join copies of the resulting block in a cycle by the same boundary
+identification. Write $\gamma$ for the curvature $-1$ metric. On block $j$
+use a label $s=j+u$, modulo the number of blocks. Take $u$ equal to inward
+distance near the incoming boundary and one minus inward distance near the
+outgoing boundary. Interpolate to $1/2$ by smooth collar cutoffs, keeping
+$0<u<1$ inside. The labels join smoothly with uniform derivative bounds.
+We do not require $ds$ to be nonzero in the interior.
+
+\subsection{Transitions at fixed sign}
+Write a constant state as $(c,H)$ with $c=(H^2-2m)^{-1/2}$.
+Its metric and mixed expansion tensor are $c^2\gamma$ and $H\mathrm{Id}$.
+For $H>0$, separation in the first integral gives the past lifetime
+\[
+ \frac1H\int_0^1\frac{\sqrt x\,dx}{\sqrt{1-q^2+q^2x}},
+ \qquad q=(cH)^{-1}\in(0,1).
+\]
+The integrand lies between $\sqrt x$ and one. There is no finite future
+endpoint since $b_p'$ stays positive and bounded in the future.
+For $H<0$ reverse time and use $|H|$.
+
+Any two regular states of one sign can therefore be joined while preserving
+strict density and regularity on the slab. Decrease $|H|$ at fixed
+$q=1/(c|H|)$ from both ends to a common value $h_*$ with
+$2/(3h_*)>\max(A,B_+)$. Join at that value by varying $q$.
+The allowed set is open in $(c,H)$. Subdivide this path into pieces
+contained in open coordinate rectangles in that set. Within each rectangle
+replace the piece by two coordinate segments. Traverse each segment over
+$n$ blocks using a fixed smooth step function of the rescaled label,
+constant on the first and last quarters. This leaves long constant regions
+at every change of direction.
+
+Set $g_0=c^2\gamma$. Where $H$ is constant take $B=H\mathrm{Id}$.
+Where $c$ is constant take
+\[
+ B=H\mathrm{Id}-\gamma^{-1}\nabla^2_\gamma H .
+\]
+These formulas agree on the constant collars. They give
+$\operatorname{div}_{g_0}B=d\tr B$ exactly: at constant scale the
+divergence of the raised Hessian is $d\Delta_\gamma H-2dH$ by Ricci
+commutation. Here $H$ denotes the prescribed function, not necessarily
+the resulting $h=\tr B/3$. Define the density by the scalar constraint
+\begin{equation}\label{constraint}
+ \rho=\tfrac12\big(\mathrm{Scal}_{g_0}+(\tr B)^2-\tr(B^2)\big).
+\end{equation}
+For $v=\log c$ the conformal curvature formula gives
+$\mathrm{Scal}_{g_0}=c^{-2}(-6-4\Delta_\gamma v-2|dv|_\gamma^2)$.
+Each positive-order derivative of $c,H$ is $O(n^{-1})$ in the block charts.
+Thus $\rho=3(H^2-c^{-2})+O(n^{-1})$ in every fixed smooth norm.
+The leading term has positive minimum on the fixed finite paths.
+
+\subsection{A bridge between signs}
+Choose a normal ball inside one block with hyperbolic radius
+$\operatorname{arsinh} R$. In the area coordinate $r$ its metric is
+$dr^2/(1+r^2)+r^2d\omega^2$, where $d\omega^2$ is the unit sphere metric.
+Fix $0<r_0<r_1<r_2<r_3<R$. We replace the centers of two such balls
+by one neck with metric $d\ell^2+r(\ell)^2d\omega^2$.
+Choose $F=1-\sqrt{r_0/r}$ through $r_2$ and $F=1+r^2$ from $r_3$
+onwards. Use a smooth convex combination between them.
+Solve $r''=F'(r)/2$ with $r(0)=r_0$, $r'(0)=0$ in the variable $\ell$.
+The solution is even, $r''(0)=1/(4r_0)$, and $(r')^2=F(r)$.
+It reaches $R$ on each side since $F>0$ beyond its simple zero.
+
+Give $B$ radial eigenvalue $\alpha$ and tangential eigenvalue $\beta$,
+where on the respective halves
+\[
+ \beta=\pm H_*\psi(r),\qquad \alpha=\beta+r\partial_r\beta .
+\]
+Take $\psi$ smooth nondecreasing from zero to one on $[r_1,r_2]$ and
+constant outside. The tensor vanishes near the waist. The radial component
+of $\operatorname{div}B-d\tr B$ is
+$2[(r'/r)(\alpha-\beta)-\partial_\ell\beta]=0$.
+The other components vanish by symmetry. The radial and tangential
+sectional curvatures are $-r''/r$ and $(1-(r')^2)/r^2$, respectively.
+Hence \eqref{constraint} gives
+\[
+ \rho=\frac{1-F-rF'}{r^2}+2\alpha\beta+\beta^2 .
+\]
+Through $r_2$ the numerator is $\sqrt{r_0/r}/2$ and
+$\beta\partial_r\beta\ge0$. Beyond $r_2$ choose $H_*>1$ large enough
+that $3H_*^2$ exceeds the absolute value of the curvature term everywhere
+on $[r_2,R]$. This gives positive density throughout.
+
+Complete the data with two punctured copies of the one-block cycle,
+using $B=\pm H_*\mathrm{Id}$ outside. The data agree on an open annulus
+$r_3<r<R$. We will evolve this fixed compact completion first, then
+rescale it. Only after that will we choose the paths to the two auxiliary
+states on the long cycles.
+\section{Evolution on fixed compact regions}
+The sizes of the cycles will diverge. We need stability only on a fixed
+closed manifold at a time. We prove the comparison estimate in dust
+coordinates so that solutions agree on overlaps without a change of time.
+
+We use Choquet-Bruhat and Friedrich \cite[Theorem 2.1 and Corollary 2.2]{CBF}
+for local existence only. Take spatial dimension three and Sobolev index
+$30$. The smooth compact data have all required Sobolev orders, satisfy
+both constraints and have strictly positive density. The initial spatial
+velocity is zero, in particular strictly subluminal. Use the sign of the
+second fundamental form corresponding to $\partial_t g_t=2g_t B$ in our
+notation. Time reversal changes $B$ to $-B$ and preserves the constraints.
+This gives a classical development on both sides with more derivatives
+than needed for the equations below. The geodesic dust flow gives local
+product coordinates on a common interval by compactness. In these coordinates
+$g_{00}=-1$ and $\partial_t g_{0i}=\partial_i g_{00}/2=0$, so the shift
+remains zero.
+
+\subsection{A symmetric system for comparison}
+In each initial coordinate chart orthonormalize the coordinate vectors
+by Gram--Schmidt. Transport the resulting $e_i$ in parallel along
+$e_0=\partial_t$. Write $\nabla_a e_b=\Gamma_{ab}^c e_c$ and
+$R_{abcd}=\langle R(e_c,e_d)e_b,e_a\rangle$ for spacetime quantities,
+with $R(X,Y)=[\nabla_X,\nabla_Y]-\nabla_{[X,Y]}$.
+Track the spatial coordinate components of $e_i$, the connection, $\rho$ and
+\[
+ E_{ij}=R_{0i0j},\qquad M_{ij}=\tfrac12\epsilon_{ikl}R_{kl0j}.
+\]
+Here $\epsilon_{123}=1$ in the chosen frame. The spatial curvature block
+has contraction $\sum_k R_{kikj}=\rho\delta_{ij}/2+E_{ij}$.
+This determines the block: for contraction $D$ the block is
+\[
+ R_{ijkl}=D_{ik}\delta_{jl}+D_{jl}\delta_{ik}
+ -D_{il}\delta_{jk}-D_{jk}\delta_{il}
+ -\tfrac12\tr D(\delta_{ik}\delta_{jl}-\delta_{il}\delta_{jk}).
+\]
+Indeed the right side has that contraction and spans the six-dimensional
+space of symmetric forms on spatial two-forms as $D$ varies.
+Initially Gauss gives this block and hence $E$, and Codazzi gives $M$.
+Thus the initial arrays use at most two derivatives of the metric and
+one of the shape tensor.
+
+Since $\Gamma_{0b}^a=0$, the bracket and curvature definitions give
+\[
+ \partial_t e_i=-\Gamma_{i0}^k e_k,\qquad
+ \partial_t\Gamma_{ib}^a=R^a{}_{b0i}-\Gamma_{i0}^k\Gamma_{kb}^a,
+ \qquad \partial_t\rho=-\rho\sum_i\Gamma_{i0}^i .
+\]
+The last equation is mass conservation. Write $\mathcal R$ for spacetime
+Ricci. The contracted and uncontracted Bianchi identities give
+\begin{align*}
+ \nabla^a R_{ai0j}&=\nabla_0\mathcal R_{ij}-\nabla_j\mathcal R_{i0},\\
+ \nabla_0 R_{kl0j}&=\nabla_k R_{0l0j}-\nabla_l R_{0k0j}.
+\end{align*}
+There is no spatial density derivative on the right of the first identity.
+The component $\mathcal R_{i0}$ vanishes identically, leaving only connection
+terms in its covariant derivative. Also $\mathcal R_{ij}=\rho\delta_{ij}/2$.
+Putting $(CZ)_{ij}=\epsilon_{ikl}e_k(Z_{lj})$ gives
+\[
+ \partial_t E=-CM+F,\qquad \partial_t M=CE+G,
+\]
+where $F,G$ are polynomials in the arrays. The minus sign comes from
+$R_{ki0j}=\epsilon_{kil}M_{lj}$. For each column the off-diagonal
+blocks of the spatial symbol are $-\xi\times$ and $\xi\times$, using
+components $\xi(e_i)$. Thus the full array $U$ satisfies
+\begin{equation}\label{frame}
+ \begin{gathered}
+ \partial_t U=A^a(U)\partial_a U+Q(U),\\
+ A(\xi)=A^a\xi_a=A(\xi)^t,\qquad \|A(\xi)\|\le |\xi|_{g_t} .
+ \end{gathered}
+\end{equation}
+Here $a$ in the principal part indexes spatial coordinates.
+The matrices are linear in the frame and $Q$ is polynomial.
+We use this system to compare actual solutions. We do not need a
+constraint propagation theorem for arbitrary solutions of \eqref{frame}.
+
+\subsection{Agreement inside a band}
+Suppose two developments agree initially on the data in $a<s<b$,
+with compact closure in a common region of coordinates on the initial
+manifold. Choose identical initial frames there. Take $V$ greater than
+the supremum of $|ds|_{g_t}$ for both developments. They agree on
+$a+V|t|<s<b-V|t|$ throughout their common interval.
+
+Indeed their difference $W$ satisfies \eqref{frame} with principal
+matrices of the first solution and a bounded linear term in $W$.
+This term includes the matrix difference times first derivatives of
+the second solution. For $t\ge0$ weight the squared norm by
+\[
+ \theta(s-a-Vt)\theta(b-s-Vt),
+\]
+where $\theta$ is smooth nondecreasing, zero for nonpositive arguments
+and positive otherwise. Integrate against a fixed smooth density.
+By symmetry and integration by parts, differentiation of the first
+factor contributes, apart from the other factor,
+\[
+ \theta'(s-a-Vt)\big(-V|W|^2-W^t A(ds)W\big)\le0 .
+\]
+The second gives the opposite flux sign and the same bound. This works
+even on the constant parts of $s$. Sum with a finite partition of unity
+on the band closure. Frame changes are fixed in time by parallel transport.
+They coincide for the two solutions. The connection transformation adds
+terms linear in the frame with coefficients from derivatives of the frame
+change. Hence local difference norms are uniformly comparable on compact
+overlaps. Derivatives of the partition, density and principal coefficients
+therefore cost at most a constant times the summed energy. Gronwall gives
+zero energy. Equality of the frames gives equality of the metrics.
+Reverse time for the other direction. The same argument with a single
+factor $\theta(b-s-Vt)$ works inside a coordinate ball with $s=|x|^2$.
+\subsection{Smoothness and stability}
+\begin{lemma}\label{compactdust}
+On a fixed closed manifold let smooth constrained data with normal dust
+and positive density converge smoothly to data with a smooth nonnegative-density
+development in dust coordinates on a compact time interval containing zero.
+In vacuum retain the geodesic normal velocity field.
+Eventually the developments exist on that interval and converge smoothly there.
+\end{lemma}
+\begin{proof}
+We give the energy estimates first for smooth solutions and then justify
+smoothness at the initial slice. Use a finite atlas with compactly supported
+cutoffs $\eta_i$ whose squares sum to one. Let $W_i$ be the difference
+of the two arrays in chart $i$, using the limiting solution as reference.
+With a fixed smooth background measure define
+\[
+ X_m^2=\sum_i\sum_{|\alpha|\le m}\|\eta_i\partial^\alpha W_i\|_2^2 .
+\]
+Let $\delta_m$ bound the differences of the orthogonal frame changes
+through order $m+1$ on the overlaps of slightly enlarged compact
+neighborhoods of the cutoff supports inside their charts.
+These numbers tend to zero by the initial frame construction and parallel
+transport. On each cutoff support the unweighted derivative norms through
+order $m$ are bounded by $C_m(X_m+\delta_m)$. Indeed split the support
+according to which cutoff is largest. That cutoff has a uniform positive
+lower bound there. Transform derivatives from its chart. The connection
+transformation uses one derivative of the frame change. Terms involving
+only reference arrays cost $C_m\delta_m$. For local Sobolev embeddings
+use the same argument on slightly enlarged supports, still inside the charts.
+
+While $X_4\le1$ the difference equation gives
+\[
+ |\partial_t X_4^2|\le C(X_4^2+\delta_4^2).
+\]
+Indeed after differentiation, symmetry moves the top spatial derivative
+onto the matrix, density or cutoff in the energy integral. Each commutator
+product has total order at most five and individual orders at most four.
+The smaller order is at most two, controlled in supremum by $H^4$ in
+dimension three. The matrix difference multiplies a smooth reference
+derivative. Every term of the polynomial difference contains a difference
+factor. These bounds give the inequality by Cauchy's inequality.
+Gronwall improves the assumed bound for close data throughout the interval
+of common existence. In particular the frame stays invertible.
+No estimate divides by density. For each approximating solution,
+$\rho(t,x)=\rho(0,x)\exp(-\int_0^t\tr B(u,x)\,du)$ stays bounded
+away from zero since $\tr B$ stays bounded. This lower bound can
+depend on the initial data of that solution. It suffices for the restart.
+
+Inductively for $m\ge5$ we have
+$|\partial_t X_m^2|\le C_m(1+X_m^2)$, with constants depending on the
+preceding bounds. A factor of order $m$ has at most one derivative on
+all other factors together. Otherwise for $m\ge6$ all but the largest
+order are at most $m-3$, controlled in supremum by $H^{m-1}$.
+At $m=5$ the split $3+3$ uses $H^1\subset L^4$ for both factors.
+Thus all orders stay uniformly bounded. Interpolation gives convergence
+in every spatial norm and \eqref{frame} gives the time derivatives.
+
+To justify smooth local existence, cut off the initial arrays in one chart
+and extend by zero to a flat torus. The polynomial system remains symmetric
+even where the extended frame degenerates. Project the data and right side
+of \eqref{frame} onto Fourier modes of length at most $N$. This gives a
+finite system of ordinary differential equations. In the energy identity
+the projection drops out by self-adjointness and commutation with derivatives.
+With no chart changes, the order-four calculation bounds the absolute
+derivative of the squared $H^4$ norm by a fixed polynomial in one plus
+that squared norm. Scalar comparison gives a common two-sided interval.
+The higher estimates just proved give bounds at every order there.
+The equations bound the first time derivatives in each spatial norm.
+Finite sets of modes are therefore equicontinuous. The $H^m$ tail above
+frequency $D$ costs at most $D^{-1}$ times the $H^{m+1}$ bound.
+Diagonal extraction gives convergence in every $C_t H^m$. The same tail
+bound applied to the right side permits passage in the integrated equation.
+Successive time differentiation gives a smooth solution.
+
+The shrinking ball comparison identifies it with the classical constrained
+development near every point where the cutoff is identically one locally.
+Here one uses a speed larger than both matrix norms in the normal direction.
+A finite cover gives smoothness on a common interval. At any proposed
+earlier endpoint of smooth existence the estimates above give smooth
+limiting data, since the first time derivatives are bounded in every order.
+Recover $g^{-1}=\sum_i e_i\otimes e_i$ and the shape from $\Gamma_{i0}^k$.
+The constraints pass to the limit. Restart local existence with these data
+and use the limiting frames. All time derivatives agree by \eqref{frame},
+so the restart extends the solution. This proves the lemma.
+\end{proof}
+\subsection{From fixed bands to long cycles}
+Fix the paths of one sign in Section~6. Include all constant states in
+this compact family. The corresponding Friedmann metrics are
+$c^2 b_p(t)^2\gamma$. Choose $V>1$ so that $|ds|_{g_t}\le V-1$ on
+all these models. This is possible by the uniform block construction
+and the positive minimum of $cb_p$ on the slab. Choose an integer
+$P>3+V\max(A,B_+)$.
+
+Use a fixed cycle of $6P$ blocks for comparison. At each integer $j$
+of the long cycle, copy $|s-j|<2P$ onto the corresponding band about
+zero in the fixed cycle. For large $n$ the constant collars ensure that
+at most one scalar $q$, either $c$ or $H$, varies there. Replace it by
+\[
+ q(j)+\chi(s-j)\big(q(s)-q(j)\big),
+\]
+where $\chi$ is smooth, one on $[-P,P]$ and supported in $(-2P,2P)$.
+Extend by the constant $q(j)$. Recompute the shape and density by the
+corresponding constraint formulas of Section~6. On constant bands take
+constant data. The resulting data agree exactly with the original ones
+on $|s-j|<P$. The scalar deviation is $O(P/n)$ and each positive-order
+derivative is $O_P(n^{-1})$ at fixed order. Thus the data approach the
+homogeneous data at $j$ smoothly, uniformly in $j$. In particular the
+density stays positive.
+
+Lemma~\ref{compactdust} gives existence on the slab and smooth convergence
+to the respective models uniformly over these comparisons. Otherwise
+choose a failing sequence of centers and extract a convergent subsequence
+of their homogeneous parameters. The lemma applies to that limit on
+the same fixed cycle. In particular $|ds|_{g_t}<V$ for large $n$.
+
+Use each solution on $|s-j|<1$. At every overlap the common initial
+band extends at least $P-1$ in label distance on both sides of each
+overlap point. The shrinking band argument therefore identifies the
+solutions there throughout the slab. These strips cover the long cycle,
+including the seam by periodic identification. This gives a smooth
+solution with uniformly vanishing shear as $n\to\infty$. For expanding
+paths all principal expansion rates remain positive by compactness and
+the strict Friedmann bound. Where the entire comparison band has constant
+data, its solution agrees exactly with the homogeneous model by uniqueness.
+\subsection{Joining the cycles and setting the proportions}
+Let the finite target have weights $w_i>0$ of sum one and states
+$(c_i,H_i)$ as in Section~6. Fix a shear tolerance $\eta>0$.
+For one sign alone use a single cycle through the states, returning
+to the first. For both signs we need two cycles and the bridge.
+
+First evolve the fixed compact completion of the bridge for
+$|t|\le\epsilon$. On each side compare it with the homogeneous solution
+starting from $(1,\pm H_*)$. By the band argument with label $r$, after
+decreasing $\epsilon$ the solutions agree on a smaller open annulus
+inside $r_3<r<R$ throughout this interval. Both speeds are bounded on
+the fixed collars. Let $S$ bound the shear norm of the compact solution.
+With $T=\max(A,B_+)$ take
+\[
+ L>\max\{T/\epsilon,3TH_*/2,S/\eta\}.
+\]
+Replace the spatial metric by $L^2g_{t/L}$, the mixed shape by
+$B(t/L)/L$ and the density by $\rho(t/L)/L^2$. This is constant
+spacetime metric scaling followed by the time change to proper time.
+The Ricci tensor with both indices down is unchanged by constant scaling,
+as is the dust source after the indicated rescaling of density and
+normalization of velocity. The shear norm is now below $\eta$.
+
+The matching states $(L,\pm H_*/L)$ have positive density and lifetime
+at least $2L/(3H_*)$ toward the singularity. Now choose the paths on
+each cycle through the target states of its sign and this matching state.
+Reserve $n$ consecutive blocks at the matching state. For large $n$ every
+comparison band meeting the middle block lies inside these constant data.
+Thus its annulus agrees exactly with the scaled homogeneous solution
+throughout the slab. Cut each cycle and the scaled bridge along corresponding
+spheres inside the common open annuli. Keep the exteriors of the cycles
+and the interior of the bridge. The metrics and dust fields agree on
+spacetime neighborhoods of the cuts. This gives one connected closed
+slice and a smooth development with positive density.
+
+For either construction give target $i$ a constant region of
+$\lfloor n^2 w_i/c_i^3\rfloor$ whole blocks. If $v$ is the hyperbolic
+volume of a block, this region has initial volume $n^2w_i v+O(1)$.
+The finitely many transition segments and auxiliary regions cost $O(n)$
+in volume. The bridge replacement costs $O(L^3)$ with $L$ already fixed.
+Thus the normalized target masses tend to $w_i$ and the remaining mass
+tends to zero. The uniform shear estimate on the cycles lets us meet
+the tolerance on the whole slab by increasing $n$.
+
+The same choice explains the causal separation in these examples.
+On the cycles a causal curve parametrized by $t$ satisfies
+$|ds/dt|\le |ds|_{g_t}<V$. Remove a margin of more than
+$V(A+B_+)+2$ blocks from both ends of each target region. A causal
+curve through a remaining point cannot leave that region during the slab,
+even to reach the bridge. The margins and all non-target regions together
+have vanishing initial volume fraction. For any remaining dust line,
+signals in either direction can reach only blocks within label distance
+$V(A+B_+)+1$. For fixed paths this gives a bounded number of blocks,
+each of initial volume at most $v\max_i c_i^3$. Total initial volume
+grows as $n^2v$. Thus for two independent initial volume samples the
+probability of any signal between their lines tends to zero. This statement
+concerns only the chosen slab, not the entire causal past.
+
+\subsection{Removing the strict inequalities}
+Let $\nu$ be any probability law on $\cP_I\cap\{k_p\le0\}$.
+For each integer $j\ge1$ partition this compact set into finitely many
+Borel sets of diameter below $1/j$. Move each positive mass to a
+representative. For $0<\lambda<1$ the replacement
+$(H,m)\mapsto(\lambda H,\lambda^2m)$ gives the scale $b_p(\lambda t)$.
+Choose $\lambda$ close enough to one to move the representatives by
+less than $1/j$. Each scale now stays positive on $[-a,b]$, even if
+the original scale vanished at an endpoint.
+
+Continuous dependence for \eqref{ode} preserves this property under
+sufficiently small perturbations. Move each state by less than another
+$1/j$ into $0<2m<H^2$. For $H\ne0$ adjust $m$ at fixed $H$.
+At the origin take small nonzero $H$ and $m=H^2/4$.
+Apply the finite construction on $[-a,b]$ with $\eta=1/j$. Take $n$
+large enough that the remaining mass plus the sum of absolute target
+mass errors is below $1/j$. Increase $n$ further to put the signal
+probability below $1/j$ for this fixed finite construction.
+For a continuous test function on $\cP_I$
+the error is at most its modulus of continuity at $3/j$ plus its
+supremum norm divided by $j$. This proves weak convergence.
+
+On every compact interior slab \eqref{interior} and the shear bound
+imply \eqref{small}. In the comparison of Section~2 the forcing
+$y|\s|^2/3$ now tends uniformly to zero. Thus $y,y'$ approach the
+models with their actual initial parameters uniformly. The equation
+$y''=-m/y^2-y|\s|^2/3$ gives the same for $y''$. The first two time
+derivatives of $b_p^3$ are continuous jointly in time and parameter
+on the compact product. A finite time net therefore gives uniform
+convergence of their integrals by weak convergence. This proves the
+$C^2_{\loc}$ assertion and completes the proof of Theorem~\ref{main}.
+\section{Five volumes and accelerated expansion}
+\begin{corollary}\label{five}
+Fix $t_j=t_0+jd$ in $I$ for $0\le j\le4$, with $d>0$.
+Suppose positive target volumes $W_j$ satisfy
+\begin{align*}
+ W_0-4W_1+6W_2-4W_3+W_4&>0,\\
+ W_0^{1/3}-2W_2^{1/3}+W_4^{1/3}&>0.
+\end{align*}
+No sequence satisfying \eqref{small} can have $V(t_j)\to W_j$ at all
+five times. This applies to normalized volumes of a spatially flat dust
+Friedmann solution with $\Lambda>0$ during strict acceleration.
+\end{corollary}
+\begin{proof}
+Pass to a limiting law by Theorem~\ref{main}. For a point mass the
+cube root of the limiting volume is concave by \eqref{ode}. This rules
+out the second sign. Otherwise all components have $k_p\le0$, and
+\[
+ (b_p^3)''=9m-6k_p b_p,\qquad (b_p^3)^{(4)}=6k_pm/b_p^2\le0.
+\]
+Integrating the fourth derivative at $t_0+s_1+\cdots+s_4$ over
+$[0,d]^4$ gives the fourth difference. Averaging over $p$ therefore
+rules out the first sign. For the flat comparison model the scale
+$b=W^{1/3}$ satisfies $(b')^2=2m/b+\Lambda b^2/3$ and
+$b''=-m/b^2+\Lambda b/3$. Hence $W''=9m+3\Lambda W$ and
+$W^{(4)}=3\Lambda W''>0$. Strict convexity of $b$ gives the other sign.
+\end{proof}
+
+This exclusion also holds if the shear integral tends to zero only on
+a fixed closed slab inside $I$ containing zero and the samples in its
+interior. Apply the theorem to the interior of that slab. The conclusion
+does not assert that the cube root of the volume must decelerate.
+\subsection{Why the ages matter}
+
+Suppose almost every Friedmann component expands from zero scale at
+the same finite time. Then the limiting volume scale
+$A=(\int b_p^3\,d\nu)^{1/3}$ cannot accelerate. For a point law
+this follows from \eqref{ode}. Otherwise $k_p\le0$ almost surely.
+Write $s$ for time since the common zero. We claim that
+\[
+ s^2 A''/A\le -2(1-sA'/A)^2.
+\]
+For one component write $b=b_p$, $v=b'$ and $u=\sqrt{m/(2b)}$.
+Then $v^2=4u^2-k_p$, so $v\ge2u$. Concavity gives $sv\le b$.
+For the reverse estimate, differentiate with respect to $s$:
+\[
+ 1-\frac{d}{ds}\frac{b}{v+u}
+ =\frac{u(v-2u)}{2(v+u)^2}\ge0.
+\]
+Indeed $bv'=-2u^2$ and $bu'=-uv/2$. Since $v$ is positive and
+nonincreasing, $b/(v+u)$ tends to zero at the common zero.
+Thus $b/(v+u)\le s$, and $D=1-sv/b$ satisfies $0\le D\le su/b$.
+
+Take expectations with the current weights $b_p^3\,d\nu/A^3$.
+Differentiating $A^3$ twice gives
+\[
+ s^2 A''/A=-\mathbb E[s^2m/b^3]+2\operatorname{Var}(D)
+ \le -2(\mathbb E D)^2.
+\]
+This proves the claim since $\mathbb E D=1-sA'/A$.
+The expanding mixtures below do not have a common age.
+
+\subsection{Long but not eternal acceleration}
+Write $A=V^{1/3}$ and $q=-AA''/(A')^2$ when $A'>0$.
+Goel asks the following question \cite[p.~16]{Goel}.
+\begin{quote}
+\raggedright
+\textbf{Open Question 6.1 (Maximum Cosmological Lifetime of $\Lambda=0$
+WEC-Compliant Global Acceleration).} What is the supremum of the
+$e$-folding duration $\Delta N=\ln(a_\Sigma(t_2)/a_\Sigma(t_1))$ over
+which a smooth, globally hyperbolic, weak-energy-condition-compliant
+($\rho\ge0$) irrotational dust spacetime with $\Lambda=0$ on a closed
+3-manifold can sustain $q_\Sigma(t)<0$ before $a_\Sigma^{-6}$ dilution,
+spontaneous TT-shear ($\sigma^{\mathrm{TT}}$) production, or shell-crossing
+caustics restore deceleration?
+\end{quote}
+The supremum is infinite. Here $a_\Sigma$ agrees with $A$ up to a
+constant factor, so $q_\Sigma=q$. The question permits vacuum solutions.
+In fact, the slicing of a flat spacetime in Section~\ref{flatref} answers the question
+without the classification. Its volume grows like $t^3$ and its cube
+root has positive second derivative for all sufficiently large $t$.
+Thus one vacuum solution suffices. For any prescribed finite duration,
+we perturb to positive density in Section~\ref{addingdust}. Cauchy
+stability preserves strict acceleration on the chosen compact interval.
+The solution then depends on the duration. The classification gives
+additional control of the initial state and the gain in expansion speed.
+
+\begin{corollary}\label{long}
+Given positive $N,L,Q,\Omega_*,\epsilon$, there is a smooth positive-density
+solution regular on a neighborhood of $[0,T]$ for some $T>0$ with
+\begin{gather*}
+ B>0,\quad y''<0,\quad |\s|/h<\epsilon,\quad A'>0,\quad A''>0
+ \qquad (0\le t\le T),\\
+ \log(A(T)/A(0))>N,\qquad \log(A'(T)/A'(0))>L,\\
+ q(0)<-Q,\qquad
+ \left|\frac{\int\rho(0)\,d\mu}{3A'(0)^2}-\Omega_*\right|<\epsilon .
+\end{gather*}
+But in a single solution regular in dust coordinates for all $t\ge0$
+with positive initial density almost everywhere, $A'>0$ and $A''\ge0$
+cannot hold on a final half-line.
+\end{corollary}
+\begin{proof}
+Give a small initial fraction $w$ a fast expansion rate and the rest
+a slow one. Take the two parameters
+\[
+ p_1=(1,\Omega_*w/2),\qquad p_2=(w^2,w^4/4),
+ \qquad A_*^3=w b_1^3+(1-w)b_2^3,
+\]
+where $b_i=b_{p_i}$. Fix $C_0$ with $(1+C_0^3)^{1/3}>e^N$ and put
+$T=C_0w^{-1/3}$. For small $w$ both states have negative curvature.
+On $[0,T]$ the first integrals and concavity give
+\[
+ \sqrt{1-\Omega_*w}\le b_1'\le1,\qquad
+ 0<b_2'\le w^2,\qquad 1\le b_2\le1+C_0w^{5/3} .
+\]
+Twice differentiating the volume gives
+\[
+ A_*^2 A_*''=
+ \frac{2w(1-w)b_1 b_2}{A_*^3}(b_1'b_2-b_2'b_1)^2
+ -w m_1-(1-w)m_2 .
+\]
+The difference inside the square tends uniformly to one, since
+$w^2(1+T)\to0$. The denominator stays bounded and $b_1\ge(1+t)/2$.
+Thus the positive term is at least $c w(1+t)$ and the loss is $O(w^2)$.
+
+At zero $A_*'\sim w$ and $A_*''\sim2w$, so $q_*(0)\to-\infty$ and
+$2(wm_1+(1-w)m_2)/A_*'(0)^2\to\Omega_*$. At $T$ we have
+$w^{1/3}b_1(T)\to C_0$ and $b_2(T)\to1$. Hence
+\[
+ A_*(T)\to(1+C_0^3)^{1/3},\qquad
+ A_*'(T)\sim C_0^2w^{1/3}(1+C_0^3)^{-2/3},
+\]
+using $A_*^2 A_*'=w b_1^2 b_1'+(1-w)b_2^2 b_2'$.
+Both logarithmic inequalities follow for small enough $w$.
+
+Fix such a $w$ before applying the one-sign construction on a slightly
+larger slab. It gives $C^2$ convergence of $A$ and convergence of the
+initial mean density. Along the fixed expanding paths the homogeneous
+rates have a positive minimum. The band comparisons therefore give
+$B>0$ and the required relative shear bound. Positive density gives
+$y''<0$. All the strict inequalities persist for sufficiently long cycles.
+The open slab is globally hyperbolic. Indeed, a causal curve parametrized
+by $t$ has bounded spatial speed on each compact time interval.
+Thus an interior time endpoint gives a spatial limit and allows extension.
+Every inextendible causal curve therefore meets each slice exactly once.
+
+For the last assertion, positivity and concavity on the whole future
+imply $y'\ge0$. Put $v=\lim_{t\to\infty}y'$. Then $y/t\to v$ and
+$y\le1+Ct$ by compactness of the initial slice. Dominated convergence
+gives $A/t\to\|v\|_{L^3(d\mu)}$. Eventual convex increase forces this
+limit to be positive. But
+\[
+ (y-ty')'=-ty''\ge tm/(1+Ct)^2,
+ \qquad A-tA'=\int (y/A)^2(y-ty')\,d\mu .
+\]
+The first quantity $y-ty'$ starts at one and tends to infinity wherever
+$m>0$. On the positive-measure set where $v>0$, the ratio $y/A$ has
+a positive limit. Fatou's lemma gives $A-tA'\to\infty$, contradicting
+$(A-tA')'=-tA''\le0$ on the final half-line.
+\end{proof}
+
+\begin{proposition}
+On a compact interval with $A'>0$ and $q\le-\delta<0$, the number
+of e-folds is at most $\log(\delta)/(\delta-1)$, with value one at $\delta=1$.
+\end{proposition}
+\begin{proof}
+Measure time from the start of the interval.
+Concavity gives $ty'\le y-y(0)\le y$. Multiplying by $y^2$ and integrating
+gives $tA^2A'\le A^3$, hence $0\le u=tA'/A\le1$. If $q\le-\delta<0$, then
+\[
+ \frac{du}{d\log A}=1-(1+q)u\ge1+(\delta-1)u .
+\]
+Thus the increase in $\log A$ is at most
+$\int_0^1[1+(\delta-1)u]^{-1}du=\log(\delta)/(\delta-1)$,
+with value one at $\delta=1$.
+\end{proof}
+\section{Acceleration in a future complete spacetime}
+
+We now separate the choice of the accelerating interval from control
+of the distant future. We first change the slicing of Milne spacetime.
+We then add a small positive density. The size of this perturbation
+depends on the entire interval and on the manifold.
+
+\begin{theorem}\label{future}
+Fix a closed orientable hyperbolic three-manifold and $N,\epsilon>0$.
+There is a smooth irrotational dust solution with $\rho>0$ and
+$\Lambda=0$ on this manifold with a global future dust proper-time
+foliation. It is future timelike and null geodesically complete.
+On some $[0,T]$ it satisfies
+\[
+ B>0,\quad |\s|/h<\epsilon,\quad A'>0,\quad A''>0,
+ \qquad \log(A(T)/A(0))>N .
+\]
+The initial data can be arbitrarily close to Milne data in any fixed
+$C^r$ norm.
+
+In a second family we allow the manifold to vary and drop the
+closeness to Milne data. For any $L,Q>0$ we retain completeness,
+the global foliation and the displayed inequalities, and also obtain
+$\log(A'(T)/A'(0))>L$ and $q(0)<-Q$.
+Neither assertion prescribes the initial matter fraction.
+\end{theorem}
+
+\subsection{A flat reference solution}\label{flatref}
+Let $\gamma$ have sectional curvature $-1$. Choose a smooth $f>0$ with
+$S=f\,\mathrm{Id}-\nabla^\gamma\!\operatorname{grad}_\gamma f>0$.
+Put $S_t=S+t\,\mathrm{Id}$. The vacuum metric and expansion are
+\begin{equation}\label{flat}
+ -dt^2+\gamma(S_t\,\cdot,S_t\,\cdot),\qquad B_t=S_t^{-1},\quad t\ge0.
+\end{equation}
+Indeed, on the unit future hyperboloid in Minkowski space the map
+\[
+ (t,x)\longmapsto (t+f(x))x-\operatorname{grad}_\gamma f(x)
+\]
+has time derivative $x$ and spatial derivative $S_t$. The normal part
+$df(X)x$ of the ambient derivative of the gradient cancels the same
+term from the first summand. This gives a local isometry and the
+formula for $B_t$. For $f=1$ these are the usual Milne slices.
+For general $f$, at sufficiently large $t$ the image lies in the
+future cone. Its radial projection to the unit hyperboloid descends
+to a map on the quotient that tends smoothly to the identity.
+It is thus a diffeomorphism for large $t$. The radial coordinate
+divided by $t$ tends smoothly to one, with a smooth expansion in $1/t$.
+At fixed radial direction its derivative before division tends to one
+by the same expansion and smooth inversion. Thus the slices cover a
+Milne end without overlap.
+
+This is the support function construction of Fillastre
+\cite[Eq.~(7)]{Fillastre} with support function $-f-t$.
+Convexity of the cube root of the induced volume follows from
+Fillastre's reversed Alexandrov--Fenchel inequality. Here is the link.
+Put $u=-1$, $h=-f-t$ and let $C$ be his mixed covolume.
+Both functions satisfy the strict convexity condition of
+\cite[Lemma~3.2]{Fillastre} since their radius operators are $I$ and $S_t>0$.
+By \cite[Lemma~3.9(v)]{Fillastre}, the volume divided by $\vol_\gamma M$ is
+\[
+ P(t)=\frac{\int_M\det S_t\,d\vol_\gamma}{\vol_\gamma M}
+     =\frac{4C(u,h,h,h)}{\vol_\gamma M}.
+\]
+At each time, $\langle x,y\rangle=4C(x,y,u,h)/\vol_\gamma M$
+is an inner product by \cite[Theorem~3.11]{Fillastre}.
+Since $h'=u$, symmetry and multilinearity give
+\[
+ P=\langle h,h\rangle,\qquad P'/3=\langle u,h\rangle,\qquad
+ P''/6=\langle u,u\rangle .
+\]
+Choose any smooth nonconstant $f$ sufficiently close to one in $C^2$.
+Then $S>0$ and $h,u$ are linearly independent. Strict Cauchy--Schwarz
+gives $PP''/6>(P'/3)^2$, hence $(P^{1/3})''>0$ for every $t\ge0$.
+The eigenvalues of $B_t$ are $t^{-1}+O(t^{-2})$, so the relative
+shear tends uniformly to zero. Start at such a late time $t_*$ and
+divide lengths and times by $1+t_*$. This replaces $S$ by
+$(S+t_*\mathrm{Id})/(1+t_*)$, arbitrarily close to the identity in
+each fixed smooth norm. Since $P$ grows without bound, a finite
+interval from this new origin gives all the strict inequalities in
+the fixed-manifold assertion.
+
+For the other assertion, use the cyclic blocks of Section~6.
+Fix $w$ as in Corollary~\ref{long}, now setting both masses to zero.
+Take $f=1,w^{-2}$ on two runs of blocks with counts asymptotically
+proportional to $w,(1-w)w^6$. Interpolate in the block label $s$ by
+fixed smooth cutoffs stretched over runs whose lengths tend to infinity
+but are negligible compared with either constant run. All positive
+order derivatives tend uniformly to zero for fixed $w$. Thus $S>0$ and
+the eigenvalues of $S_t$ differ uniformly from $t+f$ by $o(1)$.
+This gives the shear bound. Each constant block contributes its
+common hyperbolic volume times $(t+f)^3$, so
+\[
+ P(t)/P(0)\longrightarrow w(1+t)^3+(1-w)(1+w^2t)^3
+\]
+with all derivatives on compact intervals. The estimates for $N,L,Q$
+in Corollary~\ref{long} still hold: the negative mass term vanishes
+and the endpoint equivalents are unchanged. Fix a finite cycle with
+all the strict margins.
+
+\subsection{Adding dust}\label{addingdust}
+Keep the initial metric and add $\eta\,\mathrm{Id}$ to $B_0$ for a
+constant $\eta>0$. The momentum constraint does not change and
+\eqref{constraint} gives $\rho_\eta=2\eta\tr B_0+3\eta^2>0$.
+On every fixed compact reference slab the solutions tend smoothly
+to \eqref{flat} as $\eta\downarrow0$. Indeed, retain the normal velocity
+in the vacuum solution. It is geodesic, the density transport equation
+holds, and \eqref{frame} remains regular at zero density. Thus
+Lemma~\ref{compactdust} applies with this vacuum reference. In particular the
+volume converges in $C^2$, so all strict requirements persist. We can
+extend the comparison to any fixed later Milne slice and a collar
+around it before choosing $\eta$.
+\subsection{Fitting a constant mean curvature collar}
+We use the Milne stability result of Fajman, Ofner and Wyatt
+\cite[Theorems 1.2 and 4.1, Section~10]{FOW}. Their time slices have
+constant mean curvature (CMC), unlike our initial slice. We must also
+control the velocity relative to these new slices, even near vacuum.
+
+Take $t=Ds$ and divide the spacetime metric by $D^2$. The unit velocity
+becomes $D$ times the old one and the density becomes $D^2\rho$.
+On a fixed collar of $s=1$ the reference metric is
+\[
+ -ds^2+\gamma((s\,\mathrm{Id}+S/D)\,\cdot,(s\,\mathrm{Id}+S/D)\,\cdot).
+\]
+Choose $D$ large enough to put this collar beyond the chosen interval
+and to approximate Milne there. Then choose $\eta$ small for this
+fixed $D$. This gives arbitrary $C^{20}$ closeness to Milne with
+velocity $\partial_s$ and zero density. The constant conversion of
+density between Einstein equation conventions does not affect smallness.
+
+For $a$ near one solve for a graph of normal expansion $3/a$.
+At unit Milne the linearization at $s=1$ is $\Delta_\gamma-3$:
+the normal varies by the gradient of the graph variation and the
+constant slices have expansion $3/s$. Next solve the harmonic map
+equation from the induced metric to $9\gamma$ near the identity.
+The linearization at the identity for domain metric $\gamma$ is the
+rough Laplacian plus Ricci, namely $\Delta_\gamma-2$ on vector fields.
+Both elliptic operators are invertible by their negative quadratic
+forms and self-adjointness.
+
+Apply the implicit function theorem to the graph in $C^{14,\beta}$
+and the map in $C^{12,\beta}$, with outputs two orders lower and
+$0<\beta<1$. Each equation uses at most one derivative of its input
+metric. The ambient bounds thus allow differentiation in $a$ as well.
+On a smaller closed interval the graphs approach $s=a$ with
+$a$-derivative approaching one. The maps approach the identity with
+$a$-derivative approaching zero. They are diffeomorphisms by local
+invertibility and degree one. Elliptic regularity gives smooth solutions.
+The graphs foliate a collar and are Cauchy in the surrounding slab:
+their defining functions have timelike gradient and opposite signs at
+the slab ends.
+
+Use $\tau=-3/a$ and the harmonic labels on each leaf. Inverting the
+maps costs at most one derivative for the parameter derivative, by
+differentiating the inverse identity. The embedding and its first
+parameter derivative therefore converge through ten spatial derivatives.
+The metric, lapse, shift and velocity use only first derivatives of
+this embedding, and the second form uses two spatial derivatives.
+At $\tau=-3$ the rescaled metric, lapse and shift of \cite{FOW}
+approach $9\gamma,3,0$ in $H^7$. The trace-free form and spatial
+velocity approach zero in $H^6$ and the density in $H^5$.
+The induced data satisfy the constraints on the fixed closed orientable
+manifold, and $\mathrm{Ric}(9\gamma)=-(2/9)(9\gamma)$.
+We impose smallness at odd order seven for the estimates of
+\cite[Remark 3.10 and Definition 3.11]{FOW}, not just at order six.
+
+The collar uses exactly the gauge of \cite[Theorem 4.1]{FOW}.
+The lapse is unique by the trace equation, whose potential is the
+squared norm of the second form plus $\mathrm{Ric}(n,n)$ for unit
+future normal $n$, hence at least $\tau^2/3$. Differentiating the
+harmonic condition determines the shift by the still invertible
+harmonic map linearization. Thus local uniqueness in that gauge
+identifies the collar with the stable solution on an open overlap.
+
+\subsection{Completeness and the dust clocks}
+Keep the constant rescaling for now. Put $r=-3/\tau$, let $G$ be
+the slice metric and write $g=\tau^2G$. In the notation of
+\cite[Section~2]{FOW}, $N$ is $\tau^2$ times the lapse for $\tau$,
+and $\Sigma$ is $\tau$ times the trace-free covariant second form
+with the opposite sign convention to ours. The lapse $\alpha$ for
+$r$ and the normal expansion endomorphism $K$ are therefore
+\[
+ \alpha=N/3,\qquad K=r^{-1}(\mathrm{Id}+3g^{-1}\Sigma).
+\]
+To fix the matter sign, the trace equation for the lapse $N/\tau^2$
+gives
+\[
+ (\Delta_g-1/3)N=N\bigl(|\Sigma|_g^2+\tau^{-2}\mathrm{Ric}(n,n)\bigr)-1.
+\]
+In the units and notation of \cite[Definition~2.6]{FOW}, the matter
+term inside the parentheses is $-\tau\eta$. Indeed, for dust velocity
+$U$ and physical density $\widetilde\rho$ in those units,
+$\mathrm{Ric}(n,n)=\widetilde\rho(2\langle U,n\rangle^2-1)=|\tau|^3\eta$.
+Thus the potential contains $|\Sigma|_g^2-\tau\eta$ as on page~11
+of \cite{FOW}, not $|\Sigma|_g^2+\tau\eta$ as on page~38.
+Here is why this does not change the lapse bound we need from
+their Lemma~7.1.
+Set $w=N/3-1$ and $F=|\Sigma|_g^2-\tau\eta$. Then
+$(\Delta_g-1/3)w=(1+w)F$. At order seven, elliptic regularity
+and multiplication give
+\[
+ \|w\|_{H^7}\le C(1+\|w\|_{H^7})
+ \bigl(\|\Sigma\|_{H^5}^2+|\tau|\,\|\eta\|_{H^5}\bigr).
+\]
+Indeed $H^5$ is an algebra.
+The elliptic constant is uniform by absorbing the small $H^7$
+metric perturbation of $9\gamma$ into the fixed inverse estimate.
+Under their smallness assumptions and Lemma~4.4 the last factor
+is small, so we absorb the term containing $\|w\|_{H^7}$.
+
+Proposition~7.3 of \cite{FOW} uses the sign in (2.7b) when
+differentiating the equation. Lemmas~7.1 and 7.2 estimate norms.
+They do not require a favorable sign for the matter term.
+In their logarithmic time $T$, $e^{-T}$ is a constant times $1/r$.
+Lemma~4.4 and page~61 give $|\tau|\,\|\eta\|_{H^5}=O(1/r)$.
+The geometric estimate on page~62 with $\lambda=3/4$ on page~64
+gives $\|\Sigma\|_{H^5}^2=O(r^{-3/2})$.
+Thus the preceding elliptic estimate gives the same lapse decay
+as the direct bound on page~61.
+
+By the closing estimates of \cite[Section~10, pp.~61--62]{FOW},
+$g$ stays close to $9\gamma$ in $H^7$, $\Sigma$ stays small in $H^6$,
+and $\|N/3-1\|_{H^7}\le C/r$ since logarithmic time differs from
+$\log r$ by a constant. Thus $K>0$, $\alpha$ stays bounded above and
+away from zero, and Sobolev embedding gives
+\[
+ |d\alpha|_G=r^{-1}|dN|_g\le C/r^2 .
+\]
+
+For a future causal affine geodesic with tangent $Z=En+Y$, $Y$ spatial,
+we have $|Y|_G\le E$ and $dr/d\lambda=E/\alpha$ in affine parameter
+$\lambda$. Differentiate $E=-\langle Z,n\rangle$ and use
+$\nabla_n n=\operatorname{grad}_G\log\alpha$ to obtain
+\[
+ \frac{dE}{d\lambda}=-G(KY,Y)-E\,d\log\alpha(Y),\qquad
+ \frac{d\log E}{dr}\le |d\alpha|_G .
+\]
+Hence $E$ stays bounded above. On compact bands the absolute logarithmic
+derivative is bounded as well, by $\alpha|K|_G+|d\alpha|_G$.
+This also applies on the earlier smooth slab using its own time.
+Compactness and the geodesic equation thus exclude a finite affine
+endpoint at bounded time. Reaching infinite $r$ requires infinite
+affine length since $d\lambda/dr=\alpha/E$ is bounded below.
+
+For the dust the upper energy bound is uniform by compactness at the
+join. On compact CMC bands the spatial flow in $r$ is invertible by
+backward integration. Every line crosses the joining graph once.
+Keep its elapsed proper time from the original slice, without resetting
+the clocks on the graph. Its derivative in $r$ is $\alpha/E$, uniformly
+positive. Thus proper time covers the whole future and each bounded
+proper-time band lies in a bounded coordinate range. For a label vector
+$J$ at fixed proper time and unit dust velocity $U$, $[U,J]=0$ gives
+$U\langle U,J\rangle=J\langle U,U\rangle/2=0$. Initial orthogonality
+therefore gives synchronous coordinates. Compact bands give the Cauchy
+property as in Corollary~\ref{long}. Density stays positive by transport.
+
+\subsection{Smoothness in these coordinates}
+We explain why one fixed smallness threshold suffices. On each compact
+CMC band the classical regularity of \cite[Theorem 4.1]{FOW} gives,
+even using only order six, four continuous spatial derivatives of the
+metric, lapse and shift, three of the second form and velocity, and two
+of density. The connection has two spatial derivatives by the time
+regularity there. Gauss and Codazzi give two spatial derivatives of
+curvature with at most one normal index. Contraction and Einstein's
+equation give the rest. Differential Bianchi gives the time derivative
+for a spatial first pair. Contracted Bianchi gives the other time
+derivatives since transport and the geodesic equation give first
+derivatives of Ricci. These identities hold first in distributions
+and have continuous right sides.
+
+In CMC time the spatial flow and elapsed proper time solve ordinary
+differential equations with right sides $U^i/U^0$ and $1/U^0$.
+They are $C^1$ with two continuous spatial derivatives. Differentiating
+in labels twice and in time gives a $C^2$ coordinate change with
+$C^2$ inverse. Parallel frames have two label derivatives as well.
+For a parallel frame vector $F$, flow tangent $W$ in CMC time and
+label variation $J$ at fixed CMC time,
+\[
+ \nabla_W\nabla_J F=R(W,J)F .
+\]
+Indeed one can differentiate the transport equation in labels.
+The commutator uses time derivatives only of connection symbols with
+a spatial lower index, available from curvature and spatial derivatives
+of the connection. Thus $\nabla_J F$ is $C^1$. Changing to fixed proper
+time adds a multiple of $W$ to $J$, which does not affect this derivative
+or the spatial frame pairings. Inverting the matrix of those pairings
+gives the spatial frame coefficients. Hence the arrays of \eqref{frame}
+are $C^1$ and satisfy that system by the same variation and Bianchi
+identities.
+
+If smoothness stopped at finite proper time, these classical bounds
+would hold on a closed band across that time. We first explain how
+the $C^1$ bound controls the first four spatial energy estimates of
+Section~7 without assuming a small difference from a smooth solution.
+Use the arrays themselves in place of differences. The frame changes
+are fixed and smooth. Through order two, each product after the principal
+integration by parts has at most one factor above order one.
+At order three the extra split is $2+2$. For a compactly supported
+chart component $v$, integration by parts in one Hessian factor gives
+\[
+ \int |D^2v|^4\le C\|Dv\|_\infty\|D^3v\|_2\|D^2v\|_4^2 .
+\]
+Apply this with cutoffs equal to one on the energy supports. Thus the
+$L^2$ norm of the product grows at most linearly in the order-three norm.
+At order four use the resulting $H^3$ bound for the order-two factor
+in $L^6$ and the $H^4$ norm for the order-three factor in $L^3$.
+In each case the squared energy has derivative bounded above by a
+constant times one plus itself. Gronwall and the higher estimates of
+Section~7 now bound every spatial Sobolev norm up to the endpoint.
+The equations bound the time derivative
+in each order from the next spatial order. Thus the classical endpoint
+arrays equal smooth spatial limits. Restart the local smooth frame
+system with these arrays on each coordinate ball. Shrinking-ball
+uniqueness against the classical solution applies in both time
+directions. A finite subcover gives smoothness across the endpoint,
+a contradiction. Undoing the constant scaling proves
+Theorem~\ref{future}.
+\section*{Acknowledgments}
+This work was produced with material assistance from Beyond, a research
+system operated by Nth Research Collective. Beyond assisted with the
+literature search, the development and checking of the proofs and the
+text. The author accepts full responsibility for all mathematical
+claims and proofs.
+
+\begin{thebibliography}{99}
+\bibitem{Buc} T. Buchert, On average properties of inhomogeneous fluids
+in general relativity I. Dust cosmologies, \emph{Gen. Relativ. Gravit.}
+\textbf{32} (2000), 105--125.
+\bibitem{CM} F. Cavalletti and A. Mondino, Optimal transport in
+Lorentzian synthetic spaces, synthetic timelike Ricci curvature lower
+bounds and applications, \emph{Camb. J. Math.} \textbf{12} (2024),
+417--534, arXiv:2004.08934, doi:10.4310/CJM.2024.v12.n2.a3.
+\bibitem{CBF} Y. Choquet-Bruhat and H. Friedrich, Motion of isolated bodies,
+\emph{Class. Quantum Grav.} \textbf{23} (2006), 5941,
+arXiv:gr-qc/0605096.
+\bibitem{CGH} C.-H. Chuang, J.-A. Gu and W.-Y. P. Hwang,
+Inhomogeneity-induced cosmic acceleration in a dust universe,
+\emph{Class. Quantum Grav.} \textbf{25} (2008), 175001,
+arXiv:astro-ph/0512651.
+\bibitem{DLT} C. De Lellis and P. M. Topping, Almost-Schur lemma,
+\emph{Calc. Var. Partial Differential Equations} \textbf{43} (2012),
+347--354, arXiv:1003.3527, doi:10.1007/s00526-011-0413-z.
+\bibitem{FOW} D. Fajman, M. Ofner and Z. Wyatt, Slowly expanding stable
+dust spacetimes, \emph{Arch. Rational Mech. Anal.} \textbf{248} (2024),
+article 83, doi:10.1007/s00205-024-02030-7.
+\bibitem{Fillastre} F. Fillastre, Fuchsian convex bodies: basics of
+Brunn--Minkowski theory, \emph{Geom. Funct. Anal.} \textbf{23} (2013),
+295--333, arXiv:1112.5353v2,
+doi:10.1007/s00039-012-0205-4.
+\bibitem{Goel} D. Goel, Only negative spatial curvature unlocks cosmic
+acceleration without dark energy, Hexagon 2612.06695v1 (2026).
+\bibitem{GW} S. R. Green and R. M. Wald, A new framework for analyzing
+the effects of small scale inhomogeneities in cosmology,
+\emph{Phys. Rev. D} \textbf{83} (2011), 084020.
+\bibitem{IW} A. Ishibashi and R. M. Wald, Can the acceleration of our
+universe be explained by the effects of inhomogeneities?,
+\emph{Class. Quantum Grav.} \textbf{23} (2006), 235--250,
+arXiv:gr-qc/0509108, doi:10.1088/0264-9381/23/1/012.
+\bibitem{Kai} T. Kai, H. Kozaki, K.-i. Nakao, Y. Nambu and C.-M. Yoo,
+Can inhomogeneities accelerate the cosmic volume expansion?,
+\emph{Prog. Theor. Phys.} \textbf{117} (2007), 229--240,
+arXiv:gr-qc/0605120.
+\bibitem{Maeda} Y. Maeda, Can lumps imitate dark energy? Theorems on
+cosmic backreaction, Zenodo (2026), doi:10.5281/zenodo.25685210.
+\bibitem{NT} Y. Nambu and M. Tanimoto, Accelerating universe via
+spatial averaging, arXiv:gr-qc/0507057 (2005).
+\bibitem{Ra} S. R\"as\"anen, Accelerated expansion from structure formation,
+\emph{J. Cosmol. Astropart. Phys.} \textbf{11} (2006), 003.
+\bibitem{Wilt} D. L. Wiltshire, Exact solution to the averaging problem
+in cosmology, \emph{Phys. Rev. Lett.} \textbf{99} (2007), 251101.
+\end{thebibliography}
+\end{document}
