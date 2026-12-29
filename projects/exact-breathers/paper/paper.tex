@@ -1,0 +1,824 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.07in]{geometry}
+\usepackage{amssymb,mathtools,microtype,enumitem}
+\usepackage[hidelinks]{hyperref}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\A}{\mathcal A}
+\newcommand{\E}{\mathcal E}
+\newcommand{\K}{\mathcal K}
+\newcommand{\B}{\mathcal B}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\F}{\mathcal F}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\half}{\tfrac12}
+\newcommand{\cC}{\mathcal C}
+\title[Exact breathers in three space dimensions]{Exact breathers at prescribed frequencies for one real Klein--Gordon field in three space dimensions}
+\date{December 29, 2026}
+\hypersetup{pdftitle={Exact breathers at prescribed frequencies for one real Klein-Gordon field in three space dimensions}}
+\renewcommand{\paragraph}[1]{\par\smallskip\noindent\textit{#1}\enspace\ignorespaces}
+% NTH FRONT BEGIN (shared by every paper; do not edit in a paper)
+\makeatletter
+\@ifclassloaded{amsart}{%
+  \author{Ian D'Ambrosio}
+  \let\nth@setauthors\@setauthors
+  \def\@setauthors{\nth@setauthors
+    {\par\nobreak\smallskip\centering\normalfont\small Nth Research Collective\par}}
+}{%
+  \author{Ian D'Ambrosio\\ Nth Research Collective}
+}
+\AtBeginDocument{\@ifpackageloaded{hyperref}{\hypersetup{pdfauthor={Ian D'Ambrosio}}}{}}
+\makeatother
+% NTH FRONT END
+\begin{document}
+\begin{abstract}
+In 2024 Soffer asked whether breathers exist in higher dimensions.
+Logarithmic models already admit localized periodic waves in three dimensions, but their mass diverges at zero.
+We construct breathers for a real scalar field in three space dimensions with a smooth potential and finite positive mass.
+We choose the potential together with the waves.
+Fix any finite list of distinct positive frequencies.
+For every sufficiently large mass we construct one smooth even potential with a separate radial breather at each frequency.
+The potential is quadratic near zero and takes negative values.
+The waves decay exponentially in space and are orbitally unstable even under radial perturbations.
+The question for a given classical model remains separate.
+
+We prescribe the exterior wave and solve inwards.
+Smoothness at the center requires a function of time to vanish.
+We vary the force near two field values to impose this condition.
+The two changes act with different time shifts, so one can correct the trace where the other loses control.
+\end{abstract}
+\maketitle
+
+\section{One potential for several frequencies}
+Soffer asks in \cite[\S14.1]{Soffer}, ``Simply stated: Does there exist a breather solution in higher dimensions?''
+We consider the equation
+\begin{equation}\label{KG}
+ u_{tt}-\Delta u+V'(u)=0,\qquad (t,x)\in\R\times\R^3,\quad u\in\R .
+\end{equation}
+A breather here is a smooth, nonstationary, time-periodic solution that decays exponentially in space with all derivatives, uniformly over a period.
+Write $r=|x|$.
+
+\begin{theorem}\label{main}
+Let $\omega_1,\ldots,\omega_n$ be any finite list of distinct positive numbers. For every sufficiently large mass $m$ there is one $C^\infty$ even potential $V$ with $V(u)=m^2u^2/2$ near zero and $V(u)=u^2/2+\mathrm{const}$ for large $|u|$, with the following property. For each $j$ equation \eqref{KG} has a radial breather of least period $2\pi/\omega_j$. Beyond a finite radius it is exactly
+\begin{equation}\label{tail}
+ u_j(t,r)=\frac{A_j e^{-mr}+B_j e^{-\sqrt{m^2-\omega_j^2}\,r}\cos(\omega_j t)}{r},
+ \qquad A_jB_j\ne0 .
+\end{equation}
+Each solution has infinitely many nonzero temporal Fourier coefficients as functions of space. Its energy is strictly positive.
+\end{theorem}
+
+For example, the list $1,\sqrt{2}$ gives two solutions of the same equation, not a single wave with two incommensurate frequencies.
+Theorem~\ref{dynamic} gives orbital instability modulo time shifts in the radial energy space.
+It also gives nonperiodic solutions that converge exponentially to each breather.
+
+\subsection*{What the choice of potential permits}
+The oscillation starts from a large sign-changing stationary profile $Q$ of an auxiliary equation.
+For such a smooth exponentially decaying profile, write $V_*$ for the auxiliary potential with $V_*(0)=0$.
+The static energy of $Q(x/\lambda)$ is
+\[
+ \frac{\lambda}{2}\int_{\R^3}|\nabla Q|^2+\lambda^3\int_{\R^3}V_*(Q).
+\]
+Its derivative at $1$ vanishes by the static equation tested against $-x\cdot\nabla Q$.
+Thus $V_*$ takes negative values. The construction retains this feature in $V$.
+We do not settle existence for a prescribed classical potential, or give a nonnegative or analytic example.
+
+Koutvitsky and Maslov \cite{KM} already give exact finite-energy periodic waves in three dimensions for the logarithmic Klein--Gordon equation.
+Their Gaussian pulsons already cover every positive frequency.
+Indeed, in dimensionless units the amplitude equation is $a''=a\log a^2$.
+For peak amplitude $0<A<1$, the energy integral gives the quarter period
+\[
+ \int_0^1\frac{dy}{\sqrt{(1-y^2)(1-\log A^2)+y^2\log y^2}}.
+\]
+It increases continuously from zero to infinity.
+On compact amplitude intervals the integrand is bounded by $C(1-y^2)^{-1/2}$ since $y^2\log y^2\ge y^2-1$.
+At $A=1$ the radicand has a double zero at $y=1$, so monotone convergence gives divergence.
+The distinction here is regularity: in the logarithmic model the squared mass diverges at zero \cite[footnote 4]{Ibe}.
+Scheider \cite{Sch} constructs weakly localized radial periodic solutions with Helmholtz far fields.
+Mandel and Scheider \cite{MS} obtain weakly localized breathers by variational methods in dimensions two and higher.
+Mandel \cite{Man} studies rigidity for the form $F(p(x)\sin\omega t)$.
+In contrast, \eqref{tail} has a spatially varying static term.
+The sine ansatz gives a spatial constant whenever the sine vanishes.
+The two distinct decay rates in \eqref{tail} and $A_j\ne0$ exclude such a time, even after a time shift.
+
+Spatial variation in the equation offers another way to obtain localization.
+For one-dimensional periodic media, see Blank, Chirilus-Bruckner, Lescarret and Schneider \cite{Blank} and the discussion in \cite[Section 1]{HR}.
+Hirsch and Reichel \cite[Theorem 1.3]{HR} use a spectral gap for odd time harmonics.
+Henninger, Ohrem and Reichel \cite[Theorem 1.1]{HOR} also treat coefficients that are periodic outside a compact region.
+In three dimensions Plum and Reichel \cite{PR} construct exponentially localized breathers for a vector equation with radial coefficients and a curl--curl operator.
+Equation~\eqref{KG} instead has a scalar Laplacian and no spatial dependence in the force.
+
+For a finite mass, every integer $k>m/\omega_j$ gives a temporal harmonic in the propagating spectrum.
+A nonzero sinusoidal standing tail proportional to $1/r$ has infinite energy. The radial volume factor cancels the squared decay. See \cite{CG}.
+In \eqref{tail} both the field coefficient and its radial derivative vanish for every such harmonic when $m>\omega_j$.
+We impose these infinitely many conditions at the outset.
+
+\subsection*{How the infinitely many conditions are met}
+
+Put $\theta=\omega t\in\T=\R/(2\pi\mathbb Z)$ and $W=r u$. The operator on $W$ is $\LL=\partial_r^2-\omega^2\partial_\theta^2$. Regard $r$ as the evolution variable. Starting at a large radius with \eqref{tail}, the condition left at the origin is $W(0,\theta)=0$. Time symmetry makes this an even periodic function to be cancelled.
+
+Take a stationary profile $Q$ with a positive maximum at zero, a negative minimum at $a$, and an internal mode $P(r)\cos\theta$. To first order the field is $Q+d^2 P\cos\theta$, for a small positive $d$. Modifying the force in a field interval of width $d^2$ at the maximum samples, on $r=dx$, values of the form $\cos\theta-bx^2$. At $d=0$ the resulting trace is proportional to
+\[
+                   \int_{-\infty}^{\cos\theta}(\cos\theta-v)^{1/2}h(v)\dd v.
+\]
+One can invert this on any finite Taylor expansion. For a smooth nonlinear iteration, however, taking an even function of $\theta$ to a function of $\cos\theta$ can cost $2s$ derivatives at order $s$. This is why a formal all-orders calculation alone would be inconclusive.
+
+The second field interval lies at the minimum. The two edges of the characteristic cone reach it at phases $\theta\pm\omega a$. If $\omega a\notin(\pi/2)\mathbb Z$, the shell can correct both turning points. Its other contributions at leading order are away from the turning points and can be removed by the central interval. Sections \ref{sec:trace}--\ref{sec:param} turn this observation into an inverse estimate. Section \ref{sec:nash} gives the convergence argument explicitly. We first supply the profiles needed for this construction.
+
+\section{Profiles and positive internal frequencies}\label{sec:seed}
+
+Write $F=V'$, initially allowing an auxiliary odd force. All functions called smooth are $C^\infty$. Use $\sinc r=\sin(r)/r$ with value one at zero.
+
+\begin{definition}\label{seed}
+A seed for a smooth odd $F$, linear with slope $m^2$ near zero, consists of smooth even radial functions $Q,P$ decaying exponentially and $0<\omega<m$ satisfying
+\begin{equation}\label{ode}
+ Q''+2Q'/r=F(Q),\qquad P''+2P'/r=(F'(Q)-\omega^2)P,\qquad P(0)=1.
+\end{equation}
+We impose the following conditions.
+\begin{enumerate}
+\item $Q(0)=C>0$ is the unique maximum of $|Q|$ on $[0,\infty)$. The unique global minimum of $Q$ is $Q(a)=-D<0$, $a>0$. Both extrema are nondegenerate. The level $D$ is attained only at one transverse crossing $c>0$.
+\item $F(u)=-u$ near $C$ and $-D$. We have $P(a)<0$ and $\alpha=\omega a\notin(\pi/2)\mathbb Z$.
+\end{enumerate}
+\end{definition}
+
+
+\begin{lemma}\label{many}
+Suppose that the internal frequencies $\omega_i>0$, $1\le i\le n$, satisfy
+\begin{equation}\label{smallfreq}
+   k_i=\sqrt{1+\omega_i^2}\ \text{is irrational},\qquad
+   \pi< k_i a_0<2\pi,\qquad 0<\omega_i a_0<\pi/2 ,
+\end{equation}
+where $a_0$ is the first strictly positive root of $\tan a_0=a_0$, in $(\pi,3\pi/2)$. For every sufficiently large $m$ there is a common auxiliary force with seeds at \emph{exactly} these frequencies and $D_{i+1}>2C_i$. Each has a tuning parameter in the force, supported strictly above all earlier absolute field ranges and below its own absolute maximum, away from its two extremal levels.
+
+For seed $i$, sufficiently small smooth odd force changes in fixed small neighborhoods of the earlier levels $\pm C_j,\pm D_j$ ($j<i$) are allowed in the uniform norm. After these changes the seed still exists at frequency $\omega_i$ upon a small readjustment of its own parameter. Small changes of the earlier tuning parameters are also allowed.
+\end{lemma}
+
+\begin{proof}
+We first construct the limiting shooting equations and solve them. We then prove convergence from a smooth force with finite mass. There are two large quantities, a common amplitude scale $S$ and the mass $m$. We choose $S$ first and keep it fixed while taking $m$ large.
+
+\paragraph{Separation of the amplitude ranges.}
+Choose constants $R_i>0$ increasing so fast that $R_{i+1}|\sinc a_0|>4R_i$. Require that $R_j$ and $R_j|\sinc a_0|$ are regular absolute levels of $R_i\sinc r$ for every $j<i$. At each choice only a countable set is excluded, since the nonzero critical values are discrete away from zero. Set
+\begin{equation}\label{tuning}
+ f_\lambda(y)=-y+\sum_{i=1}^n\lambda_i g_i(y).
+\end{equation}
+Each $g_i$ is a smooth odd function whose positive-argument part is a nonnegative, nonzero bump supported in $(0.9 R_i,R_i)$ strictly below $R_i$. Its precise location will be chosen shortly. For parameters close to zero consider the smooth initial value problems
+\begin{equation}\label{inner}
+ y''+2y'/r=f_\lambda(y),\quad y(0)=A,\quad y'(0)=0,\qquad
+ p''=(f_\lambda'(y)-\omega_i^2)p,\quad p(0)=0,\quad p'(0)=1
+\end{equation}
+near $A=R_i$. Regularity at zero follows directly from the sine solution near the starting value. At zero parameters $y=A\sinc r$ and $p=\sin(k_i r)/k_i$. Beyond a fixed large radius the solutions have the form
+\begin{equation}\label{phaseshooting}
+     ry=B_i\sin(r+\delta_i),\qquad k_i p=E_i\sin(k_i r+\psi_i).
+\end{equation}
+Indeed, choose the radius so large that the free sine amplitude divided by the radius stays strictly below every bump thereafter. Continuous dependence at that radius and the free propagation formula preserve this property in a neighborhood. The four quantities in \eqref{phaseshooting} are smooth functions of $(A,\lambda)$ with initial values $(A,0,1,0)$ at $\lambda=0$ in the order $B_i,\delta_i,E_i,\psi_i$. They are independent of later parameters.
+
+\paragraph{Changing the relative phase.}
+We require $\partial_{\lambda_i}(\psi_i-k_i\delta_i)\ne0$ at $(R_i,0)$. Write $k=k_i$, $g=g_i$, $A=R_i$ and $y=A\sinc r$ in the following calculation. Differentiating \eqref{inner} and using the sine propagators gives
+\[
+ \partial_{\lambda_i}\delta_i=-\frac1A\int_0^\infty r\sin r\,g(y)\dd r,\qquad
+ \partial_{\lambda_i}\psi_i=-\frac1k\int_0^\infty \sin^2(kr)\,g'(y)\dd r .
+\]
+For example the coefficient of $\cos(kr)$ in $k\,\partial_{\lambda_i}p$ is the second integral including its prefactor. Only a short interval on the first decreasing arc meets this bump or its reflection, since later absolute extrema are less than $0.9A$. Integrating by parts there gives the relative phase derivative
+\begin{equation}\label{phaseder}
+ \int \left[\frac1k\left(\frac{\sin^2(kr)}{y'}\right)'
+                   +\frac{k}{A}r\sin r\right]g(y)\dd r .
+\end{equation}
+The bracket tends to $-3k/A$ at zero since $y'=-Ar/3+O(r^3)$. Choose the support sufficiently near $A$, leaving a positive gap to $A$. Then \eqref{phaseder} is strictly negative. The same choices work throughout small neighborhoods of the initial data.
+
+\paragraph{Matching at a distant zero.}
+Choose a sequence $S\to\infty$ and even integers $J_i$ with
+\[
+         J_i\pi/S\longrightarrow R_i,\qquad
+         k_i J_i\pi=(N_i+\tfrac12)\pi+\beta_i,\qquad \beta_i\longrightarrow0 ,
+\]
+where $N_i$ are integers. No joint independence is needed. Irrational rotation by $2k_i$ modulo one hits a $1/j$ neighborhood of $1/2$ with bounded gaps. Indeed, the backwards translates cover the circle by density and have a finite subcover. Take $S$ so large that each such gap in even indices is less than $S/j$. Start each search at $S R_i/\pi$ rounded up to an even integer.
+
+For each $i$ let $A_i$ be its separate starting amplitude and evaluate the quantities in \eqref{phaseshooting} there. Put $L_i=J_i\pi-\delta_i$. The $2n$ limiting equations for $(A_i,\lambda_i)_{i=1}^n$ are
+\begin{equation}\label{limiteq}
+       B_i-L_i/S=0,\qquad
+       \beta_i+\psi_i-k_i\delta_i-\arctan(1/(k_i L_i))=0 .
+\end{equation}
+As $S\to\infty$ the maps converge in $C^1$ to $B_i-R_i,\ \psi_i-k_i\delta_i$. The limiting zero at $A_i=R_i,\lambda_i=0$ has block lower triangular derivative. Its diagonal blocks have first column $(1,0)$ and bottom right entry \eqref{phaseder}. Thus there is a simple zero of \eqref{limiteq} nearby for all sufficiently large members of the sequence, tending to this limiting zero. We use here and below the elementary stability of a simple zero under $C^1$ convergence, obtained by subtracting the function multiplied by the inverse derivative at the limiting zero and applying the contraction principle on a small closed ball.
+
+\paragraph{Realizing the matching conditions.}
+Choose a smooth odd $b$ supported in $[-1,1]$, positive on $(0,1)$, equal to $u$ on $[0,\eta]$ for some $0<\eta<1$, and with $\int_0^1 b(u)\dd u=1/2$. Cut off the identity and replace the missing integral by an interior bump. Our smooth force is
+\begin{equation}\label{massforce}
+          F_m(u)=m S f_\lambda(u/(m S))+(m^2+1)b(u).
+\end{equation}
+For large $m$ this equals $m^2 u$ near zero. Shoot $Q$ from $Q(0)=m S A_i$ and the mode $p=rP$ from $p(0)=0,\ p'(0)=1$. Except in $|Q|\le1$ the scaled field $Q/(m S)$ and mode obey \eqref{inner}. For fixed large $S$ we show convergence of the shooting conditions as $m\to\infty$ near the zero of \eqref{limiteq}.
+
+At every zero $r_*$ of the limiting $y$ before $L_i$ one has $S|y'(r_*)|>1$. On the fixed initial segment this follows for large $S$ by closeness to $R_i\sinc r$ and simplicity of its finitely many zeros (choose the segment endpoint off the zeros). On the remaining free arc the speed is $S B_i/r_*=L_i/r_*>1$ by the first equation in \eqref{limiteq}. These finitely many strict inequalities persist locally for fixed $S$. The last zero is increasing, by the even choice of $J_i$ and the small phases.
+
+On entry to a layer $|Q|\le1$ put $s=m(r-r_{\rm in})$. Its equation becomes
+\[
+                 Q_{ss}=b(Q)+m^{-2}(b(Q)-Q)-2Q_s/(mr).
+\]
+The limiting conserved quantity $Q_s^2/2-\int_0^Q b$ gives a transverse passage from one endpoint to the other with unchanged signed speed whenever the incoming speed has magnitude greater than one. The scaled speed on entry tends to $S y'(r_*)$. The exit radius differs from the entry by $O(1/m)$. The passage converges with first parameter derivatives, by smooth dependence in this scaled equation and the transverse exit. On the intervening arcs the equations for $Q/(mS)$ are independent of $m$, with endpoint levels $\pm1/(mS)$ tending to zero. The implicit function theorem at simple crossings therefore proves by induction convergence of the entry radii and scaled data, with first derivatives in all shooting parameters. In particular on the final increasing approach to $-1$, the radius $R_*$ tends to $L_i$ and $Q'/m$ to $S B_i/L_i$.
+
+The slope required to join the decaying tail there, divided by $m$, tends to one in $C^1$ as a function of the radius. Indeed start at $R_e$ near $L_i$ with $Q=-\eta,\ Q'=(m+1/R_e)\eta$, the data of the decaying solution. Integrate backwards on the $s$ scale to $-1$. The limiting velocity $\sqrt{2\int_0^Q b}$ is positive throughout and equals one at $-1$. The resulting radius is $R_e+O(1/m)$ with derivative $1+O(1/m)$ in $R_e$. This gives the exterior condition by inversion. Hence the static mismatch, multiplied by $L_i/S$ after dividing the slopes by $m$, tends to the first equation in \eqref{limiteq}.
+
+\paragraph{Passage of the mode.}
+The large derivatives $F_m'(Q)$ inside the layers require their own argument. Direct differentiation gives $w''=(F_m'(Q)+2/r^2)w$ for $w=rQ'$. Set $v=w/m$. The mode equation in a layer becomes
+\begin{equation}\label{wronsk}
+            z=p/v,\qquad z'=l/v^2,\qquad l'=-(\omega_i^2+2/r^2)v^2z .
+\end{equation}
+On every interior layer $|v|$ is bounded above and below by positive constants for fixed $S$. The endpoint pairs $(v,v')$ at the two ends have identical limits, since $v'=r F_m(Q)/m-Q'/m$ and $F_m(\pm1)=\mp1$. Thus the transfer of $(p,p')$ tends to identity in $C^1$ in the shooting parameters. Explicitly in the $s$ variable the last two equations have a factor $1/m$ and the coefficients without this factor have bounded parameter derivatives on the bounded passage, by the scaled equation for $Q$. This avoids differentiating a translating layer at a fixed physical radius.
+
+On the last exterior layer from $-1$ to $-\eta$ use its exterior static solution to define $v$. At $R_e$ the decaying mode has $p'/p=-\sqrt{m^2-\omega_i^2}$. There $w$ is proportional to $(m+1/r)e^{-mr}$, so $p'/p-w'/w=O(1/m)$, also after differentiation in $R_e$. Normalize $z(R_e)=1$. Equation \eqref{wronsk} gives $z(R_*)=1+O(1/m)$ and $l(R_*)=O(1/m)$. The exterior logarithmic derivative required at $R_*$ therefore tends in $C^1$ to $-1/L_i$, since $w'/w=F_m(-1)/Q'-1/R_*$ there. For the interior mode, the layer transfers and \eqref{phaseshooting} give the limiting mismatch
+\[
+ E_i\left(\cos(k_iL_i+\psi_i)+
+                \frac{\sin(k_iL_i+\psi_i)}{k_iL_i}\right).
+\]
+Near the selected root this equals a smooth nonvanishing factor times the second left side of \eqref{limiteq}, since $k_iL_i+\psi_i=(N_i+1/2)\pi+\beta_i+\psi_i-k_i\delta_i$. Thus for fixed large $S$ the full shooting map has a simple zero for every sufficiently large $m$. The order is important here. We first solve \eqref{limiteq} without the crossing inequalities. We verify those inequalities at its root for one fixed $S$, then take the mass limit in a neighborhood of that root. No estimate through a layer has to be uniform as its incoming speed approaches one.
+
+\paragraph{Geometry and persistence.}
+On fixed initial arcs away from the crossings the scaled profiles are as close as desired to $R_i\sinc r$ and the modes to $p=\sin(k_i r)/k_i$, by choosing $S$ and then $m$ large. On the remaining free arcs the absolute field divided by $mS$ is bounded by $(B_i+o(1))/r$ for fixed $S$, and in the layers and final tail it is at most $1/(mS)$. The successive noncentral absolute extrema of $\sinc$ have values $1/\sqrt{1+a^2}$ at the successive positive roots of $\tan a=a$. They strictly decrease. These facts give all strict extremal properties of Definition \ref{seed}, including the unique transverse crossing of $D_i$, and the earlier regular-level requirements. The force is $-u$ near $\pm C_i,\pm D_i$ by the strict gaps to the tuning supports, and \eqref{smallfreq} gives $P(a)<0$ and the required phase. The supports of all later tuning terms are above this entire absolute field range.
+
+Finally fix $m,S$. At each encounter with an earlier level the velocity is separated from zero. Use $Q$ as independent variable on small fixed level intervals. The equations are
+\[
+             \frac{dr}{dQ}=\frac1{Q'},\qquad
+             \frac{dQ'}{dQ}=\frac{F(Q)}{Q'}-\frac2r .
+\]
+Their flows and first derivatives in the incoming data vary continuously under uniform changes of $F$ there by the integral equations for the flow and its derivative. For the mode use \eqref{wronsk} divided by $Q'$ in the same coordinate. Conversion back to $(p,p')$ at the interval ends uses only endpoint forces. The intervals can be chosen disjoint from the seed's own tuning support. On all other arcs ordinary smooth dependence applies. This proves $C^1$ continuity of the two shooting functions in the starting amplitude and own tuning parameter under the allowed changes. Their two-by-two derivative is nonsingular by the triangular construction. Stability of the simple zero gives the last assertion, with all strict level separations preserved.
+\end{proof}
+\section{The equation to be solved}\label{sec:trace}
+
+Fix one seed. Choose $R$ so large that $Q,P$ have their linear decaying forms for $r\ge R-1$ and $Q$ stays strictly inside the linear range there. $P(a)=p_a<0$. Set
+\[
+ b_0=-Q''(0)/2>0,\qquad b_1=-Q''(a)/(2p_a)>0.
+\]
+The small number $d>0$ will tend to zero. Use two smooth real functions $h_0,h_1$ of one variable. To allow unrestricted smoothing we always multiply them by a fixed mask $\rho$ equal to one on $[-3,3]$ and supported in $(-4,4)$. Denote the masked functions by $\widehat h_i$ and define
+\begin{align}
+ H(u)&=\widehat h_0((u-C)/d^2)+d^2\widehat h_1((u+D)/(d^2p_a)),\nonumber\\
+ F_h(u)&=F(u)+H(u)-H(-u).\label{force}
+\end{align}
+Use $h_i$ on $[-5,5]$, with the masked functions extended by zero. We will have $h_0=O(d)$ and $h_1=o(1)$ in any fixed low norm needed in the proof. The changes are small in force, even though the slope of the first change can grow like $d^{-1}$.
+
+Let $W$ be smooth on $[-R,R]\times\T$, odd in $r$ and even in $\theta$. Write $U=W/r$ with its smooth even extension. For $X=(W,h_0,h_1)$ put $W_b=r(Q+d^2P\cos\theta)$ and define
+\begin{equation}\label{map}
+ \F_d(X)=\big(\LL W-r F_h(U),\ (W-W_b)|_R,\ (W-W_b)_r|_R\big).
+\end{equation}
+The first component has the parity of $W$ and the other two are even in time. Norms $|\cdot|_s$ are sums of sup norms of all derivatives of total order at most the integer $s$ on the indicated compact sets, summed over components. A zero of \eqref{map} close to $W_b$ near $R$ gives exactly the required extension by $W_b$ on $[R,\infty)$, by uniqueness for the linear equation in a collar of $R$. Smooth even functions of $r$ give smooth radial functions on $\R^3$, as follows by even Taylor expansion with differentiated remainders.
+
+\subsection{Approximate solutions of arbitrary order}\label{sec:approx}
+
+\begin{lemma}\label{approx}
+There are smooth approximate solutions $X_*$ with $h_1=0$ to arbitrarily high order. More precisely, for any finite $s,N$ their residual in $|\cdot|_s$ is $O(d^N)$. For every fixed $k$ they have $|X_*|_k\le C_k d^{-k-3}$, with exponents independent of the truncation order. On bounded intervals of the scaled coordinates we have, with any fixed number of derivatives,
+\begin{align}
+ v_0(x,\theta)&=\frac{U_*(dx,\theta)-C}{d^2}=\cos\theta-b_0x^2+O(d),\nonumber\\
+ v_1(z,\theta)&=\frac{U_*(a+dz,\theta)+D}{d^2p_a}=\cos\theta-b_1z^2+O(d),\label{phases}\\
+ v_2(z,\theta)&=\frac{-U_*(c+d^2z,\theta)+D}{d^2p_a}
+ =-\frac{Q'(c)z+P(c)\cos\theta}{p_a}+O(d^2).\nonumber
+\end{align}
+Moreover $h_0=O(d)$ in every fixed norm. Constants may depend on the truncation order.
+\end{lemma}
+
+\begin{proof}
+Start with the data of $W_b$ at $R$ and integrate $\LL W=rF(W/r)$ inwards down to a small fixed $r_0>0$ in the arc where $F(Q)=-Q$. This smooth solution depends smoothly on $d^2$ and equals $W_b+O(d^4)$ by \eqref{ode}. For clarity, the free inhomogeneous solution with zero data at the right endpoint $R$ is
+\begin{equation}\label{free}
+    \frac12\int_r^R\int_{-(s-r)}^{s-r} g(s,\theta+\omega y)\dd y\dd s .
+\end{equation}
+On short strips this formula with the homogeneous data and $g=sF(W/s)$ is a contraction in the uniform norm near the stationary solution. Differentiation in $\theta$ or the parameter gives linear integral equations with the same bounded coefficient and known lower derivatives. Differentiation of the endpoints and then the equation give $r$ derivatives. Finitely many strips suffice. Continue down to zero by $\LL W=-W$, calling the continuation $W_e$. It still equals $W_b+O(d^4)$, without a parity condition at zero.
+
+Choose a fixed $M$ large enough that $\cos\theta-b_0 x^2<-6$ for $x\ge M/2$. On $0\le x\le M$ write $W(dx,\theta)=dxC+d^3 Y(x,\theta)$. With data at $M$ inherited from $W_e$ the equation is
+\begin{equation}\label{scaled}
+        Y_{xx}-d^2\omega^2Y_{\theta\theta}=-Cx-d^2Y+x\widehat h_0(Y/x).
+\end{equation}
+The data are smooth down to $d=0$ by Taylor's formula, including the $x$ derivative. At order zero take $Y_0=x(\cos\theta-b_0x^2)$, since $6b_0=C$. Seek polynomials in $d$ through degree $J$ with odd smooth coefficients $Y_i$ and $h_0=\sum_{i=1}^J d^i h_{0i}$. At order $i>0$ all previous coefficients are known. The new equation is
+\[
+                 Y_i''=\text{known odd source}+x\widehat h_{0i}(\cos\theta-b_0x^2).
+\]
+The value $Y_i(0,\theta)$ is a known even function plus
+\begin{equation}\label{limitA}
+  (\A_*h_{0i})(\theta)
+  =\int_0^M x^2\widehat h_{0i}(\cos\theta-b_0x^2)\dd x
+  =\frac{1}{2 b_0^{3/2}}\int_{-\infty}^{\cos\theta}(\cos\theta-v)^{1/2}\widehat h_{0i}(v)\dd v.
+\end{equation}
+All known time dependences at each finite order are smooth and even. Any such function is smooth in $\cos\theta$ on $[-1,1]$ by even Taylor expansion at the two ends. Extend the desired function of this argument to $f\in C_c^\infty((-2,2))$ by the smooth extension theorem on an interval \cite{Seeley}. Write
+\[
+             G_f(v)=\int_{-\infty}^{v}\frac{f(w)}{\sqrt{v-w}}\dd w .
+\]
+Then $h=(4b_0^{3/2}/\pi)G_f''$, cut off smoothly above $1$ before $3$, gives $\A_*h=f(\cos\theta)$. Indeed the convolution of $s_+^{1/2}$ with $s_+^{-1/2}$ is $(\pi/2)s_+$, by the beta integral. This cancels $Y_i(0,\cdot)$ and gives a smooth odd $Y_i$ because the source is odd. No uniform high derivative estimate for this extension is being used. The coefficient of the new control at the next step has the same form because $h_0$ has no constant term in $d$. In particular no unknown $Y_i$ enters the force term of its own order.
+
+The truncated solution and $W_e$ agree to order $J$ in the scaled variable $Y$ in a collar of $M$, since the force change vanishes there and the Taylor equations with their two end data agree. Glue by a fixed smooth cutoff in that collar. The residual of \eqref{scaled} is $O(d^{J+1})$ in every fixed scaled norm by smooth Taylor expansion, including at $x=0$ by oddness. In physical coordinates the first residual of \eqref{map} is $d$ times this, losing at most $d^{-s}$ in $s$ derivatives. Outside the collar the central force change vanishes for $r\ge Md$, since $C-Q(r)\gtrsim r^2$ near zero and $U_e-Q=d^2P\cos\theta+O(d^4/r)$ there. Increase $M$ if necessary. The other levels are separated. Reflect oddly to negative radii. These formulas give \eqref{phases} and the asserted norm bounds.
+\end{proof}
+
+\subsection{What the linearized equation must accomplish}
+
+Below we work in
+\begin{equation}\label{ball}
+                          |X-X_*|_B<d^B
+\end{equation}
+for a sufficiently large fixed integer $B$. All low-order requirements below use only finitely many derivatives and will be specified independently of the final truncation order. In particular \eqref{phases} holds at $X$ in each required low norm, since division of an odd function by $r$ costs at most one derivative by the integral formula. For positive $r$ the central mask occurs only at $r=dx$, $0\le x\le M$. The shell mask occurs only at $r=a+dz$ and its reflected copy at $r=c+d^2z$, $|z|\le M$ after increasing $M$. This follows by the nondegenerate extrema, transverse crossing and strict gaps in Definition \ref{seed}. The reflected central mask is absent.
+
+Put $q=F_h'(U)$. For the linearized equation with variations $Z,\ell_0,\ell_1$ the field operator is $\LL-q$, with extra sources
+\begin{equation}\label{sources}
+               r\big(H_\ell(U)-H_\ell(-U)\big)
+\end{equation}
+on the right, where $H_\ell$ uses \eqref{force} with $h$ replaced by $\ell$. For the moment use zero data at $R$. The value at zero for a source $g$ is
+\begin{equation}\label{kernel}
+    T_qg(\theta)=\frac12\int_0^R\int_{-r}^r
+              K(r,y,\theta)g(r,\theta+\omega y)\dd y\dd r.
+\end{equation}
+In the kernel formulas only, $u$ and $v$ denote null coordinates, not fields. With $u=(r+y)/2$, $v=(r-y)/2$,
+\begin{equation}\label{riem}
+ K=1+\int_0^u\int_0^v q(s+t,\theta+\omega(s-t))K(s+t,s-t,\theta)\dd t\dd s .
+\end{equation}
+In particular $K(r,\pm r,\theta)=1$. These formulas follow by iterating \eqref{free}, with the coefficient inserted at each intermediate point. The intermediate coordinates are ordered in both null variables, and the Jacobian two cancels the half. Equivalently one can integrate the two null derivatives by parts. Evenness of $q$ in $r$ permits the extension $K(-r,y,\theta)=K(r,y,\theta)$ by \eqref{riem} with both limits negative and interchanged. The kernel is smooth at the vertex, by the same integral equation on a small full rectangle. Time reversal gives $K(r,-y,-\theta)=K(r,y,\theta)$.
+
+Divide the trace of \eqref{sources} by $d^3$. With $v_i$ now defined from $U$ as in \eqref{phases}, the resulting operator $\A$ is
+\begin{align}
+ \A_0\ell_0&=\frac12\int_0^M\int_{-x}^x
+ x K(dx,dy,\theta)\widehat\ell_0(v_0(x,\theta+d\omega y))\dd y\dd x,\label{a0}\\
+ \A_1\ell_1&=\frac12\int_{-M}^M\int_{-r}^r
+ r K(r,y,\theta)\widehat\ell_1(v_1(z,\theta+\omega y))\dd y\dd z,\quad r=a+dz,\label{a1}\\
+ \A_2\ell_1&=-\frac d2\int_{-M}^M\int_{-r}^r
+ r K(r,y,\theta)\widehat\ell_1(v_2(z,\theta+\omega y))\dd y\dd z,\quad r=c+d^2z,\label{a2}\\
+ \A\ell&=\A_0\ell_0+\A_1\ell_1+\A_2\ell_1.\nonumber
+\end{align}
+Here $dx,dy$ inside $K$ mean products by the parameter $d$. All three integrals have even outputs. Our goal is a smooth solution of $\A\ell=f$ for arbitrary smooth even $f$, with a fixed derivative loss.
+
+
+\section{Estimates for the trace}\label{sec:est}
+
+We separate two issues. At low order we need bounds independent of $d$. At high order a power of $1/d$ is harmless, but the number of extra derivatives must be fixed. Write $C_{s,d}$ for a constant bounded by $C_s d^{-p_s}$ with finite $p_s$ depending on $s$. Exponents in this notation are independent of the truncation order in Lemma \ref{approx}. We call an estimate for a coefficient $a$ \emph{tame} if, for some fixed $l$,
+\begin{equation}\label{tame}
+                 |a|_s\le C_{s,d}(1+|X|_{s+l}).
+\end{equation}
+For an expression linear in $f$ the corresponding bound is $C_{s,d}(|f|_{s+l}+(1+|X|_{s+l})|f|_0)$. We shall also use a gain of one derivative, replacing the first $|f|_{s+l}$ by $|f|_{s-1}$ for $s\ge1$.
+
+\paragraph{Calculus of the estimates.}
+We record details to distinguish fixed losses from losses proportional to $s$. On fixed intervals, products of intervals and circles we use the usual interpolation inequality
+\[
+      |g|_j\le C_k |g|_0^{1-j/k}|g|_k^{j/k}\qquad (0\le j\le k).
+\]
+It follows by Taylor interpolation on a one-sided grid of mesh $h$ giving $C_k(h^{-j}|g|_0+h^{k-j}|g|_k)$, followed by optimization. The shifted version interpolates from any fixed base order. Consequently in differentiating a product one high norm suffices by the weighted arithmetic-geometric mean inequality. In a composition a term with $i$ derivatives on the outer function has $i$ inner derivatives of orders $j_\nu\ge1$ with $\sum j_\nu=s$. Interpolating the inner functions from order one uses $\sum(j_\nu-1)=s-i$. The same count holds for derivatives of a local inverse with derivative separated from zero, by differentiating its defining equation (or by induction, the sum of the excesses $j_\nu-1$ is $s-1$). These arguments allow fixed preliminary derivatives and division by functions bounded away from zero by powers of $d$. They also apply to the implicit critical points and changes of variables below. A coefficient divided by a coordinate at a simple zero costs one derivative by integration. These rules give \eqref{tame} under any fixed finite number of such operations, provided the finitely many base norms are polynomially bounded. For a linear expression the same count interpolates $f$ from order zero. In particular taking $s-1$ derivatives after one explicitly transferred derivative costs only $|f|_{s-1}$ and a high coefficient times $|f|_0$. The estimates on compact charts extend across a fixed finite partition of unity.
+
+For clarity, in the linear case at order $s>0$ interpolate $f$ between orders zero and $s$.
+Interpolate the inner functions between orders one and $s+1$.
+The high norm weights add to $i/s+(s-i)/s=1$.
+The extra coefficient derivative enters the fixed loss, not the order required of $f$.
+
+\begin{lemma}\label{kernelbounds}
+Fix an integer $p\ge0$. Take $B\ge p+8$ in \eqref{ball} and a smooth $X$ in that ball. The first two bounds hold uniformly as $d\downarrow0$. Their constants depend on $p$ and the seed, not on the truncation order. The threshold for $d$ can depend on that order.
+\begin{enumerate}
+\item $K(dx,dy,\theta)=1+O(d)$ in $C^p$ on $|y|\le x\le M$, $\theta\in\T$.
+\item For $0\le k\le p$, $\partial_\theta^k K$ and its first $r,y$ derivatives are uniformly bounded on $|y|\le r\le R$. For $i+j=2$,
+\[
+   \sup_{0\le r\le R}\int_{-r}^r\sup_\theta
+       |\partial_r^i\partial_y^j\partial_\theta^k K(r,y,\theta)|\dd y\le C_k
+\]
+for the same range of $k$.
+\item In all orders $q,K$ obey \eqref{tame}, as does the linear Cauchy solution for $\LL-q$ with smooth source and two end data, in the linear sense with their combined norm in place of the norm of $f$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\paragraph{Choice of uniform bounds.}
+Use the same Taylor coefficients in every truncation. Bound the three scaled profiles in $C^{p+2}$ by one plus the corresponding norms of their limits. Bound $h_0/d$ in that norm by one plus the norm of its first Taylor coefficient. These choices work at $X_*$ for small $d$ by convergence in each fixed norm. To pass to $X$, division by $r$ costs one derivative, and normalization of the profiles costs $d^{-2}$. The scaled coordinate maps have bounded derivatives. Thus \eqref{ball} changes these norms by at most $C_p d^{B-2}$, and changes $h_0/d$ by at most $d^{B-1}$. Allow one more unit in each bound.
+
+\paragraph{Integrable coefficients.}
+In the central interval $q=d^{-2}\widehat h'_0(v_0)+F'(U)$, with scaled low derivatives $O(d^{-1})$. On the shell and the transverse interval the changes to $q$ are bounded in the corresponding scaled coordinates, by \eqref{force} and \eqref{phases}. Away from the three intervals the coefficients and their low time derivatives are bounded. For the first spatial derivative outside the central interval one can use $U_e=Q+d^2P\cos\theta+O(d^4/r)$ with differentiated quotient, and \eqref{ball}. Thus for each required $k$, writing $Q_k(r)=\sup_\theta\sum_{j\le k}|\partial_\theta^jq|$ and $D_k$ for the analogous function of $q_r$, we have
+\begin{equation}\label{mass}
+             \int_0^R Q_k(r)\dd r+\int_0^R rD_k(r)\dd r\le C_k .
+\end{equation}
+Here $0\le k\le p$. We also have the first integral bound for $k=p+1$. The respective bounds for the spatial derivatives are $O(d^{-2})$, $O(d^{-1})$ and $O(d^{-2})$ on intervals of widths $O(d)$, $O(d)$ and $O(d^2)$. The first interval has $r=O(d)$.
+
+Iteration of \eqref{riem} is bounded by the exponential series with argument $\int_0^R r Q_0(r)\dd r$, by ordering the radial coordinates. Time derivatives satisfy the differentiated integral equations and \eqref{mass}. On the central cone the coefficient in the scaled integral equation is $d^2 q=O(d)$ in fixed scaled norms, giving the first assertion. A null derivative of \eqref{riem} is an integral along a segment, bounded by \eqref{mass}. A mixed null derivative is $qK$ at the point and gives the stated integral bound since $rQ_k(r)$ is bounded. A pure second null derivative has the bound
+\[
+            C_k\int_{u}^{r}(D_k(s)+Q_{k+1}(s))\dd s
+\]
+for the $u$ derivative, and similarly for $v$. Integration along $0\le u\le r$ gives \eqref{mass}. This proves the second assertion.
+
+\paragraph{High derivatives.}
+Fix $s\ge1$. Write $D_j$ for the combined $C^j$ norm of the source and end data in this paragraph only. For the kernel take $D_j=1$. If $D_0=0$ the Cauchy solution vanishes. Otherwise set
+\[
+ L=\max\{1,|q|_s^{1/s},(D_s/D_0)^{1/s}\}.
+\]
+Interpolation and $|q|_0=O(d^{-1})$ give $|q|_j\le C_{s,d}L^j$ and $D_j\le C_s D_0 L^j$ for $0\le j\le s$. We prove the bound $C_{s,d}D_0 L^j$ for each derivative of order $j$ of either solution. The point is to keep the power of $L$ equal to the derivative count.
+
+First consider time derivatives alone. The undifferentiated integral operators in \eqref{riem} and \eqref{free} have iterates bounded by
+\[
+ \frac{1}{n!}\left(C_R\int_0^R Q_0(r)\dd r\right)^n .
+\]
+Indeed the radii are ordered and each transverse section has bounded length. Thus solving either integral equation costs a uniform factor in the supremum norm. This proves the case $j=0$ since the free terms are bounded by $C_R D_0$. At order $j$ leave the term with all time derivatives on the unknown in the integral operator. Every other product has $i\ge1$ derivatives on $q$ and $j-i$ on the solution. Its bound by induction is $C_{s,d}L^i D_0L^{j-i}$. Translations commute with time derivatives, so the free terms satisfy the same bound. The uniform factor proves the induction. Differentiation follows also by difference quotients, since the same inverse bounds control the errors in the differentiated equations.
+
+Now induct on total order, and within each order on the number of spatial derivatives. For the kernel a pure null derivative of order $b\ge1$ differentiates the integrand in \eqref{riem} $b-1$ times along one segment. A mixed derivative uses $K_{uv}=q(u+v,\theta+\omega(u-v))K$. In both cases the total order on the product drops, even with additional time derivatives. For the Cauchy solution one radial derivative of the cone integral evaluates its integrand on the two edges. The free translates and integral use at most $j$ data derivatives. For two or more radial derivatives use the equation to replace two by two time derivatives and terms of lower total order. The product rule preserves the stated powers of $L$ throughout.
+
+Finally $D_0 L^s\le D_s+(1+|q|_s)D_0$. The composition $q=F_h'(W/r)$ satisfies \eqref{tame} by the calculus above, including the masks and scalings. Thus the induction adds no derivative loss.
+\end{proof}
+
+\subsection{An Abel calculation at an edge}\label{sec:abel}
+
+For a smooth profile $f$ supported in a compact subinterval of $(-1,1)$ use the trial control
+\begin{equation}\label{trial}
+               \ell=(\chi G_f)'',\qquad
+               G_f(v)=\int_{\R} f(v-w^2)\dd w ,
+\end{equation}
+where $\chi$ is supported strictly inside $(-1,1)$ and equals one on an open neighborhood of the profile support. This is the same $G_f$ as before. On bounded intervals $|G_f|_s\le C_s|f|_s$, and
+\begin{equation}\label{holder}
+                  \norm{G_f}_{C^{0,1/2}}\le C |f|_0 .
+\end{equation}
+For the latter integrate the difference of the two shifted inverse square root kernels, splitting at the new endpoint. Their $L^1$ difference is bounded by four times the square root of the shift.
+
+We use the following rule on a fixed bounded $z$ interval.
+Suppose that the smooth phase $\phi(z,\theta)$ has an interior critical point $z_*(\theta)$ and satisfies
+\[
+ \phi_{zz}(z,\theta)\le -c<0
+\]
+throughout the interval, uniformly in the parameters.
+Write $\mu(\theta)=\phi(z_*(\theta),\theta)$ for the maximum.
+Take a smooth amplitude $A$ supported uniformly away from the ends of the interval.
+Then
+\begin{equation}\label{edge}
+ \int A(z,\theta)(\chi G_f)'(\phi(z,\theta))\dd z
+ =\frac{\pi A(z_*,\theta)}{\sqrt{-\phi_{zz}(z_*,\theta)/2}}\,
+ f(\mu(\theta))+\text{remainder}.
+\end{equation}
+Here $\chi f=f$, so the displayed coefficient uses $A$ before multiplication by $\chi$.
+A term with $\chi G_f$ in place of its derivative consists entirely of remainder.
+For tame smooth coefficients and phases the remainder has the bound
+\begin{equation}\label{gain}
+                 C_{s,d}\big(|f|_{s-1}+(1+|X|_{s+l})|f|_0\big),\qquad s\ge1,
+\end{equation}
+with a fixed $l$. With uniformly bounded low derivatives and the stated uniform curvature bound the remainder is bounded in $C^1$ by $C|f|_0$.
+
+To see why the curvature condition matters, put $h=z-z_*$ and set
+\[
+ \xi=h\left(-\int_0^1(1-t)\phi_{zz}(z_*+th,\theta)\dd t\right)^{1/2}.
+\]
+Taylor's formula gives $\phi=\mu-\xi^2$.
+At $h=0$ the inverse Jacobian is $1/\sqrt{-\phi_{zz}/2}$.
+Elsewhere $2\xi\xi_z=-\phi_z$, with $|\phi_z|\ge c|h|$ and $|\xi|\le \sqrt{\|\phi_{zz}\|_\infty/2}|h|$.
+Thus $\xi_z$ stays uniformly positive on the whole interval.
+Nondegeneracy at the maximum alone would not exclude another stationary point away from it.
+Extend the transformed amplitudes, including the cutoffs, by zero.
+For an amplitude $B(\xi,\theta)$ the double integral with $G_f'$ becomes
+\[
+ \int_0^\infty D(\sigma,\theta) f'(\mu-\sigma)\dd\sigma,\qquad
+ D(\sigma,\theta)=\frac12\int_0^{2\pi}
+           B(\sqrt{\sigma}\cos\beta,\theta)\dd\beta .
+\]
+This is polar integration in $(\xi,w)$. Integrating by parts yields $\pi B(0,\theta) f(\mu)$ and an integral with $D_\sigma f$. For $G_f$ one has just the integral with $Df$. All integrals may be cut off at a fixed large $\sigma$ beyond the support of $f(\mu-\sigma)$. In a remainder integral transfer one $\theta$ derivative on $f$ to a $\sigma$ derivative of the coefficient, retaining the endpoint term. At most two $\sigma$ derivatives of $D$ are needed. These cost at most four additional $\xi$ derivatives, by evenness in $\sqrt{\sigma}$ and the formula for division by a coordinate. More explicitly, for a remaining coefficient $D_1$ equal to $D$ or $D_\sigma$, differentiation of the integral of $D_1 f(\mu-\sigma)$ gives
+\[
+ \mu' D_1(0,\theta) f(\mu)
+ +\int_0^\infty (\partial_\theta D_1+\mu'\partial_\sigma D_1)
+                f(\mu-\sigma)\dd\sigma .
+\]
+The other $s-1$ derivatives cost $s-1$ ordinary derivatives. This proves \eqref{gain} without any $2s$ requirement.
+
+We shall also use a volume version of the remainder estimate. For an integral of $A(\chi G_f)(\phi)$ where one integration coordinate $y$ has $|\phi_y|$ bounded below by a power of $d$ on the localized support, transfer a single time derivative by
+\[
+ \partial_\theta[(\chi G_f)(\phi)]=(\phi_\theta/\phi_y)\partial_y[(\chi G_f)(\phi)] .
+\]
+After integration by parts, including boundary terms, take $s-1$ more derivatives. This proves \eqref{gain}. The domains used below are independent of $\theta$. When two integrations by parts are needed first, choose the localizing cutoffs on open sets of nonvanishing derivative, before either integration.
+
+\section{A right inverse for the origin condition}\label{sec:param}
+
+We now compute the principal terms of \eqref{a0}--\eqref{a2} for \eqref{trial}. Different profiles $f_0,f_1$ and cutoffs may be used. All profile supports will lie in fixed compact subsets of $(-1,1)$.
+
+\subsection{The central interval}
+
+Define
+\[
+     \phi_0(y,\theta)=v_0(y,\theta+d\omega y),\qquad
+     \mu_0(\theta)=\max_{|y|\le M}\phi_0(y,\theta).
+\]
+It is strictly concave in $y$ by \eqref{phases} for small $d$. Its maximizer $y_0$ is $O(d)$, and $\mu_0$ is even and close to $\cos\theta$ in fixed low norms. We claim that
+\begin{equation}\label{central}
+             \A_0\ell_0=L_0 f_0+E_0 f_0,\qquad
+             L_0 f_0=\gamma_0(\theta) f_0(\mu_0(\theta)),
+\end{equation}
+where $\gamma_0$ is smooth, even and bounded away from zero. $E_0$ has \eqref{gain} and maps the uniform norm to $C^{0,1/2}$ uniformly in $d$.
+
+First prove the high estimates. Near $x=0$ on the support of $\chi(v_0)$ the time derivative of $v_0$ is separated from zero, since $\chi$ is supported away from $\pm1$. Localize to a small fixed such $x$ interval by an even cutoff equal to one near zero. Integrate twice in $y$ using the derivative $d\omega v_{0,\theta}$ of the argument in \eqref{a0}. For example, if $B$ denotes the amplitude including the cutoff and $\Phi$ the argument, the two integrations use the identity
+\[
+ \int B H''(\Phi)\dd y
+  =\left[\frac B{\Phi_y}H'(\Phi)
+   -\frac{\partial_y(B/\Phi_y)}{\Phi_y}H(\Phi)\right]_{\rm ends}
+   +\int\partial_y\!\left(\frac{\partial_y(B/\Phi_y)}{\Phi_y}\right)H(\Phi)\dd y ,
+\]
+with $H=\chi G_{f_0}$. The first boundary terms combine, using $K=1$ on the edges and evenness of $v_0$ in $x$, to give the integral of $(\chi G_{f_0})'(\phi_0(y,\theta))$ with signed amplitude
+\[
+                  \frac{y}{2d\omega v_{0,\theta}(y,\theta+d\omega y)}
+\]
+times the localization. The second edge terms have $\chi G_{f_0}$ and also combine smoothly on the signed interval. Indeed the boundary difference of $x B(x,y)$ at $y=\pm x$ becomes the integral of $y B(y,y)$ on the signed interval whenever $B$ is even in $x$. This applies also to $K_y$ by \eqref{riem}. Divisions here and below may be extended by cutoffs equal to one near the support of the differentiated function.
+
+Apply \eqref{edge} and the critical point equation $v_{0,x}+d\omega v_{0,\theta}=0$. This gives
+\begin{equation}\label{gamma0}
+        \gamma_0=
+    \frac{\pi}{\sqrt{-\phi_{0,yy}(y_0,\theta)/2}}\,
+    \frac{-1}{2(v_{0,x}/x)(y_0,\theta+d\omega y_0)} .
+\end{equation}
+This formula extends even at $y_0=0$ and tends to $\pi/(4b_0^{3/2})$. The remaining volume term satisfies \eqref{gain}. Outside the small $x$ interval put $y=x\eta$ and integrate twice in $x$ at fixed $\eta$, using $v_{0,x}+d\omega\eta v_{0,\theta}$ bounded away from zero. There are no end terms because of the localization and the mask. The volume estimate proves \eqref{gain} there as well.
+
+\paragraph{Uniform low estimate at the center.}
+The preceding proof spent powers of $1/d$. To obtain a uniform estimate, hold $y$ fixed and change $x^2$ to $v=v_0(x,\theta+d\omega y)$, which is strictly decreasing in $x^2$ with derivative near $-b_0$. In \eqref{a0} this gives
+\begin{equation}\label{central2}
+       \int_{-M}^M\int_{-5}^{\phi_0(y,\theta)}
+          J(v,y,\theta)(\chi G_{f_0})''(v)\dd v\dd y .
+\end{equation}
+Interpret the integral as zero when $\phi_0<-5$. On the relevant region $J=-K(dx,dy,\theta)/(4\partial_{x^2}v_0)$ at the inverse point. It has uniformly bounded derivatives of any fixed required low order, by Lemma \ref{kernelbounds} and evenness in $x$. To justify the latter at the cone edge, the derivative $(2x)^{-1}\partial_x$ on an even smooth function is an average of its second derivative. The same bounds hold in a full scaled rectangle by extending \eqref{riem} to signed null limits locally, where scaled $q$ is smooth and small after multiplication by $d^2$. Only finitely many such derivatives are taken here. The fixed lower bound $-5$ is allowed by increasing $M$.
+
+Two integrations by parts in $v$ give the first edge amplitude $J(\phi_0,y,\theta)$, the second $-J_v(\phi_0,y,\theta)$ and the remaining volume amplitude $J_{vv}$. The first yields exactly \eqref{gamma0} since $K=1$ and $\partial_{x^2}v_0=v_{0,x}/(2x)$ at the edge, the second a remainder by \eqref{edge}. The volume term has uniform $C^1$ bound by $C|f_0|_0$ by differentiating the upper limit and the coefficient at fixed $v$. This proves the claimed uniform estimate. This use of $x^2$ is confined to bounded order.
+
+
+\subsection{The shell and the transverse crossing}
+
+For $\epsilon=\pm1$, put
+\[
+ \phi_\epsilon(z,\theta)=v_1(z,\theta+\epsilon\omega(a+dz)),\qquad
+ \mu_\epsilon(\theta)=\max_{|z|\le M}\phi_\epsilon(z,\theta).
+\]
+These phases are strictly concave in $z$, with maximizers $z_\epsilon=O(d)$. The critical values are close in low norms to $\cos(\theta+\epsilon\alpha)$ and satisfy $\mu_-(\theta)=\mu_+(-\theta)$. We obtain
+\begin{equation}\label{shell}
+       (\A_1+\A_2)\ell_1=L_1 f_1+E_1 f_1,\qquad
+       L_1 f_1=\sum_{\epsilon=\pm1}\gamma_\epsilon(\theta) f_1(\mu_\epsilon(\theta)),
+\end{equation}
+where, on the preimage of the profile support, writing $r_\epsilon=a+dz_\epsilon$,
+\begin{equation}\label{gamma1}
+ \gamma_\epsilon=
+ \frac{\epsilon\pi r_\epsilon}
+ {2\omega\,v_{1,\theta}(z_\epsilon,\theta+\epsilon\omega r_\epsilon)
+          \sqrt{-\phi_{\epsilon,zz}(z_\epsilon,\theta)/2}}.
+\end{equation}
+They are bounded away from zero there and extend by smooth cutoffs respecting $\gamma_-(\theta)=\gamma_+(-\theta)$. The remainder $E_1$ satisfies \eqref{gain} and has uniformly bounded norm from $C^0$ to $C^{0,1/2}$.
+
+Indeed, near $z=0$ use an even cutoff as at the center. On the localized support $|\partial_y v_1(z,\theta+\omega y)|$ is bounded below. Two integrations by parts in $y$ leave first edge amplitudes $\epsilon r/(2\omega v_{1,\theta})$ at $y=\epsilon r$. The first and second edges are evaluated by \eqref{edge}. At the second edge the amplitude includes a first derivative $K_y$ on the characteristic. Uniform bounds on its derivatives \emph{along} that characteristic need care. On $y=r$ one has
+\[
+  K_y(r,r,\theta)=-\tfrac12\int_0^r q(s,\theta+\omega s)\dd s ,
+\]
+by \eqref{riem}, with the opposite sign and shift on the other edge. Its time derivatives are uniformly bounded by \eqref{mass}. Derivatives in $z$ of the evaluated integral act on the upper limit $a+dz$, where all required scaled derivatives of $q$ are bounded. Hence \eqref{edge} gives a uniform low remainder bound there. The volume term has coefficients bounded in $L^1(\dd z\dd y)$ uniformly in $\theta$, also for the time derivative, by Lemma \ref{kernelbounds}. Formula \eqref{holder} and bounded time derivatives of the argument give the $C^{0,1/2}$ estimate. The high bounds are precisely the volume estimate after \eqref{gain}.
+
+Off this small $z$ interval put $y=r\eta$. At fixed $\eta$, $v_1(z,\theta+\omega r\eta)$ has $z$ derivative bounded away from zero. The same is true on the entire transverse interval for $v_2$ since $Q'(c)\ne0$. Integrate twice in $z$ with no boundary terms. The derivatives of $K(r,r\eta,\theta)$ of order at most two appearing here have the same uniform integral bounds in $\eta$ by Lemma \ref{kernelbounds}, since $r$ stays away from zero and the factors $dr/dz$ are bounded. This gives the asserted two bounds again. The transverse crossing contributes no principal term.
+
+\subsection{Covering the circle}
+
+We describe a linear operation on a smooth even function $g$ that gives profiles with
+\begin{equation}\label{principal}
+                          L_0 f_0+L_1 f_1=g.
+\end{equation}
+Take small symmetric windows about $0$ and $\pi$. On each, $\mu_+$ is a diffeomorphism onto its image with derivative separated from zero. The images are disjoint and interior to $(-1,1)$ since $\sin\alpha\cos\alpha\ne0$. The other preimages of those images are away from both windows if the windows are small enough. This follows first for $\cos(\theta+\alpha)$, where the other centers are $-2\alpha,\pi-2\alpha$, and persists by low norm closeness. Fix smaller windows and an even smooth cutoff $\psi$ equal to one there, supported strictly in the original windows. On the two image intervals prescribe
+\[
+                     f_1(\mu_+(\theta))
+                       =\frac{\psi(\theta)g(\theta)}{2\gamma_+(\theta)}
+\]
+using the window inverses, and put $f_1=0$ elsewhere. The negative edge gives the reflected contribution, so $g-L_1 f_1$ is even and zero on the smaller windows. On the intervening part of $(0,\pi)$ the function $\mu_0$ is a diffeomorphism with derivative bounded away from zero if we stop inside those smaller windows. Define
+\[
+               f_0(\mu_0(\theta))=
+                     (g(\theta)-L_1 f_1(\theta))/\gamma_0(\theta)
+\]
+there and extend by zero. No other part of the circle gives conflicting values, by evenness and closeness to cosine (one can also use $\mu_0''$ near the two endpoints). The window choices leave fixed positive margins to the ends of the field interval for both supports. Thus all trial cutoffs $\chi$ in \eqref{trial} can be fixed in advance. These prescriptions are uniformly bounded on $C^0$ and satisfy
+\[
+        |f_i|_s\le C_{s,d}\big(|g|_s+(1+|X|_{s+l})|g|_0\big).
+\]
+This follows by the one-dimensional inverse and composition estimates, including the finite number of derivatives used to construct critical values and amplitudes. In particular no inverse at a turning point occurs.
+
+\subsection{Removing the remainder}
+
+\begin{prop}\label{right}
+There is a linear right inverse for $\A$ on smooth even functions with
+\begin{equation}\label{rightnorm}
+        |\A^{\rm right}g|_s\le C_{s,d}\big(|g|_{s+l}+
+                            (1+|X|_{s+l})|g|_0\big)
+\end{equation}
+for a fixed $l$, for all sufficiently small $d$ and all $X$ in \eqref{ball}.
+\end{prop}
+
+\begin{proof}
+Let $\B g$ be the controls \eqref{trial} from \eqref{principal}. Then
+\[
+              \A\B=1+\E,\qquad \norm{\E g}_{C^{0,1/2}}\le C |g|_0,
+ \qquad |\E g|_s\le C_{s,d}(|g|_{s-1}+(1+|X|_{s+l})|g|_0).
+\]
+The last bound is for $s\ge1$. Only the remainders are estimated there. The operator $\B$ has \eqref{rightnorm} with a fixed loss by \eqref{trial}. We give a finite-dimensional correction since compactness alone would not imply surjectivity.
+
+Let $\Pi_N$ be the Fej\'er mean of degree $N$ on the circle. It has uniform operator norm one and approximates bounded $C^{0,1/2}$ sets uniformly, by the positive approximate identity formula. Choose $N$ fixed so that $\norm{(1-\Pi_N)\E}_{0\to0}<1/4$ throughout the neighborhood. On even polynomials of degree at most $N$, let $P_N$ be a fixed right inverse of $\A_*$ from \eqref{limitA} in the central component, zero in the shell component. One can extend the finitely many Chebyshev polynomials by a common cutoff. For each fixed control in its range, \eqref{a0}, \eqref{phases} and Lemma \ref{kernelbounds} give convergence of $\A_0$ to \eqref{limitA} uniformly in $\theta$ and in \eqref{ball}. Thus for $d$ sufficiently small
+\[
+ \A(\B-P_N\Pi_N\E)=1+\K,\qquad
+ \K=(1-\Pi_N)\E+(1-\A P_N)\Pi_N\E,\qquad \norm{\K}_{0\to0}<1/2 .
+\]
+The uniform low constants may be fixed before the choice of the final truncation order by bounding the scaled profiles in fixed neighborhoods of their limiting functions and $h_0/d$ in a fixed neighborhood of its first coefficient. Smaller $d$ can depend on the order.
+
+The operator $\K$ still satisfies \eqref{gain}, since the fixed smooth inputs to $\A P_N$ need only the direct estimate from \eqref{a0}. Invert $1+\K$ by the geometric series. It converges in every smooth norm on smooth data. Indeed for fixed $X,d$, $\K$ maps the norm of order $s-1$ to order $s$, so apply $\K^s$ to the tail of the uniformly convergent series, or use the bound first on finite sums. For $w=(1+\K)^{-1}g$ use $|w|_0\le2|g|_0$ and $w=g-\K w$ inductively to get
+\[
+                 |w|_s\le C_{s,d}(|g|_s+(1+|X|_{s+l})|g|_0).
+\]
+In this induction the high-coefficient term always multiplies the uniform norm, so the loss does not accumulate. Composing with $\B-P_N\Pi_N\E$ proves \eqref{rightnorm}.
+\end{proof}
+
+\begin{prop}\label{fullright}
+The derivative $D\F_d(X)$ has a linear right inverse $\mathcal R_X$. For a sufficiently large fixed integer $l$ we have on \eqref{ball}
+\begin{align}
+ |\F_d(X)|_s&\le C_{s,d}(1+|X|_{s+l}),\label{Fbound}\\
+ |\mathcal R_X Y|_s&\le C_{s,d}(|Y|_{s+l}+(1+|X|_{s+l})|Y|_l).\label{Rbound}
+\end{align}
+In any fixed norm $s$, when $|X|_{s+l}$ is polynomially bounded in $1/d$, the first and second derivatives of $\F_d$ are bounded by powers of $1/d$ times the products of the variation norms of order $s+l$.
+\end{prop}
+
+\begin{proof}
+For prescribed $Y=(g,g_0,g_1)$ first solve $(\LL-q)Z_b=g$ inwards from the two prescribed data, ignoring parity at zero. Take $\ell=\A^{\rm right}(-d^{-3}Z_b(0,\cdot))$ and add the solution with zero end data and source \eqref{sources}. Then $Z(0,\cdot)=0$. Since $q$ is even and the total source odd in $r$, solving through zero gives an odd smooth solution by uniqueness, or recursively by the equation for the even jets. The pair $(Z,\ell)$ has exactly the required image. The estimates follow from Lemma \ref{kernelbounds}, Proposition \ref{right}, \eqref{force} and \eqref{map}. In composing the linear bounds, the low norms of intermediate data use only a fixed number of low coefficient norms. The last assertion follows by differentiating \eqref{map} twice, using $W/r=\int_0^1 W_r(\tau r,\theta)\dd\tau$.
+
+For precision about the choice of indices, the preliminary operations in these estimates have fixed order. They are division by $r$, one force derivative, the null integral, up to three integrations by parts in a volume, the implicit critical point and its quadratic factorization, up to four extra derivatives in the polar formula, the window inversions, and two derivatives in \eqref{trial}. The variable order inductions for the wave equation and the geometric inverse introduce no increasing preliminary order. First take $l$ larger than the sum of the fixed losses in the finite compositions, increasing it to cover the low norms in \eqref{Rbound}. Choose $B$ larger still to cover all fixed coefficient norms needed in these operations and the uniform low bounds. In particular \eqref{phases} up to any of those fixed orders follows by taking $B$ more than that order plus four. This order of choices is possible because the high estimates never use the squared-radius change in \eqref{central2}.
+\end{proof}
+
+
+\section{Convergence with a fixed loss of derivatives}\label{sec:nash}
+
+We include the smoothing argument because a surjective derivative at a single approximate solution would not suffice. No differentiability of the choice of right inverse is required.
+
+\begin{lemma}\label{iteration}
+For all sufficiently small $d>0$, with the truncation order chosen high enough, \eqref{map} has a smooth zero in \eqref{ball}.
+\end{lemma}
+
+\begin{proof}
+On the spaces of unknowns take linear smoothing operators $S_T$, $T\ge1$, with
+\begin{equation}\label{smooth}
+ |S_T z|_{s+k}\le C_{s,k}T^k|z|_s,\qquad
+ |(1-S_T)z|_s\le C_{s,k} T^{-k}|z|_{s+k}.
+\end{equation}
+To construct them, extend across the ends of each interval by Seeley's extension \cite{Seeley}, cut off and convolve with a rescaled Schwartz kernel whose Fourier transform is smooth, compactly supported and equal to one near zero. Use periodic convolution in time and symmetrize the result for the prescribed parities. The extension is bounded at each integer order, also with time derivatives, by the summability of the absolute extension coefficients times every fixed power of the dilation factors. The first inequality follows by differentiation, the second by Taylor's formula and vanishing moments.
+
+Increase $B$ if necessary so $B>4l+4$. Set $m_0=B$, $\lambda=3/2$, $T_j=T_0^{\lambda^j}$, $T_0=d^{-P_0}$ with $P_0$ to be fixed. With $X_0=X_*$ iterate
+\begin{equation}\label{iter}
+  Y_j=\F_d(X_j),\quad Z_j=-\mathcal R_{X_j}Y_j,\quad
+  H_j=S_{T_j}Z_j,\qquad X_{j+1}=X_j+H_j .
+\end{equation}
+We first give estimates valid as long as the applied inverses are in the ball. By \eqref{Fbound}--\eqref{Rbound} and the polynomial bound for $|Y_j|_l$ there,
+\[
+ |Z_j|_s\le C_{s,d}(1+|X_j|_{s+2l}),\qquad
+ 1+|X_{j+1}|_s\le C_{s,d} T_j^{2l}(1+|X_j|_s)\quad (s\ge 2l).
+\]
+Hence with $b=4l+4$,
+\begin{equation}\label{growth}
+             1+|X_j|_s+|Y_j|_s+|Z_j|_s\le D_{s,d} T_j^b .
+\end{equation}
+Indeed the exponent from $\prod_{i<j} T_i^{2l}$ is at most $4l$ relative to $T_j$. For each fixed $d,s$, any constant to the power $j$ is bounded by a constant times $T_j^2$. The important uniform version is that for any \emph{finite} list of $s$ the constants in \eqref{growth} can be taken at most $T_j$ by taking $P_0$ sufficiently large and $d$ small. To see this, first enlarge the list by $2l$ to bound $Y,Z$ from $X$. Absorb $1+|X_*|_s$ and each fixed polynomial constant into $T_0$ using Lemma \ref{approx}, with room to spare. In the product estimate the exponent from $T_0^j$ is $j/\lambda^j\le 2$, leaving the stated slack. For $s<2l$ use monotonicity. The required $P_0$ depends on polynomial exponents, independent of the order used to make the initial residual small.
+
+For the low order induction, $a$ denotes a decay exponent, not the shell radius. Fix $a=100$. Choose an integer $k$ so large that
+\[
+       k>b+3a+10,\qquad
+       (l+1)(b+1+a)/k<a/20 .
+\]
+Use the finite version of \eqref{growth} through $m_0+l+k$ and all orders needed to infer it. Increase $P_0$ to absorb each of the finitely many constants in the following estimates, including the derivative bounds through $m_0$ and the low coefficient $1+|X_j|_{m_0+l}$ when it occurs in \eqref{Rbound}. For this last absorption we use closeness to $X_*$ in norm $m_0+l$, maintained below by summing the increments in that norm. More explicitly we keep $|X_j-X_*|_{m_0+l}\le d^B/2$, which implies the ball condition and bounds that coefficient by $1+C d^{-m_0-l-3}$. Take $P_0$ so all fixed products of polynomial constants in each of the next three inequalities cost at most $T_j$ and $T_0^{-0.8a}<d^B/8$. Now choose the truncation order for $|Y_0|_{m_0}\le T_0^{-a}$ by Lemma \ref{approx}. The constants depending on this fixed order are absorbed by reducing $d$.
+
+Suppose $|Y_j|_{m_0}\le T_j^{-a}$. Interpolation with \eqref{growth} gives $|Y_j|_{m_0+l}\le C T_j^{-0.95a}$. Using \eqref{Rbound}, then interpolating $Z_j$ between $m_0$ and $m_0+k$, gives, for small $d$,
+\[
+ |Z_j|_{m_0}\le T_j^{-0.93a},\qquad
+ |H_j|_{m_0+l}\le C|Z_j|_{m_0+l}\le T_j^{-0.85a}.
+\]
+Thus the sum of these increments maintains the asserted stronger closeness and all line segments used in Taylor's formula are in the ball. The right inverse identity cancels the unsmoothed first variation. By \eqref{smooth}, \eqref{growth} and the first and second derivative bounds,
+\[
+ |Y_{j+1}|_{m_0}\le T_j\big(T_j^{-k+b+1}+T_j^{-1.70a}\big)
+                 \le T_j^{-1.5a}=T_{j+1}^{-a}.
+\]
+This closes the induction.
+
+Finally fix $d$. We explain why the limit is smooth, even though only finitely many orders were used to start the iteration. If $|Y_j|_{m_0}=O(T_j^{-A})$ for $A\ge a$, interpolation with \eqref{growth} at arbitrarily high fixed order gives $|Y_j|_{m_0+l}=O(T_j^{-A+\delta})$ for any $\delta>0$. Equation \eqref{Rbound} gives the same bound for $|Z_j|_{m_0}$. Interpolating once more gives $|H_j|_{m_0+l}=O(T_j^{-A+2\delta})$. The smoothing error at order $m_0+l$ decays faster than any fixed power by \eqref{growth} and \eqref{smooth}. Taylor's formula therefore improves $A$ to $(2A-4\delta)/\lambda$, for example at least $6A/5$ with $\delta=A/40$. Repeating and interpolating shows summability of $H_j$ at every fixed order. The limit is smooth and has zero residual by continuity.
+\end{proof}
+
+\section{Proof of Theorem \ref{main}}\label{sec:finish}
+
+First work in units where the desired frequencies satisfy \eqref{smallfreq}. For one seed Lemma \ref{iteration} and \eqref{map} give an actual radial solution of the equation with force $F_h$. Its linear exterior is \eqref{tail}, with nonzero coefficients by uniqueness of the radial static and mode equations at any positive radius. In particular the fundamental oscillation cannot disappear in the limit of the iteration, and its nonzero exterior coefficient proves minimality of the period. Absolute convergence of the energy and smooth exponential decay of every derivative follow from the exterior formula.
+
+For all the seeds of Lemma \ref{many}, proceed in order of increasing $C_j$. At each step retain the previous force changes and readjust the next seed's own tuning parameter and initial amplitude as in Lemma \ref{many} before applying Lemma \ref{iteration}. Their persistence neighborhoods can be fixed at the start, taking all changes cumulatively small. Indeed the force perturbation is $O(d)$ in the uniform norm and supported within $O(d^2)$ of the four specified levels. The levels of subsequent seeds remain in the preassigned neighborhoods by the continuity in Lemma \ref{many}. The strict separations ensure every later change is outside the entire range of every earlier solution, since $U=Q+O(d^2)$ uniformly by Lemma \ref{approx} and \eqref{ball}. The earlier solutions are therefore unchanged. The later tuning supports also lie strictly above all earlier absolute ranges. After finitely many steps integrate the common odd force from zero.
+
+For arbitrary prescribed $\omega_i$ take $\kappa$ sufficiently large that the frequencies $\omega_i/\kappa$ meet the inequalities in \eqref{smallfreq}, avoiding the countable exceptional set of $\kappa$ giving a rational $\sqrt{1+(\omega_i/\kappa)^2}$ for any $i$. Use the preceding construction with mass $m/\kappa$ and those reduced frequencies. The fields $u(\kappa t,\kappa x)$ have the requested frequencies and mass $m$ for the potential multiplied by $\kappa^2$. Finally cut its derivative smoothly and oddly to $u$ outside the total field range and integrate again from zero. All the fields and their exterior formulas are preserved with the corresponding rescaling of constants. In the following checks we use the original construction units.
+
+\paragraph{Energy.}
+For any such periodic localized field let $T,G,H$ be the period averages of the space integrals of $u_t^2/2,|\nabla u|^2/2,V(u)$. The action per period divided by period, under $u(t,x)\mapsto u(t,x/\lambda)$, is $\lambda^3(T-H)-\lambda G$. Stationarity at one follows by integration by parts using periodicity and exponential decay. Thus $3(T-H)=G$. Energy conservation follows from multiplication by $u_t$ and integration, and the energy is $T+G+H=2T+2G/3>0$. The auxiliary static identity also shows that $V$ remains negative somewhere, since the first seed has strictly negative integrated potential and its potential values change uniformly by arbitrarily little on the bounded field range, with no change near zero.
+
+\paragraph{Infinitely many excited harmonics.}
+Let $\eta_*>0$ be the maximal half-width of the interval about zero where the force equals $m^2u$. For the auxiliary $F_m$ it is less than $1$, and all later changes leave the force near this interval unchanged (the chosen levels tend to infinity with $m$). In the outermost linear arc the static profile reaches $-\eta_*$ with strictly positive derivative as $r$ increases. The decaying mode has nonzero value there. At this fixed radius the constructed field is $Q+d^2P\cos\theta+O(d^4)$ by the exterior construction and the small correction. Hence its time values include an open interval on either side of $-\eta_*$. If only finitely many harmonics occurred globally, then at this radius $F_h(U)-m^2 U$ would be a trigonometric polynomial, by the equation including the spatial derivatives. It vanishes on an open time interval and is nonzero somewhere by maximality of $\eta_*$ and oddness. This contradiction proves the assertion. In particular there are excited frequencies above every fixed threshold. This completes the proof. \hfill$\square$
+
+
+\section{Instability and solutions approaching a breather}\label{sec:dynamics}
+
+The estimates needed here are in the physical energy space. We give the details because convergence of the force in the uniform norm does not imply convergence of its derivative in that norm.
+
+\begin{theorem}\label{dynamic}
+The breathers in Theorem \ref{main} can all be chosen orbitally unstable in $H^1_{\rm rad}\times L^2_{\rm rad}$, with respect to time shifts. Each has a real radial Floquet multiplier larger than one. For each there are also distinct nonperiodic global finite-energy solutions converging exponentially to that breather as $t\to+\infty$ in the energy space.
+
+Neither the breathers nor these converging solutions admit an asymptotic decomposition in the energy norm into a free massive wave and a finite sum of fixed traveling profiles, including stationary profiles.
+\end{theorem}
+
+\begin{proof}
+We work before the final change of units. All later force changes vanish in a neighborhood of the entire field range for each completed solution. They leave its linearized equation unchanged. Write $T=2\pi/\omega$, $U_d(t,r)$ for the breather, $F$ for its seed force and $F_h$ for the modified force. The pair $Q,P$ and $T$ are fixed as $d$ decreases. For a radial variation $v$ use $w=rv$, with zero trace at $r=0$. Up to the factor $4\pi$ the energy norm is equivalent to the norm on
+\[
+             \mathcal H=H^1_0(0,\infty)\times L^2(0,\infty).
+\]
+Indeed $\int_0^\infty|(rv)'|^2\dd r=\int_0^\infty r^2|v'|^2\dd r$ by integration by parts and density. The two linearized equations have potentials
+\[
+ q_*(r)=F'(Q(r)),\qquad q_d(t,r)=F_h'(U_d(t,r)).
+\]
+By \eqref{force}, \eqref{ball} and Lemma \ref{approx}, there are constants independent of small $d$ such that
+\begin{equation}\label{spike}
+       |q_d-q_*|\le C d^{-1}{\bf1}_{[0,Md]}(r)+o(1)
+\end{equation}
+uniformly in $t$. Indeed the shell term has size $O(|h_1|_1)$, and the unmodified force derivative is smooth on the bounded field range.
+
+\paragraph{Operator norm convergence.}
+The equation is $w_{tt}-w_{rr}+q w=0$. The spatial multiplier on the right of \eqref{spike} is uniformly bounded from $H^1_0$ to $L^2$ by $|w(r)|\le\sqrt r\,\norm{w'}_2$. Thus energy estimates on $[-T,T]$, or Duhamel's formula using the mass-one group and Gronwall's inequality, give uniform bounds for both evolutions, including a bound by $C_T\norm{g}_{L^1_t L^2_r}$ for zero data with source $g$.
+
+For a solution $w_*$ of the static equation we have for $0<b<1$
+\[
+       \int_0^T\int_0^b |\partial_r w_*|^2\dd r\dd t
+               \le C_T b\,\norm{(w_*,\partial_t w_*)(0)}_{\mathcal H}^2 .
+\]
+To verify it, extend oddly to the line, using even $q_*$. The spatial derivative of the free one-dimensional d'Alembert solution is a sum of translates of the initial derivative and velocity. The $L^2$ norm in time at each fixed $r$ is bounded by their spatial $L^2$ norms. For the source $-q_*w_*$ the differentiated integral is a sum of integrals of translates along the two characteristics. Minkowski's inequality gives the same estimate with the $L^1_tL^2_r$ norm of the source, bounded by the static evolution estimate. Integrating in $r$ proves the display, first on smooth data and then by density.
+
+Using $\int_0^b |w_*|^2\le b^2\int_0^b|\partial_r w_*|^2$ at each time with $b=Md$, \eqref{spike} gives
+\[
+ \norm{(q_d-q_*)w_*}_{L^1_tL^2_r}
+             \le (C_T\sqrt d+o(1))\norm{(w_*,\partial_t w_*)(0)}_{\mathcal H}.
+\]
+The difference of the two solutions with common data solves the $q_d$ equation with this source up to sign. Thus the period maps converge in operator norm. A uniform bound for the multiplier alone would not have given this conclusion.
+
+\paragraph{An isolated growing direction.}
+The Dirichlet operator $L=-\partial_r^2+q_*$ on the half-line is self-adjoint and $q_*=m^2$ outside a compact interval. It has a negative eigenvalue. Indeed for the static energy under $Q(x/\tau)$ the value is $\tau G+\tau^3 H$ where $G=\int |\nabla Q|^2/2>0$ and $H=\int\int_0^{Q(x)}F(v)\dd v\dd x=-G/3$. Its second derivative at one is $-2G$. By stationarity this is the Hessian applied twice to $-rQ'$, an admissible radial variation. The essential spectrum is $[m^2,\infty)$ by compactness of multiplication by the compactly supported potential difference from the resolvent domain to $L^2$ (Rellich compactness and Weyl's theorem). The bottom eigenvalue $-\gamma^2$ is simple by uniqueness from the Dirichlet data and initial slope. There are only finitely many eigenvalues at or below zero since $m>0$.
+
+The static period map has a simple isolated eigenvalue $e^{\gamma T}>1$ of strictly largest modulus. In fact on each negative eigenspace the temporal exponents are the two signed square roots of the negative eigenvalue's absolute value. A zero mode gives at most linear growth, and the evolution on the positive spectral subspace is uniformly bounded by the conserved positive quadratic energy, equivalent there to the energy norm by the spectral gap and boundedness of $q_*$. By the resolvent Neumann series and the contour projection around $e^{\gamma T}$, the nearby period map has a simple real eigenvalue $\Lambda>1$ of strictly largest modulus. More explicitly, choose an intermediate circle centered at zero between the remaining spectral radii and $e^{\gamma T}$, and a small disjoint circle around $e^{\gamma T}$. On the compact exterior of the two disks up to a common operator norm bound the resolvent persists. The small-circle projection converges in norm and retains rank one. Reality follows from conjugation symmetry. Choose $d$ this small at each step of the finite construction. Time reversal conjugates the forward and backward linear period maps since the field is even in time.
+
+\paragraph{A nonlinear orbit.}
+The final equation is globally well posed in the energy space for positive and negative times. Its force vanishes at zero and has bounded first and second derivative, so Duhamel's formula with the free massive group gives a contraction on short intervals and a linear Gronwall bound on finite intervals. The nonlinear time maps are $C^{1,1}$ on bounded sets. Indeed the remainder after linearizing the force is bounded in $L^2$ by $C\norm{v}_{L^4}^2\le C'\norm{v}_{H^1}^2$, and the derivative difference has the corresponding Lipschitz bound by H\"older and $H^1\hookrightarrow L^4$. Applying the same Duhamel estimate to solution differences and their variations gives these bounds for fixed times. This also identifies the derivative with the linear evolution above.
+
+Use the \emph{backward} time-$T$ map at the breather's phase-zero data, translated to fix zero. In real linear coordinates on the growing line and its invariant complement it is
+\[
+             (x,y)\longmapsto (\Lambda x,B y)+N(x,y),
+\]
+where $N=(N_1,N_2)$ vanishes to second order, its Lipschitz constant on a ball of radius $\delta$ is $O(\delta)$, and the spectral radius of $B$ is less than $\Lambda$. Fix $1<\sigma<\Lambda$ larger than this radius and choose $\rho<\sigma$ with $\norm{B^j}\le C\rho^j$ by the spectral radius formula. For small real $\eta$ solve on sequences $z_j=(x_j,y_j)$, $j\ge0$, the equations
+\begin{align*}
+ x_j&=\Lambda^{-j}\eta-
+        \sum_{k=1}^j\Lambda^{k-1-j}N_1(z_k),\\
+ y_j&=\sum_{k=j+1}^\infty B^{k-1-j}N_2(z_k).
+\end{align*}
+In the norm $\sup_j\sigma^j\norm{z_j}$ the two sum operators on sequences of nonlinearities are bounded by the geometric series with ratios $\sigma/\Lambda$ and $\rho/\sigma$. Thus the displayed map is contractive on a sufficiently small ball and preserves it for small $|\eta|$. Subtraction of consecutive formulas gives exactly that the backward map takes $z_{j+1}$ to $z_j$. In particular $x_0=\eta$ and the solutions with $\eta\ne0$ converge to the breather in forward time, exponentially also between periods by finite-time Lipschitz dependence. They cannot be periodic. Indeed for a period $T'$ there would be unbounded integers $k$ with $kT'$ approaching zero modulo $T$. Taking the limit at those times would force the phase-zero data to coincide.
+
+The data at $z_0$ have positive distance from the compact time-shift orbit of the breather, since no point of that orbit except the reference point can converge to the reference point at integer periods. Start instead at $z_j$ and evolve backwards for $jT$. This proves instability in backward time. Reversal of velocities preserves the reference orbit and fixes its phase-zero data, giving forward orbital instability.
+
+\paragraph{The obstruction to resolution into traveling profiles.}
+For clarity, the excluded asymptotic formula has error tending to zero as $t\to+\infty$ in $H^1\times L^2$ and consists of a free mass-$m$ solution plus finitely many terms
+\[
+        \big(Q_\nu(x-v_\nu t-b_\nu),-v_\nu\cdot\nabla Q_\nu(x-v_\nu t-b_\nu)\big),
+                      \qquad Q_\nu\in H^1(\R^3).
+\]
+A nonzero velocity carries the entire local $L^2$ norm of that term's time derivative out of every fixed ball in the limit. A stationary term has zero time derivative. The free wave's time derivative tends to zero locally in $L^2$ by approximating the data in energy by smooth Fourier data supported on compact annuli away from zero. For those data integrate by parts in frequency using the nonzero gradient of $\sqrt{m^2+|\xi|^2}$ on the support for bounded $x$ and large $t$. Unitarity in the massive energy norm controls the approximation error. But at a phase with $\sin(\omega t)=1$, repeated every period, \eqref{tail} gives a fixed positive velocity norm on a bounded exterior annulus. The converging solutions have the same positive limit there. This contradicts the proposed asymptotic formula.
+\end{proof}
+\section*{Further remarks}
+
+Each harmonic of index at least two has compact spatial support. Individual Fourier modes need not satisfy a homogeneous radial equation inside the ball, since the other modes supply a source. For example let $N(u)=m^2u-V'(u)$ and use subscript $k$ for a temporal Fourier coefficient of a solution. Whenever $k\omega>m$, put $\xi_k=\sqrt{k^2\omega^2-m^2}$. Then
+\[
+                  \int_0^R r N(u)_k(r)\sin(\xi_k r)\dd r=0 .
+\]
+Indeed $-(ru_k)''-\xi_k^2ru_k=rN(u)_k$, and integration against the sine uses both zero data at $R$ and regularity at zero. This is a direct check of the radiation conditions. The proof obtains them simultaneously by matching at the origin. It makes no claim that they persist under a generic perturbation of the potential.
+
+\section*{Acknowledgments}
+This work was produced with material assistance from Beyond, a research system operated by Nth Research Collective.
+Beyond assisted with the literature search, the development and checking of the proofs, and the text.
+The author accepts full responsibility for all mathematical claims and proofs.
+
+\begin{thebibliography}{99}
+\bibitem{Blank} C. Blank, M. Chirilus-Bruckner, V. Lescarret and G. Schneider,
+\href{https://doi.org/10.1007/s00220-011-1191-3}{Breather solutions in periodic media}, Commun. Math. Phys. \textbf{302} (2011), 815--841.
+\bibitem{HR} A. Hirsch and W. Reichel,
+\href{https://arxiv.org/abs/1709.08443}{Real-valued, time-periodic localized weak solutions for a semilinear wave equation with periodic potentials}, arXiv:1709.08443 (2017).
+\bibitem{HOR} J. Henninger, S. Ohrem and W. Reichel,
+\href{https://arxiv.org/abs/2505.13336}{Breather solutions for semilinear wave equations}, arXiv:2505.13336 (2025).
+\bibitem{PR} M. Plum and W. Reichel,
+\href{https://arxiv.org/abs/1610.09203}{A breather construction for a semilinear curl-curl wave equation with radially symmetric coefficients}, arXiv:1610.09203 (2016).
+\bibitem{CG} D. Cyncynates and T. Giurgica-Tiron,
+\href{https://doi.org/10.1103/PhysRevD.103.116011}{Structure of the oscillon: The dynamics of attractive self-interaction},
+Phys. Rev. D \textbf{103} (2021), 116011.
+\bibitem{Ibe} M. Ibe, M. Kawasaki, W. Nakano and E. Sonomoto,
+\href{https://doi.org/10.1103/PhysRevD.100.125021}{Fragileness of exact $I$-ball/oscillon},
+Phys. Rev. D \textbf{100} (2019), 125021.
+\bibitem{KM} V. A. Koutvitsky and E. M. Maslov,
+\href{https://doi.org/10.1063/1.2167918}{Instability of coherent states of a real scalar field},
+J. Math. Phys. \textbf{47} (2006), 022302.
+\bibitem{Man} R. Mandel,
+\href{https://doi.org/10.1007/s42985-021-00084-w}{A uniqueness result for the Sine-Gordon breather},
+Partial Differ. Equ. Appl. \textbf{2} (2021), 26.
+\bibitem{MS} R. Mandel and D. Scheider,
+\emph{Variational methods for breather solutions of nonlinear wave equations}, arXiv:2009.02028.
+\bibitem{Sch} D. Scheider,
+\href{https://doi.org/10.1088/1361-6544/abb78b}{Breather solutions of the cubic Klein--Gordon equation},
+Nonlinearity \textbf{33} (2020), 7140--7166.
+\bibitem{Seeley} R. T. Seeley,
+\href{https://doi.org/10.1090/S0002-9939-1964-0165392-8}{Extension of $C^\infty$ functions defined in a half space},
+Proc. Amer. Math. Soc. \textbf{15} (1964), 625--626.
+\bibitem{Soffer} A. Soffer,
+\href{https://doi.org/10.1186/s13662-024-03831-6}{A new paradigm for scattering theory of linear and nonlinear waves: review and open problems},
+Adv. Contin. Discrete Models \textbf{2024} (2024), 34, \S14.1.
+\end{thebibliography}
+\end{document}
