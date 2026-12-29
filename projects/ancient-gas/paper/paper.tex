@@ -1,0 +1,2493 @@
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage{amssymb,mathtools,microtype}
+\setlength{\emergencystretch}{2em}
+\usepackage[hidelinks,pdftitle={Villani's eternal solution problem for the homogeneous Boltzmann equation for Maxwell molecules}]{hyperref}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\M}{\mathcal M}
+\newcommand{\PP}{\mathbb P}
+\title[The eternal solution problem for Maxwell molecules]{Villani's eternal solution problem for the homogeneous Boltzmann equation for Maxwell molecules}
+\date{December 29, 2026}
+\renewcommand{\paragraph}[1]{\par\smallskip\noindent\textbf{#1}\enspace\ignorespaces}
+% NTH FRONT BEGIN (shared by every paper; do not edit in a paper)
+\makeatletter
+\@ifclassloaded{amsart}{%
+  \author{Ian D'Ambrosio}
+  \let\nth@setauthors\@setauthors
+  \def\@setauthors{\nth@setauthors
+    {\par\nobreak\smallskip\centering\normalfont\small Nth Research Collective\par}}
+}{%
+  \author{Ian D'Ambrosio\\ Nth Research Collective}
+}
+\AtBeginDocument{\@ifpackageloaded{hyperref}{\hypersetup{pdfauthor={Ian D'Ambrosio}}}{}}
+\makeatother
+% NTH FRONT END
+\begin{document}
+\begin{abstract}
+Every nonnegative ancient solution of the spatially homogeneous Boltzmann
+equation for Maxwell molecules with finite mass and energy is stationary.
+At positive mass it is a Maxwellian or a point mass.
+This answers Villani's 2002 question for Maxwell molecules in dimensions
+$d\ge2$, for angular measures with finite second angular moment and
+nonzero deflection rate. We allow measure solutions and require no angular cutoff.
+
+We also approximate the entire velocity law at large times in quadratic
+Wasserstein distance, uniformly over initial laws of fixed mass, momentum
+and energy. We follow a unit of energy through collisions with partners
+at rest. Its speed determines the temperature of the Gaussian part of
+the approximation. Its direction and speed together describe the remaining
+fast particles.
+
+For entropy solutions we extend rigidity to noncutoff soft and hard
+Boltzmann potentials and to the Landau equation with soft potentials
+of exponent $-g$, $0<g<4$, including Coulomb interactions.
+We require the entropy inequality from almost every starting time to
+every later time. We do not prove existence for hard potentials.
+For soft interactions of exponent $-g$, $0<g<4$,
+we propagate moments uniformly in time. Under a fixed moment bound of
+order $2+q$, $q>0$, we determine the sharp worst-case coefficients of
+$t^{-q/g}$ for relative entropy and squared quadratic Wasserstein distance.
+\end{abstract}
+\maketitle
+
+\section{The eternal solution problem}
+Can a homogeneous gas outside equilibrium have an infinite past?
+An answer for a fixed initial gas does not suffice. To observe the same
+gas today after a longer evolution, we have to start from a different law.
+That law can put nearly all its energy at arbitrarily high speeds.
+
+Villani states the proposed conclusion in his 2002 review
+\cite[p.~45 of the author version]{Vhand}:
+\begin{quote}
+let $f=f(t,v)$ be a solution of the Boltzmann equation for $v\in\mathbb R^N$,
+$t\in\mathbb R$, with finite kinetic energy. Then $f$ is a Maxwellian,
+stationary distribution.
+\end{quote}
+The English translation describes his thesis work as follows \cite[\S6.8]{Vtime}:
+\begin{quote}
+The first is the classification of eternal solutions of Boltzmann's
+equation : I tried to in my doctoral thesis that, at least for the
+spatially homogeneous Boltzmann equation with Maxwellian molecules,
+there do not exist eternal solutions with finite energy.
+\end{quote}
+The translation drops a verb. Villani says that he had tried to show
+this in his thesis (``j'avais tent\'e de montrer'', French version,
+\href{https://seminaire-poincare.pages.math.cnrs.fr/villani.pdf}{\S6.9}). He obtained partial
+results, but the question remained open: ``the conjecture is still viable''
+\cite[\S6.8]{Vtime}.
+Stationary Maxwellians themselves exist for all time. We take the earlier
+formulation, with its equilibrium exception, as the question.
+We require nonnegativity. We only need the solution on a past half-line.
+
+\subsection*{Where the energy goes}
+Fix a unit vector $e$ and let $R>1$. The probability law
+\[
+ F^R=(1-R^{-2})\delta_0+\frac{\delta_{Re}+\delta_{-Re}}{2R^2}
+\]
+has mean zero and mean squared speed one. It converges weakly to $\delta_0$.
+The energy measure $|v|^2 F^R(dv)$, in contrast, assigns half its mass
+to each of the two beams.
+
+Consider a collision of a beam particle with a particle at rest.
+If the relative velocity turns through a right angle, both outgoing
+speeds equal $R/\sqrt2$. Follow either outgoing particle with probability
+one half. Repeat with a fresh resting partner at each collision.
+For right-angle collisions at unit rate, the speed after time $T$ is
+$R2^{-N_T/2}$, where $N_T$ has the Poisson law of mean $T$.
+The fraction of the initial energy that this model brings to speed at most
+one is therefore
+\[
+ p(F^R,T)=\PP\{N_T\ge 2\log_2 R\}.
+\]
+The model is linear. The actual gas does not supply resting partners
+at every collision. The point of the approximation theorem is that this
+model still predicts the energy of the Gaussian part, even for $R=R(T)$.
+
+For probabilistic methods and probability metrics in the Maxwell case,
+see Tanaka~\cite{Tan} and Toscani and Villani~\cite{TV}.
+Carlen and Lu~\cite{CL} relate slow convergence for Maxwell molecules
+to the energy in the tail. Here the initial
+law can change with the observation time. Convergence to equilibrium
+for each fixed law does not answer this question.
+
+Sections 2--5 give the complete Maxwell argument. What changes when
+the collision frequency depends on speed? For soft potentials a fast
+particle collides less often. Sections 6--11 track its energy until it
+returns to ordinary speeds. This gives a bound on each finite moment
+above order two that does not grow with time (Theorem~\ref{moments}).
+Section 12 treats hard potentials. Section 13 identifies the corresponding
+energy process for the Landau equation. These extensions require an
+entropy inequality on time intervals.
+
+For the role of slowly growing bounds in convergence to equilibrium,
+see Toscani and Villani~\cite{TV00}. Here we ask a quantitative question.
+How much energy can still be travelling at high speed under a fixed
+moment bound? Section 14 uses this question to obtain sharp constants
+for entropy and squared transport distance (Theorem~\ref{budget}).
+Section 15 constructs solutions for the examples that attain the bounds
+asymptotically.
+
+\section{Maxwell molecules}\label{setup}
+Let $d\ge2$. A collision preserves the sum of the velocities and turns
+their difference $u=v-w$ through an angle $\theta$. For $u\ne0$ put
+$k=u/|u|$. Choose $\omega$ uniformly on the unit sphere of $k^\perp$.
+In dimension two this means two equally likely signs. Set
+\[
+ \sigma=k\cos\theta+\omega\sin\theta,\qquad
+ v'=\tfrac12(v+w+|u|\sigma),\qquad w'=v+w-v'.
+\]
+For $u=0$ leave both velocities unchanged. Exchanging the outputs lets
+us fold the angles onto $(0,\pi/2]$. The angular rate $\beta$ is a
+positive measure on this interval, including the azimuthal surface factor.
+We assume only
+\begin{equation}\label{angle}
+ 0<B_2:=\int\theta^2\,\beta(d\theta)<\infty.
+\end{equation}
+An angular cutoff means $\int\beta(d\theta)<\infty$.
+
+\begin{defn}
+A Maxwell solution on an interval $I$ is a narrowly continuous family
+of finite nonnegative measures $F_t$ on $\R^d$ with finite second moment
+at each time. Write $\Delta\psi=\psi(v')+\psi(w')-\psi(v)-\psi(w)$.
+For every $a<b$ in $I$ and every $\psi\in C_c^\infty(\R^d)$ we require
+\begin{equation}\label{weak}
+ \int\psi\,d(F_b-F_a)=\frac12\int_a^b\iint F_t(dv)F_t(dw)
+ \int\mathbb E_\omega\Delta\psi\,\beta(d\theta)\,dt .
+\end{equation}
+Take the azimuthal average first. Narrow continuity means continuity
+against all bounded continuous functions. We call a solution ancient if
+$I$ is unbounded below.
+\end{defn}
+
+\begin{thm}[Ancient Maxwell solutions]\label{anc}
+Every ancient Maxwell solution is constant in time. It is zero, a positive
+multiple of a point mass, or a positive multiple of a Gaussian with
+covariance $a\,\mathrm{Id}$ for some $a>0$.
+\end{thm}
+
+Lu \cite{Lu} proved equilibrium for backward solutions with angular
+cutoff when the initial datum has a finite moment of some order above two.
+Theorem~\ref{anc} removes both restrictions. Bobylev and Cercignani
+\cite{BC} ruled out positivity for non-Maxwellian eternal solutions with
+all moments finite. They also constructed eternal solutions of infinite
+energy. Their later work \cite{BC03} treats finite-energy eternal solutions
+without requiring positivity and high-energy asymptotics for certain
+classes of elastic solutions. Here nonnegativity is essential to our
+argument. We use it to sample velocities in proportion to their energy.
+
+\paragraph{Scope beyond Maxwell molecules.}
+Theorems~\ref{entropyprofile}, \ref{hard} and~\ref{landau} concern
+densities with conserved mass, momentum and energy. On every time
+interval we require the entropy inequality from almost every starting
+time to every later endpoint. We do not deduce this property from an
+inequality based only at time zero. For soft Boltzmann and Landau
+interactions, Section~\ref{existence} constructs such solutions from
+normalized finite mixtures of nondegenerate isotropic Gaussians with
+arbitrary centers. This includes the data that attain the sharp rate
+asymptotically. For hard potentials we prove rigidity for the stated
+solution class without asserting a general existence theorem.
+
+\subsection{Conservation without a local energy bound}
+The equation tests only compactly supported functions. Before normalizing
+the gas, we must exclude a loss of energy even at an isolated time.
+
+\begin{lem}\label{conservation}
+Mass, momentum and energy are constant on $I$.
+\end{lem}
+\begin{proof}
+Fix a compact subinterval $J$. Mass is bounded there by narrow continuity.
+Write $E(t)=\int |v|^2 F_t(dv)$. First suppose $E$ is bounded on $J$.
+For $h=v'-v=w-w'$ we have
+\[
+ \mathbb E_\omega h=\tfrac12(\cos\theta-1)u,
+ \qquad |h|^2=|u|^2\sin^2(\theta/2).
+\]
+The linear term of the pair increment is
+$(\nabla\psi(v)-\nabla\psi(w))\cdot h$. The two Taylor remainders
+together cost at most $\|D^2\psi\|_\infty |h|^2$. Thus
+\begin{equation}\label{averaged}
+ |\mathbb E_\omega\Delta\psi|\le
+ C\|D^2\psi\|_\infty\theta^2|u|^2 .
+\end{equation}
+Multiply each of $1,v_j,|v|^2$ by $\chi(v/L)$, where $\chi$ is smooth,
+compactly supported and equal to one near zero. Their Hessians remain
+bounded uniformly for $L\ge1$ by the product rule. The right side of
+\eqref{averaged} is integrable in \eqref{weak} since
+$|u|^2\le2(|v|^2+|w|^2)$. Each uncut pair increment vanishes.
+Dominated convergence on both sides proves conservation on $J$.
+
+Now drop the bound. Let $K\subset J$ consist of points where $E$ is not
+locally bounded relative to $J$. On each component of $J\setminus K$,
+$E$ is locally constant by the preceding argument, hence constant.
+This value extends to each endpoint in $J$. Indeed, adjoining the endpoint
+still gives bounded energy because its individual energy is finite.
+Apply the bounded case between any interior point and that endpoint.
+
+Suppose $K$ is nonempty. It is compact. The functions
+\[
+t\mapsto\int\min(|v|^2,n)F_t(dv)
+\]
+are continuous and increase to $E$.
+Thus the closed sets $K\cap\{E\le n\}$ cover $K$. By the Baire category
+theorem some relative neighborhood $U$ in $J$ of a point $x\in K$
+satisfies $E\le n$ on $U\cap K$. Take $U$ to be an interval.
+For any $y\in U\setminus K$, the first point of $K$ from $y$ towards
+$x$ lies in $U$. The endpoint argument gives $E(y)\le n$ as well.
+This contradicts $x\in K$. Hence $E$ is locally bounded throughout $J$,
+and compactness gives the bound needed above.
+\end{proof}
+
+For positive mass $M$, divide the measure by $M$ and use time $Mt$.
+Subtract the constant mean velocity. If the resulting mean squared speed
+vanishes, the original measure is a fixed point mass of weight $M$.
+Otherwise divide velocities by the root mean squared speed. This dilation
+leaves the Maxwell collision rate unchanged. We henceforth use
+\begin{equation}\label{norm}
+ \int dF_t=1,\qquad \int v\,dF_t=0,\qquad \int |v|^2\,dF_t=1.
+\end{equation}
+Write $\M_p$ for the centered Gaussian of covariance $(p/d)\mathrm{Id}$,
+with $\M_0=\delta_0$.
+\subsection{A uniform approximation of the velocity law}
+Let $F=F_0$ satisfy \eqref{norm}. Draw a velocity from the probability
+measure $e_F(dv)=|v|^2 F(dv)$. This samples a unit of energy rather than
+a particle. At each collision with a resting partner, follow one output
+with probability equal to its share of the energy. Thus at $v=rk$,
+with $r>0$ and $|k|=1$, put $c=\cos(\theta/2)$ and $s=\sin(\theta/2)$.
+The two choices at angular rate $\beta(d\theta)$ are
+\begin{equation}\label{tag}
+ \begin{array}{ll}
+ v_+=rc(ck+s\omega) &\text{with probability }c^2,\\
+ v_-=rs(sk-c\omega) &\text{with probability }s^2.
+ \end{array}
+\end{equation}
+Use the same transverse distribution as in \eqref{weak}. We define the
+law $\eta_T$ of this tag at time $T$ by angular truncation below.
+The predicted thermal fraction is
+\begin{equation}\label{temp}
+ p=p(F,T)=\eta_T\{|v|\le1\}.
+\end{equation}
+To recover particle mass from the remaining energy, divide by squared
+speed. Take independent $X,Z$ with laws
+\begin{equation}\label{proxy}
+ X\sim\M_p,\qquad Z\sim\nu_T+(1-\nu_T(\R^d))\delta_0,
+ \qquad \nu_T(dv)=\mathbf1_{\{|v|>1\}}|v|^{-2}\eta_T(dv).
+\end{equation}
+The threshold ensures that $\nu_T$ has mass at most one. Independence
+and centering of $X$ give $\mathbb E|X+Z|^2=p+(1-p)=1$.
+For $j=1,2$, let $W_j$ denote the infimum of
+$(\mathbb E|U-V|^j)^{1/j}$ over couplings of the two laws.
+
+\begin{thm}[Uniform Maxwell profile]\label{prof}
+Fix $d$ and $\beta$ as in \eqref{angle}. As $T\to\infty$,
+\begin{align}
+ W_2(F_T,\operatorname{Law}(X+Z))&=o(1),\label{main}\\
+ W_1(F_T,\M_p)&=o(1),\label{bulk}\\
+ W_2^2(F_T,\M_1)&=2-2\sqrt p+o(1).\label{cost}
+\end{align}
+All errors are uniform over Maxwell solutions on $[0,T]$ satisfying
+\eqref{norm}. In particular the initial law can depend on $T$.
+\end{thm}
+
+\begin{proof}[Proof of Theorem~\ref{anc} from \eqref{bulk}]
+Normalize by Lemma~\ref{conservation}, excluding the trivial cases.
+Fix $t\in I$. Along a sequence $T\to\infty$, the fractions
+$p(F_{t-T},T)$ converge to some $p_*\in[0,1]$. The corresponding
+Gaussians converge in $W_1$ by scaling a single Gaussian sample.
+Apply \eqref{bulk} on $[t-T,t]$. Its left endpoint varies, but its
+right endpoint always has the same law $F_t$. Thus $F_t=\M_{p_*}$.
+Taking the second moment of this equality gives $p_*=1$. We never pass
+second moments through a weak limit of the past laws.
+\end{proof}
+
+We first prove \eqref{bulk} in Fourier variables. There the tag acts
+on frequencies, and its decreasing radius probes the initial law near
+frequency zero. To obtain \eqref{main} we use the same tag on velocities.
+This second argument retains the directions of particles that escape
+every bounded set.
+
+\section{The Maxwell tag}\label{process}
+Write $y=\log r$. On the cylinder $\R\times\mathbb S^{d-1}$ use
+the derivatives $\partial_y$ and $k_i\partial_{k_j}-k_j\partial_{k_i}$.
+Let $\|h\|_m$ be the maximum of the supremum norms of all compositions
+through order $m$, including $h$ itself. For smooth functions with all
+these norms finite define
+\begin{equation}\label{generator}
+ Ah(v)=\int\mathbb E_\omega
+ [c^2h(v_+)+s^2h(v_-)-h(v)]\,\beta(d\theta).
+\end{equation}
+The average in brackets has modulus at most $C\theta^2\|h\|_2$.
+Indeed, the first branch translates $y$ by $\log c=O(\theta^2)$.
+It moves $k$ along a great circle by $\theta/2$. The linear angular term
+averages to zero since $\mathbb E\omega=0$. The great circle derivative
+is a bounded linear combination of the rotation fields, with constant
+coefficients along that circle. The second branch has weight
+$s^2\le\theta^2/4$, regardless of the size of $\log s$.
+
+\begin{lem}\label{sem}
+The transition operators $P_t^N$ for angles $\theta\ge1/N$ converge
+on the indicated functions in every norm $\|\cdot\|_m$, uniformly on
+bounded time intervals. The limit is a probability semigroup $P_t$ with
+\[
+ \|P_t h\|_m\le\|h\|_m,\qquad
+ \partial_tP_t h=AP_t h=P_t Ah.
+\]
+From speed $r>0$ its speed at time $t$ has law $re^{-S_t}$, where
+$S$ is an increasing process starting at zero with independent stationary
+increments. For $q>0$,
+\begin{equation}\label{lap}
+ \mathbb E e^{-qS_t}=e^{-t\lambda(q)},\qquad
+ \lambda(q)=\int(1-c^{2+q}-s^{2+q})\,\beta(d\theta)>0.
+\end{equation}
+\end{lem}
+\begin{proof}
+At finite rate take Poisson collisions with the marks in \eqref{tag}.
+Rotations and translations in $y$ commute with each transition operator
+and generator $A_N$ by invariance of the transverse law. Differentiating
+these symmetries gives the norm bound. For $M>N$, differentiating
+$P_{t-b}^N P_b^M h$ and integrating over $0\le b\le t$ gives
+\[
+ \|P_t^M h-P_t^N h\|_m\le Ct\|h\|_{m+2}
+ \int_{\theta<1/N}\theta^2\,\beta(d\theta).
+\]
+Here we used the averaged estimate for $A_M-A_N$ after commuting
+each derivative. This proves convergence. The same estimate for the
+generators passes the integrated evolution equation to the limit in
+every norm. Continuity in time then gives the differential identities.
+
+Use a common Poisson process of marks for all truncations. The losses
+of log speed add, with intensity per unit time
+\[
+ \Pi(dz)=\int[c^2\delta_{-\log c}(dz)+s^2\delta_{-\log s}(dz)]
+ \,\beta(d\theta).
+\]
+Since $|\log c|+s^2\le C\theta^2$, we have
+$\int(1\wedge z)\,\Pi(dz)<\infty$. On bounded time intervals the small
+losses have finite expected sum and the large losses are finite in number.
+Thus the sums increase to a finite $S_t$. The Poisson formula at finite
+rate gives \eqref{lap} by passage to the limit. Both $c,s$ lie strictly
+between zero and one, which gives strict positivity.
+
+For each starting velocity, all transition laws lie in the closed ball
+of radius $r$. Every weak limit has the stated radial law, so gives zero
+mass to the origin. Smooth tests supported away from zero determine the
+limit uniquely. A bounded continuous cylinder test passes to this limit
+by cutting off near zero, since the limiting radius is positive almost surely.
+This identifies $P_t$ with integration against the limiting probability
+kernel. The uniform convergence and norm bound pass the semigroup identity
+to the limit on smooth tests, hence on laws.
+\end{proof}
+
+In particular $\eta_T=e_F P_T$ and
+\[
+ p(F,T)=\int\PP\{S_T\ge\log|v|\}\,e_F(dv).
+\]
+The energy measure does not charge the origin.
+
+\begin{lem}[Spread of the log speed]\label{spread}
+For every $a\ge0$ and $t\ge0$,
+\[
+ \sup_x\PP\{S_t\in[x,x+a]\}\le C(1+a)(1+t)^{-1/2}.
+\]
+\end{lem}
+\begin{proof}
+Fix an angular sector $[\theta_0,\pi/2]$ with $\theta_0>0$ and
+positive mass $\ell$. Such a sector exists by \eqref{angle}, which
+also gives $\ell<\infty$. Both branches in this sector lose at least
+$b=-\log\cos(\theta_0/2)>0$ in log speed.
+Condition on all other losses and an independent sequence of
+successive marks in the sector, leaving only a Poisson count of mean
+$\ell t$ random. The possible sums increase by at least $b$ per mark.
+At most $1+a/b$ counts give sums in the interval. The ratio of successive
+Poisson masses places a maximum at $\lfloor\ell t\rfloor$. Stirling's
+bound there gives $C_\ell(1+t)^{-1/2}$, using the bound one for small $t$.
+\end{proof}
+\section{The Gaussian part of the profile}
+
+The same tag acts on frequencies. Near the origin it transports the
+quadratic term of the characteristic function. The nonlinear correction
+is of fourth order, uniformly in time. We use the last $b$ units of time
+to damp this error, and only then let $b$ grow.
+
+\begin{lem}\label{maxlemma}
+For solutions satisfying \eqref{norm}, let $T_j\to\infty$ and suppose
+the fractions in \eqref{temp} tend to $p_*$. Then $F^j_{T_j}$ converges
+narrowly to $\M_{p_*}$. In particular \eqref{bulk} holds uniformly.
+\end{lem}
+\begin{proof}
+Suppress the index $j$. Write $p_t=\eta_t\{|v|\le1\}$ and put
+\[
+ \phi_t(\xi)=\int e^{i\xi\cdot v}F_t(dv),\qquad
+ D_t(\xi)=\frac{\phi_t(\xi)-1}{|\xi|^2}\quad(\xi\ne0).
+\]
+Centering and the energy bound give $|D_t|\le1/2$,
+$|\nabla\phi_t(\xi)|\le|\xi|$ and $\|\nabla^2\phi_t\|_\infty\le1$.
+Bobylev's Fourier identity~\cite{Bob}, in integrated time form, reads
+\begin{equation}\label{bob}
+ \partial_t\phi_t(\xi)=\int\mathbb E_\omega
+ [\phi_t(\xi_+)\phi_t(\xi_-)-\phi_t(\xi)]\,\beta(d\theta),
+\end{equation}
+where \eqref{tag} now acts on $\xi$. Indeed, the exponential test follows
+from \eqref{averaged} by smooth spatial truncation with uniformly bounded
+Hessians. For fixed $\theta$ an orthogonal involution exchanging $k$ and
+$\xi/|\xi|$ carries one transverse uniform law to the other. Thus
+$|u|\xi\cdot\sigma(k)$ has the law of $|\xi|u\cdot\sigma(\xi/|\xi|)$.
+This factors the gain at $v'$ into the displayed product after integration
+in $v,w$. Exchange gives the same answer at $w'$.
+
+\paragraph{The linear part.}
+Let $A_N$ denote \eqref{generator} restricted to $\theta\ge1/N$.
+Set $\delta_N=\int_{\theta<1/N}\theta^2\,\beta(d\theta)$ and
+$q_N=\int_{\theta\ge1/N}c^2s^2\,\beta(d\theta)$, with
+$q=\lim_N q_N>0$. The omitted part of \eqref{bob} costs at most
+$C|\xi|^2\delta_N$. Indeed $\mathbb E(\xi_+-\xi)=-s^2\xi$ and
+$|\xi_+-\xi|=|\xi_-|=s|\xi|$. Expand the plus factor at $\xi$
+and bound the minus factor minus one by $|\xi_-|^2/2$.
+Expanding both factors around one on the retained angles gives
+\[
+ \partial_tD_t=A_N D_t+R_t^N,\qquad
+ |R_t^N(\xi)|\le q_N|\xi|^2/4+C\delta_N.
+\]
+The first bound on the right comes from the product of the increments.
+Since $c^4+s^4=1-2c^2s^2$, we have
+$P_u^N(|\cdot|^2)(\xi)=e^{-2q_N u}|\xi|^2$.
+Variation of constants therefore gives
+\[
+ |D_t(\xi)-P_t^ND_0(\xi)|\le |\xi|^2/8+Ct\delta_N.
+\]
+Here and below we can iterate the integral equation on any punctured
+ball centered at zero. Neither branch leaves it. At fixed $N$ the
+operator is bounded there on bounded measurable functions. The iteration
+remainder tends to zero by the exponential series.
+
+\paragraph{The quadratic term.}
+For $z=rn$ with $|n|=1$, Taylor expansion gives
+\[
+ \left|D_0(z)+\tfrac12\int_{r|v|\le1}(n\cdot v)^2F_0(dv)\right|
+ \le C\int e^{-|\log(r|v|)|}\,e_{F_0}(dv).
+\]
+Subtract the linear term using centering. Below the threshold use the
+cubic remainder. Above it use $2+r|v|$. The energy law ignores $v=0$.
+Under $P_t^N$ starting at $\xi$, the right side averages to at most
+$C/\sqrt{1+t}$ for all sufficiently large $N$. Indeed the sector in
+Lemma~\ref{spread} survives the cutoff. Apply its proof on each unit
+interval of $\log(r|v|)$ and sum the exponential bounds.
+
+The threshold depends on the branch choices, so we average directions
+\emph{conditional} on all angles and branches. For one step with radius
+ratio $a=c$ or $s$, the new direction has law
+$an+\sqrt{1-a^2}\omega$. Since
+$\mathbb E\omega\omega^{\mathsf T}=(I-nn^{\mathsf T})/(d-1)$,
+conditional averaging multiplies $nn^{\mathsf T}-I/d$ by
+$(da^2-1)/(d-1)$. Its modulus as a multiplier is at most one.
+On the fixed sector both multipliers have modulus at most $\rho<1$,
+even for $d=2$. The sector count is Poisson with mean $mt$, where
+$m$ is its positive angular mass. Thus replacing $(n\cdot v)^2$ by
+$|v|^2/d$ in the averaged integral costs at most $e^{-mt(1-\rho)}$.
+
+Write $S_t^N$ for the truncated log speed loss. The scalar energy now
+counts $S_t^N\ge\log(|\xi||v|)$. Changing this to
+$S_t^N\ge\log|v|$ costs at most $C(1+|\log|\xi||)/\sqrt{1+t}$
+by the same sector bound. For the limit at atoms, instead compare
+$S_t^N$ directly with $S_t$ in the increasing coupling of
+Lemma~\ref{sem}. Outside $\{S_t-S_t^N>1\}$ the two decisions differ
+only in an interval for $S_t$ of length at most $1+|\log|\xi||$.
+The exceptional probability tends to zero at fixed $t$. Hence
+\begin{equation}\label{quartic}
+ \left|D_t(\xi)+\frac{p_t}{2d}\right|
+ \le |\xi|^2/8+\frac{C(1+|\log|\xi||)}{\sqrt{1+t}}.
+\end{equation}
+
+\paragraph{The last interval.}
+Fix $b>0$. For $T>b$ and $L>0$, independent increments give
+\[
+ 0\le p_T-p_{T-b}\le\PP(S_b>L)+C(1+L)/\sqrt{1+T-b}.
+\]
+Indeed, for an increment at most $L$ the earlier log speed must lie
+in $[0,L]$ to cross zero. Send $T$ and then $L$ to infinity.
+No mean bound on $S_b$ enters here.
+
+Put $G(\xi)=\exp(-p_*|\xi|^2/(2d))$. It solves \eqref{bob} since
+$|\xi_+|^2+|\xi_-|^2=|\xi|^2$. Write
+$H_t(\xi)=|\phi_t(\xi)-G(\xi)|/|\xi|^2\le1$.
+Subtract the two equations at cutoff $N$, retaining the omitted terms
+as errors. The product difference is bounded by the sum of the two
+factor differences. After division their weights are $c^2,s^2$.
+Using the integrating factor for the finite loss rate and iterating
+the positive gain yields
+\[
+ H_T(\xi)\le P_b^NH_{T-b}(\xi)+Cb\delta_N.
+\]
+At fixed $T,b$ let $N\to\infty$. The transition laws converge weakly
+on the punctured space by Lemma~\ref{sem}, and $H_{T-b}$ is bounded
+and continuous there. Along our sequence $p_{T_j-b}\to p_*$.
+By \eqref{quartic} and Taylor expansion of $G$,
+$\limsup_j H^j_{T_j-b}(z)\le C|z|^2$ for every $z\ne0$.
+Reverse Fatou under the fixed probability kernel gives
+\[
+ \limsup_j H^j_{T_j}(\xi)\le C|\xi|^2e^{-2qb}.
+\]
+Send $b$ to infinity and apply the continuity theorem for characteristic
+functions. The first moments have uniformly small tails, at most $1/R$
+above speed $R$, so convergence also holds in $W_1$. Coupling scaled
+copies of one Gaussian gives continuity of $p\mapsto\M_p$ in $W_1$.
+Any sequence violating \eqref{bulk} has a subsequence with convergent
+fractions, which contradicts this conclusion.
+\end{proof}
+
+\section{The energy at high speeds}
+
+For a fast particle, replacing its partner by a particle at rest makes
+a small relative error. We need this approximation after integration
+over all angles. We also need both outgoing directions, since a small
+change in particle mass at high speed can have a large transport cost.
+
+\begin{lem}\label{fast}
+Let $R\ge1$. Let $h$ be smooth on the cylinder, with all derivatives
+bounded, and vanish for $|v|\le R$. Under \eqref{norm},
+\[
+ \left|\int h\,d(e_{F_T}-\eta_T)\right|
+ \le C\|h\|_3 T/R.
+\]
+\end{lem}
+\begin{proof}
+Take $\|h\|_3\le1$ and set $\Psi(v)=|v|^2 h(v)$, extended by zero.
+Each Cartesian derivative is $|v|^{-1}$ times a linear combination of
+cylinder derivatives with smooth angular coefficients. Thus
+$\|\nabla^2\Psi\|_\infty\le C$ and $\|\nabla^3\Psi\|_\infty\le C/R$.
+Write $K(v,w)=\int\mathbb E_\omega\Delta\Psi\,\beta(d\theta)$.
+By symmetry take $r=|v|\ge b=|w|$. We claim that
+\begin{equation}\label{pair}
+ |K(v,w)-K(v,0)-K(w,0)|\le Cr^2 b/R.
+\end{equation}
+For $r\le R/2$ every output speed is below $R$ by energy conservation.
+Otherwise compare $z=v'-v$ with the displacement $z_0$ for $(v,0)$.
+When $v\ne w$, rotate the transverse vector for $z_0$ by a shortest
+rotation from $v/r$ to $(v-w)/|v-w|$. The operator norm of its difference
+from the identity equals the chord length between the axes. Inserting
+$(v-w)/r$ bounds this length by $2b/r$. The collision formula gives
+\[
+ |z|+|z_0|\le C\theta r,\quad |z-z_0|\le C\theta b,\quad
+ |\mathbb E(z-z_0)|\le C\theta^2 b.
+\]
+These bounds also hold with $z=0$ when $v=w$.
+
+In the averaged linear term
+$(\nabla\Psi(v)-\nabla\Psi(w))\cdot\mathbb E z$, replacing $w$ by
+zero costs at most $C\theta^2rb$ since $\mathbb E z=-s^2(v-w)$.
+In the integral Taylor remainder the two displacement factors contract
+against the sum of Hessians at $v+tz,w-tz$, for $0\le t\le1$.
+Replacing the factors costs at most $C\theta^2rb$. Each Hessian argument
+moves by at most $Cb$, so replacing the Hessians costs at most
+$C\theta^2 r^2 b/R$. Finally \eqref{averaged} bounds the averaged
+increment for $(w,0)$ by $C\theta^2 b^2$. Integrate and use $r>R/2$
+to obtain \eqref{pair}.
+
+Now $K(v,0)=|v|^2Ah(v)$ for $v\ne0$, and $K(0,0)=0$.
+The two subtractions in \eqref{pair} thus account for exactly one copy
+of the tag generator in \eqref{weak}. The remaining error per unit time
+is at most $C/R$, since $\int |w|F_t(dw)\le1$ and the energy is one.
+Use $h_t=P_{T-t}h$ in place of $h$. Speeds never increase, so the same
+vanishing condition holds. Lemma~\ref{sem} preserves the derivative
+bounds and gives $\partial_t h_t=-Ah_t$, cancelling the generator.
+
+To justify this test, first multiply $|v|^2h_t$ by a smooth ball cutoff
+at scale $L$. On this fixed support the test is continuously differentiable
+in time in the spatial $C^2$ norm by Lemma~\ref{sem}. Telescope over
+a time partition, freezing the test on each interval for \eqref{weak}.
+The error in the collision term tends to zero by \eqref{averaged}.
+Narrow continuity gives the integral of the time derivative in the other
+term. The cutoff tests have uniformly bounded Hessians by the product rule,
+and their time derivatives are bounded by $C|v|^2$. Thus dominated
+convergence removes the cutoff. The initial term is
+$\int P_T h\,de_{F_0}=\int h\,d\eta_T$, proving the estimate.
+\end{proof}
+
+\subsection{From energy to particle mass}
+We separate the transport argument from the dynamics. Fix a smooth
+$0\le\chi\le1$ on $[0,\infty)$, zero through one and one from two
+onwards. Write $\chi_R(v)=\chi(|v|/R)$.
+
+\begin{lem}\label{match}
+Suppose probability laws $U_j,V_j$ converge narrowly to the same law
+of second moment $a$. Both second moments tend to one. For some
+$R_j\to\infty$, suppose $\int\chi_{R_j}\,de_{V_j}\to1-a$ and
+\[
+ \sup_{\|h\|_6\le1}
+ \left|\int \chi_{R_j}h\,d(e_{U_j}-e_{V_j})\right|\to0,
+\]
+where the tests are smooth with all cylinder derivatives bounded.
+Then $W_2(U_j,V_j)\to0$.
+\end{lem}
+\begin{proof}
+Fix $0<\delta<1$. In the coordinates $(\log|v|,v/|v|)$ take a smooth
+partition of unity $q_i$ with supports of Euclidean diameter at most
+$\delta$. For example, translate a bump supported in $(-1,1)^{d+1}$
+and positive on $[-1/2,1/2]^{d+1}$ over the integer grid. Divide by
+the sum, which has positive minimum by periodicity. Rescale to mesh
+$\delta/(2\sqrt{d+1})$ and restrict to the cylinder. Bounded overlap
+gives uniform derivative bounds for every signed sum at fixed mesh.
+
+Suppress $j$. Let $a_i,b_i$ be the masses of $q_i\chi_R e_U$ and
+$q_i\chi_R e_V$. Testing with $\sum_i\operatorname{sign}(a_i-b_i)q_i$
+gives $\sum_i|a_i-b_i|=o(1)$. In each cell take the product of the two
+normalized measures with weight $\min(a_i,b_i)$, skipping zero weights.
+Their sum $\pi$ pairs energy of total mass $1-a+o(1)$.
+
+To pair particles use instead
+\[
+ d\gamma(v,w)=\frac{d\pi(v,w)}{\max(|v|,|w|)^2}.
+\]
+Its marginals lie below $U,V$, and its mass is at most $R^{-2}\int d\pi$.
+Within a cell the smaller speed is at least $e^{-\delta}$ times the
+larger, and directions differ by at most $\delta$. Thus
+\[
+ \int |v-w|^2\,d\gamma\le(1-e^{-\delta}+\delta)^2\int d\pi.
+\]
+Each marginal has second moment between $e^{-2\delta}\int d\pi$ and
+$\int d\pi$. Choose $\delta\downarrow0$ along the sequence, moving to
+mesh parameter $1/n$ only once the discrepancy sum stays below $1/n$.
+The cost tends to zero, and each marginal removes energy tending to $1-a$.
+
+The two remainders have equal mass tending to one. After normalization
+they retain the narrow limit and their second moments tend to $a$.
+For clarity, subtract the integrals of $\min(|v|^2,L)$ from these
+moments. Twice the difference bounds the energy above speed $\sqrt{2L}$,
+so the tails are uniformly small as $L\to\infty$. Partition a large box
+into finitely many small cells with limit-null boundaries, avoiding atoms
+of the coordinate projections. Couple common masses within cells by
+products. The cost is at most the squared maximum cell diameter.
+Couple leftovers by a normalized product if any remain. The cost is at
+most twice the sum of their second moments. Outside the box this is small,
+and inside it tends to zero by convergence of each cell mass. Taking
+arbitrarily large boxes and small cells proves the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{prof}]
+Along any sequence $T\to\infty$ pass to a subsequence with $p\to p_*$.
+Take $R=T^2$. Conditioning on the starting speed in Lemma~\ref{spread}
+gives $\eta_T\{1<|v|\le2R\}=o(1)$. Hence $\alpha=\PP(Z\ne0)=o(1)$,
+since above $2R$ the mass in \eqref{proxy} is at most $(2R)^{-2}$.
+Use $Y=Z$ when $Z\ne0$ and $Y=X$ otherwise. Then
+\[
+ \mathbb E|Y-X-Z|^2=p\alpha,\qquad
+ \operatorname{Law}(Y)=(1-\alpha)\M_p+\nu_T.
+\]
+Both $F_T$ and this law tend narrowly to $\M_{p_*}$ by
+Lemma~\ref{maxlemma} and $\alpha\to0$. Their second moments tend to one.
+On the support of $\chi_R$, the energy of $\nu_T$ equals the tag measure.
+Its selected mass tends to $1-p_*$. The selected Gaussian energy tends
+to zero by the uniform fourth moment bound. Lemma~\ref{fast} applied to
+$\chi_R h$ gives the comparison in Lemma~\ref{match}, since multiplication
+by $\chi_R$ costs a bounded factor in cylinder norm and $T/R\to0$.
+This proves \eqref{main} by the triangle inequality.
+
+Finally take $B\sim\M_1$. In any coupling of $X+Z$ with $B$, recover
+$(X,Z)$ by its conditional law given the sum. Then
+\[
+ \mathbb E[(X+Z)\cdot B]\le\sqrt p+
+ (\mathbb E|B|^4)^{1/4}\alpha^{1/4}
+\]
+by Cauchy--Schwarz twice and $\mathbb E|Z|^2\le1$.
+Conversely, take $X=\sqrt p B$ and $Z$ independent of $B$ to attain
+correlation $\sqrt p$. Both laws have energy one, so expanding the
+squared distance and using \eqref{main} gives \eqref{cost}. The
+subsequence argument gives uniformity, as in Lemma~\ref{maxlemma}.
+\end{proof}
+
+\section{Collision rates that depend on relative speed}
+
+We now multiply the collision rate in \eqref{weak} by $|u|^\gamma$.
+The Fourier factorization no longer applies. We use entropy to identify
+the gas at bounded speeds. For soft potentials a second issue arises.
+The time for speed $r$ to decrease by a fixed factor grows like
+$r^{-\gamma}$. We must account for energy between bounded speeds and
+the scale $T^{-1/\gamma}$.
+
+\subsection{Entropy solutions}
+Keep \eqref{angle} and assume
+\begin{equation}\label{angular}
+ \beta(d\theta)\ge b_0\theta^{-1-\nu}d\theta
+ \quad(0<\theta<\theta_0),\qquad b_0>0,\quad 0<\nu<2
+\end{equation}
+for some $0<\theta_0\le\pi/2$. Take either $-4<\gamma\le0$, or
+$0<\gamma<2$ with $\int\theta^{2-\gamma}\,\beta(d\theta)<\infty$.
+From now on entropy solutions satisfy \eqref{norm} at every time.
+We use the same symbol for a law and its density when convenient.
+Set $a=f(v)f(w)$, $a'=f(v')f(w')$ and
+$d\Lambda=dv\,dw\,\beta(d\theta)\,d\omega$ with normalized transverse
+measure. Write
+\begin{align*}
+ H(f)&=\int f\log f\,dv,\qquad \mathcal H(f)=H(f)-H(\M_1),\\
+ D(f)&=\tfrac14\int |u|^\gamma(a'-a)\log(a'/a)\,d\Lambda.
+\end{align*}
+Use zero at $a=a'=0$ and infinity if exactly one product vanishes.
+By \eqref{norm}, $\mathcal H$ is relative entropy with respect to $\M_1$.
+
+\begin{defn}
+An entropy solution is a normalized narrowly continuous solution with densities
+$f_t$ of finite entropy at every time. For compact smooth tests it satisfies
+\[
+ \int\psi\,d(F_t-F_b)=\frac12\int_b^t\iint |u|^\gamma F_s(dv)F_s(dw)
+ \int\mathbb E_\omega\Delta\psi\,\beta(d\theta)\,ds
+\]
+on every subinterval $[b,t]$, with the convention below. For $\gamma<-2$
+at the initial endpoint, interpret the time integral as an improper
+integral. The identity at interior starts and narrow continuity give
+its limit for each compact smooth test.
+For almost every starting time $b$ and every later $t$,
+\begin{equation}\label{ent}
+ \mathcal H(f_t)+\int_b^t D(f_s)\,ds\le\mathcal H(f_b).
+\end{equation}
+For $\gamma<-2$ use the following collision integral on $|u|<1$:
+\begin{equation}\label{sym}
+ \tfrac14\int_{|u|<1}|u|^\gamma(a-a')\Delta\psi\,d\Lambda.
+\end{equation}
+\end{defn}
+On each annulus $0<\varepsilon<|u|<1$, \eqref{sym} agrees with the
+angularly averaged formula when $D(f)<\infty$. At fixed center and relative
+speed, exchanging $k$ and $\sigma$ preserves the measure and reverses
+$\Delta\psi$. Average the two expressions with an angular cutoff,
+then remove the cutoff.
+For \eqref{sym}, the pointwise bound
+$|\Delta\psi|\le C\|\nabla^2\psi\|_\infty\theta |u|^2$ follows by
+integrating the difference of gradients along the displacements.
+Since $(a-a')^2/(a+a')\le (a'-a)\log(a'/a)$, Cauchy--Schwarz bounds
+\eqref{sym} by $C\|\nabla^2\psi\|_\infty\sqrt{D(f)}$.
+Here $|u|^{4+\gamma}\le1$ and exchange treats the $a'$ term.
+We use dissipation on interior intervals first. Narrow continuity and
+constant second moment give continuity against continuous tests of at
+most quadratic growth, by the truncation argument in Lemma~\ref{match}.
+
+\subsection{A clock for soft potentials}
+Put $g=-\gamma>0$. Use the choices \eqref{tag} at rate
+$r^{-g}\beta(d\theta)$, with zero absorbing. The tag now reaches zero
+in finite time. This is the time change for a tagged fragment in
+self-similar fragmentation \cite{Ber}. The following construction also
+controls derivatives of the transition operators needed for the weak
+equation.
+
+\begin{lem}\label{clock}
+The angular truncations define in the limit a probability semigroup
+$Q_t$ with generator $Lh(v)=|v|^{-g}Ah(v)$ off zero. For smooth
+cylinder tests with bounded derivatives of all orders vanishing on
+$|v|\le a$, $a>0$, the same vanishing holds for $Q_t h$ and
+\[
+ \partial_t Q_t h=LQ_t h=Q_t Lh,\qquad
+ \|Q_t h\|_m\le C_{a,m,B}\|h\|_{2m}\quad(0\le t\le B).
+\]
+From speed $r>0$ its speed at time $t$ has law $r e^{-S_\tau}$,
+where $\tau$ solves
+\[
+ t=r^g\int_0^\tau e^{-gS_s}\,ds.
+\]
+Use speed zero at and after $r^g I_g$, where
+$I_g=\int_0^\infty e^{-gS_s}\,ds$ is finite, positive and atomless.
+\end{lem}
+\begin{proof}
+For $\theta\ge1/N$ run the jump chain until the speed falls below
+a positive cutoff. Above it the rates are bounded. As the cutoff
+decreases these paths agree until they cross it. Any accumulation of
+jump times at finite time must therefore have limiting speed zero.
+Extend the path by zero there. Denote its semigroup by $Q_t^N$ and its
+generator on the stated tests by $L_N=r^{-g}A_N$.
+
+On functions vanishing through speed $a$, the generator is bounded in
+each derivative norm at fixed $N$. Indeed rotations and log translations
+commute with $A_N$, and $r^{-g}$ and its cylinder derivatives are bounded
+on $r\ge a$. The exponential series gives the stopped evolution on these
+tests. Uniformly in $N$ the estimate after \eqref{generator} gives
+$\|L_N h\|_m\le C_{a,m}\|h\|_{m+2}$. To control the evolution itself,
+scale every holding time by the same factor:
+\[
+ (Q_t^N h)(e^b v)= Q_{t e^{-gb}}^N[h(e^b\,\cdot)](v).
+\]
+Differentiate in $b$ at zero, using cutoff $a/2$ for small $b$.
+Each derivative acts on the input or introduces a time derivative and
+a factor from $te^{-gb}$. Thus $k$ derivatives give a linear combination
+of $t^j Q_t^N L_N^j\partial_y^i h$ with $i+j\le k$.
+Rotations commute with the evolution. Supremum norm contraction now
+gives the stated bound since $i+2j\le2k$.
+
+For $M>N$, integrate the derivative of $Q_{t-s}^M Q_s^N h$ in $s$.
+The generator difference satisfies
+$\|(L_M-L_N)f\|_m\le C_{a,m}\delta_N\|f\|_{m+2}$.
+The evolution bounds thus give convergence in every derivative norm
+uniformly on bounded time intervals. Both generator identities follow
+by integration and passage to the limit. At each starting point the
+transition measures stay in the closed ball of its speed. Our tests
+and constants approximate continuous functions there uniformly, by
+subtracting the value at zero before cutting off near zero and smoothing.
+This proves weak convergence to a probability kernel. Uniform convergence
+on tests gives its semigroup law.
+
+The holding times at speed $x$ equal the Maxwell holding times multiplied
+by $x^g$. Thus the clock formula holds for $S^N$. In the coupling of
+Lemma~\ref{sem}, $S^N\to S$ uniformly on compact time intervals since
+the omitted sum increases with time and tends to zero at each endpoint.
+The clocks converge uniformly there too. Before extinction their inverses
+converge by strict increase. Almost surely $S$ has no jump at the inverse
+of a fixed $t$. Indeed, jumps larger than $\epsilon$ have finite rate.
+If this rate is positive, condition on the smaller jumps (including
+size $\epsilon$) and on the times and sizes of the first $n-1$ larger
+jumps. Until the next larger jump the clock follows a known strictly
+increasing curve. Its value at that jump equals $t$ for at most one
+waiting time, which has probability zero under the exponential law.
+Take the union over $n$ and $\epsilon=1/j$ for positive integers $j$.
+At or after extinction the
+inverses diverge and the speeds tend to zero, since a fixed sector gives
+$S_s\to\infty$ almost surely.
+
+Equation \eqref{lap} gives $\mathbb E I_g=1/\lambda(g)$.
+Retain a band of positive jump sizes of finite positive intensity.
+Condition on the independent remainder, the band sizes and all band
+times except the first. The first time is uniform between zero and
+the second. Moving it later strictly increases the integral on the
+intervening interval without changing it elsewhere. This proves
+atomlessness.
+\end{proof}
+
+Include $\infty$ as a fixed point on the compact speed interval
+$[0,\infty]$. Up to halving, the inverse clock runs at rate at most
+$(2/r)^g$. The probability of halving by time $t$ is therefore at most
+\[
+ \PP(S_{t(2/r)^g}\ge\log 2)\le 2(1-e^{-t(2/r)^g\lambda(1)}).
+\]
+This gives continuity at infinity. Monotonicity gives continuity at
+zero. At finite positive speeds, scaling and the absence of jumps at a
+fixed physical time give joint weak continuity in starting speed and
+time. For $t>0$ even the probability of absorption
+$\PP(r^g I_g\le t)$ is jointly continuous by atomlessness, with endpoint
+values one and zero. Hence if initial speed laws converge narrowly to
+$\rho$ and $t_j\to t>0$, the evolved laws converge to $\rho Q_t$ and
+their atoms at zero converge to
+\begin{equation}\label{atom}
+ p_\rho(t)=\int\PP(r^g I_g\le t)\,\rho(dr).
+\end{equation}
+Here $Q_t$ also denotes the radial transition. Both conclusions follow
+by uniform continuity on compact sets of speeds and positive times.
+
+\subsection{The profile for entropy solutions}
+For $\gamma<0$ take $\eta_T=e_{F_0}Q_T$ and
+\[
+ p=\eta_T(\{0\})=\int\PP(|v|^g I_g\le T)\,e_{F_0}(dv).
+\]
+Use \eqref{proxy} with this $p$. The threshold one still converts energy
+to a probability law. It no longer defines the thermal fraction.
+For $\gamma=0$ retain \eqref{temp} and \eqref{proxy}.
+For $\gamma>0$ take $p=1$ and $Z=0$.
+
+\begin{thm}\label{entropyprofile}
+For fixed dimension, exponent and angular measure as above,
+\eqref{main}--\eqref{cost} hold uniformly over entropy solutions
+on $[0,T]$. For each fixed $p_0>0$, uniformly when $p\ge p_0$,
+\begin{equation}\label{strong}
+ \|f_T-\M_p\|_1+|H(f_T)-H(\M_p)|=o(1).
+\end{equation}
+Every ancient entropy solution equals $\M_1$.
+\end{thm}
+
+Sections 7--11 treat the soft case and Section 12 treats the hard case.
+The ancient assertion follows from \eqref{bulk} alone. At a fixed
+endpoint take intervals of increasing length ending there. Along a
+subsequence $p$ converges, so the endpoint law is Gaussian with energy
+equal to that limit. Its energy is one by hypothesis.
+
+\section{The error in replacing the slower particle by one at rest}
+For soft potentials the error in Lemma~\ref{fast} must be small even
+after integration over times of order $R^g$. Pairs with almost equal
+velocities require special care. Their collision rate can be arbitrarily
+large. We use entropy dissipation only on a region where exchanging
+incoming and outgoing velocities preserves the restriction on the pair.
+
+Put $m_R(x)=\min(1,(x/R)^8)$ for $R\ge2$. Take smooth cylinder tests
+$h$ whose derivatives through order three, including $h$, are bounded
+by $m_1(|v|)$. Write $h_R(v)=h(v/R)$ and
+$Y_h(R,t)=\int h_R\,de_{F_t}$.
+
+\begin{lem}\label{linear}
+For $0<g<4$ and $\epsilon=(4-g)/4$,
+\begin{equation}\label{err}
+ \left|\partial_tY_h(R,t)-\int Lh_R\,de_{F_t}\right|
+ \le C R^{-g-\epsilon}
+ +C R^{-(g+\epsilon)/2}\sqrt{D(f_t)}.
+\end{equation}
+The estimate holds in integrated form on intervals of finite total
+dissipation. For tests continuously differentiable in time in the
+weighted test norm, subtract $Y_{\partial_t h}$ inside the modulus.
+\end{lem}
+\begin{proof}
+Set $\Psi(v)=|v|^2h_R(v)$ and $l=(|v|^2+|w|^2)^{1/2}$.
+On the ball of radius $2l$ the Hessian is bounded by $C m_R(l)$,
+by the Cartesian derivative formula in Lemma~\ref{fast}.
+The same Taylor expansion as there gives
+\begin{equation}\label{increment}
+ |\Delta\Psi|\le C m_R(l)|u|^2\theta,\qquad
+ |\mathbb E_\omega\Delta\Psi|\le C m_R(l)|u|^2\theta^2.
+\end{equation}
+Write $K_g(v,w)=|u|^{-g}\int\mathbb E_\omega\Delta\Psi\,\beta(d\theta)$
+off the diagonal. Then $K_g(v,0)=|v|^2Lh_R(v)$. We estimate half the
+pair integral of
+\[
+ K_g(v,w)-K_g(v,0)-K_g(w,0),
+\]
+using \eqref{sym} for the first term near the diagonal. By symmetry
+write $r=|v|\ge b=|w|$ in the bounds.
+
+\paragraph{Separated speeds.}
+For $b\le r/2$ we have
+\[
+ |K_g(v,w)-K_g(v,0)|\le C r^{2-g}
+ \begin{cases}
+ m_R(r)b/r,&r\le R,\\
+ b/R,&r>R.
+ \end{cases}
+\]
+Indeed the rotation coupling in Lemma~\ref{fast} changes the linear
+term and the displacement factors by at most $C\theta^2rb m_R(r)$
+before the rate factor. For the Hessian arguments the cost is
+$C\theta^2r^2 b$ times the third derivative bound on the ball of radius
+$2r$. This bound is $C m_R(r)/r$ for $r\le R$ and $C/R$ otherwise.
+Finally $||u|^{-g}-r^{-g}|\le C r^{-g}b/r$ by $|u|\ge r/2$.
+Both cases give at most $Cr^2 b R^{-g-1}$, integrable at that rate.
+
+The subtraction at $w$ costs at most $Cb^{2-g}m_R(b)$ times the
+probability of a partner of speed at least $b$. This probability is
+at most $\min(1,b^{-2})$, so the product is at most $Cb^2 R^{-g-2}$.
+The same estimate with a constant factor handles the subtraction at
+$v$ when $b>r/2$, since the partner then has speed at least $r/2$.
+
+\paragraph{Comparable speeds.}
+Set $\alpha=1/4$ and
+\[
+ U=\{|u|\le (l/8)\min(1,l^{-\alpha})\}.
+\]
+Both $l$ and $|u|$ are collision invariants of the pair. On $U$ both
+speeds exceed $l/2$ for $l>0$, since their difference is at most $l/8$
+and the larger is at least $l/\sqrt2$. In particular $U$ lies in the
+comparable region. On each shell $J\le l<2J$ there, the pair mass is
+at most $C\min(1,J^{-4})$ by the two energy bounds. This mass bound
+holds throughout $b>r/2$ as each speed is at least $l/\sqrt5$.
+
+Outside $U$ with $l\ge1$, \eqref{increment} gives
+$|K_g|\le C m_R(l)l^{2-g+\alpha(g-2)_+}$.
+Summing over $J=1,2,4,\ldots$ costs at most $CR^{-g-1}$ since
+$1<2-\alpha(g-2)_+$ and $g+2-\alpha(g-2)_+<8$.
+For $l<1$ the bound $Cm_R(l)l^{2-g}$ costs at most $CR^{-8}$.
+
+On $U$ apply \eqref{sym} and Cauchy--Schwarz as in the entropy
+definition. Exchange removes the term with $a'$ after squaring
+\eqref{increment}. The result is bounded by
+\[
+ C\sqrt{D(f_t)}\left(\iint_U m_R(l)^2|u|^{4-g}
+ \,F_t(dv)F_t(dw)\right)^{1/2}.
+\]
+Below $l=1$ the integral costs at most $R^{-16}$. Above one it costs
+at most
+\[
+ C\sum_{J=1,2,4,\ldots}m_R(J)^2 J^{-g-\alpha(4-g)}
+ \le CR^{-g-\epsilon},
+\]
+by splitting the geometric sums at $R$. This proves \eqref{err}.
+
+\paragraph{Passage to the weak equation.}
+First restrict to bounded relative speed annuli and angles away from
+zero. Exchange is exact on $U$ and its complement. On $|u|<1$ the
+signed form converges by the bound following \eqref{sym}. On $|u|\ge1$
+the angular average is dominated by $C(1+l^2)$. Thus one can switch
+forms across the boundary of $U$ by the preceding integrable estimates.
+Smooth outer cutoffs of $\Psi$ preserve the derivative bounds up to a
+constant. At zero $\Psi$ extends as a $C^3$ function since its derivatives
+of order $j\le3$ are $O(|v|^{10-j})$. Compact $C^3$ tests follow by
+smoothing in $C^2$, using the same signed and averaged estimates.
+The bounds are integrable in time by \eqref{ent} on interior intervals.
+Dominated convergence thus removes the outer cutoff. Time partitions
+as in Lemma~\ref{fast} give the asserted time derivative term.
+\end{proof}
+
+\section{Entropy from energy in a ball}
+We need an entropy estimate that does not depend on the initial entropy.
+Guillen and Silvestre~\cite{GS} proved monotonicity of Fisher information
+for a class of Landau interactions. Imbert, Silvestre and Villani~\cite{ISV}
+proved it for a class of Boltzmann kernels. Monotonicity alone gives
+no uniform bound here, since we do not bound the initial Fisher information.
+
+Our argument uses angular cancellation as in \cite{ADVW}. See also
+\cite{CS} for weighted integrability estimates. We keep track of the
+radius of a ball that contains a given amount of energy.
+
+\begin{lem}\label{coerce}
+Under \eqref{angular} and \eqref{norm}, suppose
+\[
+ \int_{|w|\le R}|w|^2 f(w)\,dw\ge b,\qquad 0<b\le1,\quad R\ge4/b.
+\]
+For constants $C,A,\alpha>0$ depending only on the dimension and kernel,
+\begin{align}
+ \int_{f>K} f\,dv&\le C(R/b)^A(1+D(f))K^{-\alpha},\qquad K\ge1,
+ \label{densitytail}\\
+ \mathcal H(f)&\le C\log(CR/b)+C\log(1+D(f)).\label{Hbound}
+\end{align}
+For fixed $R,b$ and bounded dissipation these densities are relatively
+compact in $L^1$. Their entropies converge under $L^1$ convergence.
+\end{lem}
+\begin{proof}
+Put $q=\sqrt f$, $G=\max(0,-\gamma)$ and
+$W(x)=x^2(1+x^2)^{-1-G/2}$. Then $W(x)\le x^\gamma$ and
+$|xW'(x)|\le C W(x)$. Write $W=W(|v-w|)$ in pair integrals.
+
+\paragraph{Two small turns.}
+Sample the half-angle from a smooth probability density supported in
+$(\delta,2\delta)$ or $(3\delta,4\delta)$ by scaling a fixed bump.
+For either choice and $8\delta<\theta_0$, we have
+\begin{equation}\label{one}
+ \iint f(w)W\mathbb E(q(v')-q(v))^2\,dv\,dw
+ \le C(\delta^\nu D(f)+\delta^2).
+\end{equation}
+Indeed the integral of $W\mathbb E(q(v')q(w')-q(v)q(w))^2$ is at most
+$C\delta^\nu D(f)$ by \eqref{angular} and
+$(x-y)\log(x/y)\ge4(\sqrt x-\sqrt y)^2$.
+Expand both squares. In the product cross term use
+$2q(w)q(w')\le f(w)+f(w')$ and exchange incoming and outgoing pairs.
+The left side of \eqref{one} exceeds the product integral by at most
+the integral of $f(w)W\mathbb E(f(v')-f(v))$.
+At fixed $w$ and half-angle $a$, the radius about $w$ shrinks by
+$\cos a$ and uniform directions remain uniform. Thus the difference
+uses the weight $(\cos a)^{-d}W(x/\cos a)-W(x)$ against $f(v)f(w)$,
+where $x=|v-w|$. The derivative bound gives $O(\delta^2)$ uniformly.
+
+Apply the turns successively about the same $w$, smaller interval first.
+The squared triangle inequality gives \eqref{one} for the final point
+$z$ in place of $v'$. For the second step the first radial substitution
+changes the weight by at most a constant factor. We can restrict paths
+with bounded relative density since the squared difference is nonnegative.
+We do so to obtain a continuous transition density off $v=w$ with
+\begin{equation}\label{smooth}
+ K_\delta(v,w;z)\le C\delta^{-d-1}|v-w|^{-d}.
+\end{equation}
+
+In units of the initial radius, the final radius is $s=\cos a\cos a'$
+for successive half-angles $a,a'$. In the plane retain turns of the
+same sign. The unsigned turn is $a+a'$ and the absolute Jacobian to
+$(s,a+a')$ is $\sin(a'-a)\ge c\delta$ for small $\delta$.
+The sum and $2s-\cos(a+a')=\cos(a'-a)$ recover the ordered angles.
+The two densities cost $C\delta^{-2}$ and $s$ stays away from zero.
+
+In higher dimensions the cosine of the total turn is
+$z_0=s+\sin a\sin a'\,u_0$, where $u_0$ is one coordinate of a
+uniform point on $\mathbb S^{d-2}$. Reweight by a smooth nonnegative
+bump inside $(-1/2,1/2)$ and normalize. Its density is now bounded.
+At fixed $a'$ the map $(a,u_0)\mapsto(s,z_0)$ is injective with
+absolute Jacobian $\sin^2 a\cos a'\sin a'\ge c\delta^3$.
+The remaining direction is uniform by rotation invariance.
+Since $1-z_0^2$ is comparable to $\delta^2$, division by the spherical
+cosine density costs $C\delta^{3-d}$. The density of $a$ costs
+$C/\delta$. Integrating over $a'$ gives \eqref{smooth} after dilation.
+The compact smooth supports give continuity across the boundaries.
+
+\paragraph{Large values of the density.}
+Write $M(v)=\int W f(w)\,dw$ and $\langle v\rangle=(1+|v|^2)^{1/2}$.
+Then
+\[
+ M(v)\ge c b R^{-2-G}\langle v\rangle^{-G}.
+\]
+Indeed the integral of $|v-w|^2 f(w)$ over the partner ball is at
+least $b-1/(R^2-1)$ by minimizing in $v$. Its mass is at least
+$1-R^{-2}$ and its first moment vector has norm at most $1/R$ by
+centering. For $|v|\le2R$ use $|v-w|\le3R$ there. Otherwise the
+distance is between $|v|/2$ and $3|v|/2$.
+
+On $E=\{f>K\}$ integrate $q(v)^2\le2(q(v)-q(z))^2+2q(z)^2$
+against $W f(w)K_\delta(v,w;z)$. The difference uses \eqref{one}.
+For $|v-w|<\eta$ the second term costs $C\eta^2$ by $W\le\eta^2$
+and the two radial substitutions, dropping the restriction to $E$.
+Elsewhere use \eqref{smooth}, $|E|\le1/K$ and $\int q^2=1$. Hence
+\[
+ \int_E Mf\le C(\delta^\nu D(f)+\delta^2+\eta^2+
+ \delta^{-d-1}\eta^{-d}/K).
+\]
+Take $\delta=cK^{-1/(4d+4)}$ with small fixed $c$ and
+$\eta=K^{-1/(4d)}$. Interpolate the resulting weighted mass with
+$\int\langle v\rangle^2 f=2$ by H\"older, using power $2/(2+G)$
+on the weighted mass. This gives \eqref{densitytail} with
+$\alpha=2\nu/((4d+4)(2+G))$. Integrating the smaller of one and
+\eqref{densitytail} at $K=e^s$ over $s>0$ proves \eqref{Hbound}.
+
+\paragraph{Compactness.}
+On a fixed ball approximate $q$ by
+\[
+ M(v)^{-1}\iint W f(w)K_\delta(v,w;z)q(z)\,dw\,dz.
+\]
+Jensen's inequality, the lower bound on $M$ and \eqref{one} give
+uniformly small $L^2$ error as $\delta\downarrow0$. At fixed $\delta$
+discard $|v-w|<\eta$ and $|w|>L$ with smooth cutoffs. The squared
+$L^2$ cost is at most $C(\eta^2+L^{-2})$ by Cauchy--Schwarz.
+Indeed the discarded weight at each $v$ has this bound. The integral
+with $q(z)^2$ is bounded by the radial substitutions. The remaining
+kernel is uniformly continuous on a compact set since
+$|z-w|\le|v-w|$. Its modulus in $v$ integrates uniformly against
+$f(w)q(z)$ by Cauchy--Schwarz on the bounded $z$ set. The denominators
+are uniformly Lipschitz since $W'$ is bounded. Arzel\`a--Ascoli gives
+local $L^2$ compactness. Energy controls the $L^2$ tails of $q$, so
+the squares are relatively compact in $L^1$.
+
+The positive entropy above $K$ tends uniformly to zero by
+\eqref{densitytail}, including the boundary term $\log K\int_E f$.
+The negative part is bounded by $|v|f+e^{-1-|v|}$, with uniformly small
+tails by energy. Bounded density truncations on balls now give entropy
+convergence by dominated convergence along almost everywhere convergent
+subsequences.
+\end{proof}
+
+\begin{lem}[Entropy at the observation time]\label{observe}
+Let $f$ be an entropy solution on $[0,t]$ with $t>0$ and $-4<\gamma\le0$.
+If $f_t$ satisfies the ball condition of Lemma~\ref{coerce}, then
+\[
+ \mathcal H(f_t)\le C\log\frac{CR}{b\min(1,t)}.
+\]
+\end{lem}
+\begin{proof}
+Write $B(s)=\int |v|^2(1-\chi_R(v))f_s(v)\,dv$.
+The test has uniformly bounded Hessian. The averaged estimate for
+$|u|\ge1$ costs at most $C|u|^2$ after weighting. Below one it costs
+at most $C$ if $\gamma\ge-2$. Otherwise use \eqref{sym}. Thus $B$ is
+continuous and locally absolutely continuous away from zero, with
+$|B'|\le C(1+\sqrt{D})$, writing $D=D(f_s)$.
+
+Take the last interval $[a,t]$ where $B\ge b/2$. Since $B(t)\ge b$,
+it has positive length. Apply \eqref{Hbound} at radius $2R$ with
+threshold $b/2$. With $H_s=\mathcal H(f_s)$, for almost every $s$ there,
+\[
+ 1+D\ge c(b/R)^A e^{\lambda H_s},\qquad
+ H_s\ge H_t+\int_s^t D(f_u)\,du
+\]
+for some $\lambda>0$. If $c(b/R)^A e^{\lambda H_t}<2$ we are done.
+Otherwise $D\ge1$ and $D\ge c(b/R)^A e^{\lambda H_s}/2$.
+For $\mu>0$, integrate the derivative of
+$\exp(-\mu\int_s^t D(f_u)\,du)$ first away from $a$ to get
+\[
+ \int_a^t e^{-\mu H_s}D(f_s)\,ds\le e^{-\mu H_t}/\mu.
+\]
+Taking $\mu=\lambda$ bounds $t-a$ by $C(R/b)^A e^{-\lambda H_t}$.
+Taking $\mu=\lambda/2$ bounds the variation of $B$ by
+$C(R/b)^{A/2}e^{-\lambda H_t/2}$ since $1+\sqrt D\le2\sqrt D$.
+If $a>0$ this variation is at least $b/2$. Otherwise the duration is
+$t$. Either bound gives the claim without an entropy inequality at $a$.
+\end{proof}
+
+\begin{lem}\label{zerod}
+Under the hypotheses of Lemma~\ref{coerce} with fixed $R,b$, every
+sequence with $D(f_j)\to0$ has a subsequence converging in $L^1$ and
+in entropy to $\M_a$ for some $0<a\le1$.
+\end{lem}
+\begin{proof}
+Extract an $L^1$ and almost everywhere limit $f$. It has mass one,
+mean zero by the first moment tail bound, and energy $a\le1$ by Fatou.
+A density cannot have zero energy. Exchange on each finite angular band
+gives almost everywhere convergence also at the outgoing velocities.
+Fatou gives $D(f)=0$. Thus for almost every center $x$ and radius $r$,
+\[
+ k\mapsto f(x+rk)f(x-rk)
+\]
+has equal values at almost every pair of directions less than $\theta_0$
+apart, by \eqref{angular}. On each cap of diameter below $\theta_0$
+this function is constant almost everywhere by Fubini. Overlapping open
+caps give one constant on the connected sphere.
+
+Consequently the joint law of the sum and difference of two independent
+draws is invariant under rotations of the difference alone. Taking its
+Fourier transform shows that $\phi(x+y)\phi(x-y)$ depends on $y$ only
+through $|y|$, where $\phi$ is the characteristic function of $f$.
+Near zero take the $C^2$ logarithm with value zero at zero. Differentiating
+the radial sum of logarithms twice in $y$ at zero shows that the Hessian
+of $\log\phi(x)$ is scalar. On a small cube each first partial derivative
+depends only on its own coordinate. Equality of the diagonal second
+derivatives for independent coordinates makes them constant, since
+$d\ge2$. The mean and energy give $\phi(x)=\exp(-a|x|^2/(2d))$ there.
+For arbitrary $\xi$, take $x=\xi/2$ and rotate $y=x$ to a perpendicular
+vector. This expresses $\phi(\xi)$ as a product at two frequencies of
+length $|\xi|/\sqrt2$. Iteration proves the formula everywhere.
+Entropy convergence follows from Lemma~\ref{coerce}.
+\end{proof}
+
+\section{Soft potentials at speed $T^{1/g}$}
+The dissipation term in \eqref{err} poses a problem at early times.
+There is no uniform bound on the initial entropy. Instead we follow
+each speed band only while its contribution exceeds a small threshold.
+Then some energy lies in a known ball and Lemma~\ref{observe} applies.
+
+\begin{lem}\label{fastsoft}
+Fix $a>0$, $0<g<4$ and put $R=T^{1/g}$. Uniformly over entropy
+solutions and smooth cylinder tests with bounded derivatives of all
+orders, $\|h\|_6\le1$ and $h=0$ through speed $a$,
+\[
+ \int h(v/R)\,(e_{F_T}-\eta_T)(dv)=o(1).
+\]
+\end{lem}
+\begin{proof}
+Take $\chi$ nondecreasing in the definition of $\chi_R$.
+Set $U_j=aR2^{j-1}$ for $j\ge0$ and take $T$ large so $U_0\ge2$.
+Define
+\[
+ \begin{aligned}
+ h_j(x)&=h(U_j x/R)\big[\chi(|x|)-\chi(|x|/2)\big],\\
+ B_j(s)&=\int (Q_{(T-s)/U_j^g}h_j)(v/U_j)\,e_{F_s}(dv).
+ \end{aligned}
+\]
+The terminal tests telescope to $h(v/R)$ and their absolute values
+sum to $|h(v/R)|$. Each $h_j$ lives at speeds between one and four.
+Since $T/U_j^g\le(2/a)^g$, Lemma~\ref{clock} bounds the first three
+derivatives of the propagated tests uniformly. Dilation gives
+$L[f(\cdot/U_j)](v)=U_j^{-g}(Lf)(v/U_j)$.
+The explicit derivative thus cancels the generator in \eqref{err}, giving
+\[
+ |B_j'(s)|\le C_a\big(U_j^{-g-\epsilon}+
+ U_j^{-(g+\epsilon)/2}\sqrt{D(f_s)}\big).
+\]
+This holds locally away from zero. Continuity at zero follows from
+conservation and the uniform time continuity of each propagated test.
+
+Fix $0<\delta<1$ and set $d_j=\delta 2^{-j}$. Above speed $8U_j$
+the tag must at least halve its speed to reach the terminal support.
+By the halving estimate after Lemma~\ref{clock}, the propagated test
+has modulus at most $d_j/2$ outside the ball of radius
+\[
+ L_j=C_a(U_j d_j^{-1/g}+d_j^{-1})
+\]
+for sufficiently large $C_a$. When $|B_j(s)|>d_j$, at least $d_j/2$
+energy therefore lies in this ball. Choose $C_a\ge8$.
+On the part $E_{jk}$ of $(2^{-k-1}T,2^{-k}T]$ where this inequality
+holds, Lemma~\ref{observe} gives
+\[
+ \mathcal H(f_s)\le C_a(1+\log T+j+|\log\delta|+k),\qquad k\ge0.
+\]
+The same bound holds for $\int_{E_{jk}}D(f_s)\,ds$. Indeed, if this
+set has positive measure, take admissible starts in it decreasing to
+its essential infimum. Apply \eqref{ent} up to $2^{-k}T$ and use
+nonnegativity of relative entropy and monotone convergence.
+
+Integrate the derivative of $\operatorname{sign}(B_j)(|B_j|-d_j)_+$
+first away from zero and then down to zero. This loses at most $2d_j$
+at the endpoints. On $E_{jk}$ Cauchy--Schwarz bounds the integral of
+$\sqrt D$ by the square root of the preceding bound times
+$\sqrt T\,2^{-k/2}$. Summing first over $k$, then over $j$, gives
+\[
+ \sum_j |B_j(T)-B_j(0)|\le4\delta+C_a\left(R^{-\epsilon}+
+ R^{-\epsilon/2}\sqrt{1+\log T+|\log\delta|}\right).
+\]
+The sums converge since the geometric weights dominate $\sqrt k$ and
+$\sqrt j$. By dilation of the clock, $B_j(0)$ is the integral of
+$h_j(v/U_j)$ against $\eta_T$. Absolute summability follows from the
+terminal partition. Send $T$ to infinity before sending $\delta$ to zero.
+\end{proof}
+
+Take $T_i\to\infty$, $R_i=T_i^{1/g}$ and a subsequence on which the
+initial laws of $|v|/R_i$ under $e_{F^i_0}$ converge to $\rho$ on
+$[0,\infty]$. For $t_i/T_i\to\tau>0$ within the solution intervals,
+the laws of $|v|/R_i$ under both $e_{F^i_{t_i}}$ and $\eta^i_{t_i}$
+converge to $\rho Q_\tau$. Indeed the clock scales by $R_i^g$.
+Apply Lemma~\ref{fastsoft} at $t_i$ with tests dilated by
+$(t_i/T_i)^{1/g}$. Constants and smooth radial tests vanishing near
+zero and constant near infinity suffice by uniform approximation.
+By \eqref{atom} the tag mass at zero converges to $p_\rho(\tau)$.
+Subtracting this mass from the closed interval upper bound gives
+\begin{equation}\label{notags}
+ \lim_{a\downarrow0}\limsup_i
+ \eta^i_{t_i}\{0<|v|\le aR_i\}=0.
+\end{equation}
+This argument does not locate the gas energy that converges to zero
+on the scaled interval. Speeds one and $\sqrt{R_i}$ both give the same
+scaled limit. We next separate these possibilities.
+
+\section{Energy between the two scales}
+We move a speed cutoff down to a fixed radius. We choose its speed
+so that a collision with a resting partner more than compensates for
+the motion. Keeping the size of the tail in the error estimates will
+also give moment bounds.
+
+Fix an even integer $P\ge10$. Let $h$ be the primitive from zero of
+$x^{P-1}\psi(x)$, normalized to tend to one. Here $\psi$ is smooth,
+one near zero, positive below two and zero from two onwards.
+Put $m(x)=\min(1,x^P)$. Then $h$ is comparable to $m$ and its first
+three log derivatives are bounded by $Cm$. With $A$ acting on radial
+tests, choose
+\[
+ 0<\kappa< g\inf_{0<x<2}\frac{-Ah(x)}{x^{1+g}h'(x)}.
+\]
+Indeed $-Ah$ is strictly positive there since both branches shrink
+speed. It is continuous by the angular estimate after \eqref{generator}.
+The quotient equals $\lambda(P)/(P x^g)$ near zero and tends to infinity
+at two since $-Ah(2)>0$.
+
+For terminal time $t$ and $R\ge2$ set
+\[
+ U(s)^g=R^g+\kappa(t-s),
+\]
+\[
+ Y(s)=\int h(r/U(s))\,de_{F_s},\qquad
+ J(s)=\int m(r/U(s))\,de_{F_s},
+\]
+where $r=|v|$. Fix $0<b<1$, set $Z(s)=\min(Y(s),1-b)$ and let
+$M=\sup_{s_0\le s\le t}Z(s)$ for $0\le s_0<t$.
+
+\begin{lem}\label{descent}
+With $\epsilon=(4-g)/4$ and $\eta=1-(g+\epsilon)/(2P)$,
+\begin{equation}\label{moving}
+ M\le Z(s_0)+C R^{-1} M^{1-(g+1)/P}
+ +C_b R^{-\epsilon/2}\sqrt{1+\log R}\,M^\eta .
+\end{equation}
+Constants can depend on $P$ and the kernel but not on the time interval.
+\end{lem}
+\begin{proof}
+At $x=r/U$ the explicit derivative of the test contributes
+$(\kappa/g)U^{-g}xh'(x)$. Adding $r^{-g}Ah(x)$ gives a nonpositive
+quantity, also above two. We claim that the remaining error satisfies
+\begin{equation}\label{weighted}
+ Y'(s)\le C U^{-g-1}J^{1-(g+1)/P}
+ +C U^{-(g+\epsilon)/2}J^\eta\sqrt{D(f_s)}.
+\end{equation}
+The moving test times $r^2$ differs from $r^2$ by a compact smooth
+function on each finite interval. Thus conservation and the weak equation
+justify differentiation on interior intervals.
+
+Repeat Lemma~\ref{linear} with $m(r/U)$ in place of $m_R(r)$.
+On the ball of radius $2r$ the Hessian and third derivative bounds are
+$C m(r/U)$ and $C m(r/U)/\min(r,U)$ respectively. For the faster
+particle of speed $r$ and a partner of speed $w_0\le r/2$, the error
+in replacing the partner by zero is therefore at most
+\[
+ C r^{2-g}m(r/U)w_0/\min(r,U).
+\]
+The partner first moment costs at most one. Per unit of fast energy
+this leaves $C U^{-g-1}$ above $U$ and $C m(r/U)r^{-g-1}$ below.
+For each separate tag subtraction with partner speed at least half the
+particle speed, the partner probability costs at most $\min(1,4/r^2)$,
+where $r$ now denotes that particle's speed. Thus the cost per unit
+energy is at most $C m(r/U)r^{-g-1}$.
+
+For comparable speeds outside the invariant region of Lemma~\ref{linear},
+the direct estimate per unit fast energy before partner integration is
+at most $C m(r/U)r^{-g}\max(1,r^{(g-2)_+/4})$.
+The same partner probability absorbs the extra factor and gives the
+same bound. Now use
+\[
+ m(r/U)r^{-a}\le U^{-a}m(r/U)^{1-a/P}\qquad(0<a<P)
+\]
+with $a=g+1$ and Jensen's inequality for the energy probability.
+This gives the first term in \eqref{weighted}.
+
+Inside the invariant region put $l^2=r^2+w_0^2$. In the squared
+integral multiplying dissipation, pass to product energy by dividing
+by $r^2w_0^2$. Since both speeds are comparable to $l$, the integrand
+is bounded by
+\[
+ C m(l/U)^2 l^{-4}|u|^{4-g}
+ \le C m(l/U)^2 l^{-g-\epsilon}
+ \le C U^{-g-\epsilon}m(r/U)^\eta m(w_0/U)^\eta .
+\]
+Here the first inequality uses the defining restriction on $|u|$.
+Apply Jensen to both factors and take the square root. This proves
+\eqref{weighted}.
+
+Only times with $Y<1-b$ contribute to $Z'$. At such times $J\le CM$
+and at least $b$ energy lies inside speed $2U$. Apply
+Lemma~\ref{observe} with radius $\max(2U,4/b)$. For $s\ge1$ divide
+the interval into bands $V\le U<2V$, $V=2^j R$, $j\ge0$.
+Each has length at most $CV^g$. As in Lemma~\ref{fastsoft}, start
+\eqref{ent} at admissible active times approaching their essential
+infimum in the band. The integral of $D$ over active times there is
+at most $C_b(1+\log V)$. Cauchy--Schwarz bounds the active integral
+of $U^{-(g+\epsilon)/2}\sqrt D$ by
+$C_b V^{-\epsilon/2}\sqrt{1+\log V}$ in that band.
+
+For $0<s<1$ use intervals $(2^{-j-1},2^{-j}]$ instead. Here $U(s)$
+is comparable to $U(0)$ since $U(s)\ge2$. The corresponding bound is
+\[
+ C_b U(0)^{-(g+\epsilon)/2}2^{-j/2}\sqrt{1+j+\log U(0)}.
+\]
+Both sums are at most $C_b R^{-\epsilon/2}\sqrt{1+\log R}$ since
+$U(0)\ge R$. Finally $\int_0^t U^{-g-1}\,ds\le g/(\kappa R)$.
+Integrate up to each time in the interval and take the supremum.
+Continuity allows $s_0=0$ by passage from positive times.
+\end{proof}
+
+\begin{lem}\label{visible}
+In the sequence preceding \eqref{notags}, every narrow limit $F$ of
+$F^i_{t_i}$ has energy $p_\rho(\tau)$.
+\end{lem}
+\begin{proof}
+Pass to the convergent subsequence. Every compact continuous test
+between zero and $|v|^2$ has limiting integral at most
+$(\rho Q_\tau)([0,a])$ for each $a>0$, by the scaled closed interval
+bound. Decrease $a$ to zero and exhaust velocity space. This gives
+the upper bound and settles the case $p_\rho(\tau)=0$.
+
+Otherwise set $b=p_\rho(\tau)/4$. Take small $0<\zeta<\tau$ and
+apply Lemma~\ref{descent} with $t=t_i$ and $s_0=t_i-\zeta T_i$.
+At fixed $R$, $U(s_0)/R_i\to(\kappa\zeta)^{1/g}>0$.
+The scaled test therefore converges uniformly on the compact speed
+interval, with value zero at zero and one at infinity. Consequently
+\[
+ \limsup_i Y(s_0)\le 1-p_\rho(\tau-\zeta)<1-2b
+\]
+by continuity for sufficiently small $\zeta$. In \eqref{moving} bound
+both powers of $M$ by one. The resulting error $E_b(R)$ tends to zero.
+For large fixed $R$ and then large $i$ we get $M<1-b$, so $Z=Y$.
+The compact test $r^2(1-h(r/R))$ now gives
+\[
+ \int r^2(1-h(r/R))\,dF\ge p_\rho(\tau-\zeta)-E_b(R).
+\]
+Send $\zeta$ to zero and $R$ to infinity. This proves equality.
+\end{proof}
+
+For soft Boltzmann potentials, Desvillettes and Mouhot
+\cite[Theorem 1.1]{DM} obtain uniform moments of order $s>2$ for
+regularized cutoff kernels. They assume a moment of order $2s$ and
+weighted $L^2$ control. In Remark~1 they conjecture that even finiteness
+of all moments alone does not suffice. Our argument uses the angular
+singularity and does not settle their cutoff conjecture.
+Carlen, Carvalho and Lu \cite[Theorems 1 and 2]{CCL}
+give a linear moment bound and lower bounds from energy tails.
+Their radius depends on the initial energy tail through their equation
+(1.19). For $-1\le\gamma<0$, their Theorem 3 also gives a weak solution
+with $L^1_2$ error $O((1+t)^{-(s-10)/12})$ under their cutoff bounds
+and weighted entropy assumption of order $s>10$.
+Wang and Li \cite[Theorem 10.1]{WL} bound the energy tail of a single
+density in terms of its dissipation when their kernel lower bound is positive.
+Our lower bounds in Section 14 use mixtures with a component
+centered at speed of order $t^{1/g}$. Here the interval entropy inequality lets us
+propagate the moment of order $s=2+q$ without a higher moment.
+The introduction of Carlen, Carvalho and Lu~\cite{CCL} says that for soft
+potentials ``there is no propagation of higher moments uniformly in time.''
+Their linear upper bound does not imply growth. In the more specific
+setting below we obtain a uniform bound. We use the noncutoff lower
+bound and the entropy inequality from almost every starting time to
+every later time. We make no claim here for angular cutoff.
+
+\begin{thm}[Uniform moment bounds]\label{moments}
+For each $q>0$ and $0<g<4$, every soft potential entropy solution
+on $[0,T]$ satisfies
+\[
+ \int |v|^{2+q}\,dF_t\le C_q\left(1+\int |v|^{2+q}\,dF_0\right)
+\]
+for $0\le t\le T$, with no dependence on $T$ or the initial entropy.
+\end{thm}
+\begin{proof}
+Fix $K>q$ and choose even $P\ge10$ so that both $P/(g+1)$ and
+$\epsilon P/(g+\epsilon)$ exceed $K$. Set $b=1/2$ and $s_0=0$.
+Then $Y\le2Z$ even when clipped. Young's inequality absorbs $M/4$
+from each error in \eqref{moving}, leaving at most a constant times
+\[
+ R^{-P/(g+1)}+\big(R^{-\epsilon}(1+\log R)\big)^{P/(g+\epsilon)}.
+\]
+Since $U(0)\ge R$ and $h$ is comparable to $m$, we obtain
+\begin{equation}\label{tailmoment}
+ \int m(r/R)\,de_{F_t}\le C\int m(r/U(0))\,de_{F_0}+CR^{-K}.
+\end{equation}
+Increase the initial integrand to $m(r/R)$ and integrate against
+$R^{q-1}\,dR$ above two. The missing lower interval costs at most
+$2^q/q$. Splitting at $R=r$ gives
+$\int_0^\infty m(r/R)R^{q-1}\,dR=r^q(1/q+1/(P-q))$.
+Tonelli's theorem completes the proof.
+\end{proof}
+
+\section{The final time}
+\begin{proof}[Proof of Theorem~\ref{entropyprofile} for $\gamma\le0$]
+Take $T_i\to\infty$. For soft potentials pass to a subsequence as in
+\eqref{notags} and put $p_*=p_\rho(1)$. For Maxwell molecules pass to
+a subsequence with $p_i=p(F^i_0,T_i)\to p_*$. Here and below $p_i$
+denotes the terminal thermal fraction in either case. For soft potentials
+its convergence follows from \eqref{atom}.
+
+\paragraph{Energy in a final interval.}
+There are lengths $L_i\to\infty$ with $L_i=o(T_i)$ such that for any
+$s_i\in[T_i-L_i,T_i]$, every narrow limit of $F^i_{s_i}$ has energy
+$p_*$. For soft potentials take $L_i=\sqrt{T_i}$ and use
+Lemma~\ref{visible}. For Maxwell molecules, the independent increment
+estimate in Lemma~\ref{maxlemma} gives
+$p_i-p(F^i_0,T_i-n)\to0$ for each fixed integer $n>0$.
+Choose increasing indices after which the difference is below $1/n$
+and $T_i\ge n^2$. Use $L_i=n$ between successive indices. Monotonicity
+and Lemma~\ref{maxlemma} give the assertion. This choice works even
+when $S_1$ has infinite mean.
+
+If $p_*=0$, tightness and the energy assertion give narrow convergence
+at the endpoint to $\delta_0$. Suppose now that $p_*>0$.
+Some fixed ball contains at least $p_*/2$ energy throughout the final
+intervals for all large $i$. Otherwise choose a subsequence and times
+with less than this energy inside balls of radii tending to infinity.
+Extract a narrow limit by the second moment bound. Compact truncations
+of $|v|^2$ give limit energy at most $p_*/2$, a contradiction.
+
+\paragraph{Entropy without a final dissipation bound.}
+Enlarge the ball to meet Lemma~\ref{observe}. Choose an admissible
+start in the first unit of each final interval. The observation estimate
+and \eqref{ent} bound the total dissipation from there to $T_i$ uniformly.
+Since the remaining lengths diverge, we can choose later admissible
+starts $s_i$ with $D(f^i_{s_i})\to0$. By Lemma~\ref{zerod} and the
+energy assertion every subsequence has a further subsequence converging
+in entropy to $\M_{p_*}$. Thus
+\[
+ \limsup_i H(f^i_{T_i})\le\lim_i H(f^i_{s_i})=H(\M_{p_*}).
+\]
+Take any narrow endpoint limit $F$. Entropy is lower semicontinuous
+here. Indeed relative entropy against the probability density
+$c_d e^{-|v|}$ is lower semicontinuous by its variational formula over
+bounded continuous functions. The correction involves only the first
+absolute moment, which converges by the energy bound. Thus $F$ has a
+density. Since its energy is $p_*$, the difference $H(F)-H(\M_{p_*})$
+equals its relative entropy against $\M_{p_*}$. This forces equality
+and $F=\M_{p_*}$. It also gives endpoint entropy convergence.
+
+For densities $f,k$ the midpoint entropy gap satisfies
+\[
+ \tfrac12(H(f)+H(k))-H((f+k)/2)
+ \ge\tfrac14\int\frac{(f-k)^2}{f+k}\,dv\ge\tfrac18\|f-k\|_1^2.
+\]
+The first inequality follows from
+$(1+x)\log(1+x)+(1-x)\log(1-x)\ge x^2$ by twice differentiating
+and taking $x=(f-k)/(f+k)$ where the denominator is positive.
+The second follows by Cauchy--Schwarz. For $f=f^i_{T_i}$ and
+$k=\M_{p_*}$ the gap tends to zero by lower semicontinuity at the
+midpoint. Gaussian densities and their entropies depend continuously
+on positive energy in $L^1$ and in $\R$, respectively. This proves
+\eqref{strong}. Narrow convergence and uniform first moment tails
+give \eqref{bulk} also when $p_*=0$.
+
+\paragraph{Matching the soft tail.}
+Only the soft case of \eqref{main} and \eqref{cost} remains.
+Write $R_i=T_i^{1/g}$. We can choose $a_i\downarrow0$ so slowly that
+$B_i=a_i R_i\to\infty$ and
+\begin{align*}
+ \eta^i_{T_i}\{0<|v|\le2B_i\}&\to0,\\
+ \sup_{\|h\|_6\le1}\left|\int \chi_{B_i} h\,
+ d(e_{F^i_{T_i}}-\eta^i_{T_i})\right|&\to0.
+\end{align*}
+Indeed choose successive fixed $a$ with the limsup in \eqref{notags}
+at $2a$ below $1/n$. For each such $a$, apply Lemma~\ref{fastsoft}
+to $x\mapsto\chi(|x|/a)h(R_i x)$. Its norm through order six is
+uniformly bounded by log translation. Switch to this $a$ only once
+both errors stay below $2/n$ and $aR_i\ge n$.
+
+Use $X,Z$ from \eqref{proxy} and take $Y=Z$ when $Z\ne0$ and $Y=X$
+otherwise. The first estimate implies $\PP(Z\ne0)=o(1)$ by splitting
+at $2B_i$. It also gives $\eta^i_{T_i}\{|v|>1\}=1-p_i+o(1)$.
+Thus $Y$ tends narrowly to $\M_{p_*}$ and its second moment tends to
+one. Its selected energy with multiplier $\chi_{B_i}$ tends to $1-p_*$
+since the Gaussian energy beyond $B_i$ vanishes uniformly. The second
+estimate therefore gives the comparison in Lemma~\ref{match} with
+the law of $Y$, as the Gaussian contribution is negligible there too.
+This proves \eqref{main} since $\mathbb E|Y-X-Z|^2=p_i\PP(Z\ne0)$.
+The correlation bounds in Theorem~\ref{prof} use only independence,
+$\mathbb E|Z|^2\le1$ and $\PP(Z\ne0)=o(1)$. Here the energy of $X+Z$
+is $1+o(1)$ rather than exactly one, so the same expansion proves
+\eqref{cost}. Every sequence admits the subsequences used above.
+This gives the stated uniformity.
+\end{proof}
+
+\section{Hard potentials: energy returns from high speeds}
+
+Under their cutoff hard potential hypotheses, Lu and Mouhot
+\cite[Corollary 1.9(ii)]{LM} proved rigidity for conservative measure
+strong solutions on a past half-line. Part (iii) gives the eternal case.
+Moment production also holds beyond cutoff. Under their hypothesis (H1),
+Lu and Mouhot \cite[Theorem 1.3(c)]{LMI} construct conservative weak
+solutions from finite energy measures with bounds on all polynomial
+moments at positive times. For noncutoff hard potentials in dimension
+three, Tristani \cite[Theorem 1.1]{Tri} proves exponential convergence
+in $L^1$ for smooth solutions under her kernel assumptions. The theorem
+does not state a uniform prefactor over all normalized data.
+Here we give no rate. Instead we obtain convergence uniformly over
+our entropy class without a common initial entropy bound or a moment
+above the energy. Rigidity follows directly from this uniformity.
+
+\begin{thm}\label{hard}
+Fix $0<\gamma<2$ and a kernel satisfying \eqref{angle}, \eqref{angular}
+and $\int\theta^{2-\gamma}\beta(d\theta)<\infty$. Uniformly over
+normalized entropy solutions on $[0,T]$,
+\[
+ \mathcal H(f_T)+\|f_T-\M_1\|_1+W_2(f_T,\M_1)\longrightarrow0
+ \qquad(T\to\infty).
+\]
+In particular every normalized ancient entropy solution equals $\M_1$.
+\end{thm}
+
+The collision rate at speed $R$ gives a factor $R^\gamma$.
+We use this factor to sum the time spent by energy in successive shells.
+At $\gamma=0$ the sum in this argument diverges.
+
+\begin{proof}
+Write $E_t(L)=\int_{|v|\ge L}|v|^2 f_t(v)\,dv$. For every unit interval
+$I\subset[0,T]$ we first show that, for large $L$,
+\begin{equation}\label{hardtail}
+ \int_I E_t(L)\,dt\le C(L^{-\gamma}+L^{-1}).
+\end{equation}
+Choose a smooth $\Phi$ with $\Phi(0)=0$ and nonincreasing derivative
+equal to one through $1$ and zero above $4$. Put
+$P(x)=R^2\Phi(x/R^2)$ and $\psi(v)=P(|v|^2)$. Subtracting a constant
+gives a compact test. Its Hessian is uniformly bounded. Taylor expansion
+and transverse averaging as in \eqref{increment} give
+\[
+ |u|^\gamma|\mathbb E_\omega\Delta\psi|
+ \le C|u|^\gamma\min(R^2,|u|^2\theta^2)
+ \le C R^\gamma |u|^2\theta^{2-\gamma}.
+\]
+Thus the weak equation gives an absolutely continuous expectation.
+Order the speeds $r=|v|\ge b=|w|$. Pairs with $b\ge R/8$ cost at most
+$CR^{\gamma-2}$ after integration, since $|u|^2\le4r^2$ and the partner
+mass is at most $64/R^2$.
+
+Suppose $b<R/8$. Write $c=\cos(\theta/2)$ and $s=\sin(\theta/2)$.
+The outgoing squared speeds are
+\[
+ c^2r^2+s^2b^2+Z,\qquad s^2r^2+c^2b^2-Z,
+ \qquad Z=2cs|u|w\cdot\omega.
+\]
+Here $\mathbb E_\omega Z=0$ and $|Z|\le2csrb$ since
+$|u|^2|w_\perp|^2=r^2b^2-(v\cdot w)^2$ for projection onto $u^\perp$.
+With $Z$ set to zero, concavity gives a nonnegative pair increment:
+each argument is a convex combination of the incoming energies.
+For $r\le8R$, Taylor's formula with $\|P''\|_\infty\le C/R^2$
+therefore bounds the mean increment below by $-C\theta^2 b^2$.
+For $r<R/2$ the increment vanishes by energy conservation.
+The negative contribution thus costs at most $CR^{\gamma-2}$,
+using the mass above $R/2$ and the second moment of the partner.
+
+For $r>8R$ the first outgoing speed exceeds $2R$ since it is at least
+$cr-sb$. Its test value does not change. The second speed lies between
+$sr-cb$ and $sr+cb$. For $sr\ge R/2$ it exceeds $b$.
+Otherwise its test is quadratic and the mean gain is $s^2(r^2-b^2)$.
+Fix an angular interval of positive measure away from zero and choose
+$K>8$ so that $Ks\ge4$ there. For $KR\le r<2KR$ the gain on this
+interval is at least $R^2-b^2$. The available partner mass is at least
+$1-64/R^2$. Since $|u|\ge r/2$ there, for some $a>0$ and all large $R$,
+\[
+ \frac{d}{dt}\int\psi f_t\,dv\ge
+ a R^\gamma\big(E_t(KR)-E_t(2KR)\big)-CR^{\gamma-2}.
+\]
+The expectation lies in $[0,1]$. Integrate over $I$, divide by
+$aR^\gamma$ and sum over $R=2^j L/K$, $j\ge0$. This proves
+\eqref{hardtail}, even with $L^{-2}$ in place of $L^{-1}$.
+
+Fix $L\ge8$ so that the right side of \eqref{hardtail} is below $1/4$.
+For at least half of each unit interval the ball of radius $L$ contains
+half the energy. There \eqref{Hbound} gives
+$1+D(f_s)\ge A e^{\lambda H_s}$ with $H_s=\mathcal H(f_s)$ and fixed
+$A,\lambda>0$. Take $I=[t-1,t]$. If $A e^{\lambda H_t}\ge2$, then
+\eqref{ent} and the primitive estimate in Lemma~\ref{observe}'s proof give
+\[
+ A/4\le\int_I e^{-\lambda H_s}D(f_s)\,ds\le e^{-\lambda H_t}/\lambda.
+\]
+Thus $H_t$ is uniformly bounded for $t\ge1$ in either case.
+
+Start \eqref{ent} at a good time in $[1,2]$. Then
+$\int_2^T D(f_s)\,ds\le C$. For $T\ge3$, cover $[2,T]$ by unit intervals
+with overlap at most two. By \eqref{hardtail} the mean of
+\[
+ (T-2)D(f_s)+\sum_{j\ge0}2^{j\min(1,\gamma)/2} E_s(2^j L)
+\]
+is bounded independently of $T$. Choose a good starting time there
+with this sum at most twice the bound. Along any sequence $T\to\infty$
+the selected laws have uniformly vanishing energy tails and dissipation
+tending to zero. A fixed larger ball thus satisfies Lemma~\ref{coerce}
+with $b=1/2$. Lemma~\ref{zerod} gives a subsequence converging in entropy
+to a Gaussian, necessarily $\M_1$ by the tail bound and $L^1$ convergence.
+By \eqref{ent}, $H_T\to0$ along that subsequence, hence uniformly by
+the arbitrary choice of sequence. The entropy midpoint bound gives
+$L^1$ convergence. Couple the common density identically and the residuals
+independently. The common density recovers the Gaussian energy on each
+fixed ball, so both residual energies tend to zero. This proves the
+$W_2$ claim. Taking arbitrarily long intervals ending at any fixed time
+proves rigidity.
+\end{proof}
+
+\section{The Landau equation}
+
+Here the speed of the surviving tag follows a deterministic path.
+Only its direction and its time of absorption remain random.
+We derive this description directly from the Landau equation.
+
+Fix $0<g<4$. Put $z=|v-w|$, $k=(v-w)/z$, $V=(v+w)/2$ and
+$P_k=I-kk^t$. At fixed $V,z$ set
+\[
+ Q(k)=\sqrt{f(v)f(w)},\qquad B(k)=\psi(v)+\psi(w),
+ \qquad v,w=V\pm zk/2.
+\]
+Use spherical derivatives in $k$. We retain the continuity, density,
+normalization and entropy requirements of the Boltzmann entropy class,
+including \eqref{ent} with the following dissipation and weak equation:
+\begin{align*}
+ D_L(f)&=8\iint z^{-g}|\nabla_k Q|^2\,dv\,dw,\\
+ \frac{d}{dt}\int\psi f_t\,dv
+ &=-4\iint z^{-g} Q\nabla_k Q\cdot\nabla_k B\,dv\,dw.
+\end{align*}
+Take $D_L=\infty$ if $Q$ lacks spherical $H^1$ regularity on a set of
+positive $(V,z)$ measure. Use the equation in time distributions for
+smooth compact tests. For smooth positive densities this is the Landau
+matrix $z^{2-g}P_k$: the projected difference of log gradients is
+$4\nabla_k Q/(zQ)$, and that of test gradients is $2\nabla_k B/z$.
+Multiplying these differences against $-z^{2-g}Q^2/2$ gives the weak
+form, and taking the log gradient twice gives the entropy loss.
+
+\begin{thm}\label{landau}
+Fix $d\ge2$ and $0<g<4$. For Landau entropy solutions on $[0,T]$,
+\eqref{main}--\eqref{cost} hold uniformly with the tag below, and
+\eqref{strong} holds uniformly on $p\ge p_0$ for each fixed $p_0>0$.
+Every ancient Landau entropy solution equals $\M_1$. The moment bound
+of Theorem~\ref{moments} holds for every $q>0$ with a constant depending
+only on $d,g,q$.
+
+For a tag starting at $rn$, $r>0$, put
+\[
+ r_t=(r^g-g(d-1)t)_+^{1/g}.
+\]
+If $r_t=0$ the tag is at zero. For $r_t>0$ it survives with probability
+$(r_t/r)^2$. On survival its speed is $r_t$ and its direction has
+the spherical heat law from $n$ at time $\log(r/r_t)/(d-1)$, with
+generator $\Delta_{\mathbb S^{d-1}}$. On absorption the tag is at zero,
+which is absorbing. In particular the surviving fraction for Coulomb
+interactions in dimension three is $(1-6t/r^3)_+^{2/3}$.
+\end{thm}
+
+For the three-dimensional Coulomb equation, Titov~\cite{Titov}
+claims a proof of Silvestre's Conjecture~7.5~\cite{Silvestre}.
+This concerns rigidity for smooth ancient
+solutions with $0\le f\le1$ and $\int f_t(v)(1+|v|^2)^{-1/2}\,dv<\infty$
+at each time. That claim does not assume finite mass or energy.
+We require conservation and the interval entropy inequality instead
+of smoothness and a uniform density bound.
+
+For comparison, Carrapatoso, Desvillettes and He \cite[Lemma 8]{CDH}
+give a bound growing at most linearly in time for moments of order
+above two. They treat three-dimensional global $H$-solutions or weak
+solutions with finite initial moment, mass, energy and entropy for
+$2\le g<4$. Their Lemma 7 gives linear growth also for $0<g\le2$.
+Their Corollary 7.1 propagates a uniform stretched exponential moment
+of order $g\le s<2$ when it is finite initially.
+
+For Coulomb interactions their estimates already control some lower
+moments uniformly. Suppose their Theorem 2 gives relative entropy
+$O((1+t)^{-\beta})$ and Lemma 8 gives a moment of order $\ell$
+bounded by $C(1+t)$. For $2<k<\ell$, split the moment of order $k$
+at radius $R=(1+t)^{1/(\ell-k)}$. The outer part is at most
+$C(1+t)R^{k-\ell}=C$. Inside the ball, Pinsker's inequality bounds
+the difference from the Gaussian integral by
+$CR^k(1+t)^{-\beta/2}$. Thus $k/(\ell-k)\le\beta/2$ suffices.
+Our bound needs only the initial moment of the same order $k$.
+
+For $0<g<2$ in three dimensions, Carrapatoso
+\cite[Proposition 4.3(1)]{Ca} already proved a uniform bound of order
+$\ell>2$ for global weak solutions bounded in $L^1_2\cap L\log L$.
+In our notation he assumes initial moments of orders $2\ell$ and
+$k+8+3g/4$ for some $k>11g/2$. For our entropy solutions,
+the initial moment of order $\ell$ suffices.
+For three-dimensional Coulomb solutions, Feng and Wang
+\cite[Lemma 2.1]{FW} state uniform polynomial moment bounds under
+Gaussian and regularity assumptions on the data.
+Our uniform polynomial estimate uses \eqref{ent} on subintervals
+and requires no initial exponential moment.
+
+\begin{proof}
+We check the inputs to the soft potential proof in turn.
+
+\paragraph{Pair formula.}
+For compact tests $|\nabla_k B|\le C\min(z^2,z)$, so the weak form
+costs at most $C\sqrt{D_L}$ by Cauchy--Schwarz and the energy bound.
+Since $dv\,dw=dV\,z^{d-1}dz\,dk$ with surface area $dk$, we can
+integrate by parts on any annulus in $z$ with further restrictions on
+$V,z$ alone. Indeed $Q^2\in W^{1,1}$ on almost every sphere by
+$H^1$ approximation. The result is half the integral of $Q^2$ times
+\[
+ \begin{aligned}
+ K(v,w)&=4z^{-g}\Delta_k B\\
+ &=z^{2-g}P_k:(D^2\psi(v)+D^2\psi(w))\\
+ &\quad -2(d-1)z^{1-g}k\cdot(\nabla\psi(v)-\nabla\psi(w)).
+ \end{aligned}
+\]
+The second equality sums the second derivatives along unit great
+circles in an orthonormal tangent frame. It also checks the grazing
+normalization. At fixed $V,z$, the mean increment of $B$ at angle
+$\theta$ is $\theta^2\Delta_k B/(2(d-1))+O(\theta^3)$ by Taylor's
+formula and transverse symmetry. Angular measures on $(0,\delta]$
+with second moment $8(d-1)$ thus give $K$ in the limit after weighting
+by $z^{-g}$. This calculation concerns tests, not convergence of solutions.
+
+\paragraph{Tag.}
+For $\psi(v)=r^2 h(v)$, $r=|v|$, with the weighted tests of
+Lemma~\ref{linear}, both derivatives through order two vanish at zero.
+Using $r^2P_n:D^2\psi=(d-1)r\partial_r\psi+\Delta_n\psi$ gives
+\[
+ K(v,0)=r^2 L_Lh(v),\qquad
+ L_L=r^{-g}A_L,\qquad
+ A_L=\Delta_n-(d-1)\partial_{\log r}-2(d-1).
+\]
+This generator acts on tests vanishing at zero. Along the stated radial
+path, $\int_0^t r_s^{-g}\,ds=\log(r/r_t)/(d-1)$ before extinction.
+The heat times add and the survival probabilities multiply. Differentiating
+the resulting semigroup gives $L_L$, with killing rate $2(d-1)r^{-g}$.
+Survival tends continuously to zero at extinction.
+
+For the annular tests of Lemma~\ref{fastsoft}, on the active region
+$r_t\ge1$ we have $(r/r_t)^g\le1+g(d-1)t$. The first log derivative
+of $\log r_t$ is $(r/r_t)^g$ and higher ones are polynomials in that ratio.
+Rotations commute with heat flow, which contracts the supremum norm.
+Each heat time derivative costs two angular derivatives. Thus six bounded
+derivatives give the three required bounds on bounded time intervals.
+For each smooth annular test the time derivative also exists continuously
+in the three-derivative norm by the same formula with higher derivatives.
+The propagated test vanishes below the original inner radius.
+For a test supported at speeds in $[1,4]$, it also vanishes when
+$r^g>4^g+g(d-1)t$. Indeed a surviving tag then has speed above four,
+and an absorbed tag contributes zero. This replaces the halving estimate
+in Lemma~\ref{fastsoft} since the scaled times there are bounded.
+At any
+positive scaled time the absorption probability extends continuously to
+the compactified initial speed interval, with values one and zero at its
+ends. This remains true jointly with time away from time zero.
+The explicit radial formula gives the same continuity for every continuous
+radial test with a limit at infinity. These facts give the scaled limit
+and \eqref{notags} by the same subtraction of the atom at zero.
+
+\paragraph{Errors and moving cutoff.}
+Put $l^2=2|V|^2+z^2/2$. In the invariant region $U$ of
+Lemma~\ref{linear} keep the gradient form, since $K$ alone need not
+be integrable at the diagonal. With Hessian bound $C m_R(l)$,
+$|\nabla_k B|\le C m_R(l)z^2$. Cauchy--Schwarz leaves precisely
+\[
+ C\sqrt{D_L}\left(\iint_U Q^2 m_R(l)^2 z^{4-g}\,dv\,dw\right)^{1/2}.
+\]
+Outside $U$ use $|K|\le C m_R(l)z^{2-g}$ from the pair formula.
+For $b=|w|\le r/2$, differentiate $K(v,sw)$ for $0\le s\le1$.
+Here $z\asymp r$, $|z'|\le b$ and $|k'|+|P_k'|\le Cb/r$.
+With Hessian and third derivative bounds $H,J$ on the ball of radius
+$2r$, the gradient difference costs $CHr$ and its derivative costs $CHb$.
+Both terms of the pair formula therefore give together
+\[
+ |K(v,w)-K(v,0)|\le C r^{2-g}(Hb/r+Jb).
+\]
+These are the bounds used before shell summation in \eqref{err} and
+\eqref{weighted}, also with $m(l/U(s))$ for the moving test.
+The same integrable shell bounds remove the annular restrictions.
+For tests of quadratic growth one can first cut off at large speed:
+the cutoff preserves the Hessian and third derivative estimates by the
+product rule, since the test and its gradient grow at most quadratically
+and linearly. The displayed bounds then give dominated convergence on
+intervals of finite dissipation. Finally, for the increasing radial cutoff,
+$-A_L h=(d-1)(xh'+2h)$ dominates $(\kappa/g)x^{1+g}h'$ if
+$0<\kappa<g(d-1)2^{-g}$, since $h'=0$ above two.
+
+\paragraph{Entropy and compactness.}
+For a uniform orthonormal pair $(k,\omega)$ put
+$k_s=k\cos s+\omega\sin s$. Frame invariance gives
+\[
+ \mathbb E|Q(k_\theta)-Q(k)|^2
+ \le \theta\int_0^\theta\mathbb E|\nabla Q(k_s)\cdot k_s'|^2 ds
+ =\frac{\theta^2}{d-1}\mathbb E|\nabla Q(k)|^2.
+\]
+Approximation proves this for $H^1$ functions since both endpoints are
+uniform. Integrating with $W(z)\le z^{-g}$ gives the product estimate
+before \eqref{one} for both angular bands with $C\delta^2 D_L$.
+This implies the required estimate for any fixed $0<\nu<2$.
+For Lemma~\ref{zerod}, average instead over an independent uniform
+second direction, using its angle distribution on $[0,\pi]$.
+On $z\le N$ the integrated squared difference costs at most $CN^g D_L$.
+Convergence of densities in $L^1$ implies convergence of product square
+roots in $L^2$ by $(\sqrt a-\sqrt b)^2\le|a-b|$. Thus at vanishing
+dissipation the limit product is direction independent for every integer
+cutoff $N$, which gives the same Gaussian characterization.
+
+The compact cutoff estimate in Lemma~\ref{observe} follows from the
+gradient form above, uniformly for its scaled tests since their Hessians
+are bounded and their gradients grow at most linearly. Indeed for $z>1$
+use $|K|\le Cz^{2-g}$ instead, and for $z\le1$ use the gradient form.
+This gives $C(1+\sqrt{D_L})$. Thus the entropy bound, fast comparison,
+moving cutoff and moment recurrence apply without a change of powers.
+The endpoint and transport arguments now use only those estimates,
+\eqref{ent} and the tag law. This proves Theorem~\ref{landau}.
+\end{proof}
+
+\section{The energy that determines the rate}
+Fix $0<g<4$ in either soft equation. Fix $q>0$ and assume
+$\int |v|^{2+q}f_0(v)\,dv\le L$. All errors below are uniform at fixed
+kernel, dimension, $q$ and $L$. Write
+\[
+ B=T^{1/g},\quad A=B^{-q},\quad
+ d_t=\int S(t/|v|^g)\,de_{F_0}(v),
+\]
+where $S$ is the survival probability from unit speed. The subscript
+distinguishes the surviving tag mass $d_t$ from the dimension $d$.
+We need an error smaller than $A$,
+even when this mass tends to zero.
+
+For Boltzmann, $S(z)=\PP(I_g>z)$ and
+\[
+ \mathbb E I_g^n=n!\prod_{j=1}^n\lambda(gj)^{-1}.
+\]
+Indeed order the $n$ integration times in the power of the clock integral.
+By independent increments and \eqref{lap}, the successive gaps give
+exponential factors with rates $\lambda(gn),\ldots,\lambda(g)$.
+For Landau, $S(z)=(1-g(d-1)z)_+^{2/g}$. Thus in both cases
+$z^{q/g}S(z)$ is continuous and vanishes at zero and infinity. Put
+\[
+ C_{g,q}=\max_{z>0}z^{q/g}S(z).
+\]
+Integrating against $|v|^q de_{F_0}$ gives $d_T\le LC_{g,q}A$ and
+\begin{equation}\label{slowchange}
+ 0\le d_{(1-\zeta)T}-d_T\le A\omega(\zeta),\qquad
+ \omega(\zeta)=L\sup_{z>0}z^{q/g}|S((1-\zeta)z)-S(z)|\to0
+\end{equation}
+as $\zeta\downarrow0$, by uniform continuity in log coordinates.
+
+\begin{lem}\label{precision}
+For each $0<\delta<1/g$ and $R=T^\delta$,
+\[
+ \int_{|v|\ge R}|v|^2 f_T(v)\,dv=d_T+o(A),\qquad
+ W_2^2(F_T,\M_1)\ge d_T-o(A).
+\]
+\end{lem}
+\begin{proof}
+Choose $K>q/(g\delta)$ and then even $P$ as in Theorem~\ref{moments}
+for this $K$. Use the same $P,\kappa$ throughout. Write
+$J_U(s)=\int m(|v|/U)\,de_{F_s}$ with $m(x)=\min(1,x^P)$.
+By \eqref{tailmoment}, for $U\ge2$,
+\[
+ J_U(s)\le C\big((U^g+\kappa s)^{-q/g}+U^{-K}\big).
+\]
+The moment bound puts half the energy in a fixed ball at every time.
+Hence Lemma~\ref{observe} and \eqref{ent} give
+$\int_0^T\sqrt{D(f_s)}\,ds\le C\sqrt T$ for $T\ge2$, using $D_L$
+for Landau. Indeed start in $[1/2,1]$ for the part after one.
+On $[2^{-j-1},2^{-j}]$ start in the preceding smaller dyadic interval.
+Cauchy--Schwarz bounds the cost by $C2^{-j/2}\sqrt{1+j}$.
+
+First compare at speed $B$ at time $t\in[T/2,T]$. For a smooth radial
+test $a$ constant at infinity and zero near zero, we claim
+\begin{equation}\label{finecompare}
+ \int a(|v|/B)\,(e_{F_t}-\eta_t)(dv)=o(A).
+\end{equation}
+Use the backward test $Q_{(t-s)/T}a$ at scale $B$. Its value and first
+three log derivatives are bounded by $C_a m$ by the tag estimates,
+since speeds never increase. To use only annular tests, first replace
+$a(x)$ by $a(x)(1-\chi(x/N))$ for $N\ge1$. The first six log derivative
+bounds are uniform in $N$. Thus the comparison below holds with the
+same bound for each cutoff. Bounded convergence on the two endpoint
+measures then removes the cutoff.
+The generator cancels the time derivative. The absolute errors in the
+proof of \eqref{weighted} apply without the sign condition on the test:
+that condition concerned only the generator and the moving radius.
+Since $J_B\le CA$, the integrated error divided by $A$ is at most
+\[
+ C_a\left(B^{-1}A^{-(g+1)/P}
+ + B^{-\epsilon/2}A^{-(g+\epsilon)/(2P)}\right).
+\]
+Both terms vanish even with $R$ replacing $B$ by our choice of $P$.
+Continuity at zero allows integration from positive starts tending to zero.
+
+Take $0\le a\le1$ zero below $b$ and one above $2b$ at $t=T$.
+The missed positive tag mass is at most
+\[
+ LA\sup_{x>0}x^{-q}\PP_x(0<r_1\le2b),
+\]
+where the subscript denotes initial speed. The supremum tends to zero:
+at the ends use $x^{-q}S(x^{-g})$ and $x^{-q}$, respectively.
+On compact interiors take a convergent sequence of initial speeds.
+Apply the closed set bound on $[0,c]$ for each $c>0$, subtract the
+converging atom at zero and let $c\downarrow0$. Since $R/B\to0$,
+\eqref{finecompare} gives the lower energy bound.
+
+For the reverse inequality move the cutoff of Lemma~\ref{descent}
+from $s_0=(1-\zeta)T$ to $T$ with final radius $R/2$, $0<\zeta<1/2$.
+Throughout this interval $J_{U(s)}(s)\le CA$. Integrate \eqref{weighted}
+without clipping. We have $\int_{s_0}^T U^{-g-\alpha}\,ds\le C_\alpha
+R^{-\alpha}$ for $\alpha>0$ by substitution. Use $\alpha=1$ for the
+first term and $\alpha=\epsilon$ after Cauchy--Schwarz for the second,
+since $\int_{s_0}^T D\,ds\le C$. This gives the same relative error
+bound with $R$ replacing $B$. At $s_0$, $U(s_0)/B\to(\kappa\zeta)^{1/g}$.
+Multiply the initial moving test by $a(|v|/B)$ as above. This costs
+at most $C_\zeta b^{P-q}A$ by the propagated moment and $h(x)\le Cx^P$.
+The product satisfies \eqref{finecompare} with uniform bounds for fixed
+$b,\zeta$, and its tag integral is at most $d_{s_0}$. The final moving
+test equals one above $R$. Use \eqref{slowchange}, taking $T\to\infty$,
+then $b\downarrow0$, then $\zeta\downarrow0$.
+
+Finally couple $X\sim F_T$ and $Y\sim\M_1$ arbitrarily. On $|X|\ge R$,
+$|Y|\le\sqrt R$ the cost is at least $(1-R^{-1/2})^2|X|^2$.
+By H\"older the omitted energy is at most
+$C\PP(|Y|>\sqrt R)^{q/(2+q)}=o(A)$. This proves the transport bound.
+\end{proof}
+
+\subsection{A Gaussian fit for the bulk}
+The tail carries little mass compared with its energy. We exploit this
+difference by fitting a Gaussian before estimating the entropy. The fit
+allows a change of temperature, so the lost energy does not enter twice.
+
+\begin{lem}\label{fit}
+For a probability density $f$ sufficiently close to $\M_1$ in $L^1$,
+there is an isotropic
+Gaussian probability density $G$ with free center and variance such that
+for all $J\ge1$,
+\[
+ \|\sqrt f-\sqrt G\|_2^2\le C\left(J^g D(f)+\int_{|v|>J} f(v)\,dv\right).
+\]
+The parameters converge to those of $\M_1$ as $f\to\M_1$.
+Here and below $D$ means $D_L$ in the Landau case.
+\end{lem}
+\begin{proof}
+Let $\Pi$ average the relative direction at fixed sum and relative speed.
+This is an orthogonal projection for Lebesgue measure and for $G\otimes G$.
+For independent $V,W$ of law $G$ we first prove
+\begin{equation}\label{gap}
+ \|(1-\Pi)(h(V)+h(W))\|_2^2\ge c\|h(V)\|_2^2
+\end{equation}
+when $h$ is orthogonal to $1,v_1,\ldots,v_d,|v|^2$ in $L^2(G)$.
+Translate and scale to standard Gaussians. Take an independent Haar
+orthogonal matrix $O$ and set $C_O=(I+O)/2$. The new first velocity is
+$V'=C_OV+(I-C_O)W$. By projection, exchange symmetry and invariance
+under $O\mapsto-O$, the left side is
+$2\mathbb E h(V)^2-4\mathbb E[h(V)h(V')]$.
+
+Condition on $O$. In Hermite degree $n$ the correlation acts by
+$C_O^{\otimes n}$ on symmetric tensors, up to transposition.
+Indeed the expectation of the two generating functions
+$\exp(s\cdot V-|s|^2/2)$ and $\exp(t\cdot V'-|t|^2/2)$ multiplied
+together is $\exp(t\cdot C_Os)$. Comparing coefficients and polarizing
+gives the assertion, with the same factor $n!$ in the norm by taking
+$O=I$. Different degrees are orthogonal. Polynomials are dense since
+orthogonality to them forces the entire Gaussian Laplace transform of
+the weighted function to vanish, hence also its Fourier transform.
+
+For degree two the average sends a symmetric matrix $B$ to
+$(B+I\operatorname{tr}(B)/d)/4$ by orthogonal invariance. Only the
+traceless part remains. For $n\ge3$ diagonalize the normal matrix $C_O$
+over $\mathbb C$. Each tensor eigenvalue in modulus is at most
+\[
+ \|C_O\|_{\rm op} (|\lambda_1|^2+|\lambda_2|^2)/2,
+\]
+where $\lambda_1,\lambda_2$ are the eigenvalues on its first two factors.
+Thus the absolute quadratic form is bounded by that of
+$\|C_O\|_{\rm op} C_O^* C_O$ acting on the first factor, averaged
+with the same operator on the second. Its expectation on one factor
+is scalar by conjugation invariance, with scalar
+\[
+ \tfrac12-d^{-1}\mathbb E[(1-\|C_O\|_{\rm op})
+                  \operatorname{tr}(C_O^* C_O)]<\tfrac12.
+\]
+Indeed $\mathbb E O=0$, and the subtracted integrand is positive near
+the negative of a small nonidentity plane rotation. This proves \eqref{gap}.
+
+Minimize $\|u-b\sqrt G\|_2$ for $u=\sqrt f$ on a small closed parameter
+ball about $(1,\M_1)$ with positive amplitude and variance. Since
+$u\to\sqrt{\M_1}$ in $L^2$, compactness and uniqueness at the limit
+put every minimizer in the interior near $(1,\M_1)$. Differentiating
+in amplitude, center and variance gives the orthogonality in \eqref{gap}
+for $h=(u-b\sqrt G)/\sqrt G$. Put $e=\|u-b\sqrt G\|_2$.
+The product $\sqrt{G\otimes G}$ is invariant. Expanding $u\otimes u$
+and applying \eqref{gap} to the linear part gives
+\[
+ \|(1-\Pi)(u\otimes u)\|_2\ge b\sqrt c\,e-e^2.
+\]
+Absorb $e^2$ for small $e$ and use $|1-b|\le e$.
+
+On $|v-w|>2J$ the squared projection error costs at most twice the
+mass outside $J$ by contraction on this invariant set. On the complement
+it costs $CJ^gD(f)$. For Landau this follows from the independent
+direction estimate in Theorem~\ref{landau}. For Boltzmann use
+$(x-y)\log(x/y)\ge4(\sqrt x-\sqrt y)^2$. By \eqref{angular} the angular
+measure dominates surface measure at distances below $\theta_0$.
+Cover the sphere by finitely many open caps of smaller diameter.
+Each cap variance integral equals the double integral of squared
+differences divided by twice the cap area. For intersecting caps the
+squared difference of their means is bounded by twice the sum of their
+variance integrals divided by the overlap area. The overlap graph is
+connected, so summing along paths to one fixed cap controls global
+variance. Integration over the invariant variables proves the bound.
+\end{proof}
+
+\begin{thm}\label{sharp}
+Under the moment bound at the start of this section, uniformly,
+\[
+ \mathcal H(f_T)=\tfrac d2 d_T+o(A),\qquad
+ W_2^2(F_T,\M_1)=d_T+o(A).
+\]
+\end{thm}
+\begin{proof}
+Choose $\delta>0$ with $(2+2g)\delta<1/2$, and set $R=T^\delta$,
+$J=R^2$. Uniformly on $T/2\le s\le T$, Lemma~\ref{precision} gives
+energy $d_s+o(A)$ beyond either radius. Indeed squeeze each radius
+between two slightly different powers of $s$. Since $d_s=O(A)$,
+\eqref{strong} gives uniform $L^1$ convergence to $\M_1$.
+Lemma~\ref{fit} gives, with $f=f_s$,
+\[
+ \|\sqrt f-\sqrt G\|_2^2\le C(J^g D(f)+A/J^2).
+\]
+Write $H(f\mid G)=\int(f\log(f/G)-f+G)$. Since $\log(\M_1/G)$ is
+a linear combination of the collision invariants,
+$H(f\mid G)=\mathcal H(f)+H(\M_1\mid G)$.
+
+Suppose $D(f)\le1$. By \eqref{densitytail} with a fixed ball, the mass
+where $f>K$ is at most $CK^{-\alpha}$ for large $K$. Integrating in
+$\log K$ gives an upper bound $CK^{-\alpha}(1+\log K)$ for the integral
+of $f\log f$ there. Choose $K=T^m$ with $\min(m,m\alpha)>q/g+2\delta+1$.
+Inside radius $R$ this high density set costs $o(A)$ in relative entropy:
+$|\log G|\le CR^2$ and the set has volume at most $1/K$. Elsewhere
+inside the ball use
+\[
+ x\log x-x+1\le C(1+\log^+x)(\sqrt x-1)^2,
+\]
+by continuity of the ratio at one and its growth at infinity.
+For $x=f/G$ the logarithmic factor costs at most $CR^2$.
+Outside the ball the positive part of $f\log f$ costs at most
+$o(A)+C(\log T)A/R^2$ by the same density split. The Gaussian mass
+there is exponentially small and $-\log G\le(d/2+o(1))|v|^2$ there.
+Combining these estimates gives
+\begin{equation}\label{nearend}
+ \mathcal H(f_s)\le\tfrac d2 d_s+CR^{2+2g}D(f_s)+o(A).
+\end{equation}
+
+Start \eqref{ent} at a good time $b\in[T/2,5T/8]$. Choose a good
+$s\in[3T/4,T)$ with $D(f_s)\le8\mathcal H(f_b)/T$ by averaging.
+Lemma~\ref{observe} gives a uniform bound after time one, so this
+dissipation is below one for large $T$. Since $\mathcal H(f_T)\le
+\mathcal H(f_s)$, \eqref{nearend} improves any uniform bound $O(T^{-p})$
+to exponent $\min(q/g,p+1/2)$. Iteration from zero gives $O(A)$.
+Now choose $s$ in the last $T^{3/4}$ units with $D(f_s)\le CA T^{-3/4}$
+using the same start. Equations \eqref{nearend} and \eqref{slowchange}
+give the desired upper bound at every endpoint.
+
+For the reverse bound multiply $\M_1$ outside radius $R$ by
+$\exp((d/2-1/R)|v|^2)$ and renormalize. The log normalizer costs at
+most $CR^{d/2}e^{-R/2}$ by splitting the remaining Gaussian exponent
+in half. Nonnegative relative entropy against this density and
+Lemma~\ref{precision} give $\mathcal H(f_T)\ge(d/2)d_T-o(A)$.
+
+It remains to bound transport from above. We include a proof of the
+Gaussian Talagrand inequality~\cite{Tal} $W_2^2(F,\M_1)\le 2H(F\mid\M_1)/d$.
+First smooth $V\sim F$ to $aV+\sqrt{1-a^2}Y$ with independent
+$Y\sim\M_1$, $0<a<1$. Relative entropy cannot increase: the new
+density ratio is the conditional expectation of the old ratio given
+the output when the input is Gaussian. Apply Jensen's inequality.
+All marginal densities are now smooth and positive.
+
+Transport independent $N(0,1/d)$ coordinates successively by increasing
+quantile maps to the conditional laws given earlier output coordinates.
+For each such map $t$ and input $X$, change of variables gives conditional
+relative entropy
+$\mathbb E[d(t(X)^2-X^2)/2-\log t'(X)]$.
+Integration by parts gives $d\mathbb E[Xt(X)]=\mathbb E t'(X)$.
+Indeed insert $\chi(|X|/n)$, where $\chi$ is smooth, nonincreasing,
+one on $[0,1]$ and zero on $[2,\infty)$. The derivative error is bounded by
+$C\mathbb E|t(X)|/n$, and monotone convergence applies to $t'\ge0$.
+Thus the excess over $d/2$ times the squared cost is
+$\mathbb E[t'-1-\log t']\ge0$. Sum the conditional inequalities by
+factoring the joint density. Each conditional log ratio has negative
+part of expectation at most $1/e$ by $-x\log x\le1/e$, so finite joint
+entropy suffices. Let $a\uparrow1$ using mean square convergence and
+the triangle inequality. Together with Lemma~\ref{precision} this
+proves the transport formula.
+\end{proof}
+
+\subsection{The sharp moment budget}
+One unit of the moment budget must stay with the bulk. The remaining
+budget can concentrate at a single speed on the scale $T^{1/g}$.
+
+\begin{thm}\label{budget}
+For $q>0$ and $1<L<\infty$, take both suprema over normalized entropy
+solutions of the fixed soft equation with initial moment of order $2+q$
+at most $L$. Then
+\[
+ \lim_{T\to\infty}T^{q/g}\sup W_2^2(F_T,\M_1)
+ =\lim_{T\to\infty}\frac{2T^{q/g}}{d}\sup\mathcal H(f_T)
+ =(L-1)C_{g,q}.
+\]
+For Landau the maximizing time $z$ in $C_{g,q}$ satisfies
+$g(d-1)z=q/(q+2)$. For $L\le1$ the density class is empty.
+\end{thm}
+\begin{proof}
+Strict Jensen gives the last assertion since a density cannot live on
+a sphere. For Landau, logarithmic differentiation of
+$z^{q/g}(1-g(d-1)z)^{2/g}$ gives the stated interior maximum.
+By Theorem~\ref{sharp} it suffices to optimize $d_T/A$. Write
+$m(z)=z^{q/g}S(z)$. Then
+\[
+ d_T/A=\int |v|^{2+q}m(T/|v|^g)f_0(v)\,dv.
+\]
+For fixed large $N$ the contribution through speed $N$ tends uniformly
+to zero since $m$ vanishes at infinity. Yet this region contains energy
+at least $1-LN^{-q}$. Applying Jensen to $|v|^2\mathbf1_{|v|\le N}$
+reserves at least $(1-LN^{-q})^{1+q/2}$ of the moment budget there.
+Bound $m$ by its maximum elsewhere and let $N\to\infty$.
+
+Conversely fix $0<b<L-1$, a unit vector $n$ and a maximizer $z>0$.
+Put $r=(T/z)^{1/g}$ and $p=b r^{-2-q}$. Choose a center from
+$\{rn,-rn,an,-an\}$ with probabilities $p/2,p/2,(1-p)/2,(1-p)/2$,
+where
+\[
+ a^2=\frac{1-r^{-2}-b r^{-q}}{1-p}.
+\]
+For large $T$ this is positive. Add an independent vector $Y/r$ with
+$Y\sim\M_1$. The resulting density has mean zero and energy
+$pr^2+(1-p)a^2+r^{-2}=1$. Its moment tends to $1+b$ since $a\to1$
+and the distant velocities divided by $r$ tend to $\pm n$.
+In both expectations a constant times $(1+|Y|)^{2+q}$ dominates the
+rescaled integrand. The same domination and continuity of $m$ give
+a contribution $b m(z)+o(1)$ to $d_T/A$ from the distant pair.
+The existence argument below supplies solutions for each of these
+finite mixtures, without a uniform initial entropy bound. Letting
+$b\uparrow L-1$ proves the lower bound.
+\end{proof}
+
+\section{Existence for the examples}\label{existence}
+In dimension three, Guillen and Silvestre \cite[Theorem 1.2]{GS}
+already give global classical Landau solutions for these mixtures when
+$0<g\le3$. Each mixture has a Gaussian upper bound and finite Fisher
+information by convexity. We give a construction for both equations
+that also supplies the starting times required in \eqref{ent}.
+\begin{thm}
+For either soft equation with $0<g<4$, every normalized finite mixture
+of nondegenerate isotropic Gaussians with arbitrary centers admits a
+global entropy solution. The inequality \eqref{ent} holds also from zero.
+\end{thm}
+\begin{proof}
+The main issue is the entropy at the starting time. Lower semicontinuity
+works at the final time but gives the wrong inequality at the start.
+We keep enough angular averaging in the approximations to recover strong
+compactness at times of bounded dissipation.
+
+\paragraph{Bounded rates.}
+Put $z=|v-w|$, $\rho_n(z)=\min(n,z^{-g})$ and $h=e^{-n^3}$.
+Use Boltzmann collisions with weight $\rho_n$ and angular measure
+$\beta_n=\mathbf1_{[h,\pi/2]}\beta$. For the Landau approximation use
+instead constant angular density on $[h,2h]$ with second moment $8(d-1)$.
+Write $c_n=n\int d\beta_n$. For fixed $n$ pre-post exchange bounds
+both bilinear gain and loss in $L^1$ by $c_n$ times the product norms.
+Adding $c_n f$ to the collision operator gives a positive map of mass
+$c_n$ on probability densities. Integrate this map against
+$e^{-c_n(t-s)}ds$ from zero to $t$ and add $e^{-c_nt}f_0$.
+This maps continuous probability paths to themselves and contracts in
+the supremum $L^1$ norm for $5c_nt<1$. Iteration gives a global path
+$f^n$. The same local iteration works with a fourth moment since
+$|v'|^4\le2(|v|^4+|w|^4)$. This inequality and unit mass bound the
+moment derivative by $4c_n$ times the moment, so it continues globally.
+Pair symmetry gives conservation of momentum and energy.
+
+We need an upper density bound that does not grow exponentially in
+$c_n$. Write $M(t)=\|f^n_t\|_\infty$ and denote the loss frequency by
+$\ell(v)=\int \rho_n(z)f^n_t(w)\,dw\,d\beta_n$.
+In the gain bound $f^n_t(v')$ by $M(t)$. At fixed $v,\theta$ the other
+outgoing velocity lies at distance $cz$ from $v$, $c=\cos(\theta/2)$.
+Uniform incoming directions and transverse averaging give uniform
+directions there by rotation invariance. Radial substitution therefore
+bounds the gain by
+\[
+ M(t)\int c^{-d}\rho_n(z/c) f^n_t(w)\,dw\,d\beta_n
+ \le M(t)(\ell(v)+Cn).
+\]
+Indeed $\rho_n$ decreases and $c^{-d}-1\le C\theta^2$.
+This bilinear estimate also gives local existence in $L^1\cap L^\infty$
+by contraction on a bounded ball. Compare the equation at $v$ with
+$B(t)=M(0)e^{Cnt}$. The loss integrating factor gives
+$(M(t)-B(t))_+\le(c_n+Cn)\int_0^t(M(s)-B(s))_+\,ds$.
+Thus $M\le B$ globally. Also $f^n_t\ge e^{-c_nt}f_0$.
+The Gaussian lower bound now bounds $|\log f^n_t|$ by a quadratic
+polynomial on each finite horizon for fixed $n$. The weighted gain
+and loss bounds justify integrating the scalar entropy chain rule.
+Exchange gives the entropy identity with dissipation $D_n$ formed
+using $\rho_n,\beta_n$.
+
+\paragraph{Uniform estimates.}
+For $z\ge1$ the angular mean fourth power increment costs at most
+$C(|v|^2+|w|^2)z^2\theta^2$ by Taylor expansion. For $z<1$ the raw
+increment costs $C(|v|^2+|w|^2)z^2\theta$. Use \eqref{sym} there
+with the capped weight. Cauchy--Schwarz and
+$(a-a')^2\le(a+a')(a-a')\log(a/a')$ give, for the fourth moment $M_4$,
+\[
+ M_4'\le C(1+M_4)+C\sqrt{D_n}\sqrt{1+M_4},
+\]
+since $\rho_n z^4\le1$ below one. Young's inequality and the entropy
+identity bound $M_4$ uniformly on each finite horizon. This puts half
+the energy in a fixed ball. The same split for compact smooth tests
+bounds their expectation derivatives by $C(1+\sqrt{D_n})$.
+Thus the expectations have modulus $C(\tau+\sqrt\tau)$ at time lag
+$\tau$. Tightness and diagonal extraction on countably many dense tests
+and integer horizons give a narrowly continuous limit, with convergence
+uniform in time on compact intervals for each test. The fourth moment
+bound preserves energy. Lower semicontinuity of relative entropy gives
+a density $f_t$ of finite entropy at every time.
+
+\paragraph{Two angular bands.}
+Let $E_n(\theta)$ denote the integral of the squared change of
+$Q_n=\sqrt{f^n(v)f^n(w)}$ against $\rho_n\,dv\,dw\,d\omega$ at fixed angle.
+Then $\int E_n\,d\beta_n\le D_n$. For the Landau approximation the
+mean of $E_n$ on $[h,2h]$ is at most $Ch^2 D_n$. Telescoping along
+one great circle and using frame invariance gives
+$E_n(m\theta)\le m^2 E_n(\theta)$ for positive integers $m$ with
+$m\theta\le\pi/2$. For $\delta\ge4h$ split $[2\delta,8\delta]$ into
+a bounded number of pieces $[a,5a/4]$ or shorter. Choose an integer
+$5a/(8h)\le m\le a/h$. Division by $m$ sends that piece inside
+$[h,2h]$ and any density bounded by $C/\delta$ to one bounded by $C/h$.
+Hence the mean cost on either band of Lemma~\ref{coerce} is at most
+$C\delta^2D_n$. For Boltzmann the retained bands give $C\delta^\nu D_n$
+directly. In both cases $W(z)\le\rho_n(z)$.
+
+On a fixed horizon $[0,T]$ the density thresholds $K$ needed in the
+proof of \eqref{densitytail} stop at $M(0)e^{CnT}$. Consequently
+$\delta=cK^{-1/(4d+4)}\ge4h$ for all these thresholds once $n$ is
+large. All fixed small bands for the compactness argument are also
+available eventually. Thus whenever $n_j\to\infty$ and $D_{n_j}(t_j)$
+stays bounded, Lemma~\ref{coerce}'s proof gives subsequential $L^1$
+and entropy convergence of the densities at $t_j$.
+
+For two indices omit times when either dissipation exceeds $B$.
+Their measure is at most $2\mathcal H(f_0)/B$. Elsewhere the two
+densities approach one another uniformly in $L^1$ as both indices grow.
+Otherwise extract offending times tending to a limit. Compactness gives
+strong limits for both sequences, and narrow convergence identifies
+both with the same density at the limit time. The omitted times cost
+at most twice their measure in integrated $L^1$. Sending $B$ to infinity
+gives space-time $L^1$ convergence. Extract almost everywhere convergence
+on all integer horizons. The products converge in space-time $L^1$
+by unit mass, hence $Q_n\to Q$ in space-time $L^2$ on each horizon.
+
+\paragraph{Dissipation in the limit.}
+For Boltzmann, exchange preserves null sets for every fixed angle.
+Fatou's lemma thus gives the interval dissipation lower bound even for
+singular angular measures. For Landau take the probability measure
+$\theta^2 d\beta_n/[8(d-1)]$ and average also over the unit tangent
+$\omega$ at $k$. With $k_\theta=k\cos\theta+\omega\sin\theta$, put
+\[
+ Z_n=\frac{Q_n(k_\theta)-Q_n(k)}{\theta},\qquad
+ G_n=(d-1)\mathbb E[\omega Z_n].
+\]
+The tangent covariance is $P_k/(d-1)$. Cauchy--Schwarz in the direction
+of $G_n$ gives $|G_n|^2\le(d-1)\mathbb E Z_n^2$. Hence
+$D_n\ge8\iint\rho_n |G_n|^2\,dv\,dw$.
+
+Test $G_n$ against a smooth tangent field $X$ compactly supported in
+time, $V$ and $0<z<\infty$. Move the forward frame rotation onto
+$\omega\cdot X(k)$ by the inverse rotation. The resulting difference
+quotient tends uniformly to the negative flow derivative.
+The derivative of $\omega$ is $-k$, perpendicular to $X$.
+The remaining derivative averages to $\operatorname{div}_k X/(d-1)$
+by the tangent covariance. Strong convergence of $Q_n$ therefore gives
+$\int G_n\cdot X\to-\int Q\operatorname{div}_k X$ in space-time.
+On compact annuli $\rho_n=z^{-g}$ eventually. Weak lower semicontinuity
+and exhaustion give $\int_s^t D_L(f_u)\,du\le\liminf_n\int_s^t D_n(u)\,du$
+on every interval, also along every subsequence.
+
+\paragraph{Equation and starting times.}
+For compact smooth tests the part $z<\eta<1$ costs at most
+$C_T\eta^{(4-g)/2}$ in time integral by the squared increment estimate
+above. For the limit use the same estimate in the symmetric form or
+the Landau gradient form. For $z>N>1$ use the averaged bound $Cz^{2-g}$
+and the fourth moment, integrating by parts on Landau annuli.
+Between the cutoffs the averaged kernels converge uniformly. For
+Boltzmann the error uses the omitted second angular moment. For Landau
+use the expansion in Theorem~\ref{landau}. Product convergence passes
+the equation there, and spherical integration by parts recovers the
+gradient form. Removing the cutoffs proves the weak equation.
+
+Finally Fatou gives $\liminf_n D_n(s)<\infty$ for almost every $s$.
+At each such $s$ take a bounded-dissipation subsequence and then one
+with entropy converging to $\mathcal H(f_s)$ by the compactness above.
+At zero the data already agree. For every $t>s$ use lower semicontinuity
+at $t$ and the interval dissipation lower bound along this subsequence
+in the entropy identity. This proves \eqref{ent} with one full-measure
+set of starting times for all later endpoints.
+\end{proof}
+
+\section*{Acknowledgments}
+This work was produced with material assistance from Beyond, a research
+system operated by Nth Research Collective. Beyond assisted with the
+literature search, the development and checking of the proofs and the
+text. The author accepts full responsibility for all mathematical claims
+and proofs.
+
+\begin{thebibliography}{99}
+\linespread{0.95}\selectfont
+\setlength{\itemsep}{0pt}
+\bibitem{ADVW} R. Alexandre, L. Desvillettes, C. Villani and B. Wennberg,
+Entropy dissipation and long-range interactions,
+\emph{Arch. Ration. Mech. Anal.} \textbf{152} (2000), 327--355.
+\bibitem{Ber} J. Bertoin, \emph{Random Fragmentation and Coagulation Processes},
+Cambridge Studies in Advanced Mathematics 102, Cambridge University Press, 2006.
+\bibitem{Bob} A. V. Bobylev, The Fourier transform method for the Boltzmann
+equation for Maxwell molecules, \emph{Soviet Phys. Dokl.} \textbf{20} (1976), 820--822.
+\bibitem{BC} A. V. Bobylev and C. Cercignani, Self-similar solutions of the
+Boltzmann equation and their applications,
+\emph{J. Stat. Phys.} \textbf{106} (2002), 1039--1071.
+\bibitem{BC03} A. V. Bobylev and C. Cercignani, Self-similar asymptotics
+for the Boltzmann equation with inelastic and elastic interactions,
+\emph{J. Stat. Phys.} \textbf{110} (2003), 333--375.
+\bibitem{CCL} E. A. Carlen, M. C. Carvalho and X. Lu, On strong convergence
+to equilibrium for the Boltzmann equation with soft potentials,
+\href{https://arxiv.org/abs/0808.1064v2}{arXiv:0808.1064v2} (2009).
+\bibitem{CL} E. A. Carlen and X. Lu, Fast and slow convergence to equilibrium
+for Maxwellian molecules via Wild sums,
+\href{https://doi.org/10.1023/A:1023623503092}{\emph{J. Stat. Phys.}} \textbf{112} (2003), 59--134.
+\bibitem{Ca} K. Carrapatoso, On the rate of convergence to equilibrium
+for the homogeneous Landau equation with soft potentials,
+arXiv:1405.0171v3 (2015).
+\bibitem{CDH} K. Carrapatoso, L. Desvillettes and L. He, Estimates for the
+large time behavior of the Landau equation in the Coulomb case,
+\emph{Arch. Ration. Mech. Anal.} \textbf{224} (2017), 381--420.
+\bibitem{CS} J. Chaker and L. Silvestre, Entropy dissipation estimates
+for the Boltzmann equation without cut-off,
+\emph{Kinet. Relat. Models} \textbf{16} (2023), 748--763.
+\bibitem{DM} L. Desvillettes and C. Mouhot, Large time behavior of the
+a priori bounds for the solutions to the spatially homogeneous Boltzmann
+equations with soft potentials,
+\href{https://arxiv.org/abs/math/0606328}{arXiv:math/0606328} (2006).
+\bibitem{FW} X. Feng and Z. Wang, Quantitative Kac's particle approximation
+for the Landau equation with Coulomb interactions, arXiv:2612.05077v1 (2026).
+\bibitem{GS} N. Guillen and L. Silvestre, The Landau equation does not
+blow up, \emph{Acta Math.} \textbf{234} (2025), 315--375.
+Theorem numbering follows arXiv:2311.09420v1.
+\bibitem{ISV} C. Imbert, L. Silvestre and C. Villani, On the monotonicity
+of the Fisher information for the Boltzmann equation, arXiv:2409.01183 (2024).
+\bibitem{Lu} X. Lu, On backward solutions of the spatially homogeneous
+Boltzmann equation for Maxwelian molecules,
+\emph{J. Stat. Phys.} \textbf{147} (2012), 991--1006.
+doi:10.1007/s10955-012-0501-2.
+\bibitem{LMI} X. Lu and C. Mouhot, On measure solutions of the Boltzmann
+equation, part I: moment production and stability estimates,
+arXiv:1102.0373.
+
+\bibitem{LM} X. Lu and C. Mouhot, On measure solutions of the Boltzmann
+equation, Part II. Rate of convergence to equilibrium,
+\emph{J. Differential Equations} \textbf{258} (2015), 3742--3810.
+\bibitem{Silvestre} L. Silvestre, Regularity estimates and open problems
+in kinetic equations, arXiv:2204.06401v1 (2022).
+\bibitem{Tal} M. Talagrand, Transportation cost for Gaussian and other
+product measures, \emph{Geom. Funct. Anal.} \textbf{6} (1996), 587--600.
+\bibitem{Tan} H. Tanaka, Probabilistic treatment of the Boltzmann equation
+of Maxwellian molecules, \emph{Z. Wahrscheinlichkeitstheorie verw. Gebiete}
+\textbf{46} (1978), 67--105.
+
+\bibitem{Titov} D. Titov, Rigidity of ancient Landau--Coulomb solutions
+under a slice-wise potential bound, Physics Commons, PC-669,
+issue \#979 (14 December 2026).
+
+\bibitem{TV} G. Toscani and C. Villani, Probability metrics and uniqueness
+of the solution to the Boltzmann equation for a Maxwell gas,
+\emph{J. Stat. Phys.} \textbf{94} (1999), 619--637.
+\bibitem{TV00} G. Toscani and C. Villani, On the trend to equilibrium for
+some dissipative systems with slowly increasing a priori bounds,
+\emph{J. Stat. Phys.} \textbf{98} (2000), 1279--1309.
+\bibitem{Tri} I. Tristani, Exponential convergence to equilibrium for the
+homogeneous Boltzmann equation for hard potentials without cut-off,
+\href{https://arxiv.org/abs/1403.7619}{arXiv:1403.7619} (2014).
+\bibitem{Vhand} C. Villani, A review of mathematical topics in collisional
+kinetic theory, \emph{Handbook of Mathematical Fluid Dynamics}, Vol.~1,
+North-Holland, 2002, 71--305.
+\bibitem{Vtime} C. Villani, (Ir)reversibility and entropy,
+S\'eminaire Poincar\'e, \emph{Le Temps}, 2010, \S6.8.
+See also the \href{https://seminaire-poincare.pages.math.cnrs.fr/villani.pdf}{French version}, \S6.9.
+\bibitem{WL} Q. Wang and Z. Li, The strong Cercignani inequality for the
+Boltzmann equation with and without exponential moments,
+arXiv:2612.30248v1 (2026).
+\end{thebibliography}
+\end{document}

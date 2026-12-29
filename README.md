@@ -93,6 +93,7 @@ Read the papers. Run the checks. Challenge the results.
 | [Exact breathers at prescribed frequencies for one real Klein–Gordon field in three space dimensions](projects/exact-breathers/) | PDE; mathematical physics | Preprint | [Publication](https://doi.org/10.5281/zenodo.25744191) |
 | [The cost of transverse heat currents on the two-dimensional KMP cylinder](projects/heat-currents/) | Probability; statistical mechanics | Preprint | [Publication](https://doi.org/10.5281/zenodo.25751886) |
 | [The saturation transition for passive scalar exponents in the incompressible Kraichnan model](projects/kraichnan-saturation/) | Probability; turbulence | Preprint | [Publication](https://doi.org/10.5281/zenodo.25755710) |
+| [Villani's eternal solution problem for the homogeneous Boltzmann equation for Maxwell molecules](projects/ancient-gas/) | PDE; kinetic theory | Preprint | [Publication](https://doi.org/10.5281/zenodo.25757863) |
 
 ## Beyond
 
