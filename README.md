@@ -92,6 +92,7 @@ Read the papers. Run the checks. Challenge the results.
 | [Nonlinear instability of rotating subextremal Kerr with massive scalar or Proca fields and of its vacuum torus products](projects/kerr-instability/) | General relativity; PDE | Preprint | [Publication](https://doi.org/10.5281/zenodo.25717001) |
 | [Exact breathers at prescribed frequencies for one real Klein–Gordon field in three space dimensions](projects/exact-breathers/) | PDE; mathematical physics | Preprint | [Publication](https://doi.org/10.5281/zenodo.25744191) |
 | [The cost of transverse heat currents on the two-dimensional KMP cylinder](projects/heat-currents/) | Probability; statistical mechanics | Preprint | [Publication](https://doi.org/10.5281/zenodo.25751886) |
+| [The saturation transition for passive scalar exponents in the incompressible Kraichnan model](projects/kraichnan-saturation/) | Probability; turbulence | Preprint | [Publication](https://doi.org/10.5281/zenodo.25755710) |
 
 ## Beyond
 

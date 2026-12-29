@@ -1,0 +1,1959 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\push}{_{\#}}
+\newcommand{\tensor}[1]{^{\otimes #1}}
+\newcommand{\ex}{\mathrm e}
+\newcommand{\fint}{\operatorname{Avg}}
+\title[The Kraichnan saturation transition]{The saturation transition for passive scalar exponents in the incompressible Kraichnan model}
+\date{December 29, 2026}
+\hypersetup{pdftitle={The saturation transition for passive scalar exponents in the incompressible Kraichnan model}}
+% NTH FRONT BEGIN (shared by every paper; do not edit in a paper)
+\makeatletter
+\@ifclassloaded{amsart}{%
+  \author{Ian D'Ambrosio}
+  \let\nth@setauthors\@setauthors
+  \def\@setauthors{\nth@setauthors
+    {\par\nobreak\smallskip\centering\normalfont\small Nth Research Collective\par}}
+}{%
+  \author{Ian D'Ambrosio\\ Nth Research Collective}
+}
+\AtBeginDocument{\@ifpackageloaded{hyperref}{\hypersetup{pdfauthor={Ian D'Ambrosio}}}{}}
+\makeatother
+% NTH FRONT END
+\begin{document}
+\begin{abstract}
+Fix the dimension $d\ge2$. As the even order tends to infinity, the
+structure function exponents have a finite limit exactly when the velocity
+covariance exponent $\xi$ exceeds one. At and below one they diverge.
+The bounded range agrees with the range of Chertkov's saturation
+prediction (1997). We obtain pure
+powers at each fixed even order, with strictly increasing, strictly
+concave exponents. The proof follows the difference of two particle
+distributions through successive changes of scale.
+\end{abstract}
+\maketitle
+
+\section{The transition}
+Saturation means that the exponents ``tend to a constant at large $N$''
+\cite[Sec.~III.D]{FGV}. It does not require equality at two finite orders.
+Balkovsky and Lebedev \cite[abstract]{BL} predict exponents that are
+``$n$ independent'' above a critical order. For $0<\xi\le1$ even the
+finite limit fails at fixed dimension. The order of limits matters:
+we take molecular diffusivity to zero at fixed separation, then separation
+to zero at fixed order, and only then let the order grow.
+
+Consider $\partial_t\theta+u\cdot\nabla\theta=\kappa\Delta\theta+f$
+on $\R^d$ in the particle convention of Sections~\ref{particles}
+and~\ref{station}. The independent centered Gaussian fields $u,f$ are
+white in time. We use relative coordinates for the velocity, with
+stationary increments of covariance rate $2D(z)$ at separation $z$:
+\begin{equation}\label{D}
+ D(z)=|z|^\xi\big((d-1+\xi)I-\xi\widehat z\widehat z^{\,T}\big),
+ \qquad D(0)=0,\quad \widehat z=z/|z|\quad(z\ne0).
+\end{equation}
+Let $d\ge2$, $0<\xi<2$ and $\gamma=2-\xi$. The source has covariance
+rate $\chi(z/L)$, where $L>0$. Assume that $\chi$ is real, continuous,
+positive definite and not identically zero, with
+$|\chi(z)|\le C(1+|z|)^{-d-\epsilon}$ for some $\epsilon>0$.
+We allow anisotropy and changes of sign.
+
+We use the stationary law obtained by transporting the source from
+the infinite past with no initial scalar. At a fixed observation time,
+each source increment contributes its average against the backward
+particle distribution from the observation point. At zero diffusivity
+we use the limit from positive diffusivity. Two particles started
+together then have distinct positions at every positive elapsed time.
+Write $S_n(re;L)=\E|\theta(re)-\theta(0)|^n$, $|e|=1$.
+\begin{thm}\label{main}
+For every positive even $n$, uniformly in $e$ as $r/L\downarrow0$,
+\begin{equation}\label{ans}
+ S_n(re;L)\sim C_n(\chi)L^{n\gamma/2}(r/L)^{\zeta_n},
+ \qquad 0<C_n(\chi)<\infty.
+\end{equation}
+The exponents depend only on $d,\xi,n$. With $\zeta_0=0$,
+\[
+ \zeta_2=\gamma,\qquad
+ 0<\zeta_{n+2}-\zeta_n<\zeta_n-\zeta_{n-2}\quad(n=2,4,\ldots).
+\]
+In particular $\zeta_n<n\gamma/2$ for $n>2$. Moreover,
+\begin{equation}\label{transition}
+ \lim_{p\to\infty}\zeta_{2p}
+ \begin{cases}
+ =+\infty & 0<\xi\le1,\\
+ <+\infty & 1<\xi<2.
+ \end{cases}
+\end{equation}
+\end{thm}
+
+\subsection{What survives one change of scale?}
+Start two particles at $re$ and $0$. Given the common random transport,
+let $A$ and $B$ be their backward position distributions at time $t$.
+The increment tests the signed measure $A-B$. For example, if
+$A=(\delta_x+\delta_y)/2$ and $B=(\delta_y+\delta_z)/2$ with distinct
+points, the common atom cancels. The total variation drops from two
+to one. A further common probability kernel cannot undo this loss.
+At order $n$ a factor $1/2$ in the signed input costs $2^{-n}$.
+
+The question is therefore whether the two distributions can avoid
+\emph{all} loss. For $\xi>1$ we keep them in separate balls through a
+doubling of scale. The probability bound must hold for arbitrarily many
+particles at once. For $\xi\le1$ we prove that the two distributions
+have the same null sets after any positive time. This gives strict loss.
+To turn it into divergence we also control particles that start far away.
+
+Why does the answer change at $\xi=1$? From one starting point, sample
+two endpoints independently given the velocity over a time $h$.
+Keep the one farther along a fixed direction. Write $a$ for the mean
+advance at $h=1$. It is positive by the maximum identity after
+\eqref{disp}. Scaling gives mean advance per unit time $a h^{1/\gamma-1}$.
+For $\xi<1$ this grows without bound as $h$ decreases. At $\xi=1$
+shorter steps no longer help. Lemma~\ref{speedgain} instead increases
+the number of choices to obtain arbitrarily large speeds.
+The choice preserves conditional null sets because the tree is finite.
+
+For $\xi>1$ the same two-choice speed tends to zero. This alone does
+not rule out faster selection. Instead, when we halve the smoothing
+scale on a time interval of length $h$, \eqref{fd} bounds the difference
+between the two flow maps at each starting point
+in $L^p$ by $C_p h^{1+(\xi-1)/2}$. Even after summing over $1/h$ intervals,
+a positive power of $h$ remains. Lemma~\ref{common} retains a positive
+power uniformly over starting points and sums over dyadic scales.
+
+\subsection{Proof of Theorem~\ref{main}: outline}
+Sections~\ref{particles} and~\ref{smooth} construct the transition and
+rescale it to a compact operator. Proposition~\ref{pf} isolates one
+decay rate at each even order. Positivity here concerns powers of
+signed measures, not pointwise signs of their densities.
+Section~\ref{strict} proves strict concavity. This gives the integrability
+needed in Section~\ref{station} to transfer the rates to stationary
+increments above order two. A separate cancellation treats order two.
+In Section~\ref{reach}, Proposition~\ref{ac} gives the overlap needed
+for divergence. In Section~\ref{sep}, Proposition~\ref{trap} gives
+separation at a cost independent of order, hence bounded exponents.
+
+\subsection{Predictions and simulations}
+Kraichnan studied how strain fluctuations affect the scalar spectrum
+\cite{K68} and later addressed anomalous scaling of scalar increments
+\cite{K94}. His prediction of unbounded growth with order differs from
+our bounded branch for $1<\xi<2$.
+We use $\gamma=2-\xi$ to describe the ranges of two saturation predictions.
+See Chertkov \cite[Eq.~(3)]{Ch} and Balkovsky and Lebedev
+\cite[Eqs.~(6) and (9)]{BL}. Chertkov studies $2n$ particles for $n\gg d$.
+He predicts saturation for $0<\gamma<1$ and explains why his calculation
+does not apply for $1<\gamma<2$. Balkovsky and Lebedev use a saddle
+point for $n\gg1$ and $d\gamma\gg1$. They predict
+\[
+ \zeta_n=\gamma n_c/4 \qquad (n>n_c),\qquad n_c=d\gamma/[2(2-\gamma)].
+\]
+At every fixed $d$, strict increase excludes an exact plateau.
+For $\xi\le1$ even a finite limiting value is impossible, however
+large the fixed dimension. Thus the displayed prediction cannot have
+bounded absolute error as $n\to\infty$ in that range at fixed $d$.
+We do not estimate the error when $d$ and $n$ grow together.
+
+Celani, Lanotte, Mazzino and Vergassola \cite[arXiv v1, Fig.~8]{CLMV} report
+numerical evidence for saturation in the three-dimensional Kraichnan model.
+The velocity has H\"older
+exponent $(2-\gamma)/2$. In two dimensions they use a Navier--Stokes
+flow instead.
+
+In their review, Falkovich, Gaw\k{e}dzki and Vergassola \cite[Sec.~III.D]{FGV}
+report that the fourth and sixth exponents agree with each other within errors at
+$\gamma=0.125$ ($\xi=1.875$). This example lies on the bounded side
+of \eqref{transition}. The authors note that the error bars preclude
+a rigorous conclusion from the data alone. They conclude that the data
+together with the instanton argument leave little doubt about saturation
+in the Kraichnan model. They expect saturation for orders
+$N\gg (2-\xi)d/\xi$ \cite{FGV}. At fixed $d$, \eqref{transition}
+contradicts this expectation for $0<\xi\le1$.
+
+\subsection{Relation to earlier results}
+The multiparticle approach and its connection with anomalous scaling
+go back to work including \cite{GK,BGK,BGK2}. Bernard, Gaw\k{e}dzki
+and Kupiainen study slow modes and the separation of initially coincident
+particles. Hakulinen \cite{Hak} studies the degenerate elliptic operators
+that govern the correlations. Le Jan and Raimond \cite{LJR} explain how
+compatible motions of finitely many points give random transition kernels.
+We construct the kernels directly. We need composition in law on independent
+time intervals, not a simultaneous flow identity for all starting points.
+
+For the decaying scalar on a torus, Rubtsov claims power equivalents
+for averaged increments throughout $0<\xi<2$. The first result covers
+orders $p>1$ and gives concavity \cite[Theorem~1.1 and Corollary~1.3]{RubForced}.
+The second covers $p>0$ and gives strict concavity
+\cite[Theorem~2.1]{RubDecay}. For stationary forcing on the torus,
+Rubtsov claims a one-sided bound for $p>2$ throughout this range
+of $\xi$ \cite[Theorem~1.6]{RubAnomaly}. This bound gives strict
+anomalous scaling if the exponents exist. For the forced scalar in
+the whole space, Rubtsov claims a power law for the spherical average
+of the structure function \cite[Theorem~1.7]{RubForced}. This requires
+small $\xi$, with a threshold that depends on the order.
+Here we obtain directional equivalents in the forced whole space for
+every even order at fixed $\xi$ and locate the transition at $\xi=1$.
+
+Chen \cite[Theorem~3(3)]{PC} claims boundedness for every $d\ge2$
+and $0<\xi<2$. This includes our bounded branch but contradicts
+\eqref{transition} for $0<\xi\le1$. Section~\ref{reach} uses divergence
+to show why the proposed increment bound cannot hold
+uniformly in the order for our stationary law at $d=2$, $\xi=1$.
+
+\section{Relative particles and the entrance law}\label{particles}
+At a collision the zero-diffusivity equation alone does not specify
+how to separate the labels. We first determine the entrance for a pair.
+A comparison of characteristic functions then transfers pair continuity
+to any number of labels, including simultaneous collisions.
+
+\subsection{Noise and ellipticity}
+Subtract the position of a reference particle labelled $0$ from each
+of $m$ positions. Call the resulting coordinates $x_1,\ldots,x_m$.
+We use the standard symmetric cross covariance for velocity increments.
+With this convention polarization gives the generator
+\begin{equation}\label{gen}
+ \cL_m=\tfrac12\sum_{i,j=1}^m
+ [D(x_i)+D(x_j)-D(x_i-x_j)]:\nabla_i\nabla_j .
+\end{equation}
+Here the colon contracts both matrix indices. At diffusivity $\kappa$
+add $2\kappa(\delta_{ij}+1)I$ inside the brackets. The common term
+comes from the independent molecular motion of the reference particle.
+Write $P_t^{(m)}$ for the transition on functions, with a subscript
+$\kappa$ when needed.
+
+Let $H=L^2(\R^d,\dd k;\R^d\oplus\R^d)$ and let $\Pi_k$ project onto
+$k^\perp$. Define $\sigma(x):H\to\R^d$ by integration against the two
+matrix kernels
+\[
+ c|k|^{-(d+\xi)/2}\Pi_k\big(\cos(k\cdot x)-1,\ \sin(k\cdot x)\big).
+\]
+The squared norm at zero frequency is locally integrable since
+$\int_0^1 r^{1-\xi}\dd r<\infty$. At infinity use $\xi>0$.
+The product $\sigma(x)\sigma(y)^*$ equals $F(x)+F(y)-F(x-y)$, where
+\[
+ F(z)=c^2\int (1-\cos(k\cdot z))|k|^{-d-\xi}\Pi_k\dd k.
+\]
+By rotation and scaling, $F(z)=|z|^\xi(AI+B\widehat z\widehat z^T)$.
+Its divergence vanishes distributionally by frequency truncation and
+$\Pi_k k=0$. Hence $\xi A+(d-1+\xi)B=0$. The transverse quadratic
+form is positive, so we can choose $c>0$ to give $F=D$.
+
+For a smooth compactly supported divergence-free field $v$, Fourier
+inversion gives $\sigma(x)h=v(x)-v(0)$. Indeed divide the cosine and
+sine coefficients by the scalar multiplier. Transversality leaves them
+unchanged under $\Pi_k$, and
+\[
+ \|h\|_H^2=C\int |k|^{d+\xi}|\widehat v(k)|^2\dd k<\infty.
+\]
+Take $x_0=0$ and let $r_i=\min_{j\ne i}|x_i-x_j|>0$ for $i\ge1$.
+For any unit vector $w$ we can arrange $v=w$ near $x_i$ with support
+in $B(x_i,r_i/2)$. In coordinates $z=x-x_i$, take the row divergence
+of $(w_a z_b-w_b z_a)/(d-1)$ times a smooth cutoff equal to one near
+zero. Antisymmetry gives zero divergence of the field. Scaling a fixed
+cutoff gives $\|h\|_H^2\le C r_i^{-\xi}$.
+Test against $w=p_i/|p_i|$ for each nonzero $p_i$, then sum the
+Cauchy--Schwarz bounds to obtain
+\begin{equation}\label{ell}
+ \left\|\sum_i\sigma(x_i)^*p_i\right\|_H^2
+ \ge c_m\sum_i r_i^\xi |p_i|^2.
+\end{equation}
+
+Off the diagonals the covariance thus has a smooth positive square root.
+The locally Lipschitz stochastic equation gives uniqueness up to collision
+or explosion. For any pair the difference has generator $D(z):\nabla^2$.
+On radial functions it acts as
+$(d-1)r^\xi(\partial_{rr}+(d-1+\xi)r^{-1}\partial_r)$.
+For $u=r^\gamma$ this becomes
+\begin{equation}\label{bes}
+ au\partial_{uu}+b\partial_u,\qquad
+ a=(d-1)\gamma^2,\quad b=(d-1)d\gamma,\quad b/a=d/\gamma>1.
+\end{equation}
+The positive harmonic function $u^{1-b/a}$ diverges at zero. Stopping
+between two radii shows that the probability of hitting the inner one
+before the outer one tends to zero as the inner radius decreases to zero.
+This excludes all pair collisions from distinct starts.
+
+For clarity, on bounded time intervals and compact starting sets we have
+\[
+ \E\sup_{s\le T}|X_s|^{2p}\le C_{p,T},\qquad
+ \E|X_t-X_s|^{2p}\le C_{p,T}|t-s|^p
+\]
+for integers $p\ge1$, uniformly for $0\le\kappa\le1$.
+Indeed the trace of the covariance is bounded by $C(1+|X|^2)$.
+The martingale maximal moment inequality up to a ball exit bounds the
+first left side by a constant plus its time integral times a constant.
+Gronwall's inequality and increasing the ball give nonexplosion and
+the first estimate. The same martingale inequality on $[s,t]$ gives
+the second. These bounds also give tightness on continuous path space.
+
+\subsection{Positive molecular diffusivity}
+We give the uniqueness argument because we need convergence from
+arbitrary moving starts. When $\kappa>0$ the covariance is uniformly
+positive. On each ball it is H\"older of exponent $\eta=\min(1,\xi)$,
+by homogeneity near zero and the derivative bound away from zero.
+Blend the matrix outside the ball with the identity to get a bounded
+uniformly positive H\"older matrix $A$. Smooth approximations preserve
+the ellipticity bounds. Tightness and passage in the martingale identities
+for compact smooth tests give existence for $A$.
+
+Write $g_t(x,y)$ for the Gaussian density at $y$ with mean $x$ and
+covariance $tA(y)$, freezing the matrix before evaluating the density.
+Let $G_t,H_t$ act by integration in $y$ with kernels
+\[
+ g_t(x,y),\qquad \tfrac12(A(x)-A(y)):\nabla_x^2 g_t(x,y).
+\]
+In dimension $M=md$ the Hessian is bounded by
+$Ct^{-1-M/2}\exp(-c|x-y|^2/t)$ by Gaussian differentiation. Thus
+$\|H_t\|_{\infty\to\infty}\le Ct^{-1+\eta/2}$.
+For bounded continuous $f$, substitution $y=x+\sqrt t\,z$ and Gaussian
+domination give $G_t f\to f$ locally uniformly and a uniform norm bound.
+Apply It\^o's formula to $G_{t-s}f(X_s)$ up to $t-\delta$. Letting
+$\delta\downarrow0$ gives
+\[
+ \E_x f(X_t)=G_t f(x)+\int_0^t\E_x H_{t-s}f(X_s)\dd s.
+\]
+For two solutions from $x$, take the supremum of the difference of
+expectations over continuous $|f|\le1$ and $t\le T$. Since $H_u f$
+is continuous for $u>0$, this supremum is at most itself times
+$2CT^{\eta/2}/\eta$. Choose $T$ to make the factor less than one.
+Conditioning at deterministic times gives the same identity from the
+new start. Iteration determines all finite-dimensional laws.
+Uniqueness localizes: continue a stopped solution from its exit point
+using the unique blended law. This law depends measurably on the start
+by tightness and uniqueness. Increasing the balls now gives global
+uniqueness by the moment estimates. The same tightness argument gives
+weak continuity in the start.
+
+\subsection{Extension across collisions}\label{entrance}
+Write $Z$ for a pair difference and $U=|Z|^\gamma$. For $U_0=u>0$
+and $\kappa=0$, \eqref{bes} gives
+\begin{equation}\label{lap}
+ \E_u e^{-\lambda U_t}=(1+at\lambda)^{-b/a}
+ \exp\left(-\frac{u\lambda}{1+at\lambda}\right),\qquad \lambda\ge0.
+\end{equation}
+Indeed the right side solves the backward equation by differentiation.
+Evaluating at remaining time and current position gives a bounded
+martingale. At $u\downarrow0$ the law tends to a gamma law with shape
+$b/a$ and scale $at$.
+
+In polar coordinates the angular term is
+$(d-1+\xi)U^{-1}\Delta_{\mathbb S^{d-1}}$ with no mixed derivatives.
+Thus an independent spherical Brownian motion with generator
+$\Delta_{\mathbb S^{d-1}}$, run at time $(d-1+\xi)I_t$ with
+$I_t=\int_0^t U_s^{-1}\dd s$, realizes the angle by off-zero uniqueness.
+It\^o's formula gives
+\[
+ \log(U_t/u)=(b-a)I_t+M_t,\qquad [M]_t=2aI_t.
+\]
+For any fixed $R$, stopping when $I$ reaches $R$ bounds the stopped
+martingale's second moment by $2aR$. The left side tends to infinity
+in probability by \eqref{lap}. Hence $\PP(I_t\le R)\to0$.
+These arguments also hold along times tending to any $t>0$.
+
+Conditional on the radial path, a spherical harmonic of degree $l>0$
+has mean equal to its initial value times
+$\exp[-l(l+d-2)(d-1+\xi)I_t]$. This follows by applying the angular
+generator to the harmonic. The factor tends to zero in mean.
+Finite sums of spherical harmonics contain the restrictions of polynomials
+and are uniformly dense among continuous functions on the sphere.
+Testing also against bounded continuous functions of the radius proves
+that the limiting angle is uniform and independent of the radius.
+This specifies the continuous pair entrance.
+
+We next check that molecular motion selects this entrance. At positive
+$\kappa$ the radial generator gains $2\kappa(\partial_{rr}+(d-1)r^{-1}\partial_r)$.
+A radial harmonic function has derivative
+\[
+ \frac{1}{r^{d-1}((d-1)r^\xi+2\kappa)}.
+\]
+Its integral diverges at zero even for $d=2$. Stopping as above excludes
+hits of zero from outside. The drift of $U$ is now
+$b+2\kappa\gamma(d+\gamma-2)r^{\gamma-2}\ge b$.
+For a start inside the ball of radius $\delta$, its first exit time
+$\tau_\delta$ therefore satisfies
+$\E\tau_\delta\le\delta^\gamma/b$. First stop also at an inner radius
+and a bounded time, then remove both restrictions. At the origin the
+same estimate follows by weak path continuity and lower semicontinuity
+of the exit time from an open ball.
+
+Suppose $\kappa\downarrow0$ and $Z_0\to0$. Fix $0<\rho<t/2$.
+The probability of exit after $\rho$ is at most $\delta^\gamma/(b\rho)$.
+On earlier exits restart on the sphere by conditioning the martingale
+problem at exit and using uniqueness. For fixed $\delta$, convergence
+to the zero-diffusivity law is uniform there for remaining times in
+$[t-\rho,t]$, against each bounded continuous test. Indeed path tightness
+and passage in the generator identity give that law along every converging
+sequence of starting points and times, by off-zero uniqueness.
+Now send $\delta$ to zero and then $\rho$ to zero. Pair continuity gives
+the asserted limit, also for observation times tending to $t$.
+
+\subsubsection*{From pairs to arbitrary lists}
+Let $\psi_t(k,z)=\E_z\exp(ik\cdot Z_t)$, with diffusivity implicit.
+Let $F(x)$ be the joint characteristic function at fixed frequencies
+for starts $x$. Change only one position from $v$ to $w$, with frequency
+$k$ at that label. Denote the resulting starts by $x,x'$. Then
+\begin{equation}\label{char}
+ |F(x)-F(x')|^2\le 2\operatorname{Re}\big(\psi_t(k,0)-\psi_t(k,v-w)\big).
+\end{equation}
+At zero diffusivity we prove this first when both lists have distinct
+positions including the reference. Run $N$ distinct labels close to $v$
+and $N$ close to $w$ together with the unchanged labels. Choose all
+positions distinct. Replace each of the two phases by the average of
+its $N$ copies. Deleting labels preserves the prescribed transition by
+\eqref{gen} and uniqueness. Hence the difference of expectations tends
+to $F(x)-F(x')$ as the neighborhoods shrink.
+
+The unchanged phase has modulus one. Cauchy--Schwarz bounds the squared
+difference by the expected squared modulus of the difference of averages.
+The diagonal terms in this last expression contribute $2/N$. For distinct
+labels the common reference cancels, so pair continuity gives the limit
+\[
+ 2/N+2(1-1/N)\operatorname{Re}\psi_t(k,0)
+ -2\operatorname{Re}\psi_t(k,v-w).
+\]
+Send $N$ to infinity. This proves \eqref{char}. The same argument works
+at positive diffusivity even for repeated starts. The distinction between
+one label counted twice and two labels at one point is essential.
+
+For two lists approaching the same configuration, change one label at
+a time through a third nearby list disjoint from both and the reference.
+By \eqref{char} the differences tend to zero. Tightness and uniqueness
+of characteristic functions give a unique weak extension. For vanishing
+diffusivity compare first to a fixed nearby distinct list, where convergence
+follows from off-diagonal uniqueness. Then shrink its distance to the
+target. The pair limit just proved makes the comparison error tend to zero.
+This also proves joint continuity at positive times. At time zero use
+the increment estimates.
+
+The extended transitions compose by passage to the limit in the
+semigroup identity, since they preserve bounded continuous functions.
+Projection and a change of reference pass to the limit too. For the
+latter, subtract the new reference coordinate from all positions in
+\eqref{gen}. All single-coordinate covariance terms cancel in differences.
+At zero diffusivity, space dilation by $R$ corresponds to time dilation
+by $R^\gamma$ by homogeneity. These identities hold at collisions by
+continuity. The extended laws give continuous processes by path tightness
+and convergence of finite-dimensional laws. At any positive time every
+pair is distinct almost surely by \eqref{lap}. Restarting at positive
+rational times excludes collisions at all later times.
+
+\subsection{Random kernels}\label{kernels}
+For each $t>0$ we construct a jointly measurable random probability
+kernel $K_t$ such that, including repetitions,
+\begin{equation}\label{mom}
+ \E\bigotimes_{i=1}^m K_t(x_i,\dd y_i)=P_t^{(m)}(x,\dd y).
+\end{equation}
+Write $\mu K_t=\int K_t(x,\cdot)\mu(\dd x)$. The construction applies
+also at positive diffusivity.
+
+For finitely many starts take $N$ labels at each start and form their
+empirical endpoint probabilities. These random probabilities are tight.
+Indeed choose closed balls with expected outside masses at most $\epsilon 2^{-2j}$
+for $j\ge1$, using the one-point laws. Except with probability at most
+$\epsilon$ per start, all outside masses are at most $2^{-j}$.
+These constraints define a weakly compact set by tightness and closedness.
+In a product of $m$ empirical integrals the fraction of terms reusing a
+label is at most $m(m-1)/(2N)$. All other terms give the required moment
+by projection. Thus every weak limit satisfies \eqref{mom}. These moments
+determine the law, since bounded tests have determinate joint moments
+on compact boxes and a countable family of tests determines a probability.
+
+Consistency gives simultaneous rows on a countable dense set. As two
+starts approach each other on a compact set, each bounded continuous
+test of their rows differs by a quantity tending to zero in mean square,
+by the two-label identity. Tightness therefore places any joint limit
+on the diagonal. In a bounded complete metric for weak convergence the
+expected row distance tends uniformly to zero there. Round each input
+measurably to dense points with errors decreasing to zero. Choose the
+meshes so that consecutive expected distances on the ball of radius $j$
+are at most $2^{-j}$. The pointwise limit exists almost surely for each
+fixed input. Assign $\delta_0$ wherever it fails. This defines a jointly
+measurable kernel with the desired moments by continuity.
+
+For independent successive kernels, Fubini and \eqref{mom} give the
+moments of the composite by transition composition. An exceptional set
+of inputs need not be empty for a given environment. It has zero mass
+almost surely under any independent input probability, by integrating
+the fixed-input failure probabilities. We use no such assertion for
+an input chosen from the same environment.
+
+\subsubsection*{Continuity in mean total variation}
+Return to $\kappa=0$. Write $q_t(z)$ for the pair density at zero from
+$z$, evaluated by radial mollification. Expanding \eqref{lap} gives a
+mixture of gamma laws of scale $at$ and shapes $d/\gamma+j$, with
+$j$ Poisson of mean $|z|^\gamma/(at)$. Indeed rewrite the exponent as
+$-u/(at)+u/[at(1+at\lambda)]$. Changing from $U$ to polar volume gives
+a factor $r^{\gamma j}$ in each term. The series converges uniformly
+near zero by the factorial denominator. Only $j=0$ contributes there:
+\[
+ q_t(z)=c_{d,\xi}t^{-d/\gamma}\exp(-|z|^\gamma/(at)).
+\]
+Convolve two rows with smooth compact radial probability mollifiers.
+By \eqref{mom} the expected inner product tests the pair difference
+against the convolution of the mollifiers. It tends to $q_t(x-y)$
+as both radii shrink independently. Taking $x=y$ gives a Cauchy family
+in $L^2(\Omega\times\R^d)$. Testing against compact continuous functions
+identifies the limit as the row density. Hence
+\begin{equation}\label{l2}
+ \E\|K_t(x)-K_t(y)\|_2^2=2(q_t(0)-q_t(x-y)).
+\end{equation}
+Use Cauchy--Schwarz on a ball and one-point tails outside it. This
+gives continuity in expected total variation, uniformly for starts in
+compact sets and times in compact subintervals of $(0,\infty)$.
+
+\section{Smoothing and the scale semigroup}\label{smooth}
+From now on take $\kappa=0$ unless stated otherwise. We need two
+different smoothing properties. Continuity of the rows gives compactness
+after rescaling. A bound on the density will also let us test several
+coordinates at the same point.
+
+Set $N=md$, $V(z)=(1+|z|^2)^{\gamma/2}$ and
+$W_c(x)=\exp(c\max_{1\le i\le m}V(x_i))$. Write $L^1(W_c)$ for
+the space with norm $\int |g|W_c\dd x$. For measures use
+$\|\nu\|_{W_c}=\int W_c\dd|\nu|$.
+
+\begin{lem}\label{heat}
+For $t>0$ the transition $P_t^{(m)}$ has a density $p_t(x,y)$,
+symmetric almost everywhere. It is continuous in $x$ as an $L^1$ row
+and bounded by $C_m t^{-N/\gamma}$. For fixed $t,c>0$ there exists
+$c'>0$ such that for every $x$ and almost every $y$,
+\begin{equation}\label{tail}
+ p_t(x,y)\le C W_c(x)/W_{c'}(y).
+\end{equation}
+\end{lem}
+
+\begin{proof}
+The product in \eqref{mom} has a density almost surely for each fixed
+list by \eqref{l2}. Telescoping that product gives
+\[
+ \|P_t^{(m)}(x,\cdot)-P_t^{(m)}(x',\cdot)\|_{\TV}
+ \le\sum_i\E\|K_t(x_i)-K_t(x_i')\|_{\TV}.
+\]
+Thus row continuity holds even at a multiple collision.
+
+We prove the density bound by approximation on a periodic box
+$[-R,R]^N$, with ordinary volume. Write $a$ for the joint covariance
+in \eqref{gen}. Choose a smooth cutoff $0\le u_R\le1$ supported in the
+open box away from all collisions, including those with the reference.
+Take it equal to one on $[-R/2,R/2]^N$ where all distances exceed $2/R$.
+Set
+\[
+ a_R=u_R a+(1-u_R)R^\xi I,\qquad
+ L_R=\tfrac12\nabla\cdot(a_R\nabla).
+\]
+Since $r_i\le\sqrt d R$, the lower bound \eqref{ell} holds for $a_R$
+with a constant independent of $R$. Where the cutoff is identically one,
+incompressibility gives $L_R$ equal to the original generator.
+
+Use the diffusion with noise $a_R^{1/2}$ and drift
+$\tfrac12\operatorname{div}a_R$. Both are smooth and periodic since
+$a_R$ is strictly positive. Its transition $U_t$ takes smooth data to
+$C^2$ by differentiation in the start, as detailed below for smooth
+flows. It\^o's formula applied to $U_hU_t f$ at $h=0$ gives
+$\partial_t U_t f=L_R U_t f$ (the derivative also exists by applying
+the formula to $U_tU_h f$). Integration by parts makes
+$\langle U_s f,U_{t-s}g\rangle$ constant in $s$. Thus $U_t$ is symmetric
+and contracts $L^1$ since it preserves constants. For $g=U_t f$ we get
+\[
+ \frac{\dd}{\dd t}\|g\|_2^2=-2\mathcal E(g,g),\qquad
+ \mathcal E(g,g)=\tfrac12\int \nabla g\cdot a_R\nabla g\,\dd x.
+\]
+
+Choose $2d/(d+2)<p<2d/(d+\xi)$ and put $q=\xi p/(2-p)<d$.
+Fix all but coordinate $i$. On a $d$-cube $Q$ of side $\ell$ write
+$\fint_Q$ for the average. The average of $r_i^{-q}$ is at most
+$C_m\ell^{-q}$: bound the maximum by the sum over the other points.
+For each point within distance $\ell$ of $Q$, integrate over the ball
+of radius $(1+\sqrt d)\ell$ about it. For farther points use the
+pointwise bound. We claim
+\[
+ \fint_Q |g-g_Q|^2
+ \le C\ell^2\left(\fint_Q|\nabla_i g|^p\right)^{2/p}
+ \le C_m\ell^\gamma\fint_Q r_i^\xi|\nabla_i g|^2.
+\]
+Here $g_Q$ is the coordinate average. To see the first inequality,
+replace $g$ by its averages on successive dyadic subdivisions of $Q$.
+On each parent of side $s$ the change on a child is at most
+$C_d s$ times the parent average of $|\nabla_i g|$. Indeed, average
+the difference of two values along coordinate segments between two
+independent uniform points of the parent, then restrict one point to
+the child at cost $2^d$. Thus the unnormalized $L^2$ norm of the change
+on the parent is at most $C_d s^{1+d/2-d/p}$ times the local $L^p$
+norm of the gradient. Sum in $\ell^2$ over parents using $p<2$.
+The powers of $s$ sum geometrically since $1+d/2-d/p>0$, and the averages
+converge uniformly. The second inequality follows by H\"older with the
+bound on $r_i^{-q}$.
+
+On a product cube average one coordinate at a time. The successive
+changes are orthogonal. Each earlier average contracts $L^2$ and commutes
+with the next projection. Sum over a tiling and use
+\eqref{ell}. The squared norms of the full averages sum to at most
+$\ell^{-N}\|g\|_1^2$. Hence
+\[
+ \|g\|_2^2\le C\ell^\gamma\mathcal E(g,g)+C\ell^{-N}\|g\|_1^2.
+\]
+For $Y=\|g\|_2^2>0$ put $b^N=2C\|f\|_1^2/Y$. If $b\le 2R$, take
+the smallest dyadic subdivision length $\ell\ge b$ of the box.
+Then $\ell<2b$ and $Y'\le-cY^{1+\gamma/N}\|f\|_1^{-2\gamma/N}$.
+Otherwise $Y\le C'R^{-N}\|f\|_1^2$ and $Y$ cannot increase.
+Integration gives $Y\le C(t^{-N/\gamma}+R^{-N})\|f\|_1^2$.
+By duality and splitting time in half, the $L^1$ to $L^\infty$ norm
+is at most $C(t^{-N/\gamma}+R^{-N})$.
+
+For each distinct start the original path stays in the region of
+agreement up to time $t$ with probability tending to one as $R\to\infty$,
+by continuity, noncollision and nonexplosion. The stopped laws agree by
+local uniqueness. Symmetry and the bound therefore pass against compact
+smooth tests by dominated convergence. Row continuity
+extends the density bound to every start.
+
+Put $A^2=\max_i|y_i|^\gamma$, $B^2=\max_i|x_i|^\gamma$.
+Suppose $A>2B$. Split the transition at $h=t/2$ according as the
+intermediate maximum of $|z_i|^\gamma$ exceeds $9A^2/16$ or not.
+In the first part bound the second density by its supremum. In the
+second part bound the first density and reverse the second by symmetry.
+For $\lambda=1/(4ah)$ the gamma mixture in \eqref{lap} gives
+\[
+ \E_u e^{\pm\lambda U_h}=(1\mp ah\lambda)^{-b/a}
+ \exp\big(\pm\lambda u/(1\mp ah\lambda)\big).
+\]
+The forward upper tail costs at most
+$C_m\exp[-\lambda(9/16-1/3)A^2]$ by summing over coordinates.
+For the reverse lower tail test a maximal coordinate of $y$. This gives
+$C\exp[-\lambda(4/5-9/16)A^2]$. For $A\le2B$ use the supremum bound
+and $\max_i V(y_i)\le1+4B^2$. Taking $c'$ sufficiently small with
+$4c'\le c$ proves \eqref{tail}.
+\end{proof}
+
+\subsection{A compact evolution in logarithmic time}
+For $s\ge0$ let $T_s$ act forward on measures by running the motion
+for $e^s-1$ and multiplying the final positions by $e^{-s/\gamma}$.
+By scaling this is a semigroup: the second physical interval in the
+original units has length $e^s(e^u-1)$ for a further step $u$.
+Its generator on tests is $\cL_m-\gamma^{-1}\sum_i x_i\cdot\nabla_i$.
+Writing $Q_s$ for the corresponding random kernel, we have
+\begin{equation}\label{ou}
+ T_s\mu\tensor{m}=\E(\mu Q_s)\tensor{m},\qquad
+ Q_s(x,\cdot)\ \stackrel{\rm law}{=}\ (y\mapsto e^{-s/\gamma}y)\push
+ K_{e^s-1}(x,\cdot).
+\end{equation}
+We take $Q_0$ to be the identity. Independence on successive intervals
+means composition in law as in Section~\ref{kernels}.
+
+For some $c_0>0$ and $0<c\le c_0$,
+\begin{equation}\label{lyap}
+ T_s^*W_c\le m e^{Cs} W_{c e^{-s/2}}.
+\end{equation}
+Indeed, for one coordinate the drift of $V$ is at most $C_1-V$.
+The diffusion term is bounded by $C|z|^\xi(1+|z|^2)^{\gamma/2-1}$
+and the linear drift gives $-V+(1+|z|^2)^{\gamma/2-1}$.
+The bracket rate is at most $C|z|^{\xi+2}(1+|z|^2)^{\gamma-2}\le C_2V$.
+The same bounds hold after orthogonal projection of the noise, using
+the absolute Hessian bound. For $\theta(s)=ce^{-s/2}$ the time derivative
+minus the generator applied to $\exp(Cs+\theta(s)V)$, divided by that
+function, is at least
+\[
+ C-C_1\theta+(\theta/2-C_2\theta^2/2)V.
+\]
+Choose $c_0$ small and $C$ large. Use this supersolution at remaining
+time, stop on balls and apply Fatou's lemma. Summing over coordinates
+proves \eqref{lyap}.
+
+Fix $0<c<c_0/4$. For $s>0$ the transition rows vary continuously in
+$L^1(W_c)$. Indeed dilation preserves total variation and \eqref{lyap}
+with $2c$ bounds the weighted tails uniformly on bounded starts.
+Divide each row by $W_c(x)$. Its weighted norm is at most
+\[
+ m e^{Cs}\exp\big[-c(1-e^{-s/2})\max_i V(x_i)\big].
+\]
+This tends to zero even if only one coordinate escapes.
+The normalized rows thus have a finite $\epsilon$-net. Assign each row
+to the first covering center, a measurable choice. Integrating those
+centers against $W_c\dd\nu$ approximates $T_s\nu$ with error at most
+$\epsilon\|\nu\|_{W_c}$. Thus $T_s$ is compact from weighted measures
+to $L^1(W_c)$ and admits finite rank approximations in operator norm.
+For fixed $s>0$, \eqref{tail} after dilation also bounds its density
+by $C W_c(x)/W_{c'}(y)$ for some $c'>0$.
+
+On $L^1(W_c)$ the semigroup is strongly continuous. For nonnegative
+continuous compactly supported data the undilated forward evolution
+equals the backward evolution almost everywhere by symmetry. The latter
+converges pointwise to the data by path continuity. Integrating its
+minimum with the data and using conservation of mass gives $L^1$
+convergence. Dilation of densities is an $L^1$ isometry continuous at
+scale one. The $2c$ bound controls weighted tails near time zero.
+Linearity, density and \eqref{lyap} finish the argument.
+
+\section{A cone for increments}\label{cone}
+An increment gives a signed input of total mass zero. Its even tensor
+powers need not be positive densities. They do, however, pair
+nonnegatively with even powers of every real test. We use this order
+instead of the pointwise order.
+
+Fix $n=2p\ge2$. Let $\cX_n$ consist of the symmetric real densities
+in $L^1(W_c)$ whose integral in each variable separately vanishes.
+This is a closed subspace. In it define the closed convex cone
+\[
+ \cC_n=\overline{\left\{\sum_{j=1}^k b_j f_j\tensor n:
+ b_j\ge0,\quad f_j\in C_c^\infty(\R^d;\R),\quad \int f_j=0\right\}}.
+\]
+Its span is dense in $\cX_n$. To see this, subtract in each variable
+the corresponding marginal times a fixed smooth compact probability
+density in that variable. These projections commute and are bounded:
+replacing a coordinate by a point in a fixed compact set increases
+$W_c$ by at most a constant factor. Follow them by symmetrization.
+This bounded projection onto $\cX_n$ takes the dense span of smooth
+compact products to sums of symmetrized products of zero-integral factors.
+Polarization expresses each such product as a linear combination of
+powers. Likewise the tests $h\tensor n$ with real $h\in C_c^\infty$
+separate symmetric densities. Since they are nonnegative on $\cC_n$,
+the cone contains no line. We call a continuous linear functional
+positive if it is nonnegative on this cone.
+
+The semigroup preserves $\cX_n$ by projection consistency and symmetry.
+For a real zero-mass measure $\mu$ with $\int e^{cV}\dd|\mu|<\infty$,
+we claim that $T_s\mu\tensor n\in\cC_n$ for $s>0$. Indeed
+$f=\mu Q_s$ has a density almost surely by \eqref{l2} and Fubini
+against $|\mu|$. Its variation is bounded by $|\mu|Q_s$.
+By \eqref{lyap} for one and for $n$ coordinates,
+\[
+ \E\|f\|_{L^1(e^{cV})}<\infty,\qquad
+ \E\|f\tensor n\|_{W_c}\le\langle T_s^*W_c,|\mu|\tensor n\rangle<\infty.
+\]
+One can take measurable densities by mollification on compact sets
+and then truncation. Approximate $f$ in $L^1(e^{cV})$ by smooth compact
+densities of integral zero, correcting the integral as above.
+Since $W_c\le\prod_i e^{cV(x_i)}$, telescoping gives convergence of
+their powers in $L^1(W_c)$. Thus $f\tensor n$ belongs to the cone
+almost surely. Its expectation belongs to the cone by closed convexity.
+Equation~\eqref{ou} proves the claim and continuity gives invariance.
+
+\subsection{A positive quantity that survives every step}
+Set $A(x,y)=-|x-y|^\gamma$ and
+$A_p(x)=\prod_{j=1}^p A(x_{2j-1},x_{2j})$.
+For a compactly supported real measure $f$ of mass zero,
+\begin{equation}\label{energy}
+ \ip A{f\tensor 2}=c_\gamma\int |\widehat f(k)|^2|k|^{-d-\gamma}\dd k.
+\end{equation}
+Indeed the integral of $1-\cos(k\cdot z)$ against this weight converges
+at both ends and equals a positive constant times $|z|^\gamma$ by scaling
+and rotation. Integrate first against the variation product to justify
+Fubini. The constant term cancels. The argument also applies to measures
+with finite absolute moment of order $\gamma$.
+
+For a real smooth compact test $h$, Fourier inversion and Cauchy--Schwarz
+give $|\ip h f|^2\le C_h\ip A{f\tensor 2}$ since
+$\int |\widehat h(k)|^2|k|^{d+\gamma}\dd k<\infty$.
+Taking powers and passing to the closed cone gives
+\[
+ 0\le\ip{h\tensor n}g\le C_h^p\ip{A_p}g\qquad(g\in\cC_n).
+\]
+For $g\ne0$ some left pairing is positive. Moreover,
+\begin{equation}\label{jensen}
+ \ip{A_p}{T_s g}\ge e^{-ps}\ip{A_p}g.
+\end{equation}
+For a generator $g=f\tensor n$, the left side is the expectation of
+$\ip A{(fQ_s)\tensor2}^p$. By \eqref{lap} and dilation the conditional
+mean of the final pair distance to power $\gamma$ from separation $z$
+is $e^{-s}|z|^\gamma+b(1-e^{-s})$, with $b$ from \eqref{bes}.
+The constant drops out against $f\tensor2$. Jensen's inequality now
+gives the estimate. Linearity and continuity extend it to the cone.
+In particular $T_s$ cannot annihilate a nonzero cone element.
+
+\subsection{Rearrangements}
+We next show how a single deterministic map can make a positive
+functional detect a given cone element. The maps we use are time-one
+flows of smooth time-dependent divergence-free fields supported in a
+common compact set and vanishing at the origin. Finite compositions
+are allowed: reparametrize each flow smoothly to be constant near both
+endpoints and concatenate.
+
+\begin{lem}\label{mix}
+Let $B$ be a ball centered at zero. Let $J$ be a probability kernel
+on $B$ preserving Lebesgue measure. There exist maps $\Phi_j$ as above
+supported in $B$ whose graph measures on $B$ converge weakly to
+$\dd x\,J(x,\dd y)$. Extend $J$ by the identity outside $B$.
+For $G\in L^1(W_c)$, applying $\Phi_j$ to every coordinate of $G$
+converges against continuous tests bounded by $C W_c$ to applying
+$J$ independently in each coordinate.
+\end{lem}
+
+\begin{proof}
+Tile by cubes of side $\ell$ centered on $\ell\mathbb Z^d$.
+Keep those whose centers lie more than two cube diameters inside $B$.
+Their face graph is connected, since decreasing any absolute lattice
+coordinate preserves the condition. The omitted volume tends to zero.
+Divide the coupling masses between retained cubes by one cube volume.
+The matrix has row and column sums at most one. The two lists of deficits
+have equal total. Add their outer product divided by that total if it
+is positive. The added mass in volume units is at most the omitted volume.
+
+For fixed tiling subdivide every cube into $M=k^d$ equal subcubes.
+Multiply the matrix by $M$ and round entries down. Fill the remaining
+integer row and column deficits by matching their units in any order.
+The total rounding error after division by $M$ is at most twice the
+number of entries divided by $M$. The integer counts specify a permutation
+of subcubes by assigning disjoint source and destination slots.
+Taking $k$ sufficiently large at each mesh makes this error tend to zero.
+For a continuous test on $\overline B^2$ the remaining error is bounded
+by its oscillation on cube pairs times $|B|$, apart from the omitted mass.
+
+It suffices to implement a swap of two face neighbors up to arbitrarily
+small volume error. Such transpositions generate every permutation on
+the connected graph, by moving along paths and back. In the plane of
+the joining axis and a second axis, center coordinates on the double
+rectangle of half-widths $a_1,a_2$. Use the Hamiltonian
+\[
+ H(x,y)=\big((x/a_1)^{2l}+(y/a_2)^{2l}\big)^{1/l}.
+\]
+Each positive level is a smooth closed orbit. Homogeneity of degree
+two makes the period independent of level. Central inversion commutes
+with the motion and exchanges the two halves of each orbit, so half a
+period acts by central inversion. Multiply the planar field by a smooth
+cutoff supported in $0<H<1$ and equal to one on
+$\varepsilon\le H\le 1-\varepsilon$ for small $\varepsilon>0$. In the other
+coordinates multiply by a smooth interior cutoff. The field remains
+divergence-free. As $l$ grows, $H<1$ fills the rectangle up to vanishing
+area. Narrowing the cutoff layers then gives the swap except on a set
+of arbitrarily small volume.
+
+To fix the ambient origin, take a primitive of the level cutoff, zero
+above one. Its composition with $H$ gives a smooth Hamiltonian, constant
+near the planar center. Include the transverse cutoff and multiply this
+Hamiltonian by a smooth factor zero near the origin and one outside a
+small ball there. Take the planar Hamiltonian field after multiplication.
+Only trajectories entering that ball can change. Their starts lie within
+a constant times its radius of the curve of backward images of zero,
+by the Lipschitz bound for the unmodified inverse flows. This tube has
+vanishing volume since $d\ge2$ and the curve has finite length. For
+each finite permutation sum the errors of the swaps, using volume
+preservation. This proves graph convergence.
+
+For compactly supported continuous input densities, products of the
+graph measures converge by approximation with sums of product tests
+on compact sets. Outside $B$ the graph is fixed. For general $G$ use
+weighted $L^1$ approximation. Moving coordinates inside $B$ increases
+$W_c$ by at most a fixed factor, uniformly in the maps and the kernel.
+\end{proof}
+
+Let $0\ne G\in\cC_n$. Suppose a continuous function $F$ with
+$|F|\le C W_b$, $0<b<c$, represents a nonzero positive functional on
+$\cX_n$. We claim that some such map satisfies
+\begin{equation}\label{meeting}
+ \int F(\Phi(x_1),\ldots,\Phi(x_n))G(x)\dd x>0.
+\end{equation}
+Choose smooth compact $h,f$ with $\int f=0$,
+$\ip{h\tensor n}G>0$ and $\ip F{f\tensor n}>0$ by separation and density.
+On a large centered ball $B$ containing both supports put
+\begin{equation}\label{rankone}
+ J(x,\dd y)=\frac{1+\eta(h(x)-h_B)f(y)}{|B|}\mathbf1_B(y)\dd y,
+ \qquad h_B=|B|^{-1}\int_B h.
+\end{equation}
+Choose $\eta>0$ with $2\eta\|h\|_\infty\|f\|_\infty<1$.
+On $B$ this kernel preserves volume. First use the displayed formula
+for all inputs, even outside $B$. The pairing after independent application
+in every coordinate equals
+\[
+ (\eta/|B|)^n\ip{h\tensor n}G\ip F{f\tensor n}.
+\]
+Every other term misses an input coordinate and integrates to zero.
+Restoring the identity outside $B$ changes the pairing only when some
+input lies outside. There the largest output radius cannot exceed the
+largest input radius under either rule. Thus for radius $R$ the error
+is at most $2C\|G\|_{W_c}e^{-(c-b)R^\gamma}$. This decays faster than
+$|B|^{-n}$. Apply Lemma~\ref{mix} to obtain \eqref{meeting}.
+
+\subsection{A short pulse of drift}\label{tilt}
+We now transfer the deterministic pairing to the random evolution.
+The cost of a fast rearrangement can grow without bound. We therefore
+choose the pulse duration before choosing the noise approximation.
+
+\begin{lem}\label{improve}
+Let $0\ne g\in\cC_n$ and let $P$ be a positive functional on $\cX_n$.
+If $s>0$ and $T_{s/2}^*P\ne0$ on this space, then $\ip P{T_s g}>0$.
+\end{lem}
+\begin{proof}
+Put $u=s/2$. Extend $P$ by Hahn--Banach to the weighted space and
+apply $T_u^*$ to its function representative. The result $F$ is
+continuous by Lemma~\ref{heat} and truncation using \eqref{lyap}
+with a slightly larger exponent (choose $c<c_0$). Also
+$|F|\le C W_b$ with $b=c e^{-u/2}$. Its restriction is positive
+by cone invariance. Suppose $\ip F{T_u g}=0$.
+
+Project the driving noise onto the first $M$ elements of a smooth
+orthonormal basis in frequency space, with each element supported
+away from zero in a compact set. Such a basis follows by orthogonalizing
+a dense sequence of test functions. Write $X_M(t,x)$ for the resulting
+scale process from $x$, with the same noise for all coordinates.
+Then
+\[
+ Y_M=\int F(X_M(u,x))g(x)\dd x\ge0\quad\text{almost surely}.
+\]
+Indeed, for a generating power the common map sends the one-point
+factor to a compactly supported zero-mass measure. For fixed $M$ the
+coefficients are Lipschitz. The usual difference estimate from It\^o's
+formula gives $\E|X_M(u,x)-X_M(u,y)|^{2k}\le C_{M,k,u}|x-y|^{2k}$.
+Taking $2k>d$ on one coordinate gives a continuous version by Kolmogorov's
+criterion. Smooth the compact pushforward measure by convolution and
+use continuity of $F$ to pass positivity to its tensor power.
+Linearity and approximation in $L^1(W_c)$ give the assertion for $g$,
+since \eqref{lyap} bounds the expected absolute approximation error.
+
+The projected covariances converge locally uniformly by continuity
+of the noise coefficients in the noise Hilbert space. The path
+convergence argument off collisions thus applies with the linear drift
+(or remove that drift by deterministic dilation and time change).
+Choose $q>1$ and $\beta$ with $qb<\beta<c$. By \eqref{lyap},
+$\E|F(X_M(u,x))|^q\le C W_c(x)$. Thus $\E Y_M\to0$ by truncation
+and dominated convergence. Jensen's inequality against normalized
+$|g|$ bounds $\E|Y_M|^q$ uniformly. Hence $Y_M\to0$ in $L^r$
+for $1<r<q$.
+
+Fix a field $v_t$ generating an allowed map $\Phi$. Choose its
+noise control $h_t$ by Fourier inversion as in the covariance
+construction. Division by the noise multiplier costs a constant
+times $\int |k|^{d+\xi}|\widehat v_t(k)|^2\dd k$ in squared norm.
+The transverse projection fixes the transform and the subtraction at
+zero leaves $v_t$ unchanged. Write $v_{M,t}$ for the field from the
+projected control. It converges locally uniformly in space and time
+since $t\mapsto h_t$ is continuous. Moreover
+$|v_{M,t}(z)|\le C|z|^{\xi/2}$ by the covariance bound.
+
+On the last $\epsilon<u$ units of time use the control
+$a(u-\epsilon+\epsilon t)=h_t/\epsilon$, $0\le t\le1$, zero earlier.
+The density $\exp(W(a)-\|a\|^2/2)$ shifts the Gaussian noise by $a$:
+completing the square gives this on every finite family of coordinates,
+which determines the law. For fixed $\epsilon$ the density has all
+finite moments independent of $M$. Thus the shifted expectation of
+$Y_M$ tends to zero by H\"older. For $\epsilon_j\downarrow0$ choose
+$M_j\ge j$ so that this expectation is below $1/j$.
+
+The unshifted prefix ends at $u-\epsilon_j$. Its endpoint converges
+in law to the original process at $u$ for almost every start by path
+convergence. On the unit interval the pulse has drift
+$v_{M_j,t}(z)-\epsilon_j z/\gamma$ and noise scaled by
+$\sqrt{\epsilon_j}$. On any fixed ball the martingale maximal inequality
+bounds the expected squared supremum of the stopped noise integral by
+$C\epsilon_j$. Compare with the deterministic flow using the Lipschitz
+constant of $v$, not that of its projections. Gronwall's inequality
+gives convergence in probability to the deterministic endpoint uniformly
+for starts in compact sets. Indeed, choose the stopping ball to contain
+all corresponding deterministic paths with unit margin. The same
+estimate then makes the exit probability tend to zero.
+
+For the tails, $|v_{M,t}\cdot\nabla V|\le C V^{1/2}$ since
+$\xi/2+\gamma-1=\gamma/2$. Use remaining time $r$ on the pulse and set
+$\theta(r)=qb+(\beta-qb)r$. For $\exp(Kr+\theta(r)V)$ the time
+derivative minus the pulse generator, divided by the function, is at least
+\[
+ K+(\beta-qb)V-C\beta V^{1/2}-C\epsilon_j
+\]
+by the calculation for \eqref{lyap}. Take $K$ large independently of
+$j$. This bounds the conditional final $q$th moment of $F$ by $C W_\beta$
+at the pulse start. Applying \eqref{lyap} on the prefix gives uniform
+integrability against the product of the shifted law and $|g(x)|\dd x$.
+Consequently the shifted expectations converge to
+\[
+ \int F(\Phi(y_1),\ldots,\Phi(y_n))(T_u g)(y)\dd y=0.
+\]
+Since the energy estimate gives $T_u g\ne0$, this contradicts
+\eqref{meeting}.
+\end{proof}
+
+\subsection{The principal exponent}
+By compactness, only finitely many modes can contribute to the leading
+term. Positivity rules out polynomial factors and oscillations in that
+term. We use cone interiors only in finite dimension.
+
+\begin{prop}\label{pf}
+There are a nonzero $G_n\in\cC_n$ and a positive functional $H_n$
+with $H_n(G_n)=1$ such that, in operator norm on $\cX_n$,
+\begin{equation}\label{spectral}
+ e^{\lambda_n s}T_s=G_n H_n+O(e^{-\delta_n s})
+ \qquad(s\to\infty),\qquad \delta_n>0.
+\end{equation}
+Both factors are rotation invariant. The functional $H_n$ is strictly
+positive on $\cC_n\setminus\{0\}$. We have $1\le\lambda_n\le n/2$.
+\end{prop}
+\begin{proof}
+Write $T=T_1$. Follow the finite rank approximations of $T$ by the
+bounded marginal projection and symmetrization. Thus on the complexified
+space we can write $T=B+UV$, where $V$ maps into a finite dimensional
+space, $U$ maps back and $\|B\|<a<e^{-p}$. For $|z|>a$ put
+$R=(z-B)^{-1}$. Multiplication gives
+\[
+ (z-T)^{-1}=R+RU(I-VRU)^{-1}VR.
+\]
+The determinant of $I-VRU$ tends to one at infinity. Its zeros are
+isolated. At each zero a nonzero null vector $v$ gives an eigenvector
+$RUv$ since $VRUv=v$. The matrix inverse formula gives a pole of finite
+order, with finite rank negative Laurent coefficients by Taylor expansion.
+
+Integrate $z^k(z-T)^{-1}$ around a large circle and divide by $2\pi i$.
+The geometric series gives $T^k$. Move the circle to radius
+$b\in(a,e^{-p})$ avoiding poles. The new integral is $O(b^k)$.
+These contour identities follow by testing against scalar functionals.
+At a pole $\alpha$ of order $m$ write $P_\alpha$ for the resolvent
+residue. Multiplication by $z-T$ gives the coefficients of
+$(z-\alpha)^{-j-1}$ as $(T-\alpha)^jP_\alpha$ for $0\le j<m$,
+with $(T-\alpha)^mP_\alpha=0$. On each generalized $\alpha$-vector
+the resolvent series in $(T-\alpha)/(z-\alpha)$ terminates after
+factoring out $(z-\alpha)^{-1}$. Thus $P_\alpha$ acts there as the
+identity and the other residues vanish there. Each pole contributes
+$T^kP_\alpha$ to the contour shift. All projections commute with $T_s$.
+
+By \eqref{jensen} the largest pole modulus $\rho$ outside this circle
+must satisfy $\rho\ge e^{-p}$. Otherwise even polynomial factors in
+the finite sum cannot give the energy lower bound. Let $E$ sum the
+projections at modulus $\rho$. Conjugation preserves this sum, so we
+can work on the real space. The operators $\rho^{-k}T^k(I-E)$ decay
+exponentially in norm.
+
+Choose integers $k\to\infty$ along which all $(\alpha/\rho)^k$ for
+$|\alpha|=\rho$ tend to one. Take differences of widely separated
+indices in a convergent subsequence of the simultaneous powers.
+If the largest Jordan block on the range of $E$ has size $j+1>1$,
+then along this sequence
+\[
+ k^{-j}\rho^{-k}T^k\longrightarrow N\ne0,\qquad N^2=0.
+\]
+Indeed the limit on a largest block is $(T-\alpha)^j/(j!\alpha^j)$,
+and it vanishes on smaller blocks. The limit preserves the cone and
+commutes with $T$. Choose $g\in\cC_n$ with $Ng\ne0$ by dense span,
+then a positive test $P$ with $P(Ng)>0$. Since $T_{1/2}^2=T$ is
+invertible on the range of $E$, $T_{1/2}^*N^*P\ne0$.
+Lemma~\ref{improve} gives $P(NTNg)>0$, contrary to $N^2=0$.
+
+Hence along the same sequence $\rho^{-k}T^k\to E$. On the real range
+of $E$ the cone $E\cC_n=\cC_n\cap E\cX_n$ is closed, pointed and
+spanning. The powers with index $k-1$ show that $(T/\rho)^{-1}$
+preserves this cone too. But $T$ sends each nonzero cone element there
+into the interior relative to the range. Indeed any nonzero positive
+functional on the range extends by composition with $E$ and satisfies
+the hypothesis of Lemma~\ref{improve} by the same invertibility.
+A boundary point admits a nonzero supporting functional vanishing there.
+In dimension at least two there is a nonzero boundary point: join an
+interior direction to its negative on the unit sphere. A cone
+automorphism preserves the boundary, a contradiction.
+
+Thus $E=G_nH_n$ with the stated normalization and positivity.
+The eigenvalue on this line is $\rho$ by positivity. Applying
+Lemma~\ref{improve} to $H_n$ gives strict positivity. Strong continuity
+and the semigroup law give the multiplier $e^{-\lambda_n s}$ on this
+line, where $\lambda_n=-\log\rho\le p$. Local boundedness on $[0,1]$
+extends the integer estimate to \eqref{spectral}. Rotations commute
+with the semigroup and preserve the cone. Their multipliers form a
+compact subgroup of the positive reals, hence equal one. Invariance
+of the projection then gives invariance of $H_n$.
+
+For any nonzero positive functional $F$ we also have
+\begin{equation}\label{strictdual}
+ F(G_n)>0.
+\end{equation}
+Indeed strong continuity gives $T_{s/2}^*F\ne0$ for sufficiently small
+$s>0$. Apply Lemma~\ref{improve} to $G_n$. At order two equality in
+\eqref{jensen} for $G_2$ gives $\lambda_2=1$. Take a nonzero smooth
+compact zero-mass density $f$ and a nonconstant real smooth compact
+test $\varphi$. The positive test $\varphi\tensor n$ is nonzero on
+$\cX_n$, as two bumps of opposite mass at different test values show.
+Thus \eqref{spectral} gives a positive leading coefficient at rate
+$\lambda_n$ for $\E|\ip\varphi{fQ_s}|^n$. Since the absolute pairing
+is bounded by $\|\varphi\|_\infty\|f\|_1$, comparison with the second
+moment gives $\lambda_n\ge1$.
+\end{proof}
+
+\subsection{Starting from signed measures}
+We need the leading coefficient even for two point masses of opposite
+sign. Extend $H_n$ to the weighted space as before. For $s>0$ apply
+$e^{\lambda_n s}T_s^*$ to its representative, symmetrize and apply
+in each slot the difference that subtracts the value at zero.
+The result $L_s$ represents $H_n$ by marginal cancellation. It is
+continuous and bounded by $C_s W_{c e^{-s/2}}$ as in Lemma~\ref{improve}.
+All $L_s$ coincide. Test their difference against symmetrized products
+of mollified differences $\delta_{x_i}-\delta_0$. Shrinking the mollifier
+recovers the value at $x$ since each kernel vanishes on every zero slot.
+Write $L$ for the common kernel. Thus $|L|\le C_b W_b$ for every $b>0$.
+
+For a finite signed measure $\mu$ of mass zero with
+$\int e^{aV}\dd|\mu|<\infty$ for some $a>0$, put
+\[
+ h_n(\mu)=\ip L{\mu\tensor n},\qquad h_0=1,\qquad\lambda_0=0.
+\]
+The same uniqueness argument applies to $e^{\lambda_n s}T_s^*L$
+after taking differences. Integrate against $\mu\tensor n$ to obtain
+\begin{equation}\label{heig}
+ \E h_n(\mu Q_s)=e^{-\lambda_n s}h_n(\mu).
+\end{equation}
+Here \eqref{lyap} with $b<\min(a,c)$ gives the exponential moment
+almost surely and justifies Fubini in the product identity.
+
+For $t$ large enough that $ce^{-t/2}<a$, $T_t(\mu\tensor n)$ belongs
+to the cone. Truncate on balls and restore zero mass at the origin.
+For these compact measures the cone argument applies directly.
+Telescoping and \eqref{lyap} give weighted norm convergence after
+evolution. The energy estimate passes to the limit too. For $\mu\ne0$
+the Fourier integral in \eqref{energy} is positive by uniqueness of
+the Fourier transform. Hence the evolved tensor is nonzero and
+\eqref{heig} gives $h_n(\mu)>0$. Starting \eqref{spectral} at this
+fixed $t$ gives, for $\varphi$ as above,
+\begin{equation}\label{decay}
+ e^{\lambda_n s}\E|\ip\varphi{\mu Q_s}|^n
+ \longrightarrow h_n(\mu)\ip{\varphi\tensor n}{G_n}>0.
+\end{equation}
+
+\section{Why concavity is strict}\label{strict}
+Fix even $n\ge2$ and put $\ell=n-2$, $m=n+2$. Cauchy--Schwarz
+in \eqref{decay} gives $2\lambda_n\ge\lambda_\ell+\lambda_m$.
+Even a strict inequality between the moments at every finite time
+does not exclude equality of the rates. We first show that each
+nonzero density loses something in one step. We then bound the loss
+on the densities that contribute to the leading term.
+
+\begin{lem}\label{nonprop}
+Let $f$ be a nonzero real density of integral zero with
+$\int e^{aV}|f|<\infty$ for some $a>0$. No constant $A$ satisfies
+$h_m(fQ_1)=A h_\ell(fQ_1)$ almost surely.
+\end{lem}
+\begin{proof}
+Suppose $h_m(fQ_1)=A h_\ell(fQ_1)$ almost surely. By \eqref{heig},
+$0<A<\infty$. Write $L_j$ for the continuous kernel representing
+$h_j$, with $L_0=1$. Replace $Q_1$ in the difference by the common
+projected flow of Section~\ref{tilt} and call the result $D_M$.
+Then $\E D_M^2\to0$. Indeed, each term of the expanded square tests
+at most $2m$ labels against a product of two kernels. The input
+variation gives zero mass to collisions and zero coordinates.
+Choose $4b<a$ below the weight thresholds for these orders.
+The squared product is bounded by $C W_{4b}$, so \eqref{lyap}
+allows truncation uniformly in $M$. Path convergence and the product
+identity now give the asserted limit.
+
+This time put the pulse for $\Phi$ at the start of the unit interval.
+For fixed duration $\epsilon$, Cauchy--Schwarz bounds the shifted
+mean of $D_M$ in absolute value by its original $L^2$ norm times
+the $L^2$ norm of the Gaussian density. Thus for $\epsilon_i\downarrow0$
+we can choose $M_i\ge i$ so that the shifted means tend to zero.
+
+For $j=\ell,m$ with $j>0$, condition on the pulse endpoint $Y_i(x)$
+from a distinct nonzero tuple $x$ of length $j$. The remaining noise
+is independent. The conditional mean of the final test equals
+\[
+ (T^{(M_i)}_{1-\epsilon_i})^* L_j(Y_i(x)),
+\]
+where the superscript denotes the projected evolution. The pulse
+estimate gives $Y_i(x)\to\Phi^{\times j}(x)$ in probability. The
+limit still avoids collisions and zero. For any sequence of starts
+approaching this tuple the remaining motion converges in law to the
+original motion of length one. Indeed local covariance convergence
+and uniqueness give convergence up to localization away from collisions
+and zero. By continuity and noncollision the limiting path stays in
+such compact sets with probability tending to one as the sets expand.
+Path convergence allows the varying final time.
+
+For bounded continuous tests, applying this argument along almost
+surely convergent subsequences gives convergence of the conditional
+means in probability. For $L_j$, use \eqref{lyap} on the remaining
+interval with exponent $2b$, then the pulse estimate with
+$2b<\beta<4b$. This bounds the second moment by $C W_\beta(x)$.
+Thus truncation and integration against the input variation are valid.
+Using \eqref{heig} after the pulse gives
+\[
+ e^{-\lambda_m}h_m(\Phi\push f)
+ =A e^{-\lambda_\ell}h_\ell(\Phi\push f)
+\]
+for every allowed map, including the case $\ell=0$ with constant test.
+
+Choose smooth compact zero-integral functions $h,g$ with $\int hf\ne0$
+and $g\ne0$. Otherwise, if no such $h$ exists, $f$ is constant as a
+distribution and hence zero. On a large ball $B=B_R$ centered at zero
+use the transition density $(1+\eta h(x)g(y))/|B|$, with the identity
+outside. Fix $\eta>0$ small enough for positivity. Both marginals
+are Lebesgue measure. Lemma~\ref{mix} transfers the equality to this
+transition applied to $f$. The output is
+\[
+ |B|^{-1}t g+f\mathbf1_{B^c}
+ -|B|^{-1}\mathbf1_B\int_{B^c} f,\qquad t=\eta\int hf\ne0.
+\]
+The sum of the last two terms has $e^{bV}$-weighted variation at most
+\[
+ C\exp(-(a-b)(1+R^2)^{\gamma/2}).
+\]
+By multilinearity their contribution
+to either evaluation decays faster than any inverse power of $R$.
+Multiply by $|B|^\ell$ and let $R\to\infty$. The left side tends to zero.
+The right side tends to $A e^{-\lambda_\ell}t^\ell h_\ell(g)>0$.
+\end{proof}
+
+\subsection{The loss persists under iteration}
+Suppose $2\lambda_n=\lambda_\ell+\lambda_m$. Define
+\[
+ J(f)=\sqrt{h_\ell(f)h_m(f)},\qquad
+ B(f)=J(f)-e^{\lambda_n}\E J(fQ_1).
+\]
+Both have degree $n$. By \eqref{heig} and the equality condition in
+Cauchy--Schwarz, Lemma~\ref{nonprop} gives $B(f)>0$ for every $f$
+as in that lemma. Start with a nonzero smooth compact zero-integral
+$f_0$ and iterate independent copies of $Q_1$ to get $f_k$.
+The row estimates give exponential moments at each finite step.
+Conditioning and telescoping give
+\begin{equation}\label{tel}
+ \sum_{k\ge0}e^{k\lambda_n}\E B(f_k)\le J(f_0).
+\end{equation}
+
+We need a norm that controls the possible escape of these densities.
+For sufficiently small $b>0$ take $\mathcal H=L^2(e^{bV}\dd x)$.
+We claim
+\begin{equation}\label{tracebound}
+ \sup_{k\ge1}e^{k\lambda_n}\E\|f_k\|_{\mathcal H}^n<\infty.
+\end{equation}
+By \eqref{spectral} at $k-1$ and the last unit of smoothing in
+\eqref{tail}, $e^{k\lambda_n}\E f_k\tensor n$ has density bounded
+in absolute value by $C/W_{c'}$ for some $c'>0$. This almost everywhere
+bound cannot be evaluated directly on a diagonal. Convolve each slot
+with the same smooth probability mollifier of radius at most one.
+The bound becomes $C/W_{c'/2}$ everywhere since
+$V(z+u)\ge V(z)/2-C$ for $|u|\le1$.
+
+On a bounded region expand the $p$th power of the mollified squared
+norm. Fubini applies by the variation bound $\|f_0\|_1$ and boundedness
+of the fixed mollifier. The normalized expectation integrates the
+convolved tensor at $(z_1,z_1,\ldots,z_p,z_p)$ with weight
+$\exp(b\sum_i V(z_i))$. For $nb<c'$ the resulting bound is integrable
+on the full space since $\sum_i V(z_i)\le p\max_i V(z_i)$.
+Increase the region to the full space. Fatou's lemma as the radius
+shrinks gives \eqref{tracebound}: a finite lower limit of the norms
+gives a weakly convergent subsequence in $\mathcal H$, whose distributional
+limit identifies the density.
+
+On the weakly compact unit ball of the zero-integral subspace of
+$\mathcal H$, the loss $B$ is continuous. Indeed Cauchy--Schwarz gives
+uniform variation tails with any weight exponent below $b/2$. Weak
+convergence tests all bounded continuous functions. To handle $h_j$,
+truncate $L_j$ to a compact box and approximate uniformly there with
+finite sums of continuous product tests, using compact cutoffs.
+The errors before and after applying $Q_1$ tend to zero uniformly in
+mean. For the latter use \eqref{lyap} against the variation tensor
+with an exponent between the kernel growth exponent and $b/2$.
+
+The joint moments of finitely many bounded continuous evaluations
+after $Q_1$ converge by the product identity and continuity of the
+particle transitions. Product input measures converge by the same
+compact approximation and tail bound. The evaluations are uniformly
+bounded, so their moments give convergence in law. Take positive parts
+of the polynomial approximations before taking roots. Cauchy--Schwarz
+and $|\sqrt u-\sqrt v|^2\le|u-v|$ for $u,v\ge0$ control the mean error
+in the product of roots. This proves continuity, since the weak ball
+is metrizable by separability.
+
+Fix the test $\varphi$ in \eqref{decay}. For each $\delta>0$ we obtain
+\[
+ |\ip\varphi f|^n\le\delta\|f\|_{\mathcal H}^n+C_\delta B(f).
+\]
+Indeed on the unit ball where the left side is at least $\delta$,
+the loss has a positive minimum if the set is nonempty. Scale by
+homogeneity. Apply this inequality to $f_k$, take expectations and
+multiply by $e^{k\lambda_n}$. The loss term tends to zero by \eqref{tel}.
+By \eqref{tracebound} the other term is at most $C\delta$ independently
+of $k$. Letting $\delta$ decrease to zero contradicts \eqref{decay}.
+Thus $2\lambda_n>\lambda_\ell+\lambda_m$. The successive differences
+are strictly decreasing. A nonpositive difference forces eventual
+negative rates, contrary to Proposition~\ref{pf}. Hence the rates
+increase strictly.
+
+\section{Stationary structure functions}\label{station}
+Set $L=1$ for now. We first construct the stationary law by integrating
+the source over the past. At orders above two, strict concavity lets
+us discard the most recent forcing interval after rescaling. At order
+two we instead subtract an angular average.
+
+\subsection{A bound on the remote past}
+Allow $\kappa\ge0$ and let $Z$ denote the difference of two labels.
+For $g(r)=C(1+r)^{-d-\epsilon}$ dominating $|\chi|$, set
+\[
+ U_\kappa[g](r)=\int_r^\infty
+ \frac{\int_0^s g(v)v^{d-1}\dd v}
+ {s^{d-1}((d-1)s^\xi+2\kappa)}\dd s.
+\]
+At $\kappa=0$ the integrand is $O(s^{1-\xi})$ near zero and
+$O(s^{1-d-\xi})$ at infinity. Thus $U_0[g]$ is bounded and tends
+to zero at infinity. The potentials converge uniformly to it as
+$\kappa\downarrow0$ by dominated convergence. Write $U_\kappa=U_\kappa[g]$.
+Differentiation gives $-g$ under the radial pair generator. For
+$\kappa>0$ both $U_\kappa'(r)/r$ and $U_\kappa''(r)$ tend to
+$-g(0)/(2\kappa d)$ at zero. Thus It\^o's formula gives
+\[
+ \E_z\int_0^T g(|Z_t|)\dd t
+ = U_\kappa(|z|)-\E_z U_\kappa(|Z_T|).
+\]
+Boundedness and nonexplosion remove the stop at large radius.
+Section~\ref{entrance} extends this identity to zero diffusivity,
+including $z=0$. Conditioning at $T$ bounds the expected integral
+after $T$ by $\E_z U_0(|Z_T|)$. At zero diffusivity this bound
+tends to zero locally uniformly in $z$: the scaled start tends to
+zero and the limiting scaled radius has no atom at zero by \eqref{lap}.
+Finite-time convergence gives the same conclusion for the limit
+superior as $\kappa\downarrow0$ followed by $T\to\infty$.
+
+\subsection{Transported Gaussian forcing}
+For finite signed probes $\mu$ use common interval kernels on grids
+of elapsed times into the past. Independent kernels on disjoint
+intervals give consistent laws under refinement by \eqref{mom}.
+Write $K_{0,t}$ for their composition and put
+\[
+ \nu_t=\mu K_{0,t},\qquad B_t(\mu)=
+ \int\chi(x-y)\nu_t(\dd x)\nu_t(\dd y).
+\]
+The common reference translation cancels. Positive definiteness and
+atomic approximation give $0\le B_t\le\chi(0)\|\mu\|_{\TV}^2$.
+Mixed second moments use four labels up to the earlier time and two
+thereafter. Continuity of the transitions gives mean-square continuity,
+hence continuity in every finite $L^p$ by boundedness. Thus the Riemann
+sums converge on finite intervals. One countable union of grids suffices
+for any sequence of partitions and the mixed moments identify the limit.
+
+Given the kernels, independent centered Gaussian forcing increments
+on the grid contribute variances $B_t(\mu)\Delta t$. Polarization
+gives the joint covariance for any finite list of probes. Positive
+semidefiniteness persists in the limit. Write
+$\mathcal V(\mu)=\int_0^\infty B_t(\mu)\dd t$. We justify this limit
+below. The resulting conditional Gaussian law gives
+\begin{equation}\label{wick}
+ S_n(re;1)=(n-1)!!\,\E\mathcal V(\delta_{re}-\delta_0)^p,
+ \qquad n=2p,
+\end{equation}
+at zero diffusivity.
+
+Order the $p$ times in the variance moment. At the first time evaluate
+one pair and restart the remaining labels. With $F_0=1$ this yields
+$\E\mathcal V(\mu)^p=\ip{F_n}{\mu\tensor n}$, where
+\begin{equation}\label{hopf}
+ F_n=p\int_0^\infty P_t^{(n)}
+ \big[\chi(x_1-x_2)F_{n-2}(x_3,\ldots,x_n)\big]\dd t.
+\end{equation}
+Indeed on a finite horizon the remaining horizon decreases by $t$.
+There are $p$ choices of the first pair, equivalent against the tensor
+input. Replacing every source by its absolute value costs at most
+$p!\|U_0\|_\infty^p$ by induction. For the moment of the tail beyond
+$T$ the first time exceeds $T$. Replace one potential bound by the
+expected pair integral after $T$ and integrate against $|\mu|\tensor n$.
+This tends to zero at each fixed diffusivity by integrability. The
+preceding tail estimate also controls the iterated limit. This proves
+convergence in every finite $L^p$ and justifies \eqref{hopf}.
+
+On finite horizons all joint moments of the covariance entries
+converge as $\kappa\downarrow0$ by the ordered integrals and particle
+convergence. Boundedness determines their joint law there. The tail
+estimate then gives convergence of the Gaussian mixtures and their
+moments on the infinite horizon. At $\kappa=0$ the functions $F_n$
+are continuous by finite-time continuity and locally uniform tail control.
+
+Splitting the grid at any $a>0$ gives the stationarity identity.
+Conditionally on the recent kernels, the older contribution has the
+same covariance law as an independent copy evaluated at $\nu_a$.
+This follows by composition on finite grids and passage to the limit
+using the uniform variation bound and dominated convergence for the
+tails. Adding the independent recent forcing thus preserves the one-time
+law in the particle convention. This construction does not require
+uniqueness among arbitrary weak scalar solutions.
+
+\subsection{Orders above two}
+Now fix $\kappa=0$, $\mu=\delta_{re}-\delta_0$ and
+$m_e=\delta_e-\delta_0$. By scaling and \eqref{ou}, $\nu_t$ has the
+law of $m_e Q_s$ dilated by $D_t=(t+r^\gamma)^{1/\gamma}$, where
+$s=\log(1+t/r^\gamma)$. Thus $\E B_t^p$ tests $T_s(m_e\tensor n)$
+against a product of $p$ factors $\chi(D_t(x-y))$ on disjoint pairs.
+The product is bounded by $\chi(0)^p$. One unit of smoothing gives
+a weighted norm bound independent of $e$ by rotation. Apply
+\eqref{spectral} thereafter and use boundedness for $s\le1$ to get
+\begin{equation}\label{sourcebound}
+ \E B_t^p\le C(1+t/r^\gamma)^{-\lambda_n}.
+\end{equation}
+For the older contribution after $a>0$, stationarity gives the same
+tensor pairing at $t=a$ with test $F_n(D_a\,\cdot)$. Hence
+\begin{equation}\label{late}
+ \lim_{r\downarrow0}r^{-\gamma\lambda_n}
+ \E\left(\int_a^\infty B_t\dd t\right)^p
+ =a^{-\lambda_n}h_n(m_e)\ip{F_n(a^{1/\gamma}\,\cdot)}{G_n}>0.
+\end{equation}
+The remainder is uniform in $e$ and rotation invariance removes $e$
+from $h_n(m_e)$. Bounded continuity gives convergence against $G_n$.
+The limiting test is positive on the cone by the variance formula
+applied to dilated probes. It is nonzero: choose two points whose
+scaled difference gives a covariance below $\chi(0)$, possible by decay.
+Smooth their point difference. Continuity preserves positive initial
+variance rate and hence positive expected integrated variance on a short
+interval. Now use \eqref{strictdual}.
+
+For $p>1$ strict concavity gives $\lambda_n/p<1$. Minkowski's inequality
+and \eqref{sourcebound} yield
+\begin{equation}\label{early}
+ r^{-\gamma\lambda_n/p}\left\|\int_0^a B_t\dd t\right\|_p
+ \le C\int_0^a t^{-\lambda_n/p}\dd t\longrightarrow0
+ \qquad(a\downarrow0).
+\end{equation}
+Thus the rescaled full norms have a common finite limit by uniform
+approximation. Any fixed older contribution bounds it below by a
+positive number.
+
+\subsection{Order two}
+At $p=1$ the bound in \eqref{early} fails to integrate. Put
+$A_r(e,u)=\E B_{r^\gamma u}(\mu)$ and denote spherical averages by
+an overbar. All directions use the same test
+$\chi(r(1+u)^{1/\gamma}(x-y))$. The leading terms in \eqref{spectral}
+cancel after subtraction of the angular mean because $h_2(m_e)$ is
+rotation invariant. For $\log(1+u)\ge1$ the remainder gives
+\begin{equation}\label{smallchi}
+ |A_r(e,u)-\overline A_r(u)|\le C(1+u)^{-1-\delta_2}.
+\end{equation}
+Increase $C$ for the bounded initial interval. For each fixed $u$ the
+test tends to $\chi(0)$ uniformly on compact sets. The evolved tensors
+have uniformly tight variations by rotation and annihilate constants.
+Thus the difference tends to zero uniformly in $e$. Integrating in $u$
+shows that $r^{-\gamma}S_2$ differs from its angular mean by $o(1)$.
+
+By rotation covariance the angular mean of $S_2$ is
+$2(U_0[\overline\chi](0)-U_0[\overline\chi](r))$ from the two
+diagonal and two cross terms. The potential identity applies by
+linearity and domination by $g$. Its inner integral is
+$\chi(0)s^d/d+o(s^d)$. Therefore
+\[
+ S_2(re;1)\sim\frac{2\chi(0)}{d(d-1)\gamma}r^\gamma.
+\]
+Finally scaling space by $L$ multiplies each source time by $L^\gamma$.
+Equation~\eqref{wick} gives \eqref{ans} with $\zeta_n=\gamma\lambda_n$.
+It remains to determine whether these rates stay bounded.
+
+\section{Reaching another cloud at and below the threshold}\label{reach}
+Suppose $\xi\le1$, so $\gamma\ge1$. We want to compare the null sets
+of two rows of the same random kernel. We bias a sample by selecting
+among finitely many descendants. An event of conditional probability
+zero for an ordinary sample still has probability zero after selection.
+The number of descendants need not stay bounded.
+
+\subsection{Finite choices}
+Fix a unit vector $e$. Use independent kernels on successive intervals.
+At each branch sample descendants independently given the kernel and
+their starting positions. Generate the whole finite tree before choosing
+among the leaves. Our rules compare projections along $e$ and break
+ties by index. Given the kernels, every specified leaf has the ordinary
+composed law. Thus the selected law is bounded by that law times the
+number of leaves, by the union bound.
+
+Scale a unit-time rule to duration $h$ and denote its output from $x$
+by $Y$. Add an ordinary sample $Z$ from $x$ in the same environment.
+The law of $h^{-1/\gamma}(Y-Z)$ does not depend on $h$ or $x$.
+Indeed at each stage \eqref{mom} gives the joint transition of the
+children. The law of their differences depends only on the starting
+differences, and scaling preserves all comparisons. This argument
+does not assume translation invariance of a realized kernel.
+Summing over leaves bounds the second moment by a finite multiple of
+the second moment of an ordinary pair from coincidence.
+
+By symmetry under orthogonal maps fixing $e$, the mean scaled
+difference is $ve$ for some $v$, called the speed of the rule.
+The ordinary sample is a martingale in time. Its second moment $M$
+satisfies $M'\le C M^{\xi/2}$ by the generator and Jensen's inequality.
+Integrating first this inequality and then the bracket rate gives
+$\E|Z-x|^2\le C(h|x|^\xi+h^{2/\gamma})$. Consequently
+\begin{align}
+ \E(Y-x)&=v h^{1/\gamma}e,\label{speed}\\
+ \E|Y-\E Y|^2&\le Ch|x|^\xi+C_{\rm rule}h^{2/\gamma}.\label{disp}
+\end{align}
+Only the second constant depends on the rule. For two samples take
+the larger projection. The identity $\max(u,w)=(u+w+|u-w|)/2$
+gives speed $a=\E|e\cdot Z_{\rm pair}(1)|/2>0$, where $Z_{\rm pair}$
+is the ordinary pair difference from coincidence. Positivity follows
+from rotation invariance and \eqref{lap}.
+
+\begin{lem}[The critical speed gain]\label{speedgain}
+When $\gamma=1$, finite rules have arbitrarily large speeds.
+\end{lem}
+\begin{proof}
+Fix a rule with speed $v\ge0$. First take two ordinary samples at
+time $\delta\in(0,1)$. On both branches repeat the rule for $N$ steps
+of length $h=(1-\delta)/N$. Take the larger final projection.
+If the rule has $L$ leaves, attach a fresh copy at every leaf at each
+step, using the same interval kernel for all copies. This gives $2L^N$
+leaves. Each choice uses only the current copy, so we can reveal just
+the two chosen branches one step at a time.
+Write $D_j$ for the difference between branches after $j$ steps.
+The new speed is
+\begin{equation}\label{gain}
+ (1-\delta)v+\tfrac12\E|e\cdot D_N|.
+\end{equation}
+The common drift cancels from the difference. We show that the
+ordinary pair noise survives as $N\to\infty$ for this fixed rule.
+
+At each step add ordinary samples from both current positions.
+Their endpoint difference $U$ has the ordinary pair transition from
+$D_j$ conditionally on the past. By the extra sample comparison,
+$D_{j+1}-U$ has conditional mean zero and conditional second moment
+at most $C_{\rm rule}h^2$. We do not assume independence from $U$.
+
+Couple to an ordinary pair difference $X_j$ starting at $X_0=D_0$.
+Stop at the first grid index when either difference leaves a fixed
+closed annulus around zero. Before stopping, sample the Brownian driver
+of the ordinary pair from $D_j$ conditionally on its endpoint $U$.
+This conditional distribution exists by disintegration on continuous
+path space, with the start included as a parameter. Integrating over
+$U$ gives Wiener measure conditionally on the past. Use the same
+Brownian segment to drive the pair from $X_j$. After stopping use
+fresh segments to continue $X$. Both ordinary equations use the
+coefficient $(2D)^{1/2}$, smooth away from zero. Noncollision and
+nonexplosion give strong solutions from these starts.
+
+For starts $z,w$ in the annulus the two ordinary increments under
+this coupling differ in mean square by at most
+\[
+ Ch|z-w|^2+Ch^2.
+\]
+Indeed, stop both paths when either leaves a larger annulus with
+positive buffer. It\^o isometry and the Lipschitz bound there give
+an expected squared stopped separation at time $t$ of at most
+$e^{Ct}|z-w|^2$ by Gronwall. Integrate the coefficient difference
+once more to bound the stopped increment difference. The probability
+of exit by $h$ is $O(h^4)$ by the eighth moment maximal inequality
+for the stopped martingales with bounded bracket rates. Linear growth,
+the martingale maximal inequality and Gronwall bound fourth moments
+of the full paths uniformly up to time one. Cauchy--Schwarz therefore
+bounds the contribution on exit by $O(h^2)$.
+
+The stopped grid discrepancy $D_j-X_j$ is a martingale, including
+the crossing step. Its expected square $b_j$ satisfies
+\[
+ b_{j+1}\le(1+Ch)b_j+C_{\rm rule}h^2,\qquad b_0=0,
+\]
+by splitting the increment at $U$ and bounding the square of a sum.
+Iteration and Doob's inequality bound the expected squared maximum
+by $O(h)$. The ordinary pair starts at the almost surely nonzero
+$D_0$. By continuity and noncollision we can first choose the annulus
+so that $X$ stays inside with positive buffer with probability as
+close to one as desired. On that event stopping requires a discrepancy
+at least the buffer. Thus $D_N$ converges in law to the ordinary
+pair difference at time one from coincidence. We never assumed that
+selected particles stay apart.
+
+Lower semicontinuity gives $\liminf_N\E|e\cdot D_N|/2\ge a$.
+Choose $\delta$ with $\delta v<a/4$, then finite $N$ giving at least
+$3a/4$ in the second term of \eqref{gain}. Each iteration raises the
+speed by at least $a/2$. The variance constant can grow between
+iterations because we choose $N$ anew for each fixed rule.
+\end{proof}
+
+\subsection{Absolute continuity in a common environment}
+\begin{prop}\label{ac}
+For each fixed $x,y$ and $T>0$, the random measures $K_T(x)$ and
+$K_T(y)$ are almost surely mutually absolutely continuous.
+\end{prop}
+\begin{proof}
+Let $b=|y-x|>0$. Aim a rule of positive speed $v$ along $(y-x)/b$.
+Repeat it for $N$ steps of length $h=(b/(Nv))^\gamma$, taking total
+time $t=Nh$. Subtract the linear interpolation of $x,y$ at the grid
+times. By \eqref{speed} the result is a martingale. Its expected
+squared maximum $M$ satisfies
+\[
+ M\le Ct(1+|x|^2+b^2+M)+C_{\rm rule}b^2/(Nv^2).
+\]
+Indeed Doob's inequality bounds $M$ by four times the sum of the
+expected conditional variances. Use \eqref{disp} and
+$|z|^\xi\le1+|z|^2$ at each starting position $z$.
+When $\gamma>1$ fix $v=a$ and let $N$ grow. When $\gamma=1$ use
+Lemma~\ref{speedgain} to take speeds tending to infinity. For each
+speed choose $N$ large enough that the last term is below $1/v$.
+In both cases $t\to0$, so absorption gives $M\to0$.
+
+Append an independent ordinary kernel of duration $T-t$. Given all
+kernels, denote the ordinary final laws from $x,y$ by $A,C$ and the
+selected final law from $x$ by $B$. The finite leaf bound gives
+$B\ll A$. Sample the selected and ordinary intermediate positions from
+$x$ and $y$ independently given the prefix. Both converge in probability
+to $y$, the latter by stochastic continuity. By convexity,
+$\E\|B-C\|_{\TV}$ is at most the expected variation distance of the
+two suffix rows at those positions. This tends to zero by independence,
+mean variation continuity from \eqref{l2} with tail truncation, and
+scaling since $T-t\to T>0$. The distance is bounded by two.
+
+The mass of the part of $C$ singular to $A$ equals
+$\lim_{j\to\infty}(C-jA)^+(\R^d)$ by Lebesgue decomposition.
+Each positive mass is measurable since the supremum over sets can
+use a countable generating algebra by approximation in $C+jA$ measure.
+The singular mass is at most $\|B-C\|_{\TV}$ since $B\ll A$.
+The joint law of $A,C$ stays fixed under subdivision by \eqref{mom}.
+Thus the expected singular mass is zero. Interchange $x,y$ to finish.
+\end{proof}
+
+\subsection{Preventing escape to infinity}
+Dilation transfers Proposition~\ref{ac} to $Q=Q_1$. For every $R<\infty$,
+\[
+ a_n(R)=\sup_{|x|,|y|\le R}
+ \E\left(\frac{\|Q(x)-Q(y)\|_{\TV}}{2}\right)^n\longrightarrow0
+ \quad(n\to\infty).
+\]
+Indeed the fraction is strictly below one almost surely for each
+fixed pair. The expectations are continuous by mean variation
+continuity. Monotone convergence to zero is uniform on this compact
+set by Dini's theorem.
+
+Fix $0<\eta<1$. Choose an integer $k$ and $q$ with
+$e^{-k/\gamma}<q<\eta/2$. For $w(x)=1+|x|^k$ we have
+$\E Qw(x)\le qw(x)+C$. In fact before the final dilation in
+\eqref{ou}, division by $|x|$ gives a unit start with elapsed time
+$(\exp(1)-1)/|x|^\gamma$. As $|x|\to\infty$ the endpoint converges
+to the start in probability with uniformly bounded moments of every
+order by \eqref{lap} and rotation. The final dilation contributes
+$e^{-k/\gamma}$ to the limiting moment ratio. On compact sets use
+\eqref{lyap}.
+
+For a zero-mass input $\mu$ set $m=\|\mu\|_{\TV}$ and $l=|\mu|(w)<\infty$.
+Use primes for the corresponding quantities after $Q$. Then
+\begin{align}
+ \E[(m')^n]&\le a_n(R)m^n+\frac{2m^{n-1}l}{1+R^k},\label{con}\\
+ \E[(m')^{n-1}l']&\le qm^{n-1}l+Cm^n.\label{con2}
+\end{align}
+For $m>0$ normalize both Jordan parts by $m/2$ and take their product
+coupling. Its mass outside the product ball is at most
+$2l/(m(1+R^k))$. Integrate the row difference under this coupling
+and use Jensen's inequality for \eqref{con}. For \eqref{con2} use
+$m'\le m$ and $|\mu Q|\le|\mu|Q$. Both bounds hold at zero.
+
+Choose $\varepsilon>0$ with $\varepsilon C<\eta/2$, then $R$ with
+$2/(1+R^k)<\varepsilon\eta/2$. Finally take $n$ large enough that
+$a_n(R)<\eta/2$. Thus $m^n+\varepsilon m^{n-1}l$ contracts in
+expectation by a factor at most $\eta$. Iterate independent steps
+from a nonzero smooth compact zero-mass density. The $n$th absolute
+moment of any bounded test pairing after $j$ steps is at most
+$C_n\eta^j$ for a fixed test. For even $n$ choose the test in
+\eqref{decay}. Taking $j$th roots at fixed $n$ gives
+$e^{-\lambda_n}\le\eta$. Since $\eta$ was arbitrary,
+$\zeta_n=\gamma\lambda_n\to\infty$ through even orders.
+
+\subsection{Comparison with the proposed uniform bound}
+Take $d=2$, $\xi=1$, $L=1$ and $\chi(z)=\exp(-|z|^2/2)$.
+In \cite{PC} this sets the velocity amplitude $D_1$, source covariance
+amplitude $F_0$ and forcing length $\ell$ to one. The dissipation length
+is $r_d=2\kappa$. In these units the proposed bound in
+\cite[proof of Theorem~3(3)]{PC} reads
+\[
+ S_{2p}(re;1)\ge c_0(2p-1)!!\,(c_1\E\theta^2)^p r^{\alpha_*}.
+\]
+We test whether positive constants can hold uniformly as $r\to0$
+and $r_d/r\to0$, with $\alpha_*$ independent of $p$.
+For any finite proposed exponent $A=\alpha_*$ choose
+one fixed $p$ with $\zeta_{2p}>A$. Then $S_{2p}(re;1)/r^A\to0$.
+The single-point variance tends as $\kappa\downarrow0$ to
+$U_0[\chi](0)>0$ by Section~\ref{station}.
+
+The discrepancy persists along an inertial sequence at positive
+diffusivity. Set $r_j=2^{-j}$. By fixed-separation convergence choose
+$0<\kappa_j<r_j/(2j)$ with variance above half its limit and
+\[
+ |S_{2p,\kappa_j}(r_j e;1)-S_{2p}(r_j e;1)|<r_j^A/j,
+\]
+where the extra subscript denotes molecular diffusivity. Thus
+$r_d/r_j\to0$ but $S_{2p,\kappa_j}(r_j e;1)/r_j^A\to0$.
+This excludes the positive increment lower bound of \cite[Theorem~3(3)]{PC}
+if interpreted uniformly in this range for the same stationary law.
+It does not test a dissipation tail at fixed diffusivity.
+
+\section{Separation above the threshold}\label{sep}
+Let $1<\xi<2$. To keep two clouds apart we need one event that
+controls every particle in a finite list, with probability independent
+of the length of the list. We first construct this event for smooth
+approximations. We then compare each rough path separately with those
+approximations on successively shorter intervals.
+
+\begin{lem}[A common short-time estimate]\label{common}
+Let $v$ be a smooth compactly supported vector field and $\phi_t$ its
+flow. Fix a compact set of starts and $\epsilon>0$. Consider any
+finite list of adapted solutions on $[0,1]$ with starts in this set,
+driven by the same cylindrical Brownian motion in the Fourier space:
+\begin{equation}\label{smallnoise}
+ \dd X_t=v(X_t)\dd t+\sqrt\tau\,\sigma(X_t)\dd W_t.
+\end{equation}
+For all sufficiently small $\tau>0$, with probability at least $1/2$
+every solution in the list stays within $\epsilon$ of $\phi_t(X_0)$
+throughout the interval. The threshold does not depend on the list.
+\end{lem}
+\begin{proof}
+Choose a ball containing the support of $v$ and all deterministic
+paths with margin $2+\epsilon$. Multiply the noise coefficient by a
+smooth cutoff equal to one on this ball and zero outside a larger ball.
+Call the result $\sigma_*$ and restrict frequencies to $|k|\le1/h$
+to obtain $\sigma_h$, $0<h\le1$. In Hilbert--Schmidt norm uniformly
+in space,
+\begin{equation}\label{freq}
+ \|\sigma_*-\sigma_h\|\le Ch^{\xi/2},\quad
+ \|\sigma_h\|\le C,\quad
+ \|\nabla^j\sigma_h\|\le C_j h^{\xi/2-j}\quad(j\ge1).
+\end{equation}
+The squared tail costs $C\int_{1/h}^\infty r^{-1-\xi}\dd r$.
+For $j$ derivatives the squared cost before differentiating the cutoff
+is at most $C_j\int_0^{1/h}r^{2j-1-\xi}\dd r$. The increment variance
+bounds the undifferentiated term on the support.
+
+For a dyadic interval $I=[a,a+h]$ let $F_I^l(t,x)$ denote the solution
+from $x$ at $a$ with frequency cutoff $1/l$, $t\in I$. Write $N_p$
+for the $L^p$ norm of the time supremum, $p\ge2$. We give details of
+the differentiability needed below. For fixed $l$ the integral map
+on an interval of length $u$ has Lipschitz constant at most
+$C_l(u+C_p\sqrt u)$ in $N_p$ by the martingale maximal inequality.
+Subdivision gives existence, uniqueness and an $N_p$ bound of
+$C_{l,p}|x-y|$ for differences of solutions. The same argument for
+linear equations bounds the solution by a constant times the initial
+norm and the norms of the integrated forcing terms.
+
+For each coefficient $f$ use $Df(F)J$ and
+$Df(F)H+D^2f(F)[J,J]$ as the coefficients of the two variation
+equations, with initial values identity and zero. Here $F=F_I^l$.
+The linear estimate bounds $N_p(J)$ and $N_p(H)$ using $N_{2p}$ for
+products. Subtraction at two starts gives the same Lipschitz estimate
+as for $F$, using bounded third derivatives and H\"older with $3p$ for
+triple products. For increment $u$ of the start, Taylor's formula gives
+$N_p(\Delta F-Ju)\le C_{l,p}|u|^2$. The forcing for the remainder
+$\Delta J-H[u,\cdot]$ is bounded by a constant times
+\[
+ (|\Delta F|^2+|\Delta F-Ju|)|J|+|\Delta F|\,|\Delta J|.
+\]
+It gives the same quadratic estimate. Thus the derivatives exist in
+the space with norm $N_p$. Kolmogorov's criterion with $p>d$ gives
+versions continuous in the start in path norm. Integrate the derivative
+identities along coordinate segments with rational endpoints, first in
+$N_p$. Continuity extends them simultaneously to all coordinate segments,
+giving pathwise $C^2$ maps.
+
+For a bounded start measurable at the initial time, first substitute
+a simple random variable. Independence of future increments gives the
+same difference estimate in $N_2$ with the $L^2$ distance of the starts.
+Approximation and pathwise continuity identify the limit with evaluation
+of the map. The It\^o isometry passes the equation to the limit.
+Localization removes boundedness. Hence uniqueness gives composition
+at a fixed cutoff, first for rational starts and then for all starts
+by continuity. Only countably many intervals and cutoffs occur.
+
+\smallskip\noindent\textit{Uniform estimates.}
+Set $b=(\xi-1)/2>0$ and assume $\tau\le1$. On $I$ put
+$D_I=F_I^h-F_I^{h/2}$ and $G_I=\nabla(F_I^h-\phi_{t-a})$.
+Uniformly in $x$ we have
+\begin{align}
+ N_p(D_I)&\le C_p\sqrt\tau\,h^{1+b},\label{fd}\\
+ N_p(G_I)+N_p(\nabla D_I)&\le C_p\sqrt\tau\,h^b,\label{fd1}\\
+ N_p(\nabla G_I)&\le C_p\sqrt\tau\,h^{b-1}.\label{fd2}
+\end{align}
+Indeed rescale $I$ to unit length. Drift derivatives cost $O(h)$.
+By \eqref{freq} the noise and its first two derivatives cost
+$C\sqrt\tau$ times $h^{1/2},h^b,h^{b-1}$ respectively for either
+cutoff. Thus the linear estimate uses a subdivision independent of
+$h$. The noise difference at a common point costs $C\sqrt\tau h^{1+b}$,
+giving \eqref{fd}. Comparison with the deterministic path costs
+$C_p\sqrt{\tau h}$. The first variation has bounded moments. Its
+difference from the deterministic derivative has drift forcing bounded
+by $Ch$ times the position error and noise forcing bounded in $N_p$
+by $C_p\sqrt\tau h^b$. This proves \eqref{fd1} by subtraction.
+For the second variation the additional drift terms cost $Ch$ times
+the position and first variation errors in $N_{2p}$, up to a constant
+from bounded moments. The noise terms apart from the linear term cost
+at most $C\sqrt\tau h^{b-1}(1+|J|^2)$. This proves \eqref{fd2}.
+
+For $p>d$ the spatial supremum of a smooth function $u$ is bounded by
+$C_p h^{-d/p}(\|u\|_p+h\|\nabla u\|_p)$ in spatial norms.
+Indeed average the segment formula from $x$ to points in $B_h(x)$.
+The gradient term is bounded by $C\int_{B_h(x)}|x-y|^{1-d}|\nabla u(y)|\dd y$,
+so H\"older gives the estimate. Apply it at each time and integrate
+the pointwise time suprema over the fixed support. Outside the larger
+ball both maps are the identity. Put $\delta=b/2$ and take $p\delta>d+1$.
+With probability at least $1/2$, simultaneously for all dyadic $I$,
+\begin{align}
+ \sup_{t,x}|D_I|&\le A\sqrt\tau\,h^{1+\delta},\label{evt1}\\
+ \sup_{t,x}\|\nabla F_I^h\|&\le e^{Ch}+A\sqrt\tau\,h^\delta,\label{evt2}\\
+ \sup_{t,x}|F_{[0,1]}^1(t,x)-\phi_t(x)|&\le A\sqrt\tau.\label{evt3}
+\end{align}
+Indeed the failure probability is bounded by
+$C_p A^{-p}(1+\sum_{j\ge0}2^{-j(p\delta-d-1)})$ using Markov's
+inequality and the $2^j$ intervals at level $j$. Use radius one for
+the last estimate. Choose $A$ once.
+
+\smallskip\noindent\textit{Comparison with the rough paths.}
+Stop a solution at its first exit from the inner ball. For each $I$
+starting before exit let $E_I$ be the supremum up to exit in $I$ of
+$|X_t-F_I^h(t,X_a)|$. Put $E_I=0$ otherwise. Then
+\begin{equation}\label{leaf}
+ \E E_I\le C\sqrt\tau\,h^{1+b}.
+\end{equation}
+Indeed stop both paths at the same time. Insert the truncated coefficient
+at the rough position. Before exit the resulting tail costs
+$C\sqrt\tau h^{1+b}$ on rescaled time, and the remaining noise
+difference has Lipschitz constant $C\sqrt\tau h^b$. Apply the linear
+estimate without conditioning on \eqref{evt1}--\eqref{evt3}.
+
+On that common event, composition at cutoff $h/2$ gives for the left
+and right children $I_1,I_2$
+\[
+ E_I\le A\sqrt\tau h^{1+\delta}
+ +\exp(Ch+A\sqrt\tau h^\delta)(E_{I_1}+E_{I_2}).
+\]
+Only the right map propagates a midpoint error. Exit before the midpoint
+uses only the left error. The product of factors along any branch is
+at most $K=\exp(2C+A/(1-2^{-\delta}))$. At depth $j$ the sum of
+the errors has expectation at most $C\sqrt\tau\,2^{-jb}$ by \eqref{leaf}.
+Summability gives convergence to zero almost surely for each path,
+hence simultaneously for any given finite list. Iteration and
+\eqref{evt3} now bound the distance from each deterministic path by
+\[
+ A\sqrt\tau\left(1+\frac{K}{1-2^{-\delta}}\right).
+\]
+Choose $\tau$ small enough to make this less than $\epsilon$.
+Continuity excludes exit. The only event of probability less than one
+that we needed was common to all starts.
+\end{proof}
+
+\subsection{Returning two clouds to disjoint balls}
+\begin{prop}\label{trap}
+Put $s=\gamma\log 2$. There are two disjoint closed balls $B_+,B_-$
+and $q>0$ such that for every pair of probability measures $\mu_\pm$
+supported on their respective balls,
+\begin{equation}\label{uniformp}
+ \mathbb P\{(\mu_+Q_s)(B_+)=(\mu_-Q_s)(B_-)=1\}\ge q.
+\end{equation}
+\end{prop}
+\begin{proof}
+Take balls of radius $R/10$ centered at $\pm Re$ for a unit vector $e$.
+By \eqref{ou} the motion runs for $2^\gamma-1$ before halving. Divide
+space by $R$ and normalize time to one. The covariance multiplier is
+$\tau=(2^\gamma-1)/R^\gamma$.
+
+We first realize a finite list of distinct nonzero starts with common
+noise. Write $X$ for the stacked driftless motion, $S$ for its stacked
+Fourier coefficient including $\sqrt\tau$, and $A=SS^*$. By \eqref{ell}
+and noncollision, $A$ stays invertible almost surely. Adjoin an independent
+cylindrical Brownian motion $B$ and set $P=S^*A^{-1}S$. For each noise
+vector $u$ define
+\[
+ \dd W(u)=\ip{A^{-1}Su}{\dd X}+\ip{(I-P)u}{\dd B}.
+\]
+Localize first away from collisions and infinity. Since $P$ is an
+orthogonal projection, the bracket rates sum to $\|u\|^2$ and the
+cross variation vanishes. Thus the integrals extend without stopping.
+The bounded martingale $\exp(iW_t(u)+t\|u\|^2/2)$ on each finite
+interval gives the conditional Gaussian increment law by linearity.
+Hence $W$ is cylindrical Brownian motion. We have $S\dd W=\dd X$
+since $S(I-P)=0$ and $SS^*A^{-1}=I$. Substitution holds first for
+simple predictable integrands and then by the bracket isometry after
+localizing $S$.
+
+Use tubes of radius $1/8$ about $[e,2e]$ and its reflection. For
+$a=e,-e$ multiply $(a_j x_k-a_k x_j)/(d-1)$ by a smooth cutoff equal
+to one near the corresponding tube. Choose disjoint supports away
+from zero. Differentiate in $k$ and sum over $k$ and the two tubes.
+Antisymmetry gives a compact divergence-free field $v$ equal to the
+assigned translation $a$ on each tube. As in Section~\ref{tilt} take
+$\sigma h=v$ with $E=\|h\|^2<\infty$.
+
+Choose $R$ large enough for Lemma~\ref{common} with $\epsilon=1/20$
+and the two normalized starting balls. Under the density
+\[
+ Z=\exp\big(W_1(h)/\sqrt\tau-E/(2\tau)\big)
+\]
+the noise centered by $th/\sqrt\tau$ is cylindrical Brownian motion
+by completing squares in the conditional increment laws. Thus the
+same motion now satisfies \eqref{smallnoise}. Each deterministic path
+stays in its tube. After halving, the normalized distance from the
+assigned center is at most $(1/10+1/20)/2<1/10$ on the common event.
+The tilted probability of simultaneous return is at least $1/2$.
+Since $\E Z^2=\exp(E/\tau)$, Cauchy--Schwarz gives original probability
+at least $q=\exp(-E/\tau)/4$, independent of list length. Continuity
+of the transition and the closed-set inequality extend this lower bound
+to repeated starts.
+
+Integrate the list estimate over $m$ independent samples from each
+input measure. With $A_\pm=(\mu_\pm Q_s)(B_\pm)$ the product identity
+gives $\E(A_+A_-)^m\ge q$. Let $m\to\infty$ by dominated convergence
+to get \eqref{uniformp}. The event need not be the same for every
+input pair.
+\end{proof}
+
+Apply independent steps, conditioning each time on the current pair
+of measures. The probability of $j$ consecutive returns is at least
+$q^j$. Choose a smooth compact test equal to one on $B_+$ and zero
+on $B_-$. On these returns its pairing with the transported difference
+is exactly one. Thus its $n$th absolute moment is at least $q^j$.
+Apply \eqref{decay} at time $js$ with $\mu=\mu_+-\mu_-$ and take
+$j$th roots at each fixed even $n$. This gives
+\[
+ \lambda_n\le\frac{-\log q}{s}=\frac{\log 4+E/\tau}{\gamma\log 2}.
+\]
+All constants on the right were fixed before choosing $n$. Since
+$\zeta_n=\gamma\lambda_n$ and the exponents increase strictly, this
+proves the bounded branch of \eqref{transition} and completes the
+proof of Theorem~\ref{main}.
+
+\section*{Acknowledgments}
+This work was produced with material assistance from Beyond, a research
+system operated by Nth Research Collective. Beyond assisted with the
+literature search, the development and checking of the proofs, and the
+text. The author accepts full responsibility for all mathematical claims
+and proofs.
+
+\begin{thebibliography}{99}
+\bibitem{BL} E. Balkovsky and V. Lebedev,
+Instanton for the Kraichnan passive scalar problem,
+\emph{Phys. Rev. E} \textbf{58} (1998), 5776. arXiv:chao-dyn/9803018.
+\bibitem{BGK} D. Bernard, K. Gaw\k{e}dzki and A. Kupiainen,
+Anomalous scaling in the $N$-point functions of a passive scalar,
+\emph{Phys. Rev. E} \textbf{54} (1996), 2564.
+\bibitem{BGK2} D. Bernard, K. Gaw\k{e}dzki and A. Kupiainen,
+Slow modes in passive advection, \emph{J. Stat. Phys.}
+\textbf{90} (1998), 519--569.
+\bibitem{CLMV} A. Celani, A. Lanotte, A. Mazzino and M. Vergassola,
+Universality and saturation of intermittency in passive scalar turbulence,
+\emph{Phys. Rev. Lett.} \textbf{84} (2000), 2385. arXiv:chao-dyn/9909038v1.
+\bibitem{PC} T. Chen,
+\href{https://github.com/TianyuCodings/physics-commons-solutions/blob/775e99624b46e366335f574afeca5e3e8bb04ba0/PC-003131/submission/SOLUTION.md}{PC-003131/submission/SOLUTION.md},
+GitHub repository TianyuCodings/physics-commons-solutions,
+commit 775e996, 29 December 2026.
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/12787}{Physics Commons issue 12787}.
+\bibitem{Ch} M. Chertkov, Instanton for random advection,
+\emph{Phys. Rev. E} \textbf{55} (1997), 2722. arXiv:chao-dyn/9606011.
+\bibitem{FGV} G. Falkovich, K. Gaw\k{e}dzki and M. Vergassola,
+Particles and fields in fluid turbulence,
+\emph{Rev. Mod. Phys.} \textbf{73} (2001), 913--975.
+\bibitem{GK} K. Gaw\k{e}dzki and A. Kupiainen,
+Anomalous scaling of the passive scalar,
+\emph{Phys. Rev. Lett.} \textbf{75} (1995), 3834.
+\bibitem{Hak} V. Hakulinen, Passive advection and the degenerate
+elliptic operators $M_n$, \emph{Commun. Math. Phys.} \textbf{235} (2003), 1--45,
+doi:10.1007/s00220-002-0778-0.
+\bibitem{K68} R. H. Kraichnan, Small-scale structure of a scalar field
+convected by turbulence, \emph{Phys. Fluids} \textbf{11} (1968), 945--953.
+doi:10.1063/1.1692063.
+\bibitem{K94} R. H. Kraichnan, Anomalous scaling of a randomly advected
+passive scalar, \emph{Phys. Rev. Lett.} \textbf{72} (1994), 1016--1019.
+doi:10.1103/PhysRevLett.72.1016.
+\bibitem{LJR} Y. Le Jan and O. Raimond, Flows, coalescence and noise,
+\emph{Ann. Probab.} \textbf{32} (2004), 1247--1315. arXiv:math/0203221.
+\bibitem{RubForced} B. Rubtsov, Scaling exponents of the passive scalar
+in the Kraichnan model: existence and first-order asymptotics at small
+roughness, Zenodo (2026), doi:10.5281/zenodo.25546760.
+\bibitem{RubDecay} B. Rubtsov, Scaling exponents, dissipation and
+pointwise regularity of the passive scalar in the Kraichnan model,
+Zenodo (2026), doi:10.5281/zenodo.25566366.
+\bibitem{RubAnomaly} B. Rubtsov, Intermittency and anomalous scaling
+of the passive scalar in the Kraichnan model, Zenodo (2026),
+doi:10.5281/zenodo.25539266.
+\end{thebibliography}
+\end{document}
