@@ -1,0 +1,1868 @@
+\documentclass[letterpaper,11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Dolgopyat's Problem 14: Fermi acceleration in typical noncircular periodic elliptic billiards}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\renewcommand{\paragraph}[1]{\subsubsection*{\textbf{#1}}}
+\numberwithin{equation}{section}
+\title[Fermi acceleration in moving ellipses]{Dolgopyat's Problem 14: Fermi acceleration in typical noncircular periodic elliptic billiards}
+\date{December 29, 2026}
+% NTH FRONT BEGIN (shared by every paper; do not edit in a paper)
+\makeatletter
+\@ifclassloaded{amsart}{%
+  \author{Ian D'Ambrosio}
+  \let\nth@setauthors\@setauthors
+  \def\@setauthors{\nth@setauthors
+    {\par\nobreak\smallskip\centering\normalfont\small Nth Research Collective\par}}
+}{%
+  \author{Ian D'Ambrosio\\ Nth Research Collective}
+}
+\AtBeginDocument{\@ifpackageloaded{hyperref}{\hypersetup{pdfauthor={Ian D'Ambrosio}}}{}}
+\makeatother
+% NTH FRONT END
+\begin{document}
+\begin{abstract}
+A smooth periodic ellipse with distinct semiaxes admits an accelerating orbit if its eccentricity has a nondegenerate critical point.
+The speed grows at least as fast as a positive multiple of $t^{1/3}$, even when the axes do not rotate.
+This answers Problem 14 in the extended version of Dolgopyat's 2006 lecture for an open dense set of noncircular motions.
+Suppose the motion is analytic, the center is fixed and the ellipse never becomes a circle.
+Then every orbit has bounded speed exactly when both semiaxes and the angular velocity are constant.
+The key step is to retain the individual impact times during an excursion away from the major axis.
+They distinguish the two sides of a turning point even when the instantaneous rate of change of eccentricity vanishes.
+\end{abstract}
+\maketitle
+
+\section{When does an ellipse accelerate a particle?}
+
+At laboratory time $t$ the wall consists of the points
+\begin{equation}\label{wall}
+ x=c(t)+a(t)R_{\phi(t)}(\cos\theta,b(t)\sin\theta),
+ \qquad a>0,\quad 0<b<1.
+\end{equation}
+Here $R_\phi$ denotes rotation through $\phi$. The center $c$, the functions $a,b$ and the angle $\phi$ modulo $\pi$ are smooth with common period $T$.
+We can double the period to orient the axes. The semiaxes are $a$ and $ab$. Write $e=\sqrt{1-b^2}$ for the eccentricity.
+A dot denotes a derivative in laboratory time.
+
+The particle moves freely inside the wall. At a collision let $n$ be the outward unit normal and $w$ the velocity of the wall point.
+The incoming and outgoing velocities satisfy
+\[
+ v^+=v^- -2\big((v^--w)\cdot n\big)n.
+\]
+Only the normal component of $w$ matters. A regular future orbit has transverse collisions and no finite accumulation of collisions.
+Every speed estimate includes both velocities at a collision.
+
+\begin{theorem}[A turn of the eccentricity]\label{turn}
+Suppose $\dot e(t_*)=0$ and $\ddot e(t_*)\ne0$. For every $V>0$ there is a regular future orbit with initial speed greater than $V$ and
+\[
+ |v(t)|\ge C t^{1/3}\qquad(t\ge t_0).
+\]
+If $\dot\phi(t_*)\ne0$, one can instead require
+\[
+ |v(t)|\ge \exp(C\sqrt t)\qquad(t\ge t_0).
+\]
+The constants $C>0$ and $t_0$ can depend on the orbit.
+\end{theorem}
+
+\begin{theorem}[Fixed center]\label{analytic}
+Suppose the motion is real analytic and $c$ is constant.
+Every orbit has bounded speed if and only if $a,ab$ and $\dot\phi$ are constant.
+In every other case some regular future orbit satisfies
+\[
+ |v(t)|\ge C t^\gamma\qquad(t\ge t_0)
+\]
+for some $C,\gamma>0$ and finite $t_0$.
+\end{theorem}
+
+The bound in the rigid case is individual and holds wherever the trajectory is defined.
+It requires no assertion about continuation at a singularity.
+Neither theorem covers an ellipse that becomes a circle even once.
+
+For example, take $c=0$, $a=1$ and $e(t)=(6+\cos t)/10$.
+The eccentricity lies between $1/2$ and $7/10$, with $\ddot e(0)=-1/10$.
+Theorem~\ref{turn} gives the cubic root bound for $\phi=0$ and the exponential in $\sqrt t$ for $\phi=t$.
+Replace $e$ by $3/5$ and both motions have only bounded speeds.
+But if we now set $a(t)=2+\cos t$, Theorem~\ref{analytic} gives escape in both cases, with no change in eccentricity.
+
+\subsection{Which motions are typical?}
+Dolgopyat asks in \cite[Problem 14, p.~19]{Dol}:
+\begin{quote}
+Show that in a typical periodic elliptic billiard there are accelerating orbits.
+\end{quote}
+We take typical to mean open and dense in the smooth topology on the motions \eqref{wall} of fixed period.
+This concerns the table, not the measure of accelerating initial states.
+
+Indeed, choose a maximum $t_*$ of $e$ and add $\delta\cos(2\pi(t-t_*)/T)$ to $e$.
+For small $\delta>0$ the new eccentricity stays in $(0,1)$ and has strictly negative second derivative at that maximum.
+Recovering $b$ gives an arbitrarily small smooth perturbation that leaves the center and axis directions unchanged.
+The maximum persists under small $C^2$ perturbations because the second derivative stays negative nearby and the first derivative changes sign there.
+This proves typicality even with fixed center and fixed axis directions.
+If the angle can vary, add $\eta\sin(2\pi(t-t_*)/T)$ to it.
+All but one value of $\eta$ give nonzero angular velocity at the maximum. This condition also persists.
+
+\subsection{From one excursion to an accelerating orbit}
+Koiller and collaborators \cite{K} studied static and time-dependent perturbations of the elliptic billiard.
+For a harmonically driven ellipse, Lenz, Diakonos and Schmelcher \cite[Fig.~4]{L} observed growth in the mean speed.
+They followed $1000$ trajectories for $10^7$ collisions each.
+The question here concerns a single trajectory at all sufficiently large times.
+Leonel and Bunimovich \cite{LB} studied suppression of acceleration by inelastic collisions. Here collisions are elastic in the wall frame.
+Gelfreich and Turaev \cite[pp.~4--5]{GT} switch between two periodic orbits along transverse connections in the frozen billiard.
+In a frozen ellipse the focal separatrices coincide.
+The exponential upper bound of Gelfreich, Rom-Kedar and Turaev \cite[Theorem~1]{G} applies while the trajectory exists.
+
+Dettmann, Fain and Turaev proved escape for a nonzero quartic deformation of the ellipse \cite[Theorem~1.1]{DFT}.
+For the exact ellipse with fixed axes they proved a transverse intersection \cite[Theorem~1.2]{DFT}.
+One such intersection does not tell us how to repeat the excursion with a gain in speed.
+We use the same saddle on the major axis.
+At a critical eccentricity we need to distinguish incoming states that the leading splitting does not separate.
+
+Constant eccentricity requires a distinction between most initial states and every initial state.
+The discussion in \cite[p.~19]{Dol} suggests that the boundedness result for a breathing circle extends to ellipses of constant eccentricity and constant angular velocity.
+Itin and Neishtadt \cite[p.~63]{IN} discuss invariant tori for most of phase space, not a bound for every orbit.
+For example, take a fixed center, semiaxes $2+\cos t$ and $\tfrac45(2+\cos t)$, and angle $t$.
+The eccentricity is $3/5$ and the angular velocity is constant.
+The analytic classification above gives an accelerating orbit because the semiaxes vary.
+It gives no estimate for the measure of such orbits.
+
+\subsection{How the proof uses the impact times}
+In a stationary ellipse a ray through one focus reflects through the other.
+Successive such chords can leave a neighborhood of the major axis and return to it.
+We use this excursion twice: to calculate the work of the moving wall and to match the returning direction to the next excursion.
+The two requirements concern the same trajectory.
+
+At a turn with fixed axes, freezing the rate of change of eccentricity at the turn gives zero work from the shape change.
+Instead we keep the time of each reflection relative to the turn.
+The mean of these times with geometric weights determines the leading energy transfer.
+Their variance enters the direction equation after we eliminate the mean.
+We continue the frozen polygon parameter, not the motion of the table, to complex values to exclude cancellation.
+
+Between excursions the particle spends many collisions near the major axis.
+A small change in speed changes the return time. We use this dependence to match all the waits in a finite sequence at once.
+Compactness then gives a single orbit for an infinite sequence.
+When the axes rotate at the turn, a whole interval of phases admits favorable excursions.
+Repeated short waits in this interval give the faster rate.
+For analytic motions the remaining task is to find a gain at a flat extremum or at constant eccentricity.
+The gain can then decrease with speed, so we choose the length of each wait according to its size.
+
+\subsection{The bounded direction of Theorem~\ref{analytic}}\label{rigid-bound}
+For uniform rotation we derive the invariant of Batisti\'c \cite[Sec.~V, Eq.~(29)]{Bat}.
+
+Put the fixed center at the origin. Suppose the semiaxes and $\Omega=\dot\phi$ are constant.
+Let $J$ denote rotation by $\pi/2$ and put $U(x)=\Omega Jx$.
+On a free flight, $(Jv)\cdot v=0$, so
+\[
+ H=\tfrac12|v|^2-U(x)\cdot v
+   =\tfrac12|v-U(x)|^2-\tfrac12|U(x)|^2
+\]
+is constant. At the wall $U$ and $w$ have the same normal component.
+The reflection preserves $|v-U|$, hence also $H$.
+Since $|x|\le a$, the initial value $H_0$ gives
+\[
+ |v|\le |\Omega|a+\sqrt{2H_0+\Omega^2a^2}.
+\]
+This bound holds on every finite collision sequence and passes to limiting states by continuity.
+Any continuation from such a state by the same law preserves the bound.
+
+\section{The collision map at high speed}\label{collision}
+
+We remove the translation, rotation and common scale of the ellipse.
+The new clock makes the remaining free motion close to straight flight over a single chord.
+Set
+\[
+ x=c+aR_\phi q,\qquad du=dt/a^2,\qquad
+ Q(\theta,u)=(\cos\theta,b(u)\sin\theta).
+\]
+We view functions of $t$ as functions of $u$ by composition with the inverse clock.
+Write $\mathcal T$ for the period in $u$ of the oriented motion.
+A prime denotes differentiation in $u$ unless we specify another argument.
+Put
+\[
+ \omega=\phi'=a^2\dot\phi,\quad \kappa=a^3\ddot a,\quad
+ g=a^3 R_\phi^T\ddot c,\quad V(q,u)=\tfrac12\kappa|q|^2+g\cdot q.
+\]
+In particular, constant $\omega$ need not mean constant laboratory angular velocity.
+
+\subsection{Two quantities that agree across a reflection}
+Up to endpoint terms and a function of time, the kinetic action becomes $\int L\,du$, where
+\begin{equation}\label{lag}
+ L=\tfrac12|q'+\omega Jq|^2-V,\qquad p=q'+\omega Jq.
+\end{equation}
+Indeed, integration by parts changes the integral of $\dot c\cdot(\dot x-\dot c)$ in laboratory time to $-\int g\cdot q\,du$ plus endpoint terms.
+The remaining square in the new clock is $|p+a\dot a q|^2/2$.
+Its cross term is $a\dot a(|q|^2)'/2$.
+Since $(a\dot a)'=a^2\dot a^2+\kappa$, integration by parts cancels the squared dilation term and leaves $-\kappa|q|^2/2$.
+The endpoint terms cancel at shared vertices because position and time agree.
+
+The Hamiltonian and the laboratory velocity are
+\[
+ H=\tfrac12|p|^2-\omega p\cdot Jq+V,\qquad
+ v=\dot c+R_\phi(\dot a q+p/a).
+\]
+Restrict $p\cdot dq-H\,du$ to the wall. This gives
+\begin{equation}\label{primitive}
+ \lambda=P\,d\theta-E\,du,\qquad P=p\cdot Q_\theta,\qquad E=H-p\cdot Q_u.
+\end{equation}
+Put $W=\omega JQ+Q_u$. The velocity relative to the material point at fixed $\theta$ is $R_\phi(p-W)/a$.
+Now
+\[
+ E=\tfrac12|p-W|^2+V-\tfrac12|W|^2.
+\]
+Thus $P$ fixes the tangential component of $p-W$, and $E$ then fixes the magnitude of its normal component.
+At a transverse impact the two signs give exactly the incoming and outgoing solutions of the collision law.
+In particular, equality of both coefficients suffices to join two flights with the correct normal signs.
+
+Let $F$ take one outgoing state to the next. On a smooth branch of transverse first returns, let $S$ denote the integral of $L$ along the flight.
+Integration by parts on a solution gives the endpoint variation $p\cdot\delta q-H\delta u$ at arrival minus that at departure.
+Reflection preserves \eqref{primitive}, so $F^*\lambda-\lambda=dS$.
+The first flight specifies its duration uniquely even on the time circle. Periodicity therefore makes $S$ single valued there.
+This proves exactness, not only preservation of $d\lambda$.
+For a fixed reference phase $u_*$ and scale $\varepsilon>0$, the fast clock $z=(u-u_*)/\varepsilon$ gives
+\[
+ \varepsilon\lambda=\varepsilon P\,d\theta-\varepsilon^2 E\,dz.
+\]
+
+\subsection{The first return at infinite speed}
+Use $r=(2E)^{-1/2}$ and the outgoing direction $D=p/|p|$ at large positive $E$.
+For one flight starting at $u_0$, hold the initial $r$ fixed and set $y=rp$, $\zeta=(u-u_0)/r$.
+The positive root at departure is
+\[
+ |y|=rD\cdot W+\sqrt{1+r^2((D\cdot W)^2-2V)}.
+\]
+Hamilton's equations give
+\[
+ \frac{dq}{d\zeta}=y-r\omega Jq,\qquad
+ \frac{dy}{d\zeta}=-r\omega Jy-r^2\nabla_q V.
+\]
+At $r=0$ these equations give unit speed in the frozen ellipse.
+
+On any compact family of transverse frozen chords of positive length $\ell$, the first return extends smoothly to $r=0$ and satisfies
+\begin{equation}\label{first-return}
+ u_1=u_0+r\ell+O(r^2),\qquad r_1=r+O(r^2).
+\end{equation}
+Indeed, along each frozen chord the function $q_1^2+q_2^2/b^2-1$ has simple zeros at both ends and is negative between them.
+Uniform monotonicity near the ends and strict negativity on the remaining compact interval exclude earlier hits for small $r$.
+The implicit function theorem gives the arrival time $\ell+O(r)$ in $\zeta$.
+Reflection reverses the normal component of $y-rW$ and is smooth in these variables.
+At arrival $2r^2E_1=1+O(r)$, so $r_1=r/\sqrt{2r^2E_1}$ has the stated smooth extension.
+The formulas extend locally through zero, and backward flight after undoing reflection gives the smooth inverse.
+All Taylor estimates here hold with any fixed number of derivatives in the frozen data.
+In particular the laboratory duration and speed are comparable to $r$ and $1/r$, respectively, uniformly on this family.
+
+\subsection{The frozen excursion}\label{polygon}
+Fix the phase $u_*$ and evaluate $b,e$ there. Set $h=\log((1+e)/(1-e))$.
+For signs $\sigma,\rho\in\{-1,1\}$ and real parameters $s,\tau$ define, for $n\in\mathbb Z$,
+\begin{align}
+ X_n&=\tanh(s+nh),\qquad Y_n=1/\cosh(s+nh),\notag\\
+ q_n&=(-1)^n(\sigma X_n,\rho bY_n),\qquad U_n=2n-eX_n,\label{focal}\\
+ z_n&=\tau+U_n,\qquad \ell_n=U_{n+1}-U_n.\notag
+\end{align}
+These are the vertices, impact times and chord lengths of a unit speed billiard orbit.
+To see this, remove the signs and parity at vertex $n$ by reflecting coordinates.
+The two successive vertices become $(X,bY)$ and $(-X_+,-bY_+)$, where the subscript $+$ denotes the next index.
+With $B=1+e^2+2eX$, addition of hyperbolic arguments gives
+\[
+ X_+=\frac{(1+e^2)X+2e}{B},\qquad Y_+=\frac{b^2Y}{B}.
+\]
+The vectors from $(-e,0)$ to the second and first vertices thus have ratio $-b^2/B$.
+Their lengths are $1-eX_+$ and $1+eX$, with sum $\ell_n$.
+The focus alternates in the original coordinates.
+At each vertex the two unit vectors from the foci sum to a normal, by differentiation of the constant sum of distances.
+This gives reflection, and both foci lie strictly inside, so the hits are transverse.
+
+Both tails approach axial chords exponentially, since $Y_n=O(\exp(-|n|h))$ for bounded $s$.
+The same decay holds after any fixed number of $s$ derivatives of the deviations.
+As $e$ stays in a compact subinterval of $(0,1)$, the tails and the remaining compact family satisfy the uniform first return estimates above.
+At vertex zero the angle satisfies $\partial_s\theta_0=-\sigma\rho Y_0$ and $\partial_\tau z_0=1$.
+Thus $(s,\tau)$ give local coordinates for the central impact position and time.
+
+\section{Coordinates near the major axis}\label{collar}
+
+For the moving table a particle aimed along the major axis need not return along it.
+We first find the invariant surface that replaces the axial orbit as the phase and speed vary.
+There are two components, one at each tip. Each collision interchanges them.
+
+\begin{lemma}\label{center}
+For each finite $k\ge8$, on a sufficiently small collar of $r=0$ there are locally invariant $C^{k+3}$ graphs over $(u,r)$.
+At zero they consist of the axial states. The restricted map satisfies
+\begin{equation}\label{axial-step}
+ u_1=u+2r+O(r^3),\qquad E_1=E+O(r),\qquad r_1=r+O(r^4).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+At either tip use transverse height $v$ and vertical direction component $w$, with horizontal distance measured towards the opposite tip.
+For the frozen table the linear flight sends $(v,w)$ to $(v+2w,w)$.
+At height $v_1$ the vertical component of the unit outer normal is $v_1/b^2$ to first order.
+Reflection therefore subtracts $2(v+2w)/b^2$ from the vertical component of direction.
+The matrix has determinant one and trace $2-4/b^2$.
+Its eigenvalues are $-\exp(-h)$ and $-\exp(h)$, with $h$ as in \eqref{focal}.
+Both eigenvectors admit first component one, so they give smooth periodic coordinates $x,y$ in that order.
+Choose $\lambda_0$ strictly between $\max_u\exp(-h(u))$ and one.
+
+To control derivatives of the phase shear, put $r=\delta R$ with $\delta>0$ small.
+Use a circle of length six for $R$ and the base $d=(u,R)$ on each component.
+On $|R|<2$ subtract the frozen map at the same base from the rescaled map, using lifts for base differences.
+Multiply this difference by a smooth cutoff equal to one on $|R|\le1$ and zero near and beyond $|R|=2$.
+Add the result back to the frozen map.
+By \eqref{first-return}, the radial difference before cutoff is $O(\delta^2 R^2)/\delta$.
+Thus the perturbation is $O(\delta)$ in every fixed smooth norm, including base derivatives.
+Only the region where the cutoff is one will describe physical flights.
+
+Write the resulting map as $(C,S,U)(d,x,y)$, suppressing the interchange of components.
+Solve $y_1=U(d,x,y)$ for $y=T(d,x,y_1)$.
+At the frozen zero section the normal derivatives are diagonal before this inversion.
+Hence in a common small box each of $S,T$ has sum of absolute normal partial derivatives less than $\lambda_0$.
+Their base derivatives are $O(\delta+|x|+|y|)$, using $y_1$ instead of $y$ for $T$.
+Their values at zero normal arguments are $O(\delta)$.
+
+For a trial graph $G=(A,B)$ set $f(d)=C(d,A(d),B(d))$.
+Define the new graph by
+\begin{align*}
+ \widetilde A\circ f&=S(d,A,B),&
+ \widetilde B&=T(d,A,B\circ f).
+\end{align*}
+A fixed graph is invariant. Use maximum component norms and the associated operator norms.
+Impose a slope bound $\eta<1$ and a value bound $\rho$ much smaller than $\eta$.
+On lifts $f$ differs from the identity by a periodic function of Lipschitz constant $O(\delta)$.
+Thus it is invertible by contraction, with $Df,Df^{-1}=I+O(\delta)$.
+The new values and slopes are bounded respectively by
+\[
+ \lambda_0\rho+O(\delta),\qquad
+ \lambda_0\eta(1+O(\delta))+O(\rho+\delta).
+\]
+Choose $\rho$ and then $\delta$ small enough to preserve both bounds.
+Changes in $f$ and $f^{-1}$ cost $O(\delta)$ times the uniform graph difference, since the normal partials of $C$ are $O(\delta)$.
+The slope bounds control evaluation at these shifted arguments. Thus the operation contracts in uniform norm by $\lambda_0+O(\delta)$.
+
+Iterate from zero. For order $j\ge2$ let $M_j=\|D^jG\|_\infty$.
+The only order $j$ graph term in $D^jf$ is $C_{(x,y)}D^jG$.
+In $D^j(\widetilde A\circ f)$ the top terms are $D^j\widetilde A(f)(Df)^{\otimes j}$ and $D\widetilde A(f)D^jf$.
+The same rule applies to $B\circ f$.
+Solving the first equation with $Df^{-1}$ and using the normal row bounds in both equations gives
+\[
+ \widetilde M_j\le (\lambda_0+O_j(\delta))M_j+K_j,
+\]
+where $K_j$ depends only on lower derivative bounds of the input and output and the fixed map bounds.
+Reduce $\delta$ for all $j\le k+4$. Induction gives uniform bounds through that order.
+Compactness by equicontinuity through order $k+3$ identifies a smoothness class $C^{k+3}$ for the uniform limit.
+Every iterate vanishes at $R=0$, since the frozen axial states map to each other there.
+
+Return to fixed $\delta$ and physical $r$. On the graph the height and vertical direction component are $O(r)$.
+Consequently $D\cdot W=O(r)$ at departure: $W$ has horizontal component $O(r)$ and vertical component $O(1)$.
+The modulus formula gives $|rp|=1+O(r^2)$.
+Throughout the bounded scaled flight the vertical components of $q,y=rp$ stay $O(r)$ by the scaled equations.
+Here $y$ denotes scaled momentum, not the expanding coordinate.
+Thus the horizontal derivative of $y$ is $O(r^2)$ and the horizontal flight velocity in $\zeta$ is $\pm1+O(r^2)$.
+The endpoints have horizontal separation $2+O(r^2)$. This proves the phase estimate.
+Along the flight $dH/du=-\omega' p\cdot Jq+V_u=O(1)$, and $p\cdot Q_u=O(r)$ at both ends.
+Equation~\eqref{primitive} gives the energy estimate, and $dr/dE=-r^3$ gives the last bound.
+\end{proof}
+
+\subsection{Following a specified axial trajectory}
+We need more than convergence to the axial surface. The limiting trajectory on that surface must have a specified phase and energy.
+
+\begin{lemma}\label{fibers}
+For each fixed $k\ge8$ there are local $C^k$ coordinates $(d,x,y)$ with $d=(u,r)$ on the axial surface.
+Write $f$ for the map on that surface. In these coordinates the collision map has the form
+\begin{equation}\label{product}
+ d_1=f(d)+xyG(d,x,y),\qquad x_1=xA(d,x,y),\qquad y_1=yB(d,x,y).
+\end{equation}
+We have $|A|,|B|^{-1}\le\lambda<1$. The coefficients have bounded derivatives through order $k-2$.
+The phase and radius measured at the actual collision satisfy
+\begin{equation}\label{physical-radius}
+ u_{\rm hit}=u+rG_1(d,x,y),\qquad r_{\rm hit}=r+r^2G_2(d,x,y)
+\end{equation}
+with the same regularity for $G_1,G_2$.
+\end{lemma}
+
+\begin{proof}
+First use $d=(u,R)$ and the cutoff from Lemma~\ref{center}.
+Subtract the invariant graph from the normal coordinates at both departure and arrival.
+Solve the expanding equation for the old $y$ to write
+\[
+ x_1=L(d,x,y_1),\qquad y=T(d,x,y_1),\qquad d_1=D(d,x,y_1).
+\]
+At $x=y_1=0$ these functions equal $0,0,f(d)$ respectively.
+For some $\lambda_0<\lambda<1$ the full derivative row sums of $L,T$ are below $\lambda$.
+Indeed, subtracting the graph changes the normal rows by $O(\rho+\eta)$ in the notation of Lemma~\ref{center}.
+The expanding partial stays away from zero. Implicit differentiation thus preserves the strict bounds after shrinking the box and the graph bounds.
+Also $D-d=O(\delta)$ in $C^1$. The inverse has the same properties with the two normal roles exchanged.
+
+Fix $d$ and put $d_n=f^n(d)$. Prescribe $x_0=t$ and seek a forward orbit $(d_n+w_n,x_n,y_n)$ whose deviations decay.
+Use lifts for base differences and set
+\[
+ K(d,w,x,Y)=D(d+w,x,Y)-f(d)-w.
+\]
+This function vanishes at zero deviations and its deviation derivatives are $O(\delta)$.
+For $n\ge0$ iterate the following assignments simultaneously, using the previous sequence on the right:
+\begin{align*}
+ x_0&=t,& x_{n+1}&=L(d_n+w_n,x_n,y_{n+1}),\\
+ y_n&=T(d_n+w_n,x_n,y_{n+1}),&
+ w_n&=-\sum_{i\ge n}K(d_i,w_i,x_i,y_{i+1}).
+\end{align*}
+Consecutive differences of the sums give the base equation.
+Choose $\lambda<q<1$. With norm $\sup_n q^{-n}\max(|w_n|,|x_n|,|y_n|)$ the Lipschitz constant is at most
+\[
+ \max\{\lambda/q,C\delta/(1-q)\}<1.
+\]
+The separate assignment of $x_0$ preserves a small closed ball of radius $b_0$ for $|t|\le b_0$.
+Contraction gives a unique solution. Its shift has norm at most $qb_0$, so uniqueness identifies the shift with the solution for $(f(d),x_1)$.
+
+We give the derivative estimates because the base orbit also varies with the initial point.
+Choose $\mu>1$ with $q\mu^{k+1}<1$. Reduce $\delta$ so that $\|Df^{\pm1}\|<\mu$ and the contraction bound holds for every weight $q_j=q\mu^j$, $0\le j\le k+1$.
+Then $\|D^j d_n\|\le C_j\mu^{jn}$ for $j\ge1$ through this order.
+For $j=1$ multiply the first derivatives. At higher orders the recurrence has linear factor bounded by $\mu$ and forcing bounded by $C_j\mu^{jn}$ by induction.
+Summing the geometric progression gives the bound.
+
+Start the sequence iteration at zero. Its order $j$ derivatives in $(d,t)$ are uniformly bounded at index $n$ by $C_j q_j^n$.
+For the induction, the highest deviation derivatives enter through the same linearized contraction, now at weight $q_j$.
+In each remaining chain rule term the derivative orders total $j$, costing at most $C_j\mu^{jn}$.
+A differentiated deviation contributes a further $q^n$ by induction.
+If only base derivatives occur, the coefficient vanishes at zero deviations because $L,T,K$ vanish there for every base.
+One extra bounded derivative then supplies the same $q^n$.
+The tail sum costs at most $(1-q_j)^{-1}$, which also justifies differentiation term by term at each iterate.
+The initial assignment has bounded derivatives. Thus each weighted derivative norm obeys a strict linear contraction bound plus a fixed constant.
+Equicontinuity through order $k$ and uniform convergence give joint $C^k$ dependence at each index, with the stated bounds through order $k$.
+
+The initial states give the stable family. Apply the construction to the inverse for the unstable family.
+At $R=0$ the base deviations vanish identically, since the frozen map preserves the base even off the axis.
+The tangent lines at the axial states are the two frozen eigenlines: the differentiated sequences decay in the corresponding time directions.
+In graph coordinates add the two initial displacements to their common axial state.
+The derivative at the frozen axial state is invertible by these tangent lines and the identity on the base.
+Compactness gives a common smaller chart. On each coordinate face the shift identity gives exactly the prescribed base map.
+The base error therefore has a factor $xy$ by integrating its mixed derivative over the rectangle from $(0,0)$ to $(x,y)$.
+Face invariance gives the two single factors in \eqref{product}. The frozen eigenvalues and continuity give the strict bounds after shrinking again.
+
+Return to $r=\delta R$ with $\delta$ fixed. On each family $r_{\rm hit}=0$ and $u_{\rm hit}=u$ at $r=0$.
+Differentiate the radius identity along a family there. By \eqref{first-return} the actual radial derivative is unchanged after one hit.
+The base radial derivative is one, and the phase and fiber derivatives of $r_{\rm hit}$ vanish on this slice.
+Thus $\partial_r r_{\rm hit}$ at a fiber point equals its value at the next fiber point in the contracting direction.
+Iteration and continuity give one, its value on the axis. Addition of displacements preserves this identity.
+Taylor division now gives \eqref{physical-radius}.
+\end{proof}
+
+In particular, rescale both radii by a common band width $\varepsilon$ and put $r=\varepsilon v$.
+The actual scaled radius is $v+\varepsilon v^2G_2$ and the phase is $u+\varepsilon vG_1$.
+On bounded bands the limiting base block is the identity, with zero derivatives in the normal variables.
+The normal block stays invertible on a smaller box. Differentiating the inverse identity gives uniform inverse bounds through order $k-2$.
+The cutoff scale $\delta$ does not shrink with $\varepsilon$.
+
+\section{Matching at the central collision}\label{matching}
+
+Put $u=u_*+\varepsilon z$, $\pi=\varepsilon p$ and $\mathcal E=\varepsilon^2 E$.
+Multiplication of the action by $\varepsilon$ gives the Lagrangian and wall covector
+\begin{equation}\label{scaled}
+ \mathcal L_\varepsilon=\tfrac12|q_z+\varepsilon\omega Jq|^2-\varepsilon^2 V,
+ \qquad \Pi=(\pi\cdot Q_\theta,-\mathcal E)
+\end{equation}
+in the clock $z$ and wall coordinates $(\theta,z)$.
+Prescribe the central angle $\theta_0$ from \eqref{focal} and central time $z_0=\tau-eX_0$.
+The actual position is $Q(\theta_0,u_*+\varepsilon z_0)$, not necessarily the frozen vertex.
+
+\subsection{The two axial clocks}
+Use the unstable family for the past half and the stable family for the future half.
+Their axial trajectories have phases $u_-,u_+$ and scaled energies $l_-,l_+$ at index zero.
+These labels describe the axial states, not the actual central collision.
+For constant labels $l_\pm$ near $1/2$, the central prescription determines both halves locally near the chosen polygon.
+For $l_\pm=1/2+O(\varepsilon)$ we have
+\begin{equation}\label{offsets}
+ u_-=u_*+\varepsilon(\tau+e+O(\varepsilon)),\qquad
+ u_+=u_*+\varepsilon(\tau-e+O(\varepsilon)).
+\end{equation}
+The errors inside parentheses hold in $C^1(s,\tau)$, also for labels with $C^1$ distance $O(\varepsilon)$ from $1/2$ as functions of their axial phase.
+
+To prove this, restrict $s,\tau$ to compact intervals. Choose $N$ so that both frozen tails from $\pm N$ lie inside the boxes of Lemma~\ref{fibers}.
+They belong to the respective families by uniqueness in the weighted sequence construction: their decay rate $\exp(-h)$ is smaller than its weight $q$.
+Start the axial state at index zero with radius $\varepsilon/\sqrt{2l_\pm}$ and unknown phase.
+Transport it by $f^{\pm N}$, choose a point on its fiber and transport that point back to index zero by $F^{\mp N}$.
+Only finitely many transverse maps enter this construction.
+
+At zero scale the resulting slow time equals the axial phase independently of the fiber parameter.
+The derivative of the central angle along the fiber is nonzero.
+Indeed varying $s$ at fixed phase traces this fiber at the tail and gives $\partial_s\theta_0=-\sigma\rho Y_0\ne0$ after transport.
+The implicit function theorem therefore solves for the fiber parameter and axial phase from the central angle and slow time.
+Compactness gives uniform local bounds. The scaled momentum is regular since \eqref{physical-radius} gives
+\[
+ \varepsilon/r_{\rm hit}=(\varepsilon/r)/(1+rG_2)
+\]
+at the tail, and the scaled base radius stays positive through the finite transport.
+The quotient $Z_\pm=(u_\pm-u_*)/\varepsilon$ extends by integrating the scale derivative of the numerator along the segment from zero to $\varepsilon$.
+This costs one derivative. Taking $k\ge20$ leaves at least six joint derivatives of $Z_\pm$ and the central covectors in $(s,\tau,u_*,l_\pm,\varepsilon)$.
+
+Set $l_\pm=1/2$. For each fixed index $n$ on the corresponding half the limiting fast time is $\tau+2n-eX_n$ by the chord lengths.
+The axial fast time tends to $Z_\pm(0)+2n$ by \eqref{axial-step}.
+On the tail their difference is $(r/\varepsilon)G_1$ at that index.
+The limiting ratio is one. The limiting $G_1$ tends to zero towards the corresponding infinity since it vanishes on the axis and the fiber contracts.
+Thus $Z_-(0)=\tau+e$ and $Z_+(0)=\tau-e$.
+We took the scale limit first. No estimate over infinitely many flights at positive scale enters this computation.
+Taylor expansion gives \eqref{offsets} for constant labels.
+For a label $l(u)$ substitute $l(u_*+\varepsilon Z)$ into the constant-label formula for $Z$.
+The right side has $Z$ derivative $O(\varepsilon^2)$, so implicit differentiation gives the same estimate.
+
+Write $\Pi_-,\Pi_+$ for the two central covectors. Pull their difference back to $(s,\tau)$:
+\[
+ \Delta=(\Pi_--\Pi_+)\,D_{s,\tau}(\theta_0,z_0).
+\]
+This expression evaluates the covectors on variations of the common impact, without differentiating the labels.
+The coordinate derivative is invertible, so $\Delta=0$ is precisely the reflection condition by \eqref{primitive}.
+
+\subsection{Differentiate a finite excursion first}
+Take constant labels $l_\pm=1/2+\varepsilon^j d_\pm$ with bounded $d_\pm$.
+We use $j=1$ at any phase and $j=2$ when $e'(u_*)=\omega(u_*)=0$.
+Write $[i]$ for the Taylor coefficient of degree $i$ in $\varepsilon$.
+For a finite list $Z$ of angles and fast times from $-N$ through $N$, let $S_\varepsilon(Z)$ sum the flight actions of \eqref{scaled}.
+Each flight depends smoothly on its endpoints near the frozen polygon.
+Indeed, at zero scale the derivative of final position with respect to initial velocity is the positive duration times the identity.
+The implicit function theorem applies for each fixed $N$.
+
+Let $Z^0$ be the frozen list. We claim that for $\xi=s,\tau$,
+\begin{equation}\label{finite-variation}
+ [j]\Delta_\xi=\lim_{N\to\infty}\partial_\xi\big([j]S_\varepsilon(Z^0)\big)
+ +(d_+-d_-)\partial_\xi\tau.
+\end{equation}
+The coefficient on the right holds the list fixed while varying the scale.
+The derivative then varies the frozen list. Only the derivative of this action coefficient needs to converge.
+
+\paragraph{Bounds on the tails.}
+For each fixed index use the actual half orbit to define the Taylor coefficients at zero.
+The local axial map in slow phase and scaled energy is the identity at zero scale, apart from the tip interchange.
+Its energy increment is $O(\varepsilon^3)$ by \eqref{axial-step}, in either time direction.
+Thus the axial energy coefficients through degree two stay constant along each half.
+All axial coefficients needed below grow at most polynomially in $|n|$.
+Indeed each step adds to a coefficient a polynomial in lower coefficients with bounded factors, by Taylor expansion about the identity map.
+Induction and summation give the assertion. Fast time uses one extra slow phase coefficient.
+
+In the contracting direction on either family, the scalar fiber map vanishes at zero fiber coordinate.
+Shrink the chart so that its fiber derivative has modulus at most $\lambda'<1$ by continuity at the frozen axis.
+The frozen fiber coordinate decays as $O((\lambda')^{|n|})$.
+Each higher coefficient satisfies a linear recurrence with multiplier bounded by $\lambda'$.
+Each forcing term contains a lower fiber coefficient or a pure parameter derivative of the map at the frozen fiber point.
+The latter vanishes at zero fiber coordinate and thus decays at the same rate.
+Summing the recurrence gives a polynomial times $(\lambda')^{|n|}$ by induction.
+These arguments also apply after central differentiation by counting the derivatives in the recurrence.
+By \eqref{physical-radius}, the scaled collision energy minus its axial value vanishes on the axis and is smooth in the scaled variables.
+Its coefficients obey the same decay bound. The remaining collision coordinates and covectors have at most polynomial growth at each required order.
+
+\paragraph{Why the first displacement vanishes for $j=2$.}
+At each fixed index the wall and \eqref{scaled} have no explicit linear term in the scale.
+The first variation therefore follows the frozen linearized map.
+The energy variation is constant on each half and tends to zero by the tail bounds, so it vanishes.
+At fixed unit speed the frozen map preserves area in angle and tangential momentum.
+Indeed the chord length has endpoint derivatives equal to the signed tangential momenta, and taking an exterior derivative gives area preservation.
+The determinant of the first variation in these coordinates and the polygon tangent $\partial_s$ is therefore constant on each half.
+It tends to zero because the tangent decays exponentially and the variation grows at most polynomially.
+At the central vertex the variation fixes the angle, whereas the tangent changes it.
+Hence the variation vanishes there and, by invertibility, along each half.
+The flight durations now have zero first variation, as does the prescribed central time.
+Thus $[1]Z=0$ for the actual list and $[1]\Delta=0$.
+
+\paragraph{The boundary sign.}
+Set $T_\xi=\partial_\xi Z^0$, $Z_j^*=[j]Z$, and use $[a]_{-N}^{N}=a_N-a_{-N}$ for endpoint differences.
+Apply the action derivative at the actual list to the fixed vector $T_\xi$.
+Stationarity at all interior vertices except the join gives
+\[
+ D S_\varepsilon(Z)T_\xi=\Delta_\xi+[\Pi T_\xi]_{-N}^{N}.
+\]
+At order $j$ the only displacement term on the left is $D^2S_0(Z^0)(Z_j^*,T_\xi)$, since all lower positive displacement orders vanish.
+Differentiate frozen stationarity $DS_0(Z^0)Z_j^*=[\Pi^0 Z_j^*]_{-N}^{N}$ with $Z_j^*$ held fixed.
+Symmetry of the Hessian gives
+\[
+ [j]\Delta_\xi=\partial_\xi([j]S_\varepsilon(Z^0))
+ +\big[(\partial_\xi\Pi^0)Z_j^*-([j]\Pi)T_\xi\big]_{-N}^{N}.
+\]
+Here $[j]\Pi$ includes the endpoint displacement.
+The frozen energy is constant and the frozen tangential momentum decays exponentially with its derivatives.
+Thus the first product tends to zero. The angle component of $T_\xi$ decays exponentially and its time component tends to $\partial_\xi\tau$.
+The time component of $[j]\Pi$ tends to $-d_\pm$ at the corresponding end.
+This proves \eqref{finite-variation}, including one further central derivative by the same estimates.
+For a stationary wall, direct subtraction of the negative energies gives the same positive sign for a higher future label.
+The central covectors do not depend on the truncation length. Their smoothness gives a uniform $C^1$ Taylor remainder of order $\varepsilon^{j+1}$ without any uniform remainder estimate for the long flights.
+
+\subsection{The two action coefficients}
+Evaluate the slow functions and their derivatives at $u_*$. Put
+\[
+ W_n=\frac{eY_n^2}{1-e^2X_n^2},\qquad A_n=\det(q_n,q_{n+1}),\qquad
+ m_n=\tfrac12(z_n+z_{n+1}).
+\]
+With sums over all integers, define
+\begin{align}
+ P_1&=-2e'\sum_n W_n z_n+\omega\sum_n A_n,\label{first-action}\\
+ P_2&=-e''\sum_n W_n z_n^2+\omega'\sum_n A_n m_n
+ -\tfrac12 g\cdot\sum_n\ell_n(q_n+q_{n+1}).\label{second-action}
+\end{align}
+Use $P_2$ only when $e'=\omega=0$. In the respective cases we obtain
+\begin{equation}\label{local-split}
+ \varepsilon^{-j}\Delta=dP_j+(d_+-d_-)\,d\tau+O_{C^1}(\varepsilon),
+\end{equation}
+where the differential acts on $(s,\tau)$ alone.
+
+To evaluate \eqref{finite-variation}, keep the angles and flight times fixed.
+At degree $j$ the path variation in the kinetic action contributes only endpoint terms by stationarity.
+Indeed, for $j=2$ the first path variation solves the free linear equation with zero endpoint data and thus vanishes.
+At a vertex $q=(x,y)=q_n$, the incoming velocity minus the outgoing velocity is the sum of unit vectors from the two foci.
+Its vertical component is $2y/(1-e^2x^2)$. At fixed angle, $\partial_e q=(0,-ey/(1-e^2))$.
+The scalar product is $-2W_n$. The eccentricity coefficients are $e'z_n$ and $e''z_n^2/2$, respectively.
+The two outer endpoint contributions vanish in the limit because $y$ decays exponentially even after two $s$ derivatives.
+
+On a straight flight, $q_z\cdot Jq=\det(q,q_z)=A_n/\ell_n$.
+Integrating against $\omega$ or $\omega'z$ gives the displayed rotation terms with positive sign.
+When $\omega(u_*)=0$, the square of the rotation velocity starts at degree four.
+The average position on the flight is $(q_n+q_{n+1})/2$, which gives the linear potential term.
+
+The quadratic potential requires care because its action need not converge.
+Cut each chord at its focus. Pair the pieces that meet at each interior vertex $q=(x,y)$.
+Their lengths are $1\mp ex$ for the foci $(\pm e,0)$.
+Linear interpolation gives the respective means of squared radius as $(|q|^2+e^2\pm ex)/3$.
+Thus the integral over the pair is
+\[
+ \tfrac23(|q|^2+e^2-e^2x^2)=\tfrac23
+\]
+by the ellipse equation. The two unpaired pieces have no $\tau$ dependence and their first two $s$ derivatives tend to zero.
+Hence the differential discards the entire quadratic contribution before we pass to the limit.
+In the other terms, $W_n$, $A_n$ and $q_n+q_{n+1}$ decay exponentially with two derivatives by \eqref{focal}.
+The remaining factors grow at most polynomially on compact parameter sets. This justifies both differentiations, including the mixed derivative, and proves \eqref{local-split}.
+
+\paragraph{Labels that depend on the projected time.}
+On either half replace the constant $l_0=1/2+\varepsilon^j d_\pm$ by $l=l_0+r(Z_\pm)$.
+Assume $\|r\|_{C^1}=o(\varepsilon^j)$ on a window containing the projected times with a fixed margin.
+Since $\partial_l Z_\pm$ is bounded, the right side contracts a small fixed interval about $l_0$ into itself.
+At the fixed point,
+\[
+ \partial_\xi l=\frac{r'(Z_\pm)\partial_\xi Z_\pm}{1-r'(Z_\pm)\partial_l Z_\pm}
+ =o(\varepsilon^j),
+\]
+where the numerator uses the partial derivative at fixed label.
+Bounded mixed derivatives of the central covectors now give a change of $o(\varepsilon^j)$ in $C^1$ before rescaling.
+Thus \eqref{local-split} holds with remainder $o_{C^1}(1)$ for these labels.
+
+\section{A positive gain at a turning point}
+\subsection{When the angular velocity vanishes}
+Suppose $e'=\omega=0$ and write $\alpha=e''\ne0$, $\beta=\omega'$ at $u_*$.
+We need a positive difference between the future and past labels, not just a zero of the splitting.
+
+\begin{lemma}\label{turn-gain}
+For some signs $\sigma,\rho$ and some $d>0$, the function $P_2+d\tau$ has a nondegenerate critical point.
+\end{lemma}
+\begin{proof}
+Since $\tanh(h/2)=e$, the addition formula gives
+\[
+ 2W_n=\tanh(s+nh+h/2)-\tanh(s+nh-h/2).
+\]
+Thus $\sum_n W_n=1$ by telescoping. Define
+\begin{align*}
+ m&=\sum_n W_n U_n, & k&=\sum_n W_n U_n^2,\\
+ \mathcal A&=\sum_n A_n, & \mathcal D&=\sum_n A_n(U_n+U_{n+1})/2.
+\end{align*}
+Let $\mathcal G$ denote the last term of \eqref{second-action}. Completing the square gives
+\begin{align*}
+ P_2&=-\alpha(\tau+M)^2+D,\qquad M=m-\frac{\beta}{2\alpha}\mathcal A,\\
+ D&=-\alpha(k-m^2)+\beta(\mathcal D-m\mathcal A)
+ +\frac{\beta^2}{4\alpha}\mathcal A^2+\mathcal G.
+\end{align*}
+We first show that $D$ is nonconstant for at least one sign pair.
+
+\paragraph{A pole in the polygon parameter.}
+Only $s$ becomes complex. All derivatives of the motion remain fixed real numbers.
+On compact sets the tails of $Y_n$ decay as $O(e^{-|n|h})$ and $X_n$ approaches $\pm1$ at twice that exponential rate.
+Thus $1-e^2X_n^2$ stays away from zero in the tails.
+The alternating signs cancel the limiting axial positions in $q_n+q_{n+1}$.
+All series therefore converge normally off a locally finite set of poles, even with the polynomial factors in $n$.
+The complement is connected, so a pole rules out constancy on the real line.
+
+Put $\zeta=s-i\pi/2$. For $n\ne0$, $X_n$ tends to $\coth(nh)$ and $|e\coth(nh)|<1$ since $|nh|>h/2$.
+At the remaining vertex, $X_0=\coth\zeta$ and $Y_0=-i/\sinh\zeta$.
+Consequently $W_0\to1/e$ and $\zeta U_0\to-e$, whence
+\[
+ \zeta m\to-1,\qquad \zeta^2 k\to e,\qquad
+ \zeta^2(k-m^2)\to e-1\ne0.
+\]
+Average $D$ over simultaneous reversal of both signs. This removes $\mathcal G$ and preserves all other terms.
+If $\beta=0$, the average has a double pole, as required.
+
+If $\beta\ne0$, subtract the average for $\sigma\rho=-1$ from that for $\sigma\rho=1$.
+The difference is $2\beta(\mathcal D-m\mathcal A)$ evaluated at positive sign product.
+Indeed, subtracting the hyperbolic sines over the common product of cosines gives
+\[
+ A_n=\sigma\rho b(X_{n+1}Y_n-X_nY_{n+1})
+ =\sigma\rho be(Y_n+Y_{n+1}).
+\]
+Only $A_{-1}$ and $A_0$ have poles here. Each has residue $-ibe$ for positive sign product.
+In $\mathcal D$ each carries the factor $U_0/2$ plus a regular term. Hence
+\[
+ \lim_{\zeta\to0}\zeta^2(\mathcal D-m\mathcal A)=(1-e/2)(-2ibe)\ne0.
+\]
+This proves the required nonconstancy for arbitrary center acceleration.
+
+\paragraph{Choose the sign of the gain.}
+Fix a pair with $D$ nonconstant. Under $s\mapsto s+2h$, the vertices reindex by two and $U_n$ becomes $U_{n+2}-4$.
+Thus $M(s+2h)=M(s)-4$ and $D(s+2h)=D(s)$.
+On any interval where $M'\ne0$, put $f=D'/M'$, with primes now denoting $s$ derivatives.
+Such an interval exists by the shift of $M$.
+If $f$ were constant there, analyticity would give $D'=cM'$ on the whole real line.
+Integration over $2h$ forces $c=0$, a contradiction. Choose a point where both $f$ and $f'$ are nonzero.
+
+Replacing $(s,\sigma,\rho)$ by $(-s,-\sigma,\rho)$ sends $q_n$ to $q_{-n}$ and $U_n$ to $-U_{-n}$.
+Each edge reverses orientation and its midpoint time at $\tau=0$ changes sign.
+Thus $m,\mathcal A$ change sign while $k,\mathcal D,\mathcal G$ stay fixed.
+The new functions satisfy $\widetilde M(-s)=-M(s)$ and $\widetilde D(-s)=D(s)$.
+Hence $\widetilde f(-s)=-f(s)$ and $\widetilde f'(-s)=f'(s)$.
+Choose the branch with $d=f(s)>0$.
+
+The $\tau$ equation gives $\tau=d/(2\alpha)-M(s)$.
+The remaining equation is $D'-dM'=0$, whose derivative at the chosen point is $M'f'\ne0$.
+In the coordinates $(s,\tau+M(s))$ the Hessian is diagonal there, with determinant $-2\alpha M'f'\ne0$.
+\end{proof}
+
+By \eqref{local-split}, the simple zero persists for small scales and label differences near $d$.
+Indeed, use the limiting gradient as coordinates on a closed ball about zero.
+In these coordinates the scaled splitting is the identity plus a perturbation with derivative norm below $1/2$ and value at zero below half the radius.
+The negative perturbation contracts the ball into itself. Its fixed point gives a transverse zero, also for the variable labels above.
+
+\subsection{When the angular velocity does not vanish}
+Suppose $e'(u_c)=0$, $e''(u_c)\ne0$ and $\omega(u_c)\ne0$.
+At degree one the time derivative of the action is independent of both central coordinates.
+We therefore prescribe the incoming axial phase $u$ and solve for the outgoing energy instead.
+
+\begin{lemma}\label{rotation-gain}
+There is a closed interval $I$ of positive length on the side of $u_c$ where $e'>0$.
+For either incoming tip, each $u\in I$ and each sufficiently large $R$, a connecting orbit has incoming axial data $(u,R^2/2)$ at index zero.
+Its outgoing axial data at the same index satisfy
+\[
+ u_+=u-2e(u)/R+O(R^{-2}),\qquad
+ \sqrt{2E_+}=R+2e'(u)+O(R^{-1}),
+\]
+where $E_+$ denotes the outgoing axial energy. The gain in this speed parameter is uniformly positive.
+\end{lemma}
+\begin{proof}
+Take $u_*=u$, $\varepsilon=1/R$, $l_-=1/2$ and $l_+=1/2+\varepsilon d$.
+By \eqref{offsets} and \eqref{local-split}, the equations $Z_-=0$, $\Delta_\tau/\varepsilon=0$, $\Delta_s/\varepsilon=0$ have limiting left sides
+\[
+ \tau+e(u),\qquad d-2e'(u),\qquad
+ H(s,u)=-2e'(u)\partial_s m+\omega(u)\partial_s\mathcal A.
+\]
+Here $m$ and $\mathcal A$ use the eccentricity at $u$. The quotients extend smoothly to the order needed for one differentiation in all variables.
+Indeed the numerators vanish at zero scale for every parameter, so integration of the scale derivative gives the extension.
+
+At $u_c$ only the area term remains in $H$. The edge formula above gives
+\[
+ \mathcal A=2\sigma\rho be\,B(s),\qquad B(s)=\sum_n\frac1{\cosh(s+nh)}.
+\]
+This even function $B$ satisfies $B''(0)<0$. To see this, unfold its Fourier coefficient at $\xi=2\pi j/h$:
+\[
+ \widehat B_j=\frac1h\int_{\mathbb R}\frac{e^{-i\xi x}}{\cosh x}\,dx
+ =\frac{\pi}{h\cosh(\pi\xi/2)}.
+\]
+Indeed, shift the contour up by $i\pi$. The vertical integrals vanish by exponential decay.
+The reversed top integral equals $e^{\pi\xi}$ times the bottom integral, and the pole at $i\pi/2$ contributes $2\pi e^{\pi\xi/2}$ to their sum.
+The coefficients decay exponentially. Twice differentiating the Fourier series at zero gives a strictly negative sum.
+
+Thus $H(0,u_c)=0$ and $H_s(0,u_c)\ne0$.
+The limiting Jacobian in $(\tau,d,s)$ is diagonal with entries $1,1,H_s$.
+The implicit function theorem continues the root in $(u,\varepsilon)$ near $(u_c,0)$.
+Choose a compact subinterval $I$ there with $\min_I e'>0$, possible because $e''(u_c)\ne0$.
+Simultaneously reversing both signs exchanges the incoming tips and preserves the limiting system. Take the same interval for both branches.
+
+Uniformly on $I$, $\tau=-e(u)+O(\varepsilon)$ and $d=2e'(u)+O(\varepsilon)$.
+Substitution in $u_+=u+\varepsilon Z_+$ and $2E_+=R^2+2dR$ gives the assertions.
+\end{proof}
+
+The phase difference compares two projected states at the same index. It is not a negative flight time.
+To repeat the gain we must control how a family of initial conditions passes from one excursion to the next.
+
+\section{Repeating the gain during rotation}
+\subsection{Recovering a whole interval after a wait}
+Write $R=1/r$ for the axial speed parameter at the start of a wait and $\eta=1/R$.
+Use base coordinates $c=(u,r/\eta)$ in \eqref{product}, retaining the tip as a discrete label.
+The coefficient of $xy$ remains bounded in $C^1$ after this change.
+Indeed, at $r=0$ the entire chart lies in the invariant slice $r_{\rm hit}=0$ by \eqref{physical-radius}.
+Thus the radial component $G_r$ of $G$ vanishes there for $xy\ne0$, and hence everywhere on the slice by continuity.
+Writing $v=r/\eta$, we have
+\[
+ \eta^{-1}G_r(u,\eta v,x,y)=v\int_0^1\partial_r G_r(u,t\eta v,x,y)\,dt.
+\]
+This gives the bound on every fixed bounded band.
+Fix a constant $D>0$ and choose $\lambda<q<1$.
+For a small fixed $a_0>0$ consider closed arcs
+\begin{equation}\label{restart-arc}
+ \begin{gathered}
+ (c(y),X(y),y),\qquad |y|\le\eta^5,\\
+ |X(0)|<a_0/2,\qquad \max(\|c'\|,|X'|)\le\eta^{-2}.
+ \end{gathered}
+\end{equation}
+The radius at $c(0)$ is $\eta$ before rescaling.
+For $A_0\log R\le n\le DR$, a subarc maps in $n$ hits to
+\begin{equation}\label{wait-arc}
+ (f^n(c(0)),0,t)+o_{C^1}(\eta^8),\qquad |t|\le a_0/2,
+\end{equation}
+with last coordinate exactly $t$. Here $A_0$ is sufficiently large and $f$ uses the rescaled base coordinates.
+
+To prove this, prescribe $y_n=t$ and use arrays with
+\[
+ |x_i|\le a_0 q^i,\qquad |y_i|\le a_0 q^{n-i},\qquad 0\le i\le n.
+\]
+Use the maximum norm after dividing by the respective powers of $q$.
+Given the normals, compute $c_0=c(y_0)$ and propagate the bases forward by \eqref{product}.
+Choose $A_0$ so $a_0 q^n<\eta^5$. By \eqref{axial-step}, the reference orbit has radius $\eta+O_D(\eta^3)$ and $\|Df\|\le1+C\eta$ on the band.
+The product term has size at most $Ca_0^2q^n$ at each step.
+Hence the base errors and the operator norm of the base array derivative are bounded by
+\[
+ E_n=C_D(\eta^{-2}+n)q^n.
+\]
+Indeed, the initial variation costs at most $\eta^{-2}q^n$ per unit input.
+Differentiating either normal factor in $xyG$ costs $O(a_0q^n)$ and the base multiplier is at most $1+C\eta+Ca_0^2q^n$.
+Its products stay bounded since $n\eta\le D$ and $nq^n$ is bounded.
+The same estimates up to a first exit keep the bases inside the band.
+
+Update the array simultaneously by
+\[
+ x_0\gets X(y_0),\quad y_n\gets t,\quad
+ x_{i+1}\gets x_i A(c_i,x_i,y_i),\quad y_i\gets y_{i+1}/B(c_i,x_i,y_i).
+\]
+The endpoint rows preserve the box since $\eta^{-2}q^n=o(1)$. The interior rows do so since $\lambda<q$.
+Their weighted derivative norms are at most $\lambda/q+Ca_0(1+E_n)/q$ by the product rule.
+The first row costs at most $\eta^{-2}q^n$.
+Choose $a_0$ small and then $A_0$ large enough that $E_n=o(\eta^8)$.
+The update contracts uniformly. The fixed array has bounded weighted derivative in $t$ by the geometric series for the inverse linearized equation.
+This proves \eqref{wait-arc} since $x_n$ and its derivative are $O(q^n)$.
+Distinct terminal values give distinct initial points by determinism. Thus each closed terminal subinterval pulls back to a compact subarc.
+
+\subsection{Crossing the future surface}
+Choose a fixed even $L$ so that the connections of Lemma~\ref{rotation-gain} lie at $|y|<a_0/4$ at index $-L$ and $|x|<a_0/4$ at $L$.
+This follows first for the compact frozen family by exponential convergence and then for small scales by continuity.
+Require the predicted landing phase of $f^n(c(0))$ to lie in a fixed closed interval inside $I$.
+Transport this base $L$ hits forward to define the incoming axial phase $u$ and reciprocal speed $\varepsilon$ at index zero.
+Then $u\in I$ and $\varepsilon/\eta\to1$ by \eqref{axial-step}.
+
+First use the exact line $(f^n(c(0)),0,t)$ in \eqref{wait-arc}.
+Its central angle determines $s$ with $|ds/dt|$ bounded above and away from zero near the connection.
+At zero scale the fixed continuation is invertible on the polygon tangent and $|\theta_s|=1/\cosh s$. Compactness preserves the bounds.
+At the central hit use angle, slow time, scaled angular momentum $p_t=\pi\cdot Q_\theta$ and scaled collision energy $l_{\rm hit}$.
+The future family is a graph $p_t=P_f(\theta,u_{\rm hit},l_{\rm hit})$ with bounded first derivatives.
+Indeed, at zero scale the angle varies regularly along the fiber, the hit phase equals the base phase, and the hit energy equals the base energy.
+The inverse function theorem in slow coordinates gives uniform bounds without division by a fast time window.
+
+Solve the first two equations of Lemma~\ref{rotation-gain} for $(\tau,d)$ along the incoming line.
+Their limiting Jacobian in these variables is the identity. The second equation matches hit energies since $\partial_\tau\theta=0$ and $\partial_\tau z_0=1$.
+Thus the time term drops out of the remaining equation:
+\[
+ \theta_s(p_t-P_f)=\varepsilon\big(H(s,u)+o_{C^1}(1)\big).
+\]
+This derivative includes the variation of the future label because the limiting $H$ is independent of $(\tau,d)$.
+At the zero, $|H_s|$ is bounded below, so $|d(p_t-P_f)/dt|\ge c_*\eta$ for some $c_*>0$.
+Transport $p_t-P_f$ to the exit by the inverse $L$ hits. It vanishes on the entire local face $y_{\rm new}=0$.
+Its differential there is a bounded multiple of $dy_{\rm new}$ by the fixed continuation bounds.
+Consequently $|dy_{\rm new}/dt|\ge c_1\eta$ at the crossing for some $c_1>0$.
+
+\paragraph{Restore the arc.}
+In band coordinates, the second derivatives of the fixed excursion are uniformly bounded.
+On an interval of radius $c_2\eta$ about the ideal root, the derivative retains its sign and at least half its lower bound for small fixed $c_2$.
+Replacing the line by \eqref{wait-arc} changes the image by $o_{C^1}(\eta^8)$.
+The new root lies within $o(\eta^7)$ of the old one and the range contains $[-c_3\eta^2,c_3\eta^2]$ for some $c_3>0$.
+At the root the phase error is $o(\eta^7)$ and the speed error is $o(\eta^6)$ since conversion from band radius costs $O(\eta^{-1})$.
+
+The axial wait changes speed by $O_D(\eta)$ by \eqref{axial-step}.
+Thus Lemma~\ref{rotation-gain} gives fixed constants $0<g_0<G_0$ with $g_0\le R_{\rm new}-R\le G_0$.
+The new base phase differs from the predicted landing by $O(\eta)$.
+Set $\eta'=1/R_{\rm new}$. Since $\eta'/\eta\to1$, retain the closed subarc $|y_{\rm new}|\le(\eta')^5$.
+Its slopes are $O(\eta^{-1})$ by division by the crossing derivative, also after rescaling the base radius.
+This restores \eqref{restart-arc}, including the stable coordinate bound by the strict exit margin.
+Throughout this step all speeds are comparable to $R$ and flight durations to $1/R$ by the band estimates and compact transverse continuation.
+
+\subsection{One orbit through all periods}
+Let $P$ be a period in the $u$ clock. Choose $[a_1,a_2]$ strictly inside $I$ with length less than $P/2$.
+Use its translates as landing intervals. Fix $D>4(P+1)$ before choosing the arc constants.
+Start with a straight arc at phase $a_1$ and arbitrarily large axial speed parameter.
+
+At the start of a cycle let the parameter be $S$ and the base phase be within $O(1/S)$ of the translated left endpoint.
+Make $N=\lfloor\delta S/\log S\rfloor$ steps with waits $\lceil A_0\log R\rceil$, where $R$ is the current parameter.
+The upper gain bound keeps $S\le R\le S+G_0N\le2S$.
+By \eqref{axial-step} the predicted phase advance per wait lies between positive constant multiples of $(\log S)/S$.
+The restart error is only $O(1/S)$. Thus the first landing clears the left endpoint and all subsequent advances are positive.
+Choose $\delta>0$ small enough that the total advance is less than half the interval length.
+These bounds apply inductively up to each next landing, so every step is admissible.
+
+Now wait until the predicted phase first reaches the next translated left endpoint.
+The remaining phase distance lies between $P/2$ and $2P$ for large $S$.
+Each axial hit advances the phase by between $1/R$ and $3/R$, so this wait lies in the permitted range.
+The overshoot and restart error are $O(1/R)$, restoring the starting condition.
+Each cycle takes laboratory time bounded above and below by positive constants, by the flight duration bounds and the long wait.
+
+Write $S_j$ for successive starting parameters. The lower gain bound gives
+\[
+ S_{j+1}\ge S_j(1+c/\log S_j)
+\]
+for some $c>0$. Hence $(\log S_j)^2$ increases by at least a fixed positive amount per cycle.
+Each retained arc pulls back to a nonempty compact subarc of its predecessor.
+Their nested pullbacks to the initial arc have a common point. Its orbit follows every step, with transverse hits and no finite accumulation.
+During cycle $j$ its laboratory speed is at least a fixed multiple of $S_j$.
+Since elapsed time is $O(j+1)$, this gives $|v(t)|\ge\exp(C\sqrt t)$ for all sufficiently large $t$ and some $C>0$.
+This proves the stronger bound in Theorem~\ref{turn}.
+
+\section{Long waits near the major axis}
+When the angular velocity vanishes at the turning point, Lemma~\ref{turn-gain} gives a gain in energy rather than speed.
+We must return to a phase interval of width $O(1/R)$. We use the dependence of flight time on energy to arrange this return.
+
+\subsection{An action coordinate for both tips}
+Fix $L=1/(2\varepsilon^2)$. We work on bounded intervals of $E-L$ on the axial surface.
+Write $p$ for the momentum conjugate to the wall angle $\theta$ there.
+The angle differs from the tip angle by $O(r)$ and $rp$ vanishes at $r=0$.
+Smooth division therefore extends $p$ to the boundary. Put
+\[
+ K(u,r)=\int_0^r p(u,s)\theta_r(u,s)\,ds,\qquad
+ I=E-p\theta_u+K_u.
+\]
+Then $p\,d\theta-E\,du-dK=-I\,du$.
+Since $\theta_u=O(r)$, we have $I=E+O(r)$ and $I_r=-r^{-3}+O(1)$.
+Thus $w=I-L$ is a coordinate. The two-hit return preserves $-w\,du$ up to an exact differential by the flight action formula.
+Indeed, replacing $I$ by $w$ adds $L(du_1-du)=d\big(L(u_1-u)\big)$ to the primitive difference.
+The lifted phase increment $u_1-u$ is periodic, so this differential is exact on the cylinder.
+
+Solving for the radius gives $r=\varepsilon-\varepsilon^3w+O(\varepsilon^4)$.
+After multiplying the defining equation by $\varepsilon^2$, its derivative in $r/\varepsilon$ at the limiting root is $-1$.
+By \eqref{axial-step}, the return takes the form
+\[
+ u_1=u+c\varepsilon+\varepsilon^3(f_3(u)-cw)+O(\varepsilon^4),\qquad
+ w_1=w+O(\varepsilon),\qquad c=4.
+\]
+The first hit changes $r$ by $O(r^4)$, too little to affect the cubic coefficient of the second flight.
+The energy increment extends smoothly to any required finite order since $r_1-r$ is divisible by $r^4$.
+Here and below choose the original chart regularity sufficiently high for the finite expansion and two further derivatives.
+
+For a fixed center and fixed axes with constant eccentricity, the transformed potential is radial and the axial sections are invariant.
+In that case we can instead use one hit followed by central reflection, with $c=2$.
+Reflection adds $\pi$ to $\theta$ and preserves the primitive. This choice gives identical coordinates at the two tips.
+
+\subsection{Eliminating the phase dependence to finite order}
+Fix an integer $N\ge4$. We construct coordinates $(v,J)$ in which the two-hit map is
+\begin{equation}\label{axial-twist}
+ (v,J)\longmapsto(v+\Omega_\varepsilon(J),J)+O_{C^1}(\varepsilon^{N+1}),\qquad
+ \Omega_\varepsilon'(J)=-4\varepsilon^3+O(\varepsilon^4),
+\end{equation}
+with $\Omega_\varepsilon(0)=4\varepsilon+O(\varepsilon^3)$.
+For $c=2$ we normalize the single hit first and square it only at the end.
+
+Write $b_1$ for the first vertical coefficient. The determinant equation at degree one gives $\partial_w b_1=0$.
+Integrating the primitive difference around a horizontal circle gives $\int b_1\,du=0$.
+Choose the periodic zero-mean solution of $cB_0'=b_1$.
+The shear $w=J+B_0(u)$ is exact since $B_0$ has mean zero.
+Subtracting $B_0(u_1)-B_0(u)$ removes the first vertical coefficient.
+The same argument at degree two gives a shear $\varepsilon B_1(u)$.
+Both preserve the cubic coefficient $-c$ of the action in the angle increment.
+Start on a fixed interval wide enough for the bounded first shear. All later changes tend to zero.
+
+Suppose the lower orders through degree $j-1$, $3\le j\le N$, are angle translations depending only on $J$.
+Write $(a_j,b_j)$ for the degree $j$ term in the current coordinates $(u,J)$.
+The determinant and the horizontal primitive integral give
+\[
+ \partial_u a_j+\partial_J b_j=0,\qquad \int b_j\,du=0.
+\]
+Indeed, the lower translation has action derivative $O(\varepsilon^3)$ and $J\int\partial_u a_j\,du=0$.
+Integrate $-b_j$ in $u$ and choose the integration function of $J$ to match $a_j$ at $u=0$.
+This gives a periodic $H$ with $(H_J,-H_u)=(a_j,b_j)$.
+Let brackets denote phase average. Choose periodic $G$ with $cG_u=H-\langle H\rangle$.
+Express old coordinates as the time $\varepsilon^{j-1}$ flow of $X=(G_J,-G_u)$ applied to new coordinates.
+This flow is exact since the Lie derivative of $-J\,du$ is $d(G-JG_J)$.
+The conjugation subtracts $c\partial_u X$ at degree $j$: the inverse displacement evaluates $X$ at a phase advanced by $c\varepsilon$.
+Quadratic flow terms start at degree $2j-2>j$.
+Only $(\langle a_j\rangle,0)$ remains. This proves \eqref{axial-twist} by finite induction.
+
+The resulting coordinates satisfy
+\begin{equation}\label{axial-label}
+ v=u+O(\varepsilon^2),\qquad E=L+J+B_0(u)+O(\varepsilon)
+\end{equation}
+with one derivative, expressing energy at fixed $u$.
+For $c=4$ the two tips have the same $B_0$.
+Indeed write the single-hit energy changes as $r b_\pm(u)+O(r^2)$.
+Either order gives first coefficient $b_++b_-$, since $I-E=O(r)$ changes by $O(r^2)$ on return to the same tip.
+Thus an extra odd hit changes both $J$ and $v$ by $O(\varepsilon)$.
+For $c=2$ the action error is already $O(\varepsilon^{N+1})$ on each hit.
+Finally, on bounded action intervals $r/\varepsilon=1+O(\varepsilon^2)$.
+Converting band coordinates to $(v,J)$ costs at most $O(\varepsilon^{-2})$ in first derivative, from differentiating $E=1/(2r^2)$.
+
+\subsection{Joining all excursions at once}\label{join-all}
+We give the argument for energy gains of size $d\varepsilon^m$, where $d>0$ and $m\ge0$ is an integer.
+For the turning point we take $m=0$. For $m>0$ we require the single-hit action estimate from the centrally symmetric case above.
+Choose $N>2m+10$ in \eqref{axial-twist}. Set
+\[
+ R_i=\sqrt{2L_i},\qquad \varepsilon_i=1/R_i,\qquad L_{i+1}=L_i+d\varepsilon_i^m.
+\]
+The outgoing end of piece $i$ and the incoming end of piece $i+1$ use the same band, centered at $L_{i+1}$.
+
+\paragraph{Data for one excursion.}
+We require two continuous families of half excursions of fixed length meeting at the same central position and time.
+Their remaining matching equation in a closed square $\|h_i\|_\infty\le r_0$ must have the form
+\begin{equation}\label{join-square}
+ h_i+F_i=0,\qquad \|F_i\|_\infty\le C(|w_i^-|+|w_i^+|)+o(1).
+\end{equation}
+At the left and right ends prescribe respectively
+\[
+ (J,x)=(\varepsilon_i^m w_i^-,\xi_i),\qquad
+ (J,y)=(\varepsilon_{i+1}^m w_i^+,\upsilon_i),\qquad
+ |\xi_i|,|\upsilon_i|\le\varepsilon_i^{m+10}.
+\]
+The other normal coordinates must lie within a fixed radius $b_0$ inside the product chart.
+Require opposite tips in the same order for every piece, $v=u_*+O(\varepsilon_i)$ at both ends, and compact transverse frozen limits with positive flight lengths.
+All estimates hold uniformly for small bounded labels.
+
+For $m=0$ these data follow from Lemma~\ref{turn-gain}.
+Take $h_i$ to be the gradient of $P_2+d\tau$ on a local inverse chart about its simple zero.
+Choose a fixed even number of flights on each side so the frozen tails lie strictly inside the normal bounds.
+The factor $(-1)^n$ in \eqref{focal} and the opposite limits of $X_n$ give opposite tips.
+First set $\xi_i=\upsilon_i=0$. Transport the axial labels to index zero by these even iterates.
+By \eqref{axial-twist} the action changes by $O(\varepsilon_i^{N+1})$ with one slow derivative.
+At the projected times $u_*+O(\varepsilon_i)$, \eqref{axial-label} gives the two axial energies
+\[
+ L_i+w_i^-+B_0(u_*)+O(\varepsilon_i),\qquad
+ L_i+d+w_i^++B_0(u_*)+O(\varepsilon_i).
+\]
+The errors retain their order under one fast time derivative. Multiply both labels by $\varepsilon_i^2$.
+The common correction cancels in \eqref{local-split}, so the perturbation of the gradient is $(0,w_i^+-w_i^-)+o(1)$.
+
+For nonzero normal inputs solve for the free endpoint phase and normal coordinate at the prescribed central angle and slow time.
+At fixed action the band radius has phase derivative $O(\varepsilon_i^2)$ by \eqref{axial-label}.
+Thus the limiting projection is triangular: the phase stays fixed and the fiber projects regularly to the central angle.
+The inverse function theorem gives bounded derivatives in slow coordinates on both halves.
+The inputs therefore change the scaled central covectors by $O(\varepsilon_i^{10})$, still negligible after division by $\varepsilon_i^2$.
+This proves \eqref{join-square} and preserves all strict margins.
+
+\paragraph{The wait length.}
+For a chain of $k$ pieces take $w_1^-=w_k^+=\xi_1=\upsilon_k=0$.
+In each gap use $w_i^+=\lambda_i$ and $w_{i+1}^-=\lambda_i+\delta_i$, with $|\lambda_i|,|\delta_i|\le a_0$.
+Choose $a_0$ small enough for all labels and $3Ca_0<r_0/2$.
+Write $\varepsilon=\varepsilon_{i+1}$ in this gap.
+Use $M=1+2n$ hits to exchange tips. Use the translation $\Omega_\varepsilon$ of the arrival tip for all $n$ pairs after the first hit.
+Starting at $\lceil A\varepsilon^{-m-2}\rceil$, increase $n$ until
+\[
+ 0\le n\Omega_\varepsilon(0)-BP\le5\varepsilon
+\]
+for an integer $B$ and the oriented phase period $P=\mathcal T$. This takes $O(1/\varepsilon)$ extra steps by \eqref{axial-twist}.
+Fix these integers independently of the box variables and chain length.
+
+On the axial orbit from the right base, write $v_1$ for the lifted phase after the first hit.
+The action then equals $\varepsilon^m(\lambda_i+o(1))$ by the odd-hit estimate.
+Its subsequent drift is $O(n\varepsilon^{N+1})=o(\varepsilon^m)$, so the orbit stays inside the larger action interval.
+Summing \eqref{axial-twist} gives the terminal phase
+\[
+ v_1+n\Omega_\varepsilon(0)-4A\varepsilon\lambda_i+o(\varepsilon).
+\]
+Indeed $n\varepsilon^{m+3}=A\varepsilon+O(\varepsilon^{m+2})$ and the accumulated direct remainder is $o(\varepsilon)$.
+Let $D$ be the maximum deviation from $\varepsilon^m\lambda_i$ at the starts of the pairs.
+The first hit contributes $O(\varepsilon)$ for $m=0$ and $O(\varepsilon^{N+1})$ for $m>0$.
+Including the subsequent drift gives $D=o(\varepsilon^m)$.
+Replacing all actions in the translation sum by $\varepsilon^m\lambda_i$ therefore costs at most $5n\varepsilon^3D=o(\varepsilon)$.
+
+\paragraph{A single finite product of boxes.}
+Include all normal coordinates of every gap as variables, with $\lambda<q<1$ and
+\[
+ |x_j|\le b_0q^j,\qquad |y_j|\le b_0q^{M-j},\qquad 0\le j\le M.
+\]
+Compute the bases from the right base of piece $i$ by the first equation of \eqref{product} in coordinates $(u,r/\varepsilon)$.
+The normal variables need not solve their equations yet.
+On compatible lifts the base error relative to the axial orbit is at most
+\[
+ C\varepsilon^{-1} b_0^2 Mq^M\exp(C\varepsilon M).
+\]
+Indeed $|x_jy_j|\le b_0^2q^M$ even before imposing the recurrences.
+Rescaling the radial component of $G$ costs at most $\varepsilon^{-1}$ and the base derivative is at most $1+C\varepsilon$.
+Iterate this estimate up to and including a possible first exit from $1/2<r/\varepsilon<3/2$.
+Since $q\exp(C\varepsilon)<\sqrt q$ for small $\varepsilon$, the error beats every power of $\varepsilon$.
+The axial orbit has $r/\varepsilon=1+O(\varepsilon^2)$, so no exit occurs.
+The error also fits inside the action chart: the axial actions stay a fixed distance from its boundary and conversion costs $O(\varepsilon^{-2})$.
+Thus both terminal estimates hold on the entire box.
+
+Update $x_0$ to the right $x$ of piece $i$ and $y_M$ to the left $y$ of piece $i+1$.
+Use $x_{j+1}\gets x_j A_j$ and $y_j\gets y_{j+1}/B_j$, evaluating the factors of \eqref{product} at the input variables and computed bases.
+These updates fit since $\lambda<q$. Set $\upsilon_i\gets y_0$ and $\xi_{i+1}\gets x_M$ from the input arrays.
+Both fit since $b_0q^M$ is smaller than either prescribed power.
+
+Set $h_i\gets-F_i$. Write $(v_{\rm end},J_{\rm end})$ for the computed terminal base and $v_L$ for the next left phase near $u_*$.
+Use the updates
+\[
+ \delta_i\gets J_{\rm end}/\varepsilon^m-\lambda_i,\qquad
+ \lambda_i\gets\lambda_i+\frac{v_{\rm end}-BP-v_L}{4A\varepsilon}.
+\]
+The first output is $o(1)$. The twist cancels the explicit $\lambda_i$ in the second output.
+Its modulus is at most $(C_0+o(1))/(4A)$, where $C_0$ bounds $5+|v_1-v_L|/\varepsilon$ independently of $A$.
+Choose $4Aa_0>C_0+1$, then choose $L_1$ sufficiently large independently of $k$.
+
+This continuous self-map of a finite product of closed boxes has a fixed point by Brouwer's theorem.
+At that point all normal recurrences hold and every central match is exact.
+The two label equations give $J_{\rm end}=\varepsilon^m(\lambda_i+\delta_i)$ and $v_{\rm end}=v_L+BP$.
+Thus all four coordinates agree at each join after translating the next piece by whole periods.
+Take a diagonal subsequence as $k\to\infty$ on successive finite prefixes.
+Each gap has fixed finite dimension. Continuity preserves every equation once the artificial last endpoint moves past it.
+This gives one orbit, without a continuous choice among solutions for individual gaps.
+
+\paragraph{Time and speed.}
+The levels diverge since bounded levels have increments bounded below.
+By the mean value theorem $R_{i+1}^{m+2}-R_i^{m+2}$ is bounded above and below by positive constants.
+Throughout stage $i$ the band and transverse excursion bounds give speed comparable to $R_i$ and flight time comparable to $1/R_i$.
+There are order $R_i^{m+2}$ flights, so stage time is comparable to $R_i^{m+1}$.
+Time diverges. Since $i=O(R_i^{m+2})$ and the levels increase, the total through stage $i$ is $O(R_i^{2m+3})$.
+Thus $|v(t)|\ge C t^{1/(2m+3)}$ for all large $t$.
+Taking $m=0$ gives the cubic-root bound, including fixed axes. Increasing $L_1$ permits arbitrarily large initial speed.
+This completes the proof of Theorem~\ref{turn}.
+
+\section{Analytic motions with fixed center}
+\subsection{Phase windows of different widths}
+We first extend Section~\ref{join-all} to real $m\ge0$ and phase windows of width $O(\varepsilon^\nu)$, $0\le\nu\le1$.
+The fixed center gives the symmetry $(q,q_z)\mapsto(-q,-q_z)$ even when the frame rotates.
+It preserves \eqref{scaled}, commutes with reflection and exchanges the two tips.
+Choose the same cutoff at both tips in the axial construction. Uniqueness of the invariant graph then gives symmetry of that graph.
+Inversion adds $\pi$ to the angle and leaves its conjugate momentum unchanged.
+Thus one hit followed by inversion preserves the restricted primitive up to an exact differential.
+The normalization with $c=2$ applies, without requiring that the axial graph consist of exact tip collisions.
+
+\begin{lemma}[Joining excursions in phase windows]\label{window-lemma}
+In the symmetric axial construction fix $d>0$, real $m\ge0$, a width exponent $0\le\nu\le1$ and an integer $N>2m+10$.
+Set $\varepsilon_i=(2L_i)^{-1/2}$ and $L_{i+1}=L_i+d\varepsilon_i^m$.
+For every sufficiently large $L_1$ suppose each stage admits two continuous families of half excursions with fixed flight counts.
+They meet at the same central position and time. Their frozen limits lie in a compact set of transverse flights of positive length.
+Their outer ends lie at opposite tips in the same order at every stage.
+For independent labels $|w_i^\pm|\le 2a_0$ and normal inputs $|\xi_i|,|\upsilon_i|\le\varepsilon_i^Q$, prescribe
+\[
+ (J,x)_{\rm left}=(\varepsilon_i^m w_i^-,\xi_i),\qquad
+ (J,y)_{\rm right}=(\varepsilon_{i+1}^m w_i^+,\upsilon_i).
+\]
+Fix $Q\ge m+10$ and $a_0>0$ with $[-2a_0,2a_0]$ inside the action interval.
+The remaining normal coordinates lie within a fixed radius $b_0$ inside the product chart.
+All bounds are uniform in the parameters, the stage and the starting level.
+Require both endpoint phases to lie within $O(\varepsilon_i^\nu)$ of a prescribed lift $p_i$.
+Let the central variables range over a fixed closed rectangle.
+Suppose two continuous normalized mismatches vanish together exactly when the half excursions match.
+Each mismatch has opposite strict signs on its two corresponding faces, uniformly in the stage, labels and normal inputs.
+Then for sufficiently large $L_1$ one regular future orbit follows all the pieces and satisfies \eqref{window-growth} below.
+\end{lemma}
+
+\begin{proof}
+Orient each mismatch to be positive on its upper face.
+Subtract it from the corresponding coordinate and project onto that coordinate interval.
+A fixed point cannot lie on either face and must solve both equations.
+This replaces the central update in the same Brouwer argument. Only uniform value estimates are needed.
+
+Use a fixed lift throughout the rectangle, including when $\nu=0$.
+In the gap with $\varepsilon=\varepsilon_{i+1}$ start rounding at $\lceil A\varepsilon^{\nu-m-3}\rceil$ and require
+\[
+ 0\le n\Omega_\varepsilon(0)-BP-(p_{i+1}-p_i)\le5\varepsilon.
+\]
+The extra cost is still $O(\varepsilon^{-1})$ pairs. The first odd hit changes phase by $O(\varepsilon)$.
+With $N>2m+10$, the accumulated action error divided by $\varepsilon^m$ is $O(\varepsilon^{N+\nu-2m-2})$.
+The direct phase remainder divided by $\varepsilon^\nu$ is $O(\varepsilon^{N-m-2})$.
+Both vanish. The scaled cost of replacing the actions is at most $5n\varepsilon^{3-\nu}D$, where $D$ bounds the action error as in Section~\ref{join-all}.
+Since $D=o(\varepsilon^m)$ and $n\varepsilon^{m+3-\nu}=A+o(1)$, the twist contributes $-4A\lambda_i+o(1)$ to the scaled phase difference.
+The other terms are bounded independently of $A$ apart from vanishing errors, since $\varepsilon_i/\varepsilon\to1$.
+Use $4A\varepsilon^\nu$ in the denominator of the phase update and choose $A$ after the label radius.
+The normal estimates remain valid because exponential decay in $M$ absorbs every fixed power loss.
+Stage duration is now comparable to $R_i^{m+2-\nu}$. The same sum gives
+\begin{equation}\label{window-growth}
+ |v(t)|\ge C t^{1/(2m+4-\nu)}\qquad\text{for all sufficiently large }t.
+\end{equation}
+\end{proof}
+
+\subsection{Which maxima require higher orders?}
+If $e$ is nonconstant, choose a maximum and set its phase to zero.
+Analyticity gives a finite odd order $n$ for the zero of $e'$, with $e'>0$ immediately to the left.
+Order one is the turning point case already proved.
+For $n\ge3$ put $l=\operatorname{ord}_0\omega$, with infinite order for the identically zero function.
+If $l<n$, then $e'/\omega$ extends analytically with value zero.
+The equation $H/\omega=0$ from Lemma~\ref{rotation-gain} therefore extends to the maximum.
+There it has the simple root $s=0$ since $\mathcal A''(0)\ne0$.
+Continue this root to a compact interval on the left where $\omega\ne0$ and $e'>0$.
+On that interval $H_s$ stays bounded away from zero after shrinking the interval.
+The incoming phase and energy equations have the same invertible limiting block as before.
+Thus the rotating construction applies on that interval without any division by a vanishing angular velocity.
+
+\subsection{Two exact balances for a fixed center}
+The remaining cases can require more than two orders in the scale.
+Instead of expanding the entire trajectory, we compute the changes of two functions along each flight and at each reflection.
+Set $\varpi=\varepsilon\omega$, $\mu=\varepsilon^2\kappa$ and use subscripts $z$ for fast derivatives.
+Write
+\[
+ \begin{aligned}
+ L_q&=\det(q,\pi),& K&=\tfrac12(|\pi|^2+\mu|q|^2),\\
+ H&=K-\varpi L_q,& \mathcal I&=L_q^2-e^2(\pi_2^2+\mu q_2^2).
+ \end{aligned}
+\]
+Here $e$ is instantaneous. The equations $q_z=\pi-\varpi Jq$ and $\pi_z=-\mu q-\varpi J\pi$ give $(L_q)_z=0$ and
+\begin{align}
+ H_z&=\tfrac12\mu_z|q|^2-\varpi_z L_q,\label{flight-energy}\\
+ \mathcal I_z&=-2ee_z(\pi_2^2+\mu q_2^2)-e^2\mu_z q_2^2
+ +2e^2\varpi(\pi_1\pi_2+\mu q_1q_2).\label{flight-integral}
+\end{align}
+At the wall put $P=\pi\cdot Q_\theta$. Expanding the squares gives
+\[
+ L_q^2-e^2\pi_2^2=P^2-e^2\sin^2\theta\,|\pi|^2,\qquad
+ \mathcal I=P^2-2e^2\sin^2\theta\,K+e^4\mu\sin^2\theta\cos^2\theta.
+\]
+For the second identity use $|q|^2-b^2=e^2\cos^2\theta$.
+Write $[\cdot]$ for outgoing minus incoming values at one hit.
+Reflection preserves $P$ and $H-e_z\pi\cdot Q_e$, so
+\begin{equation}\label{jump-integral}
+ [H]=e_z[\pi]\cdot Q_e,\qquad
+ [\mathcal I]=-2e^2\sin^2\theta\,([H]+\varpi[L_q]).
+\end{equation}
+At the central vertex first reflect the incoming half by the moving wall law.
+Compare $H$ and $\mathcal I$ of this reflected state with those of the outgoing half, not with the values before reflection.
+Indeed, at zero scale the outgoing chord passes through a focus, so $\mathcal I=0$ and $P^2=e^2\sin^2\theta>0$.
+At fixed $H$ the derivative of $\mathcal I$ with respect to $P$ is then $2P\ne0$.
+The Jacobian of $(H,P)$ in $\pi$ has rows $q_z^T$ and $Q_\theta^T$, independent at this transverse frozen collision.
+The inverse persists on the compact central ranges.
+
+\paragraph{Linear terms on the focal polygon.}
+Freeze the eccentricity at $\bar e$ and in this calculation write $e=\bar e$.
+Use polygon time $t=z-\tau$ locally, so the hits occur at $U_i$.
+For a polynomial $f$ define
+\[
+ C[f]=\sum_i W_i f(U_i),\qquad
+ \mathcal A_*[f]=\int_{\mathbb R} f(t)\det(q,q_t)\,dt.
+\]
+The integrals here use the straight polygon. Both expressions converge with their first $s$ derivatives by exponential decay.
+We compute the forward changes of $-\mathcal I/(2\bar e)$ to first order in perturbations of $e,\varpi,\mu$ about $(\bar e,0,0)$.
+All coefficients of the perturbations in \eqref{flight-integral} and \eqref{jump-integral} can then be evaluated on the frozen flights.
+
+On edge $i$ put $T_i=\tanh(s+ih+h/2)$ and $V_i=1/\cosh(s+ih+h/2)$.
+After removing the coordinate signs and parity, the flight passes through $(-e,0)$ at $2i+1$ with velocity $(-T_i,-V_i)$.
+This follows from the distance $1+eX_i$ and the addition formula.
+For an eccentricity perturbation $f$, the flight integral is $\int f'(t)V_i^2\,dt$.
+The adjacent flights give the coefficient of $f(U_i)$ as
+\[
+ V_{i-1}^2-V_i^2=b^2Y_i^2\big((1-eX_i)^{-2}-(1+eX_i)^{-2}\big)=-2\partial_s W_i.
+\]
+At vertex $i$ the second momentum component jumps by $-(-1)^i\rho(V_{i-1}+V_i)$.
+Thus $[\pi]\cdot Q_e=eY_i(V_{i-1}+V_i)/b=2W_i$ and the jump contributes $2eY_i^2W_i f'(U_i)$.
+Together these give $-2\partial_s C[f]$ because $\partial_s U_i=-eY_i^2$.
+
+For a perturbation $\varpi=f$, the flight coefficient is $-e\pi_1\pi_2=\partial_s(\sigma\rho eV_i)=\partial_s L_q$.
+The jump $eY_i^2 f(U_i)[L_q]$ supplies exactly the moving endpoint term of $\partial_s\mathcal A_*[f]$.
+For $\mu=f$ only the flight term remains, namely $e\int f'(t)q_2^2\,dt/2$.
+Indeed with $x=t-2i-1$ we have
+\[
+ |q|^2=e^2+2eT_i x+x^2,\qquad q_2^2=V_i^2x^2,\qquad
+ \partial_s|q|^2=e\partial_t q_2^2.
+\]
+Both squares agree across each vertex. Integration by parts on finite strings therefore gives the same radial term as differentiating $-\int f|q|^2/2$ in $s$.
+The outer terms vanish in the limit since $q_2^2$ and $\partial_s U_i$ decay exponentially there.
+This statement concerns the derivative, not convergence of the undifferentiated integral.
+
+\paragraph{Subtracting the diameter flight.}
+For a polynomial $g$ let $B_g(0)=0$ and prescribe
+\[
+ B_g(t+2)-B_g(t)=\int_0^2 g(t+x)(1-x)^2\,dx.
+\]
+There is exactly one polynomial solution. The difference of $t^{j+1}$ has leading term $2(j+1)t^j$.
+Define
+\[
+ Z[g]=\sum_i\left(\int_{U_i}^{U_{i+1}} g(t)|q(t)|^2\,dt
+ -B_g(U_{i+1})+B_g(U_i)\right).
+\]
+Each summand is polynomial in the endpoint times and positions, as integration in fractional flight time shows.
+It vanishes for opposite tips separated by two time units.
+On each tail the difference from these data, keeping the initial time fixed, decays exponentially, also after one $s$ derivative.
+Thus polynomial growth of the coefficients does not prevent local uniform convergence with that derivative.
+The subtraction telescopes, so its $s$ derivative contributes nothing in the limit.
+For $g_\tau(t)=g(\tau+t)$ uniqueness gives
+\[
+ B_{g_\tau}(t)=B_g(\tau+t)-B_g(\tau).
+\]
+Thus an increment in absolute time equals the corresponding increment for the translated polynomial in polygon time.
+Linearity on each finite degree space gives $\partial_\tau Z[g_\tau]=Z[(g')_\tau]$.
+
+\paragraph{Accuracy on the two halves.}
+Use a common fast clock with fixed origin and central hit $z=\tau+U_0$.
+For fixed $\alpha\ge2$ put $\Lambda=\varepsilon^\alpha$ and $M=\lceil C_0\log(1/\varepsilon)\rceil$.
+Write $O_*$ for bounds allowing a fixed power of $1+M$.
+On every fixed multiple of this window about $\tau$, assume $e-\bar e,\varpi,\mu-\mu_0$ are $O_*(\Lambda)$ in $C^2$.
+Here $\mu_0=O(\varepsilon^2)$ is constant in fast time. Keep the full $\mu$ in $H$ and $\mathcal I$.
+Let $f,a_1,b_1$ approximate $e-\bar e,\varpi,\mu-\mu_0$, respectively, by polynomials in $z$ of fixed degree with $C^2$ errors $O_*(\Lambda\varepsilon^2)$.
+In the applications these are Taylor polynomials in slow time. Their coefficients in $t=z-\tau$ are $O_*(\Lambda)$ by interpolation.
+For $g_\tau(t)=g(\tau+t)$ put
+\[
+ \Phi=-2C[f_\tau]+\mathcal A_*[(a_1)_\tau]-\tfrac12 Z[(b_1)_\tau].
+\]
+In taking the partial derivatives keep the polynomials and $\bar e$ fixed.
+
+Take the two levels $L=1/(2\varepsilon^2)$ and $L+d\varepsilon^m$, with actions $\varepsilon^m w^-$ and $\varepsilon^m w^+$ respectively.
+Use bounded labels and zero extra normal inputs. Take $N$ and the available differentiability greater than $2(m+\alpha+10)$, increasing them for the polynomial degrees if needed.
+For outgoing central values let $\Delta$ denote past minus future.
+\begin{proposition}[Central mismatches]\label{central-mismatches}
+Under the assumptions above, the following estimates hold uniformly on compact central ranges:
+\begin{align}
+ -\Delta\mathcal I/(2\bar e)&=\Phi_s+O_*(\Lambda\varepsilon^2),\label{mixed-I}\\
+ \Delta H&=-\Phi_\tau-\varepsilon^{m+2}(d+w^+-w^-+o(1))+O_*(\Lambda\varepsilon^2).\label{mixed-H}
+\end{align}
+These are estimates of values only.
+\end{proposition}
+
+\begin{proof}
+First consider the invariant graph near either tip. Use angle and momentum direction relative to the diameter as transverse coordinates $x$.
+They are initially known to be $O(\varepsilon)$ there. In fact they are $O_*(\Lambda)$.
+Extend a graph orbit by $M$ pairs on either side. Its inverse speed stays comparable to $\varepsilon$ by the inner map.
+The one-hit normalization keeps its energy within $O(1)$ of the level for bounded actions.
+At a hit the scaled section energy is $H-\pi\cdot Q_z$, so $|\pi|=1+O_*(\varepsilon^2)$.
+At fixed starting speed and time the pair map gives
+\[
+ x_{j+1}=D x_j+R_j x_j+g_j,\qquad \sup_j\|R_j\|=o(1),\quad g_j=O_*(\Lambda),
+\]
+where $D$ is the frozen axial derivative. Indeed the unrotated radial force preserves the axis, and both impact maps are smooth there.
+The mean value formula gives the derivative estimate.
+In eigenvectors of $D$ sum the contracting component from the left and the expanding component from the right.
+The kernels are bounded by $K\lambda^{|i-j|}$ with uniform $\lambda<1$.
+In the norm $\max_j\eta^{|j|}|x_j|$, $\lambda<\eta<1$, their norms are bounded by $K\sum_{k\in\mathbb Z}(\lambda/\eta)^{|k|}$.
+Absorb the $R_j$ term. The endpoint contribution is $O(\eta^M)$, which gives the assertion at the middle for large $C_0$.
+
+Cut the halves at indices $\pm M$. The geometric estimates of the half charts put each cut within $o(\varepsilon^{m+2\alpha+4})$ of its graph orbit in scaled variables.
+Indeed the changes to fast time and scaled momentum cost at most fixed powers of $\varepsilon^{-1}$, absorbed by increasing $C_0$.
+The action drift is $O_*(\varepsilon^{N+1})$. Thus $\mathcal I=O_*(\Lambda^2)$ at the cuts and $H=1/2+O_*(\varepsilon^2)$ there.
+Every regular flight and jump changes $H$ by $O_*(\Lambda)$ by \eqref{flight-energy} and \eqref{jump-integral}.
+Hence the speed estimate persists to the center. The angle and direction at successive hits satisfy the frozen map in either direction with residual $O_*(\varepsilon^2)$ by transversality.
+
+Here iteration of an expanding derivative would lose the estimate. Instead let $D_j$ denote the frozen derivative along the polygon in the outward direction.
+\paragraph{Uniform linear estimate.}
+For either half and every length $M\ge1$, we claim that all sequences of angle and direction deviations $v_j$ satisfy
+\[
+ \max_{0\le j\le M}|v_j|\le K\left(|v_0^{\rm angle}|+|v_M|+
+ \max_{j<M}|v_{j+1}-D_jv_j|\right).
+\]
+Here $K$ is independent of $M$ and the polygon parameters in the fixed compact range.
+If no such $K$ exists, normalize the maximum to one along a sequence for which the parenthesis tends to zero.
+Bounded lengths contradict invertibility from the terminal end.
+If a maximum stays near the center, a subsequence gives a nonzero bounded half solution with zero initial angle.
+Two independent bounded solutions are impossible: the paired derivatives tend to a hyperbolic matrix, and their determinants telescope in billiard coordinates $(\theta,P)$ with uniformly regular coordinate changes.
+Indeed a bounded solution tends to zero by translating any nonvanishing subsequence of its tail to a bounded full solution of the limiting paired recurrence.
+The polygon derivative in $s$ is bounded with nonzero initial angle, excluding this case.
+A maximum escaping to infinity gives the same impossible full solution after translation and pairing, unless it stays near the cut.
+There the zero terminal value excludes it by invertibility. This proves the estimate.
+
+\paragraph{Application to the actual halves.}
+The actual deviations tend uniformly to zero by compact continuation on fixed strings and geometric approach to the graph on the tails.
+Their central angle difference is zero and the terminal error is $O_*(\varepsilon^2)$.
+Absorbing the quadratic Taylor remainder now gives $O_*(\varepsilon^2)$ throughout.
+Smooth dependence of flight duration and summation from the center give this same accuracy for hit times and for states at fractional flight times.
+
+\paragraph{Energy at unequal cut times.}
+Let $G(z)$ be the scaled section energy at zero action on the graph for level $L$. Inversion identifies the two sections.
+There $H-G=O_*(\Lambda^2)$ since $Q_z=e_z Q_e$ and $Q_e$ vanishes on the axis.
+The jump and rotation work are also $O_*(\Lambda^2)$ since $L_q$ is small on the graph and constant in flight.
+The flight lasts $h_z^*=2+O_*(\varepsilon^2)$ and its squared radius at elapsed time $x$ is $(1-x)^2+O_*(\varepsilon^2)$.
+Thus, including the negligible action drift,
+\[
+ G(z+h_z^*)-G(z)=\tfrac12\int_0^2 b_1'(z+x)(1-x)^2\,dx+O_*(\Lambda\varepsilon^2).
+\]
+Consequently $R=G-B_{b_1'}/2$ has step difference $O_*(\Lambda\varepsilon^2)$, since $B_{b_1'}'=O_*(\Lambda)$ on the window by the triangular polynomial equation in translated coordinates.
+This alone does not bound the oscillation: a two-periodic function has zero difference at step two.
+Choose an integer $D>\alpha+2$ at least as large as the primitive degree.
+Retain $D+1$ slow derivatives in the normalization. Since $du/dz=\varepsilon$, we have $G^{(D+1)}=O(\varepsilon^{D+1})$ in fast time.
+Taylor expansion at $\tau$ therefore approximates $R$ to $O_*(\Lambda\varepsilon^2)$ by a polynomial of degree at most $D$.
+Evaluate its step differences at $z=\tau+j$, $0\le j<D$.
+In the basis $(z-\tau)^k$, $1\le k\le D$, the matrix entries tend uniformly to $(j+2)^k-j^k$.
+These column polynomials have successive degrees $0,\ldots,D-1$ and leading coefficients $2k$.
+Evaluation at the $D$ distinct integers is invertible, so the perturbed inverses stay uniformly bounded.
+Thus every nonconstant coefficient is $O_*(\Lambda\varepsilon^2)$, as is the oscillation of $R$.
+
+Use this same $G$ at both cuts. To compare levels, write $L'=1/(2\eta^2)$ and keep the physical phase $u$ fixed.
+By \eqref{axial-label} the section energy has the form
+\[
+ E=L'+J+B_0(u)+\eta F(u,J,\eta).
+\]
+Indeed the implicit solution for $r/\eta$ and the finite normalization are smooth at $\eta=0$ to the required order.
+Smooth division of $E-L'-J-B_0(u)$ by $\eta$ therefore gives bounded $F$ with bounded first derivatives on the action interval.
+For $L'=L+d\varepsilon^m$ we have $\eta=\varepsilon(1+2d\varepsilon^{m+2})^{-1/2}$.
+Thus at $J=0$ the correction $\eta F$ changes by $O(\varepsilon^{m+3})$.
+At either level the action changes $E$ by $J+O(\varepsilon |J|)$, even when $m=0$ and $J$ need not tend to zero.
+Multiplication by the common $\varepsilon^2$ gives the level and action terms in \eqref{mixed-H}.
+Both halves contribute forward changes to the central difference, counting the central jump only on the past half.
+Replacing flights, limits and jumps by frozen data costs $O_*(\Lambda\varepsilon^2)$ because every term contains a field or its derivative.
+Products of varying fields cost $O_*(\Lambda^2)$. The constant $\mu_0$ never occurs alone in the changes.
+It multiplies $e_z$ or $\varpi$ in \eqref{flight-integral}, at cost $O_*(\Lambda\varepsilon^2)$.
+The earlier linear calculation gives \eqref{mixed-I}.
+For $H$ the jumps give $2C[(f')_\tau]$ and the rotation work gives $-\mathcal A_*[(a_1')_\tau]$ on the truncated string, up to exponentially small endpoint terms.
+Write $z_-,z_+$ for the actual cut times. The common zero-action contribution is
+\[
+ G(z_-)-G(z_+)=-\tfrac12\bigl(B_{b_1'}(z_+)-B_{b_1'}(z_-)\bigr)+O_*(\Lambda\varepsilon^2).
+\]
+Moving each cut time to $\tau+U_{\pm M}$ costs $O_*(\Lambda\varepsilon^2)$ by the derivative bound.
+The translation identity now gives precisely the subtraction in $Z[(b_1')_\tau]$.
+Thus the radial work becomes $Z[(b_1')_\tau]/2$ after extending the sum.
+For fixed polynomial degrees the discarded tails are bounded by $C\Lambda(1+M)^p e^{-cM}$ for some fixed $p$ and $c>0$.
+Indeed the translated coefficients cost $O_*(\Lambda)$ and the focal formulas give uniform exponential decay on the compact parameter range.
+Choose $cC_0>2$ in addition to the earlier cut requirements.
+This proves \eqref{mixed-H}.
+\end{proof}
+
+\subsection{Odd radial moments}
+For $p\ge0$ write
+\[
+ Z_p=Z[(\tau+t)^p],\qquad \mathcal Y_p=\int_{\mathbb R}(\tau+t)^p q_2(t)^2\,dt.
+\]
+Here $e$ denotes the frozen eccentricity. For odd $p>0$ we need a root of $\mathcal Y_p$ where $Z_p$ varies along the root curve.
+The subtraction in $Z_p$ matters even at the highest degree in $\tau$.
+
+\paragraph{The constant moment.}
+We have $[\tau^p]Z_p=Z_0=2eb^2/3$. Indeed $B_1(t)=t/3$ for the constant test function.
+On an edge of unit velocity $v$ set $G_v=(|q|^2-1)(q\cdot v)/3$. Then
+\[
+ G_v'=|q|^2-1/3-2\det(q,v)^2/3.
+\]
+At hit $i$ the two focal distances $1\pm eX_i$ give
+$q_i\cdot(v^--v^+)=2b^2/(1-e^2X_i^2)$ by adding the outward unit vectors from the foci.
+Thus $[G_v]=2eb^2W_i/3$. The sum of $W_i$ is one since $2W_i=T_i-T_{i-1}$.
+The addition formula also gives
+\[
+ U_{i+1}-U_i=\frac{2b^2}{1-e^2T_i^2},\qquad
+ X_{i+1}-X_i=\frac{2e(1-T_i^2)}{1-e^2T_i^2}.
+\]
+Since $\det(q,v)^2=e^2(1-T_i^2)$, its integral is $2eb^2$.
+The outer values of $G_v$ tend to zero. Subtracting the jumps gives the stated constant.
+
+\paragraph{Testing for a common root.}
+The coefficients of both moments extend meromorphically in $s$. Use bilinear squares and integrate each edge in fractional time.
+The exponential estimates on both tails hold uniformly on compact complex sets, since the real parts of $s+ih$ tend to opposite infinities as the integer $i$ varies.
+Only finitely many edge polynomials can have poles on such a set.
+Take positive coordinate signs and let $s\to\mathrm i\pi/2$. Put $U=U_0=-e\tanh s$ and $c=\mathrm i b/e$.
+Then $U$ diverges and $bY_0/U\to c$.
+Only the two incident edges have singular endpoints. Extend each line to time zero.
+The incoming and outgoing lines pass through $(e,0)$ and $(-e,0)$ at times $-1$ and $1$, respectively.
+Their slopes stay bounded. The primitive terms at $U$ cancel.
+Thus apart from a polynomial in $\tau$ of degree at most $p$ with bounded coefficients, each moment integrates incoming minus outgoing from zero to $U$.
+
+At $t=rU$ the two vertical coordinates are $bY_0(1\pm rU)/(1\pm U)$, with the upper sign incoming.
+Subtracting the outgoing square from the incoming square gives
+\[
+ 4(bY_0)^2\frac{(t-U)(1-tU)}{(1-U^2)^2}.
+\]
+After division by $U$ this tends uniformly to $4c^2r(1-r)$ for $0\le r\le1$.
+The difference of the radial squares is $4b^2(t-U)/(1-U^2)$ by the vertex dot product above and equality of the squared speeds.
+Set $\tau=U\lambda$. Coefficientwise in $\lambda$ we obtain
+\begin{align*}
+ U^{-p-2}\mathcal Y_p&\longrightarrow 4c^2 I(\lambda), & I(\lambda)&=\int_0^1 r(1-r)(\lambda+r)^p\,dr,\\
+ U^{-p} Z_p&\longrightarrow 4b^2 J(\lambda)+(Z_0-2b^2)\lambda^p, & J(\lambda)&=\int_0^1(1-r)(\lambda+r)^p\,dr.
+\end{align*}
+Only the top coefficient of the bounded remainder survives in the second limit. The incident integral contributes $2b^2$ to that coefficient before the correction.
+
+Integration of the derivative of $(1-r)^2(\lambda+r)^{p+1}$ gives
+\[
+ (p+1-2\lambda)J-(p+3)I=-\lambda^{p+1}.
+\]
+At a zero of $I$ we have $\lambda\ne0$ since $I(0)>0$.
+A common zero requires $J=(3-e)\lambda^p/6$, hence $\lambda=-(3-e)(p+1)/(2e)<-1$.
+But $I$ is strictly negative there for odd $p$.
+
+For two degree $p$ polynomials $A,B$ the map $(f,g)\mapsto fA+gB$ from degrees below $p$ to degrees below $2p$ is square.
+A common root forces singularity by evaluation. Coprimality gives injectivity since $A$ divides $g$ in the kernel.
+Both limits have degree $p$, so the determinant stays nonzero near the pole after scaling, hence also before scaling.
+By meromorphic continuation the original determinant cannot vanish on a real interval.
+
+For real $s$, $\mathcal Y_p$ has positive leading coefficient and strictly positive $\tau$ derivative by integration.
+Its unique real root $\tau_0(s)$ is analytic. Thus $Z_p(s,\tau_0(s))$ is not identically zero.
+Both moments change sign under $(s,\tau)\mapsto(-s,-\tau)$ by reversing the vertex indices.
+For the subtraction, symmetry of the diameter weight gives
+\[
+ B_{(-1)^p g(-\cdot)}(x)=(-1)^{p+1}B_g(-x).
+\]
+Uniqueness makes $\tau_0$ odd. Thus for any real $K\ne0$, the function $s\mapsto KZ_p(s,\tau_0(s))/2$ is odd and not identically zero.
+It is positive on some interval. Its derivative cannot vanish throughout that interval by analyticity, so choose a regular point there with value $d$.
+On a short interval about that point the gain crosses $d$. The crossing persists on a thin strip about the curve.
+On the other two faces $K\mathcal Y_p$ has opposite signs.
+
+\paragraph{Application.}
+Suppose $\kappa'(u)=K u^p+O(u^{p+1})$ at the chosen phase, with $p$ odd and $K\ne0$.
+Assume either constant eccentricity and zero rotation, or $l\ge n$ and $p<n-2$ at the eccentricity maximum.
+Take $u=\varepsilon z$, $\bar e=e(0)$ and $\mu_0=\varepsilon^2\kappa(0)$.
+At scale $\Lambda=\varepsilon^{p+3}$ only $b_1/\Lambda$ has a nonzero limiting polynomial, $K z^{p+1}/(p+1)$.
+Indeed the shape and rotation fields in the second case start at order at least $n+1$ in $\varepsilon$.
+By \eqref{mixed-I} and \eqref{mixed-H}, for $m=p+1$ the two scaled differences are
+\[
+ e K\mathcal Y_p/2+o(1),\qquad KZ_p/2-d-w^++w^-+o(1).
+\]
+The strip just constructed supplies the signs for sufficiently small labels. The phase width exponent is one.
+
+\subsection{Flat maxima on the scale of one flight}
+Return to $n\ge3$, $l\ge n$. Put $k=\operatorname{ord}_0\kappa'$, with the same infinite order convention as for $l$.
+Suppose $k\ge n-2$. Write $A=[u^n]e'(u)\ne0$, $\beta=[u^n]\omega(u)$ and $\gamma=[u^{n-2}]\kappa'(u)$.
+Set $C_j=C[(\tau+t)^j]$ and $\mathcal A_j=\mathcal A_*[(\tau+t)^j]$.
+With $u=\varepsilon z$ and the same constant backgrounds, Taylor expansion gives
+\[
+ \varepsilon^{-n-1}\Phi\longrightarrow F=-\frac{2A}{n+1}C_{n+1}
+ +\beta\mathcal A_n-\frac{\gamma}{2(n-1)}Z_{n-1}.
+\]
+This limit holds with first derivatives by polynomial dependence on the Taylor coefficients.
+Take $m=n-1$. After division by $\varepsilon^{n+1}$, the two differences in \eqref{mixed-I} and \eqref{mixed-H} become
+\[
+ Q+o(1),\qquad P-d-w^++w^-+o(1),\qquad Q=F_s,\quad P=-F_\tau.
+\]
+Since $\sum W_i=1$, the leading coefficient of $F$ in $\tau$ is $-2A/(n+1)$.
+Thus $Q$ has degree at most $n$. We show that it attains this degree and that no root branch carries constant $P$.
+
+\paragraph{The two incident edges.}
+Use the same pole and scaling $\tau=U\lambda$ as for the radial moments.
+The incoming and outgoing angular momenta $\sigma\rho e\operatorname{sech}(s\mp h/2)$ tend to $\pm\mathrm i\sigma\rho b$ respectively.
+Their durations divided by $U$ tend to $1$ and $-1$.
+Thus each edge contributes $\mathrm i\sigma\rho b\int_0^1(\lambda+r)^n\,dr$ to the limit of $\mathcal A_n/U^{n+1}$.
+The remaining edges contribute $O(1/U)$ by exponential decay.
+Also $W_0\to1/e$, while the other weights sum to $1-1/e$ in the limit.
+The radial estimate gives $Z_{n-1}=O(U^{n-1})$, since its derivation before the common root test uses no parity assumption.
+It follows coefficientwise that
+\begin{align*}
+ U^{-n-1}F(s,U\lambda)&\longrightarrow G(\lambda)=c_+(\lambda+1)^{n+1}+c_-\lambda^{n+1},\\
+ (n+1)c_+&=-2A/e+2\mathrm i\sigma\rho b\beta,\\
+ (n+1)c_-&=-2A(1-1/e)-2\mathrm i\sigma\rho b\beta.
+\end{align*}
+Write $D(s,\lambda)=U^{-n-1}F(s,U\lambda)$. Its coefficients have removable singularities, so their derivatives stay bounded.
+At fixed $\tau$ we have $\lambda_s=-\lambda U'/U$. Thus
+\[
+ \frac{Q(s,U\lambda)}{U^n U'}=(n+1)D-\lambda D_\lambda+\frac{U}{U'}D_s.
+\]
+Since $U/U'\to0$, we obtain for each constant $d$,
+\[
+ \frac{Q(s,U\lambda)}{U^n U'}\to(n+1)G-\lambda G'=(n+1)c_+(\lambda+1)^n,
+ \qquad \frac{P(s,U\lambda)-d}{U^n}\to-G'.
+\]
+Both limiting degrees are $n$ because $c_+$ and $c_++c_-$ are nonzero.
+At $-1$ the second polynomial does not vanish because $0<e<1$ gives $\Re c_-\ne0$.
+Thus the degree $n$ coefficient of $Q$ cannot vanish identically on the real axis.
+The determinant argument for the radial moments excludes a common root throughout any real interval for each fixed $d$.
+
+\paragraph{A crossing without a simple root.}
+On an interval of degree $n$ choose a point where $Q$ has the largest number of distinct complex roots.
+Enclose the roots in disjoint disks invariant as a family under conjugation.
+Each disk retains its total multiplicity nearby. Indeed, divide by the leading coefficient to make the polynomial monic.
+Its roots stay bounded because the leading term dominates uniformly outside a large circle.
+If the count changed along a sequence approaching the chosen point, take a subsequence on which all $n$ roots converge, counting repetitions.
+Passing to the limit in the linear factors recovers exactly the original roots with their multiplicities, a contradiction.
+Maximality now prevents any root from splitting.
+For multiplicity $j$, the derivative $\partial_\tau^{j-1}Q$ has a simple root there, so the branch is analytic.
+Conjugation preserves each real branch. Since $n$ is odd, some real branch $\tau_0(s)$ has odd multiplicity.
+
+The determinant test shows that $P(s,\tau_0(s))$ is nonconstant. Choose a point where its value and derivative are nonzero.
+If the value is negative, replace $(s,\tau,\sigma,\rho)$ by $(-s,-\tau,-\sigma,\rho)$.
+Reindexing $i\mapsto-i$ reverses the polygon and negates its times.
+The even vertex and radial moments remain unchanged. Reversal negates the signed area, which compensates the odd power in $\mathcal A_n$.
+Thus $F$ stays unchanged and $P$ changes sign.
+
+Take $d$ equal to the resulting positive value. Along the branch $P-d$ has opposite signs at the ends of a short interval.
+These signs persist across a thin strip in $\tau-\tau_0(s)$.
+Polynomial division factors $Q$ there into $(\tau-\tau_0(s))^j$ times a continuous nonzero function.
+Thus $Q$ has opposite signs on the other faces, even for $j>1$.
+Small labels and the uniform errors preserve all four signs. The phase width exponent is one.
+
+\subsection{Moving the reference phase}
+It remains to treat even $k<n-2$ when $l\ge n$. The transverse moment $\mathcal Y_k$ is now strictly positive.
+We move away from the maximum until the linear effects of shape and dilation cancel.
+
+\paragraph{Why one shift cancels both effects.}
+Put $S=\sum_iY_i^2$ and $M_1(s)=\sum_iW_iU_i$, so $C_1=\tau+M_1$.
+We claim
+\[
+ M_1'=-S,\qquad Z_1=Z_0 C_1.
+\]
+Indeed, differentiate $2W_i=T_i-T_{i-1}$ and sum by parts. With $\ell_i=U_{i+1}-U_i$ this gives
+\[
+ M_1'=-\tfrac12\sum_i\ell_i V_i^2-e\sum_iW_iY_i^2.
+\]
+The first sum including the factor $1/2$ is $b^2/e$ by the angular momentum integral.
+Summing $W_i(b^2+e^2Y_i^2)=eY_i^2$ proves the first claim.
+Integrating $q_2^2$ between each vertex and its two neighboring foci gives
+\[
+ \mathcal Y_0=\sum_i b^2Y_i^2\big((1-eX_i)+(1+eX_i)\big)/3=2b^2S/3.
+\]
+The linear radial calculation gives $\partial_s Z_1=-e\mathcal Y_0=-Z_0 S$.
+The two sides of the second claim also have equal $\tau$ derivatives and vanish together at $s=\tau=0$ by reversal.
+
+\paragraph{The shifted root.}
+Write $c=[u^k]\kappa'(u)$ and set
+\[
+ D=n-k,\quad r=\varepsilon^{1/D},\quad H_*=r^2,\quad
+ \delta=r^{D-2}=\varepsilon/H_*,\quad \Lambda=\varepsilon H_*^n.
+\]
+Freeze the polygon at the reference phase $u$, with fast clock $z$ measuring displacement from $u$ in units of $\varepsilon$.
+Take $\mu_0=\varepsilon^2\kappa(u)$. By the first moment identities, the degree-one shape and radial terms together give $-\varepsilon R(u)C_1$, where
+\[
+ R(u)=2e'(u)+\tfrac12\varepsilon^2 Z_0(e(u))\kappa'(u).
+\]
+Since $\varepsilon^2=H_*^D$, the quotient $R(H_*x)/H_*^n$ extends analytically to $H_*=0$ with value
+\[
+ R_0(x)=2A x^n+\tfrac12 Z_0(e(0))c x^k.
+\]
+Since $D$ is odd, there is a unique nonzero real root $x_0$. It satisfies
+\[
+ x_0^D=-Z_0(e(0))c/(4A),\qquad C_*=R_0'(x_0)=2DA x_0^{n-1}\ne0.
+\]
+The implicit function theorem gives an analytic $x(H_*)$ through $x_0$ and an exact root $u_b=H_*x(H_*)$ of $R$.
+
+Write $q=l-n$, allowing infinity for zero rotation. At $u=H_*x$ near this root the clock argument is $H_*(x+\delta z)$.
+The fast derivatives of shape and radial fields are $\Lambda$ times analytic functions of $H_*$ and $x+\delta z$.
+This follows by factoring $u^n$ from $e'$ and $u^k$ from $\kappa'$.
+Hence their degree $j\ge1$ coefficients are $O(\Lambda\delta^{j-1})$.
+Rotation gives $O(\Lambda H_*^q\delta^j)$ for $j\ge0$, or zero.
+Choose a Taylor degree $J$ with $J(D-2)>2D$.
+On the logarithmic window, the remainder and its first two fast derivatives are $O_*(\Lambda\delta^J)$.
+Indeed, the derivative of order $J+1$ has this bound throughout the window, and Taylor integration costs only powers of the window length.
+Since $\delta^J=o(\varepsilon^2)$, the estimates for the two halves apply.
+The error $O_*(\Lambda\varepsilon^2)$ is $o(\Lambda\delta^2)$ because $\varepsilon^2/\delta^2=H_*^2$.
+
+\paragraph{When rotation dominates the quadratic term.}
+Suppose $2q<D-2$. Take $u=u_b+H_*^{1+q}y$ and $\tau=0$.
+Differentiate the potential at fixed reference phase before this substitution.
+Divide $(\Phi_s,-\Phi_\tau)$ by $\Lambda H_*^q$. Since $\delta/H_*^q\to0$, the limit is
+\[
+ \big(R_*(y)S(s)+W_*(y)\mathcal A_0'(s),\ R_*(y)\big),
+\]
+with the polygon now at $e(0)$. Writing $B_l=[u^l]\omega(u)$, we have
+\[
+ (R_*,W_*)=\begin{cases}
+ (R_0(x_0+y),B_l(x_0+y)^l),&q=0,\\
+ (C_*y,B_l x_0^l),&q>0.
+ \end{cases}
+\]
+For $q>0$ this follows by expansion at the exact root, not at its limit.
+In both cases $R_*(0)=0$, $R_*'(0)=C_*$ and $W_*(0)\ne0$.
+The area $\mathcal A_0$ is even by reversal with reflection. It is nonconstant since $\mathcal A_0/U\to2\mathrm i\sigma\rho b$ at the pole.
+Thus $-\mathcal A_0'/S$ is odd and not identically zero.
+Invert $R_*/W_*$ near zero to solve the first equation for $y(s)$.
+Its first nonzero Taylor term has odd degree, as does that of $R_*(y(s))$.
+Choose a positive value $d$ near zero with nonzero derivative along this branch.
+The first component has $y$ derivative $C_* S(0)\ne0$ at the origin, hence also near it.
+Along its zero curve the second component has nonzero derivative at the chosen point.
+Thus the two equations have an invertible derivative, so a small box in their limiting coordinates gives the required signs.
+Use $\varepsilon^{m+2}=\Lambda H_*^q$, so $m=2(n+q)/D-1\ge1$.
+The width exponent is $2(1+q)/D<1$. The endpoint phase errors of order $\varepsilon$ therefore fit inside this window about $u_b$.
+
+\paragraph{When rotation is smaller than the quadratic term.}
+Now $2q>D-2$, including zero rotation. Equality is impossible since $D$ is odd.
+Set $u=u_b$, $\Gamma=\Lambda\delta$ and let $\tau$ vary. Put
+\begin{align*}
+ A_2&=e''(u_b)/H_*^{n-1}, & B_2&=\varepsilon^2\kappa''(u_b)/H_*^{n-1},\\
+ A_3&=n(n-1)A x_0^{n-2}, & B_3&=k(k-1)c x_0^{k-2}.
+\end{align*}
+The first row extends analytically to $H_*=0$ with values $nA x_0^{n-1}$ and $kc x_0^{k-1}$, also for $k=0$.
+Use the eccentricity $e(u_b)$ and write $v=\tau+M_1(s)$. The identities for $C_1,Z_1$ give
+\[
+ C_2=v^2+C_2|_{v=0},\qquad Z_2=Z_0v^2+Z_2|_{v=0}.
+\]
+Thus, with $C(H_*)=2A_2+Z_0B_2/2$ and $C(0)=C_*$, we obtain
+\begin{align*}
+ \Phi/\Gamma&=-C(H_*)v^2/2+V(H_*,s)+T(r)\mathcal A_0(s)+\delta F_3(s,\tau)+o(\delta),\\
+ V&=\left.(-A_2 C_2-B_2 Z_2/4)\right|_{v=0},\qquad
+ T=\omega(u_b)/(H_*^n\delta),\\
+ F_3&=-A_3 C_3/3-B_3 Z_3/12.
+\end{align*}
+Only in $F_3$ use the limiting eccentricity $e(0)$. Indeed $\Gamma=\varepsilon^2H_*^{n-1}$ and $\Gamma\delta=\varepsilon^3H_*^{n-2}$ give the quadratic and cubic Taylor factors.
+Higher degrees cost $O(\delta^2)$ after division by $\Gamma$.
+Unless identically zero, $T$ starts at order $r^{2q-D+2}$ and the varying rotation terms cost $O(|T|\delta)$.
+These estimates include first derivatives in $s,\tau$ on compact sets by exponential convergence.
+The moments depend analytically on eccentricity there, since $\Re h$ stays positive in a small complex neighborhood.
+
+\paragraph{Why the cubic term suffices.}
+At $v=0$ expand through order $r^{D-2}$. Only $V$ contributes even powers.
+The area term has odd powers with coefficients even in $s$.
+At the last order the centered cubic $F_3(s,-M_1(s))$ at $e(0)$ is odd by reversal.
+Replacing the current $M_1$ by its limit here costs $O(\delta H_*)=o(\delta)$, also after one $s$ derivative.
+Thus rotation cannot cancel any nonzero centered cubic identically.
+
+Suppose $V(0,s)$ is constant. Write $e=e(0)$ and $s=\mathrm i\pi/2+\zeta$.
+Since $W_0\to1/e$ and $U_0\sim-e/\zeta$, we have $M_1\sim-1/\zeta$.
+At $\tau=-M_1$ the coefficients of $\zeta^{-j}$ for $j=2,3$ are
+\begin{align*}
+ [\zeta^{-j}]C_j&=\big((1-e)^j-(1-e)\big)/e,\\
+ [\zeta^{-j}]Z_j&=Z_0+4b^2\int_0^1(1-t)\big((1-et)^j-1\big)\,dt.
+\end{align*}
+For the first formula only vertex zero changes the limiting scaled time from $1$ to $1-e$.
+For the second use $\tau/U_0\to-1/e$ in the radial limit and multiply by $(-e)^j$.
+The term outside the integral contributes $Z_0-2b^2$.
+Integrating $t^i(1-t)$ gives $1/((i+1)(i+2))$. Thus the two rows of coefficients are
+\[
+ \begin{array}{c|cc}
+ j&C_j&Z_j\\ \hline
+ 2&-(1-e)&-Z_0(1-e/2)\\
+ 3&-(1-e)(2-e)&-Z_0(2-3e/2+3e^2/10).
+ \end{array}
+\]
+The equation for $x_0^D$ gives
+\[
+ \frac{B_2(0)Z_0}{4A_2(0)}=-\frac{k}{n},\qquad
+ \frac{B_3Z_0}{4A_3}=-\frac{k(k-1)}{n(n-1)}.
+\]
+For constancy the quadratic pole must cancel. Thus $1-e=(k/n)(1-e/2)$.
+This excludes $k=0$. Put $f=2-3e/2+3e^2/10>0$.
+The cubic coefficient divided by $A_3/3\ne0$ is
+\[
+ (1-e)(2-e)-\frac{k(k-1)}{n(n-1)}f>0.
+\]
+Indeed the fraction is at most $(k/n)^2$ and
+\[
+ (2-e)(1-e/2)^2-(1-e)f=e(10-6e+e^2)/20>0.
+\]
+The cubic therefore has a pole and cannot vanish identically on the real axis.
+
+\paragraph{Recovering the gain.}
+Let $W(s)$ be the first nonconstant coefficient at $v=0$, of order $r^j$, $0\le j\le D-2$.
+It has the limiting period $h(e(0))$. Indeed shifting $s$ by the current period reindexes the vertices and subtracts two from their times.
+Centering adds those two units back. The primitive differences respect this translation by uniqueness up to constants.
+Apply this period identity to $V+T\mathcal A_0$. The centered cubic already has the limiting period and enters only at the last order.
+All coefficients before order $j$ are constant. Subtract them from both sides, divide by $r^j$ and take the limit on compact intervals.
+This gives the asserted period even when $j=D-2$.
+
+Put $v=r^j y$ and divide $(\Phi_s,-\Phi_\tau)$ by $\Gamma r^j$. Denote the limits by $(Q,P)$.
+At fixed $v$ we have $\tau_s=S$, so the derivative at fixed $v$ gives the combination $Q-SP$ in the limit.
+The square is independent of $s$ at fixed $v$. Moving from zero to $r^jy$ in the cubic changes its centered derivative by $O(\delta r^j)$ before division by $r^j$.
+In the gain equation the square contributes $C(H_*)y$. The cubic carries the factor $\delta/r^j=r^{D-2-j}$, which survives only at the last order.
+Consequently, using limiting moments,
+\[
+ \begin{gathered}
+ Q-SP=W'(s),\qquad P=C_*y+L(s),\\
+ L(s)=\begin{cases}0&j<D-2,\\-\partial_\tau F_3(s,-M_1(s))&j=D-2.\end{cases}
+ \end{gathered}
+\]
+On $Q=0$ the gain is $g=-W'/S$. Periodicity and $S>0$ give both signs.
+Choose $d=g(s)>0$ where $g'(s)\ne0$. Since $Q_y=SC_*\ne0$, the determinant of $(Q,P-d)$ in $(s,y)$ is $-SC_*g'$ there.
+Use these limiting equations as local box coordinates. The errors in \eqref{mixed-I} and \eqref{mixed-H} other than the label terms are $o(\Gamma r^j)$ since $r^j\ge\delta$.
+Take $\varepsilon^{m+2}=\Gamma r^j$, equivalently $m=(2n-2+j)/D>0$, and width exponent one about $u_b$.
+Small labels preserve the signs. This completes the displaced cases without differentiating the mismatch errors.
+
+\subsection{Constant eccentricity}
+Suppose first that $\omega$ does not vanish on a closed phase interval. Take the slow phase $u$ in this interval and $\tau=0$.
+Here rotation has order $\varepsilon$, so the small field hypothesis of \eqref{mixed-I} does not apply.
+Instead we use the absence of jumps in $H$ and the exact equation
+\[
+ H_z=\varepsilon^3\kappa'(u+\varepsilon z)|q|^2/2-\varepsilon^2\omega'(u+\varepsilon z)L_q.
+\]
+At the logarithmic cuts the transverse coordinates are $O(\varepsilon)$ by the graph estimates.
+Choose the cuts so that the distance to the graph in scaled variables and the polygon tails are $O(\varepsilon^6)$.
+There $H=1/2+O(\varepsilon^2)$ by normalization and $\mathcal I=O(\varepsilon^2)$ by the boundary formula.
+Indeed both $P$ and $\sin\theta$ are $O(\varepsilon)$.
+
+On $1/2\le |\pi|\le2$ integration gives $H=1/2+O_*(\varepsilon^2)$.
+Completing the square gives $|\pi-\varpi Jq|^2=2H+(\varpi^2-\mu)|q|^2$, where $J$ rotates by a right angle.
+Thus $|\pi|=1+O_*(\varepsilon)$, excluding a first exit even at reflection.
+The angle and direction recurrence now has residual $O_*(\varepsilon)$ by smooth dependence at transverse hits.
+The same linear estimate from the central angle and terminal state gives $O_*(\varepsilon)$ errors throughout both halves, including times and fractional flight states.
+In \eqref{flight-integral} and \eqref{jump-integral} replace $\varpi$ by $\varepsilon\omega(u)$ and its multipliers by polygon values.
+The errors cost $O_*(\varepsilon^2)$, while $\mu_z=O(\varepsilon^3)$.
+The area calculation therefore gives
+\[
+ -\Delta\mathcal I/(2e)=\varepsilon\omega(u)\mathcal A_0'(s)+O_*(\varepsilon^2).
+\]
+
+Write the zero-action graph energy as $G(z)=1/2+\varepsilon^2 Q(u+\varepsilon z,\varepsilon)$.
+Normalization bounds the first two phase derivatives of $Q$. Hence $G'=O(\varepsilon^3)$ and $G''=O(\varepsilon^4)$.
+If $\omega$ varies, the cut difference at zero action and common level costs only $O_*(\varepsilon^3)$.
+The leading work is then $-\varepsilon^2\omega'(u)\mathcal A_0(s)$.
+
+If $\omega$ is constant, follow the graph for one hit of duration $h_1=2+O(\varepsilon)$ from $z=0$.
+The axial integral of $(1-z)^2$ is $2/3$. The graph flight differs by $O(\varepsilon)$ and action drift costs $O(\varepsilon^{N+3})$ in scaled energy.
+Consequently
+\[
+ G(h_1)-G(0)=\varepsilon^3\kappa'(u)/3+O(\varepsilon^4),\qquad
+ G'(0)=\varepsilon^3\kappa'(u)/6+O(\varepsilon^4).
+\]
+The second derivative bound extends this linear approximation across the window with error $O_*(\varepsilon^4)$.
+Subtracting the forward graph increment therefore replaces $|q|^2$ by $|q|^2-1/3$ in the leading radial integral.
+In either case polygon replacement costs one extra power of $\varepsilon$ up to logarithms.
+For the radial term the cancellation concerns whole flights, not the pointwise integrand.
+On each limiting axial flight the integral is $2/3-2/3=0$.
+The integral depends smoothly on the two endpoints since the chord length stays away from zero.
+Thus the radial flight integrals decay exponentially on both tails, as do the signed areas.
+Including the level and action offsets as in \eqref{mixed-H} gives
+\[
+ \varepsilon^{-m-2}\Delta H=d_*(s,u)-d-w^++w^-+o(1),
+\]
+where
+\[
+ d_*=\begin{cases}
+ -\omega'(u)\mathcal A_0(s)&\omega\text{ variable},\quad m=0,\\
+ \kappa'(u)Z_0/2&\omega\text{ constant},\quad m=1.
+ \end{cases}
+\]
+
+For variable $\omega$, choose $\omega'<0$ and $\omega\omega''\ne0$ by periodicity and analyticity.
+Choose the polygon signs so $\mathcal A_0(0)>0$.
+For constant nonzero $\omega$ and varying major semiaxis $a$, the function $\kappa$ varies.
+Otherwise $\ddot a=\kappa/a^3$ has constant sign or vanishes identically, contrary to nonconstant periodic motion.
+Choose $\kappa'>0$ and $\kappa''\ne0$.
+In both cases take $d=d_*(0,u)>0$. The first limiting equation has zero phase derivative and nonzero $s$ derivative $\omega\mathcal A_0''(0)$.
+The gain has nonzero phase derivative. Thus the limiting coordinates give the signs with width exponent zero.
+For identically zero $\omega$ and varying $a$, choose a maximum of $\kappa$.
+Its derivative vanishes to finite odd order, so the odd radial moment argument applies.
+
+\paragraph{From the local signs to a single trajectory.}
+We collect the choices of $(m,\nu)$ for Lemma~\ref{window-lemma}.
+For variable eccentricity, Theorem~\ref{turn} covers $n=1$ and the rotating construction covers $l<n$ for $n\ge3$.
+For $n\ge3$ and $l\ge n$ the choices are
+\[
+\begin{array}{ll}
+ \text{Condition}&\text{Gain and width exponents }(m,\nu)\\[3pt]
+ k\ge n-2 &(n-1,1)\\
+ k<n-2,\ k\text{ odd} &(k+1,1)\\
+ k<n-2,\ k\text{ even},\ 2q<D-2
+ &(2(n+q)/D-1,\ 2(1+q)/D)\\
+ k<n-2,\ k\text{ even},\ 2q>D-2
+ &((2n-2+j)/D,1).
+\end{array}
+\]
+The second row uses $p=k$. In the last two rows $D=n-k$ is odd and at least three.
+Thus equality cannot occur, and $2q<D-2$ gives $0<2(1+q)/D<1$.
+For constant eccentricity, variable rotation gives $(0,0)$.
+If $a$ varies and $\omega$ is constant, use $(1,0)$ for nonzero rotation and $(p+1,1)$ for zero rotation.
+For these applications divide the gain equation by $\varepsilon^{m+2}$.
+Use the same divisor in \eqref{mixed-I}. For constant eccentricity with nonzero rotation the first equation instead needs only division by $\varepsilon$.
+
+In each higher order case fix the rectangle first. For an invertible limiting pair take the inverse image of a small closed square about zero.
+For an odd multiple root use the strip coordinates described above. These choices keep $s$ compact.
+Choose fixed outer vertices far enough along both tails to lie inside the product charts with the required margin.
+Use indices $-K,K$ for one large even $K$. By \eqref{focal} their first coordinates tend to $-\sigma,\sigma$, respectively, uniformly for bounded $s$.
+Thus the odd wait takes the right tip to the next left tip. Keep $K$ and the polygon signs fixed at every stage.
+The first hit exchanges tips with action error $O(\varepsilon^{N+1})=o(\varepsilon^m)$ by the symmetric normalization.
+The remaining pairs preserve the arrival tip.
+The intervening frozen flights have positive length and transverse incidence uniformly by compactness.
+The logarithmic cuts used to estimate the differences are not the ends of the pieces that we join.
+
+At stage $i$ use $\varepsilon=\varepsilon_i$. The right action in Section~\ref{join-all} is $\varepsilon_{i+1}^m w_i^+$ rather than $\varepsilon_i^m w_i^+$.
+Since $(\varepsilon_{i+1}/\varepsilon_i)^m=1+O(\varepsilon_i^{m+2})$, this changes the normalized offset by $o(1)$ uniformly for bounded labels.
+In all seven cases the normalized energy equation contains $w_i^- - w_i^+$, up to this uniform error.
+Its absolute contribution is at most $4a_0$ on the full box $|w_i^\pm|\le 2a_0$.
+Let $\eta_{\rm face}$ be the minimum absolute value of the limiting energy mismatch at zero labels on the two energy faces.
+The strict signs and compactness give $\eta_{\rm face}>0$. Choose $4a_0<\eta_{\rm face}/2$. Then take $L_1$ large enough that the remaining errors total less than $\eta_{\rm face}/2$.
+We now choose the normal input exponent $Q$ in Lemma~\ref{window-lemma}.
+Indeed the fixed continuations and changes of coordinates have derivatives bounded by a fixed power $O(\varepsilon_i^{-b})$ in these inputs.
+This follows from smoothness in the scaled charts, with only powers lost in converting time and energy coordinates.
+Take $Q>b+m+10$. Even after division by $\varepsilon_i^{m+2}$ the change tends uniformly to zero.
+The normal outputs across the wait still fit these intervals by geometric decay. No perturbed input needs propagation to a logarithmic cut.
+
+Use the reference phase as $p_i$, in particular $u_b(\varepsilon_i)$ in the displaced cases before adding the box displacement.
+The fast central offset and the fixed flights change phase by $O(\varepsilon_i)$, within every stated window.
+For a fixed phase interval use one fixed lift and $\nu=0$.
+Thus the projected updates apply simultaneously at every stage once $L_1$ is large enough.
+Lemma~\ref{window-lemma} gives one regular future trajectory with the positive power bound \eqref{window-growth}.
+
+\paragraph{Rigid motion and singular endpoints.}
+Only constant $a$ and constant $\omega$ remain. Since $e$ is constant, these conditions mean constant semiaxes and constant laboratory angular velocity $\Omega$.
+Section~\ref{rigid-bound} gives the invariant and speed bound for every finite collision sequence.
+It remains to show that the velocity has a limit if the collision times accumulate.
+
+If successive hits accumulate at finite time, the speed bound makes position Lipschitz up to that time.
+The outward normals $n_i$ therefore converge to a unit normal $n_*$. Put $\alpha_i=(v_i^--\Omega Jx_i)\cdot n_i\ge0$.
+Eventually $n_i\cdot n_*\ge1/2$, so the jumps $-2\alpha_i n_i$ decrease $v\cdot n_*$ by at least $\alpha_i$ each.
+Bounded velocity implies $\sum_i\alpha_i<\infty$ on this tail. Both velocities converge to the same limit, tangent relative to the wall.
+The invariant and bound persist by continuity at the endpoint and on any continuation from that state by the same law.
+We assert neither existence of such a continuation nor a common bound over initial states.
+This completes the proof of Theorem~\ref{analytic}.
+
+\section*{Acknowledgments}
+This work was produced with material assistance from Beyond, a research system operated by Nth Research Collective.
+Beyond assisted with the literature search, the development and checking of the proofs, and the text.
+The author accepts full responsibility for all mathematical claims and proofs.
+
+\begin{thebibliography}{99}
+\bibitem{Dol} D.~Dolgopyat, ``Fermi acceleration'', extended version of the lecture at the Canadian Mathematical Society Winter Meeting, December 11, 2006.
+\newline\url{https://math.umd.edu/~dolgop/FA.pdf}.
+\bibitem{Bat} B.~Batisti\'c, \emph{Fermi acceleration in chaotic shape-preserving billiards}, arXiv:1311.4972v2.
+\bibitem{DFT} C.~P. Dettmann, V.~Fain and D.~Turaev, \emph{Splitting of separatrices, scattering maps, and energy growth for a billiard inside a time-dependent symmetric domain close to an ellipse}, Nonlinearity \textbf{31} (2018), 667--700.
+\bibitem{GT} V.~Gelfreich and D.~Turaev, \emph{Fermi acceleration in non-autonomous billiards}, J. Phys. A \textbf{41} (2008), 212003.
+\bibitem{G} V.~Gelfreich, V.~Rom-Kedar and D.~Turaev, \emph{Fermi acceleration and adiabatic invariants for non-autonomous billiards}, Chaos \textbf{22} (2012), 033116.
+\bibitem{IN} A.~P. Itin and A.~I. Neishtadt, \emph{Resonant phenomena in slowly perturbed elliptic billiards}, Regul. Chaotic Dyn. \textbf{8} (2003), 59--66.
+\bibitem{K} J.~Koiller, R.~Markarian, S.~Oliffson Kamphorst and S.~Pinto de Carvalho, \emph{Static and time-dependent perturbations of the classical elliptical billiard}, J. Stat. Phys. \textbf{83} (1996), 127--143.
+\bibitem{L} F.~Lenz, F.~K. Diakonos and P.~Schmelcher, \emph{Tunable Fermi acceleration in the driven elliptical billiard}, Phys. Rev. Lett. \textbf{100} (2008), 014103.
+\bibitem{LB} E.~D. Leonel and L.~A. Bunimovich, \emph{Suppressing Fermi acceleration in a driven elliptical billiard}, Phys. Rev. Lett. \textbf{104} (2010), 224101.
+\end{thebibliography}
+\end{document}
