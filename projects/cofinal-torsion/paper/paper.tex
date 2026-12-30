@@ -1,0 +1,563 @@
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amssymb,mathtools,microtype,tikz}
+\usepackage[hidelinks,pdftitle={A counterexample to Lueck's torsion approximation conjecture for groups}]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\numberwithin{equation}{section}
+
+\DeclareMathOperator{\tors}{tors}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ld}{\rho^{(2)}}
+\newcommand{\g}{\Psi}
+\newcommand{\Lh}{\widehat L}
+\newcommand{\Xh}{\widehat X}
+\newcommand{\Xt}{\widetilde X}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+
+\title[A counterexample to L\"uck's torsion approximation conjecture for groups]{A counterexample to L\"uck's torsion approximation\\ conjecture for groups}
+\date{29 December 2026}
+\subjclass[2020]{20F65, 57M07, 46L10, 20E26}
+\keywords{$L^2$-torsion, homology growth, torsion approximation, special cube complex, Fuglede--Kadison determinant}
+
+% NTH FRONT BEGIN (shared by every paper; do not edit in a paper)
+\makeatletter
+\@ifclassloaded{amsart}{%
+  \author{Ian D'Ambrosio}
+  \let\nth@setauthors\@setauthors
+  \def\@setauthors{\nth@setauthors
+    {\par\nobreak\smallskip\centering\normalfont\small Nth Research Collective\par}}
+}{%
+  \author{Ian D'Ambrosio\\ Nth Research Collective}
+}
+\AtBeginDocument{\@ifpackageloaded{hyperref}{\hypersetup{pdfauthor={Ian D'Ambrosio}}}{}}
+\makeatother
+% NTH FRONT END
+\begin{document}
+\begin{abstract}
+L\"uck conjectured in 2013 that the $L^2$-torsion of an $L^2$-acyclic space is the growth rate of the torsion in the integral homology of its finite covers. In the form for groups, stated by Andrew, Hughes and Kudlinska and by Andrew, Guerch, Hughes and Kudlinska, the space is a finite classifying space. We show that this form is false. For every integer $m\ge2$ we construct a compact special
+cube complex $X$ with contractible universal cover and $L^2$-torsion at least $\log m$, and a cofinal chain of finite normal covers along which the normalized logarithm of the torsion in homology tends to $0$ in every degree. For the same $X$, every nonempty closed subset of $[0,\log m]$ is the exact set of limits of the normalized logarithm of the torsion in $H_2$ along some cofinal normal chain. The algebraic input is the operator $1-m(a-b)$ over a free group. For $m=2$ it lifts an operator of Kammeyer over the Heisenberg group.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+Kammeyer \cite{Kam} recently found a counterexample to the approximation of $L^2$-determinants by finite quotients. For the operator $1-2a+2b$ over the integral Heisenberg group he proved that the normalized determinants over the quotients of level $3^i$ stay below the determinant over the infinite group. If one attaches a sphere and a $3$-cell to the Heisenberg nilmanifold, this operator gives a finite complex that violates L\"uck's general conjecture on the growth of torsion in the homology of finite covers (Ferudun \cite{Fer}, Kammeyer \cite[Theorem~8]{Kam}). The universal cover of that complex is not contractible. So the form of the conjecture for groups, where the space is a finite classifying space, was not affected.
+
+In this paper we lift Kammeyer's operator to a free group. From the lifted operator we build a compact special cube complex with contractible universal cover that violates the conjecture for groups. That determinants over finite quotients of a free group are flexible was shown shortly before in \cite{RB1}. What is new is the control of the integral torsion in the finite covers of a space with contractible universal cover.
+
+\subsection*{The conjecture and the result}
+Let $X$ be a finite connected CW complex with residually finite fundamental group $G$ and contractible universal cover~$\Xt$. A \emph{cofinal normal chain} is a descending sequence $J_1\supset J_2\supset\cdots$ of finite-index normal subgroups of $G$ such that every finite-index subgroup of $G$ contains some $J_i$. Then
+$\bigcap J_i=1$. Write $X_J=J\backslash\Xt$ and
+\[
+   t_j(J)=\frac{\log\abs{\tors H_j(X_J;\Z)}}{[G:J]} .
+\]
+Since $\Xt$ is contractible, $H_j(X_J;\Z)=H_j(J;\Z)$. If the $L^2$-homology of $\Xt$ vanishes, there is a second invariant of the same kind, the $L^2$-torsion $\ld(\Xt)=\ld(G)$. It is defined on the infinite cover, without any choice of a chain. L\"uck conjectured that it is the growth rate of torsion \cite[Conjecture~1.11(3)]{Lu13}. For groups the conjecture was stated in the following form.
+
+\begin{conjecture}[{L\"uck; \cite[Conjecture~1.1]{AHK}, \cite[Conjecture~1.1]{AGHK}}]\label{conj}
+Let $G$ be an infinite residually finite $\ell^2$-acyclic group of type VF. Then $\ld(G)=\rho^{\Z}(G)$.
+\end{conjecture}
+
+Here type VF means that some finite-index subgroup has a finite classifying space. The number $\rho^\Z(G)$ is defined by a sequence $(G_i)$ of finite-index subgroups that is \emph{Farber}: for each $g\ne1$, the proportion of cosets in $G/G_i$ that $g$ fixes tends to $0$. The main examples are descending chains of normal subgroups with trivial intersection. In the two papers cited, $\rho^\Z(G)$ is printed as the sum $\sum_j\limsup_it_j(G_i)$ without signs. In L\"uck's formulation it is the alternating sum $\lim_i\sum_j(-1)^jt_j(G_i)$. The alternating form is also stated for finite CW complexes with $L^2$-acyclic universal cover of determinant class, in \cite[after Conjecture~6.11]{KKL} and \cite[Conjecture~1.2]{HL}. Our example contradicts both forms, because in it all $t_j(G_i)$ tend to $0$.
+
+\begin{theorem}\label{thm:main}
+For every integer $m\ge2$ there is a compact connected special cube complex $X$, with fundamental group $G$, such that the universal cover $\Xt$ is contractible, $L^2$-acyclic and of determinant class, with
+\[
+   \ld(\Xt)\ \ge\ \log m\ >\ 0 ,
+\]
+and such that the following holds. For every nonempty closed set $E\subset[0,\log m]$ there is a cofinal normal chain $(J_i)$ in $G$ for which the set of limits of subsequences of $t_2(J_i)$ is exactly $E$, and $t_j(J_i)\to0$ for all $j\ne2$.
+\end{theorem}
+
+\begin{corollary}\label{cor:main}
+Conjecture~\ref{conj} is false.
+\end{corollary}
+\begin{proof}
+The group $G$ is infinite because it contains a free group. It is residually finite by Lemma~\ref{lem:special}, and $X$ is a finite classifying space for it. Take $E=\{0\}$. Then all $t_j(J_i)$ tend to $0$. So every signed or unsigned sum over $j$ of their limits or upper limits is $0$, but $\ld(G)>0$.
+\end{proof}
+
+With $E=\{u\}$, Theorem~\ref{thm:main} says that the growth rate can be any number in $[0,\log m]$, although each chain sees all finite covers of $X$. If $E$ has more than one point, there is no limit at all. So for finite classifying spaces the growth rate of torsion depends on the chain, even among cofinal chains.
+
+\subsection*{Earlier work and what is new}
+For the complex over the Heisenberg nilmanifold, Ferudun \cite{Fer} computed the exact growth rates along the quotients of level $p^i$ for odd primes $p$, and they depend on $p$. The Heisenberg group itself satisfies Conjecture~\ref{conj}, because both sides are $0$ for infinite amenable groups (see \cite[p.~591]{AGHK}). Our operator $1-m(a-b)$ is Kammeyer's operator (for $m=2$), lifted to the free group on $a$ and $b$.
+
+Several recent preprints extend Kammeyer's result. He and Jian \cite{HJ} treat closed $7$-manifolds with Heisenberg fundamental group. Chen \cite{Chen} realizes all closed subsets of $[0,\log2]$ as limit sets of determinants over a metabelian group. The preprints \cite{RB1,RB3} do this over groups that map onto free groups, and for torsion in non-universal covers of hyperbolic $3$-manifolds and in a $5$-manifold. In particular \cite{RB1} contains a stronger form of our
+Proposition~\ref{prop:free}. Our proof of that proposition has the same plan as the one in \cite{RB1}: random phases from a finite extension, Jensen's formula for short products, the cancellation argument of Lemma~\ref{lem:cancel} for long products, and a first passage in between. The difference is Lemma~\ref{lem:drop}, which gives a short proof that the determinants drift down slowly. We include a complete proof. In all these examples of torsion growth the infinite cover that is approximated is not contractible. So they do not concern Conjecture~\ref{conj}. Guo \cite{Guo} constructs towers of hyperbolic link complements without any torsion in homology. There the universal cover is contractible. But the covers are not shown to be normal over the base or to form a Farber sequence, so they are not known to contradict Conjecture~\ref{conj}.
+
+The new point here is the control of integral torsion and of $L^2$-torsion when the operator is realized by a finite classifying space. The realization itself is close to known ones. Our complex is a union of tori over a graph. Its fundamental group is a right-angled Artin group on an infinite complex, extended by the free group that permutes the generators. Li \cite{Li} built special cube complexes of this kind from matrices over the group ring of a free group, and computed their homology growth with coefficients in a field. The preprint \cite{RB4} realizes integral matrices in a similar way, for Novikov--Shubin invariants, and also compares two chain complexes by the diagonal map with entries $\prod(y-1)$. Neither treats integral torsion.
+
+The model for all of this is the computation for right-angled Artin groups by Avramidi, Okun and Schreve \cite{AOS,OS}. For right-angled Artin groups themselves, Conjecture~\ref{conj} holds \cite{OS}. Okun and Schreve \cite[Theorem~5.4]{OS} compute the torsion growth of a group that acts with a strict fundamental domain and suitable stabilizers. Their growth rate does not depend on the chain, so their theorem cannot apply to our group. We prove the estimate that we need directly, in Proposition~\ref{prop:transfer}.
+
+\subsection*{The idea}
+For a finite quotient $Q$ of the free group let $h(Q)$ be the normalized $\log\abs\det$ of $1-m(a-b)$ on $\C[Q]$. The proof has two independent parts.
+
+\emph{Part 1: the number $h(Q)$ is flexible} (Section~\ref{sec:free}). Above any given finite quotient there are others for which $h$ is close to any prescribed number in $[0,\log m]$. The reason is that this determinant depends on the eigenvalues of $a-b$, not on its singular values. In a suitable group extension a power of $a-b$ splits into products of random matrices. If the product is short, its eigenvalues are large. If it is very long, some block in it is
+exactly zero, and almost all eigenvalues of $a-b$ vanish. The distribution of the singular values still converges, and the infinite group sees only this distribution.
+
+\emph{Part 2: $X$ computes $h(Q)$} (Sections~\ref{sec:space} and~\ref{sec:finite}). The cellular chain complex of $\Xt$ has boundary maps with factors $y-1$, one for each circle. Replacing all these factors by $1$ gives a complex that comes from the free group and reduces to the single map $1-m(a-b)$. The two complexes are related by the diagonal map $\prod(y-1)$. After one more cyclic cover of large degree $s$, this map changes the normalized torsion only by $O(\frac{\log s}s)$.
+
+Section~\ref{sec:proof} computes the $L^2$-torsion in the same way and assembles the chains.
+
+\subsection*{What stays open}
+There is a separate conjecture for closed aspherical manifolds \cite[Conjecture~1.12]{Lu13}, \cite[Conjecture~6.11]{KKL}. Our complex $X$ has dimension at most $4$ and is not a manifold, and we do not know whether the conjecture for manifolds holds.
+
+
+\section{Determinants over finite quotients of a free group}\label{sec:free}
+
+Throughout, $m\ge2$ is a fixed integer, $F$ is the free group on $a$ and $b$, and
+\[
+   \beta=1-m(a-b)\in\Z F .
+\]
+For a finite quotient $Q$ of $F$ let $F$ act on $\C[Q]$ by right translation. Write $A$ and $B$ for the permutation matrices
+$e_x\mapsto e_{xa}$ and $e_x\mapsto e_{xb}$, and write $\beta_Q=1-m(A-B)$ for the matrix of $\beta$. It is an integer matrix that is the
+identity modulo $m$, so $\det\beta_Q\ne0$. Put
+\[
+   h(Q)=\frac{\log\abs{\det \beta_Q}}{\abs Q}\ \ge 0 .
+\]
+A \emph{refinement} of $Q$ is a finite quotient $Q'$ of $F$ whose kernel lies in the kernel of $F\to Q$.
+
+\begin{example}
+For the trivial quotient $h=0$. If $a$ maps to the generator of $\Z/2$ and $b$ to the identity, the matrix $\beta_Q$ has the
+eigenvalues $1$ and $1+2m$, so $h=\tfrac12\log(1+2m)$.
+\end{example}
+
+\begin{proposition}\label{prop:free}
+Let $Q$ be a finite quotient of $F$, let $u\in[0,\log m]$ and let $\eps>0$. Then $Q$ has a refinement $Q'$ with $\abs{h(Q')-u}<\eps$.
+\end{proposition}
+
+\subsection*{Idea of the proof}
+We refine $Q$ by a group in which the $\ell$-th power of $a-b$ is built from products of $\ell$ \emph{layers} $A\Delta_t-B$. Here $\Delta_t$ is a diagonal matrix of
+roots of unity, and all these phases are independent and random. Only the eigenvalues of the product matter. If the product is short and
+the phases are nearly continuous, then Jensen's formula shows that the eigenvalues are large, and $h$ is at least about $\log m$. If the product is long, then
+by chance it contains a block that is exactly zero, and $h$ is about $0$. As the length grows, the value of $h$ can jump up, but
+it can only drift down slowly (Figure~\ref{fig:walk}). So it comes close to every $u$ on its way to $0$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.42cm,y=1.05cm]
+\draw[->] (0,0)--(25,0) node[right]{\small length $\ell$};
+\draw[->] (0,0)--(0,3.5) node[above]{\small $g_n(\ell)$};
+\draw[dashed] (0,2.4) node[left]{\small $\log m$}--(24,2.4);
+\draw[dashed] (0,1.2) node[left]{\small $u$}--(24,1.2);
+\foreach \x/\y in {1/2.55,2/2.42,3/2.30,4/2.9,5/2.75,6/2.6,7/2.46,8/2.32,9/2.18,10/2.04,11/1.90,12/2.35,13/2.2,14/2.05,15/1.9,16/1.75,17/1.6,18/1.45,19/1.3,21/1.0,22/0.85,23/0.7,24/0.56}
+  \fill (\x,\y) circle (1.6pt);
+\draw (20,1.14) circle (2.8pt); \fill (20,1.14) circle (1.6pt);
+\end{tikzpicture}
+\caption{A schematic picture, with $\ell$ in steps of $d$. The averaged growth $g_n(\ell)$ starts near or above $\log m$ and tends to $0$. It may jump up, but each step down is small. The first value that is
+at most $u$ (circled) is therefore close to $u$.}
+\label{fig:walk}
+\end{figure}
+
+\subsection{Growth of a matrix}
+Let $Y$ be a complex $q\times q$ matrix with eigenvalues $\lambda_1,\dots,\lambda_q$, counted with algebraic multiplicity. Its \emph{growth} is
+\begin{equation}\label{eq:growth}
+   \g(Y)=\sum_{i=1}^q\log\max(1,\abs{\lambda_i})=\int_{\abs z=1}\log\abs{\det(1-zY)}\,dz ,
+\end{equation}
+where $dz$ is the normalized measure on the circle. The second equality is Jensen's formula for each factor $1-z\lambda_i$. Growth is continuous in the entries of $Y$, it satisfies
+$\g(YY')=\g(Y'Y)$ and $0\le\g(Y)\le q\log\max(1,\norm Y)$, and $\g(cY)\ge\g(Y)$ if $\abs c\ge1$.
+
+Growth can be read off from one coefficient. Write $\det(1-zY)=\sum_kc_kz^k$. Then
+\begin{equation}\label{eq:mahler}
+   \frac{e^{\g(Y)}}{q+1}\ \le\ \max_{0\le k\le q}\abs{c_k}\ \le\ 2^q\,e^{\g(Y)} .
+\end{equation}
+The first inequality holds because $e^{\g(Y)}$ is the geometric mean of $\abs{\det(1-zY)}$ over the circle. The second holds because $c_k$ is, up to sign, the $k$-th
+elementary symmetric function of the $\lambda_i$.
+
+The next lemma says that growth does not drop, on average, when a term with a rotating phase is added.
+
+\begin{lemma}\label{lem:drop}
+Let $Y_0,Y_1$ be complex $q\times q$ matrices and put $Y(w)=wY_1+Y_0$.
+\begin{enumerate}
+\item[(a)] $\displaystyle\int_{\abs w=1}\g(Y(w))\,dw\ \ge\ \g(Y_0)$.
+\item[(b)] For every $\eta\in(0,1)$ there are numbers $C$ and $n_0$, which depend only on $q$ and $\eta$, such that for all $n\ge n_0$
+\[
+   \frac1n\sum_{w^n=1}\g(Y(w))\ \ge\ (1-\eta)\,\g(Y_0)-C .
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) For fixed $z$ the function $w\mapsto\log\abs{\det(1-zY(w))}$ is subharmonic, so its mean over the circle is at least its value at $w=0$. Integrate over $z$ and use~\eqref{eq:growth}.
+
+(b) Let $c_k(w)$ be the coefficient of $z^k$ in $\det(1-zY(w))$. It is a polynomial in $w$ of degree at most $q$, and $c_k(0)$ is the coefficient that belongs to $Y_0$. By~\eqref{eq:mahler} we can
+fix $k$ with $\abs{c_k(0)}\ge e^{\g(Y_0)}/(q+1)$. Let $\rho_1,\dots,\rho_r$ be the zeros of $c_k$ with multiplicity, where $r\le q$, and put $\delta=\eta/q$.
+
+Let $\abs w=1$, and suppose that $\abs{w-\rho_i}\ge\delta$ for all $i$. Then $\abs{w-\rho_i}\ge\frac\delta2\abs{\rho_i}$ for all $i$. This is clear if $\abs{\rho_i}\le2$, and otherwise
+$\abs{w-\rho_i}\ge\abs{\rho_i}-1\ge\frac12\abs{\rho_i}$. Hence $\abs{c_k(w)}\ge(\delta/2)^q\abs{c_k(0)}$, and~\eqref{eq:mahler} for $Y(w)$ gives
+\[
+  \g(Y(w))\ \ge\ \log\abs{c_k(w)}-q\log2\ \ge\ \g(Y_0)-C,\qquad C=q\log(4/\delta)+\log(q+1).
+\]
+The other $w$ lie in $q$ discs of radius $\delta$. Two points of the unit circle in such a disc have distance at most $2\delta$. So the disc meets the circle in an arc of length at most $\pi\delta$, which contains at most $\delta n/2+1$ of the $n$-th roots of unity. So there are at
+most $q(\delta n/2+1)\le\eta n$ exceptional roots of unity once $n\ge2q/\eta$. Since $\g\ge0$ everywhere, the average is at least $(1-\eta)\max(\g(Y_0)-C,0)$.
+\end{proof}
+
+\subsection{A product of layers that is zero}
+A \emph{layer} is a matrix $S=A\Delta-B$, where $\Delta$ is a diagonal matrix of roots of unity.
+
+\begin{lemma}\label{lem:cancel}
+There is a finite product of layers, with all phases in the group $\mu_6$ of sixth roots of unity, that is the zero matrix.
+\end{lemma}
+\begin{proof}
+A layer sends a vector $x$ to the vector whose coordinate at $y$ is
+\[
+   \xi\,x_{ya^{-1}}-x_{yb^{-1}} ,
+\]
+and the phase $\xi\in\mu_6$ can be chosen independently for each output $y$. We first kill one nonzero vector $x$ with entries in the ring $\Z[e^{\pi i/3}]$. For complex numbers $s,t$ there are two useful choices of $\xi$.
+\begin{enumerate}
+\item[(i)] If $s,t\ne0$, some $\xi$ rotates $s$ to within $30^\circ$ of $t$. With $r=\max(\abs s,\abs t)$ and $r'=\min(\abs s,\abs t)$ this gives $\abs{\xi s-t}^2\le r^2+r'^2-\sqrt3\,rr'<r^2$.
+\item[(ii)] If $s,t$ are not both $0$, some $\xi$ gives $\xi s-t\ne0$ and $\abs{\xi s-t}\le r$. This is clear if one of them is $0$. Otherwise take $\xi$ from (i). If the result is $0$, then $\abs s=\abs t=r$, and a further rotation by $60^\circ$ gives a difference of modulus exactly~$r$.
+\end{enumerate}
+Let $I$ be the support of $x$. If $Ia\ne Ib$, use (ii) at every output. The largest modulus does not grow, and the new support is $Ia\cup Ib$, which is strictly larger than $I$. After fewer than $\abs Q$ such steps, $Ia=Ib$. Now
+every output receives two nonzero entries or none. Use (i) at every output. The largest modulus becomes strictly smaller. Its square is a nonnegative integer, because $\abs{i+je^{\pi i/3}}^2=i^2+ij+j^2$. So if we repeat the two stages, the
+vector becomes $0$ after finitely many layers.
+
+Now kill the first basis vector in this way, then the image of the second basis vector, and so on. A vector that is already $0$ stays $0$. At the end the whole product is $0$.
+\end{proof}
+
+\subsection{The refinements}
+Let $q=\abs Q$, and let $n,\ell \ge1$. Take independent random diagonal matrices $\Delta_1,\dots,\Delta_\ell$ whose entries are independent and uniform in $\mu_n$, and put
+\[
+   S_t=A\Delta_t-B,\qquad W_\ell=S_\ell \cdots S_2S_1,\qquad g_n(\ell)=\frac{\E\,\g(m^\ell W_\ell)}{q\ell }.
+\]
+Since $\norm{S_t}\le2$, we have $0\le g_n(\ell)\le\log(2m)$.
+
+\begin{lemma}\label{lem:lamps}
+For all $n,\ell \ge1$ and $\eps>0$, the quotient $Q$ has a refinement $Q'$ with $\abs{h(Q')-g_n(\ell)}<\eps$.
+\end{lemma}
+\begin{proof}
+Put $H=Q\times\Z/\ell$ and let $V=(\Z/n)^H$, with $H$ acting by left translation of the coordinates. Let $\delta\in V$ be $1$ at the identity of $H$ and $0$ elsewhere. For $s\ge1$ map $F$ to the finite group
+$\Gamma_s=(V\rtimes H)\times\Z/s$ by
+\[
+   a\mapsto\bigl(\delta,(a,1),1\bigr),\qquad b\mapsto\bigl(0,(b,1),1\bigr),
+\]
+and let $Q'$ be the image. It refines $Q$. As a representation of $Q'$ by right translations, $\C[\Gamma_s]$ is a sum of copies of $\C[Q']$, one for each left coset. So $h(Q')$ can be computed on $\C[\Gamma_s]$.
+
+First let $F$ act on $\C[V\rtimes H]$ only. For a character $\chi$ of $V$, the vectors
+$E_{\chi,k}=\sum_{v\in V}\overline{\chi(v)}\,e_{(v,k)}$, $k\in H$, span an invariant subspace. Since $(v,k)(\delta,(a,1))=(v+k\delta,k(a,1))$, the generator $a$ sends $E_{\chi,k}$ to
+$\chi(k\delta)E_{\chi,k(a,1)}$, and $b$ sends it to $E_{\chi,k(b,1)}$. Hence $a-b$ acts on this subspace as a matrix $\Theta_\chi$ that maps the time slot $\C[Q\times\{t\}]$ to the next slot
+by a layer $A\Delta_t-B$, where $\Delta_t$ has the entries $\chi((x,t)\delta)$ for $x\in Q$. When $\chi$ runs over all characters, these $q\ell $ phases run once through all choices in $\mu_n$. In other words, a uniformly random $\chi$ gives independent uniform phases.
+
+The matrix $(m\Theta_\chi)^\ell $ preserves every slot, and on each slot it is a cyclic rotation of the product $m^\ell W_\ell$. All these rotations have the same eigenvalues. So the $\ell$-th powers of the eigenvalues of $m\Theta_\chi$ are the eigenvalues of $m^\ell W_\ell$, each taken $\ell$ times. Hence $\g(m\Theta_\chi)=\g(m^\ell W_\ell)$, and the average of $\g(m\Theta_\chi)$ over $\chi$ is $q\ell \,g_n(\ell)$.
+
+Now include the factor $\Z/s$. Its characters multiply $\Theta_\chi$ by the $s$-th roots of unity $z$, so
+\[
+   h(Q')=\frac1{\abs V\,q\ell }\sum_\chi\frac1s\sum_{z^s=1}\log\abs{\det(1-zm\Theta_\chi)}
+        =\frac1{\abs V\,q\ell }\sum_\chi\sum_\lambda\frac{\log\abs{1-\lambda^s}}s ,
+\]
+where $\lambda$ runs over the eigenvalues of $m\Theta_\chi$. No $\lambda$ has modulus $1$. Indeed $\lambda/m$ is an algebraic integer, since the entries of $\Theta_\chi$ are, and so is its complex conjugate. If $\abs\lambda=1$, their product $1/m^2$ would be an algebraic integer,
+which is false. So as $s\to\infty$ each term tends to $\log\max(1,\abs\lambda)$, and $h(Q')$ tends to $g_n(\ell)$.
+\end{proof}
+
+It remains to follow $g_n(\ell)$ as $\ell$ grows. Let $d$ be the order of $b$ in $Q$, so that $B^d=1$.
+
+\begin{lemma}\label{lem:walk}
+Let $\gamma>0$. There are a length $\ell_0$ divisible by $d$ and a number $n$ divisible by $6$ such that
+\begin{enumerate}
+\item[(a)] $g_n(\ell_0)\ge\log m-\gamma$,
+\item[(b)] $g_n(\ell +d)\ge g_n(\ell)-\gamma$ for all $\ell \ge \ell_0$,
+\item[(c)] $g_n(\ell)\to0$ as $\ell \to\infty$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+We first prove (b), with an $\ell_0$ that serves all large $n$ at once. Consider the $d$ new layers in $W_{\ell +d}=S_{\ell +d}\cdots S_{\ell +1}W_\ell$, and replace them one at a time by $-B$. For one replacement, fix all the other layers. The product has the form $S'(A\Delta-B)S''$ with fixed $S',S''$.
+The matrix $\Delta$ has the same law as $w\Delta$, where $w$ is uniform in $\mu_n$ and independent of $\Delta$. So Lemma~\ref{lem:drop}(b), applied to $Y(w)=m^{\ell +d}\bigl(wS'A\Delta S''-S'BS''\bigr)$, compares the mean growth $\g_1$ before the replacement with the mean growth $\g_0$ after it:
+$\g_1\ge(1-\eta)\g_0-C$. After $d$ replacements
+\[
+  \E\,\g(m^{\ell +d}W_{\ell +d})\ \ge\ (1-d\eta)\,\E\,\g(m^{\ell +d}(-B)^dW_\ell)-dC\ \ge\ (1-d\eta)\,\E\,\g(m^\ell W_\ell)-dC .
+\]
+The last step uses $(-B)^d=\pm1$ and $m\ge1$. Divide by $q(\ell +d)$ and use $g_n(\ell)\le\log(2m)$. This gives
+\[
+   g_n(\ell +d)\ \ge\ g_n(\ell)-\Bigl(d\eta+\frac d\ell\Bigr)\log(2m)-\frac{dC}{q\ell }.
+\]
+Here we need $d\eta<1$. Choose $\eta$ with this property and so small that $d\eta\log(2m)<\gamma/2$. This fixes $C$ and $n_0$. Then choose $\ell_0$, divisible by $d$, so large that (b) holds for all $\ell \ge \ell_0$ and all $n\ge n_0$.
+
+For (a), keep $\ell_0$ fixed and let $n\to\infty$. The growth $\g(m^{\ell_0}W_{\ell_0})$ is a continuous function of the phases, so $g_n(\ell_0)$ converges to the corresponding average over independent phases that are uniform on the whole circle. For these phases, Lemma~\ref{lem:drop}(a) lets us replace
+every layer by $-B$ without any loss. So the limit is at least $\g(m^{\ell_0}(-B)^{\ell_0})/(q\ell_0)=\log m$. Fix $n\ge n_0$ divisible by $6$ that satisfies (a).
+
+For (c), let $p$ be the length of the zero product in Lemma~\ref{lem:cancel}. It uses phases in $\mu_6\subset\mu_n$. Cut the $\ell$ layers into $\lfloor \ell/p\rfloor$ consecutive blocks of length $p$. The blocks are independent, and each of them equals the zero product with the same
+positive probability. So $W_\ell\ne0$ has probability tending to $0$. Since $\g(m^\ell W_\ell)\le q\ell \log(2m)$ in any case, $g_n(\ell)\to0$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:free}]
+Take $\gamma<\eps/2$ in Lemma~\ref{lem:walk}. By Lemma~\ref{lem:lamps} it is enough to find $\ell$ with $\abs{g_n(\ell)-u}\le\gamma$. If $u=0$, take $\ell$ large. Let $u>0$, and let $\ell$ be the first of the lengths $\ell_0,\ell_0+d,\ell_0+2d,\dots$ with $g_n(\ell)\le u$. If
+$\ell =\ell_0$, then $g_n(\ell)\ge\log m-\gamma\ge u-\gamma$. Otherwise the preceding value is larger than $u$, and $g_n(\ell)\ge u-\gamma$ by part (b).
+\end{proof}
+
+\subsection{The determinant over the free group}
+Let $\beta$ act on $\ell^2(F)$ by right multiplication, and let $\det_F$ be the Fuglede--Kadison determinant. If $\mu$ is the spectral measure of $\beta^*\beta$ for the trace of the group von Neumann algebra of $F$, then $\log\det_F\beta=\frac12\int\log t\,d\mu(t)$ if $\beta$ is injective.
+
+\begin{corollary}\label{cor:infinite}
+The operator $\beta$ on $\ell^2(F)$ is injective with dense image, and $\log\det_F\beta\ge\log m$.
+\end{corollary}
+\begin{proof}
+Proposition~\ref{prop:free} gives a descending chain of finite-index normal subgroups $K_i$ of $F$ with trivial intersection and $h(F/K_i)\to\log m$. At step $i$ refine the product of the previous quotient with the $i$-th finite quotient of $F$, and use $u=\log m$. Let $\mu_i$ be the normalized counting measure on the eigenvalues of
+$\beta_i^*\beta_i$, where $\beta_i=\beta_{F/K_i}$. All $\mu_i$ and $\mu$ live on the interval $[0,(1+2m)^2]$. Each moment of $\mu_i$ equals that of $\mu$ for large $i$, because the
+trace of a fixed element of $\Z F$ only sees which group elements of its support are trivial. So $\mu_i\to\mu$ weakly. The logarithm is upper semicontinuous and bounded above on the interval, hence
+\[
+  \tfrac12\int\log t\,d\mu(t)\ \ge\ \limsup_i\tfrac12\int\log t\,d\mu_i(t)=\lim_ih(F/K_i)=\log m .
+\]
+In particular $\mu$ has no atom at $0$. Since the trace is faithful, $\beta$ is injective. Its image is then dense, because the projections onto the closures of the images of $\beta$ and $\beta^*$ have equal trace.
+\end{proof}
+
+With $u=0$ in place of $u=\log m$, the same construction gives a cofinal chain in $F$ with $h(F/K_i)\to0$. So the determinants of $\beta$ over finite quotients do not approximate $\det_F\beta$. This consequence is contained in \cite[Theorem~1]{RB1}.
+
+\section{The cube complex}\label{sec:space}
+
+We build a compact space $X$ from tori over a graph. Its homology with the right coefficients sees exactly the matrix $\beta$.
+
+\subsection{The input: a presentation complex over a graph}\label{ss:input}
+Let $K$ be the presentation complex of
+\[
+   \langle a,b,x\mid x\cdot ax^{-m}a^{-1}\cdot bx^{m}b^{-1}\rangle .
+\]
+The map $a\mapsto a$, $b\mapsto b$, $x\mapsto1$ sends the relator to $1$. So it is induced by a map from $K$ to the rose with petals $a$ and $b$. This rose is also a subcomplex of $K$. In the cover of $K$ given by $\pi_1K\to F$, the preimage of the subcomplex is a tree, and the cellular chain complex relative to this tree is
+\begin{equation}\label{eq:relative}
+   \Z F\xrightarrow{\ \cdot\beta\ }\Z F\qquad\text{in degrees }2\to1 ,
+\end{equation}
+because the three blocks $x$, $x^{-m}$ and $x^m$ in the relator contribute $1$, $-ma$ and $mb$. All our chain complexes consist of left modules, and $\cdot\beta$ is multiplication from the right. We do not need to know the higher homotopy of $K$.
+
+Let $R$ be the rose with each petal subdivided into four edges. So $R$ is a simplicial graph without triangles, and $\pi_1R=F$. The complex $K$ can be triangulated, since its $2$-cell is attached along an edge path. By simplicial approximation, a sufficiently fine barycentric subdivision $L$ of the triangulation has a simplicial map $f\colon L\to R$ homotopic to the
+map above. The complex $L$ is flag, since it is a barycentric subdivision, and $\dim L=2$.
+
+\subsection{Tori over subtrees}
+For a vertex $v$ of $L$ let $R_v$ be the closed star of $f(v)$ in $R$. For a nonempty simplex $\sigma$ of $L$ put $R_\sigma=\bigcap_{v\in\sigma}R_v$. If $f(\sigma)$ is a vertex, this is its star. If $f(\sigma)$ is an edge, this is that closed edge, because $R$ has no triangles. In both cases $R_\sigma$ is a
+finite tree that contains $f(\sigma)$. For the empty simplex put $R_\varnothing=R$.
+
+Take one circle for each vertex of $L$, with one vertex and one edge. For a simplex $\sigma$ let $\TT^\sigma$ be the coordinate torus spanned by the circles of the vertices of $\sigma$, with all other coordinates at the base point. Define
+\begin{equation}\label{eq:X}
+   X=\bigcup_{\sigma}R_\sigma\times\TT^\sigma\ \subset\ R\times\prod_{v}S^1 ,
+\end{equation}
+where $\sigma$ runs over all simplices of $L$, including the empty one. In words: over a point of the graph $R$ we see a union of tori, and the circle of $v$ is present only over the star of $f(v)$. See Figure~\ref{fig:X}. The cells of $X$ are the pairs $(c,\sigma)$ with $c$ a cell of $R_\sigma$. Thus $X$ is a compact connected cube complex of dimension at most $1+3=4$.
+Let $G=\pi_1X$. The projection $X\to R$ retracts $X$ onto the copy $R\times\{\text{base point}\}$ of $R$, so $F$ is a retract of~$G$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.45cm,y=1cm]
+\draw[thick] (0,0)--(6,0);
+\foreach \x in {0,...,6} \fill (\x,0) circle (1.7pt);
+\node[below] at (0,-0.05) {\small $R$}; \node[below] at (3,-0.05) {\small $f(v)$}; \node[below] at (4,-0.05) {\small $f(v')$};
+\foreach \a/\b/\y/\l in {2/4/0.75/v,3/5/1.65/{v'}}{
+ \draw (\a,\y+0.27)--(\b,\y+0.27) (\a,\y-0.27)--(\b,\y-0.27);
+ \draw (\a,\y) ellipse [x radius=0.11, y radius=0.27];
+ \draw (\b,\y-0.27) arc [start angle=-90,end angle=90,x radius=0.11,y radius=0.27];
+ \draw[dashed] (\b,\y-0.27) arc [start angle=270,end angle=90,x radius=0.11,y radius=0.27];
+}
+\node[left] at (1.85,0.75) {\small $R_v\times S^1_v$}; \node[right] at (5.2,1.65) {\small $R_{v'}\times S^1_{v'}$};
+\draw[dotted] (3,0)--(3,2.35) (4,0)--(4,2.35);
+\node[above] at (3.5,2.3) {\small torus over this edge};
+\end{tikzpicture}
+\caption{A part of $X$ for an edge $\{v,v'\}$ of $L$. Each circle is present over the star of the image of its vertex. The cylinders are drawn above $R$, but in $X$ their base point lines are glued to $R$. Over the common edge of the two stars, the two circles span a torus.}
+\label{fig:X}
+\end{figure}
+
+\begin{lemma}\label{lem:special}
+The cube complex $X$ is nonpositively curved and special. Its universal cover $\Xt$ is contractible, and $G$ is residually finite.
+\end{lemma}
+\begin{proof}
+Let $\Lambda$ be the graph whose vertices are the edges $e$ of $R$ and the vertices $v$ of $L$. Join $v$ and $v'$ if they span an edge of $L$, join $e$ and $v$ if $e\subset R_v$, and join no two edges of $R$. Orient the edges of $R$. Sending each edge of $X$ to its label in $\Lambda$ defines a cubical map from $X$ to the Salvetti complex
+$S_\Lambda$ of the right-angled Artin group $A_\Lambda$.
+
+The vertices of $X$ are the vertices $p$ of $R$. We compare the link of $p$ with the link of the vertex of $S_\Lambda$. The edge germs at $p$ are two for each $v$ with $p\in R_v$, and one for each edge $e$ of $R$ at $p$. They have different signed labels. Consider a set of germs at $p$ whose labels are distinct and pairwise joined in $\Lambda$. It contains at most one edge
+$e$ of $R$. Its other labels $v_1,\dots,v_l$ span a simplex $\sigma$ of $L$ because $L$ is flag. Since $p\in R_{v_i}$ for all $i$, we have $p\in R_\sigma$. If $e$ is present, then $e\subset R_{v_i}$ for all $i$, hence $e\subset R_\sigma$. So these germs span a cube of $X$ at $p$, and only one, since the cube is determined by $e$ and $\sigma$. This shows that the link of $p$ is a full subcomplex of the link in $S_\Lambda$, which is flag.
+
+Hence $X$ is nonpositively curved and $X\to S_\Lambda$ is a local isometry. By \cite[Theorem~4.2]{HW} such a complex is special. The universal cover of a nonpositively curved complex is contractible, and a local isometry is injective on fundamental groups \cite[II.4]{BH}. So $G$ embeds in $A_\Lambda$, and hence in some $\mathrm{SL}_n(\Z)$ \cite{HW}. In particular $G$ is residually finite.
+\end{proof}
+
+\subsection{Coordinates on the universal cover}\label{ss:coordinates}
+Let $T$ be the universal cover of $R$, a tree with a free action of $F$. Let $\Lh$ be the cover of $L$ pulled back along $f$, so that $f$ lifts to an $F$-equivariant simplicial map $\hat f\colon\Lh\to T$. Define $T_\sigma$ for a simplex $\sigma$ of $\Lh$ as above: it is the intersection of the closed stars of the vertices $\hat f(v)$, $v\in\sigma$, and $T_\varnothing=T$. Each $T_\sigma$ is a tree. Now take one circle for each vertex of $\Lh$, and let $\TT^\sigma$ be the coordinate torus of a simplex $\sigma$ of $\Lh$. Put
+\[
+   \Xh=\bigcup_{\sigma}T_\sigma\times\TT^\sigma\ \subset\ T\times\prod_{v\in\Lh}S^1 ,
+\]
+where $\sigma$ runs over the simplices of $\Lh$, including the empty one. The group $F$ acts on $T$ and permutes the circles. This action on $\Xh$ is free, because it is free on $T$. Each petal of $R$ has four edges, so the covering $T\to R$ is injective on closed stars. For nonempty $\sigma$ it maps $T_\sigma$ isomorphically onto $R_{\bar\sigma}$, where $\bar\sigma$ is the image of $\sigma$ in $L$, and the simplices over $\bar\sigma$ form one $F$-orbit. For the empty simplex, $T/F=R$. So $\Xh/F=X$, and the cells of $X$ correspond to the $F$-orbits of pairs $(c,\sigma)$, where $\sigma$ is a possibly empty simplex of $\Lh$ and $c$ is a cell of the tree $T_\sigma$.
+
+Let $\Pi=\ker(G\to F)$. This is the deck group of $\Xt\to\Xh$. The tree $T=T\times\{\text{base point}\}$ in $\Xh$ is simply connected, so $\Pi$ permutes the lifts of $T$ to $\Xt$ simply transitively. Fix one lift $\widetilde T$. Its stabilizer in $G$ maps isomorphically to $F$, and we use it as the copy of $F$ in $G$. For a vertex $v$ of $\Lh$ go once around the circle of $v$ over a point $p\in T_v$, starting on $\widetilde T$. This path in $\Xt$ ends on $y_v\widetilde T$ for a unique $y_v\in\Pi$. Since $T_v$ is connected, $y_v$ does not depend on $p$. We get elements $y_v$ of $G$ with the following properties.
+\begin{enumerate}
+\item[(i)] If $v$ and $v'$ span an edge of $\Lh$, then $y_v$ and $y_{v'}$ commute, because they come from one torus.
+\item[(ii)] $\varphi y_v\varphi^{-1}=y_{\varphi v}$ for $\varphi\in F$.
+\item[(iii)] There is a homomorphism $\alpha\colon G\to\Z$ with $\alpha(y_v)=1$ for all $v$ and $\alpha(F)=0$. It is induced by the map $X\to S^1$ that adds all circle coordinates.
+\end{enumerate}
+
+Now lift the cube $c\times\TT^\sigma$ to $\Xt$ so that its face over the base point of $\TT^\sigma$ lies in $\widetilde T$, and call the lifted cell $[c,\sigma]$. Order the vertices of $L$, and hence those of each simplex $\sigma=\{v_1,\dots,v_l\}$ of $\Lh$. The cellular chain complex $C_*$ of $\Xt$ is generated over $\Z G$ by the cells $[c,\sigma]$ in degree $l+\dim c$, with $\varphi[c,\sigma]=[\varphi c,\varphi\sigma]$ for $\varphi\in F$, and
+\begin{equation}\label{eq:dC}
+   d_C[c,\sigma]=\sum_{i=1}^{l}(-1)^{i-1}(y_{v_i}-1)\,[c,\sigma\smallsetminus v_i]\;+\;(-1)^{l}\,[\partial c,\sigma] .
+\end{equation}
+No group element appears in the last term, because the graph direction stays in $\widetilde T$.
+
+\subsection{Removing the circles}\label{ss:remove}
+Let $D_*$ be the complex of $\Z G$-modules with the same generators as $C_*$, with $\varphi[c,\sigma]=[\varphi c,\varphi\sigma]$ for $\varphi\in F$, and with every factor $y_{v_i}-1$ in \eqref{eq:dC} replaced by~$1$:
+\[
+   d_D[c,\sigma]=\sum_{i=1}^{l}(-1)^{i-1}[c,\sigma\smallsetminus v_i]+(-1)^{l}[\partial c,\sigma] .
+\]
+Define
+\begin{equation}\label{eq:U}
+   U\colon C_*\to D_*,\qquad U[c,\sigma]=\prod_{v\in\sigma}(y_v-1)\,[c,\sigma].
+\end{equation}
+The factors commute by (i), and $U$ is compatible with the action of $F$ on generators by (ii). It is a chain map: in $U d_C[c,\sigma]$ the $i$-th term carries the factor $y_{v_i}-1$ from \eqref{eq:dC} and all the others from $U$, so $Ud_C[c,\sigma]=\prod_{v\in\sigma}(y_v-1)\,d_D[c,\sigma]=d_DU[c,\sigma]$.
+
+The point of $D_*$ is that it no longer involves the elements $y_v$. It is induced from the free group: $D_*=\Z G\otimes_{\Z F}D^F_*$, where $D^F_*$ is the complex of free $\Z F$-modules with the same generators and the same formula.
+
+\begin{lemma}\label{lem:DF}
+The complex $D^F_*$ is chain homotopy equivalent over $\Z F$ to
+\[
+    \Z F\xrightarrow{\ \cdot\beta\ }\Z F\qquad\text{in degrees }3\to2 .
+\]
+\end{lemma}
+\begin{proof}
+Send $[c,\sigma]$ to $\sigma$ if $c$ is a vertex, and to $0$ if $c$ is an edge. This is a chain map from $D^F_*$ onto the augmented simplicial chain complex $\widetilde C_{*-1}(\Lh)$, where the empty simplex has degree~$0$. For a fixed $\sigma$ it is the augmentation of the cellular chains of the tree $T_\sigma$, which is a quasi-isomorphism. Filter both complexes by the
+number of vertices of $\sigma$. It follows that the whole map is a quasi-isomorphism.
+
+By the choice of $L$ and $f$, the complex $\Lh$ is $F$-homotopy equivalent to the cover of $K$ in \S\ref{ss:input}. The preimage of the rose in this cover is a tree, so the reduced chain complex of the cover maps quasi-isomorphically to the relative complex~\eqref{eq:relative}. With the shift by one degree, $D^F_*$ and the complex in the lemma are therefore connected by a chain of quasi-isomorphisms over $\Z F$. The complexes in between need not be free. But $D^F_*$ and the complex in the lemma are bounded complexes of free modules, and such complexes are chain homotopy equivalent as soon as they are isomorphic in the derived category.
+\end{proof}
+
+\section{Torsion in finite covers}\label{sec:finite}
+
+For a normal subgroup $J$ of finite index in $G$ let $X_J=J\backslash\Xt$ and
+\[
+   t_j(J)=\frac{\log\abs{\tors H_j(X_J;\Z)}}{[G:J]} .
+\]
+As for $F$, a \emph{refinement} of a finite quotient of $G$ is a finite quotient of $G$ with a smaller or equal kernel. The next proposition transfers the numbers $h(Q)$ of Section~\ref{sec:free} to $X$.
+
+\begin{proposition}\label{prop:transfer}
+There is a constant $c_X$, depending only on $X$, with the following property. Let $P$ be a finite quotient of $G$, let $Q$ be the image of $F$ in $P$, and let $s\ge2$. Then $P$ has a refinement $P_s=G/J$ of order at least $s\abs P$ in which the image of $F$ is still $Q$, and
+\[
+   \abs{t_2(J)-h(Q)}\le c_X\,\frac{1+\log s}s,\qquad t_j(J)\le c_X\,\frac{1+\log s}s\quad(j\ne2).
+\]
+\end{proposition}
+
+The idea is to replace $C_*$ by $D_*$ along the map $U$. Over a finite cover $U$ has a kernel, because $y_v-1$ kills the vectors that are invariant under $y_v$. We choose the cover such that these vectors lie in a summand of relative size $1/s$, and such that $U$ has a small determinant on the complement.
+
+We use two elementary estimates. First, let $C'\subset C$ be an inclusion of finite complexes of finitely generated free abelian groups with finite quotient $\overline C=C/C'$. Then
+\begin{equation}\label{eq:index}
+   \bigl|\log\abs{\tors H_j(C')}-\log\abs{\tors H_j(C)}\bigr|\le\log\abs{\overline C_j}+\log\abs{\overline C_{j+1}} .
+\end{equation}
+Indeed, in the exact sequence $H_{j+1}(\overline C)\to H_j(C')\to H_j(C)\to H_j(\overline C)$ the kernel of the middle map is finite. So a class in $H_j(C')$ is torsion if and only if its image is, and the map $\tors H_j(C')\to\tors H_j(C)$ has kernel of order at most $\abs{\overline C_{j+1}}$ and cokernel of order at most $\abs{\overline C_j}$.
+Second, let $C$ be such a complex and suppose that the columns of the matrix of $d_{j+1}$ have norm at most $\kappa$, where $\kappa\ge1$. Then
+\begin{equation}\label{eq:hadamard}
+   \log\abs{\tors H_j(C)}\le\rk(C_{j+1})\,\log\kappa .
+\end{equation}
+Indeed $\tors H_j(C)=\tors\coker d_{j+1}$. Its order is the greatest common divisor of the minors of maximal rank, and Hadamard's inequality bounds each of them.
+
+\begin{proof}[Proof of Proposition~\ref{prop:transfer}]
+\emph{The cover.} Let $r=\abs P$, and let $P_s$ be the image of $G$ in $P\times\Z/rs$ under the given map and $\alpha$ modulo $rs$. Since $\alpha(F)=0$, the image of $F$ is still $Q$. Put $z=(1,r)$. For every $v$,
+\begin{equation}\label{eq:z}
+   y_v^{\,r}=z\quad\text{in }P_s ,
+\end{equation}
+because $r=\abs P$ and $\alpha(y_v)=1$. So $z$ is a central element of $P_s$. It has order $s$ and maps to $1$ in $P$, hence $N:=\abs{P_s}\ge s\abs P$.
+
+\emph{Splitting the coefficients.} Let $M=\Z[P_s]$, as a right $G$-module. Then $C(M)=M\otimes_{\Z G}C_*$ is the cellular chain complex of $X_J$. We use the same notation for $D_*$ and for other coefficient modules. Put
+\[
+   M_0=\ker(z-1),\qquad M_1=\ker(1+z+\dots+z^{s-1}).
+\]
+These are $G$-submodules of $M$ because $z$ is central. On each of the $N/s$ orbits of $z$ they consist of the constant vectors and of the vectors with sum zero. So $M_0\oplus M_1$ has index $s^{N/s}$ in $M$. By \eqref{eq:index}, replacing $M$ by $M_0\oplus M_1$ changes $\log\abs{\tors H_j}$ by $O(\frac Ns\log s)$, both for $C$ and for $D$. Here and below the
+implied constants depend only on $X$.
+
+\emph{The small part $M_0$.} This module is isomorphic to $\Z[P_s/\langle z\rangle]$, which has rank $N/s$. In this basis every group element acts as a permutation. So the matrices of $d_C$ and $d_D$ have columns of bounded norm, and by \eqref{eq:hadamard} the torsion of $H_j(C(M_0))$ and of $H_j(D(M_0))$ has logarithm $O(\frac Ns)$.
+
+\emph{The large part $M_1$.} The element $z$ acts on each orbit in $M_1\otimes\C$ with the eigenvalues $\zeta\ne1$, $\zeta^s=1$. Since $\prod_{\zeta\ne1}(1-\zeta)=s$, the operator $z-1$ on $M_1$ has determinant $\pm s^{N/s}$. By \eqref{eq:z},
+\[
+   (y_v-1)(1+y_v+\dots+y_v^{r-1})=z-1 .
+\]
+Both factors preserve the lattice $M_1$. So $y_v-1$ is injective on $M_1$, and its determinant is at most $s^{N/s}$ in absolute value. This bound does not depend on $r$. Hence $U\colon C(M_1)\to D(M_1)$ is injective, with cokernel of order $e^{O((N/s)\log s)}$ in each degree. By \eqref{eq:index} the torsion logarithms of $H_j(C(M_1))$ and $H_j(D(M_1))$ differ by $O(\frac Ns\log s)$.
+
+\emph{Conclusion.} Together,
+\[
+   \log\abs{\tors H_j(C(M))}=\log\abs{\tors H_j(D(M))}+O\bigl(\tfrac Ns(1+\log s)\bigr) .
+\]
+As a module over $F$, the ring $M=\Z[P_s]$ is a sum of $N/\abs Q$ copies of $\Z[Q]$. By Lemma~\ref{lem:DF}, $D(M)$ is chain homotopy equivalent to $N/\abs Q$ copies of $\beta_Q\colon\Z[Q]\to\Z[Q]$ in degrees $3\to2$. Since $\det\beta_Q\ne0$, the only homology is in degree $2$, and it has order $\abs{\det\beta_Q}^{N/\abs Q}$. Its logarithm is $N\,h(Q)$. Divide by $N=[G:J]$.
+\end{proof}
+
+\section{Proof of the main theorem}\label{sec:proof}
+
+\subsection{The \texorpdfstring{$L^2$}{L2}-torsion of \texorpdfstring{$\Xt$}{the universal cover}}
+We use the conventions of \cite[Chapter~3]{Lu02}. For a finite complex of finitely generated Hilbert modules over the group von Neumann algebra, $L^2$-acyclic means that the reduced homology vanishes. If in addition all differentials are of determinant class, then
+\[
+   \ld=-\sum_j(-1)^j\log\det d_j ,
+\]
+where $\det$ is the Fuglede--Kadison determinant, taken on the complement of the kernel. The next lemma is the $L^2$ version of the comparison in Section~\ref{sec:finite}.
+
+\begin{lemma}\label{lem:compare}
+Let $U\colon C_*\to D_*$ be a chain map of finite complexes of finitely generated Hilbert modules. Suppose that every $U_j$ is injective with dense image and has determinant~$1$, and that $D_*$ is $L^2$-acyclic and of determinant class. Then so is $C_*$, and $\ld(C_*)=\ld(D_*)$.
+\end{lemma}
+\begin{proof}
+Since $d_DU=Ud_C$, the differentials $d_{C,j}$ and $d_{D,j}$ have the same von Neumann rank for each $j$. So $C_*$ is $L^2$-acyclic. Let $Z^C_j$ and $Z^D_j$ be the kernels of $d_{C,j}$ and $d_{D,j}$. They have the same dimension. Since $U_j$ maps $Z_j^C$ into $Z_j^D$, it is block triangular for the decompositions $C_j=Z_j^C\oplus(Z_j^C)^\perp$ and
+$D_j=Z_j^D\oplus(Z_j^D)^\perp$. By the equality of dimensions, its diagonal blocks $U_j'$ and $U_j''$ are again injective with dense image. Determinants of such maps are multiplicative, both for compositions and for block triangular maps \cite[Theorem~3.14]{Lu02}. So $\det U_j'\det U_j''=\det U_j=1$. Determinants of bounded operators are finite, so both factors are positive. By acyclicity the differentials restrict to injective maps with dense image
+$(Z_j^C)^\perp\to Z_{j-1}^C$ and $(Z_j^D)^\perp\to Z_{j-1}^D$, and $d_{D,j}U_j''=U_{j-1}'d_{C,j}$ on $(Z^C_j)^\perp$. Hence $d_{C,j}$ is of determinant class and
+\[
+   \log\det d_{C,j}-\log\det d_{D,j}=\log\det U_j''-\log\det U_{j-1}' .
+\]
+Multiply by $(-1)^j$ and sum over $j$. The right side becomes $\sum_j(-1)^j(\log\det U_j''+\log\det U_j')=0$.
+\end{proof}
+
+\begin{proposition}\label{prop:L2}
+The universal cover $\Xt$ is $L^2$-acyclic and of determinant class, and
+\[
+  \ld(\Xt)=\log\det\nolimits_F\bigl(1-m(a-b)\bigr)\ \ge\ \log m\ >0 .
+\]
+\end{proposition}
+\begin{proof}
+Tensor $C_*$ and $D_*$ with $\ell^2(G)$, and write $C^{(2)}_*$ and $D^{(2)}_*$ for the results.
+
+First consider $D^{(2)}_*$. The $L^2$-torsion of an $L^2$-acyclic finite complex of based free $\Z F$-modules is invariant under chain homotopy equivalence over $\Z F$, by \cite[Lemma~19.1]{Lu16}. The hypothesis there is that every matrix over $\Z F$ has Fuglede--Kadison determinant at least $1$, which holds because $F$ is residually finite. Inducing from $F$ to $G$ does not change spectral measures. By Lemma~\ref{lem:DF} we can therefore compute with the
+single map $\beta$ in degrees $3\to2$. Corollary~\ref{cor:infinite} shows that $D^{(2)}_*$ is $L^2$-acyclic and of determinant class, with $\ld(D^{(2)}_*)=\log\det_F\beta\ge\log m$.
+
+Now consider $U$. Each $y_v$ has infinite order, since $\alpha(y_v)=1$. So on each coset of $\langle y_v\rangle$, the operator $y_v-1$ on $\ell^2(G)$ is multiplication by $e^{i\theta}-1$ on $L^2(S^1)$. It is injective with dense image. Its spectral measure for the trace of $G$ is the one of $e^{i\theta}-1$ on the circle, so its determinant is $1$ because $\int_0^{2\pi}\log\abs{e^{i\theta}-1}\,d\theta=0$. By multiplicativity the same is true for the diagonal maps $U_j$ in \eqref{eq:U}. So Lemma~\ref{lem:compare} gives
+$\ld(\Xt)=\ld(C^{(2)}_*)=\ld(D^{(2)}_*)$.
+\end{proof}
+
+\subsection{The towers}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Lemma~\ref{lem:special} and Proposition~\ref{prop:L2} give all the statements about $X$ itself. It remains to construct the chains.
+
+Let $E\subset[0,\log m]$ be nonempty and closed. Choose a sequence $(u_i)$ in $E$ in which every point of a countable dense subset of $E$ occurs infinitely often. Then $E$ is exactly the set of limits of subsequences of $(u_i)$. The group $G$ is finitely generated, so it has countably many normal subgroups of finite index. List them as $N_1,N_2,\dots$. We construct $J_1\supset J_2\supset\cdots$ step by step, starting from $J_0=G$. At step $i$ do the following.
+\begin{enumerate}
+\item[1.] Let $P^0$ be the image of $G$ in $G/J_{i-1}\times G/N_i$, and let $Q^0$ be the image of $F$ in $P^0$.
+\item[2.] By Proposition~\ref{prop:free}, choose a refinement $Q$ of $Q^0$ with $\abs{h(Q)-u_i}<1/i$.
+\item[3.] Let $P$ be the image of $G$ in $P^0\times Q$, where $G$ maps to $Q$ through the retraction $G\to F$. The image of $F$ in $P$ is $\{(q^0,q)\}$, where $q^0$ is the image of $q$ in $Q^0$. So it is a copy of $Q$.
+\item[4.] Apply Proposition~\ref{prop:transfer} to $P$ with $s$ so large that the error is less than $1/i$. Let $J_i$ be the resulting subgroup.
+\end{enumerate}
+The $J_i$ are normal of finite index and strictly decreasing. Every finite-index subgroup contains some $J_i$, because its normal core is some $N_i$, and $J_i\subset N_i$. So the chain is cofinal, and it has trivial intersection because $G$ is residually finite. By construction $\abs{t_2(J_i)-u_i}<2/i$ and $t_j(J_i)<1/i$ for $j\ne2$. So the set of limits of subsequences of $t_2(J_i)$ is exactly $E$.
+\end{proof}
+
+\begin{remark}
+Proposition~\ref{prop:transfer} uses only that the matrices $\beta_Q$ are nonsingular. So it transfers other prescriptions for the numbers $h(Q)$ as well. For example, take the operator $\beta'=1-m(a+b)$ and change the last exponent $m$ in the relator of $K$ to $-m$. For $\beta'$, \cite[Theorem~1]{RB1} states that, above any given finite quotient, the limit sets of the normalized determinants can be prescribed in the whole interval from $0$ to $\log\det_F\beta'$. With this statement in place of Proposition~\ref{prop:free}, the interval $[0,\log m]$ in Theorem~\ref{thm:main} would become $[0,\ld(\Xt)]$ for the new complex $X$. We do not use this.
+\end{remark}
+
+
+\section*{Acknowledgments}
+This work was produced with material assistance from Beyond, a research system operated by Nth Research Collective. Beyond assisted with the search for the example, the development and checking of the proofs, and the text. The author accepts full responsibility for all mathematical claims and proofs.
+
+\begin{thebibliography}{AGHK}\small\raggedright
+\bibitem[AGHK]{AGHK} N. Andrew, Y. Guerch, S. Hughes, M. Kudlinska, \emph{Homology growth of polynomially growing mapping tori}, Groups Geom. Dyn. 20 (2026), 589--605.
+\bibitem[AHK]{AHK} N. Andrew, S. Hughes, M. Kudlinska, \emph{Torsion homology growth of polynomially growing free-by-cyclic groups}, Rocky Mountain J. Math. 54 (2024), 933--941; arXiv:2211.04389.
+\bibitem[AOS]{AOS} G. Avramidi, B. Okun, K. Schreve, \emph{Mod $p$ and torsion homology growth in nonpositive curvature}, Invent. Math. 226 (2021), 711--723.
+\bibitem[BH]{BH} M. R. Bridson, A. Haefliger, \emph{Metric spaces of non-positive curvature}, Grundlehren Math. Wiss. 319, Springer, 1999.
+\bibitem[Ch]{Chen} S. Chen, \emph{Arbitrary closed cluster sets for log determinants on cofinal chains in Baumslag's metabelian group}, Hexagon 2612.04023v1 (2026).
+\bibitem[Fe]{Fer} A. Ferudun, \emph{Exact Heisenberg determinant limits and tower-dependent homological torsion}, preprint, 2 October 2026, doi:10.5281/zenodo.23103819.
+\bibitem[Gu]{Guo} Q. Guo, \emph{Cofinal towers with vanishing homology torsion}, arXiv:2608.06601v1 (2026).
+\bibitem[HW]{HW} F. Haglund, D. T. Wise, \emph{Special cube complexes}, Geom. Funct. Anal. 17 (2008), 1551--1620.
+\bibitem[HJ]{HJ} K. He, W. Jian, \emph{Counterexamples to L\"uck's torsion approximation conjectures on closed seven-manifolds and equivalence with determinant approximation}, Hexagon 2612.05841v1 (2026).
+\bibitem[HL]{HL} S. Hughes, W. Lueck, \emph{$L^2$-torsion of automorphisms}, arXiv:2510.20959 (2025).
+\bibitem[Ka]{Kam} H. Kammeyer, \emph{A counterexample to the determinant approximation conjecture}, arXiv:2609.15567v2 (2026).
+\bibitem[KKL]{KKL} D. Kirstein, C. Kremer, W. L\"uck, \emph{Some problems and conjectures about $L^2$-invariants}, in: Geometry and topology of aspherical manifolds, Contemp. Math. 816, Amer. Math. Soc., 2025, 3--43; doi:10.1090/conm/816/16349. Statement numbers are those of the preprint version.
+\bibitem[Li]{Li} Y. Li, \emph{Chain-dependent mod $p$ homology growth of compact special groups}, Hexagon 2612.09519v2 (2026).
+\bibitem[L1]{Lu02} W. L\"uck, \emph{$L^2$-invariants: theory and applications to geometry and $K$-theory}, Ergeb. Math. Grenzgeb. (3) 44, Springer, 2002.
+\bibitem[L2]{Lu13} W. L\"uck, \emph{Approximating $L^2$-invariants and homology growth}, Geom. Funct. Anal. 23 (2013), 622--663; doi:10.1007/s00039-013-0218-7.
+\bibitem[L3]{Lu16} W. L\"uck, \emph{Approximating $L^2$-invariants by their classical counterparts}, EMS Surv. Math. Sci. 3 (2016), 269--344; doi:10.4171/emss/18.
+\bibitem[OS]{OS} B. Okun, K. Schreve, \emph{Torsion invariants of complexes of groups}, Duke Math. J. 173 (2024), 391--418; arXiv:2108.08892.
+\bibitem[R1]{RB1} requirebuzz, \emph{Joint limit sets for finite-quotient determinants}, preprint, 27 December 2026, \url{https://requirebuzz.github.io/joint-finite-quotient-determinants-v1.pdf}.
+\bibitem[R2]{RB3} requirebuzz, \emph{Torsion approximation in dimensions three and five}, Hexagon 2612.11627v1 (2026).
+\bibitem[R3]{RB4} requirebuzz, \emph{Zero and transcendental Novikov--Shubin invariants of groups with finite classifying spaces}, Hexagon 2612.11634v1 (2026).
+\end{thebibliography}
+\end{document}
