@@ -96,6 +96,7 @@ Read the papers. Run the checks. Challenge the results.
 | [Villani's eternal solution problem for the homogeneous Boltzmann equation for Maxwell molecules](projects/ancient-gas/) | PDE; kinetic theory | Preprint | [Publication](https://doi.org/10.5281/zenodo.25757863) |
 | [Which expansion histories can irrotational dust produce at vanishing shear?](projects/dust-expansion/) | General relativity; cosmology | Preprint | [Publication](https://doi.org/10.5281/zenodo.25759800) |
 | [Dolgopyat's Problem 14: Fermi acceleration in typical noncircular periodic elliptic billiards](projects/elliptic-acceleration/) | Dynamical systems | Preprint | [Publication](https://doi.org/10.5281/zenodo.25764472) |
+| [A counterexample to the PL Haefliger–Thurston conjecture in codimension four](projects/pl-foliations/) | Geometric topology | Preprint | [Publication](https://doi.org/10.5281/zenodo.25776539) |
 
 ## Beyond
 

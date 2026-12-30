@@ -1,0 +1,583 @@
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage[margin=1.1in,bottom=1in]{geometry}
+\usepackage{amssymb,mathtools,microtype,tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A counterexample to the PL Haefliger-Thurston conjecture in codimension four},pdfauthor={Ian D'Ambrosio}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\PL}{\mathrm{PL}}
+\newcommand{\PLc}{\mathrm{PL}_c}
+\newcommand{\Diff}{\mathrm{Diff}}
+\newcommand{\Diffc}{\mathrm{Diff}_c}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Lip}{\mathrm{Lip}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\std}{\mathrm{std}}
+\newcommand{\Sm}{\mathcal S}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\D}{\mathcal D}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\bd}{\partial}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\hq}{/\!\!/}
+\newcommand{\ab}{\mathrm{ab}}
+\newcommand{\vol}{\Omega}
+\DeclareMathOperator{\dir}{dir}
+\newcommand{\dl}{^{\delta}}
+
+\title[A counterexample to the PL Haefliger--Thurston conjecture]{A counterexample to the\\ PL Haefliger--Thurston conjecture\\ in codimension four}
+\date{29 December 2026}
+\subjclass[2020]{57R32, 57R10, 57R50, 57S05}
+\keywords{Haefliger structures, PL foliations, PL homeomorphisms, smoothings, diffeomorphisms of the four-disk}
+
+\setlength{\emergencystretch}{2em}
+% NTH FRONT BEGIN (shared by every paper; do not edit in a paper)
+\makeatletter
+\@ifclassloaded{amsart}{%
+  \author{Ian D'Ambrosio}
+  \let\nth@setauthors\@setauthors
+  \def\@setauthors{\nth@setauthors
+    {\par\nobreak\smallskip\centering\normalfont\small Nth Research Collective\par}}
+}{%
+  \author{Ian D'Ambrosio\\ Nth Research Collective}
+}
+\AtBeginDocument{\@ifpackageloaded{hyperref}{\hypersetup{pdfauthor={Ian D'Ambrosio}}}{}}
+\makeatother
+% NTH FRONT END
+\begin{document}
+\begin{abstract}
+Let $F_n$ be the classifying space of codimension-$n$ PL Haefliger structures with trivialized normal bundle. The PL analogue of the Haefliger--Thurston conjecture, formulated by Nariman (2024), predicts that $F_n$ is $2n$-connected. We prove that $\pi_6(F_4)$ has an infinite cyclic direct summand, so the conjecture is false for $n=4$. The reason is that the discrete group of compactly supported PL homeomorphisms of $\R^4$ remembers smooth topology. It acts on the space of those smoothings of $\R^4$ that are compatible with a triangulation which stays fixed in each family. We show that this space is contractible, and so are its analogues for $\R^n$ with $n\le3$. This gives a surjection from $\pi_6(F_4)$ onto $\pi_1$ of the group of compactly supported diffeomorphisms of $\R^4$, which is nonzero by a theorem of Watanabe. We also show that Watanabe's first invariant takes values in a lattice, that $F_3$ is $4$-connected, and that the identity component of the group of PL homeomorphisms of a compact connected $3$-manifold, relative to the boundary, is simple. The last statement answers a question of Epstein (1970) in dimension three.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+\subsection{The result} Let $\Gamma_n^{\PL}$ be the groupoid of germs of orientation-preserving PL homeomorphisms of $\R^n$. Its classifying space $B\Gamma_n^{\PL}$ classifies co-oriented PL Haefliger structures of codimension $n$. Such a structure has a normal PL microbundle, and we write
+\[
+ F_n=\operatorname{hofib}\bigl(B\Gamma_n^{\PL}\longrightarrow B\PL^+(\R^n)\bigr)
+\]
+for the space that classifies structures with a trivialized normal microbundle. The space $F_n$ is $n$-connected by arguments of Haefliger and the PL submersion theorem, see \cite[Section 1]{Nar24}. Nariman writes in \cite[Section 1]{Nar24}: ``The analog of Haefliger--Thurston's conjecture in the PL category is that the classifying space [$F_n$] is $2n$-connected.'' He proves this for $n=2$.
+
+\begin{theorem}\label{main}
+There is an isomorphism $\pi_6(F_4)\cong\Z\oplus A$ for some abelian group $A$. In particular $F_4$ is not $8$-connected, and the PL Haefliger--Thurston conjecture is false in codimension four.
+\end{theorem}
+
+The smooth Haefliger--Thurston conjecture is a separate question and is not treated here.
+
+Theorem \ref{main} comes from a comparison with smooth diffeomorphisms. Let $\Diffc(\R^n)$ be the group of compactly supported diffeomorphisms with the smooth topology. Let $\PLc(\R^n)\dl$ be the group of compactly supported PL homeomorphisms, regarded as a discrete group.
+
+\begin{theorem}\label{compare}
+Let $n\le 4$.
+\begin{enumerate}
+\item There are isomorphisms $\pi_{n+1}(F_n)\cong H_1(\PLc(\R^n)\dl;\Z)\cong\pi_0\Diffc(\R^n)$.
+\item There is a surjective homomorphism $\pi_{n+2}(F_n)\to\pi_1\Diffc(\R^n)$.
+\end{enumerate}
+\end{theorem}
+
+For $n\le3$ the group $\Diffc(\R^n)$ is contractible, by Smale for $n=2$ and Hatcher for $n=3$. So $F_n$ is $(n+1)$-connected for $n\le3$. For $n=3$ this answers a question of Nariman \cite[Question 9.8]{NY} in that dimension. For $n=4$ the space $F_4$ is $5$-connected if and only if $\pi_0\Diffc(\R^4)=0$, and we do not know whether this holds.
+
+For $n=4$ there is a nonzero homomorphism $\pi_1\Diffc(\R^4)\to\R$, constructed by Watanabe \cite{Wat18,Wat}. This already contradicts the conjecture. A nonzero subgroup of $\R$ can be divisible, however, so a further argument is needed for a summand $\Z$. It refines a method of Lin and Xie \cite{LX}, see Section \ref{integral}.
+
+\begin{theorem}\label{lattice}
+The image of Watanabe's homomorphism $\pi_1\Diffc(\R^4)\to\R$ is infinite cyclic.
+\end{theorem}
+
+Fix a surjection $\lambda\colon\pi_1\Diffc(\R^4)\to\Z$ that is a real multiple of Watanabe's homomorphism. Theorem \ref{main} follows: the composite $\pi_6(F_4)\to\pi_1\Diffc(\R^4)\to\Z$ is onto, and a surjection onto $\Z$ splits. Section \ref{applications} contains two applications. The first is a negative answer to a question of Nariman on the homology of PL homeomorphism groups made discrete. The second is the simplicity theorem in dimension three.
+
+\subsection{The idea}\label{idea} By Nariman's PL version of the Mather--Thurston theorem, $F_4$ is controlled by the homology of the discrete group $G=\PLc(\R^4)\dl$. So we want a class in $H_2(G)$ that comes from a loop of diffeomorphisms.
+
+The usual topology on $\PLc(\R^4)$ cannot detect one, because in that topology the group is contractible: the Alexander trick shrinks every map to the identity. Along such a path the pieces of the map shrink to a point, so no triangulation serves for the whole path (Figure \ref{fig}). We forbid this. We consider families of piecewise smooth objects for which one triangulation works for all parameters.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=2.5,line cap=round,line join=round]
+\begin{scope}
+ \draw[gray] (0,0) rectangle (1,1);
+ \draw[gray,dashed] (0,0)--(1,1);
+ \draw[thick] (0,0)--(0.6,0.2)--(1,1);
+ \draw[thick] (0,0)--(0.36,0.12)--(0.6,0.6)--(1,1);
+ \draw[thick] (0,0)--(0.18,0.06)--(0.3,0.3)--(1,1);
+ \foreach \x/\y in {0.6/0.2,0.36/0.12,0.18/0.06} \fill (\x,\y) circle (0.022);
+ \node[align=center] at (0.5,-0.24) {\small breakpoints move to $0$};
+\end{scope}
+\begin{scope}[xshift=2.1cm]
+ \draw[gray] (0,0) rectangle (1,1);
+ \draw[gray,dashed] (0,0)--(1,1);
+ \draw[thick] (0,0)--(0.6,0.2)--(1,1);
+ \draw[thick] (0,0)--(0.6,0.33)--(1,1);
+ \draw[thick] (0,0)--(0.6,0.46)--(1,1);
+ \foreach \y in {0.2,0.33,0.46} \fill (0.6,\y) circle (0.022);
+ \node[align=center] at (0.5,-0.24) {\small breakpoint stays in place};
+\end{scope}
+\end{tikzpicture}
+\caption{Two paths from a PL homeomorphism of $[0,1]$ to the identity. The Alexander trick (left) shrinks the pieces. We only allow paths with a fixed subdivision (right). In dimension one both exist. In dimension four, paths of the second kind detect smooth topology.}\label{fig}
+\end{figure}
+
+Let $\Sm$ be the space of smooth structures on $\R^4$, standard outside a compact set, that are compatible with some triangulation, where each family uses one triangulation. The group $G$ acts on $\Sm$ by pullback, because a fixed PL homeomorphism carries a fixed triangulation to a fixed triangulation. We prove that $\Sm$ is contractible. Hence $BG\simeq \Sm\hq G$, the homotopy quotient. Over $\Sm\hq G$ there is a tautological bundle whose fiber is $\R^4$ with a smooth structure. It is classified by a map
+\begin{equation}\label{c}
+ c\colon B\PLc(\R^4)\dl\longrightarrow B\Diffc(\R^4).
+\end{equation}
+The rest of the proof shows that every loop of diffeomorphisms is reached from $H_2(BG)$, and transfers this to $F_4$.
+
+Why is $\Sm$ contractible? Smoothings with a fixed triangulation can be cut and glued, so it is enough to understand them near each point, and we reach points by repeated bisection of a cube. Near a point of $\R^n$ a compatible smoothing is given by a homeomorphism of $\R^n$ that is linear on the cones of a fan. Up to scale, this is a smoothing of the triangulated sphere $S^{n-1}$. By induction on the dimension, the question becomes whether $O(n)\to\Diff(S^{n-1})$ is an equivalence. For $n\le4$ it is, and for $n=4$ this is Hatcher's theorem. For $n=5$ it is not, by Watanabe's theorem, and the argument stops there.
+
+Homeomorphisms of a disk that are affine on the simplices of a fixed complex have a long history, with work of Cairns, Thom, Kuiper and Ho; see the introduction of \cite{BCH}. The idea of comparing spaces of such maps with groups of diffeomorphisms goes back to Kuiper \cite{Kui}. He used an exotic $7$-sphere to show that some of these spaces are not contractible, and in \cite{BCH} Smale's theorem is deduced from his comparison. By Corollary \ref{equivalence} and Lemma \ref{secant}, for $n\le4$ the compactly supported PL homeomorphisms of $\R^n$, with one triangulation in each family, form a space weakly equivalent to $\Diffc(\R^n)$. We use smoothings instead of homeomorphisms because the discrete group $G$ acts on them, and this action leads to $F_n$.
+
+\subsection{Plan} Section \ref{smoothings} proves that the space of smoothings is contractible. Section \ref{groups} constructs $c$ and proves that $c$ reaches every loop of diffeomorphisms. Section \ref{proof} proves Theorem \ref{compare} with the Mather--Thurston theorem. Section \ref{integral} proves Theorem \ref{lattice}, independently of the sections before it, and combines it with Theorem \ref{compare} to prove Theorem \ref{main}. Section \ref{applications} contains the applications and Section \ref{remarks} some remarks.
+
+The proof of Theorem \ref{main} uses four deep theorems as black boxes: those of Smale \cite{Sma} and Hatcher \cite{Hat}, Watanabe's nonvanishing theorem \cite[Theorem 1.1]{Wat}, and Nariman's PL Mather--Thurston theorem \cite[Theorem 1.10]{Nar23}. It also uses that the groups $\pi_i(S^3)$ are finite for $i>3$ \cite{Ser}. The applications use further results, which are cited there.
+
+\section{Smoothings with a fixed triangulation}\label{smoothings}
+
+In this section $M$ is a PL manifold of dimension $n$ without boundary. Triangulations are PL and locally finite. Parameter spaces $P$ are compact polyhedra. Lipschitz conditions refer to PL coordinates, and they do not depend on the choice of coordinates on compact sets.
+
+\subsection{Families}
+
+\begin{definition}\label{family}
+Let $T$ be a triangulation of an open set $U\subset M$, and let $V\subset U$ be open. A \emph{$T$-smooth family of charts} on $V$ over $P$ consists of maps $f_p\colon V\to\R^n$, $p\in P$, such that
+\begin{enumerate}
+\item[(a)] each $f_p$ is a homeomorphism onto an open set, and $f_p$ and $f_p^{-1}$ are Lipschitz on compact sets, locally uniformly in $p$;
+\item[(b)] on each closed simplex $\tau$ of $T$ the maps $f_p|_{V\cap\tau}$ are smooth up to the boundary of $\tau$, and all their derivatives are continuous in $(p,x)$.
+\end{enumerate}
+A \emph{family of smoothings} of $U$ over $P$ consists of a smooth structure $\Sigma_p$ on $U$ for each $p\in P$, such that for some triangulation $T$ of $U$ and for all $p_0\in P$, $x_0\in U$ there is a $T$-smooth family of charts of the $\Sigma_p$ on a neighborhood of $x_0$, for $p$ in a neighborhood of $p_0$.
+\end{definition}
+
+The triangulation $T$ does not depend on $p$. We may replace $T$ by a subdivision. The standard structure of $\R^n$ is denoted by $\std$.
+
+Families can be pulled back along maps of parameter spaces. They can also be glued. \emph{Suppose that $P=P_1\cup P_2$, with closed subpolyhedra $P_1,P_2$, and that two families over $P_1$ and $P_2$ agree over $P_1\cap P_2$. Then together they form a family over $P$.} To see this near $p_0\in P_1\cap P_2$, take families of charts $f^1_p$ and $f^2_p$ near $x_0$ over $P_1$ and $P_2$. For $p\in P_1\cap P_2$ the map $\theta_p=f^2_p\circ(f_p^1)^{-1}$ is smooth, and we may assume $\theta_{p_0}=\id$ after we compose all $f^2_p$ with $\theta_{p_0}^{-1}$. Let $\rho$ be a retraction of a neighborhood of $p_0$ in $P_1$ to $P_1\cap P_2$. Then the charts $\theta_{\rho(p)}\circ f^1_p$ over $P_1$ and $f_p^2$ over $P_2$ fit together. A common triangulation exists because finitely many triangulations have a common subdivision near a compact set.
+
+For a compact polyhedron $A\subset M$ let $\Sm(A)$ be the simplicial set whose $k$-simplices are the families over $\Delta^k$ of smoothings of neighborhoods of $A$, where two families are identified if they agree near $A$. By gluing, $\Sm(A)$ is a Kan complex, and families over $P$ near $A$ are the same as maps $P\to\Sm(A)$. Moreover, smoothings near $A_1$ and near $A_2$ that agree near $A_1\cap A_2$ define a smoothing near $A_1\cup A_2$:
+\begin{equation}\label{sheaf}
+ \Sm(A_1\cup A_2)=\Sm(A_1)\times_{\Sm(A_1\cap A_2)}\Sm(A_2).
+\end{equation}
+
+\subsection{Nearby smoothings are related by small homeomorphisms}
+
+To use \eqref{sheaf} we need to extend deformations of smoothings from a smaller set to a larger one. This rests on the next lemma. Two smoothings $\Sigma,\Sigma'$ that are close in a Lipschitz sense need not have the same smooth functions, but the identity map from one to the other can be made smooth by convolution. The point is that the correction moves points as little as we like. So it can be cut off in a collar of any width, although the smoothings themselves are only moderately close.
+
+\begin{lemma}\label{small}
+Let $\Sigma_q$, $q\in R$, be a family of smoothings of a neighborhood $N$ of a compact polyhedron $A$. Each $q_0\in R$ has a neighborhood $R_0$ in $R$ with the following property. Let $q,q'\colon P\to R_0$ be maps of a compact polyhedron, and let $N'\subset N$ be a neighborhood of $A$. Then there are homeomorphisms $h_p\colon N\to N$, $p\in P$, such that
+\begin{enumerate}
+\item $h_p=\id$ outside a compact subset of $N'$, and $h_p=\id$ if $q(p)=q'(p)$;
+\item $h_p\colon(N,\Sigma_{q(p)})\to(N,\Sigma_{q'(p)})$ is a diffeomorphism near $A$;
+\item for every family of charts $f_p$ of the smoothings $\Sigma_{q'(p)}$, the maps $f_p\circ h_p$ form a $T$-smooth family of charts, where $T$ is a triangulation for the family $\Sigma$.
+\end{enumerate}
+If $N=\R^n$ and all $\Sigma_q$ are standard outside $A$, then $h_p$ can be chosen to be a diffeomorphism on all of $\R^n$.
+\end{lemma}
+
+\begin{proof}
+Near $q_0$ choose finitely many $T$-smooth families of charts $f^i_q\colon V_i\to\R^n$ of $\Sigma_q$, $i=1,\dots,r$, and compact balls $W_i\subset V_i$, convex in PL coordinates of $V_i$, whose interiors cover $A$. Let
+\[
+ \eta_0=\sup\,\Lip\bigl((f^i_q-f^i_{q'})|_{W_i}\bigr),\qquad i\le r,\ q,q'\in R_0 .
+\]
+By condition (b) in Definition \ref{family}, $\eta_0$ is as small as we like if $R_0$ is small. Below, $C$ denotes constants that depend only on the charts $f^i$ and the balls $W_i$, but not on $N'$.
+
+Fix $p$ and write $q,q'$ for $q(p),q'(p)$. Let $\rho_i$ be a function with compact support in the interior of $W_i$ that is smooth for $\Sigma_q$ and depends continuously on $q$, for instance a fixed function composed with $f^i_q$. We arrange that the interiors of the sets $\{\rho_i=1\}$ cover $A$. Let $\kappa\colon N\to[0,1]$ be a function with compact support in $N'$ that is $1$ near $A$ and is smooth for $\Sigma_{q_0}$. Then $\kappa$ is smooth on the simplices of $T$. We construct $h=h^r$ in $r$ steps from $h^0=\id$. In step $i$ we make the map smooth near $\{\rho_i=1\}\cap A$. Put
+\[
+ F=f^i_{q'}\circ h^{i-1},\qquad F^\eps=\bigl((F\circ (f^i_q)^{-1})*\varphi_\eps\bigr)\circ f^i_q ,
+\]
+where $\varphi_\eps$ is a rotation-invariant smooth mollifier supported in the $\eps$-ball. For small $\eps$ the convolution is defined near $\operatorname{supp}\rho_i$, and $h^{i-1}(W_i)\subset V_i$. Define $h^i$ by
+\begin{equation}\label{step}
+ f^i_{q'}\circ h^i=F+\rho_i\kappa\,(F^\eps-F)\ \text{ on }W_i,\qquad h^i=h^{i-1}\ \text{ elsewhere.}
+\end{equation}
+
+\emph{Estimate.} Let $e_i$ be the maximum over $k$ of $\Lip(f^k_{q'}\circ h^i-f^k_{q'})$ on $W_k$, so $e_0=0$. The map $u=F\circ(f^i_q)^{-1}-\id$ satisfies $\Lip(u)\le C(e_{i-1}+\eta_0)$, because $F-f_q^i=(f^i_{q'}h^{i-1}-f^i_{q'})+(f^i_{q'}-f^i_q)$. Since $\id*\varphi_\eps=\id$, we have $F^\eps-F=(u*\varphi_\eps-u)\circ f_q^i$. This is at most $C\eps$ in absolute value, and its Lipschitz constant is at most $C(e_{i-1}+\eta_0)$. The product rule gives the bound
+\[
+ \Lip\bigl(\rho_i\kappa(F^\eps-F)\bigr)\le C(e_{i-1}+\eta_0)+C\,(1+\Lip\kappa)\,\eps .
+\]
+The transition maps between the charts $f^i_{q'}$ and $f^k_{q'}$ have bounded second derivatives, so the bound passes to the other charts: if $\theta$ is a transition map and $w$ the correction $\rho_i\kappa(F^\eps-F)$, then
+\[
+ \Lip\bigl(\theta(F+w)-\theta(F)\bigr)\le C\Lip(w)+C\,\Lip(F)\,\sup|w|,\qquad \sup|w|\le C\eps .
+\]
+With the triangle inequality this gives
+$e_i\le C(e_{i-1}+\eta_0)+C(1+\Lip\kappa)\eps$. After $r$ steps all $e_i$ are at most $C\eta_0+C(1+\Lip\kappa)\eps$. We first fix $R_0$ so that $C\eta_0$ is small. This choice does not involve $N'$. Then we choose $\eps$ small, depending on $\kappa$ and hence on $N'$.
+
+\emph{Conclusion.} In each chart $h^i$ is now a small Lipschitz perturbation of the identity, so it is injective on each $W_k$ and open. It moves points by at most $C\eps$, and only points in the sets $\operatorname{supp}\rho_k\subset\operatorname{int}W_k$. So two points with the same image lie in a common $W_k$. Hence $h^i$ is an injective open map that is the identity outside a compact set, and therefore a homeomorphism. If $q=q'$ then $u=0$ in each step and $h=\id$. This proves (1). In \eqref{step} the function $F$ is $T$-smooth by induction. The function $F^\eps$ is a smooth function composed with $f^i_q$, so it is $T$-smooth too, and (3) follows. Continuity in $p$ is clear from the formulas. For (2), $F^\eps$ is smooth for $\Sigma_q$. So $h^i$ is smooth near the points of $A$ where $\rho_i=1$. Near the points of $A$ where $h^{i-1}$ was already smooth, it stays smooth, since $\kappa=1$ there. The derivative is invertible because $h^i$ is Lipschitz-close to the identity.
+
+For the last statement, the argument for (2) gives smoothness on a fixed neighborhood of $A$, on which $\kappa=1$ and which the sets $\{\rho_i=1\}$ cover. For small $\eps$ the points outside this neighborhood stay outside $A$. There all structures are standard and $\kappa$ is smooth in the usual sense, so \eqref{step} preserves smoothness.
+\end{proof}
+
+\begin{proposition}\label{extension}
+Let $A\subset B$ be compact polyhedra in $M$. The restriction $\Sm(B)\to\Sm(A)$ is a Kan fibration.
+\end{proposition}
+
+\begin{proof}
+We have to lift homotopies: given a family $\Sigma_q$ near $A$ over $R=Q\times[0,1]$, with $Q$ a simplex, and a lift $\hat\Sigma$ to a neighborhood of $B$ over $R'=Q\times0\cup\bd Q\times[0,1]$, extend the lift to $R$. Subdivide $R$ into small prisms and lift over one prism at a time. Then we may assume that $R$ lies in a set $R_0$ as in Lemma \ref{small}. Let $r\colon R\to R'$ be a retraction. Let $N'$ be a neighborhood of $A$ on which $\hat\Sigma_q=\Sigma_q$ for all $q\in R'$. Apply the lemma with $P=R$ to the maps $\id$ and $r$. We get homeomorphisms $h_q$ supported in $N'$ that are diffeomorphisms $\Sigma_q\to\Sigma_{r(q)}$ near $A$. Extend $h_q$ by the identity and define $\hat\Sigma_q=h_q^*\hat\Sigma_{r(q)}$. This is a family near $B$ by (3). Near $A$ it equals $h_q^*\Sigma_{r(q)}=\Sigma_q$, and for $q\in R'$ it is the given one, since $h_q=\id$.
+\end{proof}
+
+We also need the relation between smoothings and homeomorphisms. Let $X$ be a closed smooth manifold and $M$ a closed PL manifold. Let $\Y(M,X)$ be the simplicial set of families of homeomorphisms $k_p\colon M\to X$ that are $T$-smooth in the charts of $X$, with one triangulation $T$ for each family, and Lipschitz with their inverses as in Definition \ref{family}. Similarly, let $\Y_n$ be the simplicial set of families of such homeomorphisms $k_p\colon\R^n\to\R^n$ that are the identity outside a common compact set. Let $\Sm_n$ be the simplicial set of families of smoothings of $\R^n$ that are standard outside a common compact set.
+
+\begin{proposition}\label{orbit}
+Pulling back the smooth structure of the target gives Kan fibrations $\Y(M,X)\to\Sm(M)$ and $\Y_n\to\Sm_n$. Two points of $\Y$ lie in the same fiber if and only if they differ by a diffeomorphism of the target.
+\end{proposition}
+
+\begin{proof}
+The second statement is clear. For the lifting property, argue as in the last proof with $A=M$, or with $A$ a cube that contains all supports. The lemma gives diffeomorphisms $h_q\colon\Sigma_q\to\Sigma_{r(q)}$ of the whole manifold. If $k$ is the given lift over $R'$, then $k_q=k_{r(q)}\circ h_q$ is a lift over $R$.
+\end{proof}
+
+\subsection{Secant approximation}
+
+In two places we replace piecewise smooth maps by piecewise linear ones. For this we record two elementary facts. First, \emph{if $f$ is a homeomorphism of $\R^n$, $f$ and $f^{-1}$ are Lipschitz, and $\Lip(u)\Lip(f^{-1})<1$, then $f+u$ is again a homeomorphism that is Lipschitz with its inverse}. This holds because $(f+u)f^{-1}=\id+uf^{-1}$ is the identity plus a contraction. We call it the \emph{perturbation criterion}.
+
+\begin{lemma}\label{secant}
+Let $f_p$, $p\in P$, be a $T$-smooth family in $\Y_n$, where the common support lies in a subcomplex. For $j\ge1$ there are subdivisions $T_j$ of $T$ with the following property. Let $f^j_p$ be the map that agrees with $f_p$ at the vertices of $T_j$ and is affine on its simplices. Then $\sup_p\Lip(f^j_p-f_p)\to0$. So for large $j$ the segment from $f_p$ to $f_p^j$ lies in $\Y_n$. If $f_p$ is affine on the simplices of $T$, then $f_p^j=f_p$.
+\end{lemma}
+
+\begin{proof}
+After a subdivision the simplices of $T$ are affine simplices in $\R^n$. Order the vertices of $T$. Each $n$-simplex is then an affine image of $\{1\ge t_1\ge\dots\ge t_n\ge0\}$. Cut it by the hyperplanes $t_i\in\frac1j\Z$ and $t_i-t_k\in\frac1j\Z$. These subdivisions agree on faces, and their simplices fall into finitely many classes up to translation and scaling by $1/j$. On such a simplex, a smooth map and its affine interpolation differ by $O(1/j)$ in the first derivative, uniformly in $p$.
+\end{proof}
+
+A map $f$ of $\R^n$ is \emph{homogeneous} if $f(tx)=tf(x)$ for $t>0$.
+
+\begin{lemma}\label{homsecant}
+Let $f_p$, $p\in P$, be a family of homogeneous homeomorphisms of $\R^n$ that are smooth on each closed cone of a complete fan $T$ minus the origin, and Lipschitz with their inverses, uniformly in $p$. For $j\ge1$ there are subdivisions $T_j$ of the fan and homogeneous maps $f^j_p$, linear on the cones of $T_j$, with $\sup_p\Lip(f^j_p-f_p)\to0$. If $f_p$ is linear on the cones of $T$, then $f_p^j=f_p$.
+\end{lemma}
+
+\begin{proof}
+The cones of $T$ meet the boundary of a cube in polyhedra. Triangulate these and subdivide the simplices as in the last proof. Let $f^j_p$ agree with $f_p$ at the vertices and be linear on the cones over the small simplices. The derivative of $f^j_p-f_p$ is $O(1/j)$ along the small simplices. In the radial direction it is $f_p^j-f_p$ itself, which is $O(1/j^2)$ on the boundary of the cube.
+\end{proof}
+
+\subsection{The space of smoothings is contractible}
+
+\begin{theorem}\label{contractible}
+Let $M$ be a PL manifold without boundary of dimension $n\le4$, and let $A\subset M$ be a compact polyhedron. Then $\Sm(A)$ is weakly contractible. Also $\Sm_n$ is weakly contractible.
+\end{theorem}
+
+Call a compact polyhedron $A$ \emph{good} if $\Sm(A)$ is weakly contractible. This means that for every $m\ge0$ each family over $\bd D^m$ near $A$ extends to a family over $D^m$. For $m=0$ it means that a smoothing exists. We use \eqref{sheaf} in the following form.
+
+\begin{lemma}\label{glue}
+Let $A=A_1\cup A_2$ where $A_0=A_1\cap A_2$ is good. If a family over $\bd D^m$ near $A$ extends over $D^m$ near $A_1$ and near $A_2$, then it extends over $D^m$ near $A$.
+\end{lemma}
+
+\begin{proof}
+Near $A_0$ the two extensions together form a family over the sphere $D^m\cup_{\bd D^m}D^m$. Since $A_0$ is good, they are homotopic relative to $\bd D^m$ near $A_0$. By Proposition \ref{extension} we can lift this homotopy, relative to $\bd D^m$, to a deformation of the extension near $A_1$. Afterwards the two extensions agree near $A_0$ and glue by \eqref{sheaf}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{contractible}]
+We use induction on $n$. For $n=0$ there is nothing to prove. Let $1\le n\le 4$ and assume the theorem in dimension $n-1$.
+
+\emph{Step 1: fans.} Let $\LL_n$ be the simplicial set of families of homeomorphisms $g_p$ of $\R^n$ that are linear on each cone of a complete fan, with one fan for each family. It is not a simplicial group, since composition moves the fan, but the group $\GL_n(\R)$ of families of linear maps acts on it freely by composition from the left. We claim that \emph{the inclusion $\GL_n(\R)\to\LL_n$ is a weak equivalence.} Let $\LL'_n\supset\LL_n$ be the larger simplicial set of homeomorphisms that are homogeneous of degree one, Lipschitz with their inverses, and smooth on each closed cone minus the origin, again with one fan for each family. By Lemma \ref{homsecant} and the perturbation criterion, $\LL_n\to\LL_n'$ is a weak equivalence: a family in $\LL'_n$ over $D^m$ that lies in $\LL_n$ over $\bd D^m$ can be moved into $\LL_n$, and nothing moves over $\bd D^m$ if we start with a fan on which the boundary family is linear.
+
+Let $K$ be the boundary of the cube $[-1,1]^n$, a PL manifold of dimension $n-1$. A map $g\in\LL'_n$ is the same as the pair of $g/|g|\colon K\to S^{n-1}$ and $|g|\colon K\to(0,\infty)$. The first is an element of $\Y(K,S^{n-1})$ and the second is an arbitrary positive piecewise smooth function. The positive functions form a convex set, so $\LL_n'\simeq\Y(K,S^{n-1})$. By Proposition \ref{orbit} the space $\Y(K,S^{n-1})$ fibers over $\Sm(K)$, which is weakly contractible by induction. The fiber through the radial projection $K\to S^{n-1}$ is $\Diff(S^{n-1})$. So $\LL_n\simeq\Diff(S^{n-1})$, and on the subgroup $O(n)$ this equivalence is the usual inclusion $O(n)\to\Diff(S^{n-1})$. For $n\le4$ that inclusion is an equivalence. This is elementary for $n\le2$, a theorem of Smale \cite{Sma} for $n=3$ and of Hatcher \cite{Hat} for $n=4$. Since $O(n)\simeq\GL_n(\R)$, the claim follows.
+
+\emph{Step 2: points are good.} By a PL chart it is enough to treat $0\in\R^n$. Let $\Sigma_p$ be a family near $0$ over $\bd D^m$. After subdivision the triangulation is a fan near $0$, so it is invariant under $\vartheta_t(x)=tx$ near $0$ for $0<t\le1$. Therefore $\vartheta_t^*\Sigma_p$ is a family over $\bd D^m\times(0,1]$. If $f_p$ is a family of charts with $f_p(0)=0$, then $f_p(tx)/t$ is a chart for $\vartheta_t^*\Sigma_p$. On a closed cone of the fan, $f_p(tx)/t=\int_0^1Df_p(stx)\,x\,ds$, so these charts extend smoothly to $t=0$ by the map
+\[
+ g_p(x)=\lim_{t\to0}f_p(tx)/t .
+\]
+It is linear on the cones, and it is a homeomorphism because the Lipschitz bounds for $f_p$ and $f_p^{-1}$ pass to the limit. So we have a homotopy from $\Sigma_p$ to $g_p^*\std$ with $g_p\in\LL_n$. The map $g_p$ is defined for $p$ near a given point, and it is unique up to composition with an element of $\GL_n(\R)$ from the left. Hence the structures $g_p^*\std$ define a map from $\bd D^m$ to the quotient $\GL_n(\R)\backslash\LL_n$. The quotient map is a fibration with fiber $\GL_n(\R)$, so by Step 1 the quotient is weakly contractible, so this map extends to $D^m$, and the family extends over $D^m$ near $0$.
+
+\emph{Step 3: cubes are good.} Consider linear cubes in PL charts, of dimension $i\le n$, by induction on $i$. The case $i=0$ is Step 2. Let $I$ be an $i$-cube with $i\ge1$ and suppose that some family over $\bd D^m$ near $I$ does not extend over $D^m$. Cut $I$ into two halves by a hyperplane parallel to a face. The halves meet in an $(i-1)$-cube, which is good. By Lemma \ref{glue} the family does not extend near one of the halves. Continue with this half and cut the coordinate directions in turn. We get a nested sequence of cubes that shrinks to a point $x$, and the family does not extend near any of them. But $x$ is good, so the family extends over $D^m$ near $x$, hence near all small cubes that contain $x$. This is a contradiction.
+
+\emph{Step 4: all polyhedra are good.} Cover $A$ by finitely many PL charts and triangulate $A$ so that each simplex is linear in one of these charts. Use induction on the number of simplices. Let $\sigma$ be a simplex of maximal dimension and $A=A'\cup\sigma$ with $A'\cap\sigma=\bd\sigma$. A PL homeomorphism of $\R^n$ takes a linear simplex to a linear cube, so $\sigma$ is good by Step 3. The complexes $A'$ and $\bd\sigma$ have fewer simplices, or $A=\sigma$. Lemma \ref{glue} shows that $A$ is good.
+
+\emph{Step 5: $\Sm_n$.} Let a family over $\bd D^m$ of smoothings of $\R^n$ be standard outside a compact set, and let $B$ be a cube that contains this set in its interior. Near $B$ it extends over $D^m$ by Step 4. Outside the interior of $B$ it extends by the constant standard family. These extensions can be glued as in Lemma \ref{glue}, because $\bd B$ is good.
+\end{proof}
+
+Let $\D_n$ be the simplicial group of families of diffeomorphisms of $\R^n$ with common compact support, continuous in the smooth topology. It is a model for $\Diffc(\R^n)$.
+
+\begin{corollary}\label{equivalence}
+For $n\le4$ the inclusion $\D_n\to\Y_n$ is a weak equivalence, and the quotient $\D_n\backslash\Y_n$ is weakly contractible.
+\end{corollary}
+
+\begin{proof}
+By Proposition \ref{orbit}, $\Y_n\to\Sm_n$ is a fibration. Its base is weakly contractible, and $\D_n$ is the fiber over $\std$. The orbits of $\D_n$ are the fibers, so $\D_n\backslash\Y_n=\Sm_n$.
+\end{proof}
+
+\section{From the discrete PL group to diffeomorphisms}\label{groups}
+
+Let $G_n=\PLc(\R^n)\dl$. From now on we omit $n$ from the notation $G,\D,\Y$ when it is fixed, and we assume $n\le4$.
+
+\subsection{The comparison map}
+
+The group $\D$ acts freely on $\Y$ from the left by composition. The discrete group $G$ acts on $\Y$ from the right: if $k$ is $T$-smooth and $g\in G$, then $k\circ g$ is smooth on the simplices of a subdivision of $T$ and $g^{-1}(T)$. This works for families, since $g$ is fixed. It would fail for a family of PL homeomorphisms $g_p$. The two actions commute, and we get maps
+\begin{equation}\label{zigzag}
+ BG\ \xleftarrow{\ \simeq\ }\ \Y\hq(\D\times G)\ \longrightarrow\ B\D .
+\end{equation}
+The left map has homotopy fiber $\Y\hq\D\simeq\D\backslash\Y$, which is weakly contractible by Corollary \ref{equivalence}. This defines the map $c\colon BG\to B\D$ of \eqref{c}. Since $\D\backslash\Y=\Sm_n$, it is the map described in Section \ref{idea}. The homotopy fiber of the right map is $\Y\hq G$.
+
+Let $\Y_0$ and $\D_0$ be the identity components, and let $H=G\cap\Y_0$, the group of PL homeomorphisms that can be joined to the identity by a path in $\Y$.
+
+\begin{lemma}\label{components}
+On fundamental groups $c$ induces a surjection $G\to\pi_0\D$ with kernel $H$.
+\end{lemma}
+
+\begin{proof}
+Since $\D\backslash\Y$ is weakly contractible, the inclusion $\D\to\Y$ is a weak equivalence, so each component of $\Y$ contains exactly one component of $\D$. Let $(d,g)$ act on $\Y$ by $k\mapsto d\circ k\circ g^{-1}$. A loop at $\id$ in $\Y\hq(\D\times G)$ gives a pair $([d],g)\in\pi_0\D\times G$ for which $d\circ g^{-1}$ lies in $\Y_0$, that is, for which $d$ and $g$ lie in the same component of $\Y$. The two maps of \eqref{zigzag} send the loop to $g$ and to $[d]$. So $c$ sends $g$ to the component of $\D$ that lies in the component of $g$ in $\Y$. The kernel is $H$. The homomorphism is onto, because by Lemma \ref{secant} every component of $\Y$ contains a PL homeomorphism.
+\end{proof}
+
+\begin{proposition}\label{loops}
+The group $H$ is perfect, and $c$ induces a surjection
+\[
+ H_2(BH;\Z)\longrightarrow H_2(B\D_0;\Z)=\pi_1(\D).
+\]
+\end{proposition}
+
+To prove it, restrict \eqref{zigzag} to identity components:
+\[
+ BH\ \xleftarrow{\ \simeq\ }\ \Y_0\hq(\D_0\times H)\ \longrightarrow\ B\D_0,\qquad\text{with fiber } \Y_0\hq H .
+\]
+The base $B\D_0$ is simply connected, so $H_2(B\D_0)=\pi_2(B\D_0)=\pi_1(\D)$, and the Serre spectral sequence gives an exact sequence
+\begin{equation}\label{serre}
+ H_2(BH)\longrightarrow \pi_1(\D)\longrightarrow H_1(\Y_0\hq H)\longrightarrow H_1(BH)\longrightarrow0 .
+\end{equation}
+So Proposition \ref{loops} says that $\hat H:=\pi_1(\Y_0\hq H)$ is perfect. An element of $\hat H$ is a pair of an element $h\in H$ and a homotopy class of paths in $\Y_0$ from $\id$ to $h$. The product of $(h,\gamma)$ and $(h',\gamma')$ is $hh'$ with the path $\gamma'$ followed by $\gamma\circ h'$. We show that short paths can be broken into moves of one coordinate, and that the group of moves of one coordinate is perfect.
+
+\subsection{Moving one coordinate}
+
+Write points of $\R^n$ as $(x,t)$ with $x\in\R^{n-1}$ and $t\in\R$. Let $K\subset G$ be the subgroup of homeomorphisms of the form $(x,t)\mapsto(x,k_x(t))$.
+
+\begin{lemma}\label{perfect}
+The group $K$ is perfect.
+\end{lemma}
+
+The idea is to compare two ways in which the dilation $\nu(x,t)=(x,2t)$ acts on the abelianization $K^{\ab}$. On compact sets $\nu$ agrees with an element of $K$, so it acts trivially. But every element of $K$ is a product of simple ramps, and $\nu$ doubles the class of each ramp. So each class equals its double and is zero. Single ramps do not have compact support, and therefore we work in a slightly larger group.
+
+\begin{proof}
+Let $V$ be the additive group of compactly supported PL functions on $\R^{n-1}$. Let $E$ be the group of PL homeomorphisms $e(x,t)=(x,e_x(t))$ for which there are $a\in V$ and $m>0$ with $e_x(t)=t$ for $t\le-m$ and $e_x(t)=t+a(x)$ for $t\ge m$, and which are the identity over the complement of a compact set in $\R^{n-1}$. We call $a$ the \emph{tail} of $e$. The tail is a homomorphism $E\to V$ with kernel $K$. For $h\in V$ with $h\ge0$, a PL function $s$ on $\R^{n-1}$ and a constant $c>0$, let $R(s,h,c)\in E$ be the \emph{ramp} that has slope $c$ in $t$ for $s(x)\le t\le s(x)+h(x)$, has slope $1$ elsewhere, and is the identity for $t\le s(x)$. Its tail is $(c-1)h$.
+
+\emph{(i) $E$ and $\nu$ act trivially on $K^{\ab}$ by conjugation.} Let $k\in K$ and $e\in E$ with tail $a=a^+-a^-$. Compose $e$ with ramps of tails $-a^+$ and $a^-$ that start above $e(\operatorname{supp}k)$. The result lies in $K$ and agrees with $e$ on $\operatorname{supp}k$, so it conjugates $k$ in the same way. For $\nu$, let $q$ be the odd PL homeomorphism of $\R$ with $q(t)=2t$ on $[0,1]$, slope $\frac12$ on $[1,3]$ and $q(t)=t$ for $t\ge3$. For $h\in V$, $h\ge0$, the map $(x,t)\mapsto(x,h(x)\,q(t/h(x)))$, read as the identity where $h=0$, is PL and lies in $K$. It agrees with $\nu$ where $|t|\le h(x)$. Choose $h$ large on the projection of $\operatorname{supp}k$.
+
+\emph{(ii) $\bar E=E/[K,K]$ is abelian.} By (i), $K^{\ab}$ is central in $\bar E$, and the quotient is the abelian group $V$. So commutators in $\bar E$ define a biadditive map $\beta\colon V\times V\to K^{\ab}$. Conjugation by $\nu$ doubles tails and is trivial on $K^{\ab}$. Hence $\beta(a,b)=\beta(2a,2b)=4\beta(a,b)$, so $3\beta=0$, and $\beta(a,b)=3\beta(\frac a3,b)=0$.
+
+\emph{(iii) $\nu$ doubles the class of a ramp in $\bar E$.} The class of $R(s,h,c)$ in $\bar E$ does not depend on $s$. Indeed, let $s'$ be another function, and let $e\in E$ be a map which over $\operatorname{supp}h$ is the translation by $s'-s$ at all heights above some level that is lower than $s$. Then $eR(s,h,c)e^{-1}=R(s',h,c)$, and conjugation is trivial in $\bar E$. Call this class $r_c(h)$. Two ramps can be stacked:
+\[
+ R(s,h+h',c)=R(s,h,c)\circ R(s+h,h',c),\qquad\text{so}\quad r_c(h+h')=r_c(h)+r_c(h').
+\]
+Since $\nu R(s,h,c)\nu^{-1}=R(2s,2h,c)$, conjugation by $\nu$ sends $r_c(h)$ to $r_c(2h)=2r_c(h)$.
+
+\emph{(iv) Every $k\in K$ is a product of ramps.} Let $Q\times[-m,m]$ be a box with $\operatorname{supp}k$ in its interior. The faces of codimension one on which $k$ changes its linear formula lie in finitely many hyperplanes. The nonvertical ones are graphs of affine functions of $x$. Clip these functions to $[-m,m]$ and sort their values. We get PL functions $-m=H_0\le H_1\le\dots\le H_{l}=m$ on $Q$. Between the graphs of $H_j$ and $H_{j+1}$ only vertical hyperplanes remain. Along a fiber the slope in $t$ is constant there, and by continuity it is the same on both sides of a vertical hyperplane. So the slope is constant over each component $D$ of $\{x\in Q:H_j(x)<H_{j+1}(x)\}$, with value $c_D$ say. There are finitely many components. Let $h_{D}$ be $H_{j+1}-H_j$ on $D$ and $0$ elsewhere. If $c_D\ne1$, then $D$ stays away from $\bd Q$ and $h_{D}\in V$. Now go up from $H_0$ to $H_l$. For each $j$ apply the ramps $R(s_j,h_D,c_D)$ for all $D$ with $c_D\ne1$, where $s_j$ is a PL function with $s_j(x)=k_x(H_j(x))$ on $Q$. After this step the product agrees with $k$ up to height $H_{j+1}$ and is a translation in $t$ on each fiber above it. After the last step it is $k$.
+
+\emph{Conclusion.} Let $z\in K^{\ab}\subset\bar E$ be the class of $k\in K$. By (iii) and (iv) conjugation by $\nu$ sends $z$ to $2z$. By (i) it fixes $z$. So $z=0$.
+\end{proof}
+
+\subsection{Breaking up paths}
+
+Let $K_i\subset G$, $1\le i\le n$, be the group of homeomorphisms that change only the $i$-th coordinate. For $n=1$ this is all of $G$. By Lemma \ref{perfect} each $K_i$ is perfect. For $k\in K_i$ the straight path $(1-s)\id+sk$ lies in $\Y_0$, since on each line parallel to the $i$-th axis it is an increasing map. So $K_i\subset H$. Assigning to $k$ its straight path gives a homomorphism $K_i\to\hat H$: for $k,k'\in K_i$, all maps in question are convex combinations of maps in $K_i$ that are affine on the simplices of one triangulation, so the straight path to $kk'$ is homotopic to the straight path to $k'$ followed by the one from $k'$ to $kk'$.
+
+\begin{lemma}\label{generate}
+The images of $K_1,\dots,K_n$ generate $\hat H$.
+\end{lemma}
+
+\begin{proof}
+Let $\gamma$ be a path in $\Y_0$ from $\id$ to $h\in H$. By Lemma \ref{secant}, applied to a triangulation on which $h$ is linear, $\gamma$ is homotopic relative to its ends to a path of homeomorphisms that are affine on the simplices of one triangulation $T$. Such a path moves the vertices of $T$ in $\R^n$. By the perturbation criterion we may replace it by a polygonal path with vertices $\id=g_0,g_1,\dots,g_l=h$ in $G$, where $v=(g_{j+1}-g_j)\circ g_j^{-1}$ has $\Lip(v)<\frac12$ for each $j$. The $j$-th segment is the straight path from $\id$ to $\id+v$, composed with $g_j$ from the right.
+
+Write $v=(v_1,\dots,v_n)$ and let $f_i=\id+(v_1,\dots,v_i,0,\dots,0)$. All $f_i$ lie in the convex set of maps $\id+w$ with $\Lip(w)<\frac12$ and $w$ affine on the simplices of $g_j(T)$, with support in a fixed compact set. By the perturbation criterion this set lies in $\Y_0$. So the straight path from $\id$ to $\id+v$ is homotopic to the polygon through $f_0=\id,f_1,\dots,f_n=\id+v$. The map $k_i=f_i\circ f_{i-1}^{-1}$ changes only the $i$-th coordinate, and the segment from $f_{i-1}$ to $f_i$ is the straight path from $\id$ to $k_i$ composed with $f_{i-1}$. Hence $(h,\gamma)$ is a product of images of elements of the $K_i$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition \ref{loops}]
+A group generated by images of perfect groups is perfect. So $\hat H$ is perfect, and so is its quotient $H$. Now use \eqref{serre}.
+\end{proof}
+
+\section{The classifying space of PL foliations}\label{proof}
+
+\begin{proof}[Proof of Theorem \ref{compare}]
+Let $n\le 4$. By Lemma \ref{components}, $G/H\cong\pi_0\D$. This group is abelian, because two diffeomorphisms can be isotoped to have disjoint supports. Since $H$ is perfect, $H=[G,G]$ and
+\begin{equation}\label{hone}
+ H_1(BG;\Z)\cong\pi_0\D=\pi_0\Diffc(\R^n).
+\end{equation}
+
+\emph{The Mather--Thurston theorem.} Nariman's theorem \cite[Theorem 1.10]{Nar23}, in the form \cite[(2.28)]{Nar24}, states for a compact PL manifold $M$ that the homotopy fiber of $B\PL(M,\mathrm{rel}\,\bd)\dl\to B\PL(M,\mathrm{rel}\,\bd)$ maps by a homology isomorphism to the space of sections, supported away from $\bd M$, of the bundle over $M$ with fiber $F_n$ that is associated to the tangent microbundle. Take $M=D^n$. The tangent microbundle is trivial, so the space of sections is $\Omega^nF_n$. The elements of $\PL(D^n,\mathrm{rel}\,\bd)$ are the identity near the boundary, so this discrete group is $\PLc(\R^n)\dl$ up to isomorphism. The simplicial group $\PL(D^n,\mathrm{rel}\,\bd)$ is contractible by the Alexander trick. So we have a homology isomorphism
+\begin{equation}\label{mt}
+ j\colon BG\longrightarrow Z:=\Omega^nF_n .
+\end{equation}
+Since $F_n$ is $n$-connected, $Z$ is connected. Its fundamental group is abelian. Therefore $\pi_{n+1}(F_n)=\pi_1(Z)=H_1(Z)=H_1(BG)$, and with \eqref{hone} this proves (1).
+
+\emph{Extension of $c$ to $Z$.} Disjoint union of supports makes $B\D$ a connected $H$-space: use an embedding of two copies of $\R^n$ in $\R^n$ as disjoint half-spaces. The inclusion of each half-space is isotopic to the identity, so the unit laws hold up to homotopy. In particular $\pi_1(B\D)$ acts trivially on the groups $\pi_i(B\D)$. The obstructions to an extension of $c\colon BG\to B\D$ along $j$ then lie in cohomology groups $H^{i+1}(Z,BG;\pi_i(B\D))$ with untwisted coefficients. They vanish because $j$ is a homology isomorphism. So there is a map
+\[
+ \bar c\colon\Omega^nF_n=Z\longrightarrow B\D\qquad\text{with}\qquad \bar c\circ j\simeq c .
+\]
+
+\emph{Surjectivity.} On $BH$ all fundamental groups in question become trivial: $H$ is perfect, while $\pi_1(Z)$ and $\pi_1(B\D)$ are abelian. So the map $BH\to BG\to Z\to B\D$ lifts to universal covers,
+\[
+ BH\longrightarrow\tilde Z\longrightarrow B\D_0 ,
+\]
+and the composite is, up to a deck transformation, the map of Proposition \ref{loops}. On $H_2$ this composite is onto. Hence $H_2(\tilde Z)\to H_2(B\D_0)$ is onto. By the Hurewicz theorem this is the map $\pi_2(\bar c)\colon\pi_2(Z)\to\pi_2(B\D)$, that is, a surjection $\pi_{n+2}(F_n)\to\pi_1\Diffc(\R^n)$.
+\end{proof}
+
+\section{Watanabe's invariant takes values in a lattice}\label{integral}
+
+We now prove Theorem \ref{lattice}. Watanabe's invariant is an integral over configuration spaces of a product of six forms, one for each edge of the complete graph on four vertices. The six edges correspond to six maps to $S^3$ that are defined on the boundary only up to a correction inside. We show that after a fixed power map on $S^3$ the correction is not needed. The integral becomes the degree of a map to $(S^3)^6$, divided by a fixed integer.
+
+This method has a predecessor. Lin and Xie \cite[Sections 5 and 6]{LX} extend the direction map after composing it with a map $S^3\to S^3$ of nonzero degree $m$, and they define the invariant of a framed bundle through the degree of a map to a product of spheres, divided by a power of $m$. Watanabe remarks that his integrals can be defined over $\Z$ or $\Z[1/M]$ for an explicit integer $M$ \cite[Remark 2.17]{Wat}. What we need, and prove here for smooth bundles, is that one power map serves for all bundles. This bounds the denominators.
+
+The letters $E$, $N$, $P$, $Q$, $S$, $s$ and $\pi$ have a new meaning in this section.
+
+\subsection{The invariant} We recall the definition from \cite[Section 2]{Wat} for $d=4$, $k=2$. Theorem and equation numbers refer to the version of 22 October 2026. Let $\pi\colon E\to S^2$ be a smooth bundle with fiber $D^4$, trivialized near the boundary, with a framing $\tau$ of the vertical tangent bundle that is standard near the boundary. For $r\ge2$ let $X_r$ be the total space of the bundle over $S^2$ whose fiber is the compactified configuration space $\overline C_r(S^4;\infty)$ of $r$ points in $\R^4=S^4\setminus\infty$. It is a compact oriented manifold with corners of dimension $4r+2$. Write $X=X_2$, and let $s\colon X\to X$ exchange the two points. For $1\le a<b\le4$ let $\pi_{ab}\colon X_4\to X$ be the smooth map that keeps the points $a$ and $b$.
+
+The framing defines a smooth \emph{direction map} $\dir\colon\bd X\to S^3$. Where the two points collide, $\dir$ is the direction of their difference in the framing. Where at least one of them goes to infinity, $\dir$ is the direction of the difference in the standard coordinates near infinity. In particular $\dir\circ s=-\dir$. Let $\vol$ be the rotation-invariant $3$-form of integral $1$ on $S^3$. It is invariant under $q\mapsto-q$. A \emph{propagator} is a closed $3$-form $\omega$ on $X$ with $\omega|_{\bd X}=\dir^*\vol$. Propagators exist \cite[Lemma 2.11]{Wat}, and by averaging we can choose $\omega$ with $s^*\omega=\omega$. Put
+\[
+ I(\omega)=\int_{X_4}\ \bigwedge_{1\le a<b\le4}\pi_{ab}^*\,\omega .
+\]
+
+\begin{lemma}\label{reduction}
+There is a nonzero rational number $\mu$ such that Watanabe's homomorphism $Z_2\colon\pi_2B\Diffc(\R^4)\to\R$ takes the value $\frac{\mu}{2} I(\omega)$ on $\xi$, where $(E,\tau)$ is a framed bundle that represents $2\xi$. Such a framing always exists.
+\end{lemma}
+
+\begin{proof}
+In \cite[(2.12) and Corollary 2.16]{Wat} the value on a framed bundle is a fixed rational linear combination of integrals over labelled trivalent graphs with four vertices without loops and multiple edges. The only such graph is the complete graph on four vertices. For a symmetric propagator the integral does not depend on the orientation of the edges, and a new labelling changes at most its sign. The target $\mathcal A_2^{\mathrm{even}}\otimes\R$ is one-dimensional with this graph as a rational generator \cite[Remark 2.2]{Wat}. So the value is $\mu I(\omega)$ for a fixed $\mu\in\Q$, and $\mu\neq0$ because $Z_2$ is nonzero \cite[Theorem 1.1]{Wat}. The obstruction to a framing of $\xi$ lies in $\pi_1(\Omega^4\SO(4))=\pi_5(\SO(4))\cong\pi_5(S^3)^2\cong(\Z/2)^2$ by \cite[(2.1)]{Wat}. So it vanishes for $2\xi$.
+\end{proof}
+
+Theorem \ref{lattice} now follows from the next proposition, since $Z_2(\pi_1\Diffc(\R^4))$ is a nonzero subgroup of $\R$ contained in $\frac{\mu}{2N^6}\Z$.
+
+\begin{proposition}\label{degree}
+There is an integer $N>0$ such that $N^6\,I(\omega)\in\Z$ for all framed bundles $(E,\tau)$ over $S^2$ as above and all symmetric propagators $\omega$.
+\end{proposition}
+
+\subsection{Extending a power of the direction map} View $S^3$ as the group of unit quaternions, and let $P_m(q)=q^m$. This map induces multiplication by $m$ on every homotopy group $\pi_i(S^3)$.
+
+\begin{lemma}\label{power}
+There are an even integer $N>0$, the same for all $(E,\tau)$, and a smooth map $Q\colon X\to S^3$ with
+\[
+ Q|_{\bd X}=P_N\circ \dir\qquad\text{and}\qquad Q\circ s=Q .
+\]
+\end{lemma}
+
+\begin{proof}
+The involution $s$ has no fixed points, since the two points are distinct in the interior and $\dir\circ s=-\dir$ on the boundary. Let $\bar X=X/s$. Since $(-q)^2=q^2$, the map $P_2\circ \dir$ descends to $\bd\bar X\to S^3$. We extend powers of this map over the cells of $(\bar X,\bd\bar X)$ by obstruction theory.
+
+The fiber $\overline C_2(S^4;\infty)$ is a compact oriented $8$-manifold homotopy equivalent to $S^3$. By Poincar\'e--Lefschetz duality its cohomology relative to the boundary is zero in degrees below $5$. Hence $H^i(X,\bd X;\Z)=0$ for $i<5$, and by transfer $2H^4(\bar X,\bd\bar X;\Z)=0$. The map $P_2\circ \dir$ extends over the relative $3$-skeleton, since $S^3$ is $2$-connected. The obstruction to an extension over the $4$-skeleton, after a change on the $3$-cells, is a class in $H^4(\bar X,\bd\bar X;\pi_3(S^3))$. If we compose with $P_2$, this class is multiplied by $2$ and vanishes. For $4\le i\le9$ the group $\pi_i(S^3)$ is finite \cite{Ser}. Let $m_i$ be its exponent. If the map is defined on the $i$-skeleton and we compose it with $P_{m_i}$, then it becomes null-homotopic on the boundary of each $(i+1)$-cell and extends. Since $\dim\bar X=10$, we reach an extension of $P_N\circ \dir$ with $N=4\,m_4m_5\cdots m_9$, because $P_aP_b=P_{ab}$.
+
+The extension is smooth on $\bd\bar X$. It can be made smooth without a change on $\bd\bar X$: extend the boundary values, which are smooth on the faces and compatible at the corners, to a collar as a smooth map to $\R^4\setminus0$, approximate the map smoothly in the interior, and project to $S^3$.
+\end{proof}
+
+\subsection{What happens at the boundary}
+
+The next lemma is used twice, once for forms and once for images.
+
+\begin{lemma}\label{faces}
+Let $S$ be an open face of codimension one of $X_4$. Then at least one of the following holds.
+\begin{enumerate}
+\item There are two different pairs $e,e'$ with $\pi_e=\pi_{e'}$ on $S$ or $\pi_e=s\circ\pi_{e'}$ on $S$.
+\item There are two different pairs $e,e'$ such that $\pi_e$ and $\pi_{e'}$ map $S$ to $\bd X$, and $\dir\pi_e=\pm\dir\pi_{e'}$ on $S$.
+\item All six maps $\pi_e$ send $S$ to $\bd X$, and the six maps $\dir\pi_e\colon S\to S^3$ factor through one smooth map from $S$ to a manifold of dimension at most $15$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The open faces correspond to the subsets $\Lambda\subset\{1,2,3,4,\infty\}$ with at least two elements, the points that come together \cite[Appendix E]{Wat}.
+
+If $\infty\notin\Lambda$ and $|\Lambda|\le3$, choose $a,b\in\Lambda$ and $c\in\{1,2,3,4\}\setminus\Lambda$. On $S$ the points $a$ and $b$ have the same position, and it differs from that of $c$. So (1) holds for the pairs $\{a,c\}$ and $\{b,c\}$.
+
+If $\Lambda=\{1,2,3,4\}$, the framing identifies the infinitesimal configuration with four distinct points of $\R^4$ up to translation and positive scaling. These form a manifold of dimension $16-4-1=11$, and it determines all six directions. So (3) holds.
+
+If $\Lambda=\{\infty\}\cup\Lambda'$ with $|\Lambda'|\le2$, choose $a\in\Lambda'$ and two different points $b,c\in\{1,2,3,4\}\setminus\Lambda'$. Seen from infinity, $b$ and $c$ are at the origin. So the directions for $\{a,b\}$ and $\{a,c\}$ are both the direction of $a$, up to sign, and (2) holds.
+
+If $\Lambda=\{\infty\}\cup\Lambda'$ with $|\Lambda'|=m\ge3$, at most one point stays finite, so each pair contains a point that goes to infinity. All six directions are determined by the limiting configuration of $m$ distinct nonzero vectors in $\R^4$ up to positive scaling, where a finite point counts as the origin. These form a manifold of dimension $4m-1\le15$. So (3) holds.
+\end{proof}
+
+\begin{proof}[Proof of Proposition \ref{degree}]
+Let $Q$ and $N$ be as in Lemma \ref{power}, and put $\omega_0=\omega$ and $\omega_1=\frac1NQ^*\vol$. The form $\omega_1$ is closed, symmetric under $s$, and restricts to $\dir^*\vol_1$ on $\bd X$, where $\vol_1=\frac1NP_N^*\vol$.
+
+\emph{Step 1: $I(\omega_1)=I(\omega_0)$.} The map $P_N$ has degree $N$, so $\vol_1=\vol+d\alpha$ for a $2$-form $\alpha$ on $S^3$. By averaging we may assume that $\alpha$ is invariant under $q\mapsto-q$. Extend $\dir^*\alpha$ to a $2$-form $\beta$ on $X$. This is possible because $\dir^*\alpha$ is smooth on the faces and compatible at the corners. Then $\omega_1-\omega_0-d\beta$ is closed and vanishes on $\bd X$. Since $H^3(X,\bd X;\R)=0$, we can change $\beta$ by a form that vanishes on $\bd X$ so that $\omega_1=\omega_0+d\beta$. By averaging, $s^*\beta=\beta$. On $X\times[0,1]$ consider the closed $s$-invariant form
+\[
+ \tilde\omega=\omega_0+d(t\beta),\qquad \tilde\omega|_{\bd X\times[0,1]}=(\dir\times\id)^*\bigl(\vol+d(t\alpha)\bigr).
+\]
+Let $\Theta$ be the product of the six forms $(\pi_{ab}\times\id)^*\tilde\omega$ on $X_4\times[0,1]$. It is closed, so by Stokes' theorem $I(\omega_1)-I(\omega_0)$ is up to sign the sum of the integrals of $\Theta$ over $S\times[0,1]$, for the open faces $S$ of $X_4$. We claim that $\Theta=0$ on each $S\times[0,1]$. In cases (1) and (2) of Lemma \ref{faces} two of the six factors are equal, because $\tilde\omega$ is invariant under $s$ and $\vol+d(t\alpha)$ is invariant under $q\mapsto-q$. The square of a form of odd degree is zero. In case (3) the form $\Theta$ has degree $18$ and is pulled back from a manifold of dimension at most $15+1$. So it is zero.
+
+\emph{Step 2: $I(\omega_1)$ is a degree.} Consider the map
+\[
+ \Phi=(Q\circ\pi_{ab})_{a<b}\colon X_4\longrightarrow(S^3)^6
+\]
+between compact oriented manifolds of dimension $18$. The compact set $\Phi(\bd X_4)$ is contained in a countable union of smooth images of manifolds of dimension at most $16$. Indeed, the faces of codimension at least two have dimension at most $16$. For an open face $S$, cases (1) and (2) of Lemma \ref{faces} show that two coordinates of $\Phi$ agree on $S$, since $Q\circ s=Q$ and $P_N(-q)=P_N(q)$. So $\Phi(S)$ lies in a partial diagonal of dimension $15$. In case (3), $\Phi(S)$ is the image of a manifold of dimension at most $15$. So $\Phi(\bd X_4)$ has Hausdorff dimension at most $16$. It has measure zero and its complement is connected. The degree of $\Phi$ over regular values in the complement is therefore one integer $d$, and
+\[
+ N^6\,I(\omega_1)=\int_{X_4}\Phi^*\bigl(\vol\times\dots\times\vol\bigr)=d .
+\]
+Here the set $\Phi^{-1}(\Phi(\bd X_4))$ does not contribute to the integral, because the Jacobian of $\Phi$ vanishes almost everywhere on the preimage of a set of measure zero. By Step 1, $N^6I(\omega)=d\in\Z$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{main}]
+The composition of the surjection $\pi_6(F_4)\to\pi_1\Diffc(\R^4)$ of Theorem \ref{compare} with the surjection $\lambda\colon\pi_1\Diffc(\R^4)\to\Z$ is a surjection $\pi_6(F_4)\to\Z$, which splits.
+\end{proof}
+
+\section{Two applications}\label{applications}
+
+\subsection{PL homeomorphism groups made discrete} Milnor conjectured that $BL\dl\to BL$ induces an isomorphism on homology with coefficients in $\Fp$ for every Lie group $L$ with finitely many components. Nariman asks in \cite[Question 9.10]{NY} whether the map $B\PL(M)\dl\to B\PL(M)$ has the same property. He notes that this is true for $\PLc(\R)$.
+
+\begin{corollary}\label{milnor}
+Let $p$ be a prime.
+\begin{enumerate}
+\item The groups $H_6(F_4;\Z)$ and $H_2(\PLc(\R^4)\dl;\Z)$ have $\Z$ as a direct summand. In particular $H_2(\PLc(\R^4)\dl;\Fp)\ne0$, although $B\PLc(\R^4)$ is contractible.
+\item If $p$ is odd, then the map $H_2(B\PL(S^4)\dl;\Fp)\to H_2(B\PL(S^4);\Fp)$ is not injective.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+We use a classical fact. \emph{If $W$ is a $4$-connected space, then every homomorphism $\pi_6(W)\to\Z$ factors through the Hurewicz map $\pi_6(W)\to H_6(W)$, which is onto.} This follows from the exact sequence
+\[
+ \pi_5(W)\otimes\Z/2\longrightarrow\pi_6(W)\longrightarrow H_6(W)\longrightarrow0
+\]
+of Whitehead \cite{Whi}.
+
+(1) The space $F_4$ is $4$-connected. So the surjection $\pi_6(F_4)\to\Z$ gives a surjection $H_6(F_4)\to\Z$. The evaluation map $\Sigma^4\Omega^4F_4\to F_4$ induces a map $H_2(\Omega^4F_4)\to H_6(F_4)$ that is compatible with the Hurewicz maps. So the composite $H_2(BG)\cong H_2(\Omega^4F_4)\to H_6(F_4)\to\Z$ is onto. The statement about $\Fp$ follows because $H_2(BG;\Z)\otimes\Fp$ embeds in $H_2(BG;\Fp)$.
+
+(2) Let $S$ be the boundary of $[-1,1]^5$, let $O$ be the interior of one facet, and let $\rho\colon S\to S^4$ be the radial projection to the round sphere. It is smooth on $O$. By Theorem \ref{contractible} and Proposition \ref{orbit}, the quotient of $\Y(S,S^4)$ by the left action of $\Diff(S^4)$ is $\Sm(S)$, which is weakly contractible. As in \eqref{zigzag} this gives a map $B\PL(S)\dl\to B\Diff(S^4)$. Extension by the identity, and $k\mapsto\rho\circ k$, give a homotopy commutative square
+\[
+\begin{tikzpicture}[baseline=(current bounding box.center)]
+ \node (a) at (0,1.3) {$B\PLc(O)\dl$};
+ \node (b) at (4,1.3) {$B\PL(S)\dl$};
+ \node (e) at (0,0) {$B\Diffc(O)$};
+ \node (f) at (4,0) {$B\Diff(S^4).$};
+ \draw[->] (a)--(b); \draw[->] (e)--(f); \draw[->] (a)--node[left]{$c$}(e); \draw[->] (b)--(f);
+\end{tikzpicture}
+\]
+Here $O$ is identified with the open cube $(-1,1)^4\subset\R^4$, and the left map is the restriction of $c$. Choose $\ell\in\pi_1\Diffc(\R^4)$ with $\lambda(\ell)=1$ and, by Proposition \ref{loops}, a class $x\in H_2(BG;\Z)$ such that $c_*(x)$ is the Hurewicz image $[\ell]$ of $\ell$. Conjugation by a homothety of $\R^4$ is compatible with $c$ and does not change $[\ell]$. So we may assume that $x$ comes from $H_2(B\PLc(O)\dl;\Z)$, and that $\ell$ is supported in $O$. The class $x$ goes to zero in $H_2(B\PL(S))$, because this map factors through the contractible space $B\PLc(O)$. We show that its image in $H_2(B\Diff(S^4);\Fp)$ is not zero.
+
+Little cubes act on $B\Diffc(\R^4)$ by disjoint union of supports. By \cite{May} this connected space is $\Omega^4W$ with $W$ $4$-connected, and as in (1) we get a homomorphism $\hat\lambda\colon H_2(B\Diffc(\R^4);\Z)\to H_6(W;\Z)\to\Z$ with $\hat\lambda([\ell'])=\lambda(\ell')$ for all $\ell'\in\pi_1\Diffc(\R^4)$. The homotopy fiber of $B\Diffc(\R^4)\to B\Diff^+(S^4)$ is $\Diff^+(S^4)/\Diffc(\R^4)\simeq\SO(5)$, see \cite[Section 1]{Wat}. Since $p$ is odd, $H_1(\SO(5);\Fp)=H_2(\SO(5);\Fp)=0$, and the Serre spectral sequence gives an isomorphism
+\[
+ H_2(B\Diffc(\R^4);\Fp)\cong H_2(B\Diff^+(S^4);\Fp).
+\]
+The double cover $B\Diff^+(S^4)\to B\Diff(S^4)$ has a transfer. The transfer of the image of $[\ell]$ is $[\ell]+[r\ell]$, where $r$ is conjugation by a reflection. By \cite[Proposition 1.4]{Wat} we have $\lambda(r\ell)=\lambda(\ell)$. So the transfer is the reduction modulo $p$ of an integral class on which $\hat\lambda$ takes the value $2$. This class is not divisible by $p$ in $H_2(B\Diffc(\R^4);\Z)$, so its reduction is not zero.
+\end{proof}
+
+\subsection{Simplicity in dimension three} For a compact PL manifold $M$ let $\PL_0(M,\mathrm{rel}\,\bd)$ be the group of PL homeomorphisms that are PL isotopic to the identity by an isotopy fixed near $\bd M$. Epstein \cite{Eps} proved that its commutator subgroup is simple, and asked whether the group is generated by glides. This is equivalent to simplicity. A glide is a homeomorphism supported in a ball $S^{n-2}*[0,1]$ that is induced by a homeomorphism of $[0,1]$. Nariman \cite[Theorem 1.4]{Nar24} proved simplicity for compact oriented surfaces.
+
+\begin{corollary}\label{simple}
+Let $M$ be a compact connected PL manifold of dimension three. Then $\PL_0(M,\mathrm{rel}\,\bd)$ is simple as a discrete group, and it is generated by glides.
+\end{corollary}
+
+\begin{proof}
+By Theorem \ref{compare} and Hatcher's theorem, $\PLc(\R^3)\dl$ is perfect. By Hudson and Zeeman \cite[Theorem 1]{HZ}, applied to the interior of $M$, every element of $\PL_0(M,\mathrm{rel}\,\bd)$ is a product of homeomorphisms supported in PL balls. Each ball lies in an open set PL homeomorphic to $\R^3$. So each factor is a product of commutators, and $\PL_0(M,\mathrm{rel}\,\bd)$ is perfect. By \cite[Theorem 3.1]{Eps} its commutator subgroup is simple. The glides generate a nontrivial normal subgroup, which is then the whole group.
+\end{proof}
+
+\section{Further remarks}\label{remarks}
+
+\subsection{Dimension four in Epstein's question} The proof of Corollary \ref{simple} works for a compact connected PL $4$-manifold if $\pi_0\Diffc(\R^4)=0$. By Theorem \ref{compare} the group $\PLc(\R^4)\dl$ is perfect if and only if this holds.
+
+\subsection{Why one triangulation} Classical smoothing theory uses families of smoothings that are compatible with a PL structure on the product with the parameter space. For $\R^4$ relative to infinity, the space of such smoothings is equivalent to $\Omega^4(\PL_4/O_4)$, see \cite{BL}. Its homotopy groups are those of $B\Diffc(\R^4)$ up to components, so it is not contractible. The condition that the triangulation is constant in the family is what makes $\Sm_4$ contractible. It is also what makes the group $\PLc(\R^4)$ act only as a discrete group.
+
+\subsection{Dimension five and above} Theorem \ref{contractible} uses $n\le4$ only through the equivalence $O(n)\simeq\Diff(S^{n-1})$ and its lower-dimensional versions. The results of Section \ref{smoothings} up to Lemma \ref{glue}, as well as Lemmas \ref{perfect} and \ref{generate}, hold in every dimension. We do not know whether $F_n$ is $2n$-connected for $n=3$ or for any $n\ge5$.
+
+\section*{Acknowledgments}
+This work was produced with material assistance from Beyond, a research system operated by Nth Research Collective. Beyond assisted with the search for the result, the development and checking of the proofs, and the text. The author accepts full responsibility for all mathematical claims and proofs.
+
+\begin{thebibliography}{EMNY}
+\bibitem[BCH]{BCH} E. D. Bloch, R. Connelly, D. W. Henderson, \emph{The space of simplexwise linear homeomorphisms of a convex $2$-disk}, Topology 23 (1984), 161--175.
+\bibitem[BL]{BL} D. Burghelea, R. Lashof, \emph{The homotopy type of the space of diffeomorphisms. I, II}, Trans. Amer. Math. Soc. 196 (1974), 1--36, 37--50.
+\bibitem[EMNY]{NY} H. Eynard-Bontemps, G. Meigniez, S. Nariman, M. Yazdi (eds.), \emph{Problem list on foliations and diffeomorphism groups}, arXiv:2503.18274.
+\bibitem[Eps]{Eps} D. B. A. Epstein, \emph{The simplicity of certain groups of homeomorphisms}, Compositio Math. 22 (1970), 165--173.
+\bibitem[Hat]{Hat} A. E. Hatcher, \emph{A proof of the Smale conjecture, $\mathrm{Diff}(S^3)\simeq O(4)$}, Ann. of Math. (2) 117 (1983), 553--607.
+\bibitem[HZ]{HZ} J. F. P. Hudson, E. C. Zeeman, \emph{On combinatorial isotopy}, Publ. Math. IH\'ES 19 (1964), 69--94.
+\bibitem[Kui]{Kui} N. H. Kuiper, \emph{On the smoothings of triangulated and combinatorial manifolds}, in: Differential and Combinatorial Topology, Princeton Univ. Press, 1965, 3--22.
+\bibitem[LX]{LX} J. Lin, Y. Xie, \emph{Configuration space integrals and formal smooth structures}, arXiv:2310.14156.
+\bibitem[May]{May} J. P. May, \emph{The geometry of iterated loop spaces}, Lecture Notes in Math. 271, Springer, 1972.
+\bibitem[Nar23]{Nar23} S. Nariman, \emph{Thurston's fragmentation and c-principles}, Forum Math. Sigma 11 (2023), e34; arXiv:2011.04156.
+\bibitem[Nar24]{Nar24} S. Nariman, \emph{PL homeomorphisms of surfaces and codimension 2 PL foliations}, Compositio Math. 160 (2024), 2684--2703; arXiv:2207.04936.
+\bibitem[Ser]{Ser} J.-P. Serre, \emph{Groupes d'homotopie et classes de groupes ab\'eliens}, Ann. of Math. (2) 58 (1953), 258--294.
+\bibitem[Sma]{Sma} S. Smale, \emph{Diffeomorphisms of the $2$-sphere}, Proc. Amer. Math. Soc. 10 (1959), 621--626.
+\bibitem[Wat]{Wat} T. Watanabe, \emph{Exotic elements of the rational homotopy groups of $\mathrm{Diff}(S^{2n})$}, Ann. of Math., to appear, \url{https://annals.math.princeton.edu/articles/23093}; author's version of 22 October 2026.
+\bibitem[Wat18]{Wat18} T. Watanabe, \emph{Some exotic nontrivial elements of the rational homotopy groups of $\mathrm{Diff}(S^4)$}, arXiv:1812.02448.
+\bibitem[Whi]{Whi} J. H. C. Whitehead, \emph{A certain exact sequence}, Ann. of Math. (2) 52 (1950), 51--110.
+\end{thebibliography}
+\end{document}
