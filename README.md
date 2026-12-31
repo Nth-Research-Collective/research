@@ -98,6 +98,7 @@ Read the papers. Run the checks. Challenge the results.
 | [Dolgopyat's Problem 14: Fermi acceleration in typical noncircular periodic elliptic billiards](projects/elliptic-acceleration/) | Dynamical systems | Preprint | [Publication](https://doi.org/10.5281/zenodo.25764472) |
 | [A counterexample to the PL Haefliger–Thurston conjecture in codimension four](projects/pl-foliations/) | Geometric topology | Preprint | [Publication](https://doi.org/10.5281/zenodo.25776539) |
 | [A counterexample to Lück's torsion approximation conjecture for groups](projects/cofinal-torsion/) | Geometric group theory | Preprint | [Publication](https://doi.org/10.5281/zenodo.25776948) |
+| [Two hidden names in Babylonian poems](projects/hidden-signatures/) | Assyriology | Preprint | [Publication](https://doi.org/10.5281/zenodo.25826144) |
 
 ## Beyond
 
